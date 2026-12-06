@@ -29,10 +29,26 @@
   border-radius: var(--radius-2-25);
   color: var(--primary12);
   text-decoration: none;
+  overflow: hidden;
+  overflow: clip; /* the image follows the card's curve */
 
   &:hover {
     border-color: var(--primary12);
   }
+}
+
+/*
+ * A page's image runs flush to the card's top and sides, as a faced Card's
+ * leading photo does, ruled off from the text. Card's editorial rhythm:
+ * media → 16 → title, the grid's gap included.
+ */
+.indexImage {
+  display: block;
+  inline-size: calc(100% + 2 * var(--size-px-5));
+  max-inline-size: none;
+  block-size: auto;
+  margin: calc(-1 * var(--size-px-5)) calc(-1 * var(--size-px-5)) calc(var(--size-px-3) - var(--size-px-1));
+  border-block-end: var(--border-size-1) solid var(--role-rule);
 }
 
 .indexTitle {

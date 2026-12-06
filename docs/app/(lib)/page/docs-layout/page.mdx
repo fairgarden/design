@@ -92,3 +92,16 @@ import { TypesDocsLayout, TypesDocsLayoutAdditional } from './types'
 [See Types](./types.md)
 
 Specification: `DESIGN-SYSTEM.md` §11.15 (docs layout) [D202, D203], with the Navigation Bar of §11.5, the drawer of §11.6, the Sidebar Navigation of §9.15 and the Table of Contents of §9.16.
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/page/docs-layout/demos/handbook.png */
+          url: '/page/docs-layout/demos/handbook.png',
+          alt: 'Docs Layout: a handbook page',
+        },
+      ],
+    },
+  });

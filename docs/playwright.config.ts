@@ -18,7 +18,8 @@ export default defineConfig({
   reporter: 'html',
   // Screenshots sit beside the test that takes them (`test.ts-snapshots/`),
   // named without the platform: the browser always runs in the Playwright
-  // image, whatever machine runs the tests.
+  // image, whatever machine runs the tests. The `og` project below puts its
+  // images in `public/` instead.
   snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{ext}',
   // Screenshots only mean something from that image's browser: through
   // `pnpm test:e2e` (`docs browser` sets PLAYWRIGHT_SERVER) or inside the
@@ -33,6 +34,14 @@ export default defineConfig({
       maxDiffPixelRatio: 0.002,
     },
   },
+  // OpenGraph images (`@og`, see app/(lib)/og.ts) are served by the site, so
+  // their project writes them into `public/` instead: each at its demo's
+  // route (`public/actions/button/demos/variants.png`), the URL its page
+  // names in `openGraph.images`. The other tests keep the template above.
+  projects: [
+    { name: 'e2e', grepInvert: /@og/ },
+    { name: 'og', grep: /@og/, snapshotPathTemplate: '{testDir}/../public/{arg}{ext}' },
+  ],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',

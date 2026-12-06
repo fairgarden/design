@@ -33,3 +33,16 @@ import { TypesMarquee } from './types'
 [See Types](./types.md)
 
 Specification: `DESIGN-SYSTEM.md` §11.12 (marquee band; static only per D169, a field or the page ground per D180).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/page/marquee/demos/grounds.png */
+          url: '/page/marquee/demos/grounds.png',
+          alt: 'Marquee: field, page ground and ticker',
+        },
+      ],
+    },
+  });

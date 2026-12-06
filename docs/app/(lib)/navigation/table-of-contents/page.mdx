@@ -66,3 +66,16 @@ import { TypesTableOfContents, TypesTableOfContentsAdditional } from './types'
 [See Types](./types.md)
 
 Specification: `DESIGN-SYSTEM.md` §9.16 (table of contents) [D202, D203], in the docs layout of §11.15.
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/navigation/table-of-contents/demos/contents.png */
+          url: '/navigation/table-of-contents/demos/contents.png',
+          alt: 'Table of Contents: on this page',
+        },
+      ],
+    },
+  });

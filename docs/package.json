@@ -17,13 +17,13 @@
     "test:e2e:codegen": "playwright codegen",
     "test:screenshots": "pnpm test:e2e --grep @screenshot",
     "test:screenshots:update": "pnpm test:e2e --grep @screenshot --update-snapshots",
-    "test:og": "pnpm test:e2e --grep @og",
-    "test:og:update": "pnpm test:e2e --update-snapshots --grep @og"
+    "test:og": "pnpm test:e2e --project og",
+    "test:og:update": "pnpm test:e2e --project og --update-snapshots"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
     "@fairgarden/design": "workspace:*",
-    "@fairgarden/docs": "^0.13.4-canary.18",
+    "@fairgarden/docs": "^0.13.4",
     "@protomaps/basemaps": "^5.7.2",
     "maplibre-gl": "^6.11.1",
     "next": "^16.3.5",

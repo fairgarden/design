@@ -12,10 +12,24 @@ import { test, expect, type Locator, type Page } from '@playwright/test'
  *     await expectOpenGraph(page)
  *   })
  *
- * The snapshot lands beside the test, in `test.ts-snapshots/og.png`. Write
- * and compare them with `pnpm test:og:update` and `pnpm test:og` (the
- * Playwright image's browser; elsewhere the comparison is skipped, but the
- * composition guards below still run).
+ * The image is served by the site: the `og` project (playwright.config.ts)
+ * writes it into `public/` at the demo's route, so the Button's variants demo
+ * makes `public/actions/button/demos/variants.png`, served at
+ * `/actions/button/demos/variants.png` (in Git LFS, through `.gitattributes`).
+ * The page names that URL first in `openGraph.images` of its `metadata`
+ * export, at the end of its page.mdx:
+ *
+ *   export const metadata = {
+ *     openGraph: {
+ *       images: [{ url: '/actions/button/demos/variants.png', alt: 'Button: variants and sizes' }],
+ *     },
+ *   };
+ *
+ * which makes it the page's OpenGraph image and, through `pnpm validate`
+ * (`syncPageIndex`), its picture on the section index's card (`PagesIndex`).
+ * One demo per page makes the page's image. Write and compare them with
+ * `pnpm test:og:update` and `pnpm test:og` (the Playwright image's browser;
+ * elsewhere the comparison is skipped, but the guards below still run).
  *
  * The helper owns the page's presentation, so the calling test needs no
  * `test.use`: it sets a 1200 × 630 viewport, light mode and reduced motion
@@ -51,7 +65,8 @@ import { test, expect, type Locator, type Page } from '@playwright/test'
  * must be drawn whole. The capture is still the preview's box, which the
  * popups are drawn over.
  *
- * Guards, since nobody looks at these images: the surface is 1200 × 630
+ * Guards, since nobody looks at these images: the page's metadata names the
+ * image (its `og:image` is the URL above), the surface is 1200 × 630
  * (±1), nothing from the docs page is drawn over it, it has no scroll
  * overflow, and every visible descendant (and, with `portals`, every visible
  * popup element) stays at least 32 px inside its edges. Elements matching
@@ -71,9 +86,10 @@ const MIN_MARGIN = 32
 export type OpenGraphOptions = {
   /** The demo to frame. Default: the first `.demo` on the page. */
   demo?: Locator
-  /** The snapshot's file name. Default: `og.png`. */
-  name?: string
-  /** The route to open. Default: the calling test file's standalone demo route. */
+  /**
+   * The route to open. Default: the calling test file's standalone demo route. The image is
+   * named after that route whatever is opened.
+   */
   route?: string
   /**
    * Puts the demo in the state to show. Runs once the demo is ready, before framing; with
@@ -107,6 +123,27 @@ function demoRoute() {
     .split(path.sep)
     .filter((segment) => !/^\(.+\)$/.test(segment))
     .join('/')}`
+}
+
+/**
+ * Where the calling test file's OpenGraph image is served: its demo route as a PNG, which the
+ * `og` project writes into `public/`. Its page names this URL in `openGraph.images`.
+ */
+export function openGraphImageUrl() {
+  return `${demoRoute()}.png`
+}
+
+/** Checks that the demo's page names `url` as its OpenGraph image, which is also its index card's picture. */
+async function expectPageNamesImage(page: Page, url: string) {
+  const pageRoute = demoRoute().replace(/\/demos\/[^/]+$/, '')
+  const response = await page.request.get(pageRoute)
+  expect(response.ok(), `${pageRoute} loads`).toBe(true)
+  // Next resolves the relative URL against its metadataBase, so only the path is compared.
+  const content = (await response.text()).match(/<meta property="og:image" content="([^"]*)"/)?.[1]
+  expect(
+    content ? new URL(content, 'http://localhost').pathname : null,
+    `${pageRoute} names ${url} first in openGraph.images of its metadata export (see the comment at the top of og.ts)`,
+  ).toBe(url)
 }
 
 type Offset = { x: number; y: number }
@@ -444,9 +481,9 @@ async function frame(page: Page, preview: Locator, style: string, portals: boole
 }
 
 /**
- * Frames a demo's preview as a 1200 × 630 OpenGraph image, checks its composition and
- * compares it with `test.ts-snapshots/og.png` (or `name`). Call from a test tagged `@og`;
- * it opens the demo itself. Resolves with the scale the demo was drawn at and the drawn
+ * Frames a demo's preview as a 1200 × 630 OpenGraph image, checks its composition and that
+ * its page names it, and compares it with `public/<demo route>.png`. Call from a test tagged
+ * `@og`; it opens the demo itself. Resolves with the scale the demo was drawn at and the drawn
  * content's size in image px (with `portals`, trigger and popup together). See the comment
  * at the top of this file.
  */
@@ -455,7 +492,6 @@ export async function expectOpenGraph(
   options: OpenGraphOptions = {},
 ): Promise<{ scale: number; content: { width: number; height: number } }> {
   const {
-    name = 'og.png',
     route = demoRoute(),
     prepare,
     bleed,
@@ -464,7 +500,12 @@ export async function expectOpenGraph(
     width = OG_WIDTH - 2 * PADDING,
     maxScale = 1.5,
   } = options
-  expect(test.info().tags, 'an OpenGraph test is tagged @og, so `pnpm test:og` runs it').toContain('@og')
+  expect(
+    test.info().tags,
+    'an OpenGraph test is tagged @og, so it runs in the `og` project, which writes its image into public/',
+  ).toContain('@og')
+  const url = openGraphImageUrl()
+  await expectPageNamesImage(page, url)
 
   let scale = 1
   let preview: Locator
@@ -562,8 +603,9 @@ export async function expectOpenGraph(
   }
   test.info().annotations.push({
     type: 'og',
-    description: `${name}: scale ${scale.toFixed(3)}, content ${content.width} × ${content.height} px`,
+    description: `${url}: scale ${scale.toFixed(3)}, content ${content.width} × ${content.height} px`,
   })
-  await expect(preview).toHaveScreenshot(name)
+  // Path segments, not a file name: the `og` project's template puts them under `public/`.
+  await expect(preview).toHaveScreenshot(url.slice(1).split('/'))
   return { scale, content }
 }
