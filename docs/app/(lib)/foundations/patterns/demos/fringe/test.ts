@@ -19,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, the container the rendered demo sits in, without its code
   // (a CSS Module class, whose local name is stable across builds).
   const preview = demo.locator('[class*="__preview"]').first()
@@ -49,7 +51,14 @@ async function bands(page: Page) {
   const { preview, pageErrors } = await openDemo(page)
   const grounds = preview.locator('[data-ground]')
   await expect(grounds).toHaveCount(2)
-  return { paper: grounds.nth(0), night: grounds.nth(1), pageErrors }
+  const paper = grounds.and(preview.locator('[data-ground="paper"]'))
+  const night = grounds.and(preview.locator('[data-ground="night"]'))
+  await expect(paper).toHaveCount(1)
+  await expect(night).toHaveCount(1)
+  // The seam: the paper band sits directly above the night band.
+  const [above, below] = [await paper.boundingBox(), await night.boundingBox()]
+  expect(above!.y + above!.height).toBeLessThanOrEqual(below!.y + 1)
+  return { paper, night, pageErrors }
 }
 
 test('fringe hangs from the night band below a paper band', async ({ page }) => {
@@ -69,6 +78,7 @@ test('fringe hangs from the night band below a paper band', async ({ page }) => 
 
   // The fringe is a masked row of ticks on the band's top edge, behind its content.
   expect(await maskImage(night, '::after')).toContain('url(')
+  // Hung from the top edge itself (`top: 0`), not offset into the band.
   expect(await pseudo(night, '::after', 'top')).toBe('0px')
   expect(await pseudo(night, '::after', 'z-index')).toBe('-1')
 

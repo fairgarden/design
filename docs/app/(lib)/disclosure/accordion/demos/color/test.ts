@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -68,7 +70,9 @@ test('color toggles items by pointer and keyboard', async ({ page }) => {
 
   await collapsed.click()
   await expect(collapsed).toHaveAttribute('aria-expanded', 'true')
-  await expect(demo.getByText('The collapsed glyph is the muted step')).toBeVisible()
+  await expect(demo.getByRole('region', { name: 'Collapsed glyph' })).toContainText(
+    'The collapsed glyph is the muted step',
+  )
   // Several items may be open at once.
   await expect(plumOpen).toHaveAttribute('aria-expanded', 'true')
 
@@ -79,6 +83,16 @@ test('color toggles items by pointer and keyboard', async ({ page }) => {
   await page.keyboard.press('Space')
   await expect(slate).toHaveAttribute('aria-expanded', 'false')
   await expect(demo.getByText('The strong top rule is the text step')).toBeHidden()
+  await expect(slate).toBeFocused()
+
+  // Arrows move between triggers within one accordion only, wrapping.
+  await collapsed.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(plumOpen).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await expect(collapsed).toBeFocused()
+  await slate.focus()
+  await page.keyboard.press('ArrowDown')
   await expect(slate).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

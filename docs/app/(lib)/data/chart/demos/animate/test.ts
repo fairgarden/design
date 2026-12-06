@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 const caption = 'Planting peaked in May, once the last frost had passed.'
@@ -88,7 +90,9 @@ test.describe('with reduced motion', () => {
       await expect(chart.getByText(value, { exact: true })).toBeVisible()
     }
 
-    const tooltipLabel = demo.locator('[class*="__tooltipLabel"]')
+    // The tooltip has no role: its label is its only paragraph, in Recharts' own wrapper class.
+
+    const tooltipLabel = demo.locator('.recharts-tooltip-wrapper p')
     await chart.focus()
     await page.keyboard.press('ArrowRight')
     await expect(tooltipLabel).toHaveText(/^(March|April|May|June)$/)

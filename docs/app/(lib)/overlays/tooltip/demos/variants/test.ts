@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -17,7 +18,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -52,6 +55,8 @@ test('variants opens each trigger form on keyboard focus and dismisses with Esca
   await expect(popup(page, 'Zoom In')).toBeVisible()
   await expect(popup(page, 'Zoom In')).toHaveAttribute('data-side', 'top')
   await expect(zoomIn).toHaveAttribute('data-popup-open', '')
+  // A tooltip has no tail by default.
+  await expect(popup(page, 'Zoom In').locator('[data-side]')).toHaveCount(0)
 
   // Tabbing to the neighbor swaps the popup.
   await page.keyboard.press('Tab')
@@ -97,6 +102,8 @@ test('variants opens on hover, moves between Provider neighbors and closes on le
   const term = demo.getByRole('button', { name: 'conservation easement', exact: true })
 
   await zoomIn.hover()
+  // The 500 ms open delay: nothing shows the moment the pointer arrives.
+  await expect(page.locator('[data-ground="white"][data-open]')).toHaveCount(0)
   const zoomInPopup = popup(page, 'Zoom In')
   await expect(zoomInPopup).toBeVisible()
   // The popup is the overlay scope, following the page mode without a data-theme.
@@ -120,4 +127,14 @@ test('variants opens on hover, moves between Provider neighbors and closes on le
   await expect(definition).toBeHidden()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('button', { name: 'conservation easement', exact: true }).hover()
+      await expect(popup(page, 'A legal limit on development that stays with the deed.')).toBeVisible()
+    },
+  })
 })

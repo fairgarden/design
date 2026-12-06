@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -42,6 +44,8 @@ test('states shows a preselected group with a disabled option and a locked group
   await expect(express).toHaveAttribute('aria-checked', 'true')
   await expect(standard).toHaveAttribute('aria-checked', 'false')
   // The disabled option stays unchosen by pointer or keyboard.
+  // `force` skips Playwright's enabled-wait, which never resolves on a disabled control; the
+  // point is to prove the press lands and is ignored.
   await pickup.click({ force: true })
   await expect(pickup).toHaveAttribute('aria-checked', 'false')
   await expect(express).toHaveAttribute('aria-checked', 'true')
@@ -56,6 +60,8 @@ test('states shows a preselected group with a disabled option and a locked group
   await expect(single).toBeDisabled()
   await expect(family).toBeDisabled()
   await expect(family).toHaveAttribute('aria-checked', 'true')
+  // `force` skips Playwright's enabled-wait, which never resolves on a disabled control; the
+  // point is to prove the press lands and is ignored.
   await single.click({ force: true })
   await expect(single).toHaveAttribute('aria-checked', 'false')
   await expect(family).toHaveAttribute('aria-checked', 'true')

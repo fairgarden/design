@@ -19,7 +19,9 @@ test('sides opens a panel on each side of its trigger', async ({ page }) => {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   for (const [label, side] of [
     ['Above', 'top'],
@@ -28,13 +30,34 @@ test('sides opens a panel on each side of its trigger', async ({ page }) => {
     ['Left', 'left'],
   ] as const) {
     const trigger = demo.getByRole('button', { name: label })
-    await trigger.click()
     const panel = page.getByRole('dialog').filter({ hasText: 'Trailhead parking opens at dawn.' })
+
+    // Pointer.
+    await trigger.click()
     await expect(panel).toBeVisible()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(panel).toHaveAttribute('data-side', side)
+    // Its tail (Base UI's aria-hidden Arrow) sits on the same side, pointing at the trigger.
+    const tail = panel.locator('[aria-hidden="true"][data-side]')
+    await expect(tail).toHaveAttribute('data-side', side)
+    await expect(tail).toBeVisible()
+    // The panel lies wholly on that side of the trigger.
+    const [p, t] = [(await panel.boundingBox())!, (await trigger.boundingBox())!]
+    if (side === 'top') expect(p.y + p.height).toBeLessThanOrEqual(t.y)
+    if (side === 'bottom') expect(p.y).toBeGreaterThanOrEqual(t.y + t.height)
+    if (side === 'left') expect(p.x + p.width).toBeLessThanOrEqual(t.x)
+    if (side === 'right') expect(p.x).toBeGreaterThanOrEqual(t.x + t.width)
     await page.keyboard.press('Escape')
     await expect(panel).toBeHidden()
     await expect(trigger).toBeFocused()
+
+    // Keyboard: Enter opens, an outside press closes.
+    await page.keyboard.press('Enter')
+    await expect(panel).toBeVisible()
+    await expect(panel).toHaveAttribute('data-side', side)
+    await page.mouse.click(1, 1)
+    await expect(panel).toBeHidden()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   }
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
@@ -52,7 +75,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
         // fallback. The tabs are disabled until then, so wait for them before interacting.
         await expect(
           demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-        ).toHaveCount(0, { timeout: 15000 })
+        ).toHaveCount(0, { timeout: 30000 })
+        // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+        await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
         const preview = demo.locator('[class*="__preview"]').first()

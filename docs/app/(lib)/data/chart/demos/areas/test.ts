@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -13,10 +14,14 @@ async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  // fallback. The tabs and code actions are disabled until then, so wait for both before
+  // interacting: a one-file demo has no tabs.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
   return demo
 }
 const caption = 'Yard waste drives the autumn rise; kitchen scraps grow steadily.'
@@ -54,7 +59,8 @@ test('areas shows formatted values in the tooltip by pointer and keyboard', asyn
 
   const demo = await openDemo(page)
   const chart = demo.getByRole('application', { name: caption })
-  const tooltipLabel = demo.locator('[class*="__tooltipLabel"]')
+  // The tooltip has no role: its label is its only paragraph, in Recharts' own wrapper class.
+  const tooltipLabel = demo.locator('.recharts-tooltip-wrapper p')
   const tooltip = tooltipLabel.locator('xpath=..')
   await expect(tooltipLabel).toHaveCount(0)
 
@@ -105,4 +111,9 @@ test('areas holds every value, with its unit, in its data table', async ({ page 
   await expect(table).toBeHidden()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+// Stacked areas carry the most ink of the chart demos at thumbnail size.
+test('areas makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

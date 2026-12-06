@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,11 +20,33 @@ test('handbook renders a docs page frame', async ({ page }) => {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
-  await expect(demo.getByRole('main')).toBeVisible()
-  await expect(demo.getByRole('link', { name: 'Garden Handbook home' })).toBeVisible()
-  await expect(demo.getByRole('navigation', { name: 'Handbook' })).toBeVisible()
+  // Scope to the preview surface: the code panel carries the same strings.
+  const preview = demo.locator('[class*="__preview"]').first()
+
+  // The main landmark carries the skip target id, the page's single h1 and its sections.
+  const main = preview.getByRole('main')
+  await expect(main).toBeVisible()
+  await expect(main).toHaveAttribute('id', 'handbook-main')
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Composting')
+  await expect(main.getByRole('heading', { level: 2, name: 'What goes in' })).toBeVisible()
+  await expect(main.getByRole('heading', { level: 3, name: 'Greens' })).toHaveAttribute('id', /.+/)
+
+  // The header: the named logo link and the search trigger.
+  await expect(preview.getByRole('link', { name: 'Garden Handbook home' })).toHaveAttribute(
+    'href',
+    '/handbook',
+  )
+  await expect(preview.getByRole('button', { name: /Search the handbook/ }).first()).toBeVisible()
+
+  // The page tree, named by its label, marks the current page.
+  const tree = preview.getByRole('navigation', { name: 'Handbook' })
+  await expect(tree).toBeVisible()
+  await expect(tree.locator('[aria-current="page"]')).toHaveCount(1)
+  await expect(tree.locator('[aria-current="page"]')).toHaveAttribute('href', '/handbook/composting')
 
   // A working demo mounts and renders its content without throwing.
   expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
@@ -41,7 +64,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
         // fallback. The tabs are disabled until then, so wait for them before interacting.
         await expect(
           demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-        ).toHaveCount(0, { timeout: 15000 })
+        ).toHaveCount(0, { timeout: 30000 })
+        // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+        await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
         const preview = demo.locator('[class*="__preview"]').first()
@@ -56,3 +81,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
   }
 }
+
+test('handbook makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
+})

@@ -16,12 +16,18 @@ test('lead shows the lead card and removes the unavailable card action', async (
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  // fallback. The tabs and code actions are disabled until then, so wait for both before
+  // interacting: a one-file demo has no tabs.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
+  // The preview pane: a CSS Module class, whose local name is stable across builds.
+  const preview = demo.locator('[class*="__preview"]').first()
 
-  const cards = demo.getByRole('article')
+  const cards = preview.getByRole('article')
   await expect(cards).toHaveCount(4)
   await expect(cards.getByRole('heading', { level: 3 })).toHaveText([
     'The river comes back',
@@ -41,7 +47,7 @@ test('lead shows the lead card and removes the unavailable card action', async (
   await expect(lead.getByText('Feature · 12 min read')).toBeVisible()
   await expect(lead.getByRole('button', { name: 'Read the Story' })).toBeVisible()
 
-  // Every card is faced.
+  // Every card is faced. The face wraps the card's content, so it is the first nested Ground.
   for (const index of [0, 1, 2, 3]) {
     await expect(cards.nth(index).locator('[data-ground]').first()).toHaveAttribute(
       'data-ground',
@@ -54,9 +60,13 @@ test('lead shows the lead card and removes the unavailable card action', async (
   await expect(past.getByText('Past event')).toBeVisible()
   await expect(past.getByRole('link', { name: 'Spring bird count' })).toBeVisible()
   await expect(past.getByRole('button', { name: 'Get Tickets' })).toBeHidden()
-  await expect(demo.getByRole('button', { name: 'Get Tickets', exact: true, includeHidden: true })).toHaveCount(3)
+  // The action is removed from view but stays in the DOM, so count hidden buttons too: three
+  // rendered, only two shown.
   await expect(
-    demo.getByRole('button', { name: 'Get Tickets', exact: true }).filter({ visible: true }),
+    preview.getByRole('button', { name: 'Get Tickets', exact: true, includeHidden: true }),
+  ).toHaveCount(3)
+  await expect(
+    preview.getByRole('button', { name: 'Get Tickets', exact: true }).filter({ visible: true }),
   ).toHaveCount(2)
   // A dotted edge marks it, not a fade.
   const pastFace = past.locator('[data-ground]').first()
@@ -76,13 +86,19 @@ test.describe('at 1280px', () => {
     await page.goto(route)
     const demo = page.locator('.demo').first()
     // The preview remounts, losing its state, when the demo's code content replaces the loading
-    // fallback. The tabs are disabled until then, so wait for them before interacting.
+    // fallback. The tabs and code actions are disabled until then, so wait for both before
+    // interacting: a one-file demo has no tabs.
     await expect(
       demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-    ).toHaveCount(0, { timeout: 15000 })
+    ).toHaveCount(0, { timeout: 30000 })
+    await expect(
+      demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+    ).toBeEnabled({ timeout: 30000 })
+    // The preview pane: a CSS Module class, whose local name is stable across builds.
+    const preview = demo.locator('[class*="__preview"]').first()
 
     const card = (name: string) =>
-      demo.getByRole('article').filter({ has: page.getByRole('heading', { name }) })
+      preview.getByRole('article').filter({ has: page.getByRole('heading', { name }) })
     const owl = card('Owl prowl')
     const seed = card('Seed library open house')
 
@@ -104,19 +120,24 @@ test.describe('at 1280px', () => {
 test('lead card actions take the pointer while the rest of the card follows its title link', async ({
   page,
 }) => {
-  test.fixme(true, 'Needs investigation: clicking the card meta text never becomes actionable (waits for visible, enabled and stable).')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  // fallback. The tabs and code actions are disabled until then, so wait for both before
+  // interacting: a one-file demo has no tabs.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
+  // The preview pane: a CSS Module class, whose local name is stable across builds.
+  const preview = demo.locator('[class*="__preview"]').first()
 
-  const owl = demo
+  const owl = preview
     .getByRole('article')
     .filter({ has: page.getByRole('heading', { name: 'Owl prowl' }) })
   const titleLink = owl.getByRole('link', { name: 'Owl prowl' })
@@ -130,9 +151,25 @@ test('lead card actions take the pointer while the rest of the card follows its 
   // By keyboard, the title link comes before the action: Shift+Tab goes back to it.
   await page.keyboard.press('Shift+Tab')
   await expect(titleLink).toBeFocused()
+  await expect(titleLink).toHaveAttribute('href', '#lead')
 
   // Elsewhere on the card, the pointer lands on the stretched title link.
-  await owl.getByText('Sat 12 Oct · North kiosk').click()
+  // The stretched title link sits over the text by design, so skip the hit-target check.
+  await owl.getByText('Sat 12 Oct · North kiosk').click({ force: true })
+  await expect(page).toHaveURL(/#lead$/)
+
+  // By keyboard, Enter on the focused title link follows it.
+  await page.goto(route)
+  await expect(
+    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
+  await expect(page).not.toHaveURL(/#lead$/)
+  await titleLink.focus()
+  await expect(titleLink).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#lead$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

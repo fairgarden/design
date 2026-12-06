@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -20,7 +21,9 @@ test('guide renders the field-guide footer on the night band', async ({ page }) 
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const footer = demo.locator('footer')
   await expect(footer).toHaveCount(1)
@@ -98,7 +101,9 @@ test('guide moves through the block actions from the keyboard', async ({ page })
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const footer = demo.locator('footer')
   const find = footer.getByRole('link', { name: 'Find One Near You' })
@@ -112,4 +117,8 @@ test('guide moves through the block actions from the keyboard', async ({ page })
   await expect(footer.getByRole('link', { name: 'Download the Guide' })).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('guide makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

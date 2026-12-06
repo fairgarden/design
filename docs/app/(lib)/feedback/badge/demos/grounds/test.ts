@@ -21,12 +21,16 @@ test('grounds shows the same badges on the paper face and the forest field', asy
   page.on('pageerror', (error) => pageErrors.push(error))
 
   await page.goto(route)
-  const demo = page.locator('.demo').first()
+  const code = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
-    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+    code.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(code.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // The Demo's preview surface, without its code panel (a stable CSS Module local name).
+  const demo = code.locator('[class*="__preview"]').first()
 
   // Each ground is named by its preset caption.
   const paper = demo.getByText('paper', { exact: true }).locator('xpath=..')

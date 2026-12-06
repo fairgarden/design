@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,7 +20,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
 
@@ -32,6 +35,7 @@ test('split sets the text beside the captioned photo on the night band', async (
   await expect(hero).toHaveAttribute('data-theme', 'dark')
 
   // Wayfinding: the Breadcrumb with its parent link and the current page.
+  // first(): the Breadcrumb renders its one-line and collapsed staircase layouts; CSS shows one.
   const breadcrumb = hero.getByRole('navigation', { name: 'Breadcrumb' })
   await expect(breadcrumb).toBeVisible()
   await expect(breadcrumb.getByRole('link', { name: 'Programs' }).first()).toHaveAttribute(
@@ -91,8 +95,14 @@ test('split reaches its controls by keyboard and follows the rail by pointer', a
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#split$/)
 
+  // Clear the hash so the pointer follow below is not satisfied by the keyboard one.
+  await page.evaluate(() => history.replaceState(null, '', location.pathname))
   await hero.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Programs' }).first().click()
   await expect(page).toHaveURL(/#split$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('split makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

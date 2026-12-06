@@ -218,6 +218,8 @@ export function Autocomplete(props: AutocompleteProps) {
         <BaseAutocomplete.Trigger
           className={`${styles.trigger} ${iconHost}`}
           aria-label={triggerLabel}
+          // Base UI names the trigger by the field's label, hiding `triggerLabel`.
+          aria-labelledby={undefined}
         >
           <Icon name="expand_more" weight="interactive" className={styles.chevron} />
         </BaseAutocomplete.Trigger>
@@ -294,8 +296,9 @@ export function Autocomplete(props: AutocompleteProps) {
                 {loading || error ? null : emptyText(query)}
               </BaseAutocomplete.Empty>
               <BaseAutocomplete.List className={styles.list}>
+                {/* Render the groups Base UI filtered, not the `items` prop, so rows narrow. */}
                 {items && isGroups(items)
-                  ? items.map((group, index) => (
+                  ? (group: AutocompleteOptionGroup, index: number) => (
                       <React.Fragment key={group.label}>
                         {index > 0 ? (
                           <BaseAutocomplete.Separator className={styles.separator} />
@@ -309,7 +312,7 @@ export function Autocomplete(props: AutocompleteProps) {
                           </BaseAutocomplete.Collection>
                         </BaseAutocomplete.Group>
                       </React.Fragment>
-                    ))
+                    )
                   : (option: AutocompleteOption) => renderOption(option)}
               </BaseAutocomplete.List>
             </OverlayScope>

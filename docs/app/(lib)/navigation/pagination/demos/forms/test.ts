@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -149,7 +152,8 @@ test('forms dots marks the current dot and walks both ends', async ({ page }) =>
   const previous = nav.getByRole('button', { name: 'Previous photo' })
   const next = nav.getByRole('button', { name: 'Next photo' })
   // The dots repeat the announced count, so they are hidden from assistive technology.
-  const dotRow = nav.locator('[class*="__dots"]')
+  // The row is the parent of the current dot (found by structure, not its CSS Module class).
+  const dotRow = nav.locator('span:has(> [aria-current="true"])')
   const dots = dotRow.locator(':scope > span')
   const currentDot = dotRow.locator('[aria-current="true"]')
 
@@ -204,4 +208,8 @@ test('forms more shows more until everything is showing', async ({ page }) => {
   await expect(more).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('forms makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

@@ -19,7 +19,9 @@ async function open(page: Page) {
   // are disabled until then, so wait for them before measuring.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const figure = demo.getByRole('figure')
   await expect(figure).toHaveCount(1)
@@ -30,6 +32,8 @@ async function open(page: Page) {
     'Fig. 4 Water level peaks in April, a month earlier than in 2020. Source: County water survey',
   )
   await expect(caption.getByText('Fig. 4', { exact: true })).toBeVisible()
+  // The figcaption names the figure.
+  await expect(figure).toHaveAccessibleName(/^Fig\. 4 Water level peaks in April/)
   await expect(caption.getByText('Source: County water survey', { exact: true })).toBeVisible()
   return { pageErrors, figure, media, caption }
 }
@@ -48,7 +52,7 @@ test.describe('wide', () => {
     // After the media in visual order: in the adjacent column, not below it.
     expect(captionBox.x).toBeGreaterThanOrEqual(mediaBox.x + mediaBox.width - 1)
     expect(captionBox.y).toBeLessThan(mediaBox.y + mediaBox.height)
-    // Top-aligned with the media.
+    // Top-aligned with the media: the tolerance allows the caption's first-line half-leading.
     expect(Math.abs(captionBox.y - mediaBox.y)).toBeLessThanOrEqual(24)
 
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

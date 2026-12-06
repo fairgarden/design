@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,17 +20,19 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
   return { demo, pageErrors }
 }
 
 test('states shows the summary and field errors on an empty submit', async ({ page }) => {
-  test.fixme(true, 'Known bug: FormSummary does not take focus when it appears after an empty submit, though page.mdx says it does.')
   const { demo, pageErrors } = await openDemo(page)
 
-  const form = demo.locator('form').first()
+  const form = demo.locator('form')
   const email = form.getByRole('textbox', { name: 'Email Address' })
   const city = form.getByRole('textbox', { name: /^City/ })
   const postcode = form.getByRole('textbox', { name: 'Postcode' })
@@ -78,7 +81,7 @@ test('states shows the summary and field errors on an empty submit', async ({ pa
 test('states submits from the keyboard and shows the busy form', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
-  const form = demo.locator('form').first()
+  const form = demo.locator('form')
   const email = form.getByRole('textbox', { name: 'Email Address' })
   const postcode = form.getByRole('textbox', { name: 'Postcode' })
   const submit = form.locator('button[type="submit"]')
@@ -116,4 +119,16 @@ test('states submits from the keyboard and shows the busy form', async ({ page }
   await expect(postcode).toHaveValue('')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    // Fill one field and submit: the summary and the field errors show.
+    prepare: async ({ preview }) => {
+      await preview.getByLabel('City').fill('Portland')
+      await preview.getByRole('button', { name: 'Join the Walk' }).click()
+      await expect(preview.getByText('Fix 2 fields to continue')).toBeVisible()
+      await preview.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    },
+  })
 })

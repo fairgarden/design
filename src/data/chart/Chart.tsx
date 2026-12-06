@@ -1096,6 +1096,19 @@ function DataTable({
 /* ------------------------------------------------------------------ */
 
 /**
+ * Recharts steps its accessibility layer forward only in a left-to-right
+ * chart: in horizontal bars (a top-to-bottom chart) ArrowRight would step
+ * back up the categories. Swapping the two keys in the capture phase, before
+ * Recharts reads the key, makes ArrowRight step to the next category and
+ * ArrowLeft back, in every kind.
+ */
+function forwardArrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
+  const swapped =
+    event.key === 'ArrowRight' ? 'ArrowLeft' : event.key === 'ArrowLeft' ? 'ArrowRight' : null
+  if (swapped) Object.defineProperty(event.nativeEvent, 'key', { value: swapped })
+}
+
+/**
  * A chart figure (§8.7) built with Recharts [D167]. Categories are told
  * apart by the `pattern-series` slots, on screen as in print: odd slots in
  * --secondary11, even in --primary12, slot 1 solid, slot 6 outline, every
@@ -1219,7 +1232,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
           <div className={styles.chartArea}>
             {valueLabel ? <p className={styles.axisTitle}>{valueLabel}</p> : null}
             <div className={styles.plot}>
-              <div className={styles.plotBars}>
+              <div className={styles.plotBars} onKeyDownCapture={isBar ? forwardArrowKeys : undefined}>
                 <ResponsiveContainer width="100%" height={isBar ? barsHeight : screenHeight}>
                   <Plot
                     {...plotProps}

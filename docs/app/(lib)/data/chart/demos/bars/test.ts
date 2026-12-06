@@ -13,10 +13,14 @@ async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  // fallback. The tabs and code actions are disabled until then, so wait for both before
+  // interacting: a one-file demo has no tabs.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -58,14 +62,14 @@ test('bars shows a labelled figure with a legend and direct labels', async ({ pa
 })
 
 test('bars moves the tooltip across the categories by pointer and keyboard', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the chart seems to remount mid-test (svg detaches, second ArrowRight stays on Parkside).')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
   const chart = demo.getByRole('application', { name: caption })
   const category = /^(Parkside|Riverbend|Hillcrest|Orchard Row|Mill Pond)$/
-  const tooltipLabel = demo.locator('[class*="__tooltipLabel"]')
+  // The tooltip has no role: its label is its only paragraph, in Recharts' own wrapper class.
+  const tooltipLabel = demo.locator('.recharts-tooltip-wrapper p')
   // The tooltip panel: the label's parent, repeating the row's values under the series names.
   const tooltip = tooltipLabel.locator('xpath=..')
   await expect(tooltipLabel).toHaveCount(0)
@@ -95,7 +99,6 @@ test('bars moves the tooltip across the categories by pointer and keyboard', asy
 })
 
 test('bars opens and closes its data table by keyboard and pointer', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the opened table intermittently loses its rows, which points to a remount of the chart.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 

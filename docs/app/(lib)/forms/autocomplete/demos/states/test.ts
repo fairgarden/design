@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,14 +17,15 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview: the code panel repeats the demo's text in its source.
   const preview = page.locator('.demo').first().locator('[class*="__preview"]').first()
   return preview
 }
 
 test('states labels every field and disables the county', async ({ page }) => {
-  test.fixme(true, "Needs investigation: the preview has no button named 'Show suggestions' beside Meeting Place.")
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
@@ -102,7 +104,6 @@ test('states suggests, highlights and chooses from the keyboard', async ({ page 
 })
 
 test('states chooses and clears with the pointer', async ({ page }) => {
-  test.fixme(true, "Needs investigation: the preview has no button named 'Show suggestions' beside Meeting Place.")
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
@@ -116,8 +117,10 @@ test('states chooses and clears with the pointer', async ({ page }) => {
   await expect(listbox).toBeHidden()
   await expect(street).toHaveValue('9 Osprey Road')
 
-  await demo.getByRole('button', { name: 'Clear' }).first().click()
+  // The clear × sits beside its own input; the disabled County field shows one too.
+  await street.locator('xpath=..').getByRole('button', { name: 'Clear', exact: true }).click()
   await expect(street).toHaveValue('')
+  await expect(street).toBeFocused()
 
   // The chevron opens the full, grouped list.
   const place = demo.getByRole('combobox', { name: 'Meeting Place' })
@@ -132,6 +135,35 @@ test('states chooses and clears with the pointer', async ({ page }) => {
   await expect(listbox).toBeHidden()
   await expect(place).toHaveValue('Bexley Woods')
   await expect(place).toHaveAttribute('aria-expanded', 'false')
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states narrows grouped suggestions as the user types', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+  const demo = await openDemo(page)
+
+  const place = demo.getByRole('combobox', { name: 'Meeting Place' })
+  await place.focus()
+  await page.keyboard.type('Ashby')
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toBeVisible()
+  // Each group keeps only its matching rows.
+  await expect(listbox.getByRole('option')).toHaveCount(2)
+  await expect(listbox.getByRole('group', { name: 'Towns' }).getByRole('option')).toHaveCount(1)
+  await expect(listbox.getByRole('group', { name: 'Parks' }).getByRole('option')).toHaveCount(1)
+  await expect(listbox.getByRole('option', { name: 'Ashby', exact: true })).toBeVisible()
+  await expect(listbox.getByRole('option', { name: 'Ashby Common' })).toBeVisible()
+
+  // A group with no matching rows drops out, with its separator.
+  await place.fill('')
+  await page.keyboard.type('Woods')
+  await expect(listbox.getByRole('option')).toHaveCount(1)
+  await expect(listbox.getByRole('option', { name: 'Bexley Woods' })).toBeVisible()
+  await expect(listbox.getByRole('group')).toHaveCount(1)
+  await expect(listbox.getByRole('group', { name: 'Towns' })).toHaveCount(0)
+  await expect(listbox.getByRole('separator')).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -163,4 +195,14 @@ test('states shows the loading and error rows', async ({ page }) => {
   await expect(parish).toHaveValue('St')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('combobox', { name: 'Meeting Place' }).fill('Ash')
+      await expect(page.getByRole('listbox')).toBeVisible()
+    },
+  })
 })

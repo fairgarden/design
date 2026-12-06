@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
   return demo
@@ -27,6 +29,7 @@ test('grounds repeats circle and pill groups on paper and forest scopes', async 
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
 
+  // The outermost (first in document order) element carrying each preset is the face itself.
   const paper = demo.locator('[data-ground="paper"]').first()
   const forest = demo.locator('[data-ground="forest"]').first()
   await expect(paper).toBeVisible()
@@ -61,7 +64,6 @@ test('grounds repeats circle and pill groups on paper and forest scopes', async 
 test('grounds chooses on forest without touching paper, skipping the disabled option', async ({
   page,
 }) => {
-  test.fixme(true, 'Needs investigation: clicking the Long Loop radio fails as the element is reported outside the viewport.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
@@ -69,7 +71,8 @@ test('grounds chooses on forest without touching paper, skipping the disabled op
   const forestTrail = demo.getByRole('radiogroup', { name: 'Trail length on forest' })
   const paperTrail = demo.getByRole('radiogroup', { name: 'Trail length on paper' })
 
-  await forestTrail.getByRole('radio', { name: 'Long Loop' }).click({ force: true })
+  // The whole label row is the hit area; the pill's circle is hidden, so click the row.
+  await forestTrail.locator('label').filter({ hasText: 'Long Loop' }).click()
   await expect(forestTrail.getByRole('radio', { name: 'Long Loop' })).toHaveAttribute(
     'aria-checked',
     'true',
@@ -93,7 +96,7 @@ test('grounds chooses on forest without touching paper, skipping the disabled op
   )
 
   const pace = demo.getByRole('radiogroup', { name: 'Pace on paper' })
-  await pace.getByRole('radio', { name: 'Brisk Pace' }).click({ force: true })
+  await pace.locator('label').filter({ hasText: 'Brisk Pace' }).click()
   await expect(pace.getByRole('radio', { name: 'Brisk Pace' })).toHaveAttribute('aria-checked', 'true')
   await expect(pace.getByRole('radio', { name: 'Easy Pace' })).toHaveAttribute('aria-checked', 'false')
 

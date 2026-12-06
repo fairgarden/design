@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -21,10 +22,18 @@ test('grounds frames the quote on paper and forest and holds a band on clay', as
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
-  await expect(demo.locator('section[data-ground]')).toHaveCount(3)
-  await expect(demo.getByRole('figure')).toHaveCount(3)
+  // The Demo's preview surface, without its code (a stable CSS Module local name).
+  const preview = demo.locator('[class*="__preview"]').first()
+
+  await expect(preview.locator('section[data-ground]')).toHaveCount(3)
+  await expect(preview.getByRole('figure')).toHaveCount(3)
+  // Every quote is a figure with its text in a blockquote; none is a hidden duplicate.
+  await expect(preview.locator('figure > blockquote')).toHaveCount(3)
+  await expect(preview.locator('aside')).toHaveCount(0)
 
   const samples = [
     // A page ground follows the mode and writes no theme.
@@ -36,7 +45,7 @@ test('grounds frames the quote on paper and forest and holds a band on clay', as
   ] as const
 
   for (const sample of samples) {
-    const ground = demo.locator(`section[data-ground="${sample.preset}"]`)
+    const ground = preview.locator(`section[data-ground="${sample.preset}"]`)
     await expect(ground).toHaveCount(1)
     await expect(ground).toBeVisible()
     await expect(ground).toHaveAttribute('data-scheme', sample.scheme)
@@ -50,7 +59,8 @@ test('grounds frames the quote on paper and forest and holds a band on clay', as
     await expect(figure).toHaveAttribute('data-ground', sample.preset)
     await expect(figure).toHaveAttribute('data-scheme', sample.scheme)
 
-    const caption = figure.locator('figcaption')
+    const caption = figure.locator(':scope > figcaption')
+    await expect(caption).toHaveCount(1)
     await expect(caption.getByText('Mei Lin', { exact: true })).toBeVisible()
 
     if (sample.framed) {
@@ -69,4 +79,8 @@ test('grounds frames the quote on paper and forest and holds a band on clay', as
   }
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('grounds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

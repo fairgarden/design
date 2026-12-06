@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
   return demo
@@ -52,7 +55,7 @@ test('states shows each build and state', async ({ page }) => {
   await expect(demo.getByRole('button', { name: 'Show' })).toBeVisible()
 
   await expect(demo.getByLabel('Newsletter')).toHaveAttribute('type', 'email')
-  const signUp = demo.getByRole('button', { name: 'Sign Up' }).first()
+  const signUp = demo.getByRole('button', { name: 'Sign Up', exact: true })
   await expect(signUp).toBeVisible()
   await expect(signUp).toHaveAttribute('type', 'button')
 
@@ -158,4 +161,18 @@ test('states edits the open fields and skips the disabled one', async ({ page })
   await expect(demo.getByLabel('Referral Code')).not.toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    width: 1072,
+    // The one-column stack is too tall for a wide image: lay it out in 3 columns.
+    prepare: async ({ preview }) => {
+      await preview.locator('[class*="stack"]').first().evaluate((stack: HTMLElement) => {
+        stack.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'
+        stack.style.alignItems = 'start'
+        stack.style.maxInlineSize = 'none'
+      })
+    },
+  })
 })

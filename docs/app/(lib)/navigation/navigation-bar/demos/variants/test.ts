@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -24,7 +25,9 @@ test('variants renders the ruled, masthead and compact bars', async ({ page }) =
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // Three headers, one per variant, in order: ruled, masthead, compact.
   const bars = demo.locator('header[data-ground]')
@@ -67,7 +70,9 @@ test('variants marks the current page and the parent of current', async ({ page 
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const bars = demo.locator('header[data-ground]')
   await expect(bars).toHaveCount(3)
@@ -102,7 +107,9 @@ test('variants moves focus through each bar in order from the keyboard', async (
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const masthead = demo.locator('header[data-ground]').nth(1)
   const home = masthead.getByRole('link', { name: 'FairGarden home' })
@@ -120,4 +127,8 @@ test('variants moves focus through each bar in order from the keyboard', async (
   await expect(nav.getByRole('link', { name: 'Get Involved' })).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

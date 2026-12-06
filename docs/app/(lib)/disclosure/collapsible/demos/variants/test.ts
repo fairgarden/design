@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, the rendered demo without its code panel (a CSS Module class,
   // whose local name is stable across builds), so source text and code buttons never match.
   return demo.locator('[class*="__preview"]').first()
@@ -43,6 +46,10 @@ test('variants shows more and less by pointer and keyboard', async ({ page }) =>
   await expect(more).toHaveAccessibleName('Show less')
   await expect(demo.getByRole('listitem')).toHaveCount(8)
   await expect(demo.getByText('Sandhill Flats')).toBeVisible()
+  // The open trigger controls the panel that holds the extra preserves.
+  const panelId = await more.getAttribute('aria-controls')
+  expect(panelId).toBeTruthy()
+  await expect(demo.locator(`[id="${panelId}"]`)).toContainText('Fox Run')
 
   await more.focus()
   await page.keyboard.press('Enter')
@@ -79,9 +86,15 @@ test('variants opens by default and holds a disabled trigger shut', async ({ pag
   await expect(survey).toBeDisabled()
   await expect(survey).toHaveAttribute('data-disabled', '')
   await expect(survey).toHaveAttribute('aria-expanded', 'false')
+  // force: a disabled button fails Playwright's actionability check; the point is that the
+  // click lands and still changes nothing.
   await survey.click({ force: true })
   await expect(survey).toHaveAttribute('aria-expanded', 'false')
   await expect(demo.getByText('Not shown.')).toBeHidden()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

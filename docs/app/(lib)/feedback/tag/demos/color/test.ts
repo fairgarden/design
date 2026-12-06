@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface (a CSS Module class, whose local name is stable across builds),
   // so the code panel's source text never matches the rendered tags.
   return demo.locator('[class*="__preview"]').first()
@@ -51,28 +53,31 @@ test('color shows the scope accent and the primary and secondary scales', async 
     await expect(tag).toHaveAttribute('data-scheme', 'page')
   }
 
-  // The scale props land as scale classes (CSS Module local names, stable across builds);
-  // the scope-accent tag carries none, so it inherits.
+  // Colors are read from computed styles, so the test follows what the reader sees rather than
+  // the class names behind it.
   const [scope, indigo, orange, plum] = tags
-  await expect(scope).not.toHaveClass(/secondary[A-Z]|primary[A-Z]/)
-  await expect(indigo).toHaveClass(/secondaryIndigo/)
-  await expect(indigo).not.toHaveClass(/primary[A-Z]/)
-  await expect(orange).toHaveClass(/secondaryOrange/)
-  await expect(orange).not.toHaveClass(/primary[A-Z]/)
-  await expect(plum).toHaveClass(/primaryPlum/)
-  await expect(plum).not.toHaveClass(/secondary[A-Z]/)
-
-  // `secondary` colors the icon only: the indigo and orange icons differ from the scope accent,
-  // while their labels keep the same ink as the scope-accent label.
   const color = (locator: Locator) =>
     locator.evaluate((element) => getComputedStyle(element).color)
+  const iconColor = (tag: Locator) => color(iconOf(tag).locator('xpath=..'))
   const labelOf = (tag: Locator) => tag.locator(':scope > span:not([aria-hidden])')
-  const scopeIcon = await color(iconOf(scope).locator('xpath=..'))
-  expect(await color(iconOf(indigo).locator('xpath=..'))).not.toBe(scopeIcon)
-  expect(await color(iconOf(orange).locator('xpath=..'))).not.toBe(scopeIcon)
+
+  // The icon is the tag's only color: the scope-accent label keeps the text ink.
+  const scopeIcon = await iconColor(scope)
   const scopeLabel = await color(labelOf(scope))
+  expect(scopeLabel).not.toBe(scopeIcon)
+
+  // `secondary` colors the icon only: indigo and orange icons differ from the scope accent and
+  // from each other, while their labels keep the scope-accent label's ink.
+  const indigoIcon = await iconColor(indigo)
+  const orangeIcon = await iconColor(orange)
+  expect(indigoIcon).not.toBe(scopeIcon)
+  expect(orangeIcon).not.toBe(scopeIcon)
+  expect(indigoIcon).not.toBe(orangeIcon)
   expect(await color(labelOf(indigo))).toBe(scopeLabel)
   expect(await color(labelOf(orange))).toBe(scopeLabel)
+
+  // `primary` inks the label: the plum label differs from the default ink.
+  expect(await color(labelOf(plum))).not.toBe(scopeLabel)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

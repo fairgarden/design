@@ -19,16 +19,15 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
   return { demo, pageErrors }
 }
 
 test('color sets the plum primary scale on the form', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
-  const forms = demo.locator('form')
-  await expect(forms).toHaveCount(1)
-  const form = forms.first()
+  const form = demo.locator('form')
+  await expect(form).toHaveCount(1)
   // `primary="plum"` becomes the scales module class on the Form root.
   await expect(form).toHaveClass(/primaryPlum/)
 

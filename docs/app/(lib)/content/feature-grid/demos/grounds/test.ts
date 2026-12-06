@@ -25,7 +25,9 @@ test('grounds sets one glossary grid on paper, forest and leaf', async ({ page }
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a stable CSS Module local name).
   const preview = demo.locator('[class*="__preview"]').first()
 
@@ -55,8 +57,13 @@ test('grounds sets one glossary grid on paper, forest and leaf', async ({ page }
     const drawings = list.locator('li > [aria-hidden="true"]')
     await expect(drawings).toHaveCount(2)
     await expect(drawings.locator('svg')).toHaveCount(2)
-    await expect(drawings.nth(0).locator('svg path')).toHaveCount(1)
-    await expect(drawings.nth(1).locator('svg circle')).toHaveCount(1)
+    // Each drawing sits in the cell it illustrates.
+    const cell = (heading: string) =>
+      list.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3, name: heading }) })
+    await expect(cell('Above').locator('[aria-hidden="true"] svg path')).toHaveCount(1)
+    await expect(cell('Around').locator('[aria-hidden="true"] svg circle')).toHaveCount(1)
+    // The caption heading and body stay exposed to assistive tech.
+    await expect(cell('Above').getByRole('heading', { level: 3 })).not.toHaveAttribute('aria-hidden')
 
     // Glossary grids carry no links and no numerals.
     await expect(scope.getByRole('link')).toHaveCount(0)

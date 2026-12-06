@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -27,7 +28,11 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before inspecting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({
+    timeout: 30000,
+  })
   return demo
 }
 
@@ -68,7 +73,6 @@ test('glance lists each label over its value in a named description list', async
 test('glance marks only the estimated value with a dotted rule and a leading ≈', async ({
   page,
 }) => {
-  test.fixme(true, 'Needs investigation: the estimated value shows a solid rule instead of a dotted one.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -76,13 +80,27 @@ test('glance marks only the estimated value with a dotted rule and a leading ≈
   const cells = demo.locator('dl[aria-label="At a glance"] > div')
   await expect(cells).toHaveCount(specs.length)
 
-  const ruleStyles = await cells.evaluateAll((elements) =>
-    elements.map((element) => getComputedStyle(element).borderTopStyle),
+  // The hairline is the cell's top border. The estimated cell drops it for its `::before`: a
+  // solid 1 px border cut into round dots by an SVG mask, never a dotted border style.
+  const rules = await cells.evaluateAll((elements) =>
+    elements.map((element) => {
+      const cell = getComputedStyle(element)
+      const before = getComputedStyle(element, '::before')
+      return {
+        width: cell.borderTopWidth,
+        style: cell.borderTopStyle,
+        dots: before.borderBottomStyle,
+        mask: before.maskImage || before.getPropertyValue('-webkit-mask-image'),
+      }
+    }),
   )
-  expect(ruleStyles[1], 'Wingspan is estimated: a dotted rule').toBe('dotted')
-  for (const [index, style] of ruleStyles.entries()) {
+  expect(rules[1].width, 'Wingspan is estimated: no hairline').toBe('0px')
+  expect(rules[1].dots, 'Wingspan is estimated: a dotted rule').toBe('solid')
+  expect(rules[1].mask, 'Wingspan is estimated: dots cut by a mask').toContain('svg')
+  for (const [index, rule] of rules.entries()) {
     if (index === 1) continue
-    expect(style, `${specs[index][0]} has a solid hairline`).toBe('solid')
+    expect(rule.style, `${specs[index][0]} has a solid hairline`).toBe('solid')
+    expect(rule.width, `${specs[index][0]} has a solid hairline`).not.toBe('0px')
   }
 
   // Only the estimated value carries the "≈".
@@ -111,7 +129,6 @@ test.describe('at a phone width', () => {
   test.use({ viewport: { width: 320, height: 1400 } })
 
   test('glance stacks its cells in one column', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: column counts read 8 instead of 1 to 4; the measurement or container sizing is off.')
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -125,7 +142,6 @@ test.describe('at a desktop width', () => {
   test.use({ viewport: { width: 1280, height: 1400 } })
 
   test('glance lays its cells out in 2 to 4 columns', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: column counts read 8 instead of 1 to 4; the measurement or container sizing is off.')
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -135,4 +151,8 @@ test.describe('at a desktop width', () => {
 
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
   })
+})
+
+test('glance makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

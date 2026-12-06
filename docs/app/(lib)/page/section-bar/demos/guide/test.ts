@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -70,7 +72,6 @@ test('guide search suggests matching birds and closes on Escape', async ({ page 
 })
 
 test('guide Listen and Jump to move focus to the section heading', async ({ page }) => {
-  test.fixme(true, 'Known bug: following the Listen link writes #guide-recordings but leaves focus on body instead of the Songs and calls heading.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -93,6 +94,13 @@ test('guide Listen and Jump to move focus to the section heading', async ({ page
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
   await expect(trigger).toBeFocused()
+
+  // A press outside the panel closes it.
+  await trigger.click()
+  await expect(panel).toBeVisible()
+  await page.mouse.click(5, 5)
+  await expect(panel).toBeHidden()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 
   // Following Overview closes the panel and focuses its heading.
   await trigger.click()

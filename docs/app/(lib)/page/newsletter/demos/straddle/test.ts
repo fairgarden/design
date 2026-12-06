@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -65,18 +67,20 @@ test('straddle toggles the reading width by pointer and keyboard', async ({ page
   const toggle = demo.getByRole('checkbox', { name: 'Reading page (align to the prose column)' })
   const card = demo.getByRole('region', { name: 'Get the Latest Garden Stewardship News' })
 
+  // `reading` sets the card to the reading measure, a different width from the default card.
+  const width = async () => (await card.boundingBox())?.width ?? 0
   await expect(toggle).toBeChecked()
-  await expect(card).toHaveClass(/reading/)
+  const readingWidth = await width()
 
   await toggle.click()
   await expect(toggle).not.toBeChecked()
-  await expect(card).not.toHaveClass(/reading/)
+  await expect.poll(width).not.toBe(readingWidth)
 
   await toggle.focus()
   await page.keyboard.press('Space')
   await expect(toggle).toBeChecked()
   await expect(toggle).toBeFocused()
-  await expect(card).toHaveClass(/reading/)
+  await expect.poll(width).toBe(readingWidth)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

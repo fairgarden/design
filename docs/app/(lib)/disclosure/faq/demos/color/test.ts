@@ -16,7 +16,9 @@ async function open(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -43,13 +45,15 @@ test('color carries the slate primary and indigo secondary scales', async ({ pag
   // The secondary scale reaches the link inside the open answer.
   await expect(faq.getByRole('link', { name: 'Renew online' })).toBeVisible()
   await expect(faq.getByRole('link', { name: 'Renew online' })).toHaveAttribute('href', '#renew')
+  await expect(faq.getByRole('region', { name: 'When does my membership renew?' })).toContainText(
+    'Each spring.',
+  )
   await expect(faq.getByText('Yes, with a printed card mailed to the recipient.')).toBeHidden()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
 test('color toggles answers by pointer and keyboard', async ({ page }) => {
-  test.fixme(true, 'Known bug: ArrowDown/ArrowUp on an accordion trigger does not move focus to the adjacent trigger.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -76,6 +80,10 @@ test('color toggles answers by pointer and keyboard', async ({ page }) => {
   await page.keyboard.press('Space')
   await expect(gift).toHaveAttribute('aria-expanded', 'false')
   await expect(giftAnswer).toBeHidden()
+  await expect(gift).toBeFocused()
+  // Arrows wrap at the ends of the list.
+  await page.keyboard.press('ArrowDown')
+  await expect(renew).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

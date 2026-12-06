@@ -19,11 +19,14 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
-  return { demo, pageErrors }
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // The Demo's preview surface, without its code panel (a stable CSS Module local name).
+  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
 
-test('grounds renders the same avatars on paper and forest', async ({ page }) => {
+test('grounds shows the same photo, initials, status and group on paper and forest', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
   const paper = demo.locator('section[data-ground="paper"]')
@@ -33,9 +36,10 @@ test('grounds renders the same avatars on paper and forest', async ({ page }) =>
   await expect(paper.getByText('paper', { exact: true })).toBeVisible()
   await expect(forest.getByText('forest', { exact: true })).toBeVisible()
 
-  // Forest is a fixed dark field; paper follows the page and never forces dark.
+  // Forest is a fixed dark field; paper follows the page mode and writes no data-theme.
   await expect(forest).toHaveAttribute('data-theme', 'dark')
-  await expect(paper).not.toHaveAttribute('data-theme', 'dark')
+  await expect(paper).toHaveAttribute('data-scheme', 'page')
+  await expect(paper).not.toHaveAttribute('data-theme')
 
   for (const ground of [paper, forest]) {
     // The single photo avatar and the group's first avatar show the loaded photo.

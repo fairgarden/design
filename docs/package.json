@@ -16,7 +16,9 @@
     "test:e2e:unconfined": "playwright test",
     "test:e2e:codegen": "playwright codegen",
     "test:screenshots": "pnpm test:e2e --grep @screenshot",
-    "test:screenshots:update": "pnpm test:e2e --grep @screenshot --update-snapshots"
+    "test:screenshots:update": "pnpm test:e2e --grep @screenshot --update-snapshots",
+    "test:og": "pnpm test:e2e --grep @og",
+    "test:og:update": "pnpm test:e2e --update-snapshots --grep @og"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

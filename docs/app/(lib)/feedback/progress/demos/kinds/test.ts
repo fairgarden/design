@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,8 +17,12 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
-  return demo
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // Scope assertions to the Demo's preview surface (a CSS Module class, whose local name is
+  // stable across builds), so the code panel never matches.
+  return demo.locator('[class*="__preview"]').first()
 }
 
 test('kinds shows every kind and state with its value in text', async ({ page }) => {
@@ -41,8 +46,15 @@ test('kinds shows every kind and state with its value in text', async ({ page })
   await expect(steps).toHaveAttribute('aria-valuemax', '4')
   await expect(steps).toHaveAttribute('aria-valuetext', '2 of 4')
   await expect(steps).toContainText('2 of 4')
-  await expect(steps.locator('[class*="__cell"]')).toHaveCount(4)
-  await expect(steps.locator('[class*="__cellFilled"]')).toHaveCount(2)
+  // Four empty cells: the first two share the fill, the last two the empty look.
+  const cells = steps.locator('span:empty')
+  await expect(cells).toHaveCount(4)
+  const fills = await cells.evaluateAll((elements) =>
+    elements.map((element) => getComputedStyle(element).backgroundColor),
+  )
+  expect(fills[1]).toBe(fills[0])
+  expect(fills[3]).toBe(fills[2])
+  expect(fills[2]).not.toBe(fills[0])
 
   // Ring: a custom formatted value beside the arc.
   const quiz = demo.getByRole('progressbar', { name: 'Quiz' })
@@ -55,6 +67,7 @@ test('kinds shows every kind and state with its value in text', async ({ page })
   const loading = demo.getByRole('progressbar', { name: 'Loading sightings' })
   await expect(loading).not.toHaveAttribute('aria-valuenow', /.*/)
   await expect(loading).toHaveAttribute('data-indeterminate', '')
+  await expect(loading).not.toHaveAttribute('data-progressing', /.*/)
   await expect(loading).toContainText('Loading…')
 
   // Failed: a danger status, glyph plus words, describing the progressbar.
@@ -62,6 +75,11 @@ test('kinds shows every kind and state with its value in text', async ({ page })
   await expect(photo).toHaveAttribute('aria-valuenow', '40')
   await expect(photo).toContainText('40%')
   await expect(photo).toHaveAccessibleDescription('Upload failed. Retry')
+  await expect(photo).toContainText('Upload failed. Retry')
+  // Only the failed upload is described by a status.
+  for (const name of ['Uploading trail map', 'Membership form', 'Quiz', 'Loading sightings', 'Gallery position']) {
+    await expect(demo.getByRole('progressbar', { name })).toHaveAccessibleDescription('')
+  }
 
   // Rail: the carousel position, "3 of 8".
   const rail = demo.getByRole('progressbar', { name: 'Gallery position' })
@@ -125,4 +143,8 @@ test('kinds advances to complete and resets by pointer and keyboard', async ({ p
   )
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

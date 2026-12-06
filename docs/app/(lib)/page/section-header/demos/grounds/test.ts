@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,22 +20,24 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo, pageErrors }
 }
 
 test('grounds opens a band on tide, paper and night with its parts', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
-  // Three band headers, each an h2.
   // The three bands: tide and paper sections, and the night footer.
   const bands = demo.locator('section[data-ground], footer[data-ground]')
   await expect(bands).toHaveCount(3)
   const headings = bands.getByRole('heading', { level: 2 })
-  await expect(headings).toHaveCount(3)
-  await expect(headings.nth(0)).toHaveText('Rivers coming back')
-  await expect(headings.nth(1)).toHaveText('Visit a preserve near you')
-  await expect(headings.nth(2)).toHaveText('The field notes letter')
+  await expect(headings).toHaveText([
+    'Rivers coming back',
+    'Visit a preserve near you',
+    'The field notes letter',
+  ])
 
   // Tide: a page ground that follows the mode, labelled by its heading's id.
   const tide = demo.getByRole('region', { name: 'Rivers coming back' })
@@ -112,4 +115,8 @@ test('grounds follows its see all links by keyboard and pointer', async ({ page 
   await expect(page).toHaveURL(/#grounds$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('grounds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

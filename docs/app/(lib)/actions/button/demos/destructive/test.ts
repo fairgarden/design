@@ -48,7 +48,9 @@ test('destructive renders the three danger variants on all sixteen grounds', asy
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   for (const { name } of actions) {
     await expect(demo.getByRole('button', { name, exact: true })).toHaveCount(grounds.length)
@@ -94,7 +96,9 @@ test('destructive keeps focus and presses unchanged', async ({ page }) => {
   const demo = page.locator('.demo').first()
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // Tab walks one ground's three buttons in order, then on to the next ground.
   const all = demo.locator('[class*="__preview"]').first().getByRole('button')

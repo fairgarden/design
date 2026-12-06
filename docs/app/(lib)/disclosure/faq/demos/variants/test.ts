@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function open(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -70,7 +73,6 @@ test('variants shows the ruled FAQ with header and contact, and the barred FAQ',
 })
 
 test('variants navigates and toggles questions by keyboard and pointer', async ({ page }) => {
-  test.fixme(true, 'Known bug: ArrowDown/ArrowUp on an accordion trigger does not move focus to the adjacent trigger.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -83,13 +85,20 @@ test('variants navigates and toggles questions by keyboard and pointer', async (
   await expect(q(ruledQuestions[3])).toBeFocused()
   await page.keyboard.press('Home')
   await expect(q(ruledQuestions[0])).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await expect(q(ruledQuestions[3])).toBeFocused()
+  // Each list is its own group: arrows wrap within it instead of entering the barred list.
+  await page.keyboard.press('ArrowDown')
+  await expect(q(ruledQuestions[0])).toBeFocused()
   await page.keyboard.press('ArrowDown')
   await expect(q(ruledQuestions[1])).toBeFocused()
 
   // Enter opens the fee answer while the dog answer stays open.
   await page.keyboard.press('Enter')
   await expect(q(ruledQuestions[1])).toHaveAttribute('aria-expanded', 'true')
-  await expect(demo.getByText('Every FairGarden preserve is free')).toBeVisible()
+  await expect(demo.getByRole('region', { name: ruledQuestions[1] })).toContainText(
+    'Every FairGarden preserve is free',
+  )
   await expect(q(ruledQuestions[0])).toHaveAttribute('aria-expanded', 'true')
   await page.keyboard.press('Space')
   await expect(q(ruledQuestions[1])).toHaveAttribute('aria-expanded', 'false')
@@ -105,4 +114,8 @@ test('variants navigates and toggles questions by keyboard and pointer', async (
   await expect(q(barredQuestions[2])).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

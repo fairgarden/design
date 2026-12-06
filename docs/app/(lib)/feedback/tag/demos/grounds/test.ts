@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface (a CSS Module class, whose local name is stable across builds),
   // so the code panel's source text never matches the rendered tags.
   return demo.locator('[class*="__preview"]').first()
@@ -87,18 +89,21 @@ test('grounds linked tags are reachable by keyboard and pointer', async ({ page 
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
-  const links = demo.getByRole('link', { name: 'Clean water', exact: true })
-  await expect(links).toHaveCount(2)
+  await expect(demo.getByRole('link', { name: 'Clean water', exact: true })).toHaveCount(2)
+  const onPaper = demo.locator('section[data-ground="paper"]').getByRole('link', { name: 'Clean water', exact: true })
+  const onForest = demo.locator('section[data-ground="forest"]').getByRole('link', { name: 'Clean water', exact: true })
 
-  await links.nth(0).focus()
-  await expect(links.nth(0)).toBeFocused()
+  // The plain tags between them are not in the tab order, so Tab goes link to link.
+  await onPaper.focus()
+  await expect(onPaper).toBeFocused()
   await page.keyboard.press('Tab')
-  await expect(links.nth(1)).toBeFocused()
+  await expect(onForest).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#water$/)
 
   const reloaded = await openDemo(page)
-  await reloaded.getByRole('link', { name: 'Clean water', exact: true }).first().click()
+  await expect(page).not.toHaveURL(/#water$/)
+  await reloaded.locator('section[data-ground="paper"]').getByRole('link', { name: 'Clean water', exact: true }).click()
   await expect(page).toHaveURL(/#water$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

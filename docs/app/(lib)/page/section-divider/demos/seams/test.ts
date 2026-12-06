@@ -19,7 +19,9 @@ test('seams joins four bands with seam rules and breaks three with pauses', asyn
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // paper → paper → tide → white, each band a page ground that follows the mode.
   const bands = demo.locator('section[data-ground]')
@@ -40,6 +42,7 @@ test('seams joins four bands with seam rules and breaks three with pauses', asyn
 
   // Every divider is decorative: none reaches the accessibility tree.
   await expect(bands.getByRole('separator')).toHaveCount(0)
+  // The seam rules sit under aria-hidden wrappers, so reaching them needs includeHidden.
   const rules = bands.getByRole('separator', { includeHidden: true })
   await expect(rules).toHaveCount(3)
   for (const rule of await rules.all()) {

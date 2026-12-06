@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
 
@@ -61,6 +64,7 @@ test('states shows rest, optional, invalid and disabled fields', async ({ page }
   const errorPart = demo.locator('[class*="secondaryRed"]', { hasText: 'Postcode is too short' })
   await expect(errorPart).toHaveCount(1)
   await expect(errorPart.locator('svg[aria-hidden="true"]')).toHaveCount(1)
+  // The field root and the control's wrapper both carry the state, so either match proves it.
   await expect(demo.locator('[data-invalid]', { has: page.getByRole('textbox', { name: 'Postcode', exact: true }) }).first()).toBeVisible()
 
   // Disabled: the value stays readable but can't be edited; the field is marked disabled.
@@ -102,9 +106,14 @@ test('states focuses by label and tabs past the disabled field', async ({ page }
   // The disabled field is skipped, and clicking its label doesn't focus it.
   await page.keyboard.press('Tab')
   await expect(member).not.toBeFocused()
+  // Forced, since Playwright refuses to click a disabled control's label.
   await demo.getByText('Member Number', { exact: true }).click({ force: true })
   await expect(member).not.toBeFocused()
   await expect(member).toHaveValue('FG-2041')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

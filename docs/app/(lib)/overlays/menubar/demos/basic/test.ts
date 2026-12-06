@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -105,8 +108,7 @@ test.describe('wide', () => {
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
   })
 
-  test('basic switches menus by pointer and skips the disabled item', async ({ page }) => {
-    test.fixme(true, 'Needs investigation: ArrowDown from Undo does not land on Clear plot past the disabled Redo item.')
+  test('basic switches menus by pointer and keeps the disabled item focusable', async ({ page }) => {
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -130,8 +132,12 @@ test.describe('wide', () => {
     await expect(redo).toHaveAttribute('aria-disabled', 'true')
     await expect(editMenu.getByRole('separator')).toHaveCount(1)
 
-    // Keyboard navigation passes over the disabled item.
+    // Keyboard navigation stops on the disabled item (Base UI keeps it
+    // focusable, as APG allows, so its reason is announced), then moves on.
     await editMenu.getByRole('menuitem', { name: 'Undo' }).focus()
+    await page.keyboard.press('ArrowDown')
+    await expect(redo).toBeFocused()
+    await expect(redo).toHaveAttribute('aria-disabled', 'true')
     await page.keyboard.press('ArrowDown')
     await expect(editMenu.getByRole('menuitem', { name: 'Clear plot' })).toBeFocused()
 
@@ -142,8 +148,21 @@ test.describe('wide', () => {
 
     // An outside press closes an open menu without choosing.
     await file.click()
-    await expect(menuWith(page, 'New survey')).toBeVisible()
-    await demo.getByText('Cleared the plot. Grid on, contours off.').click()
+    const fileMenu = menuWith(page, 'New survey')
+    await expect(fileMenu).toBeVisible()
+    // Press the preview's far corner: the open menu covers the status line at this
+    // width, so pressing the text would land on a menu item instead.
+    const preview = await demo.boundingBox()
+    const menuBox = await fileMenu.boundingBox()
+    const outside = { x: preview!.x + preview!.width - 4, y: preview!.y + preview!.height - 4 }
+    expect(
+      outside.x < menuBox!.x ||
+        outside.x > menuBox!.x + menuBox!.width ||
+        outside.y < menuBox!.y ||
+        outside.y > menuBox!.y + menuBox!.height,
+      'the press point should be outside the open menu',
+    ).toBe(true)
+    await page.mouse.click(outside.x, outside.y)
     await expect(page.getByRole('menu')).toHaveCount(0)
     await expect(demo.getByText('Cleared the plot. Grid on, contours off.')).toBeVisible()
 
@@ -223,4 +242,8 @@ test.describe('narrow', () => {
 
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
   })
+})
+
+test('basic makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

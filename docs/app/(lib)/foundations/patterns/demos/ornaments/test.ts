@@ -17,7 +17,9 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a CSS Module class, whose local name is
   // stable across builds).
   return demo.locator('[class*="__preview"]').first()
@@ -31,9 +33,12 @@ test('ornaments shows the trails, the four marker sets and the blob mount', asyn
 
   // Every ornament is decorative: nothing in the demo is exposed as an image.
   await expect(preview.getByRole('img')).toHaveCount(0)
+  // Trails (2), trail markers (3), timeline markers (4) and the blob's discs (1), none of
+  // them left exposed or focusable.
   const svgs = preview.locator('svg')
-  const hiddenSvgs = preview.locator('svg[aria-hidden="true"][focusable="false"]')
-  await expect(hiddenSvgs).toHaveCount(await svgs.count())
+  await expect(svgs).toHaveCount(10)
+  await expect(preview.locator('svg:not([aria-hidden="true"])')).toHaveCount(0)
+  await expect(preview.locator('svg:not([focusable="false"])')).toHaveCount(0)
 
   // The trail: a short tail on its own, and an entry that runs level into its label.
   const label = preview.getByText('Get outside', { exact: true })
@@ -71,9 +76,6 @@ test('ornaments shows the trails, the four marker sets and the blob mount', asyn
   await expect(blob).toHaveCount(1)
   await expect(blob.getByText('40', { exact: true })).toBeVisible()
   await expect(blob.locator('svg[aria-hidden="true"]')).toHaveCount(1)
-
-  // Trails (2), trail markers (3), timeline markers (4) and the blob's discs (1).
-  await expect(svgs).toHaveCount(10)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

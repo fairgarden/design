@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -9,6 +9,17 @@ const route = path
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
 
+// A custom property as computed on the element: scale props point `--primary*` / `--secondary*`
+// at a Radix scale, and descendants inherit it.
+const cssVar = (locator: Locator, name: string) =>
+  locator.evaluate((el, prop) => getComputedStyle(el).getPropertyValue(prop).trim(), name)
+
+async function expectScale(locator: Locator, role: 'primary' | 'secondary', scale: string) {
+  const expected = await cssVar(locator, `--${scale}9`)
+  expect(expected, `--${scale}9 should be defined`).not.toBe('')
+  expect(await cssVar(locator, `--${role}9`), `${role} should be the ${scale} scale`).toBe(expected)
+}
+
 async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
@@ -16,7 +27,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -35,11 +48,16 @@ test('color sets each switch scale and keeps the on and off states', async ({ pa
   await expect(indigo).toHaveAttribute('aria-checked', 'true')
   await expect(plum).toHaveAttribute('aria-checked', 'false')
 
-  // The scale props land on the row (the switch's label); the state word follows the value.
+  // Unset, the switch inherits the scope's scales; each prop points its own role at a scale.
+  expect(await cssVar(scope, '--primary9')).toBe(await cssVar(demo, '--primary9'))
+  expect(await cssVar(scope, '--secondary9')).toBe(await cssVar(demo, '--secondary9'))
+  await expectScale(indigo, 'secondary', 'indigo')
+  expect(await cssVar(indigo, '--primary9')).toBe(await cssVar(demo, '--primary9'))
+  await expectScale(plum, 'primary', 'plum')
+  expect(await cssVar(plum, '--secondary9')).toBe(await cssVar(demo, '--secondary9'))
+
+  // The state word sits in the row (the switch's label) and follows the value.
   const row = (control: typeof scope) => control.locator('xpath=..')
-  await expect(row(scope)).not.toHaveClass(/primary[A-Z]|secondary[A-Z]/)
-  await expect(row(indigo)).toHaveClass(/secondaryIndigo/)
-  await expect(row(plum)).toHaveClass(/primaryPlum/)
   await expect(row(scope).getByText('On', { exact: true })).toBeVisible()
   await expect(row(indigo).getByText('On', { exact: true })).toBeVisible()
   await expect(row(plum).getByText('Off', { exact: true })).toBeVisible()

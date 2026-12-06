@@ -62,7 +62,7 @@ export function ToolbarKinds() {
             <MenuPopup align="end">
               <MenuRadioGroup value={sort} onValueChange={(value: Sort) => setSort(value)}>
                 {(Object.keys(sorts) as Sort[]).map((value) => (
-                  <MenuRadioItem key={value} value={value}>
+                  <MenuRadioItem key={value} value={value} closeOnClick>
                     {sorts[value]}
                   </MenuRadioItem>
                 ))}

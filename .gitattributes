@@ -1,0 +1,2 @@
+# Screenshot baselines (Playwright `test.ts-snapshots/`, the OpenGraph images among them) live in Git LFS.
+docs/app/**/test.ts-snapshots/*.png filter=lfs diff=lfs merge=lfs -text

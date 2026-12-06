@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -11,12 +12,11 @@ const route = path
 
 async function openDemo(page: Page) {
   await page.goto(route)
-  const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
-  await expect(
-    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  // The preview remounts, losing its state, when the loaded demo replaces the loading fallback
+  // (a single file shows no tabs to wait on). The loaded demo's base carries the `demo` class
+  // inside the wrapper, so wait for it and scope every query to it before interacting.
+  const demo = page.locator('.demo .demo').first()
+  await expect(demo).toBeVisible({ timeout: 30000 })
   return demo
 }
 
@@ -132,7 +132,6 @@ test('drawing zooms in steps from the toolbar and the keyboard, and resets', asy
 })
 
 test('drawing pans by arrow keys and by dragging', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: arrow-key panning leaves marker positions unchanged; unclear if the test or the pan model is wrong.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -236,4 +235,8 @@ test('drawing links markers and index entries both ways', async ({ page }) => {
   await expect(frame.locator('[aria-pressed="true"]')).toHaveCount(1)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('drawing makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

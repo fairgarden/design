@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -60,19 +62,24 @@ test('fields keeps each field its mode in both page modes', async ({ page }) => 
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
-  const themes = async () =>
-    demo.locator('section[data-ground]').evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('data-theme')),
-    )
+  const read = async () => ({
+    page: await page.evaluate(() => getComputedStyle(document.body).color),
+    fields: await demo.locator('section[data-ground]').evaluateAll((nodes) =>
+      nodes.map((node) => [node.getAttribute('data-theme'), getComputedStyle(node).backgroundColor]),
+    ),
+  })
 
   await page.emulateMedia({ colorScheme: 'light' })
   const demo = await openDemo(page)
-  const light = await themes()
+  const light = await read()
   await page.emulateMedia({ colorScheme: 'dark' })
-  const dark = await themes()
+  const dark = await read()
 
-  expect(light).toEqual(fields.map((field) => field.theme))
-  expect(dark).toEqual(light)
+  // The page ink follows the mode, so the comparison below is not vacuous.
+  expect(dark.page).not.toBe(light.page)
+  expect(light.fields.map(([theme]) => theme)).toEqual(fields.map((field) => field.theme))
+  // A fixed-mode field keeps both its data-theme and its paint when the page mode flips.
+  expect(dark.fields).toEqual(light.fields)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

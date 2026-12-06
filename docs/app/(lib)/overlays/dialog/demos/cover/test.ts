@@ -17,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -25,7 +27,6 @@ async function openDemo(page: Page) {
 test.use({ viewport: { width: 1280, height: 480 } })
 
 test('cover opens a titled dialog over an opaque forest cover', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the forest cover measures 1265 px wide in a 1280 px viewport, a scrollbar gutter short of filling it.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -57,8 +58,8 @@ test('cover opens a titled dialog over an opaque forest cover', async ({ page })
   await expect(cover).toHaveAttribute('data-theme', 'dark')
   const box = await cover.boundingBox()
   expect(box).not.toBeNull()
-  // The viewport less any classic scrollbar gutter.
-  const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth)
+  // The whole viewport, any stable scrollbar gutter included: no strip of page shows beside it.
+  const viewportWidth = await page.evaluate(() => window.innerWidth)
   expect(box!.width).toBeGreaterThanOrEqual(viewportWidth - 1)
   expect(box!.height).toBeGreaterThanOrEqual(480 - 1)
 

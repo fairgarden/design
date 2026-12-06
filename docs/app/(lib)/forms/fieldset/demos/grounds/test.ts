@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
   return demo
@@ -27,6 +29,7 @@ test('grounds sets open and framed fieldsets on the paper face and the forest fi
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
+  // `.first()` takes the outermost match: elements inside a ground can repeat `data-ground`.
   const paper = demo.locator('[data-ground="paper"]').filter({ has: page.getByText('paper', { exact: true }) }).first()
   const forest = demo.locator('[data-ground="forest"]').filter({ has: page.getByText('forest', { exact: true }) }).first()
 

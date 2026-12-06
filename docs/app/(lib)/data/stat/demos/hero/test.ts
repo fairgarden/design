@@ -21,7 +21,9 @@ test('hero sets one numeral on the mount with its caption, and one inline in tex
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // The hero is a figure: the numeral on the mount, then the caption with label and qualifier.
   const hero = demo.getByRole('figure')

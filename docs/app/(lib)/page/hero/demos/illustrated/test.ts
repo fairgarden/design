@@ -19,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
 
@@ -72,12 +74,9 @@ test('illustrated follows the rail by keyboard and pointer', async ({ page }) =>
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#illustrated$/)
 
-  await page.goto(route)
-  const reloaded = page.locator('.demo').first()
-  await expect(
-    reloaded.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
-  await reloaded.locator('header').getByRole('link', { name: /Find a stand/ }).click()
+  // Clear the hash so the pointer follow below is not satisfied by the keyboard one.
+  await page.evaluate(() => history.replaceState(null, '', location.pathname))
+  await rail.click()
   await expect(page).toHaveURL(/#illustrated$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

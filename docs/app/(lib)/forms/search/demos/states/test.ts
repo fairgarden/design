@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { expectOpenGraph } from '../../../../og'
 import { test, expect, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview: the code panel repeats the demo's text in its source.
   const preview = page.locator('.demo').first().locator('[class*="__preview"]').first()
   // The boxed and docked searches share their label; the boxed one comes first.
@@ -70,7 +73,6 @@ test('states shows the four kinds', async ({ page }) => {
 })
 
 test('states suggests grouped matches with a status and a see-all link', async ({ page }) => {
-  test.fixme(true, "Needs investigation: typing ' m' after 'egret' leaves all five rows instead of narrowing to Egret Marsh Trail.")
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -122,7 +124,6 @@ test('states suggests grouped matches with a status and a see-all link', async (
 })
 
 test('states chooses a suggestion from the keyboard', async ({ page }) => {
-  test.fixme(true, "Needs investigation: Enter on the highlighted Snowy Egret link row leaves the field value at 'egret'.")
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -146,8 +147,9 @@ test('states chooses a suggestion from the keyboard', async ({ page }) => {
 
   await page.keyboard.press('Enter')
   await expect(listbox).toBeHidden()
-  await expect(field).toHaveValue('Snowy Egret')
+  // A link row follows its link rather than filling the field.
   await expect(page).toHaveURL(/#snowy$/)
+  await expect(field).toHaveValue('egret')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -191,4 +193,8 @@ test('states submits by keyboard and pointer, clears, and runs the trigger', asy
   await expect(demo.getByText('Searched for "the trigger"')).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -96,7 +98,6 @@ test('index-panel opens on the current category and switches categories from the
 })
 
 test('index-panel switches panels and categories by pointer and closes on an outside press', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: clicking Get Involved after hovering Garden Guide leaves it collapsed.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -128,8 +129,9 @@ test('index-panel switches panels and categories by pointer and closes on an out
   await expect(page.getByRole('link', { name: 'Butternut squash' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Cooler blocks report' })).toHaveCount(0)
 
-  // A plain content is a dropdown list of links.
-  await involved.click()
+  // A plain content is a dropdown list of links. While a panel is open, hovering switches to it;
+  // a click on a trigger already open by hover would toggle it closed (Base UI).
+  await involved.hover()
   await expect(involved).toHaveAttribute('aria-expanded', 'true')
   await expect(guide).toHaveAttribute('aria-expanded', 'false')
   for (const name of ['Volunteer', 'Find a garden', 'Advocate']) {

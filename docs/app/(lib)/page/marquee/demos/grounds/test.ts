@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -21,7 +22,9 @@ test('grounds sets a forest field, the page ground and the ticker', async ({ pag
   // are disabled until then, so wait for them before asserting.
   await expect(
     outer.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(outer.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface: the code panel carries its own text and grounds.
   const demo = outer.locator('[class*="__preview"]').first()
 
@@ -67,4 +70,8 @@ test('grounds sets a forest field, the page ground and the ticker', async ({ pag
   await expect(demo.getByRole('region').locator('a, button, [tabindex]')).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('grounds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

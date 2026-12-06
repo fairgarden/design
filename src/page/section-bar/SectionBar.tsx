@@ -400,7 +400,10 @@ export function SectionBar(props: SectionBarProps) {
 
   /** A followed section link moves focus to the section's heading. */
   const followSection = (href: string) => {
-    focusTargetFor(href)?.focus({ preventScroll: true })
+    const element = focusTargetFor(href)
+    // After the click's own fragment navigation, which targets the (unfocusable)
+    // section and would otherwise reset focus to the body.
+    if (element) requestAnimationFrame(() => element.focus({ preventScroll: true }))
   }
 
   const hasStair = items.length > 0

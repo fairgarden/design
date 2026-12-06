@@ -16,10 +16,11 @@ async function open(page: Page) {
   // The preview remounts, losing its state, when the demo's code content replaces the loading
   // fallback. The code's tabs are disabled until then, so wait for them before interacting.
   const files = demo.getByRole('tablist', { name: 'Files' })
-  await expect(files).toBeVisible({ timeout: 15000 })
+  await expect(files).toBeVisible({ timeout: 30000 })
   await expect(files.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]')).toHaveCount(0, {
-    timeout: 15000,
+    timeout: 30000,
   })
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 

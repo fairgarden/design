@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting or interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -73,7 +76,10 @@ test('kinds renders five sections labelled by their headlines with their actions
   // Only the default sunburst kind has a kicker; its trail is decorative.
   const sunburst = demo.getByRole('region', { name: 'Find a garden near you' })
   await expect(sunburst.getByText('Keep exploring', { exact: true })).toBeVisible()
-  await expect(demo.getByText('Keep exploring', { exact: true })).toHaveCount(1)
+  // Scoped to the preview: the code panel carries the kicker's string too.
+  await expect(
+    demo.locator('[class*="__preview"]').first().getByText('Keep exploring', { exact: true }),
+  ).toHaveCount(1)
 
   // Support lines on the mission and deep kinds.
   await expect(
@@ -161,4 +167,8 @@ test('kinds reaches every action in order by keyboard and activates by pointer',
   await expect(page).toHaveURL('https://example.org/trees')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

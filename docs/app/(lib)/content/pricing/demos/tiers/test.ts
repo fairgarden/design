@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function open(page: import('@playwright/test').Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -33,24 +36,25 @@ test('tiers shows three plans with the recommended one first and chosen', async 
 
   const tiers = group.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3 }) })
   await expect(tiers).toHaveCount(3)
+  const tier = (name: string) => tiers.filter({ has: page.getByRole('heading', { level: 3, name }) })
 
   // Only the recommended tier carries the badge.
   await expect(demo.getByText('Recommended', { exact: true })).toHaveCount(1)
-  await expect(tiers.nth(0).getByText('Recommended', { exact: true })).toBeVisible()
+  await expect(tier('Steward').getByText('Recommended', { exact: true })).toBeVisible()
 
   // Each price is a `data` element with its machine-readable value and a period.
-  for (const [index, amount] of ['120', '45', '500'].entries()) {
-    const price = tiers.nth(index).locator(`data[value="${amount}"]`)
+  for (const [name, amount] of [['Steward', '120'], ['Member', '45'], ['Patron', '500']]) {
+    const price = tier(name).locator(`data[value="${amount}"]`)
     await expect(price).toHaveText(new RegExp(`^\\$${amount}\\s+/ year$`))
   }
 
   // Features are lists.
-  await expect(tiers.nth(0).getByRole('listitem')).toHaveText([
+  await expect(tier('Steward').getByRole('listitem')).toHaveText([
     'Everything in Member',
     'Two guided walks',
     'Crew-day priority',
   ])
-  await expect(tiers.nth(1).getByRole('listitem')).toHaveText(['Free parking', 'Quarterly newsletter'])
+  await expect(tier('Member').getByRole('listitem')).toHaveText(['Free parking', 'Quarterly newsletter'])
 
   // The default choice, and the sold-out plan disabled and saying so.
   const steward = group.getByRole('radio', { name: 'Choose Steward' })
@@ -60,8 +64,8 @@ test('tiers shows three plans with the recommended one first and chosen', async 
   await expect(steward).toBeChecked()
   await expect(member).not.toBeChecked()
   await expect(patron).toBeDisabled()
-  await expect(tiers.nth(2).getByText('Unavailable', { exact: true })).toBeVisible()
-  await expect(tiers.nth(2).getByText('Sold out for this season.')).toBeVisible()
+  await expect(tier('Patron').getByText('Unavailable', { exact: true })).toBeVisible()
+  await expect(tier('Patron').getByText('Sold out for this season.')).toBeVisible()
 
   await expect(
     demo.getByText('Prices as of 1 Sep 2026 (hemlockravine.org/join)', { exact: true }),
@@ -97,7 +101,15 @@ test('tiers chooses a plan by keyboard and pointer, never the unavailable one', 
   await expect(member).toBeChecked()
   await expect(steward).not.toBeChecked()
 
-  // The disabled plan cannot be chosen.
+  // The disabled plan cannot be chosen. Keyboard: arrowing past Member skips Patron.
+  await member.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(patron).not.toBeChecked()
+  await expect(patron).not.toBeFocused()
+  await member.click()
+  await expect(member).toBeChecked()
+  // Pointer: `force` because Playwright refuses to click a disabled control; the point is that
+  // a press on it does nothing.
   await group.getByText('Choose Patron', { exact: true }).click({ force: true })
   await expect(patron).not.toBeChecked()
   await expect(member).toBeChecked()
@@ -123,6 +135,7 @@ test('tiers matrix is a named, focusable table of seedling prices', async ({ pag
 
   const row = (name: string) => table.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
   await expect(row('Pawpaw').getByRole('cell')).toHaveCount(2)
+  // Cells follow the column headers: index 0 is Retail, 1 is Wholesale.
   await expect(row('Pawpaw').getByRole('cell').nth(0)).toContainText('$18')
   await expect(row('Pawpaw').getByRole('cell').nth(1)).toContainText('$11')
   await expect(row('Serviceberry').getByRole('cell').nth(0)).toContainText('$14')
@@ -132,4 +145,8 @@ test('tiers matrix is a named, focusable table of seedling prices', async ({ pag
   await expect(table.locator('tfoot').getByRole('rowheader')).toHaveText('Minimum order')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('tiers makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

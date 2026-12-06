@@ -187,10 +187,46 @@ test.describe('the drawer on a phone', () => {
     await expect(current).toHaveText('Table')
     await expect(current).toBeFocused()
 
+    // Focus is trapped: tabbing backwards past the first control stays in the sheet.
+    for (let step = 0; step < 4; step++) await page.keyboard.press('Shift+Tab')
+    expect(await drawer.evaluate((sheet) => sheet.contains(document.activeElement))).toBe(true)
+
     await page.keyboard.press('Escape')
     await expect(drawer).toBeHidden()
     await expect(menu).toBeFocused()
   })
+
+  test('closes when the window widens past the threshold and focuses the sidebar', async ({ page }) => {
+    await page.goto('/data/table')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    const drawer = page.getByRole('dialog', { name: 'Menu' })
+    await expect(drawer).toBeVisible()
+
+    // Past --fgd-nav-inline-n-above (1024px), where the sidebar column appears.
+    await page.setViewportSize({ width: 1280, height: 844 })
+    await expect(drawer).toBeHidden()
+    const current = page.getByRole('navigation', { name: 'Documentation' }).locator('[aria-current="page"]')
+    await expect(current).toBeVisible()
+    await expect(current).toBeFocused()
+  })
+})
+
+test('the skip link is the first stop and lands on the main content', async ({ page }) => {
+  await page.goto('/forms/select')
+  await expect(page.getByRole('button', { name: 'Search' })).toBeEnabled()
+
+  // The layout renders the page's one skip link; the Navigation Bar renders none.
+  const skip = page.getByRole('link', { name: 'Skip to main content' })
+  await expect(skip).toHaveCount(1)
+  await page.keyboard.press('Tab')
+  await expect(skip).toBeFocused()
+  await expect(skip).toBeInViewport()
+
+  const target = await skip.getAttribute('href')
+  expect(target).toMatch(/^#.+/)
+  await expect(page.getByRole('main')).toHaveAttribute('id', target!.slice(1))
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(new RegExp(`${target}$`))
 })
 
 test.describe('search', () => {
@@ -230,15 +266,28 @@ test.describe('search', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('closes with Escape after opening with the shortcut', async ({ page }) => {
+  test('moves through the results by arrow key and closes on an outside press', async ({ page }) => {
     await page.goto('/forms/select')
     await page.waitForLoadState('networkidle')
 
     await page.keyboard.press('ControlOrMeta+k')
     const dialog = page.getByRole('dialog', { name: 'Search' })
     await expect(dialog).toBeVisible()
+    await page.keyboard.type('dialog')
 
-    await page.keyboard.press('Escape')
+    const options = dialog.getByRole('option')
+    await expect(options.nth(1)).toBeVisible()
+    // The first result is highlighted as the query lands; ArrowDown moves to the second.
+    await expect(options.first()).toHaveAttribute('data-highlighted', /.*/)
+    await page.keyboard.press('ArrowDown')
+    await expect(options.nth(1)).toHaveAttribute('data-highlighted', /.*/)
+    await expect(options.first()).not.toHaveAttribute('data-highlighted', /.*/)
+    // Typing still goes to the input while the list is navigated.
+    await expect(dialog.getByRole('combobox', { name: 'Search' })).toBeFocused()
+
+    // Well outside the centred popup.
+    await page.mouse.click(5, 5)
     await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL('/forms/select')
   })
 })

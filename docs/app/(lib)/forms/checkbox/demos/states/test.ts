@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel repeats the demo's text.
   return demo.locator('[class*="__preview"]').first()
 }
@@ -53,7 +55,8 @@ test('states shows rest, checked, disabled and read-only boxes', async ({ page }
   await demo.getByText('Trail Reports', { exact: true }).click()
   await expect(reports).toBeChecked()
 
-  // Disabled and read-only boxes keep their state.
+  // Disabled and read-only boxes keep their state. The disabled rows are clicked with `force`,
+  // since Playwright refuses to click a disabled control; the assertion is that nothing changes.
   await demo.getByText('Printed Catalog', { exact: true }).click({ force: true })
   await expect(catalog).not.toBeChecked()
   await demo.getByText('Member Newsletter', { exact: true }).click({ force: true })

@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,17 +20,19 @@ test('kinds renders a photo, a technical figure and a plate, each with its capti
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // Three figures, each a `figure` with its `figcaption` after the media.
   const figures = demo.getByRole('figure')
   await expect(figures).toHaveCount(3)
-  for (let i = 0; i < 3; i++) {
-    await expect(figures.nth(i).locator('figcaption')).toHaveCount(1)
-  }
+  for (const figure of await figures.all()) await expect(figure.locator('figcaption')).toHaveCount(1)
 
   // Photo (default kind): the media, an unnumbered caption and the credit in the same run.
-  const photo = figures.nth(0)
+  const photo = figures.filter({ hasText: 'The reed line' })
+  // The figcaption names the figure.
+  await expect(photo).toHaveAccessibleName(/^The reed line marks the high-water mark/)
   await expect(photo.getByRole('img', { name: 'A marsh at dusk' })).toBeVisible()
   const photoCaption = photo.locator('figcaption')
   await expect(photoCaption).toHaveText(
@@ -42,7 +45,8 @@ test('kinds renders a photo, a technical figure and a plate, each with its capti
   expect(photoCaptionBox!.y).toBeGreaterThanOrEqual(photoMedia!.y + photoMedia!.height - 1)
 
   // Technical figure: the short label "Fig. 3", then the caption text.
-  const technical = figures.nth(1)
+  const technical = figures.filter({ hasText: 'Fig. 3' })
+  await expect(technical).toHaveAccessibleName(/Leaf of the swamp white oak/)
   await expect(technical.getByRole('img', { name: 'Leaf outline, 18 cm long' })).toBeVisible()
   await expect(technical.locator('figcaption')).toHaveText(
     'Fig. 3 Leaf of the swamp white oak, lobes shallow and rounded.',
@@ -50,7 +54,8 @@ test('kinds renders a photo, a technical figure and a plate, each with its capti
   await expect(technical.getByText('Fig. 3', { exact: true })).toBeVisible()
 
   // Plate: catalog numbering with the detail mark, on a nested `white` face ground.
-  const plate = figures.nth(2)
+  const plate = figures.filter({ hasText: 'Figure 001' })
+  await expect(plate).toHaveAccessibleName(/Specimen from the north meadow collection/)
   await expect(plate.getByRole('img', { name: 'Leaf outline, 18 cm long' })).toBeVisible()
   await expect(plate.locator('figcaption')).toHaveText(
     'Figure 001 (DETAIL) Specimen from the north meadow collection.',
@@ -64,4 +69,8 @@ test('kinds renders a photo, a technical figure and a plate, each with its capti
   await expect(technical.locator('[data-ground]')).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

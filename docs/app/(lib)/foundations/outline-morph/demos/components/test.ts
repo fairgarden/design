@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { expectOpenGraph } from '../../../../og'
 import { test, expect, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -48,7 +49,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -64,6 +67,11 @@ test('components grows the menu out of its trigger by default', async ({ page })
   const samples = await opening
   expect(samples, 'the menu should have opened').toHaveLength(10)
   expect(samples.some((sample) => sample.running > 0)).toBe(true)
+
+  // Closing morphs back into the trigger, which gets focus again.
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('menu')).toHaveCount(0)
+  await expect(demo.getByRole('button', { name: 'Export' })).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -100,4 +108,8 @@ test.describe('with reduced motion', () => {
     expect(samples, 'the popover should have opened').toHaveLength(10)
     expect(samples.filter((sample) => sample.running > 0 || sample.opacity !== '1')).toEqual([])
   })
+})
+
+test('components makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

@@ -19,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, the container the rendered demo sits in, without its code
   // (a CSS Module class, whose local name is stable across builds).
   const preview = demo.locator('[class*="__preview"]').first()
@@ -50,8 +52,10 @@ test('awning draws its stripes on a paper band and on the clay field', async ({ 
   await expect(grounds).toHaveCount(2)
 
   // The paper band follows the page mode; the clay field is always light.
-  const paper = grounds.nth(0)
-  const clay = grounds.nth(1)
+  const paper = grounds.and(preview.locator('[data-ground="paper"]'))
+  const clay = grounds.and(preview.locator('[data-ground="clay"]'))
+  await expect(paper).toHaveCount(1)
+  await expect(clay).toHaveCount(1)
   await expect(paper).toHaveAttribute('data-ground', 'paper')
   await expect(paper).toHaveAttribute('data-scheme', 'page')
   await expect(paper).not.toHaveAttribute('data-theme')

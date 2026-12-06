@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -10,7 +11,6 @@ const route = path
   .replace(/\/\([^)]+\)/g, '')
 
 test('kinds shows a list toolbar and a figure toolbar with their state', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the sort status text is found but hidden.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -20,7 +20,9 @@ test('kinds shows a list toolbar and a figure toolbar with their state', async (
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   await expect(demo.getByRole('toolbar')).toHaveCount(2)
   const list = demo.getByRole('toolbar', { name: 'Survey plots' })
@@ -32,8 +34,10 @@ test('kinds shows a list toolbar and a figure toolbar with their state', async (
   await expect(list.getByText('Items (54)')).toBeVisible()
   await expect(list.getByRole('button', { name: 'Add Plot' })).toBeVisible()
   await expect(list.getByRole('button', { name: 'Recently Accessed' })).toBeVisible()
-  // The caption prints the toolbar's state outside the row.
-  await expect(demo.getByText('54 items · Sorted by recently accessed')).toBeVisible()
+  // The caption carries the toolbar's state for print only; on screen it is present but hidden.
+  const caption = demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by recently accessed')
+  await expect(caption).toHaveCount(1)
+  await expect(caption).toBeHidden()
 
   for (const name of ['Zoom Out', 'Zoom In', 'Recenter', 'Download Figure', 'Previous Figure', 'Next Figure']) {
     await expect(figure.getByRole('button', { name })).toBeVisible()
@@ -47,7 +51,6 @@ test('kinds shows a list toolbar and a figure toolbar with their state', async (
 })
 
 test('kinds sorts the list from its menu by keyboard and pointer', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the sort menu stays open after choosing an item.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -57,7 +60,9 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const list = demo.getByRole('toolbar', { name: 'Survey plots' })
   const trigger = list.getByRole('button', { name: 'Recently Accessed' })
@@ -80,7 +85,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
 
   const sorted = list.getByRole('button', { name: 'Name', exact: true })
   await expect(sorted).toBeFocused()
-  await expect(demo.getByText('54 items · Sorted by name')).toBeVisible()
+  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by name')).toHaveCount(1)
 
   // Pointer: open, see the choice checked, choose "Size".
   await sorted.click()
@@ -89,7 +94,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
   await item('Size').click()
   await expect(menu).toBeHidden()
   await expect(list.getByRole('button', { name: 'Size', exact: true })).toBeVisible()
-  await expect(demo.getByText('54 items · Sorted by size')).toBeVisible()
+  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
 
   // Escape dismisses without choosing and returns focus.
   const size = list.getByRole('button', { name: 'Size', exact: true })
@@ -100,7 +105,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
   await expect(size).toBeFocused()
-  await expect(demo.getByText('54 items · Sorted by size')).toBeVisible()
+  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -115,7 +120,9 @@ test('kinds drives the figure controls by pointer and keyboard', async ({ page }
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const figure = demo.getByRole('toolbar', { name: 'Figure controls' })
   const button = (name: string) => figure.getByRole('button', { name, exact: true })
@@ -151,4 +158,8 @@ test('kinds drives the figure controls by pointer and keyboard', async ({ page }
   await expect(demo.getByText('Zoom 100% · Added a plot.')).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

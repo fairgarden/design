@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,14 +17,15 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
   const demo = demoRoot.locator('[class*="__preview"]').first()
   return demo
 }
 
 test('variants shows open, framed and ledger groups and a disabled group', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the Print Order ledger renders 5 aria-hidden svgs, not the 3 the test expects.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -52,13 +54,16 @@ test('variants shows open, framed and ledger groups and a disabled group', async
   await expect(water.getByText('h', { exact: true })).toBeVisible()
 
   // Ledger: the dotted frame and one leader per row, all decorative.
-  await expect(order.locator('svg[aria-hidden="true"]')).toHaveCount(3)
+  // The fieldset's own decoration only; each Input also draws its own aria-hidden edge svg.
+  const decoration = 'svg[aria-hidden="true"][class*="__frame"], svg[aria-hidden="true"][class*="__leader"]'
+  await expect(order.locator(decoration)).toHaveCount(3)
   await expect(order.getByRole('textbox', { name: 'Heron Print' })).toHaveValue('1')
   await expect(order.getByRole('textbox', { name: 'Egret Print' })).toHaveValue('0')
-  await expect(contact.locator('svg[aria-hidden="true"]')).toHaveCount(0)
+  await expect(contact.locator(decoration)).toHaveCount(0)
 
   // Disabled: the group and its control are disabled.
-  await expect(shipping).toBeDisabled()
+  // Playwright's toBeDisabled ignores a fieldset's own native `disabled`; read the attribute.
+  await expect(shipping).toHaveAttribute('disabled', '')
   await expect(shipping).toHaveAttribute('data-disabled', '')
   const street = shipping.getByRole('textbox', { name: 'Street' })
   await expect(street).toHaveValue('12 Marsh Lane')
@@ -89,9 +94,24 @@ test('variants moves through the enabled fields by keyboard and skips the disabl
 
   // Pointer on the disabled field does not focus it.
   const street = demo.getByRole('textbox', { name: 'Street' })
+  // Forced, since Playwright refuses to click a disabled control.
   await street.click({ force: true })
   await expect(street).not.toBeFocused()
   await expect(street).toHaveValue('12 Marsh Lane')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    width: 800,
+    // The one-column stack is too tall for a wide image: lay it out in 2 columns.
+    prepare: async ({ preview }) => {
+      await preview.locator('[class*="stack"]').first().evaluate((stack: HTMLElement) => {
+        stack.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))'
+        stack.style.alignItems = 'start'
+        stack.style.maxInlineSize = 'none'
+      })
+    },
+  })
 })

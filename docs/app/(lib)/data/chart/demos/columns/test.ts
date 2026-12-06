@@ -13,10 +13,14 @@ async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  // fallback. The tabs and code actions are disabled until then, so wait for both before
+  // interacting: a one-file demo has no tabs.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
   return demo
 }
 const caption = 'Visits peaked in June and eased through the late summer.'
@@ -42,6 +46,7 @@ test('columns draws horizontal bars below 1024 px, labelled and captioned', asyn
   // Only the bars copy is on screen: the column copy waits for its container threshold.
   const chart = figure.getByRole('application', { name: caption }).locator('visible=true')
   await expect(chart).toHaveCount(1)
+  // The two responsive copies differ only by their CSS Module wrapper, the only way to tell them apart.
   const plotColumns = figure.locator('[class*="__plotColumns"]')
   await expect(plotColumns).toHaveCount(1)
   await expect(plotColumns).toBeHidden()
@@ -58,14 +63,14 @@ test('columns draws horizontal bars below 1024 px, labelled and captioned', asyn
 })
 
 test('columns moves the tooltip across the months by pointer and keyboard', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the chart application node detaches and re-renders mid-test, so hover and table queries lose their element.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
   const chart = demo.getByRole('application', { name: caption }).locator('visible=true')
   await expect(chart).toHaveCount(1)
-  const tooltipLabel = demo.locator('[class*="__tooltipLabel"]')
+  // The tooltip has no role: its label is its only paragraph, in Recharts' own wrapper class.
+  const tooltipLabel = demo.locator('.recharts-tooltip-wrapper p')
   const tooltip = tooltipLabel.locator('xpath=..')
   await expect(tooltipLabel).toHaveCount(0)
 

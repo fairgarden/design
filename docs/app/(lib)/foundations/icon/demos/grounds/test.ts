@@ -16,14 +16,15 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The rendered demo, without its code panel and toolbar (a CSS Module class, whose local
   // name is stable across builds), so counts and text only see what the demo draws.
   return demo.locator('[class*="__preview"]').first()
 }
 
 test('grounds takes the ink of paper, forest and leaf', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: no ground scope in the preview contains an img named Checked.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -33,7 +34,10 @@ test('grounds takes the ink of paper, forest and leaf', async ({ page }) => {
   const icons = demo.getByRole('img', { name: 'Checked' })
   await expect(icons).toHaveCount(3)
 
-  const grounds = demo.locator('[data-ground]').filter({ has: icons })
+  // `has` resolves relative to each ground, so the inner locator starts from the page.
+  const grounds = demo
+    .locator('[data-ground]')
+    .filter({ has: page.getByRole('img', { name: 'Checked' }) })
   await expect(grounds).toHaveCount(3)
 
   const expected = [
@@ -42,9 +46,14 @@ test('grounds takes the ink of paper, forest and leaf', async ({ page }) => {
     { preset: 'leaf', theme: 'light' },
   ] as const
 
-  for (const [index, { preset, theme }] of expected.entries()) {
-    const ground = grounds.nth(index)
-    await expect(ground).toHaveAttribute('data-ground', preset)
+  // Grounds in reading order, then each one found by its preset rather than by position.
+  expect(await grounds.evaluateAll((els) => els.map((el) => el.getAttribute('data-ground')))).toEqual(
+    expected.map(({ preset }) => preset),
+  )
+
+  for (const { preset, theme } of expected) {
+    const ground = grounds.and(demo.locator(`[data-ground="${preset}"]`))
+    await expect(ground).toHaveCount(1)
     if (theme) await expect(ground).toHaveAttribute('data-theme', theme)
     else await expect(ground).not.toHaveAttribute('data-theme')
     await expect(ground.getByText(preset, { exact: true })).toBeVisible()
@@ -66,7 +75,7 @@ test('grounds takes the ink of paper, forest and leaf', async ({ page }) => {
 
   // Forest's ink differs from paper's: the icon follows the ground, not a fixed color.
   const fills = await icons.evaluateAll((els) => els.map((el) => getComputedStyle(el).fill))
-  expect(fills[1]).not.toEqual(fills[0])
+  expect(fills[1], 'forest (second in reading order) differs from paper').not.toEqual(fills[0])
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

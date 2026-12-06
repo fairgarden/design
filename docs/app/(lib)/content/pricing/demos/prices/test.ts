@@ -9,46 +9,70 @@ const route = path
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
 
-test('prices renders inline, sale and menu prices as data elements', async ({ page }) => {
-  const pageErrors: Error[] = []
-  page.on('pageerror', (error) => pageErrors.push(error))
-
+async function openDemo(page: import('@playwright/test').Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The preview remounts when the demo's code content replaces the loading fallback. The tabs
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  return demo.locator('[class*="__preview"]').first()
+}
 
-  // Every price is a `data` element with a machine-readable value.
-  const prices = demo.locator('data')
+test('prices marks every price as a data value, with the sale carried by words and a strike', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+  const preview = await openDemo(page)
+
+  // Every price is a `data` element with a machine-readable value, in reading order:
+  // inline, struck original, current sale price, menu figure.
+  const prices = preview.locator('data')
   await expect(prices).toHaveCount(4)
-  await expect(prices.nth(0)).toHaveAttribute('value', '12')
-  await expect(prices.nth(1)).toHaveAttribute('value', '480')
-  await expect(prices.nth(2)).toHaveAttribute('value', '180')
-  await expect(prices.nth(3)).toHaveAttribute('value', '4.50')
+  expect(await prices.evaluateAll((els) => els.map((el) => el.getAttribute('value')))).toEqual([
+    '12',
+    '480',
+    '180',
+    '4.50',
+  ])
+  const price = (value: string) => preview.locator(`data[value="${value}"]`)
 
-  // Inline: a span in running text, with the qualifier, figure and period.
-  const copy = demo.locator('p').filter({ hasText: 'Guided walks' })
+  // Inline: rendered as a span inside the paragraph (a div would break the `p`), with the
+  // qualifier, figure and period in the price.
+  const copy = preview.locator('p').filter({ hasText: 'Guided walks' })
   await expect(copy).toHaveText(/Guided walks\s+from \$12\s+per person, children free\./)
-  const inline = copy.locator('span').filter({ has: page.locator('data[value="12"]') }).first()
-  await expect(inline).toBeVisible()
-  await expect(prices.nth(0)).toContainText('from')
-  await expect(prices.nth(0)).toContainText('per person')
+  const inlineRoot = price('12').locator('xpath=..')
+  expect(await inlineRoot.evaluate((el) => [el.tagName, el.parentElement?.tagName])).toEqual(['SPAN', 'P'])
+  await expect(price('12')).toHaveText(/^from \$12\s+per person$/)
 
-  // Sale: the original struck with a hidden "Was", the current price with a hidden "Now",
-  // and the saving as a word.
-  const struck = demo.locator('s')
+  // Sale: the original inside `s`, struck through, with a hidden "Was"; the current price with
+  // a hidden "Now"; the saving as a word.
+  const struck = preview.locator('s')
   await expect(struck).toHaveCount(1)
   await expect(struck).toHaveText(/^Was\s*\$480$/)
   await expect(struck.locator('data')).toHaveAttribute('value', '480')
-  await expect(prices.nth(2)).toHaveText(/^Now\s*\$180$/)
-  await expect(demo.getByText('Save $300', { exact: true })).toBeVisible()
+  await expect(struck).toHaveCSS('text-decoration-line', 'line-through')
+  await expect(price('180')).toHaveText(/^Now\s*\$180$/)
+  await expect(price('180').locator('xpath=ancestor::s')).toHaveCount(0)
+  await expect(preview.getByText('Save $300', { exact: true })).toBeVisible()
+
+  // The "Was" and "Now" words are for assistive technology only: clipped to a 1 px box.
+  for (const [container, word] of [[struck, 'Was'], [price('180'), 'Now']] as const) {
+    const label = container.getByText(word, { exact: true })
+    await expect(label).toHaveCount(1)
+    const box = await label.boundingBox()
+    expect(box, `${word} should be laid out`).not.toBeNull()
+    expect(box!.width, `${word} should be visually hidden`).toBeLessThanOrEqual(1)
+    await expect(label).toHaveCSS('position', 'absolute')
+  }
 
   // Menu: the figure with superscript cents.
-  await expect(prices.nth(3)).toHaveText('$450')
-  await expect(prices.nth(3).getByText('50', { exact: true })).toBeVisible()
+  await expect(price('4.50')).toHaveText('$450')
+  const cents = price('4.50').getByText('50', { exact: true })
+  await expect(cents).toBeVisible()
+  await expect(cents).toHaveCSS('vertical-align', 'super')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

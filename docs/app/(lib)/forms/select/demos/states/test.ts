@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { expectOpenGraph } from '../../../../og'
 import { test, expect } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -19,7 +20,7 @@ test('states opens, chooses and closes from the keyboard', async ({ page }) => {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
 
   const trigger = demo.getByRole('combobox', { name: 'Trail' })
   await expect(trigger).toHaveText('Choose a trail…')
@@ -69,7 +70,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         // fallback. The tabs are disabled until then, so wait for them before interacting.
         await expect(
           demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-        ).toHaveCount(0, { timeout: 15000 })
+        ).toHaveCount(0, { timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
         const preview = demo.locator('[class*="__preview"]').first()
@@ -80,3 +81,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
   }
 }
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      // At true size the full stack is taller than the image; drop its last field.
+      await preview.locator('[class*="__stack"] > :last-child').evaluate((el) => {
+        ;(el as HTMLElement).style.display = 'none'
+      })
+      await preview.getByRole('combobox', { name: 'Trail' }).click()
+      await expect(page.getByRole('listbox')).toBeVisible()
+    },
+  })
+})

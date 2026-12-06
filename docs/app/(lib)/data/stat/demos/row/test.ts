@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,21 +17,25 @@ async function openDemo(page: import('@playwright/test').Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
 test('row sets each stat as a term and its definitions', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: no definition contains an img named Up.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
 
   // Two rows: four stats, then two.
-  const rows = demo.locator('dl')
+  const rows = demo.locator('[class*="__preview"]').first().locator('dl')
   await expect(rows).toHaveCount(2)
-  const [four, two] = [rows.nth(0), rows.nth(1)]
+  const four = rows.filter({ hasText: 'Land protected' })
+  const two = rows.filter({ hasText: 'Volunteer hours' })
+  // Four first, then two, in document order.
+  await expect(rows.first()).toContainText('Land protected')
 
   await expect(four.getByRole('term')).toHaveText([
     'Land protected',
@@ -59,8 +64,13 @@ test('row sets each stat as a term and its definitions', async ({ page }) => {
   const down = four.getByRole('img', { name: 'Down' })
   await expect(up).toHaveCount(1)
   await expect(down).toHaveCount(1)
-  await expect(fourDefs.filter({ has: up })).toHaveText('12% since 2025')
-  await expect(fourDefs.filter({ has: down })).toHaveText('2 fewer than last spring')
+  // `has` resolves relative to each definition, so the inner locators start from the page.
+  await expect(fourDefs.filter({ has: page.getByRole('img', { name: 'Up' }) })).toHaveText(
+    '12% since 2025',
+  )
+  await expect(fourDefs.filter({ has: page.getByRole('img', { name: 'Down' }) })).toHaveText(
+    '2 fewer than last spring',
+  )
   await expect(two.getByRole('img')).toHaveCount(0)
 
   // The one source is a note reference to the note below the rows.
@@ -96,4 +106,8 @@ test('row follows its note reference by keyboard and pointer', async ({ page }) 
   await expect(note).toBeInViewport()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('row makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

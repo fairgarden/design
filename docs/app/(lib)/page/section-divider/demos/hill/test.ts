@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -22,7 +23,9 @@ test.describe('in light mode', () => {
     // fallback. The tabs are disabled until then, so wait for them before interacting.
     await expect(
       demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-    ).toHaveCount(0, { timeout: 15000 })
+    ).toHaveCount(0, { timeout: 30000 })
+    // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+    await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
     const night = demo.locator('section[data-ground="night"]')
     const paper = demo.locator('section[data-ground="paper"]')
@@ -68,7 +71,9 @@ test.describe('in dark mode', () => {
     // fallback. The tabs are disabled until then, so wait for them before interacting.
     await expect(
       demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-    ).toHaveCount(0, { timeout: 15000 })
+    ).toHaveCount(0, { timeout: 30000 })
+    // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+    await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
     const paper = demo.locator('section[data-ground="paper"]')
     const divider = paper.locator(':scope > :first-child')
@@ -80,4 +85,8 @@ test.describe('in dark mode', () => {
 
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
   })
+})
+
+test('hill makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

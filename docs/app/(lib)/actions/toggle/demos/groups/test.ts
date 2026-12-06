@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Locator, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,7 +20,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo, pageErrors }
 }
 
@@ -91,6 +94,11 @@ test('groups toggles several filter chips and skips the disabled one', async ({ 
   await pressed(shaded, false)
   await pressed(loop, true)
 
+  // Arrow keys pass over the disabled chip, the last in the group.
+  await filters.getByRole('button', { name: 'Near Water' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(stepFree).not.toBeFocused()
+  // Forced past Playwright's actionability check to prove the disabled chip ignores activation.
   await stepFree.click({ force: true })
   await pressed(stepFree, false)
 
@@ -113,4 +121,8 @@ test('groups echoes the chosen size in its label', async ({ page }) => {
   await expect(demo.getByRole('group', { name: 'Size: None' })).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('groups makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

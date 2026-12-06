@@ -27,10 +27,11 @@ test('matrix shows the allergen grid with its marks and notes', async ({ page })
   // The preview remounts when the demo's code content replaces the loading fallback. With one
   // file there are no tabs; its copy action is disabled until then instead.
   await expect(demo.getByRole('button', { name: 'Copy TableMatrix.tsx source' })).toBeEnabled({
-    timeout: 15000,
+    timeout: 30000,
   })
 
-  const table = demo.getByRole('table').first()
+  const preview = demo.locator('[class*="__preview"]').first()
+  const table = preview.getByRole('table')
   await expect(table).toBeVisible()
   await expect(table.locator('caption')).toContainText('Table 3')
   await expect(table.locator('caption')).toContainText('Allergens by dish')
@@ -46,14 +47,14 @@ test('matrix shows the allergen grid with its marks and notes', async ({ page })
     const row = table
       .getByRole('row')
       .filter({ has: page.getByRole('rowheader', { name: dish, exact: true }) })
-    const values = row.getByRole('cell').locator('[class*="__cellValue"]')
-    await expect(values).toHaveText(marks)
+    // Rendered text only: the stacked-record label in each cell is hidden in the scroll strategy.
+    await expect(row.getByRole('cell')).toHaveText(marks, { useInnerText: true })
   }
 
   // The notes define the marks, below the table.
-  await expect(demo.locator('[class*="__preview"]').first().getByText('● Contains. ○ May contain traces.')).toBeVisible()
+  await expect(preview.getByText('● Contains. ○ May contain traces.')).toBeVisible()
   // The scroll cue is rendered with the table (it shows only while the table overflows).
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Scroll for more allergens →')).toHaveCount(1)
+  await expect(preview.getByText('Scroll for more allergens →')).toHaveCount(1)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -68,10 +69,10 @@ test.describe('at a narrow width', () => {
     await page.goto(route)
     const demo = page.locator('.demo').first()
     await expect(demo.getByRole('button', { name: 'Copy TableMatrix.tsx source' })).toBeEnabled({
-      timeout: 15000,
+      timeout: 30000,
     })
 
-    const table = demo.getByRole('table').first()
+    const table = demo.locator('[class*="__preview"]').first().getByRole('table')
     await expect(table).toBeVisible()
     const firstDish = table.getByRole('rowheader', { name: 'Garden burger', exact: true })
     const lastAllergen = table.getByRole('columnheader', { name: 'Sesame', exact: true })

@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 const highlightCaption = '2026 against the two years before it: one series solid, the rest outlined.'
@@ -81,7 +83,7 @@ test('highlight charts each move their own tooltip and open their own table', as
   const oneInkChart = demo.getByRole('application', { name: oneInkCaption })
   // Each chart draws its tooltip inside its own figure.
   const tooltipIn = (caption: string) =>
-    demo.getByRole('figure').filter({ hasText: caption }).locator('[class*="__tooltipLabel"]')
+    demo.getByRole('figure').filter({ hasText: caption }).locator('.recharts-tooltip-wrapper p')
 
   await highlightChart.focus()
   await expect(highlightChart).toBeFocused()

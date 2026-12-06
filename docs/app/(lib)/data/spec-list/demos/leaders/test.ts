@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -23,7 +24,11 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before measuring.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({
+    timeout: 30000,
+  })
   return demo
 }
 
@@ -54,7 +59,6 @@ test.describe('at 1280px', () => {
   test.use({ viewport: { width: 1280, height: 900 } })
 
   test('leaders draws a dotted leader and right-aligns values', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the leader element has no bounding box.')
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -99,7 +103,6 @@ test.describe('at 1280px', () => {
   })
 
   test('leaders stacks label over value below 320px of list width', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: items stay in a row below 320px of list width.')
     const pageErrors: Error[] = []
     page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -126,4 +129,8 @@ test.describe('at 1280px', () => {
 
     expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
   })
+})
+
+test('leaders makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

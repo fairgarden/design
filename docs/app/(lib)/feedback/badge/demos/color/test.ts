@@ -27,7 +27,9 @@ test('color applies primary and secondary scales, with the static fill on red', 
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     code.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(code.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code panel (a stable CSS Module local name).
   const demo = code.locator('[class*="__preview"]').first()
 

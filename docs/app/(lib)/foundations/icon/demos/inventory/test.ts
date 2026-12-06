@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { expectOpenGraph } from '../../../../og'
 import { test, expect, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The rendered demo, without its code panel and toolbar (a CSS Module class, whose local
   // name is stable across builds), so counts and text only see what the demo draws.
   return demo.locator('[class*="__preview"]').first()
@@ -97,4 +100,8 @@ test('inventory lists every icon with its name', async ({ page }) => {
   expect(box?.height).toBeCloseTo(20, 0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('inventory makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

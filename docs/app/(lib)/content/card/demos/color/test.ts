@@ -29,9 +29,13 @@ test('color passes primary and secondary through to each face scope', async ({ p
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // The preview pane: a CSS Module class, whose local name is stable across builds.
+  const preview = demo.locator('[class*="__preview"]').first()
 
-  const cards = demo.getByRole('article')
+  const cards = preview.getByRole('article')
   await expect(cards).toHaveCount(3)
 
   const pairings = [
@@ -56,7 +60,8 @@ test('color passes primary and secondary through to each face scope', async ({ p
     await expect(card.getByRole('link', { name: pairing.title })).toHaveAttribute('href', '#color')
     await expect(card.getByText(pairing.meta, { exact: true })).toBeVisible()
 
-    // Each card is faced: its face is a nested `white` Ground on the page ground.
+    // Each card is faced: its face is a nested `white` Ground on the page ground. The face wraps
+    // the card's content, so it is the first nested Ground in document order.
     const face = card.locator('[data-ground]').first()
     await expect(face).toHaveAttribute('data-ground', 'white')
     await expect(face).toHaveAttribute('data-scheme', 'page')
@@ -79,6 +84,38 @@ test('color passes primary and secondary through to each face scope', async ({ p
     expect(secondary, `${pairing.title}: --secondary9`).not.toBe('')
     expect(secondary, `${pairing.title}: --secondary9`).toBe(secondaryScale)
   }
+
+  // Each title link is a tab stop in reading order, and Enter follows it.
+  const link = (name: string) => preview.getByRole('link', { name, exact: true })
+  await link('Scope defaults').focus()
+  await page.keyboard.press('Tab')
+  await expect(link('Royal pairing')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(link('Clay pairing')).toBeFocused()
+  await expect(page).not.toHaveURL(/#color$/)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#color$/)
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('color follows a card title link by pointer', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+
+  await page.goto(route)
+  const demo = page.locator('.demo').first()
+  await expect(
+    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
+  const preview = demo.locator('[class*="__preview"]').first()
+
+  await expect(page).not.toHaveURL(/#color$/)
+  await preview.getByRole('link', { name: 'Royal pairing', exact: true }).click()
+  await expect(page).toHaveURL(/#color$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

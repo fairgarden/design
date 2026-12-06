@@ -265,6 +265,7 @@ export function Select<Value = string>(props: SelectProps<Value>) {
             ref={outline.refs?.targetRef}
             {...overlayAttributes}
             className={[styles.popup, overlayScaleClassName].join(' ')}
+            onKeyDownCapture={skipDisabledItems}
           >
             <OverlayScope>
               <BaseSelect.List className={styles.list}>
@@ -277,6 +278,37 @@ export function Select<Value = string>(props: SelectProps<Value>) {
       </BaseSelect.Portal>
     </BaseSelect.Root>
   )
+}
+
+/**
+ * Base UI's Select lets the arrow keys, Home and End land on a disabled item;
+ * a disabled item is never highlighted, so move past it to the next enabled
+ * one (or stay put when there is none).
+ */
+function skipDisabledItems(event: React.KeyboardEvent<HTMLElement>) {
+  const { key } = event
+  if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return
+  const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="option"]'))
+  const enabled = (index: number) => items[index]?.getAttribute('aria-disabled') !== 'true'
+  const step = key === 'ArrowDown' || key === 'Home' ? 1 : -1
+  let index: number
+  if (key === 'Home') index = 0
+  else if (key === 'End') index = items.length - 1
+  else {
+    const current = items.findIndex(
+      (item) => item === document.activeElement || item.hasAttribute('data-highlighted'),
+    )
+    if (current === -1) return
+    index = current + step
+  }
+  if (index < 0 || index >= items.length || enabled(index)) return
+  while (index >= 0 && index < items.length && !enabled(index)) index += step
+  event.preventDefault()
+  event.stopPropagation()
+  const next = items[index]
+  if (!next) return
+  next.focus({ preventScroll: true })
+  next.scrollIntoView({ block: 'nearest' })
 }
 
 function renderOption<Value>(option: SelectOption<Value>, index: number) {

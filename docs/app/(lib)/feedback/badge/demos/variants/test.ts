@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Locator } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -22,12 +23,16 @@ test('variants shows the outline, pill, static, sticker, status and count badges
   page.on('pageerror', (error) => pageErrors.push(error))
 
   await page.goto(route)
-  const demo = page.locator('.demo').first()
+  const code = page.locator('.demo').first()
   // The preview remounts, losing its state, when the demo's code content replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
-    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+    code.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(code.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // The Demo's preview surface, without its code panel (a stable CSS Module local name).
+  const demo = code.locator('[class*="__preview"]').first()
 
   // Labels are authored in sentence case; the caps come from CSS, not the text.
   const labels = [
@@ -48,7 +53,8 @@ test('variants shows the outline, pill, static, sticker, status and count badges
   }
 
   // Badges are static labels: never buttons or links.
-  await expect(demo.locator('button, a').filter({ hasText: /^(Members|New|Open)$/ })).toHaveCount(0)
+  await expect(demo.getByRole('button')).toHaveCount(0)
+  await expect(demo.getByRole('link')).toHaveCount(0)
 
   // The kinds: no variant is the outline base; solid, static and sticker add their classes.
   const outline = badge(demo, 'Members')
@@ -84,4 +90,8 @@ test('variants shows the outline, pill, static, sticker, status and count badges
   }
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

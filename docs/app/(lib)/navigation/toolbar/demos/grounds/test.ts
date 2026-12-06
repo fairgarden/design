@@ -10,7 +10,6 @@ const route = path
   .replace(/\/\([^)]+\)/g, '')
 
 test('grounds sets one toolbar on each ground, the deep field fixed dark', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the preview holds 6 non-button ground scopes, not 3.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -20,10 +19,13 @@ test('grounds sets one toolbar on each ground, the deep field fixed dark', async
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
-  // A light page ground, a pastel and a deep field, each its own scope.
-  const grounds = demo.locator('[class*="__preview"]').first().locator('[data-ground]:not(a, button)')
+  // A light page ground, a pastel and a deep field, each its own scope. Only the Ground elements
+  // themselves carry the ground class; the toolbars inside them repeat the inherited attributes.
+  const grounds = demo.locator('[class*="__preview"]').first().locator('[data-ground][class*="ground-module__"]')
   await expect(grounds).toHaveCount(3)
   await expect(grounds.nth(0)).toHaveAttribute('data-tone', 'light-base')
   await expect(grounds.nth(1)).toHaveAttribute('data-tone', 'tinted')
@@ -61,7 +63,9 @@ test('grounds moves focus within a toolbar by arrow keys, one Tab stop each', as
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   const toolbars = demo.getByRole('toolbar')
   const first = toolbars.nth(0)

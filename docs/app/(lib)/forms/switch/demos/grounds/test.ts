@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -25,6 +27,7 @@ test('grounds repeats the same three switches on paper and forest scopes', async
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
 
+  // The outermost (first in document order) element carrying each preset is the face itself.
   const paper = demo.locator('[data-ground="paper"]').first()
   const forest = demo.locator('[data-ground="forest"]').first()
   await expect(paper).toBeVisible()
@@ -90,6 +93,8 @@ test('grounds flips on forest without touching paper, and never flips the disabl
 
   // The disabled switch keeps its state.
   const satellite = forest.getByRole('switch', { name: 'Satellite View' })
+  // `force` skips Playwright's enabled-wait, which never resolves on a disabled control; the
+  // point is to prove the press lands and is ignored.
   await forest.getByText('Satellite View', { exact: true }).click({ force: true })
   await expect(satellite).toHaveAttribute('aria-checked', 'false')
 

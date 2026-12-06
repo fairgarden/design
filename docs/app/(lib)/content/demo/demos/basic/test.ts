@@ -19,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo, pageErrors }
 }
 
@@ -27,7 +29,7 @@ test('basic shows its live button above its one-file code', async ({ page }) => 
   const { demo, pageErrors } = await openDemo(page)
   // The loading state's actions are disabled stand-ins; the loaded ones are live.
   const copy = demo.getByRole('button', { name: 'Copy JoinCrew.tsx source' })
-  await expect(copy).toBeEnabled({ timeout: 15000 })
+  await expect(copy).toBeEnabled({ timeout: 30000 })
   await expect(demo.getByRole('button', { name: 'Copy JoinCrew.tsx link' })).toBeEnabled()
 
   // One named file: its actions are inline, never in the "More actions" menu.
@@ -37,12 +39,13 @@ test('basic shows its live button above its one-file code', async ({ page }) => 
   await expect(demo.getByRole('alert')).toHaveCount(0)
 
   // The live component renders in the preview, reachable by keyboard.
-  const join = demo.getByRole('button', { name: 'Join the Crew' })
+  // The preview: a CSS Module class whose local name is stable across builds.
+  const join = demo.locator('[class*="__preview"]').first().getByRole('button', { name: 'Join the Crew' })
   await expect(join).toBeVisible()
   await join.focus()
   await expect(join).toBeFocused()
 
-  // The code beneath is the demo's source.
+  // The code beneath is the demo's source (a one-file demo has a single code block).
   await expect(demo.locator('pre').first()).toContainText('export function JoinCrew()')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

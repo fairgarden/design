@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -39,6 +41,7 @@ test('kinds nests a face and a field in a band, with a light island in the field
   // The white face on the page ground follows the mode with the page.
   const face = tide.locator(':scope > div > section[data-ground="white"]')
   await expect(face).toHaveCount(1)
+  await expect(face).toHaveAttribute('data-tone', 'light-base')
   await expect(face).toHaveAttribute('data-scheme', 'page')
   await expect(face).not.toHaveAttribute('data-theme', /.*/)
   await expect(face.getByText('Face on the page ground')).toBeVisible()
@@ -55,6 +58,7 @@ test('kinds nests a face and a field in a band, with a light island in the field
   // A page ground inside a fixed scope is a light island.
   const island = royal.locator('section[data-ground="white"]')
   await expect(island).toHaveCount(1)
+  await expect(island).toHaveAttribute('data-tone', 'light-base')
   await expect(island).toHaveAttribute('data-scheme', 'light')
   await expect(island).toHaveAttribute('data-theme', 'light')
   await expect(island.getByText('Light island')).toBeVisible()

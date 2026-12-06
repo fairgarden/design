@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -27,6 +29,7 @@ test('column renders the newsletter, ruled and minimal footers', async ({ page }
 
   const demo = await openDemo(page)
   const footers = demo.locator('footer')
+  // The three footers in document order: newsletter column, ruled, minimal.
   await expect(footers).toHaveCount(3)
 
   // The newsletter column: the guide footer on the night band, the sitemap beside the form.
@@ -115,6 +118,7 @@ test('column collapses the large sitemap into an Accordion on phones', async ({ 
   await expect(site.getByRole('link', { name: 'Stories: Our Work' })).toBeHidden()
 
   // The small sitemaps (24 links or fewer) never collapse.
+  // The second footer (the ruled grid) in document order.
   await expect(demo.locator('footer').nth(1).getByRole('button')).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

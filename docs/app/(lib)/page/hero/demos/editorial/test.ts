@@ -19,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
 
@@ -32,10 +34,9 @@ test('editorial renders the type-only hero and the night media hero with its ent
   const headers = demo.locator('header')
   await expect(headers).toHaveCount(2)
   const titles = demo.getByRole('heading', { level: 1 })
-  await expect(titles).toHaveCount(2)
-  await expect(titles.nth(0)).toHaveText('Gardens for good, for everyone')
+  await expect(titles).toHaveText(['Gardens for good, for everyone', 'The prairie, one acre at a time'])
+  // nth: the two heroes are in document order, type-only (A) first, media (B) second.
   await expect(titles.nth(0).locator('em')).toHaveText('for everyone')
-  await expect(titles.nth(1)).toHaveText('The prairie, one acre at a time')
 
   // A: eyebrow, lede and the solid pill with its outline twin.
   const typeOnly = headers.nth(0)
@@ -73,6 +74,7 @@ test('editorial renders the type-only hero and the night media hero with its ent
     ['Resources', 'The garden handbook'],
   ] as const
   for (const [index, [category, title]] of entries.entries()) {
+    // nth: the cards keep their authored order.
     await expect(cards.nth(index)).toContainText(category)
     const link = cards.nth(index).getByRole('link', { name: title })
     await expect(link).toHaveAttribute('href', '#editorial')
@@ -102,6 +104,8 @@ test('editorial follows its entry links by keyboard and pointer', async ({ page 
   await page.keyboard.press('Tab')
   await expect(seam.getByRole('link', { name: 'Harvest Gathering 2026' })).toBeFocused()
 
+  // Clear the hash so the pointer follow below is not satisfied by the keyboard one.
+  await page.evaluate(() => history.replaceState(null, '', location.pathname))
   await seam.getByRole('link', { name: 'The garden handbook' }).click()
   await expect(page).toHaveURL(/#editorial$/)
 

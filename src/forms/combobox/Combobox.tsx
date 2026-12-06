@@ -290,15 +290,32 @@ export function Combobox<Multiple extends boolean | undefined = false>(
     className,
   })
 
+  // Base UI removes the last chip on the first Backspace in an empty input;
+  // focus it instead, so the chip's own Backspace removes it next.
+  const chipsRef = React.useRef<HTMLDivElement | null>(null)
   const inputNode = (
-    <BaseCombobox.Input className={styles.input} placeholder={placeholder} aria-label={ariaLabel} />
+    <BaseCombobox.Input
+      className={styles.input}
+      placeholder={placeholder}
+      aria-label={ariaLabel}
+      onKeyDown={(event) => {
+        if (!multiple || event.key !== 'Backspace' || event.nativeEvent.isComposing) return
+        if (event.currentTarget.value !== '' || rootProps.disabled || rootProps.readOnly) return
+        const chips = chipsRef.current?.querySelectorAll<HTMLElement>(`.${styles.chip}`)
+        const last = chips?.[chips.length - 1]
+        if (!last) return
+        event.preventBaseUIHandler()
+        event.preventDefault()
+        last.focus()
+      }}
+    />
   )
 
   const boxChildren = (
     <>
       {icon ? <Icon name={icon} className={styles.icon} /> : null}
       {multiple ? (
-        <BaseCombobox.Chips className={styles.chips}>
+        <BaseCombobox.Chips ref={chipsRef} className={styles.chips}>
           <BaseCombobox.Value>
             {(chosen: ComboboxOption[]) =>
               chosen.map((option) => (
@@ -329,7 +346,12 @@ export function Combobox<Multiple extends boolean | undefined = false>(
       <BaseCombobox.Clear className={`${styles.clear} ${iconHost}`} aria-label={clearLabel}>
         <Icon name="close" weight="interactive" />
       </BaseCombobox.Clear>
-      <BaseCombobox.Trigger className={`${styles.trigger} ${iconHost}`} aria-label={triggerLabel}>
+      <BaseCombobox.Trigger
+        className={`${styles.trigger} ${iconHost}`}
+        aria-label={triggerLabel}
+        // Base UI points the chevron at the field label; its name is `triggerLabel`.
+        aria-labelledby={undefined}
+      >
         <Icon name="expand_more" weight="interactive" className={styles.chevron} />
       </BaseCombobox.Trigger>
       <svg className={styles.edge} aria-hidden="true" focusable="false">

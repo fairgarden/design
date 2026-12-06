@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The site's one toast bar, mounted by its layout outside the demo.
   const bar = page.getByRole('region', { name: 'Notifications' })
   return { demo, bar }
@@ -81,7 +84,8 @@ test('statuses shows each status glyph and queues toasts one at a time', async (
   await expect(info.getByText('1 of 2')).toBeVisible()
   await expect(draft).toBeHidden()
 
-  // Closing it brings the waiting toast back, with no count.
+  // Closing it brings the waiting toast back, with no count. (The close button is aria-hidden
+  // until the stack expands, so include hidden nodes to find it; the click expands it.)
   await info.getByRole('button', { name: 'Close', includeHidden: true }).click()
   await expect(info).toBeHidden()
   await expect(draft).toBeVisible()
@@ -120,9 +124,13 @@ test('statuses announces the error toast and dismisses it from the keyboard', as
   await expect(
     error.getByRole('button', { name: 'Try Again', includeHidden: true }),
   ).toBeVisible()
-  await expect(
-    error.getByRole('button', { name: 'Discard Notes', includeHidden: true }),
-  ).toBeVisible()
+  const discard = error.getByRole('button', { name: 'Discard Notes', includeHidden: true })
+  await expect(discard).toBeVisible()
+  // A destructive action draws its label in the danger ink, unlike its neighbour.
+  const ink = (locator: typeof discard) => locator.evaluate((element) => getComputedStyle(element).color)
+  expect(await ink(discard)).not.toBe(
+    await ink(error.getByRole('button', { name: 'Try Again', includeHidden: true })),
+  )
 
   // F6 moves focus to the bar, Tab into the toast, and Esc dismisses it,
   // returning focus to the control that had it.
@@ -142,4 +150,60 @@ test('statuses announces the error toast and dismisses it from the keyboard', as
   await expect(error).toBeHidden()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('statuses closes neutral and info toasts after 6 s; warning and action toasts stay', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+  // A fake clock, so the 6 s timeout is exercised without waiting in real time.
+  await page.clock.install()
+
+  const { demo, bar } = await openDemo(page)
+
+  // Neutral: gone after its timeout.
+  await demo.getByRole('button', { name: 'Save Draft' }).click()
+  const draft = bar.getByRole('dialog', { name: 'Draft saved' })
+  await expect(draft).toBeVisible()
+  await page.clock.runFor(4000)
+  await expect(draft).toBeVisible()
+  await page.clock.runFor(4000)
+  await expect(draft).toBeHidden()
+
+  // Info: the same timeout.
+  await demo.getByRole('button', { name: 'Show Info' }).click()
+  const info = bar.getByRole('dialog', { name: 'Trail map updated' })
+  await expect(info).toBeVisible()
+  await page.clock.runFor(8000)
+  await expect(info).toBeHidden()
+
+  // Warning persists well past the timeout, until dismissed by pointer.
+  await demo.getByRole('button', { name: 'Show Warning' }).click()
+  const warning = bar.getByRole('dialog', { name: 'Storm warning' })
+  await expect(warning).toBeVisible()
+  await page.clock.runFor(20000)
+  await expect(warning).toBeVisible()
+  await warning.getByRole('button', { name: 'Close', includeHidden: true }).click()
+  await expect(warning).toBeHidden()
+
+  // An action toast persists too, until its action runs or it is dismissed.
+  await demo.getByRole('button', { name: 'Remove Items' }).click()
+  const removed = bar.getByRole('dialog', { name: '3 items removed' })
+  await expect(removed).toBeVisible()
+  await page.clock.runFor(20000)
+  await expect(removed).toBeVisible()
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('statuses makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      // Warning and error toasts stay until closed, so no timer needs freezing.
+      await preview.getByRole('button', { name: 'Show Warning' }).click()
+      await preview.getByRole('button', { name: 'Show Error' }).click()
+      const bar = page.getByRole('region', { name: 'Notifications' })
+      await expect(bar.getByText('Couldn’t sync your notes')).toBeVisible()
+    },
+  })
 })

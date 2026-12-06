@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -21,7 +22,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demoRoot.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -78,9 +81,12 @@ test('basic opens the context menu with Shift+F10 on the focused row', async ({ 
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
-  const area = demo.getByRole('listitem').nth(2).locator('[tabindex="0"]').first()
+  const area = demo.getByRole('listitem').filter({ hasText: 'Meadow Spur' }).locator('[tabindex="0"]:not(button)')
   await expect(area).toHaveText('Meadow Spur')
-  await area.focus()
+  // Tab reaches the row area itself, so the keyboard path needs no pointer.
+  await demo.getByRole('button', { name: 'Alder Creek actions' }).focus()
+  await page.keyboard.press('Tab')
+  await expect(area).toBeFocused()
   await page.keyboard.press('Shift+F10')
 
   const menu = page.getByRole('menu')
@@ -138,4 +144,14 @@ test('basic offers the same actions in each row’s “…” menu', async ({ pa
   await expect(more).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('basic makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByText('Alder Creek', { exact: true }).click({ button: 'right' })
+      await expect(page.getByRole('menu')).toBeVisible()
+    },
+  })
 })

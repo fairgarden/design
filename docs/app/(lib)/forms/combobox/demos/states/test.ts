@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Locator, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,7 +20,10 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  await expect(
+    demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
+  ).toBeEnabled({ timeout: 30000 })
   // Scope to the preview; the code panel repeats the source text.
   return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
@@ -115,7 +119,6 @@ test('states filters, chooses and dismisses from the keyboard', async ({ page })
 })
 
 test('states removes chips with Backspace and by pointer', async ({ page }) => {
-  test.fixme(true, 'Known bug: the first Backspace in an empty multiple input removes the last chip instead of focusing it.')
   const { demo, pageErrors } = await openDemo(page)
 
   const birds = demo.getByRole('combobox', { name: 'Birds Seen', exact: true })
@@ -142,12 +145,17 @@ test('states removes chips with Backspace and by pointer', async ({ page }) => {
     'true',
   )
   await listbox.getByRole('option', { name: 'Osprey' }).click()
-  await expect(removes).toHaveCount(2)
-  await expect(birdsBox.getByRole('button', { name: 'Remove Osprey' })).toBeVisible()
+  await expect(listbox.getByRole('option', { name: 'Osprey' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
 
-  // A click outside dismisses.
+  // A click outside dismisses. While the list is open, Base UI hides the rest of the page from
+  // assistive technology, so count the chips once it has closed.
   await page.mouse.click(2, 2)
   await expect(listbox).toBeHidden()
+  await expect(removes).toHaveCount(2)
+  await expect(birdsBox.getByRole('button', { name: 'Remove Osprey' })).toBeVisible()
 
   await birdsBox.getByRole('button', { name: 'Remove Great Blue Heron' }).click()
   await expect(removes).toHaveCount(1)
@@ -217,4 +225,18 @@ test('states creates a tag that is not in the list', async ({ page }) => {
   await expect(tags).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      // At true size the full stack is taller than the image; drop its last field.
+      await preview.locator('[class*="__stack"] > :last-child').evaluate((el) => {
+        ;(el as HTMLElement).style.display = 'none'
+      })
+      await preview.getByRole('combobox', { name: 'Birds Seen', exact: true }).fill('American')
+      await expect(page.getByRole('listbox')).toBeVisible()
+    },
+  })
 })

@@ -19,8 +19,11 @@ async function openDemo(page: Page) {
   // are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
-  return { demo, pageErrors }
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  // The Demo's preview surface, without its code panel (a stable CSS Module local name).
+  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
 }
 
 test('color shows photos, initials and a worded status', async ({ page }) => {
@@ -29,6 +32,10 @@ test('color shows photos, initials and a worded status', async ({ page }) => {
   // Two photo avatars, named by their alt text; once loaded, their initials faces unmount.
   await expect(demo.getByRole('img', { name: 'Ana Díaz', exact: true })).toHaveCount(2)
   await expect(demo.getByText('AD', { exact: true })).toHaveCount(0)
+  // The photos really decoded, rather than the fallback being hidden some other way.
+  for (const photo of await demo.getByRole('img', { name: 'Ana Díaz', exact: true }).all()) {
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  }
 
   // The bronze avatar has no photo: its initials face and a status glyph named in words.
   const initials = demo.getByText('BO', { exact: true })

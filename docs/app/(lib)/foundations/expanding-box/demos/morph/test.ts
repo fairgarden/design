@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { expectOpenGraph } from '../../../../og'
 import { test, expect, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -10,8 +11,21 @@ const route = path
   .replace(/\/\([^)]+\)/g, '')
 
 // Reduced motion skips the view transition, so each morph settles at once and the owner's
-// busy guard never swallows the next open or close.
+// busy guard never swallows the next open or close. The motion test below opts back in.
 test.use({ reducedMotion: 'reduce' })
+
+/** Records every value `<html data-fgd-expanding>` takes, from before the action that starts a morph. */
+async function watchExpanding(page: Page) {
+  await page.evaluate(() => {
+    const seen: string[] = []
+    ;(window as unknown as { __expanding: string[] }).__expanding = seen
+    new MutationObserver(() => {
+      const value = document.documentElement.dataset.fgdExpanding
+      if (value) seen.push(value)
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-fgd-expanding'] })
+  })
+  return () => page.evaluate(() => [...(window as unknown as { __expanding: string[] }).__expanding])
+}
 
 async function openDemo(page: Page) {
   await page.goto(route)
@@ -20,7 +34,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -31,7 +47,6 @@ test('morph starts collapsed with the panel hidden', async ({ page }) => {
   const demo = await openDemo(page)
   const trigger = demo.locator('button[aria-controls]').filter({ hasText: 'Trail notes' })
   await expect(trigger).toBeVisible()
-  await expect(demo.getByRole('button', { name: 'Trail notes', exact: true })).toBeVisible()
   await expect(trigger).toHaveAccessibleName('Trail notes')
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 
@@ -42,6 +57,45 @@ test('morph starts collapsed with the panel hidden', async ({ page }) => {
   await expect(demo.getByRole('region', { name: 'Trail notes', exact: true })).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('morph runs a view transition each way when motion is allowed', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+
+  const demo = await openDemo(page)
+  const trigger = demo.locator('button[aria-controls]').filter({ hasText: 'Trail notes' })
+  const panel = demo.getByRole('region', { name: 'Trail notes', exact: true })
+  const close = panel.getByRole('button', { name: 'Close Trail notes' })
+  const seen = await watchExpanding(page)
+
+  await trigger.click()
+  await expect(panel).toBeVisible()
+  await expect(close).toBeFocused()
+  // The morph ends and clears its marker, so the owner's busy guard lets the close through.
+  await expect(page.locator('html[data-fgd-expanding]')).toHaveCount(0)
+
+  await close.click()
+  await expect(panel).toBeHidden()
+  await expect(trigger).toBeFocused()
+  await expect(page.locator('html[data-fgd-expanding]')).toHaveCount(0)
+  expect(await seen(), 'the morph should run on open and on close').toEqual(['open', 'close'])
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('morph swaps at once under reduced motion', async ({ page }) => {
+  const demo = await openDemo(page)
+  const trigger = demo.locator('button[aria-controls]').filter({ hasText: 'Trail notes' })
+  const panel = demo.getByRole('region', { name: 'Trail notes', exact: true })
+  const seen = await watchExpanding(page)
+
+  await trigger.click()
+  await expect(panel).toBeVisible()
+  await panel.getByRole('button', { name: 'Close Trail notes' }).click()
+  await expect(trigger).toBeFocused()
+  expect(await seen(), 'no morph should run under reduced motion').toEqual([])
 })
 
 test('morph opens and closes with the pointer, moving focus', async ({ page }) => {
@@ -101,4 +155,8 @@ test('morph opens from the keyboard and closes on Escape', async ({ page }) => {
   await expect(trigger).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('morph makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

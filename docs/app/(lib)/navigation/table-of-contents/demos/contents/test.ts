@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -19,7 +20,9 @@ test('contents lists the nested headings and marks the section in view', async (
   // The tabs are disabled until then, so wait for them before asserting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // A nav named by its visible "On this page" heading.
   const nav = demo.getByRole('navigation', { name: 'On this page' })
@@ -68,4 +71,8 @@ test('contents lists the nested headings and marks the section in view', async (
   )
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('contents makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

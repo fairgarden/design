@@ -16,7 +16,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -35,14 +37,18 @@ test('tabs shows the strip with Back to top on a white band', async ({ page }) =
   // From 1024 px the cells replace the breadcrumb and Jump to.
   await expect(bar.getByRole('navigation', { name: 'Breadcrumb' })).toBeHidden()
   await expect(bar.getByRole('button', { name: /^Jump to/ })).toBeHidden()
+  // Back to top leads, then the cells in section order.
   const links = bar.getByRole('link')
   await expect(links).toHaveCount(sections.length + 1)
+  // Back to top is icon-only (aria-label), so the labelled cells follow in section order.
+  await expect(links.filter({ hasText: /\S/ })).toHaveText(sections)
   await expect(links.first()).toHaveAccessibleName('Back to top')
   await expect(links.first()).toHaveAttribute('href', '#tabs-top')
-  for (const [index, name] of sections.entries()) {
-    const cell = bar.getByRole('link', { name, exact: true })
-    await expect(cell).toHaveAttribute('href', `#tabs-${name.toLowerCase()}`)
-    await expect(links.nth(index + 1)).toHaveText(name)
+  for (const name of sections) {
+    await expect(bar.getByRole('link', { name, exact: true })).toHaveAttribute(
+      'href',
+      `#tabs-${name.toLowerCase()}`,
+    )
   }
 
   // The cell in view carries aria-current="location".

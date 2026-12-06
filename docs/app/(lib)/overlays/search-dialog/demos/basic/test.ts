@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -18,7 +19,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -30,6 +33,8 @@ function collectErrors(page: Page) {
 
 async function openSearch(page: Page) {
   const demo = await openDemo(page)
+  // includeHidden: while the modal is open the page outside it, trigger included, is inert and
+  // leaves the accessibility tree, yet the trigger's aria-expanded is still asserted then.
   const trigger = demo.getByRole('button', { name: label, includeHidden: true })
   await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog')
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
@@ -56,7 +61,6 @@ test('basic opens with focus in the input and the default results', async ({ pag
   // Before typing, the list shows the engine's default results: the site's first ten pages.
   const options = dialog.getByRole('option')
   await expect(options.first()).toBeVisible()
-  expect(await options.count()).toBeGreaterThan(0)
   expect(await options.count()).toBeLessThanOrEqual(10)
   // Each row is a link to the result's page.
   await expect(options.first()).toHaveAttribute('href', /^\//)
@@ -101,16 +105,11 @@ test('basic closes by Escape, the close button and a press outside, returning fo
 
   await trigger.click()
   await expect(dialog).toBeVisible()
-  const box = await dialog.boundingBox()
-  expect(box).not.toBeNull()
-  // A press below the centred panel, outside it.
+  // A press in the viewport's bottom-left corner, outside the centred panel.
+  const box = (await dialog.boundingBox())!
   const viewport = page.viewportSize()!
-  const y = Math.min(viewport.height - 4, box!.y + box!.height + 40)
-  if (y > box!.y + box!.height) {
-    await page.mouse.click(4, y)
-  } else {
-    await page.mouse.click(4, 4)
-  }
+  expect(box.x).toBeGreaterThan(4)
+  await page.mouse.click(4, viewport.height - 4)
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 
@@ -125,6 +124,7 @@ test('basic moves the highlight with the arrow keys and Enter goes to the page',
 
   await input.fill('button')
   const options = dialog.getByRole('option')
+  // nth(1): the second result, the one ArrowDown moves the highlight to.
   await expect(options.nth(1)).toBeVisible()
 
   // The highlight starts on the first result.
@@ -160,4 +160,45 @@ test('basic navigates to a result chosen by pointer', async ({ page }) => {
   await expect.poll(() => new URL(page.url()).pathname).toBe(pathname)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('basic opens from the keyboard and traps focus inside the dialog', async ({ page }) => {
+  const pageErrors = collectErrors(page)
+  const demo = await openDemo(page)
+  const trigger = demo.getByRole('button', { name: label })
+
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: label })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('combobox', { name: label })).toBeFocused()
+
+  // Tabbing forward and back never leaves the modal.
+  for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+    await page.keyboard.press(key)
+    expect(await dialog.evaluate((el) => el.contains(document.activeElement)), key).toBe(true)
+  }
+
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('basic makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    // The open search sheet is sized to the viewport (24 px from its top and bottom edges).
+    docked: '[role="dialog"]',
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('button', { name: label }).click()
+      const dialog = page.getByRole('dialog', { name: label })
+      await expect(dialog).toBeVisible()
+      // A query with results: shows the search working, and keeps the unfiltered list from
+      // filling the image's height.
+      await dialog.getByRole('combobox', { name: label }).fill('button')
+      await expect(dialog.getByRole('option').first()).toBeVisible()
+    },
+  })
 })

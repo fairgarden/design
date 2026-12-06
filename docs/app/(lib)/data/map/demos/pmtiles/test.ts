@@ -11,12 +11,11 @@ const route = path
 
 async function openDemo(page: Page) {
   await page.goto(route)
-  const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
-  // fallback. The tabs are disabled until then, so wait for them before interacting.
-  await expect(
-    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  // The preview remounts, losing its state, when the loaded demo replaces the loading fallback
+  // (a single file shows no tabs to wait on). The loaded demo's base carries the `demo` class
+  // inside the wrapper, so wait for it and scope every query to it before interacting.
+  const demo = page.locator('.demo .demo').first()
+  await expect(demo).toBeVisible({ timeout: 30000 })
   return demo
 }
 
@@ -81,7 +80,6 @@ test('pmtiles shows the location figure, address, credit and index', async ({ pa
 })
 
 test('pmtiles zooms between its bounds and resets', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: zoom level stops one step short of the expected value.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -123,7 +121,6 @@ test('pmtiles zooms between its bounds and resets', async ({ page }) => {
 })
 
 test('pmtiles pans by arrow keys and by dragging', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the map frame has no bounding box when the drag starts.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
@@ -162,7 +159,6 @@ test('pmtiles pans by arrow keys and by dragging', async ({ page }) => {
 })
 
 test('pmtiles links markers and index entries both ways', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: selecting an index entry does not press its marker.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 

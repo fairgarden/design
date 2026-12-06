@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo.locator('[class*="__preview"]').first()
 }
 
@@ -53,14 +56,16 @@ test('variants shows three accordions with their default states', async ({ page 
   await expect(demo.getByRole('region', { name: 'Hours and seasons' })).toContainText(
     'Open dawn to dusk every day.',
   )
-  await expect(demo.getByText('Twelve spaces at the north lot')).toBeHidden()
-  await expect(demo.getByText('Flat and accessible')).toBeHidden()
-  await expect(demo.getByText('The plus/minus circle')).toBeHidden()
+  for (const copy of ['Twelve spaces at the north lot', 'Flat and accessible', 'The plus/minus circle']) {
+    await expect(demo.getByText(copy)).toBeAttached()
+    await expect(demo.getByText(copy)).toBeHidden()
+  }
 
   // The disabled item cannot be opened.
   const rules = demo.getByRole('button', { name: 'Preserve rules' })
   await expect(rules).toBeDisabled()
   await expect(rules).toHaveAttribute('aria-expanded', 'false')
+  await expect(demo.getByText('Unavailable while the page is updated.')).toBeHidden()
 
   // One headed accordion and one plus/minus accordion (CSS Module local names are stable).
   await expect(demo.locator('[class*="headed"]')).toHaveCount(1)
@@ -71,8 +76,16 @@ test('variants shows three accordions with their default states', async ({ page 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+async function rulesClickAttempt(demo: import('@playwright/test').Locator) {
+  const rules = demo.getByRole('button', { name: 'Preserve rules' })
+  // force: a disabled button fails Playwright's actionability check; the point is that the
+  // click lands and still changes nothing.
+  await rules.click({ force: true })
+  await expect(rules).toHaveAttribute('aria-expanded', 'false')
+  await expect(demo.getByText('Unavailable while the page is updated.')).toBeHidden()
+}
+
 test('variants opens and closes items by pointer and keyboard', async ({ page }) => {
-  test.fixme(true, 'Known bug: ArrowDown/ArrowUp on an accordion trigger does not move focus to the adjacent trigger.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
@@ -105,6 +118,33 @@ test('variants opens and closes items by pointer and keyboard', async ({ page })
   await page.keyboard.press('Space')
   await expect(hours).toHaveAttribute('aria-expanded', 'true')
 
+  // Arrows wrap within one accordion and skip the disabled item; Home and End reach the ends.
+  await page.keyboard.press('ArrowUp')
+  await expect(parking).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(hours).toBeFocused()
+  await page.keyboard.press('End')
+  await expect(parking).toBeFocused()
+  await page.keyboard.press('Home')
+  await expect(hours).toBeFocused()
+
+  // The headed accordion is its own group: arrows stay inside it.
+  const loop = demo.getByRole('button', { name: 'Meadow loop, 1.2 miles' })
+  const ridge = demo.getByRole('button', { name: 'Ridge trail, 3.4 miles' })
+  await loop.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(ridge).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(loop).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(loop).toHaveAttribute('aria-expanded', 'true')
+  await expect(demo.getByRole('region', { name: 'Meadow loop, 1.2 miles' })).toContainText(
+    'Flat and accessible',
+  )
+
+  // Clicking the disabled item does nothing.
+  await rulesClickAttempt(demo)
+
   // The plus/minus accordion behaves the same.
   const account = demo.getByRole('button', { name: 'Account settings' })
   await account.click()
@@ -117,4 +157,8 @@ test('variants opens and closes items by pointer and keyboard', async ({ page })
   await expect(account).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
 })

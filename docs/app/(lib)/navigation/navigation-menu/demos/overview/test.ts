@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -16,7 +17,9 @@ async function openDemo(page: Page) {
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
-  ).toHaveCount(0, { timeout: 15000 })
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
 
@@ -110,12 +113,13 @@ test('overview opens on hover, switches panels and closes when the pointer leave
 })
 
 test('overview keeps its search panel open while the field is in use', async ({ page }) => {
-  test.fixme(true, 'Needs investigation: the Get Involved trigger is not found after filling the search field.')
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
-  const involved = demo.getByRole('button', { name: 'Get Involved' })
+  // While its suggestion list is open, the field marks the rest of the page aria-hidden (Base UI),
+  // so the trigger is found with hidden elements included.
+  const involved = demo.getByRole('button', { name: 'Get Involved', includeHidden: true })
   await involved.hover()
   await expect(involved).toHaveAttribute('aria-expanded', 'true')
 
@@ -154,4 +158,14 @@ test('overview toggles its dropdown by pointer', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Our story' })).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('overview makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('button', { name: 'Programs' }).click()
+      await expect(page.getByRole('link', { name: 'Seed library' })).toBeVisible()
+    },
+  })
 })
