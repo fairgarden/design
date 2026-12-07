@@ -2,6 +2,17 @@
 
 ## 0.1.0-alpha.4
 
+- `Accordion` and `FAQ` move between their triggers with the arrow keys again (ArrowDown and ArrowUp, or ArrowRight and ArrowLeft when horizontal), wrapping and skipping disabled ones, and Home and End go to the first and last. Base UI 1.8 had dropped this ([#9](https://github.com/fairgarden/design/pull/9))
+- In a horizontal bar `Chart`, ArrowRight steps to the next category and ArrowLeft back, as in every other kind; they ran the other way ([#9](https://github.com/fairgarden/design/pull/9))
+- In a multiple `Combobox`, Backspace in an empty input focuses the last chip instead of removing it, so a second Backspace removes it ([#9](https://github.com/fairgarden/design/pull/9))
+- The chevron buttons of `Combobox` and `Autocomplete` are named by `triggerLabel` again, not by the field's label ([#9](https://github.com/fairgarden/design/pull/9))
+- The arrow keys, Home and End in a `Select` skip its disabled items ([#9](https://github.com/fairgarden/design/pull/9))
+- A `Search` with grouped suggestions narrows them as you type; every group used to stay listed whole ([#9](https://github.com/fairgarden/design/pull/9))
+- `FormSummary` keeps focus when it appears after a failed submit; Base UI's `Form` moved it on to the first invalid field ([#9](https://github.com/fairgarden/design/pull/9))
+- A `Dialog`'s backdrop covers the scrollbar gutter while the page is scroll-locked, so no strip of the page shows at its edge ([#9](https://github.com/fairgarden/design/pull/9))
+- Following a `SectionBar` link moves focus to its section; after the browser's own jump to it, focus had fallen back to the page's body ([#9](https://github.com/fairgarden/design/pull/9))
+- Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
+
 ## 0.1.0-alpha.3
 
 - `ScrollArea` scrolls natively, with the browser's own scrollbar, and no longer wraps Base UI's: its `Scrollbar`, `Thumb` and `Corner` parts, their data attributes and their CSS variables are gone, as the Scroll Area page lists. A horizontal scrollbar takes its room in the first paint, so `Table`, `Tabs`, `Carousel` and `NavigationMenu` no longer shift when they overflow ([#7](https://github.com/fairgarden/design/pull/7))

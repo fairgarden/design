@@ -64,3 +64,16 @@ import { TypesPreviewCard, TypesPreviewCardAdditional } from './types'
 [See Types](./types.md)
 
 Specification: `DESIGN-SYSTEM.md` §10.15 (preview card), §9.3 (link) and §7.6 (link notes in print).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/overlays/preview-card/demos/basic.png */
+          url: '/overlays/preview-card/demos/basic.png',
+          alt: 'Preview Card: a link preview',
+        },
+      ],
+    },
+  });

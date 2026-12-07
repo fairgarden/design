@@ -12,6 +12,7 @@ import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './faq.module.css'
+import { moveAccordionFocus } from '../accordion/keyboard'
 
 /*
  * FAQ (§12.5): 4–15 independent question-and-answer pairs that readers scan.
@@ -179,7 +180,10 @@ export function FAQList<Value = unknown>(props: FAQListProps<Value>) {
   const { className, multiple = true, hiddenUntilFound = true, ...rest } = props
   return (
     <BaseAccordion.Root<Value>
-      {...rest}
+      {...mergeProps(rest, {
+        onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) =>
+          moveAccordionFocus(event, rest.orientation),
+      })}
       multiple={multiple}
       hiddenUntilFound={hiddenUntilFound}
       className={resolveClassName(className, (extra) => cx(styles.list, extra))}

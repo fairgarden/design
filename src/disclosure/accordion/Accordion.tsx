@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { DisclosureGlyph } from '../collapsible'
@@ -10,6 +11,7 @@ import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './accordion.module.css'
+import { moveAccordionFocus } from './keyboard'
 
 /*
  * Accordion (§10.13): long reference content scanned by heading.
@@ -104,7 +106,10 @@ export function Accordion<Value = unknown>(props: AccordionProps<Value>) {
   return (
     <AccordionGlyphContext.Provider value={glyph ?? 'disclosure'}>
       <BaseAccordion.Root<Value>
-        {...rest}
+        {...mergeProps(rest, {
+          onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) =>
+            moveAccordionFocus(event, rest.orientation),
+        })}
         {...scope}
         multiple={multiple}
         hiddenUntilFound={hiddenUntilFound}

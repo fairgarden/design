@@ -193,6 +193,9 @@
    * Below --md-n-above the sheet already covers the page.
    */
   .covered {
+    /* `inset: 0` stops short of a stable root scrollbar gutter under the scroll
+     * lock; reach one gutter past each inline edge so no strip of page shows. */
+    inset-inline: calc(100% - 100vw);
     display: none;
     margin: 0;
     padding: 0;

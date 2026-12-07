@@ -1,0 +1,4 @@
+# Screenshot baselines (Playwright `test.ts-snapshots/`) live in Git LFS, and so do the
+# OpenGraph images the docs serve from `public/` (`pnpm test:og:update` writes them).
+docs/app/**/test.ts-snapshots/*.png filter=lfs diff=lfs merge=lfs -text
+docs/public/**/demos/*.png filter=lfs diff=lfs merge=lfs -text

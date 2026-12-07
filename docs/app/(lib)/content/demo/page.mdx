@@ -102,3 +102,16 @@ import { TypesDemo, TypesDemoAdditional } from './types'
 <TypesDemoAdditional />
 
 [See Types](./types.md)
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/demo/demos/framed.png */
+          url: '/content/demo/demos/framed.png',
+          alt: 'Demo: custom preview',
+        },
+      ],
+    },
+  });

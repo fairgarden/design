@@ -67,3 +67,16 @@ import { TypesFooter, TypesFooterAdditional } from './types'
 [See Types](./types.md)
 
 Specification: `DESIGN-SYSTEM.md` §11.13 (footer; the sitemap and newsletter column per D187), §5.10.2 (module reflow) and §7.12.3 (print).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/page/footer/demos/guide.png */
+          url: '/page/footer/demos/guide.png',
+          alt: 'Footer: field guide footer',
+        },
+      ],
+    },
+  });

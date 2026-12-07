@@ -46,9 +46,14 @@ const withMDX = createMDX({
 // site resolves: the module on its own, or the monorepo around it. (Next runs
 // this file from the docs directory, as it does the PostCSS config.)
 const nextPackage = realpathSync(
-  createRequire(path.join(process.cwd(), 'package.json')).resolve('next/package.json'),
+  createRequire(path.join(process.cwd(), 'package.json')).resolve(
+    'next/package.json'
+  )
 )
-const installRoot = nextPackage.slice(0, nextPackage.indexOf(`${path.sep}node_modules${path.sep}`))
+const installRoot = nextPackage.slice(
+  0,
+  nextPackage.indexOf(`${path.sep}node_modules${path.sep}`)
+)
 
 const nextConfig: NextConfig = {
   // Parallel dev servers (e.g. QA agents) can each use their own build dir.
@@ -57,6 +62,10 @@ const nextConfig: NextConfig = {
   // withDeploymentConfig defaults both of these the other way.
   trailingSlash: false,
   typescript: { ignoreBuildErrors: false },
+  experimental: {
+    turbopackFileSystemCacheForDev: true,
+    turbopackFileSystemCacheForBuild: true,
+  },
 }
 
 export default withDeploymentConfig(
@@ -75,5 +84,5 @@ export default withDeploymentConfig(
     // enhancer's defaults, so every window is the same in the server HTML
     // and after hydration. Options set here must go to those
     // `sourceEnhancers` too, as `[createEnhanceCodeEmphasis(options)]`.
-  })(withMDX(nextConfig)),
+  })(withMDX(nextConfig))
 )

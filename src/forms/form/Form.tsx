@@ -110,7 +110,30 @@ export function FormSummary(props: FormSummaryProps) {
   const ref = React.useRef<HTMLDivElement | null>(null)
 
   React.useEffect(() => {
-    ref.current?.focus()
+    const summary = ref.current
+    if (!summary) return
+    summary.focus()
+    // Base UI's Form then focuses the first invalid control from its own
+    // effect, which runs after this one, and calls `select()` on it, which
+    // focuses it again. Take focus back through that call, then stop
+    // guarding; stop at once if the user presses a key or a pointer first.
+    const form = summary.closest('form')
+    if (!form) return
+    const doc = summary.ownerDocument
+    const release = () => {
+      form.removeEventListener('focusin', keep, true)
+      doc.removeEventListener('pointerdown', release, true)
+      doc.removeEventListener('keydown', release, true)
+    }
+    const keep = (event: FocusEvent) => {
+      if (event.target instanceof Node && summary.contains(event.target)) return
+      queueMicrotask(release)
+      summary.focus()
+    }
+    form.addEventListener('focusin', keep, true)
+    doc.addEventListener('pointerdown', release, true)
+    doc.addEventListener('keydown', release, true)
+    return release
   }, [])
 
   const focusField = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {

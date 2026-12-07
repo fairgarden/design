@@ -397,8 +397,9 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
                   {loading || trimmed === '' ? null : emptyText(trimmed)}
                 </BaseAutocomplete.Empty>
                 <BaseAutocomplete.List className={styles.list}>
+                  {/* Render the groups Base UI filtered, not the `items` prop, so rows narrow. */}
                   {items && isGroups(items)
-                    ? items.map((group) => (
+                    ? (group: SearchSuggestionGroup) => (
                         <BaseAutocomplete.Group
                           key={group.label}
                           items={group.items}
@@ -411,7 +412,7 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
                             {(suggestion: SearchSuggestion) => renderRow(suggestion)}
                           </BaseAutocomplete.Collection>
                         </BaseAutocomplete.Group>
-                      ))
+                      )
                     : (suggestion: SearchSuggestion) => renderRow(suggestion)}
                 </BaseAutocomplete.List>
                 {seeAllHref && trimmed !== '' ? (
