@@ -196,7 +196,7 @@ importers:
         version: 0.1.0-alpha.7(supports-color@11.0.0)
       '@fairgarden/docs':
         specifier: ^0.13.4
-        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@material-symbols/svg-400':
         specifier: ^0.50.0
         version: 0.50.0
@@ -301,7 +301,7 @@ importers:
         version: link:..
       '@fairgarden/docs':
         specifier: ^0.13.4
-        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
@@ -310,7 +310,7 @@ importers:
         version: 6.21.0(@types/react@19.3.3)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       next:
         specifier: ^16.5.0
-        version: 16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pmtiles:
         specifier: ^4.5.0
         version: 4.5.0
@@ -343,8 +343,8 @@ importers:
         specifier: ^16.5.0
         version: 16.5.0(@mdx-js/loader@3.1.1(supports-color@11.0.0))(@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1))
       '@playwright/test':
-        specifier: 1.63.0
-        version: 1.63.0
+        specifier: 1.65.2
+        version: 1.65.2
       '@types/mdx':
         specifier: ^2.0.14
         version: 2.0.14
@@ -1111,8 +1111,8 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@playwright/test@1.63.0':
-    resolution: {integrity: sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2883,13 +2883,13 @@ packages:
     resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
     engines: {node: '>= 6'}
 
-  playwright-core@1.63.0:
-    resolution: {integrity: sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.63.0:
-    resolution: {integrity: sha512-+7ziBLidS4NaNCdt57SUDT+wYmmd5fmiQejUic/kb+YsYSCPyOOE9sebzMjNmQrsnNpDJqd4WHvV/8lfKfUDUg==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3911,7 +3911,7 @@ snapshots:
       - pg-native
       - supports-color
 
-  '@fairgarden/docs@0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
+  '@fairgarden/docs@0.13.4(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@babel/runtime': 7.29.17
       '@csstools/postcss-light-dark-function': 3.0.9(postcss@8.5.34)
@@ -3960,7 +3960,7 @@ snapshots:
       zx: 8.8.5
     optionalDependencies:
       '@types/react': 19.3.3
-      next: 16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       prettier: 3.10.2
     transitivePeerDependencies:
       - supports-color
@@ -4355,9 +4355,9 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@playwright/test@1.63.0':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.63.0
+      playwright: 1.65.2
 
   '@protomaps/basemaps@5.7.2': {}
 
@@ -4370,7 +4370,7 @@ snapshots:
       immer: 11.2.14
       redux: 5.0.1
       redux-thunk: 3.1.0(redux@5.0.1)
-      reselect: 5.2.0
+      reselect: 5.3.0
     optionalDependencies:
       '@types/react': 19.3.3
       react: 19.3.1
@@ -6415,7 +6415,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.0
       '@next/safe-image-optimization': 0.0.5
@@ -6435,7 +6435,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.0
       '@next/swc-win32-arm64-msvc': 16.5.0
       '@next/swc-win32-x64-msvc': 16.5.0
-      '@playwright/test': 1.63.0
+      '@playwright/test': 1.65.2
       sharp: 0.35.6(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@babel/core'
@@ -6594,11 +6594,11 @@ snapshots:
 
   pirates@4.0.7: {}
 
-  playwright-core@1.63.0: {}
+  playwright-core@1.65.2: {}
 
-  playwright@1.63.0:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.63.0
+      playwright-core: 1.65.2
 
   pmtiles@4.5.0:
     dependencies:
