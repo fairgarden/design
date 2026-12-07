@@ -2,7 +2,6 @@
 
 import * as React from 'react'
 import { Link } from '@fairgarden/design/actions/link'
-import type { DemoState } from '@fairgarden/design/content/demo/Demo'
 import { PREVIEW_HEIGHT, PREVIEW_HEIGHT_REQUEST } from './previewMessages'
 import styles from './demo.module.css'
 
@@ -91,10 +90,10 @@ function DemoFrame({ src, title, scroll }: { src: string; title: string; scroll:
  * The page-frame preview: the frame, edge to edge in the demo's preview
  * (it cancels the preview's inset), with a "Full page" link to the preview
  * route at the browser's width. With `placeholder`, an empty box the size
- * of the frame before its page reports a height stands in for it: Demo
- * renders that until the demo loads, so the frame's page loads once, in the
- * loaded demo (an engine that replaces the loading state's tree would
- * remount a frame there, and it would load its page again).
+ * of the frame before its page reports a height stands in for it: the
+ * loading state renders that until the demo loads, so the frame's page
+ * loads once, in the loaded demo (a frame that remounts loads its page
+ * again).
  */
 export function FramedPreview({
   route,
@@ -126,19 +125,21 @@ export function FramedPreview({
 /**
  * The preview renderer for a demo's `frame` option (the Demo's
  * `renderPreview`): the page-frame preview of the demo's preview route when
- * the demo is framed, else none. Until the demo loads it renders the
- * stand-in (see `FramedPreview`).
+ * the demo is framed, else none. The loading state passes `placeholder`
+ * until the demo loads (see `FramedPreview`).
  */
 export function framedPreview(
   frame: DemoFrameOption | undefined,
   url: string | undefined,
-  name: string | undefined
+  name: string | undefined,
+  { placeholder = false }: { placeholder?: boolean } = {}
 ) {
   const route = previewRoute(url)
   if (frame == null || frame === false || route == null) return undefined
-  return function renderFramedPreview(_component: React.ReactNode, { loading }: DemoState) {
-    return (
-      <FramedPreview route={route} name={name} scroll={frame === 'scroll'} placeholder={loading} />
-    )
+  const preview = (
+    <FramedPreview route={route} name={name} scroll={frame === 'scroll'} placeholder={placeholder} />
+  )
+  return function renderFramedPreview() {
+    return preview
   }
 }

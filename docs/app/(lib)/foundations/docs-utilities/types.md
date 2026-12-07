@@ -7,7 +7,7 @@
 ### createDemoFactory
 
 The engine's `createDemoFactory` with the design system's defaults
-(`DemoContent` and `DemoContentLoading`: `Demo`, `DemoTitle`,
+(`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `hostContent`, `DemoTitle`,
 `projectDir` / `projectUrl` from `SOURCE_CODE_ROOT_DIR` /
 `SOURCE_CODE_ROOT_URL`); `options` override any. `highlightAfter` is left
 to the engine's default (`'idle'`); pass `'init'` only where a demo shows

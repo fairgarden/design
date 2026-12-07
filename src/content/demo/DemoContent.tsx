@@ -14,6 +14,7 @@ import { Select } from '../../forms/select'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { demo } from './DemoFrame'
+import { DemoHostContext } from './DemoHost'
 import styles from './demo.module.css'
 
 /*
@@ -25,6 +26,9 @@ import styles from './demo.module.css'
  * the variants in a Select in its corner, and the Code Block's code section
  * embedded beneath. The engine owns the variant, file and transform state,
  * the swap, the hash deep links, the stored preferences and copy.
+ * Rendered inside a DemoLoading that hosts it (the engine's `hostContent`),
+ * it renders only the code section and reports to DemoLoading what the frame
+ * around it draws, so the preview DemoLoading rendered stays mounted.
  *
  * Implementation (CSS Modules + CVA)
  * - Module: demo.module.css; CVA function `demo`.
@@ -53,6 +57,8 @@ import styles from './demo.module.css'
  * the variant bar as its selected name and the code in full, black on white.
  */
 export { demo } from './DemoFrame'
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect
 
 /** Demo's own content props: JSON, so a demo's props (`<DemoX collapse />`) can carry them. */
 export type DemoOptions = CodeBlockOptions
@@ -83,6 +89,8 @@ export type DemoContentProps = ContentProps<DemoOptions> & {
  */
 export function DemoContent(props: DemoContentProps) {
   const { renderPreview, primary, secondary, className, ...contentProps } = props
+  // Inside a hosting DemoLoading (the engine's `hostContent`), which draws the frame.
+  const host = React.useContext(DemoHostContext)
   const collapsible = isOn(contentProps.collapse)
   const scope = useScopeAttributes()
   const codeWindow = useCodeWindow<HTMLLabelElement>()
@@ -100,6 +108,35 @@ export function DemoContent(props: DemoContentProps) {
     if (barRef.current) anchorVariantScroll(barRef.current, SWAP_ANCHOR_MS)
     demoResult.selectVariant(value)
   }
+
+  // Hosted: report what the frame draws, before paint, so the frame and the
+  // code section change together. A stable handle on the latest
+  // selectVariant, so reporting it never loops.
+  const latestSelect = React.useRef(demoResult.selectVariant)
+  useIsoLayoutEffect(() => {
+    latestSelect.current = demoResult.selectVariant
+  })
+  const selectHosted = React.useCallback((value: string) => latestSelect.current(value), [])
+  const { component, error, variants, selectedVariant, allFilesSlugs } = demoResult
+  const slugs = React.useMemo(() => allFilesSlugs.map((file) => file.slug), [allFilesSlugs])
+  const onHostedState = host?.onState
+  useIsoLayoutEffect(() => {
+    onHostedState?.({ component, error, variants, selectedVariant, slugs, selectVariant: selectHosted })
+  }, [onHostedState, component, error, variants, selectedVariant, slugs, selectHosted])
+
+  const codeSection = (
+    <CodeBlockSection
+      code={demoResult}
+      codeWindow={codeWindow}
+      collapsible={collapsible}
+      toasts={toasts}
+      embedded
+      primary={primary}
+      secondary={secondary}
+      className={styles.code}
+    />
+  )
+  if (host) return codeSection
 
   return (
     <div {...scope} className={demo({ primary, secondary, className })}>
@@ -132,16 +169,7 @@ export function DemoContent(props: DemoContentProps) {
             {renderPreview ? renderPreview(demoResult.component) : demoResult.component}
           </div>
         </div>
-        <CodeBlockSection
-          code={demoResult}
-          codeWindow={codeWindow}
-          collapsible={collapsible}
-          toasts={toasts}
-          embedded
-          primary={primary}
-          secondary={secondary}
-          className={styles.code}
-        />
+        {codeSection}
       </div>
     </div>
   )

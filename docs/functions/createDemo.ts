@@ -4,12 +4,12 @@ import {
   createDemoFactory,
   createDemoWithVariantsFactory,
 } from '@fairgarden/design/utils/docs/createDemo'
-import { Demo } from '@/components/Demo'
+import { DemoContent } from '@/components/DemoContent'
+import { DemoLoading } from '@/components/DemoLoading'
 
 // The design system's pre-wired factories, with the site's page-frame
-// preview (a `frame` demo's preview route in an iframe) around its Demo,
-// one component for both, so the preview stays mounted when the demo loads.
-const options = { DemoContent: Demo, DemoContentLoading: Demo }
+// preview (a `frame` demo's preview route in an iframe) around its Demo.
+const options = { DemoContent, DemoContentLoading: DemoLoading }
 
 /**
  * Creates a demo: the component rendered above its highlighted source.
