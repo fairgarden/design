@@ -21,7 +21,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, the rendered demo without its code panel (a CSS Module class,
   // whose local name is stable across builds), so source text and code buttons never match.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('grounds scopes a collapsible to paper and to forest', async ({ page }) => {

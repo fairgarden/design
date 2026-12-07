@@ -22,7 +22,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a CSS Module class, whose local name is
   // stable across builds).
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('ornaments shows the trails, the four marker sets and the blob mount', async ({ page }) => {

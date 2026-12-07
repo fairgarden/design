@@ -37,12 +37,12 @@ test('pmtiles shows the location figure, address, credit and index', async ({ pa
 
   const demo = await openDemo(page)
 
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Getting there', { exact: true })).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Getting there', { exact: true })).toBeVisible()
   await expect(
-    demo.locator('[class*="__preview"]').first().getByText('Parkside Community Garden, 100 Garden Lane, Brooklyn, NY', { exact: true }),
+    demo.locator('[class*="_preview"]').first().getByText('Parkside Community Garden, 100 Garden Lane, Brooklyn, NY', { exact: true }),
   ).toBeVisible()
   await expect(
-    demo.locator('[class*="__preview"]').first().getByText(
+    demo.locator('[class*="_preview"]').first().getByText(
       'Leave the station by the Lincoln Road exit; the garden is a four-minute walk east.',
     ),
   ).toBeVisible()

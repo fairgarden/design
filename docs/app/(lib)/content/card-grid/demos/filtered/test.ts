@@ -23,7 +23,7 @@ async function openDemo(page: Page) {
   ).toBeEnabled({ timeout: 30000 })
   // The rendered demo, apart from the code panel. `__preview` is a CSS Module class whose local
   // name is stable across builds; only its hash suffix changes.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 // Card title links point at the demo's own anchor; clear it so the next activation is observable.

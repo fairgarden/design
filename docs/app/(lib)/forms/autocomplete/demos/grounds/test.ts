@@ -24,7 +24,7 @@ test('grounds sets each box on its ground and the popup on white', async ({ page
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // The Demo's preview surface, without its code; each ground is a section scope in it.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   const paper = preview.locator('section[data-ground="paper"]')
   const forest = preview.locator('section[data-ground="forest"]')
 

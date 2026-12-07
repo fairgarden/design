@@ -80,7 +80,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
-        const preview = demo.locator('[class*="__preview"]').first()
+        const preview = demo.locator('[class*="_preview"]').first()
 
         await demo.getByRole('button', { name: 'Above' }).click()
         const panel = page.getByRole('dialog').filter({ hasText: 'Trailhead parking opens at dawn.' })

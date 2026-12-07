@@ -23,7 +23,7 @@ test('agenda groups sessions under a dated day', async ({ page }) => {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The rendered demo, without its code panel.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   // The timeline and its day are sections; the day holds the date head, scope and sessions.
   const day = preview.locator('section section')

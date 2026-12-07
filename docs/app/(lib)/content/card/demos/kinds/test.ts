@@ -26,7 +26,7 @@ test('kinds shows bare, faced, block and entry cards', async ({ page }) => {
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const cards = preview.getByRole('article')
   await expect(cards).toHaveCount(4)
@@ -85,7 +85,7 @@ test('kinds reaches each card link by keyboard and follows the stretched title l
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const cards = preview.getByRole('article')
   const link = (name: string) => cards.getByRole('link', { name, exact: true })

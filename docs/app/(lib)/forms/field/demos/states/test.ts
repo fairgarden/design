@@ -21,7 +21,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
-  const demo = demoRoot.locator('[class*="__preview"]').first()
+  const demo = demoRoot.locator('[class*="_preview"]').first()
 
   return {
     demo,

@@ -40,7 +40,7 @@ async function open(page: Page) {
 
   // The Demo's preview surface, the container the rendered demo sits in, without its
   // code (a CSS Module class, whose local name is stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   const carousel = preview.getByRole('region', { name: 'Wood Thrush photos' })
   const track = carousel.getByRole('region', { name: 'Slides' })
   return {

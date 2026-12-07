@@ -33,7 +33,7 @@ test('color passes primary and secondary through to each face scope', async ({ p
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const cards = preview.getByRole('article')
   await expect(cards).toHaveCount(3)
@@ -111,7 +111,7 @@ test('color follows a card title link by pointer', async ({ page }) => {
   await expect(
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   await expect(page).not.toHaveURL(/#color$/)
   await preview.getByRole('link', { name: 'Royal pairing', exact: true }).click()

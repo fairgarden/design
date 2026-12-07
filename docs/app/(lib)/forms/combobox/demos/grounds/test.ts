@@ -21,7 +21,7 @@ async function openDemo(page: Page) {
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
   ).toHaveCount(0, { timeout: 30000 })
   // Scope to the preview; the code panel repeats the source text.
-  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
+  return { demo: demo.locator('[class*="_preview"]').first(), pageErrors }
 }
 
 // Each face is the Ground section the preset's name heads.

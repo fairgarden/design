@@ -20,7 +20,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a CSS Module class, stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   return { demo, preview }
 }
 
@@ -39,7 +39,7 @@ test('variants labels each horizontal variant with its own separator', async ({ 
     await expect(preview.locator('code').nth(index)).toHaveText(variant)
     const separator = separators.nth(index)
     await expect(separator).not.toHaveAttribute('aria-orientation', 'vertical')
-    await expect(separator).toHaveClass(new RegExp(`__${variant}(\\s|$)`))
+    await expect(separator).toHaveClass(new RegExp(`_${variant}(\\s|$)`))
   }
 
   // dotted draws a run of dots; ruleDot draws hairline, dot, hairline; the others draw no parts.
@@ -61,7 +61,7 @@ test('variants divides an inline row with vertical hairlines', async ({ page }) 
   const vertical = preview.locator('[role="separator"][aria-orientation="vertical"]')
   await expect(vertical).toHaveCount(2)
   for (const index of [0, 1]) {
-    await expect(vertical.nth(index)).toHaveClass(/__hairline(\s|$)/)
+    await expect(vertical.nth(index)).toHaveClass(/_hairline(\s|$)/)
   }
 
   // Each vertical separator sits between two labels, and stretches to a visible height.

@@ -25,7 +25,7 @@ test('grounds nests a white face on paper and a paper light island in each field
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   await expect(preview.getByRole('article')).toHaveCount(3)
 
@@ -91,7 +91,7 @@ test('grounds follows the title link of a card in a dark field by pointer', asyn
   await expect(
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   await expect(page).not.toHaveURL(/#grounds$/)
   await preview

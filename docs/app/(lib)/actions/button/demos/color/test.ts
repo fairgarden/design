@@ -32,7 +32,7 @@ test('color renders each variant with its primary or secondary scale', async ({ 
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
-  const all = demo.locator('[class*="__preview"]').first().getByRole('button')
+  const all = demo.locator('[class*="_preview"]').first().getByRole('button')
   await expect(all).toHaveCount(buttons.length)
   await expect(all).toHaveText(buttons.map((b) => b.name))
 
@@ -91,7 +91,7 @@ test('color moves focus through the buttons by keyboard and takes presses', asyn
   const indigo = demo.getByRole('button', { name: buttons[1].name, exact: true })
   await indigo.click()
   await expect(indigo).toBeFocused()
-  await expect(demo.locator('[class*="__preview"]').first().getByRole('button')).toHaveCount(buttons.length)
+  await expect(demo.locator('[class*="_preview"]').first().getByRole('button')).toHaveCount(buttons.length)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

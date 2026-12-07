@@ -24,7 +24,7 @@ test('kinds composes five quotes as figures with blockquotes and captions', asyn
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // The Demo's preview surface, without its code (a stable CSS Module local name).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   // No pull quote duplicates the article, so every kind is a figure and none is a hidden aside.
   const figures = preview.getByRole('figure')

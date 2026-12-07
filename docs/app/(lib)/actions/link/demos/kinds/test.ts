@@ -28,13 +28,13 @@ test('kinds shows inline, standalone, nav, list, muted and external links', asyn
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   await expect(preview.getByRole('link')).toHaveCount(10)
 
   // Inline, in running text.
   const inline = demo.getByRole('link', { name: 'trail conditions' })
   await expect(inline).toHaveAttribute('href', '#kinds')
-  await expect(demo.locator('[class*="__preview"]').first().getByText('before you set out.')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('before you set out.')).toBeVisible()
 
   // Standalone, with a decorative chevron that stays out of its name.
   const standalone = demo.getByRole('link', { name: 'See all trails', exact: true })

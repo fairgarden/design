@@ -101,7 +101,7 @@ test('destructive keeps focus and presses unchanged', async ({ page }) => {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // Tab walks one ground's three buttons in order, then on to the next ground.
-  const all = demo.locator('[class*="__preview"]').first().getByRole('button')
+  const all = demo.locator('[class*="_preview"]').first().getByRole('button')
   await all.nth(0).focus()
   await expect(all.nth(0)).toBeFocused()
   await expect(all.nth(0)).toHaveText('Delete Trail')

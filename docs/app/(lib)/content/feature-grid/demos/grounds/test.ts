@@ -29,7 +29,7 @@ test('grounds sets one glossary grid on paper, forest and leaf', async ({ page }
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a stable CSS Module local name).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   // Three grounds, each holding one grid (the grid section writes its own scope too).
   await expect(preview.locator('[data-ground]:has([data-ground])')).toHaveCount(3)

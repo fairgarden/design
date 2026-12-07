@@ -12,6 +12,7 @@
 - A `Dialog`'s backdrop covers the scrollbar gutter while the page is scroll-locked, so no strip of the page shows at its edge ([#9](https://github.com/fairgarden/design/pull/9))
 - Following a `SectionBar` link moves focus to its section; after the browser's own jump to it, focus had fallen back to the page's body ([#9](https://github.com/fairgarden/design/pull/9))
 - Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
+- Update dependencies, among them Recharts 3.11; tested with MapLibre 6.21 ([#10](https://github.com/fairgarden/design/pull/10))
 - A demo keeps its preview mounted while it loads: the demo factories pass `@fairgarden/docs`' `hostContent`, so `DemoLoading` stays mounted and renders the loaded demo inside it, which renders only its code section (still from its own chunk). The frame, the variant Select and the live component render once, so the component keeps its state. `renderPreview` on `DemoLoading` also gets `{ loading }`, and its `className` can be a function of it. Needs `@fairgarden/docs` 0.14 ([fairgarden/docs#11](https://github.com/fairgarden/docs/pull/11)): the peer range is now `^0.14.0` ([#11](https://github.com/fairgarden/design/pull/11))
 
 ## 0.1.0-alpha.3

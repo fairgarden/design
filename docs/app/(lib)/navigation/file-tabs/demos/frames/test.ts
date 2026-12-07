@@ -25,7 +25,7 @@ async function open(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .* source|Copy code|More actions)$/ }).last()).toBeEnabled({
     timeout: 30000,
   })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('frames renders a joined and an unframed header, each on its own', async ({ page }) => {
