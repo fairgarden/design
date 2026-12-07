@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -9,6 +9,15 @@ const route = path
   .split('/app')
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
+
+/**
+ * A marker's position: its `--map-x` and `--map-y` as the browser reads them. Not the raw
+ * `style` attribute: the server writes it without spaces, the browser with them once it changes.
+ */
+const position = (marker: Locator) =>
+  marker.evaluate((el: HTMLElement) =>
+    ['--map-x', '--map-y'].map((name) => el.style.getPropertyValue(name).trim()).join(' ')
+  )
 
 async function openDemo(page: Page) {
   await page.goto(route)
@@ -146,13 +155,13 @@ test('drawing pans by arrow keys and by dragging', async ({ page }) => {
   await page.keyboard.press('+')
   await expect(status).toHaveText('Zoom 3 of 4')
 
-  const atReset = await marker.getAttribute('style')
+  const atReset = await position(marker)
   await page.keyboard.press('ArrowLeft')
-  await expect(marker).not.toHaveAttribute('style', atReset!)
-  const afterLeft = await marker.getAttribute('style')
+  await expect.poll(() => position(marker)).not.toBe(atReset)
+  const afterLeft = await position(marker)
   await page.keyboard.press('ArrowUp')
-  await expect(marker).not.toHaveAttribute('style', afterLeft!)
-  const afterKey = await marker.getAttribute('style')
+  await expect.poll(() => position(marker)).not.toBe(afterLeft)
+  const afterKey = await position(marker)
 
   // A pointer drag on the frame pans too, and never selects a marker.
   const box = (await frame.boundingBox())!
@@ -165,7 +174,7 @@ test('drawing pans by arrow keys and by dragging', async ({ page }) => {
   await expect(frame).toHaveAttribute('data-dragging', '')
   await page.mouse.up()
   await expect(frame).not.toHaveAttribute('data-dragging', '')
-  await expect(marker).not.toHaveAttribute('style', afterKey!)
+  await expect.poll(() => position(marker)).not.toBe(afterKey)
   await expect(frame.locator('[aria-pressed="true"]')).toHaveCount(0)
 
   // Reset returns the view to its extent at the first zoom step.
