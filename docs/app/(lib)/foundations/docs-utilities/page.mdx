@@ -16,7 +16,7 @@ Each is a thin wrapper over the engine's own factory with the design system's co
 
 ## createDemo
 
-`createDemo` and `createDemoWithVariants` are the engine's demo factories with `DemoLazy` as the demo content (the [Demo](../../content/demo/page.mdx) in its own chunk), `DemoLoading` until it loads, `DemoTitle` for `<DemoX.Title />`, and the source links `withDeploymentConfig` sets up (`SOURCE_CODE_ROOT_DIR`, `SOURCE_CODE_ROOT_URL`). Code highlights at the engine's default, `'idle'`: the server HTML carries the plain code, which highlights once the browser is idle. `highlightAfter` still passes through, but keep `'init'` for a demo that shows server-side highlighting, since it costs server work and page weight. `createDemoWithVariants` also passes `fallbackUsesAllVariants`, so the loading state has every variant: it draws the variant Select, and every variant's files have their `#slug` targets. The page loads the Demo's chunk only after the loading state has painted.
+`createDemo` and `createDemoWithVariants` are the engine's demo factories with the [Demo](../../content/demo/page.mdx) as both the demo content and its loading state (so the preview stays mounted when the demo loads, and its code section loads in its own chunk), `DemoTitle` for `<DemoX.Title />`, and the source links `withDeploymentConfig` sets up (`SOURCE_CODE_ROOT_DIR`, `SOURCE_CODE_ROOT_URL`). Code highlights at the engine's default, `'idle'`: the server HTML carries the plain code, which highlights once the browser is idle. `highlightAfter` still passes through, but keep `'init'` for a demo that shows server-side highlighting, since it costs server work and page weight. `createDemoWithVariants` also passes `fallbackUsesAllVariants`, so the loading state has every variant: it draws the variant Select, and every variant's files have their `#slug` targets. The page loads the code section's chunk only after the loading state has painted.
 
 ```ts filename=demos/variants/index.ts
 import { createDemoWithVariants } from '@fairgarden/design/utils/docs'
@@ -26,14 +26,13 @@ import { SeedlingCounter as Tag } from './tag/SeedlingCounter'
 export const DemoVariants = createDemoWithVariants(import.meta.url, { CssModules, Tag }, { name: 'Variants' })
 ```
 
-To change a default, build your own pair with `createDemoFactory(options)` and `createDemoWithVariantsFactory(options)`. This site passes its own content and loading state, which wrap the Demo's with its page-frame preview:
+To change a default, build your own pair with `createDemoFactory(options)` and `createDemoWithVariantsFactory(options)`. This site passes its own Demo as both the content and its loading state (one component for both, so the preview stays mounted when the demo loads), which wraps the design system's with its page-frame preview:
 
 ```ts filename=functions/createDemo.ts
 import { createDemoFactory, createDemoWithVariantsFactory } from '@fairgarden/design/utils/docs/createDemo'
-import { DemoContent } from '@/components/DemoContent'
-import { DemoLoading } from '@/components/DemoLoading'
+import { Demo } from '@/components/Demo'
 
-const options = { DemoContent, DemoContentLoading: DemoLoading }
+const options = { DemoContent: Demo, DemoContentLoading: Demo }
 
 export const createDemo = createDemoFactory(options)
 export const createDemoWithVariants = createDemoWithVariantsFactory(options)

@@ -4,16 +4,16 @@ import {
 } from '@fairgarden/docs/abstractCreateDemo'
 
 import type { DemoOptions } from '../../content/demo/DemoContent'
-import { DemoLazy } from '../../content/demo/DemoLazy'
-import { DemoLoading } from '../../content/demo/DemoLoading'
+import { Demo } from '../../content/demo/Demo'
 import { DemoTitle } from './DemoTitle'
 
 /*
  * createDemo: the docs engine's demo factories, pre-wired with the design
- * system's Demo, as fg-docs' own `createDemo`: DemoContent code-split
- * (`DemoLazy`), `DemoLoading` until it loads, `DemoTitle`, and the source
- * links `withDeploymentConfig` sets up. Every option passes through, so an
- * app replaces any of them.
+ * system's Demo, as fg-docs' own `createDemo`: `Demo` as both the content
+ * and its loading state (so the preview stays mounted at the swap, and the
+ * code section loads in its own chunk), `DemoTitle`, and the source links
+ * `withDeploymentConfig` sets up. Every option passes through, so an app
+ * replaces any of them.
  */
 
 /** The engine's demo factory options (`createDemoFactory` from `@fairgarden/docs/abstractCreateDemo`). */
@@ -34,8 +34,9 @@ function demoOptions<T extends {}>(
   defaults: Partial<DemoFactoryOptions<T>> = {},
 ): DemoFactoryOptions<T> {
   return {
-    DemoContent: DemoLazy as DemoFactoryOptions<T>['DemoContent'],
-    DemoContentLoading: DemoLoading as DemoFactoryOptions<T>['DemoContentLoading'],
+    // One component for both, so the engine keeps it mounted at the swap.
+    DemoContent: Demo as DemoFactoryOptions<T>['DemoContent'],
+    DemoContentLoading: Demo as DemoFactoryOptions<T>['DemoContentLoading'],
     DemoTitle,
     // Set by `withDeploymentConfig`: turns file:// source URLs into hosted links.
     projectDir: process.env.SOURCE_CODE_ROOT_DIR,
@@ -47,7 +48,7 @@ function demoOptions<T extends {}>(
 
 /**
  * The engine's `createDemoFactory` with the design system's defaults
- * (`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `DemoTitle`,
+ * (`DemoContent` and `DemoContentLoading`: `Demo`, `DemoTitle`,
  * `projectDir` / `projectUrl` from `SOURCE_CODE_ROOT_DIR` /
  * `SOURCE_CODE_ROOT_URL`); `options` override any. `highlightAfter` is left
  * to the engine's default (`'idle'`); pass `'init'` only where a demo shows

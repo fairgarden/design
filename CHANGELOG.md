@@ -12,6 +12,7 @@
 - A `Dialog`'s backdrop covers the scrollbar gutter while the page is scroll-locked, so no strip of the page shows at its edge ([#9](https://github.com/fairgarden/design/pull/9))
 - Following a `SectionBar` link moves focus to its section; after the browser's own jump to it, focus had fallen back to the page's body ([#9](https://github.com/fairgarden/design/pull/9))
 - Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
+- A demo keeps its preview mounted while it loads: `Demo`, the demo factories' default for both the loading state and the loaded demo, renders the frame, the variant Select and the live component once, and only the code section changes, so the component keeps its state and mounts once. It needs a `@fairgarden/docs` that renders its loading state and content in the same place ([fairgarden/docs#11](https://github.com/fairgarden/docs/pull/11)); with an earlier one, `Demo` behaves as `DemoLoading` and `DemoLazy` did. Its `renderPreview` also gets `{ loading }`, and its `className` can be a function of it ([#11](https://github.com/fairgarden/design/pull/11))
 
 ## 0.1.0-alpha.3
 

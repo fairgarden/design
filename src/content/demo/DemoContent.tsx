@@ -7,12 +7,8 @@ import { useDemo } from '@fairgarden/docs/useDemo'
 import { useScrollAnchor } from '@fairgarden/docs/useScrollAnchor'
 
 import type { CodeBlockOptions } from '../code-block/CodeBlock'
-import { isOn, variantItems } from '../code-block/CodeBlockFrame'
-import {
-  CodeBlockSection,
-  SWAP_ANCHOR_MS,
-  useCodeBlockOptions,
-} from '../code-block/CodeBlockSection'
+import { isOn, SWAP_ANCHOR_MS, variantItems } from '../code-block/CodeBlockFrame'
+import { CodeBlockSection, useCodeBlockOptions } from '../code-block/CodeBlockSection'
 import { useCopyToasts } from '../code-block/CodeBlockToasts'
 import { Select } from '../../forms/select'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
