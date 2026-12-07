@@ -2,6 +2,11 @@ import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 import { expectOpenGraph } from '../../../../og'
 
+// Ground's own element. Every component root writes data-ground too, so
+// the Ground is the one carrying a class of ground.module.css, whose hash
+// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
+const GROUND = '[class*="NWVyXW_"]'
+
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
 const route = path
@@ -20,7 +25,7 @@ async function openDemo(page: Page) {
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('band shows two bands and a ruled row, each a named section', async ({ page }) => {
@@ -46,11 +51,11 @@ test('band shows two bands and a ruled row, each a named section', async ({ page
     'email',
   )
   await expect(notes.getByRole('button', { name: 'Subscribe' })).toBeVisible()
-  await expect(notes.locator('[data-ground][class*="ground-module__"]')).toHaveCount(0)
+  await expect(notes.locator(`[data-ground]${GROUND}`)).toHaveCount(0)
 
   // The leaf campaign field: an always-light field card with its own submit label.
   const planting = demo.getByRole('region', { name: 'Join the Spring Planting' })
-  const leaf = planting.locator('[data-ground="leaf"][class*="ground-module__"]')
+  const leaf = planting.locator(`[data-ground="leaf"]${GROUND}`)
   await expect(leaf).toHaveCount(1)
   await expect(leaf).toHaveAttribute('data-theme', 'light')
   await expect(planting.getByText("We'll send dates and places near you.")).toBeVisible()

@@ -34,10 +34,10 @@ test('drawing shows the figure, numbered markers and a grouped index', async ({ 
 
   const demo = await openDemo(page)
 
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Parkside Community Garden', { exact: true }).first()).toBeVisible()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Fig. 2', { exact: true })).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Parkside Community Garden', { exact: true }).first()).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Fig. 2', { exact: true })).toBeVisible()
   await expect(
-    demo.locator('[class*="__preview"]').first().getByText('The loop trail links every garden; the orchard is still planned.'),
+    demo.locator('[class*="_preview"]').first().getByText('The loop trail links every garden; the orchard is still planned.'),
   ).toBeVisible()
 
   // The map frame: a focusable region named by the title, with the instructions as its description.

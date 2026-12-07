@@ -20,7 +20,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel repeats the demo's text.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('states shows rest, checked, disabled and read-only boxes', async ({ page }) => {

@@ -45,7 +45,7 @@ test('actions moves through its items with the arrow keys', async ({ page }) => 
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
   await expect(trigger).toBeFocused()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('No action yet.')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('No action yet.')).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -76,7 +76,7 @@ test('actions runs an item, opens the submenu and dismisses outside by pointer',
   // A plain item runs its action and closes the menu.
   await menu.getByRole('menuitem', { name: 'Download note' }).click()
   await expect(menu).toBeHidden()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Downloaded the note.')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Downloaded the note.')).toBeVisible()
 
   // The submenu opens from the keyboard on its first item; its disabled item says why.
   await trigger.click()
@@ -102,7 +102,7 @@ test('actions runs an item, opens the submenu and dismisses outside by pointer',
   await expect(submenu).toBeVisible()
   await submenu.getByRole('menuitem', { name: 'Meadow survey' }).click()
   await expect(page.getByRole('menu')).toHaveCount(0)
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Moved to Meadow survey.')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Moved to Meadow survey.')).toBeVisible()
 
   // An outside press closes without running anything.
   await trigger.click()
@@ -110,7 +110,7 @@ test('actions runs an item, opens the submenu and dismisses outside by pointer',
   await page.mouse.click(1, 1)
   await expect(menu).toBeHidden()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-  await expect(demo.locator('[class*="__preview"]').first().getByText('Moved to Meadow survey.')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('Moved to Meadow survey.')).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

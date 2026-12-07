@@ -1,6 +1,11 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 
+// Ground's own element. Every component root writes data-ground too, so
+// the Ground is the one carrying a class of ground.module.css, whose hash
+// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
+const GROUND = '[class*="NWVyXW_"]'
+
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
 const route = path
@@ -19,7 +24,7 @@ async function openDemo(page: Page) {
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('inline shows the footer form on the night band', async ({ page }) => {
@@ -28,7 +33,7 @@ test('inline shows the footer form on the night band', async ({ page }) => {
 
   const demo = await openDemo(page)
 
-  const band = demo.locator('[data-ground="night"][class*="ground-module__"]')
+  const band = demo.locator(`[data-ground="night"]${GROUND}`)
   await expect(band).toHaveCount(1)
   await expect(band).toHaveAttribute('data-theme', 'dark')
 

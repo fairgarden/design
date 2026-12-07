@@ -47,10 +47,10 @@ test('columns draws horizontal bars below 1024 px, labelled and captioned', asyn
   const chart = figure.getByRole('application', { name: caption }).locator('visible=true')
   await expect(chart).toHaveCount(1)
   // The two responsive copies differ only by their CSS Module wrapper, the only way to tell them apart.
-  const plotColumns = figure.locator('[class*="__plotColumns"]')
+  const plotColumns = figure.locator('[class*="_plotColumns"]')
   await expect(plotColumns).toHaveCount(1)
   await expect(plotColumns).toBeHidden()
-  await expect(figure.locator('[class*="__plotBars"]')).toBeVisible()
+  await expect(figure.locator('[class*="_plotBars"]')).toBeVisible()
 
   for (const month of ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']) {
     await expect(chart.getByText(month, { exact: true })).toBeVisible()

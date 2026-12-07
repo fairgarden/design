@@ -28,14 +28,14 @@ test('kinds shows a list toolbar and a figure toolbar with their state', async (
   const list = demo.getByRole('toolbar', { name: 'Survey plots' })
   const figure = demo.getByRole('toolbar', { name: 'Figure controls' })
 
-  await expect(demo.locator('[class*="__preview"]').first().getByText('list', { exact: true })).toBeVisible()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('figure', { exact: true })).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('list', { exact: true })).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByText('figure', { exact: true })).toBeVisible()
 
   await expect(list.getByText('Items (54)')).toBeVisible()
   await expect(list.getByRole('button', { name: 'Add Plot' })).toBeVisible()
   await expect(list.getByRole('button', { name: 'Recently Accessed' })).toBeVisible()
   // The caption carries the toolbar's state for print only; on screen it is present but hidden.
-  const caption = demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by recently accessed')
+  const caption = demo.locator('[class*="_preview"]').first().getByText('54 items · Sorted by recently accessed')
   await expect(caption).toHaveCount(1)
   await expect(caption).toBeHidden()
 
@@ -85,7 +85,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
 
   const sorted = list.getByRole('button', { name: 'Name', exact: true })
   await expect(sorted).toBeFocused()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by name')).toHaveCount(1)
+  await expect(demo.locator('[class*="_preview"]').first().getByText('54 items · Sorted by name')).toHaveCount(1)
 
   // Pointer: open, see the choice checked, choose "Size".
   await sorted.click()
@@ -94,7 +94,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
   await item('Size').click()
   await expect(menu).toBeHidden()
   await expect(list.getByRole('button', { name: 'Size', exact: true })).toBeVisible()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
+  await expect(demo.locator('[class*="_preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
 
   // Escape dismisses without choosing and returns focus.
   const size = list.getByRole('button', { name: 'Size', exact: true })
@@ -105,7 +105,7 @@ test('kinds sorts the list from its menu by keyboard and pointer', async ({ page
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
   await expect(size).toBeFocused()
-  await expect(demo.locator('[class*="__preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
+  await expect(demo.locator('[class*="_preview"]').first().getByText('54 items · Sorted by size')).toHaveCount(1)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

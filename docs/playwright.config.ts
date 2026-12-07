@@ -51,7 +51,10 @@ export default defineConfig({
       : undefined,
   },
   webServer: {
-    command: `pnpm build && pnpm exec next start -p ${PORT}`,
+    // `exec`, not `pnpm exec`: pnpm 12 starts what it runs in a process group
+    // of its own, which Playwright's shutdown never reaches, so the server
+    // outlived the run and the run waited on it.
+    command: `pnpm build && exec next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',

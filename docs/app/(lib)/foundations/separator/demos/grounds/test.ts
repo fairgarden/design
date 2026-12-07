@@ -21,7 +21,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a CSS Module class, stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   return { demo, preview }
 }
 
@@ -51,9 +51,9 @@ test('grounds draws three separators in each ground scope', async ({ page }) => 
     // rule, hairline and ruleDot, each carrying its ground's scope so the roles re-resolve.
     const separators = face.getByRole('separator')
     await expect(separators).toHaveCount(3)
-    await expect(separators.nth(0)).toHaveClass(/__rule(\s|$)/)
-    await expect(separators.nth(1)).toHaveClass(/__hairline(\s|$)/)
-    await expect(separators.nth(2)).toHaveClass(/__ruleDot(\s|$)/)
+    await expect(separators.nth(0)).toHaveClass(/_rule(\s|$)/)
+    await expect(separators.nth(1)).toHaveClass(/_hairline(\s|$)/)
+    await expect(separators.nth(2)).toHaveClass(/_ruleDot(\s|$)/)
     await expect(separators.nth(2).locator('svg circle')).toHaveCount(1)
     for (const i of [0, 1, 2]) {
       await expect(separators.nth(i)).toHaveAttribute('data-ground', preset)

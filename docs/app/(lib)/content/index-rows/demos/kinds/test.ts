@@ -23,7 +23,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope queries to the rendered preview, not the code panel beside it. `first()`: the outermost
   // match is the preview itself; descendants may carry `__preview` in their class names too.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 const topics = [

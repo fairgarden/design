@@ -25,7 +25,7 @@ test('handbook renders a docs page frame', async ({ page }) => {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // Scope to the preview surface: the code panel carries the same strings.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   // The main landmark carries the skip target id, the page's single h1 and its sections.
   const main = preview.getByRole('main')
@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
-        const preview = demo.locator('[class*="__preview"]').first()
+        const preview = demo.locator('[class*="_preview"]').first()
         await page.evaluate(() => document.fonts.ready)
 
         // A whole docs page, several screens long: its frame and first screen are what

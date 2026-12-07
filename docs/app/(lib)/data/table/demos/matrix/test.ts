@@ -30,7 +30,7 @@ test('matrix shows the allergen grid with its marks and notes', async ({ page })
     timeout: 30000,
   })
 
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   const table = preview.getByRole('table')
   await expect(table).toBeVisible()
   await expect(table.locator('caption')).toContainText('Table 3')
@@ -72,7 +72,7 @@ test.describe('at a narrow width', () => {
       timeout: 30000,
     })
 
-    const table = demo.locator('[class*="__preview"]').first().getByRole('table')
+    const table = demo.locator('[class*="_preview"]').first().getByRole('table')
     await expect(table).toBeVisible()
     const firstDish = table.getByRole('rowheader', { name: 'Garden burger', exact: true })
     const lastAllergen = table.getByRole('columnheader', { name: 'Sesame', exact: true })

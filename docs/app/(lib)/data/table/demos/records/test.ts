@@ -18,7 +18,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: 'Copy TableRecords.tsx source' })).toBeEnabled({
     timeout: 30000,
   })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 const byName = ['Cedar Loop', 'Heron Marsh Boardwalk', 'Meadow Link', 'Old Quarry Climb', 'Prairie Overlook']
@@ -149,7 +149,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
-        const preview = demo.locator('[class*="__preview"]').first()
+        const preview = demo.locator('[class*="_preview"]').first()
         await page.evaluate(() => document.fonts.ready)
 
         await expect(preview).toHaveScreenshot(`records-${width}-${colorScheme}.png`)

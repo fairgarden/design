@@ -31,7 +31,7 @@ test('framed standalone route renders the banner inline in the preview, above it
 
   // The live preview (a CSS Module class; its local name is stable across builds). The standalone
   // route renders the demo without `frame`, so the banner is inline, not in an iframe.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   await expect(preview.locator('iframe')).toHaveCount(0)
   await expect(preview.getByText('Saturday', { exact: true })).toBeVisible()
   await expect(preview.getByText('Twelve volunteers are planting the orchard.')).toBeVisible()
@@ -90,7 +90,7 @@ test('with frame, the docs page renders the preview route in a sized iframe with
 
   // The frame lives in the Demo's preview, and "Full page" opens the preview route.
   const demo = page.locator('.demo').filter({ has: frame })
-  await expect(demo.locator('[class*="__preview"]').first().getByTitle('Custom preview: live demo')).toBeVisible()
+  await expect(demo.locator('[class*="_preview"]').first().getByTitle('Custom preview: live demo')).toBeVisible()
   await expect(demo.getByRole('link', { name: 'Full page' })).toHaveAttribute('href', previewRoute)
 
   expect(pageErrors, 'the page should run without uncaught errors').toEqual([])

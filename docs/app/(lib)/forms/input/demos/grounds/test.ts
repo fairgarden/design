@@ -1,6 +1,11 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 
+// The Input's own element: the one carrying a class of input.module.css,
+// whose hash is ZaOkDG. Next names a production CSS module class
+// `<hash>_<name>`.
+const INPUT = '[class*="ZaOkDG_"]'
+
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
 const route = path
@@ -20,7 +25,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
-  const demo = demoRoot.locator('[class*="__preview"]').first()
+  const demo = demoRoot.locator('[class*="_preview"]').first()
   return demo
 }
 
@@ -68,7 +73,7 @@ test('grounds sets each preset scope and its plate', async ({ page }) => {
   await expect(forest.locator('[data-ground="white"]')).toHaveAttribute('data-theme', 'light')
   // The open boxes carry their scope's attributes.
   await expect(
-    forest.locator('[data-ground="forest"][class*="input-module"]').filter({ has: page.getByLabel('Email Address') }),
+    forest.locator(`[data-ground="forest"]${INPUT}`).filter({ has: page.getByLabel('Email Address') }),
   ).toHaveAttribute('data-scheme', 'dark')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

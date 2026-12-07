@@ -22,7 +22,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface (a CSS Module class, whose local name is stable across builds),
   // so the code panel's source text never matches the rendered tags.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 /** A tag's root element (a `span`, or an `a` when linked), found by its label text. */

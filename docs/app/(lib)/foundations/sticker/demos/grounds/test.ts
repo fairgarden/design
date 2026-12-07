@@ -22,7 +22,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The rendered demo, without its code panel and toolbar (a CSS Module class, whose local
   // name is stable across builds), so counts and text only see what the demo draws.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('grounds keeps the sticker its own white scope on every ground', async ({ page }) => {

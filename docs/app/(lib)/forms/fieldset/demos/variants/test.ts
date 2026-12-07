@@ -21,7 +21,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
-  const demo = demoRoot.locator('[class*="__preview"]').first()
+  const demo = demoRoot.locator('[class*="_preview"]').first()
   return demo
 }
 
@@ -38,10 +38,10 @@ test('variants shows open, framed and ledger groups and a disabled group', async
   const order = demo.getByRole('group', { name: 'Print Order' })
   const shipping = demo.getByRole('group', { name: 'Shipping Address' })
 
-  await expect(contact).toHaveClass(/__text/)
-  await expect(water).toHaveClass(/__outline/)
-  await expect(order).toHaveClass(/__ledger/)
-  await expect(shipping).toHaveClass(/__text/)
+  await expect(contact).toHaveClass(/_text/)
+  await expect(water).toHaveClass(/_outline/)
+  await expect(order).toHaveClass(/_ledger/)
+  await expect(shipping).toHaveClass(/_text/)
 
   // Open: two fields, the phone marked optional.
   await expect(contact.getByRole('textbox', { name: 'Email Address' })).toHaveAttribute('type', 'email')
@@ -55,7 +55,7 @@ test('variants shows open, framed and ledger groups and a disabled group', async
 
   // Ledger: the dotted frame and one leader per row, all decorative.
   // The fieldset's own decoration only; each Input also draws its own aria-hidden edge svg.
-  const decoration = 'svg[aria-hidden="true"][class*="__frame"], svg[aria-hidden="true"][class*="__leader"]'
+  const decoration = 'svg[aria-hidden="true"][class*="_frame"], svg[aria-hidden="true"][class*="_leader"]'
   await expect(order.locator(decoration)).toHaveCount(3)
   await expect(order.getByRole('textbox', { name: 'Heron Print' })).toHaveValue('1')
   await expect(order.getByRole('textbox', { name: 'Egret Print' })).toHaveValue('0')

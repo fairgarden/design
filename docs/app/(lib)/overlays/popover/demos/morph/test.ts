@@ -30,7 +30,7 @@ test('morph opens and closes each trigger by keyboard and pointer', async ({ pag
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // The preview alone: the code panel's controls are buttons too.
-  await expect(demo.locator('[class*="__preview"]').first().getByRole('button')).toHaveText(
+  await expect(demo.locator('[class*="_preview"]').first().getByRole('button')).toHaveText(
     panels.map(([label]) => label),
   )
 

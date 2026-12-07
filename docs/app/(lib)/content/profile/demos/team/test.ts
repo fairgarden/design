@@ -35,7 +35,7 @@ test('team lists each member with a photo, linked name and role', async ({ page 
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
 
-  const members = demo.locator('[class*="__preview"]').getByRole('list').getByRole('listitem')
+  const members = demo.locator('[class*="_preview"]').getByRole('list').getByRole('listitem')
   await expect(members).toHaveCount(people.length)
 
   for (const [index, person] of people.entries()) {
@@ -64,7 +64,7 @@ test('team moves through the member links by keyboard and follows them', async (
   page.on('pageerror', (error) => pageErrors.push(error))
   const demo = await openDemo(page)
 
-  const links = demo.locator('[class*="__preview"]').getByRole('list').getByRole('link')
+  const links = demo.locator('[class*="_preview"]').getByRole('list').getByRole('link')
   await expect(links).toHaveText(people.map((person) => person.name))
 
   // One tab stop per member, in reading order.

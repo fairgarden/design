@@ -21,7 +21,7 @@ async function open(page: Page, hash = '') {
     timeout: 30000,
   })
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('links renders each tab as a deep link and selects on a plain click', async ({ page }) => {

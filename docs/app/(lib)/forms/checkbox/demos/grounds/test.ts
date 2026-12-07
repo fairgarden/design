@@ -29,7 +29,7 @@ test('grounds repeats the same checkboxes on paper and forest', async ({ page })
   const demo = await openDemo(page)
   // The Demo's preview surface, without its code; each ground is a section scope in it (the
   // checkbox roots carry data-ground too).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   const paper = preview.locator('section[data-ground="paper"]')
   const forest = preview.locator('section[data-ground="forest"]')
   await expect(paper).toHaveCount(1)

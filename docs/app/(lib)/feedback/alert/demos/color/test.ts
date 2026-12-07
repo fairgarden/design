@@ -25,7 +25,7 @@ test('color computes the secondary from the status and lets explicit scales win'
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(code.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code panel (a stable CSS Module local name).
-  const demo = code.locator('[class*="__preview"]').first()
+  const demo = code.locator('[class*="_preview"]').first()
 
   // Three alerts, none of them danger, so all are polite status regions.
   const alerts = demo.getByRole('status')
