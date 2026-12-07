@@ -28,9 +28,7 @@ Demo, code-split: the demo factories' `DemoContent` that loads
 DemoContent (`useDemo`, the code section, the Select) in its own chunk,
 as fg-docs' DemoContentLazy. Pair it with `DemoContentLoading:
 DemoLoading`, which shows while the chunk loads. Props, `renderPreview`
-included, pass through to DemoContent. Inside a DemoLoading that hosts it
-(the engine's `hostContent`), only that DemoLoading's code section covers
-the chunk, beside the preview it keeps mounted.
+included, pass through to DemoContent.
 
 **DemoLazy Props:**
 
@@ -45,9 +43,7 @@ the chunk, beside the preview it keeps mounted.
 ### DemoLoading
 
 The loading state of a demo: the component above its precomputed code,
-with the controls disabled until the content loads. Hosting the content
-(the engine's `hostContent`), it stays mounted and the content's code
-section takes the place of its own.
+with the controls disabled until the content loads.
 
 **DemoLoading Props:**
 
@@ -55,9 +51,9 @@ section takes the place of its own.
 | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | collapse      | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`. |
 | primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
-| renderPreview | `((component: React.ReactNode, state: DemoLoadingState) => React.ReactNode)`                                                                                                                                                                                                                                                               | -       | As DemoContent's `renderPreview`, called with the component to show and&#xA;whether the demo is still loading. A preview that must mount only once&#xA;(an iframe) renders a stand-in the same size while `loading`: hosting,&#xA;DemoLoading stays mounted, so the preview then mounts once, when the demo&#xA;loads; otherwise the swap replaces this tree.      |
+| renderPreview | `((component: React.ReactNode) => React.ReactNode)`                                                                                                                                                                                                                                                                                        | -       | As DemoContent's `renderPreview`, called with the fallback's&#xA;`component`. Pass the loaded demo's, or a stand-in the same size: a&#xA;preview that must mount only once (an iframe) renders its stand-in here,&#xA;since the swap replaces the loading tree.                                                                                                    |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
-| className     | `string \| ((state: DemoLoadingState) => string \| undefined)`                                                                                                                                                                                                                                                                             | -       | The root's classes, or a function of the state that returns them.                                                                                                                                                                                                                                                                                                  |
+| className     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
 
 ## Additional Types
 
@@ -144,7 +140,7 @@ type DemoLoadingProps = ContentLoadingVariant &
   CodeIdentityProps &
   __type &
   CodeBlockOptions & {
-    renderPreview?: (component: React.ReactNode, state: DemoLoadingState) => React.ReactNode;
+    renderPreview?: (component: React.ReactNode) => React.ReactNode;
     primary?:
       | 'olive'
       | 'sage'
@@ -197,7 +193,7 @@ type DemoLoadingProps = ContentLoadingVariant &
       | 'sky'
       | 'teal'
       | 'yellow';
-    className?: string | ((state: DemoLoadingState) => string | undefined);
+    className?: string;
   };
 ```
 

@@ -11,8 +11,7 @@ import { DemoTitle } from './DemoTitle'
 /*
  * createDemo: the docs engine's demo factories, pre-wired with the design
  * system's Demo, as fg-docs' own `createDemo`: DemoContent code-split
- * (`DemoLazy`), `DemoLoading` until it loads and hosting it once it does
- * (`hostContent`, so the preview stays mounted), `DemoTitle`, and the source
+ * (`DemoLazy`), `DemoLoading` until it loads, `DemoTitle`, and the source
  * links `withDeploymentConfig` sets up. Every option passes through, so an
  * app replaces any of them.
  */
@@ -38,9 +37,6 @@ function demoOptions<T extends {}>(
     DemoContent: DemoLazy as DemoFactoryOptions<T>['DemoContent'],
     DemoContentLoading: DemoLoading as DemoFactoryOptions<T>['DemoContentLoading'],
     DemoTitle,
-    // DemoLoading stays mounted and renders the loaded demo inside it, so the
-    // preview it draws mounts once.
-    hostContent: true,
     // Set by `withDeploymentConfig`: turns file:// source URLs into hosted links.
     projectDir: process.env.SOURCE_CODE_ROOT_DIR,
     projectUrl: process.env.SOURCE_CODE_ROOT_URL,
@@ -51,7 +47,7 @@ function demoOptions<T extends {}>(
 
 /**
  * The engine's `createDemoFactory` with the design system's defaults
- * (`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `hostContent`, `DemoTitle`,
+ * (`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `DemoTitle`,
  * `projectDir` / `projectUrl` from `SOURCE_CODE_ROOT_DIR` /
  * `SOURCE_CODE_ROOT_URL`); `options` override any. `highlightAfter` is left
  * to the engine's default (`'idle'`); pass `'init'` only where a demo shows

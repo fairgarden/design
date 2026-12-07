@@ -19,7 +19,7 @@ import { JoinCrew } from './JoinCrew'
 export const DemoBasic = createDemo(import.meta.url, JoinCrew, { name: 'Basic', slug: 'basic' })
 ```
 
-`DemoLoading` renders the live component at once and the engine's precomputed fallback in the code section, in the loaded demo's frame, so the server HTML carries the component and its code, the height holds at the swap, and the `#slug` targets are there before the demo loads. It calls nothing from `useDemo`, so it stays small; its controls are disabled until the demo loads. The factories pass the engine's `hostContent`, so DemoLoading stays mounted and renders the loaded demo inside it, which renders only its code section: the frame, the variant Select and the preview render once, and the preview keeps its state. DemoContent still loads in its own chunk.
+`DemoLoading` renders the live component at once and the engine's precomputed fallback in the code section, in the loaded demo's frame, so the server HTML carries the component and its code, the height holds at the swap, and the `#slug` targets are there before the demo loads. It calls nothing from `useDemo`, so it stays small; its controls are disabled until the swap.
 
 ## Basic
 
@@ -75,7 +75,7 @@ import { DemoDemoFramed } from './demos/framed'
 
 <DemoDemoFramed.Title />
 
-`renderPreview` wraps or replaces what renders in the surface; it's called with the selected variant's component, and DemoLoading also passes `{ loading }`, true until the demo loads. A rendered preview that runs edge to edge cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`. This site's page-frame demos work this way: with `frame`, the preview is an iframe of the demo's preview route, a page outside the docs layout that renders the component alone, so viewport media resolve against the frame. "Full page" opens that route at the window's width. `renderPreview` is a function, so pass it from client components that wrap `DemoLazy` and `DemoLoading`. While `loading`, DemoLoading renders a stand-in the frame's size, so the frame mounts once, when the demo loads.
+`renderPreview` wraps or replaces what renders in the surface; it's called with the selected variant's component. A rendered preview that runs edge to edge cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`. This site's page-frame demos work this way: with `frame`, the preview is an iframe of the demo's preview route, a page outside the docs layout that renders the component alone, so viewport media resolve against the frame. "Full page" opens that route at the window's width. `renderPreview` is a function, so pass it from a client component that wraps `DemoLazy`, and give `DemoLoading` a stand-in the frame's size, so the frame mounts once, after the swap.
 
 <DemoDemoFramed frame />
 

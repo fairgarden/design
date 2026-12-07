@@ -8,23 +8,16 @@ import { framedPreview } from './FramedPreview'
 
 /**
  * The site's demo loading state: the design system's DemoLoading, with the
- * page frame. It hosts the loaded demo (the factories' `hostContent`), so it
- * stays mounted: a framed demo shows a stand-in the frame's size until the
- * demo loads, then the frame, which loads its page once. Once loaded it
- * carries `demo`, the class the browser tests wait for and find the loaded
- * demo by, as in @fairgarden/docs.
+ * page frame. A framed demo shows a stand-in the frame's size, not the
+ * frame: the swap replaces this tree, and a frame that remounts would load
+ * its page again, so it loads once, in the loaded demo.
  */
 export function DemoLoading(props: ContentLoadingProps<SiteDemoOptions>) {
   const { frame, ...fallback } = props
-  const framed = framedPreview(frame, props.url, props.name)
-  const standIn = framedPreview(frame, props.url, props.name, { placeholder: true })
   return (
     <DesignDemoLoading
       {...fallback}
-      className={(state) => (state.loading ? undefined : 'demo')}
-      renderPreview={
-        framed && standIn ? (component, state) => (state.loading ? standIn() : framed()) : undefined
-      }
+      renderPreview={framedPreview(frame, props.url, props.name, { placeholder: true })}
     />
   )
 }

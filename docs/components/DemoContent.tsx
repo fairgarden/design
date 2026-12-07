@@ -15,11 +15,9 @@ export type DemoContentProps = ContentProps<SiteDemoOptions>
 
 /**
  * The site's demo content: the design system's Demo, code-split
- * (`DemoLazy`). Hosted by the site's DemoLoading (the factories'
- * `hostContent`), it renders only the code section, and DemoLoading draws
- * the rest. Rendered on its own, a `frame` demo renders its preview route in
- * a frame, passed in as `renderPreview`, and the loaded demo carries `demo`,
- * the class the browser tests find it by, as in @fairgarden/docs.
+ * (`DemoLazy`). A `frame` demo renders its preview route in a frame,
+ * passed in as `renderPreview`. The loaded demo carries `demo`, the class
+ * the browser tests find it by, as in @fairgarden/docs.
  */
 export function DemoContent(props: DemoContentProps) {
   const { frame, ...contentProps } = props
