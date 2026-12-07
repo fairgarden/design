@@ -45,8 +45,8 @@ test('highlight gives one series slot 1 and outlines the rest', async ({ page })
   await expect(swatch('2025')).toHaveAttribute('fill', /--role-ground/)
 
   // Only the highlight chart is forced to one ink.
-  await expect(demo.locator('[class*="__oneInk"]')).toHaveCount(1)
-  await expect(demo.locator('[class*="__oneInk"]')).not.toContainText(highlightCaption)
+  await expect(demo.locator('[class*="_oneInk"]')).toHaveCount(1)
+  await expect(demo.locator('[class*="_oneInk"]')).not.toContainText(highlightCaption)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -58,7 +58,7 @@ test('highlight in one ink keeps the series apart by pattern', async ({ page }) 
   const demo = await openDemo(page)
   const figure = demo.getByRole('figure').filter({ hasText: oneInkCaption })
   await expect(figure).toHaveCount(1)
-  await expect(demo.locator('[class*="__oneInk"]')).toContainText(oneInkCaption)
+  await expect(demo.locator('[class*="_oneInk"]')).toContainText(oneInkCaption)
 
   const legendItems = figure.getByRole('listitem')
   await expect(legendItems).toHaveText(['2024', '2025', '2026'])

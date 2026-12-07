@@ -20,7 +20,7 @@ async function open(page: Page) {
   await expect(files.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]')).toHaveCount(0, {
     timeout: 30000,
   })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 const months = [

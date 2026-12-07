@@ -40,7 +40,7 @@ test('basic shows its live button above its one-file code', async ({ page }) => 
 
   // The live component renders in the preview, reachable by keyboard.
   // The preview: a CSS Module class whose local name is stable across builds.
-  const join = demo.locator('[class*="__preview"]').first().getByRole('button', { name: 'Join the Crew' })
+  const join = demo.locator('[class*="_preview"]').first().getByRole('button', { name: 'Join the Crew' })
   await expect(join).toBeVisible()
   await join.focus()
   await expect(join).toBeFocused()

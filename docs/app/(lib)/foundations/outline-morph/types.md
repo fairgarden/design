@@ -104,7 +104,7 @@ type OUTLINE_MORPH_ATTRIBUTE = 'data-outline-morph';
 ### OUTLINE_MORPH_PENDING_ATTRIBUTE
 
 The popup's attribute while an open waits for its placement (a frame or
-two, at most PLACEMENT\_FRAMES): the foundation's CSS holds the popup
+two, at most PLACEMENT_FRAMES): the foundation's CSS holds the popup
 clipped away meanwhile (still focusable, as Base UI moves focus in during
 the wait), a discrete hold, so it never paints unclipped before the morph
 starts \[D196]. A timeout removes it and the popup shows at once.

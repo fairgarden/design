@@ -20,7 +20,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
-  const demo = demoRoot.locator('[class*="__preview"]').first()
+  const demo = demoRoot.locator('[class*="_preview"]').first()
   return demo
 }
 
@@ -50,8 +50,8 @@ test('grounds sets open and framed fieldsets on the paper face and the forest fi
 
     const contact = ground.getByRole('group', { name: 'Contact' })
     const calculator = ground.getByRole('group', { name: 'Calculator' })
-    await expect(contact).toHaveClass(/__text/)
-    await expect(calculator).toHaveClass(/__outline/)
+    await expect(contact).toHaveClass(/_text/)
+    await expect(calculator).toHaveClass(/_outline/)
 
     // Each fieldset carries the scope of the ground it sits in.
     await expect(contact).toHaveAttribute('data-ground', name)

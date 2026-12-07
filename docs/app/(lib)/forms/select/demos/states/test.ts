@@ -73,7 +73,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         ).toHaveCount(0, { timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
-        const preview = demo.locator('[class*="__preview"]').first()
+        const preview = demo.locator('[class*="_preview"]').first()
         await page.evaluate(() => document.fonts.ready)
 
         await expect(preview).toHaveScreenshot(`states-${width}-${colorScheme}.png`)
@@ -87,7 +87,7 @@ test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
     portals: true,
     prepare: async ({ page, preview }) => {
       // At true size the full stack is taller than the image; drop its last field.
-      await preview.locator('[class*="__stack"] > :last-child').evaluate((el) => {
+      await preview.locator('[class*="_stack"] > :last-child').evaluate((el) => {
         ;(el as HTMLElement).style.display = 'none'
       })
       await preview.getByRole('combobox', { name: 'Trail' }).click()

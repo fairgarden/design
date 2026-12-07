@@ -25,7 +25,7 @@ async function openDemo(page: Page) {
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
   // Scope to the preview; the code panel repeats the source text.
-  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
+  return { demo: demo.locator('[class*="_preview"]').first(), pageErrors }
 }
 
 // The box is the input's nearest ancestor holding its chevron, so it spans the chips and buttons.
@@ -232,7 +232,7 @@ test('states makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
     portals: true,
     prepare: async ({ page, preview }) => {
       // At true size the full stack is taller than the image; drop its last field.
-      await preview.locator('[class*="__stack"] > :last-child').evaluate((el) => {
+      await preview.locator('[class*="_stack"] > :last-child').evaluate((el) => {
         ;(el as HTMLElement).style.display = 'none'
       })
       await preview.getByRole('combobox', { name: 'Birds Seen', exact: true }).fill('American')

@@ -24,7 +24,7 @@ async function open(page: Page, hash = '') {
   await expect(demo.getByRole('button', { name: /^(Copy .* source|Copy code|More actions)$/ }).first()).toBeEnabled({
     timeout: 30000,
   })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('agenda selects and focuses an attachment from a cover link', async ({ page }) => {

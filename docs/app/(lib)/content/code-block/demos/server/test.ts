@@ -31,7 +31,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, the rendered demo without the Demo's own code section
   // (a CSS Module class, whose local name is stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   return { demo, preview }
 }
 
@@ -44,7 +44,7 @@ test.describe('without JavaScript', () => {
 
     // No script runs, so whatever is on the page came from the server.
     await page.goto(route)
-    const preview = page.locator('.demo').first().locator('[class*="__preview"]').first()
+    const preview = page.locator('.demo').first().locator('[class*="_preview"]').first()
     const tablist = preview.getByRole('tablist', { name: 'Files' })
     await expect(tablist.getByRole('tab')).toHaveText(['SeedPacket.tsx', 'seed-packet.module.css'])
     const pre = preview.getByRole('tabpanel').locator('pre')

@@ -34,7 +34,7 @@ test('color sets each field on its primary scale', async ({ page }) => {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries text and buttons.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   await expect(preview.getByRole('textbox')).toHaveCount(2)
 

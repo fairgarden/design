@@ -36,7 +36,7 @@ test('cadence shows twelve months in the five-row cadence', async ({ page }) => 
     timeout: 30000,
   })
 
-  const table = demo.locator('[class*="__preview"]').first().getByRole('table')
+  const table = demo.locator('[class*="_preview"]').first().getByRole('table')
   await expect(table).toBeVisible()
 
   // The caption: label, title and scope note.
@@ -59,7 +59,7 @@ test('cadence shows twelve months in the five-row cadence', async ({ page }) => 
   // More than ten body rows switch the body to the five-row cadence. The cadence is purely
   // visual and exposes no state, so its CSS Module class is the only observable.
   const body = table.locator('tbody')
-  await expect(body).toHaveClass(/__cadence/)
+  await expect(body).toHaveClass(/_cadence/)
 
   // Numbers are formatted with grouping separators.
   const rowFor = (month: string) =>
@@ -73,13 +73,13 @@ test('cadence shows twelve months in the five-row cadence', async ({ page }) => 
 
   // One row is selected (the row bar), one inactive, carrying a word as well as tone. TableRow
   // exposes `selected` and `inactive` only as CSS Module classes (no ARIA state), so assert those.
-  await expect(body.locator('tr[class*="__selected"]')).toHaveCount(1)
-  await expect(may).toHaveClass(/__selected/)
-  await expect(body.locator('tr[class*="__inactive"]')).toHaveCount(1)
+  await expect(body.locator('tr[class*="_selected"]')).toHaveCount(1)
+  await expect(may).toHaveClass(/_selected/)
+  await expect(body.locator('tr[class*="_inactive"]')).toHaveCount(1)
   const december = rowFor('December (partial)')
-  await expect(december).toHaveClass(/__inactive/)
+  await expect(december).toHaveClass(/_inactive/)
   await expect(december.getByRole('rowheader')).toContainText('(partial)')
-  await expect(rowFor('June')).not.toHaveClass(/__selected|__inactive/)
+  await expect(rowFor('June')).not.toHaveClass(/_selected|_inactive/)
 
   // The row bar is decorative.
   // The row bar is the only aria-hidden element in the row's header.

@@ -19,7 +19,7 @@ async function openDemo(page: Page) {
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('grounds shows the same sliders on paper and on the forest field', async ({ page }) => {

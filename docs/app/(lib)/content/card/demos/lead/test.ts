@@ -25,7 +25,7 @@ test('lead shows the lead card and removes the unavailable card action', async (
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const cards = preview.getByRole('article')
   await expect(cards).toHaveCount(4)
@@ -95,7 +95,7 @@ test.describe('at 1280px', () => {
       demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
     ).toBeEnabled({ timeout: 30000 })
     // The preview pane: a CSS Module class, whose local name is stable across builds.
-    const preview = demo.locator('[class*="__preview"]').first()
+    const preview = demo.locator('[class*="_preview"]').first()
 
     const card = (name: string) =>
       preview.getByRole('article').filter({ has: page.getByRole('heading', { name }) })
@@ -135,7 +135,7 @@ test('lead card actions take the pointer while the rest of the card follows its 
     demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first(),
   ).toBeEnabled({ timeout: 30000 })
   // The preview pane: a CSS Module class, whose local name is stable across builds.
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const owl = preview
     .getByRole('article')

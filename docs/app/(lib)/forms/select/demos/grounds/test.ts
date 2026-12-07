@@ -18,7 +18,7 @@ async function openDemo(page: Page) {
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
   ).toHaveCount(0, { timeout: 30000 })
   // Scope to the preview surface; the code panel carries its own grounds and controls.
-  return demo.locator('[class*="__preview"]').first()
+  return demo.locator('[class*="_preview"]').first()
 }
 
 test('grounds shows the same two selects on paper and on forest', async ({ page }) => {

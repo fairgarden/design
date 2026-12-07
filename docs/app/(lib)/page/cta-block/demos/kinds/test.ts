@@ -78,7 +78,7 @@ test('kinds renders five sections labelled by their headlines with their actions
   await expect(sunburst.getByText('Keep exploring', { exact: true })).toBeVisible()
   // Scoped to the preview: the code panel carries the kicker's string too.
   await expect(
-    demo.locator('[class*="__preview"]').first().getByText('Keep exploring', { exact: true }),
+    demo.locator('[class*="_preview"]').first().getByText('Keep exploring', { exact: true }),
   ).toHaveCount(1)
 
   // Support lines on the mission and deep kinds.

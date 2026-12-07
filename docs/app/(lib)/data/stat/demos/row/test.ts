@@ -30,7 +30,7 @@ test('row sets each stat as a term and its definitions', async ({ page }) => {
   const demo = await openDemo(page)
 
   // Two rows: four stats, then two.
-  const rows = demo.locator('[class*="__preview"]').first().locator('dl')
+  const rows = demo.locator('[class*="_preview"]').first().locator('dl')
   await expect(rows).toHaveCount(2)
   const four = rows.filter({ hasText: 'Land protected' })
   const two = rows.filter({ hasText: 'Volunteer hours' })

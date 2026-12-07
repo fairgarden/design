@@ -27,7 +27,7 @@ test('grounds frames the quote on paper and forest and holds a band on clay', as
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
   // The Demo's preview surface, without its code (a stable CSS Module local name).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   await expect(preview.locator('section[data-ground]')).toHaveCount(3)
   await expect(preview.getByRole('figure')).toHaveCount(3)

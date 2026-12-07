@@ -22,7 +22,7 @@ async function openDemo(page: Page) {
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
+  return { demo: demo.locator('[class*="_preview"]').first(), pageErrors }
 }
 
 test('editorial renders the type-only hero and the night media hero with its entry cards', async ({

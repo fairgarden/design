@@ -26,7 +26,7 @@ test('grounds sets a forest field, the page ground and the ticker', async ({ pag
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(outer.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface: the code panel carries its own text and grounds.
-  const demo = outer.locator('[class*="__preview"]').first()
+  const demo = outer.locator('[class*="_preview"]').first()
 
   // Three labelled marquee sections, named by their `label`.
   const fielded = demo.getByRole('region', { name: 'What we stand for', exact: true })

@@ -28,7 +28,7 @@ test('disabled keeps every tab and its trigger disabled, the selection unchanged
   await expect(demo.getByRole('button', { name: /^(Copy .* source|Copy code|More actions)$/ }).last()).toBeEnabled({
     timeout: 30000,
   })
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
 
   const tablist = preview.getByRole('tablist', { name: 'Spring packet' })
   const tabs = tablist.getByRole('tab')

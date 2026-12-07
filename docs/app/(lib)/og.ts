@@ -449,14 +449,14 @@ async function openDemo(page: Page, route: string, chosen: Locator | undefined) 
   // fallback. The code's file tabs are disabled until then, so wait for them before interacting
   // (tabs inside the preview are the demo's own, and may be disabled on purpose).
   await expect(
-    demo.locator('[role="tab"]:is([aria-disabled="true"], [disabled]):not([class*="__preview"] *)'),
+    demo.locator('[role="tab"]:is([aria-disabled="true"], [disabled]):not([class*="_preview"] *)'),
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({
     timeout: 30000,
   })
   // The Demo's preview surface (a CSS Module class, whose local name is stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   await page.evaluate(async () => {
     await document.fonts.ready
   })

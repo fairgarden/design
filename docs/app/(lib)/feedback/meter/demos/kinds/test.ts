@@ -25,7 +25,7 @@ async function openDemo(page: Page) {
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope assertions to the Demo's preview surface (a CSS Module class, whose local name is
   // stable across builds), so the code panel never matches.
-  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
+  return { demo: demo.locator('[class*="_preview"]').first(), pageErrors }
 }
 
 test('kinds labels four meters with their ranges and values', async ({ page }) => {

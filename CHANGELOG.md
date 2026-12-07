@@ -12,6 +12,7 @@
 - A `Dialog`'s backdrop covers the scrollbar gutter while the page is scroll-locked, so no strip of the page shows at its edge ([#9](https://github.com/fairgarden/design/pull/9))
 - Following a `SectionBar` link moves focus to its section; after the browser's own jump to it, focus had fallen back to the page's body ([#9](https://github.com/fairgarden/design/pull/9))
 - Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
+- Update dependencies, among them Recharts 3.11; tested with MapLibre 6.21 ([#10](https://github.com/fairgarden/design/pull/10))
 
 ## 0.1.0-alpha.3
 

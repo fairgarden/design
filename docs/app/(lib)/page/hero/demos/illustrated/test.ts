@@ -1,6 +1,11 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 
+// Ground's own element. Every component root writes data-ground too, so
+// the Ground is the one carrying a class of ground.module.css, whose hash
+// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
+const GROUND = '[class*="NWVyXW_"]'
+
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
 const route = path
@@ -22,7 +27,7 @@ async function openDemo(page: Page) {
   ).toHaveCount(0, { timeout: 30000 })
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
-  return { demo: demo.locator('[class*="__preview"]').first(), pageErrors }
+  return { demo: demo.locator('[class*="_preview"]').first(), pageErrors }
 }
 
 test('illustrated sets the lockup and sticker in the leaf field', async ({ page }) => {
@@ -40,7 +45,7 @@ test('illustrated sets the lockup and sticker in the leaf field', async ({ page 
   await expect(title.getByText('here', { exact: true })).toBeVisible()
 
   // The campaign field is a leaf Ground inside the band, fixed to light mode.
-  const field = hero.locator('[data-ground="leaf"][class*="ground-module__"]')
+  const field = hero.locator(`[data-ground="leaf"]${GROUND}`)
   await expect(field).toHaveCount(1)
   await expect(field).toHaveAttribute('data-theme', 'light')
   await expect(field).toContainText('Grown right here')

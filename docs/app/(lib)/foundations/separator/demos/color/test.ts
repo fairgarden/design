@@ -20,7 +20,7 @@ async function openDemo(page: Page) {
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // The Demo's preview surface, without its code (a CSS Module class, stable across builds).
-  const preview = demo.locator('[class*="__preview"]').first()
+  const preview = demo.locator('[class*="_preview"]').first()
   return { demo, preview }
 }
 
@@ -43,12 +43,12 @@ test('color recolors separators with the primary scale', async ({ page }) => {
   }
 
   // Without a primary, the separator inherits the scope: no primary scale class of its own.
-  await expect(separators.nth(0)).not.toHaveClass(/__primary[A-Z]/)
-  await expect(separators.nth(0)).toHaveClass(/__rule(\s|$)/)
-  await expect(separators.nth(1)).toHaveClass(/__primaryPlum(\s|$)/)
-  await expect(separators.nth(1)).toHaveClass(/__rule(\s|$)/)
-  await expect(separators.nth(2)).toHaveClass(/__primaryIndigo(\s|$)/)
-  await expect(separators.nth(2)).toHaveClass(/__doubleHair(\s|$)/)
+  await expect(separators.nth(0)).not.toHaveClass(/_primary[A-Z]/)
+  await expect(separators.nth(0)).toHaveClass(/_rule(\s|$)/)
+  await expect(separators.nth(1)).toHaveClass(/_primaryPlum(\s|$)/)
+  await expect(separators.nth(1)).toHaveClass(/_rule(\s|$)/)
+  await expect(separators.nth(2)).toHaveClass(/_primaryIndigo(\s|$)/)
+  await expect(separators.nth(2)).toHaveClass(/_doubleHair(\s|$)/)
 
   // The plum and indigo rules actually paint differently from the scope default.
   const colors = await separators.evaluateAll((elements) =>

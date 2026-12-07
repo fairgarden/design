@@ -23,7 +23,7 @@ test('grounds shows the same fields on paper and on the forest field', async ({ 
   // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
   await expect(demoRoot.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   // Scope to the preview surface; the code panel also carries grounds, buttons and text.
-  const demo = demoRoot.locator('[class*="__preview"]').first()
+  const demo = demoRoot.locator('[class*="_preview"]').first()
 
   // The paper face follows the page mode; the forest field is always dark.
   const paper = demo.locator('section[data-ground="paper"]').filter({ has: page.getByRole('textbox') })

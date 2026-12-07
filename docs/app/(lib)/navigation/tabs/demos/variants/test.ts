@@ -23,7 +23,7 @@ test('variants moves between tabs with the arrow keys and chooses with Enter', a
   ).toHaveCount(0, { timeout: 30000 })
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
 
-  const preview = demo.locator('[class*="__preview"]')
+  const preview = demo.locator('[class*="_preview"]')
   const tablist = preview.getByRole('tablist').filter({ has: page.getByRole('tab', { name: 'Overview' }) })
   await expect(tablist).toHaveCount(1)
   const overview = tablist.getByRole('tab', { name: 'Overview' })
@@ -94,7 +94,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         ).toHaveCount(0, { timeout: 30000 })
         // The Demo's preview surface, the container the rendered demo sits in, without its
         // code (a CSS Module class, whose local name is stable across builds).
-        const preview = demo.locator('[class*="__preview"]').first()
+        const preview = demo.locator('[class*="_preview"]').first()
         await page.evaluate(() => document.fonts.ready)
 
         await expect(preview).toHaveScreenshot(`variants-${width}-${colorScheme}.png`)

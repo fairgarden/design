@@ -1,6 +1,11 @@
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
+// Ground's own element. Every component root writes data-ground too, so
+// the Ground is the one carrying a class of ground.module.css, whose hash
+// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
+const GROUND = '[class*="NWVyXW_"]'
+
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
 const route = path
@@ -25,7 +30,7 @@ test('grounds sets one toolbar on each ground, the deep field fixed dark', async
 
   // A light page ground, a pastel and a deep field, each its own scope. Only the Ground elements
   // themselves carry the ground class; the toolbars inside them repeat the inherited attributes.
-  const grounds = demo.locator('[class*="__preview"]').first().locator('[data-ground][class*="ground-module__"]')
+  const grounds = demo.locator('[class*="_preview"]').first().locator(`[data-ground]${GROUND}`)
   await expect(grounds).toHaveCount(3)
   await expect(grounds.nth(0)).toHaveAttribute('data-tone', 'light-base')
   await expect(grounds.nth(1)).toHaveAttribute('data-tone', 'tinted')

@@ -1,9 +1,12 @@
 packages:
   - docs
 
+allowBuilds:
+  unrs-resolver: true
+
 linkWorkspacePackages: true
 
-onlyBuiltDependencies:
-  - unrs-resolver
+minimumReleaseAgeExclude:
+  - '@fairgarden/docs@0.13.4'
 
 saveWorkspaceProtocol: false

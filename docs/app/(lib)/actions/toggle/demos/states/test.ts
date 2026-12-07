@@ -70,7 +70,7 @@ test('states toggles text toggles by pointer and keyboard', async ({ page }) => 
 test('states swaps the icon toggle name and announces its status', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
-  const status = demo.locator('[class*="__preview"]').first().locator('[aria-live="polite"]')
+  const status = demo.locator('[class*="_preview"]').first().locator('[aria-live="polite"]')
   const play = demo.getByRole('button', { name: 'Play Birdsong' })
   await expect(play).toHaveAttribute('aria-pressed', 'false')
   await expect(status).toHaveText('Paused')

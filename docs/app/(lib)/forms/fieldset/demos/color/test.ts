@@ -38,9 +38,9 @@ test('color shows two groups, each taking its own primary scale', async ({ page 
 
   // The primary axis is a scales module class; the open default and the framed outline differ.
   await expect(plum).toHaveClass(/primaryPlum/)
-  await expect(plum).toHaveClass(/__text/)
+  await expect(plum).toHaveClass(/_text/)
   await expect(indigo).toHaveClass(/primaryIndigo/)
-  await expect(indigo).toHaveClass(/__outline/)
+  await expect(indigo).toHaveClass(/_outline/)
 
   // Each group holds one labelled, enabled field.
   const city = plum.getByRole('textbox', { name: 'City' })
