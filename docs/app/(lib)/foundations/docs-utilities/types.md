@@ -7,7 +7,8 @@
 ### createDemoFactory
 
 The engine's `createDemoFactory` with the design system's defaults
-(`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `DemoTitle`,
+(`DemoContentFrame: DemoFrame`, `DemoContent: DemoLazy`,
+`DemoContentLoading: DemoLoading`, `DemoTitle`,
 `projectDir` / `projectUrl` from `SOURCE_CODE_ROOT_DIR` /
 `SOURCE_CODE_ROOT_URL`); `options` override any. `highlightAfter` is left
 to the engine's default (`'idle'`); pass `'init'` only where a demo shows
@@ -29,8 +30,8 @@ type ReturnValue = __type;
 
 As `createDemoFactory`, over the engine's `createDemoWithVariantsFactory`,
 with `fallbackUsesAllVariants: true`: the loading state gets every
-variant, so it draws the variant Select (nothing shifts at the swap) and
-every variant's `#slug` targets.
+variant, so every variant's `#slug` targets are there before the code
+loads.
 
 **Parameters:**
 

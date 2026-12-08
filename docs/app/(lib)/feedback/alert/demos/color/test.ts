@@ -17,7 +17,7 @@ test('color computes the secondary from the status and lets explicit scales win'
 
   await page.goto(route)
   const code = page.locator('.demo').first()
-  // The preview remounts when the demo's code content replaces the loading fallback. The tabs
+  // The demo's code loads after the page, and replaces the loading fallback. The tabs
   // are disabled until then, so wait for them before asserting.
   await expect(
     code.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),

@@ -6,13 +6,15 @@ import { cva } from 'class-variance-authority'
 import { DisclosureGlyph } from '../../disclosure/collapsible'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { SWAP_DURATION_MS } from '../../utils/tokens'
 import styles from './code-block.module.css'
 
 /*
  * Internal to Code Block and Demo: the frame parts the loaded block and its
  * loading state share: the CVA function and the window's toggle (the
  * header, with its hanging actions, is File Tabs'). No docs engine runtime
- * here, so the loading path (CodeBlockLoading, DemoLoading) stays light.
+ * here, so the loading path (CodeBlockLoading, DemoLoading) and Demo's
+ * frame (DemoFrame) stay light.
  * Not exported from the index; `codeBlock` is re-exported by CodeBlock.
  */
 
@@ -30,6 +32,9 @@ export const codeBlock = cva(styles.base, {
     embedded: false,
   },
 })
+
+/** A swap's scroll-anchor window: twice the swap (the source's 700 ms). */
+export const SWAP_ANCHOR_MS = 2 * SWAP_DURATION_MS
 
 /** Display names for variant keys, as in the source. */
 const VARIANT_LABELS: Readonly<Record<string, string>> = { CssModules: 'CSS Modules' }

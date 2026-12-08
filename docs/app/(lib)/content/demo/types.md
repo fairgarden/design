@@ -6,54 +6,64 @@
 
 ### DemoContent
 
-A demo: the live component on the page ground, with a Select of the
-variants in its top-start corner (two or more), above the embedded code
-with the file tabs, the actions (copy, copy link, view source, TS | JS)
-and, with `collapse`, the window. Every file's `#slug` has a hidden
-scroll target before the frame.
+A demo's loaded code, beneath the live component in its frame: the
+embedded code with the file tabs, the actions (copy, copy link, view
+source, TS | JS) and, with `collapse`, the window. Every file's `#slug`
+has a hidden scroll target at the frame's top.
 
 **DemoContent Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                            |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| collapse      | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`.                     |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale: frame, labels, syntax inks, focus ring. Never defaulted \[D133].                                                                                                                                                                                                                                                                                                        |
-| renderPreview | `((component: React.ReactNode) => React.ReactNode)`                                                                                                                                                                                                                                                                                        | -       | Wraps or replaces what renders in the preview surface, such as a docs&#xA;site's iframe of the demo's own page. Called with useDemo's `component`.&#xA;Default: the component as is. A rendered preview that runs edge to edge&#xA;cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`.&#xA;A function, so pass it from a client component that wraps DemoContent. |
-| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted.                                                                                                                                                                                                                                                                                                   |
-| className     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                      |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                        |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| collapse  | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`. |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale: labels, syntax inks, focus ring. Never defaulted: omitted, the code inherits the frame's \[D133].                                                                                                                                                                                                                                                   |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted: omitted, the code inherits the frame's.                                                                                                                                                                                                                                       |
+
+### DemoFrame
+
+A demo's frame: the live component on the page ground, with a Select of
+the variants in its top-start corner (two or more), above the code
+section it is given as `children`: the loading state, then the loaded
+code.
+
+**DemoFrame Props:**
+
+| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale: frame, labels, syntax inks, focus ring. Never defaulted \[D133].                                                                                                                                                                                                                                                                                                            |
+| renderPreview | `((component: React.ReactNode) => React.ReactNode)`                                                                                                                                                                                                                                                                                        | -       | Wraps or replaces what renders in the preview surface, such as a docs&#xA;site's iframe of the demo's own page. Called with the frame's&#xA;`component`. Default: the component as is. A rendered preview that runs&#xA;edge to edge cancels the surface's inset with&#xA;`margin: calc(-1 * var(--demo-inset))`. A function, so pass it from a&#xA;client component that wraps DemoFrame. |
+| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted.                                                                                                                                                                                                                                                                                                       |
+| className     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ### DemoLazy
 
 Demo, code-split: the demo factories' `DemoContent` that loads
-DemoContent (`useDemo`, the code section, the Select) in its own chunk,
-as fg-docs' DemoContentLazy. Pair it with `DemoContentLoading:
-DemoLoading`, which shows while the chunk loads. Props, `renderPreview`
-included, pass through to DemoContent.
+DemoContent (`useDemo` and the code section) in its own chunk, as
+fg-docs' DemoContentLazy. Pair it with `DemoContentLoading: DemoLoading`,
+which shows while the chunk loads, and `DemoContentFrame: DemoFrame`,
+which holds the live component throughout. Props pass through to
+DemoContent.
 
 **DemoLazy Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                            |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| collapse      | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`.                     |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale: frame, labels, syntax inks, focus ring. Never defaulted \[D133].                                                                                                                                                                                                                                                                                                        |
-| renderPreview | `((component: React.ReactNode) => React.ReactNode)`                                                                                                                                                                                                                                                                                        | -       | Wraps or replaces what renders in the preview surface, such as a docs&#xA;site's iframe of the demo's own page. Called with useDemo's `component`.&#xA;Default: the component as is. A rendered preview that runs edge to edge&#xA;cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`.&#xA;A function, so pass it from a client component that wraps DemoContent. |
-| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted.                                                                                                                                                                                                                                                                                                   |
-| className     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                      |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                        |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| collapse  | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`. |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale: labels, syntax inks, focus ring. Never defaulted: omitted, the code inherits the frame's \[D133].                                                                                                                                                                                                                                                   |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted: omitted, the code inherits the frame's.                                                                                                                                                                                                                                       |
 
 ### DemoLoading
 
-The loading state of a demo: the component above its precomputed code,
-with the controls disabled until the content loads.
+The loading state of a demo's code: its precomputed code beneath the live
+component in the frame, with the controls disabled until the content loads.
 
 **DemoLoading Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                        |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| collapse      | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`. |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
-| renderPreview | `((component: React.ReactNode) => React.ReactNode)`                                                                                                                                                                                                                                                                                        | -       | As DemoContent's `renderPreview`, called with the fallback's&#xA;`component`. Pass the loaded demo's, or a stand-in the same size: a&#xA;preview that must mount only once (an iframe) renders its stand-in here,&#xA;since the swap replaces the loading tree.                                                                                                    |
-| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
-| className     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                        |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| collapse  | `boolean \| 'true'`                                                                                                                                                                                                                                                                                                                        | -       | Collapses the code to its window (`@focus`, emphasis) with the "Show all {n} lines" toggle,&#xA;where the code has one. A fence flag (` ```tsx collapse `) arrives as the string `'true'`,&#xA;which counts. Not `collapsible`: the engine hands a ContentLoading its own `collapsible`&#xA;(whether a file has a window), which would shadow it. Default `false`. |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary scale, as DemoContent's. Never defaulted: omitted, the code inherits the frame's \[D133].                                                                                                                                                                                                                                                                  |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale, as DemoContent's. Never defaulted: omitted, the code inherits the frame's.                                                                                                                                                                                                                                                                        |
 
 ## Additional Types
 
@@ -67,13 +77,77 @@ type demo = demo;
 
 ### DemoContentProps
 
-Props for DemoContent: the content props the demo factories hand over, plus the preview hook and scales.
+Props for DemoContent: the content props the demo factories hand over, plus the scales.
 
 ```typescript
 type DemoContentProps = CodeIdentityProps &
-  Pick<CodeContentProps, 'code' | 'components' | 'variantType'> &
+  Pick<CodeContentProps, 'code' | 'variantType'> &
   __type &
   CodeBlockOptions & {
+    primary?:
+      | 'olive'
+      | 'sage'
+      | 'slate'
+      | 'sand'
+      | 'gray'
+      | 'mauve'
+      | 'brown'
+      | 'bronze'
+      | 'gold'
+      | 'red'
+      | 'ruby'
+      | 'crimson'
+      | 'tomato'
+      | 'pink'
+      | 'plum'
+      | 'indigo'
+      | 'iris'
+      | 'violet'
+      | 'purple';
+    secondary?:
+      | 'olive'
+      | 'sage'
+      | 'slate'
+      | 'sand'
+      | 'gray'
+      | 'mauve'
+      | 'brown'
+      | 'bronze'
+      | 'gold'
+      | 'red'
+      | 'ruby'
+      | 'crimson'
+      | 'tomato'
+      | 'pink'
+      | 'plum'
+      | 'indigo'
+      | 'iris'
+      | 'violet'
+      | 'purple'
+      | 'amber'
+      | 'blue'
+      | 'cyan'
+      | 'grass'
+      | 'green'
+      | 'jade'
+      | 'lime'
+      | 'mint'
+      | 'orange'
+      | 'sky'
+      | 'teal'
+      | 'yellow';
+  };
+```
+
+### DemoFrameProps
+
+Props for DemoFrame: what the demo factories hand `DemoContentFrame`, plus
+the preview hook and scales. The demo's own options (`collapse`) reach it
+too, as they do every part of a demo, but only the code acts on them.
+
+```typescript
+type DemoFrameProps = CodeIdentityProps &
+  __type & {
     renderPreview?: (component: React.ReactNode) => React.ReactNode;
     primary?:
       | 'olive'
@@ -133,14 +207,13 @@ type DemoContentProps = CodeIdentityProps &
 
 ### DemoLoadingProps
 
-Props for DemoLoading: what the demo factories hand `DemoContentLoading`, plus the preview hook and scales.
+Props for DemoLoading: what the demo factories hand `DemoContentLoading`, plus the scales.
 
 ```typescript
 type DemoLoadingProps = ContentLoadingVariant &
   CodeIdentityProps &
   __type &
   CodeBlockOptions & {
-    renderPreview?: (component: React.ReactNode) => React.ReactNode;
     primary?:
       | 'olive'
       | 'sage'
@@ -193,7 +266,6 @@ type DemoLoadingProps = ContentLoadingVariant &
       | 'sky'
       | 'teal'
       | 'yellow';
-    className?: string;
   };
 ```
 
@@ -215,5 +287,6 @@ type DemoOptions = {
 
 ## Export Groups
 
-- `DemoContent`: `DemoLoading`, `DemoLoadingProps`, `DemoContent`, `demo`, `DemoOptions`, `DemoContentProps`, `DemoLazy`
-- `DemoLoading`: `DemoLoading`, `DemoLoadingProps`, `DemoContent`, `demo`, `DemoOptions`, `DemoContentProps`, `DemoLazy`
+- `DemoFrame`: `DemoFrame`, `DemoFrameProps`, `DemoLoading`, `DemoLoadingProps`, `DemoContent`, `demo`, `DemoOptions`, `DemoContentProps`, `DemoLazy`
+- `DemoContent`: `DemoFrame`, `DemoFrameProps`, `DemoLoading`, `DemoLoadingProps`, `DemoContent`, `demo`, `DemoOptions`, `DemoContentProps`, `DemoLazy`
+- `DemoLoading`: `DemoFrame`, `DemoFrameProps`, `DemoLoading`, `DemoLoadingProps`, `DemoContent`, `demo`, `DemoOptions`, `DemoContentProps`, `DemoLazy`

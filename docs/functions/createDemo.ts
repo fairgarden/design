@@ -3,13 +3,13 @@ import 'server-only'
 import {
   createDemoFactory,
   createDemoWithVariantsFactory,
+  type DemoFactoryOptions,
 } from '@fairgarden/design/utils/docs/createDemo'
-import { DemoContent } from '@/components/DemoContent'
-import { DemoLoading } from '@/components/DemoLoading'
+import { DemoFrame, type SiteDemoOptions } from '@/components/DemoFrame'
 
-// The design system's pre-wired factories, with the site's page-frame
-// preview (a `frame` demo's preview route in an iframe) around its Demo.
-const options = { DemoContent, DemoContentLoading: DemoLoading }
+// The design system's pre-wired factories, with the site's frame: the page
+// frame (a `frame` demo's preview route in an iframe) in the Demo's preview.
+const options: Partial<DemoFactoryOptions<SiteDemoOptions>> = { DemoContentFrame: DemoFrame }
 
 /**
  * Creates a demo: the component rendered above its highlighted source.

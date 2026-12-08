@@ -12,7 +12,7 @@ import { SWAP_DURATION_MS } from '../../utils/tokens'
 import { useMediaQuery } from '../../utils/useMediaQuery'
 import { CodeActionsMenu } from './CodeActionsMenu'
 import { CodeBlockHeader } from './CodeBlockHeader'
-import { codeBlock, CodeBlockToggle, variantItems } from './CodeBlockFrame'
+import { codeBlock, CodeBlockToggle, SWAP_ANCHOR_MS, variantItems } from './CodeBlockFrame'
 import { CopyToaster, type CopyToasts } from './CodeBlockToasts'
 import styles from './code-block.module.css'
 
@@ -25,9 +25,6 @@ import styles from './code-block.module.css'
  * (file, variant, transform, window, hash); this renders it. Not exported
  * from the index.
  */
-
-/** A swap's scroll-anchor window: twice the swap (the source's 700 ms). */
-export const SWAP_ANCHOR_MS = 2 * SWAP_DURATION_MS
 
 /**
  * The options Code Block and Demo pass `useCode` / `useDemo`, as fg-docs'

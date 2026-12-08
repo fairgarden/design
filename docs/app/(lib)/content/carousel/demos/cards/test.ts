@@ -15,7 +15,7 @@ async function openDemo(page: Page) {
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
@@ -152,7 +152,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       test('cards matches its screenshot', { tag: '@screenshot' }, async ({ page }) => {
         await page.goto(route)
         const demo = page.locator('.demo').first()
-        // The preview remounts, losing its state, when the demo's code content replaces the loading
+        // The demo's code loads after the page, and replaces the loading
         // fallback. The tabs are disabled until then, so wait for them before interacting.
         await expect(
           demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),

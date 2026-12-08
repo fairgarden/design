@@ -15,7 +15,7 @@ test('disabled keeps every tab and its trigger disabled, the selection unchanged
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting. (The code's
   // tabs: the preview's tabs are disabled for good.)
   const files = demo.getByRole('tablist', { name: 'Files' })

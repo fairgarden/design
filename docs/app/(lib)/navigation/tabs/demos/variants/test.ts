@@ -15,7 +15,7 @@ test('variants moves between tabs with the arrow keys and chooses with Enter', a
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting. (The code's
   // tabs: the preview has a disabled tab of its own.)
   await expect(
@@ -84,7 +84,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       test('variants matches its screenshot', { tag: '@screenshot' }, async ({ page }) => {
         await page.goto(route)
         const demo = page.locator('.demo').first()
-        // The preview remounts, losing its state, when the demo's code content replaces the loading
+        // The demo's code loads after the page, and replaces the loading
         // fallback. The tabs are disabled until then, so wait for them before interacting. (The
         // code's tabs: the preview has a disabled tab of its own.)
         await expect(
