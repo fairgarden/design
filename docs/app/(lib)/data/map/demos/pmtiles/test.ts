@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -9,11 +9,19 @@ const route = path
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
 
+/**
+ * A marker's position: its `--map-x` and `--map-y` as the browser reads them. Not the raw
+ * `style` attribute: the server writes it without spaces, the browser with them once it changes.
+ */
+const position = (marker: Locator) =>
+  marker.evaluate((el: HTMLElement) =>
+    ['--map-x', '--map-y'].map((name) => el.style.getPropertyValue(name).trim()).join(' ')
+  )
+
 async function openDemo(page: Page) {
   await page.goto(route)
-  // The preview remounts, losing its state, when the loaded demo replaces the loading fallback
-  // (a single file shows no tabs to wait on). The loaded demo's base carries the `demo` class
-  // inside the wrapper, so wait for it and scope every query to it before interacting.
+  // The demo's frame carries the `demo` class inside the page's wrapper: scope every query to
+  // it. Its preview is live once the page hydrates, whether or not the code has loaded.
   const demo = page.locator('.demo .demo').first()
   await expect(demo).toBeVisible({ timeout: 30000 })
   return demo
@@ -128,16 +136,16 @@ test('pmtiles pans by arrow keys and by dragging', async ({ page }) => {
   const frame = demo.getByRole('region', { name: 'Getting there', exact: true })
   const marker = frame.getByRole('button', { name: '01 Parkside Community Garden', exact: true })
 
-  const atReset = await marker.getAttribute('style')
+  const atReset = await position(marker)
   await frame.focus()
   await page.keyboard.press('ArrowUp')
-  await expect(marker).not.toHaveAttribute('style', atReset!)
-  const afterUp = await marker.getAttribute('style')
+  await expect.poll(() => position(marker)).not.toBe(atReset)
+  const afterUp = await position(marker)
   await page.keyboard.press('ArrowLeft')
-  await expect(marker).not.toHaveAttribute('style', afterUp!)
+  await expect.poll(() => position(marker)).not.toBe(afterUp)
 
   // A pointer drag pans and selects nothing.
-  const beforeDrag = await marker.getAttribute('style')
+  const beforeDrag = await position(marker)
   const box = (await frame.boundingBox())!
   const x = box.x + box.width / 2
   const y = box.y + box.height / 4
@@ -148,12 +156,12 @@ test('pmtiles pans by arrow keys and by dragging', async ({ page }) => {
   await expect(frame).toHaveAttribute('data-dragging', '')
   await page.mouse.up()
   await expect(frame).not.toHaveAttribute('data-dragging', '')
-  await expect(marker).not.toHaveAttribute('style', beforeDrag!)
+  await expect.poll(() => position(marker)).not.toBe(beforeDrag)
   await expect(frame.locator('[aria-pressed="true"]')).toHaveCount(0)
 
   // Reset brings the marker back to where it started.
   await demo.getByRole('button', { name: 'Reset map view' }).click()
-  await expect(marker).toHaveAttribute('style', atReset!)
+  await expect.poll(() => position(marker)).toBe(atReset)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
