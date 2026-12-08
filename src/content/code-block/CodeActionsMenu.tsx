@@ -174,6 +174,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
           <span ref={selectRef} className={styles.variantSelect}>
             <Select
               aria-label="Variant"
+              className={styles.variantControl}
               items={variants.items}
               value={variants.selected ?? null}
               onValueChange={(value) => {

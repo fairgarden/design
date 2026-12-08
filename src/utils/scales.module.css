@@ -7,7 +7,8 @@
  * roots that declare their own scope, so a popup never inherits the root's.
  * --secondary-light-mark: the light-scope mark on step 9, the scale's own
  * contrast ink where it carries text, else `initial` so the role maps fall
- * back to --primary12 (§1.4.7).
+ * back to --primary12 (§1.4.7). --action-light-mark is the same mark for a
+ * scope's action scale, which the solid Button's label reads [D208].
  */
 @layer scales {
   .primaryAmber {
@@ -1110,6 +1111,7 @@
     --action12: var(--amber12);
     --action-contrast: var(--amber-contrast);
     --action-hover: var(--amber-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionBlue {
@@ -1127,6 +1129,7 @@
     --action12: var(--blue12);
     --action-contrast: var(--blue-contrast);
     --action-hover: var(--blue-hover);
+    --action-light-mark: initial;
   }
 
   .actionBronze {
@@ -1144,6 +1147,7 @@
     --action12: var(--bronze12);
     --action-contrast: var(--bronze-contrast);
     --action-hover: var(--bronze-hover);
+    --action-light-mark: initial;
   }
 
   .actionBrown {
@@ -1161,6 +1165,7 @@
     --action12: var(--brown12);
     --action-contrast: var(--brown-contrast);
     --action-hover: var(--brown-hover);
+    --action-light-mark: initial;
   }
 
   .actionCrimson {
@@ -1178,6 +1183,7 @@
     --action12: var(--crimson12);
     --action-contrast: var(--crimson-contrast);
     --action-hover: var(--crimson-hover);
+    --action-light-mark: initial;
   }
 
   .actionCyan {
@@ -1195,6 +1201,7 @@
     --action12: var(--cyan12);
     --action-contrast: var(--cyan-contrast);
     --action-hover: var(--cyan-hover);
+    --action-light-mark: initial;
   }
 
   .actionGold {
@@ -1212,6 +1219,7 @@
     --action12: var(--gold12);
     --action-contrast: var(--gold-contrast);
     --action-hover: var(--gold-hover);
+    --action-light-mark: initial;
   }
 
   .actionGrass {
@@ -1229,6 +1237,7 @@
     --action12: var(--grass12);
     --action-contrast: var(--grass-contrast);
     --action-hover: var(--grass-hover);
+    --action-light-mark: initial;
   }
 
   .actionGray {
@@ -1246,6 +1255,7 @@
     --action12: var(--gray12);
     --action-contrast: var(--gray-contrast);
     --action-hover: var(--gray-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionGreen {
@@ -1263,6 +1273,7 @@
     --action12: var(--green12);
     --action-contrast: var(--green-contrast);
     --action-hover: var(--green-hover);
+    --action-light-mark: initial;
   }
 
   .actionIndigo {
@@ -1280,6 +1291,7 @@
     --action12: var(--indigo12);
     --action-contrast: var(--indigo-contrast);
     --action-hover: var(--indigo-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionIris {
@@ -1297,6 +1309,7 @@
     --action12: var(--iris12);
     --action-contrast: var(--iris-contrast);
     --action-hover: var(--iris-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionJade {
@@ -1314,6 +1327,7 @@
     --action12: var(--jade12);
     --action-contrast: var(--jade-contrast);
     --action-hover: var(--jade-hover);
+    --action-light-mark: initial;
   }
 
   .actionLime {
@@ -1331,6 +1345,7 @@
     --action12: var(--lime12);
     --action-contrast: var(--lime-contrast);
     --action-hover: var(--lime-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionMauve {
@@ -1348,6 +1363,7 @@
     --action12: var(--mauve12);
     --action-contrast: var(--mauve-contrast);
     --action-hover: var(--mauve-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionMint {
@@ -1365,6 +1381,7 @@
     --action12: var(--mint12);
     --action-contrast: var(--mint-contrast);
     --action-hover: var(--mint-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionOlive {
@@ -1382,6 +1399,7 @@
     --action12: var(--olive12);
     --action-contrast: var(--olive-contrast);
     --action-hover: var(--olive-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionOrange {
@@ -1399,6 +1417,7 @@
     --action12: var(--orange12);
     --action-contrast: var(--orange-contrast);
     --action-hover: var(--orange-hover);
+    --action-light-mark: initial;
   }
 
   .actionPink {
@@ -1416,6 +1435,7 @@
     --action12: var(--pink12);
     --action-contrast: var(--pink-contrast);
     --action-hover: var(--pink-hover);
+    --action-light-mark: initial;
   }
 
   .actionPlum {
@@ -1433,6 +1453,7 @@
     --action12: var(--plum12);
     --action-contrast: var(--plum-contrast);
     --action-hover: var(--plum-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionPurple {
@@ -1450,6 +1471,7 @@
     --action12: var(--purple12);
     --action-contrast: var(--purple-contrast);
     --action-hover: var(--purple-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionRed {
@@ -1467,6 +1489,7 @@
     --action12: var(--red12);
     --action-contrast: var(--red-contrast);
     --action-hover: var(--red-hover);
+    --action-light-mark: initial;
   }
 
   .actionRuby {
@@ -1484,6 +1507,7 @@
     --action12: var(--ruby12);
     --action-contrast: var(--ruby-contrast);
     --action-hover: var(--ruby-hover);
+    --action-light-mark: initial;
   }
 
   .actionSage {
@@ -1501,6 +1525,7 @@
     --action12: var(--sage12);
     --action-contrast: var(--sage-contrast);
     --action-hover: var(--sage-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionSand {
@@ -1518,6 +1543,7 @@
     --action12: var(--sand12);
     --action-contrast: var(--sand-contrast);
     --action-hover: var(--sand-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionSky {
@@ -1535,6 +1561,7 @@
     --action12: var(--sky12);
     --action-contrast: var(--sky-contrast);
     --action-hover: var(--sky-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionSlate {
@@ -1552,6 +1579,7 @@
     --action12: var(--slate12);
     --action-contrast: var(--slate-contrast);
     --action-hover: var(--slate-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionTeal {
@@ -1569,6 +1597,7 @@
     --action12: var(--teal12);
     --action-contrast: var(--teal-contrast);
     --action-hover: var(--teal-hover);
+    --action-light-mark: initial;
   }
 
   .actionTomato {
@@ -1586,6 +1615,7 @@
     --action12: var(--tomato12);
     --action-contrast: var(--tomato-contrast);
     --action-hover: var(--tomato-hover);
+    --action-light-mark: initial;
   }
 
   .actionViolet {
@@ -1603,6 +1633,7 @@
     --action12: var(--violet12);
     --action-contrast: var(--violet-contrast);
     --action-hover: var(--violet-hover);
+    --action-light-mark: var(--action-contrast);
   }
 
   .actionYellow {
@@ -1620,5 +1651,6 @@
     --action12: var(--yellow12);
     --action-contrast: var(--yellow-contrast);
     --action-hover: var(--yellow-hover);
+    --action-light-mark: var(--action-contrast);
   }
 }

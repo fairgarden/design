@@ -24,7 +24,7 @@ A component never names a Radix scale, and never a mode. It reads the scope's st
 | `--primary1` … `--primary12` | The primary scale's 12 steps |
 | `--secondary1` … `--secondary12` | The secondary scale's 12 steps |
 | `--action1` … `--action12` | The scope's action scale, published by Ground; the solid Button reads it as its secondary |
-| `--primary-contrast`, `--secondary-contrast`, `--action-contrast` | The ink for a label on step 9 or 10 |
+| `--primary-contrast`, `--secondary-contrast`, `--action-contrast` | The ink for a glyph or label on step 9 or 10. On a light ground some scales' reach only 3:1 there (green, blue, orange); words on step 9 go through `--role-solid-label` or `--role-action-label` |
 | `--primary-hover`, `--secondary-hover`, `--action-hover` | The step a contained fill moves to on hover: step 9's lighter neighbour in a light scope (step 8 for most scales, `--amber6`, step 5 for yellow, lime, mint and sky), step 10 for purple, indigo, iris, violet and plum, and step 10 in every dark scope |
 
 ## Role variables
@@ -48,6 +48,7 @@ Roles name a job, not a step, and resolve per ground and mode.
 | `--role-glyph` | Chevrons, arrows and text-button glyphs |
 | `--role-status`, `--role-status-fill`, `--role-status-text` | Status glyph, edge and bar; its fill; the status word |
 | `--role-pill`, `-label`, `-edge` | A solid badge's fill; the ink pill on saturated fields |
+| `--role-solid-label` | A word or numeral on the secondary's step 9 (a solid badge's label, the blob mount's mark): the scale's own contrast ink where it carries text there, `--primary12` otherwise |
 | `--role-disabled-edge` | The dotted edge of a disabled control |
 | `--role-series-odd` | The odd chart series slots: `--secondary11` on `paper` and `white`, `--primary12` elsewhere |
 | `--role-ground` | The scope's ground color |

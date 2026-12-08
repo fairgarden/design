@@ -24,6 +24,7 @@ declare const styles: {
   readonly "topic": string;
   readonly "topicTag": string;
   readonly "trail": string;
+  readonly "trailEntry": string;
   readonly "trailPath": string;
   readonly "trailed": string;
 };

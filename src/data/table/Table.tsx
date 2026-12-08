@@ -378,7 +378,8 @@ export type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
   CellCommonProps & {
     /**
      * Makes the column header a sort button: its label keeps the header's
-     * caps [D165], a ▲ or ▼ follows it, and `aria-sort` carries the state.
+     * caps [D165], a ▲ or ▼ follows it (in a `numeric` column it leads, so
+     * the label ends on its figures' edge), and `aria-sort` carries the state.
      */
     sort?: TableSort
     /** Called when the sort button is pressed; the caller updates `sort` and the rows. */

@@ -1,6 +1,7 @@
 /*
  * Code Block. Parts: `base` (the frame), `target` (a hidden `#slug` scroll
- * target), `variantSelect` and `transformSwitch` (the one-file actions'
+ * target), `variantSelect` (with `variantControl`, its compact Select
+ * trigger [D209]) and `transformSwitch` (the one-file actions'
  * scroll anchors), `transformGroup` and `transformToggle` (the TS | JS
  * switch's group and halves, lightened in the header), `source`, `pre` (useCode's `preClassName`: the engine's
  * `<pre>`), `checkbox` and `toggle` (the window's control). The header is
@@ -92,7 +93,36 @@
 
   .variantSelect {
     flex: 0 1 auto;
-    min-inline-size: var(--size-px-10);
+    min-inline-size: var(--size-px-9);
+  }
+
+  /*
+   * The variant Select at the header controls' size [D209]: as tall as the
+   * TS | JS switch's box beside it (its --size-px-7 cells plus the group's
+   * edges), its value in type-caption's size, so one bar holds one size of
+   * control. The padding keeps the Select's own edge arithmetic, so the
+   * open trigger's heavier edge still moves nothing. The target reaches
+   * --fgd-size-hit through `::after` [D43].
+   */
+  .variantSelect > .variantControl {
+    block-size: calc(var(--size-px-7) + 2 * var(--border-size-2));
+    gap: var(--size-px-1);
+    padding-inline: calc(var(--size-px-2-5) + var(--border-size-1) - var(--select-edge))
+      calc(var(--size-px-2) + var(--border-size-1) - var(--select-edge));
+  }
+
+  .variantSelect > .variantControl > :first-child {
+    font-size: var(--fgd-font-size-caption);
+    line-height: var(--font-lineheight-2);
+  }
+
+  .variantSelect > .variantControl::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: var(--fgd-size-hit);
+    translate: 0 -50%;
   }
 
   /*

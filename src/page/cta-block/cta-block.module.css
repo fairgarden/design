@@ -5,7 +5,7 @@
  * --role-accent; headline --primary12 over a pattern, else --role-heading;
  * support --primary12; action and outline twin: the §9.2 Button's roles;
  * decor --role-tint (the sunburst's tile ink); blob mount discs
- * --secondary9 / --secondary7 and its mark --secondary-contrast (the
+ * --secondary9 / --secondary7 and its mark --role-solid-label (the
  * ornament module's); crop marks --primary12.
  * Colors are role variables only; local custom properties carry
  * dimensions only.

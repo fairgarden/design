@@ -47,7 +47,7 @@ export type { SitemapLink, SitemapSection } from '../../utils/navigation'
  *   resolves to --primary12), press and ring; social links take
  *   --role-link-hover only; contact links (underlined at rest) the body
  *   link's hover; `:focus-visible` → the ring. Disabled is never used.
- * - Parts: base, container, blocks, block, blockIcon, blockHeading,
+ * - Parts: base, container, blocksRow, blocks, block, blockIcon, blockHeading,
  *   blockBody, blockAction, main, brand, sitemap, sitemapAccordion, groups,
  *   group, groupHeading, chevron, links, link, contact,
  *   contactLink, address, social, socialLink, socialIcon, wordmark (the
@@ -58,8 +58,8 @@ export type { SitemapLink, SitemapSection } from '../../utils/navigation'
  * - Scope: the root is a `kind="band"` Ground: `night` by default for
  *   `guide`, a page ground for `ruled` and `minimal`; never a field.
  *   Deferred (post-v1): the `soil` footer.
- * - Container: the `blocks` wrapper is the inline-size container
- *   `footer-blocks` (3-up from 944 px) and `sitemap` the container
+ * - Container: `blocksRow`, the blocks' wrapper, is the inline-size
+ *   container `footer-blocks` (3-up from 944 px) and `sitemap` the container
  *   `footer-sitemap` (groups 2-up from 480 px, 4-up from 600 px, capped at
  *   3-up with `newsletterColumn`); named because they nest in the footer
  *   grid. Baseline: stacked blocks and open groups; viewport fallbacks
@@ -539,7 +539,11 @@ export function Footer(props: FooterProps) {
       <>
         <div className={styles.container}>
           {straddle}
-          {blocks != null ? <div className={styles.blocks}>{blocks}</div> : null}
+          {blocks != null ? (
+            <div className={styles.blocksRow}>
+              <div className={styles.blocks}>{blocks}</div>
+            </div>
+          ) : null}
           <div className={styles.main}>
             {brand != null || address != null || contactLine != null || socialList != null ? (
               <div className={styles.brand}>

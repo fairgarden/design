@@ -36,6 +36,18 @@
  * overridden secondary never leaves --primary12 on a fill it fails, e.g.
  * --olive12 on --indigo9 at 3.13:1 (§9.5).
  *
+ * Words on step 9 [D208]: --role-solid-label is the ink of a word or
+ * numeral on the secondary's step 9 (the solid Badge's label, the blob
+ * mount's mark). On the light page grounds it is that same text-safe mark
+ * (--olive12 on --green9 is 5.17:1; the scale's own --green12 is 3.90:1,
+ * glyph only); everywhere else the mode's contrast ink already carries
+ * text. --role-pill-label aliases it wherever the pill is a step-9 fill.
+ * --role-action-label takes the same mark on the light page grounds: the
+ * solid Button aliases --secondary-light-mark to its scope's
+ * --action-light-mark (amber's own --amber12, 7.21:1), and an explicit
+ * `secondary` publishes its own, so a green, blue or orange action reads
+ * --primary12 and never its 3.9:1 step 12.
+ *
  * Text-bearing selection: --role-select-text / -label / -edge / -hover, for
  * a selected state that carries words (option pill, filter chip with a
  * label). It is the selection pair wherever the mark is text-safe, and the
@@ -106,6 +118,7 @@
     --action12: var(--amber12);
     --action-contrast: var(--amber-contrast);
     --action-hover: var(--amber-hover);
+    --action-light-mark: var(--action-contrast); /* amber carries text on step 9 (7.21:1) [D208] */
 
     /* The page root is a band: no container edge, so --role-edge is the rule [D178]. */
     --role-edge: var(--role-rule);
@@ -139,8 +152,9 @@
      * S11 where S9 is below 3:1 on light grounds); the ink pill on saturated
      * fields [D14].
      */
+    --role-solid-label: var(--secondary-contrast);
     --role-pill: var(--secondary9);
-    --role-pill-label: var(--secondary-contrast);
+    --role-pill-label: var(--role-solid-label);
     --role-pill-edge: var(--secondary11);
     /* Text-bearing selection: the selection pair; light rose swaps in the inverse pair (below). */
     --role-select-text: var(--role-select);
@@ -524,8 +538,9 @@
     --role-status-fill: var(--role-ground);
     --role-link-hover: var(--secondary9);
     --role-select-hover: var(--secondary-hover);
+    --role-solid-label: var(--secondary-contrast);
     --role-pill: var(--secondary9);
-    --role-pill-label: var(--secondary-contrast);
+    --role-pill-label: var(--role-solid-label);
     --role-pill-edge: var(--secondary9);
     --fgd-link-hover-line: none;
   }
@@ -555,8 +570,9 @@
     --role-status-fill: var(--role-ground);
     --role-link-hover: var(--secondary9);
     --role-select-hover: var(--secondary-hover);
+    --role-solid-label: var(--secondary-contrast);
     --role-pill: var(--secondary9);
-    --role-pill-label: var(--secondary-contrast);
+    --role-pill-label: var(--role-solid-label);
     --role-pill-edge: var(--secondary9);
     /* Text-bearing selection: the selection pair again (--red1 on dark --red9 is 4.75:1). */
     --role-select-text: var(--role-select);
@@ -629,8 +645,9 @@
       --role-status-fill: var(--role-ground);
       --role-link-hover: var(--secondary9);
       --role-select-hover: var(--secondary-hover);
+      --role-solid-label: var(--secondary-contrast);
       --role-pill: var(--secondary9);
-      --role-pill-label: var(--secondary-contrast);
+      --role-pill-label: var(--role-solid-label);
       --role-pill-edge: var(--secondary9);
       --fgd-link-hover-line: none;
     }
@@ -660,8 +677,9 @@
       --role-status-fill: var(--role-ground);
       --role-link-hover: var(--secondary9);
       --role-select-hover: var(--secondary-hover);
+      --role-solid-label: var(--secondary-contrast);
       --role-pill: var(--secondary9);
-      --role-pill-label: var(--secondary-contrast);
+      --role-pill-label: var(--role-solid-label);
       --role-pill-edge: var(--secondary9);
       --role-select-text: var(--role-select);
       --role-select-text-label: var(--role-select-mark);
@@ -717,13 +735,14 @@
     --role-select-mark: var(--secondary-light-mark, var(--primary12));
     --role-select-edge: var(--secondary11);
     --role-action: var(--secondary9);
-    --role-action-label: var(--secondary-contrast);
+    --role-action-label: var(--secondary-light-mark, var(--primary12));
     --role-action-edge: var(--secondary11);
     --role-status-fill: var(--secondary4);
     --role-link-hover: var(--secondary12);
     --role-select-hover: var(--secondary-hover);
+    --role-solid-label: var(--secondary-light-mark, var(--primary12));
     --role-pill: var(--secondary9);
-    --role-pill-label: var(--secondary-contrast);
+    --role-pill-label: var(--role-solid-label);
     --role-pill-edge: var(--secondary11);
     --fgd-link-hover-line: none;
   }
@@ -756,13 +775,14 @@
     --role-select-mark: var(--secondary-light-mark, var(--primary12));
     --role-select-edge: var(--secondary11);
     --role-action: var(--secondary9);
-    --role-action-label: var(--secondary-contrast);
+    --role-action-label: var(--secondary-light-mark, var(--primary12));
     --role-action-edge: var(--secondary11);
     --role-status-fill: var(--role-ground);
     --role-link-hover: var(--secondary12);
     --role-select-hover: var(--secondary-hover);
+    --role-solid-label: var(--secondary-light-mark, var(--primary12));
     --role-pill: var(--secondary9);
-    --role-pill-label: var(--secondary-contrast);
+    --role-pill-label: var(--role-solid-label);
     --role-pill-edge: var(--secondary11);
     --fgd-link-hover-line: none;
   }

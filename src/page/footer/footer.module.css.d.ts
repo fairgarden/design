@@ -8,6 +8,7 @@ declare const styles: {
   readonly "blockHeading": string;
   readonly "blockIcon": string;
   readonly "blocks": string;
+  readonly "blocksRow": string;
   readonly "brand": string;
   readonly "cell": string;
   readonly "cells": string;

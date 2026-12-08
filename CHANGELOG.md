@@ -14,6 +14,22 @@
 - Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
 - Update dependencies, among them Recharts 3.11; tested with MapLibre 6.21 ([#10](https://github.com/fairgarden/design/pull/10))
 - `Demo` renders its live component in `DemoFrame`, the docs engine's content frame: the preview hydrates with the page and keeps its state, its focus and what it has loaded when the code loads, so a `Map` in a demo no longer restarts its workers. `renderPreview` and `className` move from `DemoContent` and `DemoLoading` to `DemoFrame`, a demo factory of your own takes `DemoContentFrame`, and the `@fairgarden/docs` peer range is `^0.14.0-canary.1` ([#13](https://github.com/fairgarden/design/pull/13))
+- A word or numeral on a solid accent fill reads at 4.5:1 or better on the light page grounds. A solid `Badge`'s label, the mark on the blob mount (`OrnamentBlob`, a hero `Stat`) and a solid `Button` given a green, blue or orange `secondary` take the text ink on that fill (`--role-solid-label`: the heading ink on green, 5.17:1) where they took the scale's own step 12 (3.90:1) ([#14](https://github.com/fairgarden/design/pull/14))
+- A `block` `Card` draws its block edge in the heading ink. In the mid-gray of a 1px card edge the 3px and 8px sides read as a cast shadow ([#14](https://github.com/fairgarden/design/pull/14))
+- A segmented `ToggleGroup` keeps its outline on its cells in a grid or column parent; it used to stretch across the row with an empty run after the last cell ([#14](https://github.com/fairgarden/design/pull/14))
+- In a `CodeBlock` header the variant `Select` is as tall as the TS | JS switch beside it, and the controls fit a 320px page; a file name with no room left hides whole instead of showing one clipped letter ([#14](https://github.com/fairgarden/design/pull/14))
+- In a `Table`, a sortable `numeric` column's label ends on its figures' edge: the sort glyph leads the label there instead of following it ([#14](https://github.com/fairgarden/design/pull/14))
+- A `trailed` `SectionHeader` keeps its kicker's words whole on a narrow screen; the entry trail is clipped from its start instead of squeezing the kicker letter by letter ([#14](https://github.com/fairgarden/design/pull/14))
+- A `Hero`'s explore rail stays in the gutter outside the container, so between 768px and 1248px its rotated label no longer crosses the photo and its media button ([#14](https://github.com/fairgarden/design/pull/14))
+- A `Footer` contact link stays whole when it fits a line: the line breaks between an address and a phone number, not inside the number ([#14](https://github.com/fairgarden/design/pull/14))
+- A `Pricing` matrix in its block form (below 360px) draws one total rule above its footer, not one over each stacked cell ([#14](https://github.com/fairgarden/design/pull/14))
+- A `framed` `Quote` sets its glyph above the words below 360px, so the words take the frame's full width ([#14](https://github.com/fairgarden/design/pull/14))
+- A `Footer`'s action blocks follow their row's width: they run 3-up from 944px of it and stack below, where they used to follow the viewport alone and could overlap in a narrow column on a wide screen ([#14](https://github.com/fairgarden/design/pull/14))
+- An `entry` `Card` narrower than 288px goes compact (a 72px image, 12px padding, a smaller title), so its title keeps whole words; a `Hero`'s entry cards no longer break words in a narrow column ([#14](https://github.com/fairgarden/design/pull/14))
+- In a `NavigationMenu` panel, hovering a link underlines it in the accent as well as changing its ink. On the white panel the hover ink alone sat 1.3:1 from the rest ink and was hard to see ([#14](https://github.com/fairgarden/design/pull/14))
+- An `index` or `dropdown` panel of a `NavigationMenu` outside a `NavigationBar` opens at its trigger and keeps inside the page margin; it end-aligned to the menu's own list and could open far ahead of its trigger ([#14](https://github.com/fairgarden/design/pull/14))
+- A `NavigationBar` over its fit budget drops the lockup's wordmark above the inline threshold too; its items used to run under the search trigger and the action ([#14](https://github.com/fairgarden/design/pull/14))
+- In an `overview` panel the overview link's line starts level with the promo's image ([#14](https://github.com/fairgarden/design/pull/14))
 
 ## 0.1.0-alpha.3
 

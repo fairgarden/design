@@ -3,7 +3,7 @@
 import * as React from 'react'
 
 import { secondaryScaleVariants, type RadixScale } from './scales'
-import { useScope, type Tone } from './scope'
+import { toScopeAttributes, useScope, type Tone } from './scope'
 import { MARKER_PX } from './tokens'
 import styles from './ornament.module.css'
 
@@ -262,14 +262,14 @@ const MOUNT_TONES: ReadonlySet<Tone> = new Set<Tone>(['light-base', 'tinted', 'd
 /** Props for OrnamentBlob: `span` props, the mark and the secondary override. */
 export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'children'> & {
   /**
-   * The mark centred on the front disc, drawn in its contrast ink
-   * (`currentColor` is `--secondary-contrast`): a logo, a block icon or a
-   * stat numeral, about 42% of the disc's width (57 px).
+   * The mark centred on the front disc, drawn in the text-safe ink on step 9
+   * (`currentColor` is `--role-solid-label` [D208]): a logo, a block icon or
+   * a stat numeral, about 42% of the disc's width (57 px).
    */
   children?: React.ReactNode
   /**
-   * Secondary Radix scale: both discs (steps 9 and 7) and the mark's
-   * contrast ink. Never defaulted; omitted, it inherits the scope [D133].
+   * Secondary Radix scale: both discs (steps 9 and 7) and the mark's ink on
+   * them. Never defaulted; omitted, it inherits the scope [D133].
    * On a pastel, `green` keeps the brand green (verified on all six, §6.6).
    */
   secondary?: RadixScale
@@ -278,7 +278,7 @@ export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'child
 /**
  * `ornament-blob` (§6.6, §1.5.16): the blob mount, a flat hand-cut disc
  * in `--secondary9` over a larger, turned under-disc in `--secondary7`,
- * holding a centred mark in `--secondary-contrast`. Once per page, at a
+ * holding a centred mark in `--role-solid-label` [D208]. Once per page, at a
  * fixed 136 × 130 px. On `forest` and the solid fields the mount is omitted
  * and the bare mark takes the scope's one ink [D14, D162]. In print the
  * discs drop and the mark prints black. Decorative: the discs are
@@ -286,10 +286,14 @@ export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'child
  */
 export function OrnamentBlob(props: OrnamentBlobProps) {
   const { secondary, className, children, ...rest } = props
-  const { tone } = useScope()
-  const mounted = MOUNT_TONES.has(tone)
+  const scope = useScope()
+  const mounted = MOUNT_TONES.has(scope.tone)
   return (
     <span
+      // With its own secondary, the root carries the scope attributes, so
+      // --role-solid-label re-resolves against that scale [D148]. Without
+      // one it inherits its scope's mark and adds no scope of its own.
+      {...(secondary ? toScopeAttributes(scope) : null)}
       {...rest}
       className={[
         styles.ornamentBlob,

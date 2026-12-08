@@ -393,6 +393,15 @@
       margin-inline-end: var(--size-px-2);
       font-weight: var(--font-weight-6);
     }
+
+    /* One total rule above the footer's block, not one over each stacked cell. */
+    .matrix tfoot > tr:first-child > :not(:first-child)::before {
+      content: none;
+    }
+
+    .matrix tfoot > tr:first-child > :not(:first-child) {
+      padding-block-start: var(--size-px-1);
+    }
   }
 
   @container pricing (width < 360px) {
@@ -423,6 +432,15 @@
       display: inline;
       margin-inline-end: var(--size-px-2);
       font-weight: var(--font-weight-6);
+    }
+
+    /* One total rule above the footer's block, not one over each stacked cell. */
+    .matrix tfoot > tr:first-child > :not(:first-child)::before {
+      content: none;
+    }
+
+    .matrix tfoot > tr:first-child > :not(:first-child) {
+      padding-block-start: var(--size-px-1);
     }
   }
 }

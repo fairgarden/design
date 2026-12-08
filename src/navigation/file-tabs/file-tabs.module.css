@@ -276,6 +276,12 @@
     flex: 0 1 auto;
     box-sizing: border-box;
     min-inline-size: 0;
+    /*
+     * With less than --size-px-9 of lead left, too little for a few letters
+     * and the ellipsis, the name leaves whole instead of as a stray glyph
+     * beside the controls: the conditional-radius switch [D171], on width.
+     */
+    max-inline-size: max(0px, calc((100% - var(--size-px-9)) * 9999));
     padding-inline: var(--size-px-2-5);
     overflow: hidden;
     white-space: nowrap;

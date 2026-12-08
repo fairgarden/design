@@ -140,6 +140,7 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
                 <span className={styles.variantSelect}>
                   <Select
                     aria-label="Variant"
+                    className={styles.variantControl}
                     items={variantItems(variants)}
                     value={mainVariant}
                     disabled

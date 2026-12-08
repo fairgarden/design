@@ -20,7 +20,7 @@ import { DemoCardKinds } from './demos/kinds'
 
 <DemoCardKinds.Title />
 
-Editorial cards are bare by default; `faced` adds a face and an edge. `kind="block"` is the featured block-edge card, one family per page. `kind="entry"` is the hero's compact entry card: a white face with a 2 px `--primary12` edge, the square `CardMedia` image flush to its start edge and as tall as the card, then a `CardKicker` category in caps and the title link. It stays horizontal at every width; the Hero lays up to three of them across its bottom edge.
+Editorial cards are bare by default; `faced` adds a face and an edge. `kind="block"` is the featured block-edge card, one family per page; its 3 px and 8 px edge is drawn in `--primary12` on every ground. `kind="entry"` is the hero's compact entry card: a white face with a 2 px `--primary12` edge, the square `CardMedia` image flush to its start edge and as tall as the card, then a `CardKicker` category in caps and the title link. It stays horizontal at every width, and goes compact (a 72 px image, a smaller title) when it is narrower than 288 px, so its title keeps whole words; the Hero lays up to three of them across its bottom edge.
 
 <DemoCardKinds />
 

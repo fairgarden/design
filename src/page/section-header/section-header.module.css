@@ -1,10 +1,11 @@
 /*
  * Section Header & Eyebrow (§11.8). CVA function `sectionHeader` in
  * SectionHeader.tsx. Parts: base, eyebrow, eyebrowRule (the Separator),
- * numberRow and number (technical), kickerRow, kicker, trail (with
- * trailPath and marker), art, topicTag, heading, lede, seeAll (with
- * seeAllLabel, seeAllArrow and printUrl), action. Type roles come by
- * composition or from type.module.css in the component; colors follow the
+ * numberRow and number (technical), kickerRow, kicker, trailEntry (the
+ * entry trail's clip), trail (with trailPath and marker), art, topicTag,
+ * heading, lede, seeAll (with seeAllLabel, seeAllArrow and printUrl),
+ * action. Type roles come by composition or from type.module.css in the
+ * component; colors follow the
  * §11.8 Color roles table through role variables only.
  *
  * Gaps are visual gaps [D74]: text parts trim their half-leading where the
@@ -120,10 +121,33 @@
     margin-block-end: var(--size-px-8-5);
   }
 
+  /*
+   * The kicker keeps its width and its words whole (§4.7.1): it never
+   * shrinks, and wraps between words only once it alone fills the row
+   * beside the tail (the tail's fixed 40 px art and the two halos).
+   */
   .kicker {
-    min-inline-size: 0;
+    flex: none;
+    max-inline-size: calc(100% - var(--size-px-7-5) - 2 * var(--fgd-space-halo));
     margin: 0;
     color: var(--role-heading);
+    overflow-wrap: normal;
+  }
+
+  /*
+   * The entry trail gives way first (§4.7.1): as the row runs out of room it
+   * is clipped from its origin end, so it reads as entering from the edge
+   * while the kicker keeps its width. The art is fixed and never scales
+   * [D78]; the end padding leaves the path's round cap whole.
+   */
+  .trailEntry {
+    display: flex;
+    flex: 0 1000 auto;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    margin-inline-end: calc(-1 * var(--border-size-1));
+    padding-inline-end: var(--border-size-1);
+    overflow-x: clip;
   }
 
   /* ornament-trail (§4.7.1): line-dashed at --border-size-2 in --role-accent; fixed art. */

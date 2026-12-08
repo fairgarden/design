@@ -151,7 +151,8 @@ interface CTABlockPageProps extends CTABlockCommonProps {
   /**
    * `mission` only: the mark on the blob mount (`ornament-blob`, an
    * `OrnamentBlob`): a logo, block icon or numeral in `currentColor`, which
-   * takes the front disc's `--secondary-contrast`, about 57 px wide. The
+   * takes the text-safe ink on the front disc (`--role-solid-label`), about
+   * 57 px wide. The
    * discs are `--secondary9` over `--secondary7`; once per page, never on
    * fields. In print the discs drop and the mark prints black.
    */

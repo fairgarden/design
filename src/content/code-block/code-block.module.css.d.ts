@@ -14,6 +14,7 @@ declare const styles: {
   readonly "transformGroup": string;
   readonly "transformSwitch": string;
   readonly "transformToggle": string;
+  readonly "variantControl": string;
   readonly "variantSelect": string;
 };
 export = styles;
