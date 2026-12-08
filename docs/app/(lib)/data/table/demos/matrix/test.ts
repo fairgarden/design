@@ -24,7 +24,7 @@ test('matrix shows the allergen grid with its marks and notes', async ({ page })
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts when the demo's code content replaces the loading fallback. With one
+  // The demo's code loads after the page, and replaces the loading fallback. With one
   // file there are no tabs; its copy action is disabled until then instead.
   await expect(demo.getByRole('button', { name: 'Copy TableMatrix.tsx source' })).toBeEnabled({
     timeout: 30000,

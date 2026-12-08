@@ -3,6 +3,7 @@ declare const styles: {
   readonly "base": string;
   readonly "code": string;
   readonly "error": string;
+  readonly "focusTarget": string;
   readonly "frame": string;
   readonly "preview": string;
   readonly "stage": string;

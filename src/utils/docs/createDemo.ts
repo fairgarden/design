@@ -3,16 +3,17 @@ import {
   createDemoWithVariantsFactory as createEngineDemoWithVariantsFactory,
 } from '@fairgarden/docs/abstractCreateDemo'
 
-import type { DemoOptions } from '../../content/demo/DemoContent'
+import { DemoFrame, type DemoOptions } from '../../content/demo/DemoFrame'
 import { DemoLazy } from '../../content/demo/DemoLazy'
 import { DemoLoading } from '../../content/demo/DemoLoading'
 import { DemoTitle } from './DemoTitle'
 
 /*
  * createDemo: the docs engine's demo factories, pre-wired with the design
- * system's Demo, as fg-docs' own `createDemo`: DemoContent code-split
- * (`DemoLazy`), `DemoLoading` until it loads, `DemoTitle`, and the source
- * links `withDeploymentConfig` sets up. Every option passes through, so an
+ * system's Demo, as fg-docs' own `createDemo`: the frame with the live
+ * component (`DemoFrame`), DemoContent code-split (`DemoLazy`),
+ * `DemoLoading` until it loads, `DemoTitle`, and the source links
+ * `withDeploymentConfig` sets up. Every option passes through, so an
  * app replaces any of them.
  */
 
@@ -34,6 +35,7 @@ function demoOptions<T extends {}>(
   defaults: Partial<DemoFactoryOptions<T>> = {},
 ): DemoFactoryOptions<T> {
   return {
+    DemoContentFrame: DemoFrame as DemoFactoryOptions<T>['DemoContentFrame'],
     DemoContent: DemoLazy as DemoFactoryOptions<T>['DemoContent'],
     DemoContentLoading: DemoLoading as DemoFactoryOptions<T>['DemoContentLoading'],
     DemoTitle,
@@ -47,7 +49,8 @@ function demoOptions<T extends {}>(
 
 /**
  * The engine's `createDemoFactory` with the design system's defaults
- * (`DemoContent: DemoLazy`, `DemoContentLoading: DemoLoading`, `DemoTitle`,
+ * (`DemoContentFrame: DemoFrame`, `DemoContent: DemoLazy`,
+ * `DemoContentLoading: DemoLoading`, `DemoTitle`,
  * `projectDir` / `projectUrl` from `SOURCE_CODE_ROOT_DIR` /
  * `SOURCE_CODE_ROOT_URL`); `options` override any. `highlightAfter` is left
  * to the engine's default (`'idle'`); pass `'init'` only where a demo shows
@@ -62,8 +65,8 @@ export function createDemoFactory<T extends {} = DemoOptions>(
 /**
  * As `createDemoFactory`, over the engine's `createDemoWithVariantsFactory`,
  * with `fallbackUsesAllVariants: true`: the loading state gets every
- * variant, so it draws the variant Select (nothing shifts at the swap) and
- * every variant's `#slug` targets.
+ * variant, so every variant's `#slug` targets are there before the code
+ * loads.
  */
 export function createDemoWithVariantsFactory<T extends {} = DemoOptions>(
   options: Partial<DemoFactoryOptions<T>> = {},

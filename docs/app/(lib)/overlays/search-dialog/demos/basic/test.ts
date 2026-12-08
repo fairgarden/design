@@ -15,7 +15,7 @@ const label = 'Search the docs'
 async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
@@ -176,7 +176,10 @@ test('basic opens from the keyboard and traps focus inside the dialog', async ({
   // Tabbing forward and back never leaves the modal.
   for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
     await page.keyboard.press(key)
-    expect(await dialog.evaluate((el) => el.contains(document.activeElement)), key).toBe(true)
+    // Polled: the trap puts the focus back a moment after it reaches the dialog's edge.
+    await expect
+      .poll(() => dialog.evaluate((el) => el.contains(document.activeElement)), { message: key })
+      .toBe(true)
   }
 
   await page.keyboard.press('Escape')

@@ -13,6 +13,7 @@
 - Following a `SectionBar` link moves focus to its section; after the browser's own jump to it, focus had fallen back to the page's body ([#9](https://github.com/fairgarden/design/pull/9))
 - Each component page in the docs has an OpenGraph image of one of its demos, which also shows on its card in the section index ([#9](https://github.com/fairgarden/design/pull/9))
 - Update dependencies, among them Recharts 3.11; tested with MapLibre 6.21 ([#10](https://github.com/fairgarden/design/pull/10))
+- `Demo` renders its live component in `DemoFrame`, the docs engine's content frame: the preview hydrates with the page and keeps its state, its focus and what it has loaded when the code loads, so a `Map` in a demo no longer restarts its workers. `renderPreview` and `className` move from `DemoContent` and `DemoLoading` to `DemoFrame`, a demo factory of your own takes `DemoContentFrame`, and the `@fairgarden/docs` peer range is `^0.14.0-canary.1` ([#13](https://github.com/fairgarden/design/pull/13))
 
 ## 0.1.0-alpha.3
 
