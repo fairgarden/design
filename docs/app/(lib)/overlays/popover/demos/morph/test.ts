@@ -21,7 +21,7 @@ test('morph opens and closes each trigger by keyboard and pointer', async ({ pag
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs are disabled until then, so wait for them before interacting.
   await expect(
     demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
@@ -69,7 +69,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
       await page.goto(route)
       const demo = page.locator('.demo').first()
-      // The preview remounts, losing its state, when the demo's code content replaces the loading
+      // The demo's code loads after the page, and replaces the loading
       // fallback. The tabs are disabled until then, so wait for them before interacting.
       await expect(
         demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
@@ -125,7 +125,7 @@ test.describe('near the top of the window', () => {
 
     await page.goto(route)
     const demo = page.locator('.demo').first()
-    // The preview remounts, losing its state, when the demo's code content replaces the loading
+    // The demo's code loads after the page, and replaces the loading
     // fallback. The tabs are disabled until then, so wait for them before interacting.
     await expect(
       demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),

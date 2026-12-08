@@ -445,7 +445,7 @@ async function openDemo(page: Page, route: string, chosen: Locator | undefined) 
   await page.goto(route)
 
   const demo = chosen ?? page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The code's file tabs are disabled until then, so wait for them before interacting
   // (tabs inside the preview are the demo's own, and may be disabled on purpose).
   await expect(

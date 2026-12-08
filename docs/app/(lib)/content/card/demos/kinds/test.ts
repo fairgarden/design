@@ -16,7 +16,7 @@ test('kinds shows bare, faced, block and entry cards', async ({ page }) => {
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs and code actions are disabled until then, so wait for both before
   // interacting: a one-file demo has no tabs.
   await expect(
@@ -75,7 +75,7 @@ test('kinds reaches each card link by keyboard and follows the stretched title l
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs and code actions are disabled until then, so wait for both before
   // interacting: a one-file demo has no tabs.
   await expect(

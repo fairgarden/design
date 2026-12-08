@@ -15,7 +15,7 @@ test('lead shows the lead card and removes the unavailable card action', async (
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs and code actions are disabled until then, so wait for both before
   // interacting: a one-file demo has no tabs.
   await expect(
@@ -85,7 +85,7 @@ test.describe('at 1280px', () => {
 
     await page.goto(route)
     const demo = page.locator('.demo').first()
-    // The preview remounts, losing its state, when the demo's code content replaces the loading
+    // The demo's code loads after the page, and replaces the loading
     // fallback. The tabs and code actions are disabled until then, so wait for both before
     // interacting: a one-file demo has no tabs.
     await expect(
@@ -125,7 +125,7 @@ test('lead card actions take the pointer while the rest of the card follows its 
 
   await page.goto(route)
   const demo = page.locator('.demo').first()
-  // The preview remounts, losing its state, when the demo's code content replaces the loading
+  // The demo's code loads after the page, and replaces the loading
   // fallback. The tabs and code actions are disabled until then, so wait for both before
   // interacting: a one-file demo has no tabs.
   await expect(
