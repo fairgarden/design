@@ -1,6 +1,6 @@
 import * as fs from 'node:fs'
 import path from 'node:path'
-import { test, expect, type Page, type Request } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 // Every page the sitemap lists: the home page, each section index
 // `app/sitemap` imports, and each page that index lists (its
@@ -42,40 +42,6 @@ function watchConsole(page: Page) {
   return problems
 }
 
-// Requests that never report an end, so waiting for them would never finish.
-// Name each entry's source.
-const neverEnding = [
-  // MapLibre 6.16 and later: one request for its worker script on the Map page,
-  // which Chromium never reports finished although the map loads and draws.
-  /\/maplibre-gl-worker\.mjs$/,
-]
-
-/**
- * Waits, as `networkidle` does, for no request to be in flight for 500 ms,
- * leaving out the `neverEnding` ones. Call before `goto`; await `quiet()` after.
- */
-function watchNetwork(page: Page) {
-  const inFlight = new Set<Request>()
-  let lastChange = Date.now()
-  page.on('request', (request) => {
-    if (neverEnding.some((pattern) => pattern.test(request.url()))) return
-    inFlight.add(request)
-    lastChange = Date.now()
-  })
-  const end = (request: Request) => {
-    if (inFlight.delete(request)) lastChange = Date.now()
-  }
-  page.on('requestfinished', end)
-  page.on('requestfailed', end)
-  return {
-    quiet: () =>
-      expect
-        // No timeout of its own: like networkidle, it waits as long as the test may.
-        .poll(() => inFlight.size === 0 && Date.now() - lastChange >= 500, { intervals: [100], timeout: 0 })
-        .toBe(true),
-  }
-}
-
 test('home page renders its introduction inside the docs frame', async ({ page }) => {
   const problems = watchConsole(page)
 
@@ -103,13 +69,12 @@ test.describe('every page', () => {
   for (const route of [...routes, ...previews]) {
     test(`${route} loads and hydrates without errors`, async ({ page }) => {
       const problems = watchConsole(page)
-      const network = watchNetwork(page)
 
       const response = await page.goto(route)
       expect(response?.status()).toBe(200)
       await expect(page.locator('body')).toContainText(/\S/)
       // What arrives late (the lazy demos and code, the search index) reports by now.
-      await network.quiet()
+      await page.waitForLoadState('networkidle')
 
       expect(problems, 'the page should log no errors or hydration warnings').toEqual([])
     })

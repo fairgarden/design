@@ -1,10 +1,10 @@
 /*
- * Demo. Parts: `base` (the root: the scroll targets, then the frame),
- * `target` (a hidden `#slug` scroll target), `frame` (the one edge around
- * preview and code), `bar` (the variant bar), `variantSelect` (its Select
- * trigger, in the top-start corner), `stage` (holds the error and the
- * surface), `error`, `preview` (the surface), `code` (the embedded Code
- * Block's root).
+ * Demo. Parts: `base` (the root, holding the frame), `frame` (the one edge
+ * around preview and code), `bar` (the variant bar), `variantSelect` (its
+ * Select trigger, in the top-start corner), `stage` (holds the error and
+ * the surface), `error`, `preview` (the surface), `target` (a hidden
+ * `#slug` scroll target, rendered with the code and placed at the root's
+ * top), `code` (the embedded Code Block's root).
  *
  * The frame never clips: the error hangs across the preview's top edge and
  * the Code Block's ⋮ hangs past the frame's inline end. Each part
@@ -21,14 +21,19 @@
 }
 
 @layer base {
+  /* The scroll targets' containing block: they sit at its top. */
   .base {
+    position: relative;
     min-inline-size: 0;
     margin-block: var(--size-px-5);
   }
 
-  /* A hidden target for native `#slug` links: in flow, so the browser can
-   * scroll to it, and zero tall. */
+  /* A hidden target for native `#slug` links: a box, so the browser can
+   * scroll to it, zero tall, at the top of the demo. The code section
+   * renders it, beneath the preview, and it is placed from there. */
   .target {
+    position: absolute;
+    inset-block-start: 0;
     display: block;
     block-size: 0;
     scroll-margin-block-start: var(--size-px-3);

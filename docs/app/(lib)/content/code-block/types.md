@@ -156,7 +156,7 @@ Props for CodeBlock: the content props CodeHighlighter hands its `Content`, plus
 
 ```typescript
 type CodeBlockProps = CodeIdentityProps &
-  Pick<CodeContentProps, 'code' | 'components' | 'variantType'> &
+  Pick<CodeContentProps, 'code' | 'variantType'> &
   __type &
   CodeBlockOptions & {
     primary?:

@@ -25,7 +25,7 @@ pnpm add @fairgarden/design @base-ui/react
 # only for Map:
 pnpm add maplibre-gl pmtiles @protomaps/basemaps
 # only for Code Block, Demo, Types Table, Search Dialog and utils/docs:
-pnpm add @fairgarden/docs@^0.13.4-canary.18
+pnpm add @fairgarden/docs@^0.14.0-canary.1
 ```
 
 ```tsx
@@ -61,12 +61,12 @@ Each component is imported from its own path, `@fairgarden/design/<category>/<na
 
 ### With `@fairgarden/docs`
 
-`@fairgarden/docs` is an optional peer dependency (`^0.13.4-canary.18`, the `canary` release; `latest` is still 0.13.3, outside the range). Four components and one utility are built on the docs engine and import it directly; no other module does, so install it only if you use them:
+`@fairgarden/docs` is an optional peer dependency (`^0.14.0-canary.1`, the `canary` release; `latest` is still 0.13.4, outside the range). Four components and one utility are built on the docs engine and import it directly; no other module does, so install it only if you use them:
 
 | Import path | Exports |
 | --- | --- |
 | `@fairgarden/design/content/code-block` | `CodeBlock`: a Content component for `CodeHighlighter`. It calls `useCode(props)` and renders the engine's highlighted files, variants, TS \| JS transform, copy, swap and window. `CodeBlockLazy` is the same in its own chunk, and `CodeBlockLoading` its light loading state (the precomputed fallback in the same frame). Copies confirm with a toast through a `ToastProvider` (`feedback/toast`) in the app shell; without one they're silent. |
-| `@fairgarden/design/content/demo` | `DemoContent`: the demo factories' content. It calls `useDemo(props)` and renders the live component above the Code Block's code section. `DemoLazy` and `DemoLoading` as above; `renderPreview` wraps the preview (an iframe, say). |
+| `@fairgarden/design/content/demo` | `DemoFrame`: the demo factories' frame. It renders the live component, with the variant Select and any runtime error, above the code; `renderPreview` wraps the preview (an iframe, say). `DemoContent`: the demo factories' content. It calls `useDemo(props)` and renders the Code Block's code section. `DemoLazy` and `DemoLoading` as above. |
 | `@fairgarden/design/content/types-table` | `TypesTable` and `TypePre`: the types factories' API table (through `useTypes`) and type signatures. |
 | `@fairgarden/design/overlays/search-dialog` | `SearchDialog`: the header search. It calls `useSearch` over your `sitemap` loader and renders the engine's results; a chosen row calls `onNavigate(href, result)` with `buildResultUrl(result)`, so pass your router: `<SearchDialog sitemap={() => import('./sitemap')} onNavigate={(href) => router.push(href)} keyboardShortcut />`. |
 | `@fairgarden/design/utils/docs` | `createDemo`, `createDemoWithVariants`, `createTypes`, `createMultipleTypes` (the engine's factories pre-wired with the components above; `createDemoFactory`, `createDemoWithVariantsFactory`, `createTypesFactory` and `createMultipleTypesFactory` take overrides) and `createMdxComponents({ Link, Image, components, … })` (the MDX map: fenced blocks as Code Blocks, headings, links, prose). `toSidebarItems(sitemap)` maps the engine's sitemap to the Sidebar Nav's page tree. Each also has its own path: `…/utils/docs/createDemo`, `…/createTypes`, `…/createMdxComponents`, `…/toSidebarItems`. |

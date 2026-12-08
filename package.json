@@ -61,7 +61,7 @@
     "@base-ui/react": "^1.9.0",
     "@csstools/postcss-global-data": "^4.0.0",
     "@fairgarden/distribution": "^0.1.0-alpha.7",
-    "@fairgarden/docs": "^0.13.4",
+    "@fairgarden/docs": "^0.14.0-canary.1",
     "@material-symbols/svg-400": "^0.50.0",
     "@material-symbols/svg-500": "^0.50.0",
     "@material-symbols/svg-600": "^0.50.0",
@@ -96,7 +96,7 @@
   },
   "peerDependencies": {
     "@base-ui/react": "^1.8.0",
-    "@fairgarden/docs": "^0.13.4-canary.18",
+    "@fairgarden/docs": "^0.14.0-canary.1",
     "@protomaps/basemaps": "^5.7.2",
     "maplibre-gl": "^6.11.1",
     "pmtiles": "^4.5.0",

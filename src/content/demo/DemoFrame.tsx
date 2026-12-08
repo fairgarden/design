@@ -1,13 +1,57 @@
-import { cva } from 'class-variance-authority'
+'use client'
 
+import * as React from 'react'
+import { cva } from 'class-variance-authority'
+import { useContentFrame } from '@fairgarden/docs/CodeHighlighter'
+import type { ContentFrameProps } from '@fairgarden/docs/CodeHighlighter/types'
+import { useScrollAnchor } from '@fairgarden/docs/useScrollAnchor'
+
+import type { CodeBlockOptions } from '../code-block/CodeBlock'
+import { SWAP_ANCHOR_MS, variantItems } from '../code-block/CodeBlockFrame'
+import { Select } from '../../forms/select'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import type { PrimaryScale, RadixScale } from '../../utils/scales'
+import { useScopeAttributes } from '../../utils/scope'
 import styles from './demo.module.css'
 
 /*
- * Internal to Demo: the CVA function the loaded demo and its loading state
- * share, in a module with no docs engine runtime, so the loading path stays
- * light. Re-exported by DemoContent.
+ * Demo's frame: the `@fairgarden/docs` ContentFrame component, for the demo
+ * factories' `DemoContentFrame`. The engine renders it once, around the
+ * loading state and then the loaded code, and it alone renders the live
+ * component: the preview hydrates with the page and keeps its state when
+ * the code swaps in. It draws the one edge, the variant Select in the
+ * preview's corner and any runtime error across its top edge, from the
+ * engine's `useContentFrame()`; the code section beneath is its `children`.
+ * No `useCode` or `useDemo` here, so it stays light.
+ *
+ * Implementation (CSS Modules + CVA)
+ * - Module: demo.module.css; CVA function `demo`.
+ * - Axes: `primary`, `secondary` → scales module classes.
+ * - Compound variants: none. Defaults: color axes none [D133].
+ * - Color fallback: inherits the scope, and passes both scales to the
+ *   variant Select; the code section beneath inherits them.
+ * - States: static. The variant Select renders the engine's selection and
+ *   is disabled until the code has loaded; a variant change updates the
+ *   Select and the preview at once and the code swaps after
+ *   --fgd-duration-swap (instant under --motionNotOK). The error (the
+ *   engine's, reported through a `CodeControllerContext`) is `role="alert"`
+ *   in the danger roles, no shadow.
+ * - Parts: base (the root), frame (the one edge), bar (the variant bar),
+ *   variantSelect (its Select trigger, in the top-start corner), stage
+ *   (holds the error and the surface), error, preview (the surface). The
+ *   code section's parts are DemoContent's and DemoLoading's.
+ * - Scope: none. Container: none; inherits its context.
+ *
+ * The frame never clips: the error hangs across the preview's top edge and
+ * the code's ⋮ hangs past the frame's inline end, so each part
+ * rounds its own corners to the frame's inner radius. The surface clips its
+ * own content without a scroll container, so a sticky demo still docks. The
+ * preview prints as rendered (components carry their own print fallbacks),
+ * the variant bar as its selected name and the code in full, black on white.
  */
+
+/** Demo's own content props: JSON, so a demo's props (`<DemoX collapse />`) can carry them. */
+export type DemoOptions = CodeBlockOptions
 
 /** Demo's CVA function. */
 export const demo = cva(styles.base, {
@@ -17,3 +61,79 @@ export const demo = cva(styles.base, {
     secondary: secondaryScaleVariants,
   },
 })
+
+/** Props for DemoFrame: what the demo factories hand `DemoContentFrame`, plus the preview hook and scales. */
+export type DemoFrameProps = ContentFrameProps<DemoOptions> & {
+  /**
+   * Wraps or replaces what renders in the preview surface, such as a docs
+   * site's iframe of the demo's own page. Called with the frame's
+   * `component`. Default: the component as is. A rendered preview that runs
+   * edge to edge cancels the surface's inset with
+   * `margin: calc(-1 * var(--demo-inset))`. A function, so pass it from a
+   * client component that wraps DemoFrame.
+   */
+  renderPreview?: (component: React.ReactNode) => React.ReactNode
+  /** Primary scale: frame, labels, syntax inks, focus ring. Never defaulted [D133]. */
+  primary?: PrimaryScale
+  /** Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted. */
+  secondary?: RadixScale
+  className?: string
+}
+
+/**
+ * A demo's frame: the live component on the page ground, with a Select of
+ * the variants in its top-start corner (two or more), above the code
+ * section it is given as `children`: the loading state, then the loaded
+ * code.
+ */
+export function DemoFrame(props: DemoFrameProps) {
+  const { component, children, renderPreview, primary, secondary, className } = props
+  const scope = useScopeAttributes()
+  const { variants, selectedVariant, selectVariant, error } = useContentFrame()
+
+  // Variant swaps anchor on the whole demo (the preview and code both reflow),
+  // held at the variant bar, as in the source.
+  const { containerRef, anchorScroll } = useScrollAnchor<HTMLDivElement>()
+  const barRef = React.useRef<HTMLDivElement | null>(null)
+  const items = React.useMemo(() => variantItems(variants), [variants])
+
+  const changeVariant = (value: string) => {
+    if (barRef.current) anchorScroll(barRef.current, SWAP_ANCHOR_MS)
+    selectVariant?.(value)
+  }
+
+  return (
+    <div {...scope} className={demo({ primary, secondary, className })}>
+      <div ref={containerRef} className={styles.frame}>
+        {items.length > 1 ? (
+          <div ref={barRef} className={styles.bar}>
+            <Select
+              aria-label="Variant"
+              items={items}
+              value={selectedVariant}
+              // The code selects the variant: nothing can until it has loaded.
+              disabled={!selectVariant}
+              onValueChange={(value) => {
+                if (value != null) changeVariant(value)
+              }}
+              primary={primary}
+              secondary={secondary}
+              className={styles.variantSelect}
+            />
+          </div>
+        ) : null}
+        <div className={styles.stage}>
+          {error ? (
+            <div role="alert" className={styles.error}>
+              {error}
+            </div>
+          ) : null}
+          <div className={styles.preview}>
+            {renderPreview ? renderPreview(component) : component}
+          </div>
+        </div>
+        {children}
+      </div>
+    </div>
+  )
+}

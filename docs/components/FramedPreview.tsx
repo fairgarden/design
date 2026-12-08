@@ -6,10 +6,10 @@ import { PREVIEW_HEIGHT, PREVIEW_HEIGHT_REQUEST } from './previewMessages'
 import styles from './demo.module.css'
 
 /*
- * The site's page-frame preview around the design system's Demo, shared by
- * the demo content (DemoContent) and its loading state (DemoLoading): an
- * iframe of the demo's preview route, the component alone on a page of its
- * own outside the docs layout (`app/preview`, PreviewStage).
+ * The site's page-frame preview in the design system's Demo, for the demo
+ * frame (DemoFrame): an iframe of the demo's preview route, the component
+ * alone on a page of its own outside the docs layout (`app/preview`,
+ * PreviewStage).
  */
 
 /**
@@ -39,7 +39,7 @@ function frameClassName(scroll: boolean) {
 }
 
 /** The frame: the demo's preview route, sized to its content (fixed with `scroll`). */
-function DemoFrame({ src, title, scroll }: { src: string; title: string; scroll: boolean }) {
+function PreviewFrame({ src, title, scroll }: { src: string; title: string; scroll: boolean }) {
   const frameRef = React.useRef<HTMLIFrameElement>(null)
   const [height, setHeight] = React.useState<number>()
 
@@ -89,30 +89,20 @@ function DemoFrame({ src, title, scroll }: { src: string; title: string; scroll:
 /**
  * The page-frame preview: the frame, edge to edge in the demo's preview
  * (it cancels the preview's inset), with a "Full page" link to the preview
- * route at the browser's width. With `placeholder`, an empty box the size
- * of the frame before its page reports a height stands in for it: the
- * loading state renders that, so the frame's page loads once, in the
- * loaded demo (the lazy swap replaces the loading state's tree, and a
- * frame that remounts loads its page again).
+ * route at the browser's width.
  */
 export function FramedPreview({
   route,
   name,
   scroll,
-  placeholder = false,
 }: {
   route: string
   name: string | undefined
   scroll: boolean
-  placeholder?: boolean
 }) {
   return (
     <div className={styles.framed}>
-      {placeholder ? (
-        <div className={frameClassName(scroll)} />
-      ) : (
-        <DemoFrame src={route} title={`${name ?? 'Demo'}: live demo`} scroll={scroll} />
-      )}
+      <PreviewFrame src={route} title={`${name ?? 'Demo'}: live demo`} scroll={scroll} />
       <div className={styles.frameFoot}>
         <Link kind="standalone" href={route}>
           Full page
@@ -123,22 +113,18 @@ export function FramedPreview({
 }
 
 /**
- * The preview renderer for a demo's `frame` option (the Demo's
+ * The preview renderer for a demo's `frame` option (the Demo frame's
  * `renderPreview`): the page-frame preview of the demo's preview route when
- * the demo is framed, else none. The loading state passes `placeholder`
- * (see `FramedPreview`).
+ * the demo is framed, else none.
  */
 export function framedPreview(
   frame: DemoFrameOption | undefined,
   url: string | undefined,
-  name: string | undefined,
-  { placeholder = false }: { placeholder?: boolean } = {}
+  name: string | undefined
 ) {
   const route = previewRoute(url)
   if (frame == null || frame === false || route == null) return undefined
-  const preview = (
-    <FramedPreview route={route} name={name} scroll={frame === 'scroll'} placeholder={placeholder} />
-  )
+  const preview = <FramedPreview route={route} name={name} scroll={frame === 'scroll'} />
   return function renderFramedPreview() {
     return preview
   }

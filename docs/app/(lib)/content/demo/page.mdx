@@ -3,14 +3,14 @@
 A live component above its source: the preview on the page ground, with the variants in a Select in its corner, and the code beneath with the file tabs, the actions and, for long code, a window.
 
 ```tsx
-import { DemoContent } from '@fairgarden/design/content/demo'
+import { DemoFrame, DemoContent, DemoLoading } from '@fairgarden/design/content/demo'
 ```
 
-Demo is the `@fairgarden/docs` DemoContent component: the demo factories render it for every demo. It calls the engine's `useDemo(props)` and renders the result: the selected variant's component, and beneath it the same code section as a [Code Block](../code-block/page.mdx), joined to the preview by a 1 px rule. The engine owns the precomputed files, the variants and their live components, the TS | JS transform, the swap, the hash deep links, the stored preferences and copy. `@fairgarden/docs` is an optional peer dependency; install it to use Demo. Every demo on this site is one.
+Demo is the `@fairgarden/docs` demo, in the components the demo factories render for every demo. `DemoFrame` is the engine's content frame: it alone renders the selected variant's component, with the variant Select and any runtime error beside it. `DemoContent` is the engine's demo content: it calls `useDemo(props)` and renders, beneath the preview, the same code section as a [Code Block](../code-block/page.mdx), joined to the preview by a 1 px rule. The engine owns the precomputed files, the variants and their live components, the TS | JS transform, the swap, the hash deep links, the stored preferences and copy. `@fairgarden/docs` is an optional peer dependency; install it to use Demo. Every demo on this site is one.
 
 ## Setup
 
-`createDemo` and `createDemoWithVariants` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) are the engine's factories pre-wired with Demo: `DemoLazy` (DemoContent in its own chunk) and `DemoLoading` until it loads, and the demo heading. A demo is a folder with the component and an `index.ts`:
+`createDemo` and `createDemoWithVariants` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) are the engine's factories pre-wired with Demo: `DemoFrame` around `DemoLazy` (DemoContent in its own chunk) and `DemoLoading` until it loads, and the demo heading. A demo is a folder with the component and an `index.ts`:
 
 ```ts filename=demos/basic/index.ts
 import { createDemo } from '@fairgarden/design/utils/docs'
@@ -19,7 +19,7 @@ import { JoinCrew } from './JoinCrew'
 export const DemoBasic = createDemo(import.meta.url, JoinCrew, { name: 'Basic', slug: 'basic' })
 ```
 
-`DemoLoading` renders the live component at once and the engine's precomputed fallback in the code section, in the loaded demo's frame, so the server HTML carries the component and its code, the height holds at the swap, and the `#slug` targets are there before the demo loads. It calls nothing from `useDemo`, so it stays small; its controls are disabled until the swap.
+`DemoFrame` renders the live component in the server HTML. It hydrates with the page and stays as it is when the code loads, so it keeps its state, its focus and whatever it has loaded. `DemoLoading` renders the engine's precomputed fallback in the code section, in the loaded code's geometry, so the server HTML carries the code, the height holds at the swap, and the `#slug` targets are there before the code loads. It calls nothing from `useDemo`, so it stays small; its controls, and the frame's variant Select, are disabled until the swap.
 
 ## Basic
 
@@ -39,7 +39,7 @@ import { DemoDemoVariants } from './demos/variants'
 
 <DemoDemoVariants.Title />
 
-Two or more variants show as a compact Select in the preview's top-start corner. The Select changes at once; the preview and the code swap 350 ms later while the changed lines grow or shrink, and the page holds still around the Select. Under reduced motion the swap is instant. The engine stores the choice, keyed by the variant names, and applies it to every demo with the same variants. A demo with two or more files shows them as folder tabs, with the actions in the "More actions" menu, as a Code Block does.
+Two or more variants show as a compact Select in the preview's top-start corner. The Select and the preview change at once; the code swaps 350 ms later while the changed lines grow or shrink, and the page holds still around the Select. Under reduced motion the swap is instant. The engine stores the choice, keyed by the variant names, and applies it to every demo with the same variants. A demo with two or more files shows them as folder tabs, with the actions in the "More actions" menu, as a Code Block does.
 
 <DemoDemoVariants />
 
@@ -75,7 +75,7 @@ import { DemoDemoFramed } from './demos/framed'
 
 <DemoDemoFramed.Title />
 
-`renderPreview` wraps or replaces what renders in the surface; it's called with the selected variant's component. A rendered preview that runs edge to edge cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`. This site's page-frame demos work this way: with `frame`, the preview is an iframe of the demo's preview route, a page outside the docs layout that renders the component alone, so viewport media resolve against the frame. "Full page" opens that route at the window's width. `renderPreview` is a function, so pass it from a client component that wraps `DemoLazy`, and give `DemoLoading` a stand-in the frame's size, so the frame mounts once, after the swap.
+`renderPreview` wraps or replaces what renders in the surface; it's called with the selected variant's component. A rendered preview that runs edge to edge cancels the surface's inset with `margin: calc(-1 * var(--demo-inset))`. This site's page-frame demos work this way: with `frame`, the preview is an iframe of the demo's preview route, a page outside the docs layout that renders the component alone, so viewport media resolve against the frame. "Full page" opens that route at the window's width. `renderPreview` is a prop of `DemoFrame`, and a function, so pass it from a client component that wraps `DemoFrame`. The engine renders the frame once, so the preview mounts once and an iframe loads its page once.
 
 <DemoDemoFramed frame />
 
@@ -88,6 +88,10 @@ The preview prints as rendered, never split across pages; components inside it c
 ## API Reference
 
 import { TypesDemo, TypesDemoAdditional } from './types'
+
+### DemoFrame
+
+<TypesDemo.DemoFrame />
 
 ### DemoContent
 

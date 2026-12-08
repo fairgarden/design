@@ -195,8 +195,8 @@ importers:
         specifier: ^0.1.0-alpha.7
         version: 0.1.0-alpha.7(supports-color@11.0.0)
       '@fairgarden/docs':
-        specifier: ^0.13.4
-        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        specifier: ^0.14.0-canary.1
+        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@material-symbols/svg-400':
         specifier: ^0.50.0
         version: 0.50.0
@@ -300,8 +300,8 @@ importers:
         specifier: workspace:*
         version: link:..
       '@fairgarden/docs':
-        specifier: ^0.13.4
-        version: 0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        specifier: ^0.14.0-canary.1
+        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
@@ -618,8 +618,8 @@ packages:
     resolution: {integrity: sha512-pV7JGLNQzcL7Q8oPHYm0SmZ5CXA6u+Q2CaNWN4EOAgCr8+ZeOS54eLM1jB5pM5eSD71Rxzy3WeriYmcHMBbJUg==}
     hasBin: true
 
-  '@fairgarden/docs@0.13.4':
-    resolution: {integrity: sha512-p5FD2MvN9/c7uUwnM6PuNJvPchvd+mf1LILrq86pq6THyj/xDdZ35j3rfHH1L2CF5flKaTEj7JdAvEgEFZoS4g==}
+  '@fairgarden/docs@0.14.0-canary.1':
+    resolution: {integrity: sha512-X19mJRec4/aIU/08KHC+zjLzQIhVqoPrxfbaJCHCi6A8ZqBoqd55eGf/CR/wBH3+EKJZshTwUD/yvHkZeW4qRg==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -3911,7 +3911,7 @@ snapshots:
       - pg-native
       - supports-color
 
-  '@fairgarden/docs@0.13.4(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
+  '@fairgarden/docs@0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.63.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@babel/runtime': 7.29.17
       '@csstools/postcss-light-dark-function': 3.0.9(postcss@8.5.34)

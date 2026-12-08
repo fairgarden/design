@@ -7,10 +7,11 @@ import type { DemoContentProps } from './DemoContent'
 
 /**
  * Demo, code-split: the demo factories' `DemoContent` that loads
- * DemoContent (`useDemo`, the code section, the Select) in its own chunk,
- * as fg-docs' DemoContentLazy. Pair it with `DemoContentLoading:
- * DemoLoading`, which shows while the chunk loads. Props, `renderPreview`
- * included, pass through to DemoContent.
+ * DemoContent (`useDemo` and the code section) in its own chunk, as
+ * fg-docs' DemoContentLazy. Pair it with `DemoContentLoading: DemoLoading`,
+ * which shows while the chunk loads, and `DemoContentFrame: DemoFrame`,
+ * which holds the live component throughout. Props pass through to
+ * DemoContent.
  */
 export function DemoLazy(props: DemoContentProps) {
   return (
