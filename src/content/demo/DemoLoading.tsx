@@ -22,7 +22,9 @@ import styles from './demo.module.css'
 
 /** Props for DemoLoading: what the demo factories hand `DemoContentLoading`, plus the scales. */
 export type DemoLoadingProps = ContentLoadingProps<DemoOptions> & {
+  /** Primary scale, as DemoContent's. Never defaulted: omitted, the code inherits the frame's [D133]. */
   primary?: PrimaryScale
+  /** Secondary scale, as DemoContent's. Never defaulted: omitted, the code inherits the frame's. */
   secondary?: RadixScale
 }
 

@@ -35,11 +35,14 @@ import styles from './demo.module.css'
  *   Select and the preview at once and the code swaps after
  *   --fgd-duration-swap (instant under --motionNotOK). The error (the
  *   engine's, reported through a `CodeControllerContext`) is `role="alert"`
- *   in the danger roles, no shadow.
+ *   in the danger roles, no shadow. A variant with no component has no
+ *   stage: the code follows the variant bar.
  * - Parts: base (the root), frame (the one edge), bar (the variant bar),
  *   variantSelect (its Select trigger, in the top-start corner), stage
- *   (holds the error and the surface), error, preview (the surface). The
- *   code section's parts are DemoContent's and DemoLoading's.
+ *   (holds the error, the focus target and the surface), error,
+ *   focusTarget (a hidden button before the surface, which the engine's
+ *   `useDemo().resetFocus()` focuses), preview (the surface). The code
+ *   section's parts are DemoContent's and DemoLoading's.
  * - Scope: none. Container: none; inherits its context.
  *
  * The frame never clips: the error hangs across the preview's top edge and
@@ -62,8 +65,12 @@ export const demo = cva(styles.base, {
   },
 })
 
-/** Props for DemoFrame: what the demo factories hand `DemoContentFrame`, plus the preview hook and scales. */
-export type DemoFrameProps = ContentFrameProps<DemoOptions> & {
+/**
+ * Props for DemoFrame: what the demo factories hand `DemoContentFrame`, plus
+ * the preview hook and scales. The demo's own options (`collapse`) reach it
+ * too, as they do every part of a demo, but only the code acts on them.
+ */
+export type DemoFrameProps = ContentFrameProps<object> & {
   /**
    * Wraps or replaces what renders in the preview surface, such as a docs
    * site's iframe of the demo's own page. Called with the frame's
@@ -89,7 +96,8 @@ export type DemoFrameProps = ContentFrameProps<DemoOptions> & {
 export function DemoFrame(props: DemoFrameProps) {
   const { component, children, renderPreview, primary, secondary, className } = props
   const scope = useScopeAttributes()
-  const { variants, selectedVariant, selectVariant, error } = useContentFrame()
+  const { variants, selectedVariant, selectVariant, hasComponent, error, focusRef } =
+    useContentFrame()
 
   // Variant swaps anchor on the whole demo (the preview and code both reflow),
   // held at the variant bar, as in the source.
@@ -122,16 +130,27 @@ export function DemoFrame(props: DemoFrameProps) {
             />
           </div>
         ) : null}
-        <div className={styles.stage}>
-          {error ? (
-            <div role="alert" className={styles.error}>
-              {error}
+        {/* A variant with no component has no preview to show, unless one is rendered for it. */}
+        {hasComponent || renderPreview ? (
+          <div className={styles.stage}>
+            {error ? (
+              <div role="alert" className={styles.error}>
+                {error}
+              </div>
+            ) : null}
+            {/* Where `useDemo().resetFocus()` sends the focus: the next Tab enters the preview. */}
+            <button
+              type="button"
+              ref={focusRef}
+              tabIndex={-1}
+              aria-hidden
+              className={styles.focusTarget}
+            />
+            <div className={styles.preview}>
+              {renderPreview ? renderPreview(component) : component}
             </div>
-          ) : null}
-          <div className={styles.preview}>
-            {renderPreview ? renderPreview(component) : component}
           </div>
-        </div>
+        ) : null}
         {children}
       </div>
     </div>

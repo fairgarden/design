@@ -25,6 +25,52 @@ async function openDemo(page: Page) {
   return { demo, pageErrors }
 }
 
+test('variants keeps the preview as it is when the code loads', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+
+  // Hold back every script the page's HTML doesn't name: the demo's code is one, imported once
+  // the page has hydrated. The preview is in the HTML, and live as soon as the page is.
+  const html = await (await page.request.get(route)).text()
+  let releaseCode = () => {}
+  const codeHeld = new Promise<void>((resolve) => {
+    releaseCode = resolve
+  })
+  await page.route(/\/_next\/static\/chunks\/.+\.js(\?.*)?$/, async (intercepted) => {
+    const name = new URL(intercepted.request().url()).pathname.split('/').pop()!
+    if (!html.includes(name)) await codeHeld
+    await intercepted.continue()
+  })
+
+  await page.goto(route)
+  const demo = page.locator('.demo').first()
+  const preview = demo.locator('[class*="_preview"]').first()
+  const plant = preview.getByRole('button', { name: 'Plant a Seedling' })
+  const count = preview.locator('output')
+  const variant = demo.getByRole('combobox', { name: 'Variant' })
+
+  // The code has yet to load, so nothing can select a variant, but the preview takes a click.
+  await expect(variant).toBeDisabled()
+  await expect(async () => {
+    await plant.click()
+    await expect(count).not.toHaveText('0 planted', { timeout: 1000 })
+  }).toPass()
+  const planted = await count.textContent()
+  await expect(plant).toBeFocused()
+  const button = await plant.elementHandle()
+  await expect(variant).toBeDisabled()
+
+  // Once the code replaces its loading state, the preview is the same button, with its count
+  // and the focus: it was not mounted again.
+  releaseCode()
+  await expect(variant).toBeEnabled({ timeout: 30000 })
+  expect(await button!.evaluate((node) => node.isConnected)).toBe(true)
+  await expect(count).toHaveText(planted!)
+  await expect(plant).toBeFocused()
+
+  expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
 test('variants swaps the preview and code from the variant Select', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
   // The variant bar's Select, in the preview's corner.

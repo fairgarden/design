@@ -2,9 +2,10 @@
  * Demo. Parts: `base` (the root, holding the frame), `frame` (the one edge
  * around preview and code), `bar` (the variant bar), `variantSelect` (its
  * Select trigger, in the top-start corner), `stage` (holds the error and
- * the surface), `error`, `preview` (the surface), `target` (a hidden
- * `#slug` scroll target, rendered with the code and placed at the root's
- * top), `code` (the embedded Code Block's root).
+ * the surface), `error`, `focusTarget` (a hidden button the focus can be
+ * sent back to), `preview` (the surface), `target` (a hidden `#slug`
+ * scroll target, rendered with the code and placed at the root's top),
+ * `code` (the embedded Code Block's root).
  *
  * The frame never clips: the error hangs across the preview's top edge and
  * the Code Block's ⋮ hangs past the frame's inline end. Each part
@@ -29,14 +30,18 @@
   }
 
   /* A hidden target for native `#slug` links: a box, so the browser can
-   * scroll to it, zero tall, at the top of the demo. The code section
-   * renders it, beneath the preview, and it is placed from there. */
+   * scroll to it, and zero tall. The code section renders it, so in a frame
+   * of another kind it is in flow, at the code's top. */
   .target {
-    position: absolute;
-    inset-block-start: 0;
     display: block;
     block-size: 0;
     scroll-margin-block-start: var(--size-px-3);
+  }
+
+  /* In Demo's own frame it sits at the top of the demo, above the preview. */
+  .base .target {
+    position: absolute;
+    inset-block-start: 0;
   }
 
   /* The frame: every fill has an edge [D12]. */
@@ -63,6 +68,19 @@
    * from here, outside the surface's clip. */
   .stage {
     position: relative;
+  }
+
+  /* The focus target: a button no one sees or tabs to, before the surface,
+   * so the next Tab from it enters the preview. */
+  .focusTarget {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    margin: calc(var(--border-size-1) * -1);
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   /*

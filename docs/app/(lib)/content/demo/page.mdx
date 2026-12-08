@@ -21,6 +21,8 @@ export const DemoBasic = createDemo(import.meta.url, JoinCrew, { name: 'Basic', 
 
 `DemoFrame` renders the live component in the server HTML. It hydrates with the page and stays as it is when the code loads, so it keeps its state, its focus and whatever it has loaded. `DemoLoading` renders the engine's precomputed fallback in the code section, in the loaded code's geometry, so the server HTML carries the code, the height holds at the swap, and the `#slug` targets are there before the code loads. It calls nothing from `useDemo`, so it stays small; its controls, and the frame's variant Select, are disabled until the swap.
 
+`DemoFrame` also holds the engine's focus target, a hidden button before the preview: a content's `useDemo().resetFocus()` sends the focus there, so the next Tab enters the preview. A variant with no component gets no preview surface. The `#slug` targets sit at the top of the demo; in a frame of your own they sit at the top of the code.
+
 ## Basic
 
 import { DemoDemoBasic } from './demos/basic'

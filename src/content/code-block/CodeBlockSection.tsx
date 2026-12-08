@@ -26,7 +26,6 @@ import styles from './code-block.module.css'
  * from the index.
  */
 
-
 /**
  * The options Code Block and Demo pass `useCode` / `useDemo`, as fg-docs'
  * CodeContent and CollapsibleCodeContent do: the block's `pre` class, the
