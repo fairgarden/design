@@ -161,12 +161,15 @@
   }
 
   /*
-   * The bar's one flexible item (the base fit): below the inline threshold
-   * the logo gives way before any control, so the bar never overflows,
-   * whatever the logo's width. It keeps a --fgd-size-hit target; the logo
-   * shrinks inside it and is clipped, never the controls. A lockup should
-   * drop its wordmark whole as it narrows (wrapped onto a clipped second
-   * line), so the mark stands alone; the home link keeps its name.
+   * The bar's one flexible item (the base fit): the logo gives way before
+   * any control, so the bar never overflows, whatever the logo's width;
+   * from the inline threshold too, when the bar is over its fit budget
+   * [D212]. Its floor is the --fgd-size-hit target or the lockup's mark
+   * (--fgd-size-logo, 48 px from --lg-n-above), whichever is larger, so the
+   * mark is never cut; past that the logo is clipped, never the controls. A
+   * lockup should drop its wordmark whole as it narrows (wrapped onto a
+   * clipped second line), so the mark stands alone; the home link keeps
+   * its name.
    */
   .logo {
     --navigation-bar-logo-size: var(--size-px-6);
@@ -175,7 +178,7 @@
     flex: 0 1 auto;
     align-items: center;
     gap: var(--size-px-2);
-    min-inline-size: var(--fgd-size-hit);
+    min-inline-size: max(var(--fgd-size-hit), var(--fgd-size-logo));
     min-block-size: var(--fgd-size-hit);
     color: var(--primary12);
     text-decoration-line: none;
@@ -272,17 +275,20 @@
    * removed [D183]. The logo holds its width again: the fit budget governs
    * here, and the menu (min-inline-size 0) is what gives way.
    */
+  /*
+   * Inline: the items never shrink or wrap [D183], and the logo stays the
+   * bar's one flexible item. A bar over its fit budget drops the lockup's
+   * wordmark, as it does below the threshold; its items used to run under
+   * the search and the action instead [D212].
+   */
   @media (--fgd-nav-inline-n-above) {
-    .logo {
-      flex-shrink: 0;
-    }
-
     .utility {
       display: block;
     }
 
     .nav {
       display: flex;
+      flex: none;
     }
 
     .menuSlot {

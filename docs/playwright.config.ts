@@ -30,6 +30,10 @@ export default defineConfig({
       animations: 'disabled',
       caret: 'hide',
       scale: 'css',
+      // A pixel counts as changed past this colour difference. Playwright's
+      // default (0.2) reads one page ground as another, a pastel as paper,
+      // so a changed ground passed and `--update-snapshots` kept the old image.
+      threshold: 0.05,
       // Headroom for antialiasing, not for a changed component.
       maxDiffPixelRatio: 0.002,
     },

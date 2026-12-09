@@ -83,13 +83,13 @@ the body or foot it is a row header (`type-body-ui` at weight 600).
 
 **TableHeaderCell Props:**
 
-| Prop           | Type                                                                 | Default | Description                                                                                                                                   |
-| :------------- | :------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| numeric        | `boolean`                                                            | -       | Right-aligned lining tabular figures that never wrap; use fixed decimals per column.                                                          |
-| onSort         | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | -       | Called when the sort button is pressed; the caller updates `sort` and the rows.                                                               |
-| optional       | `boolean`                                                            | -       | `prioritize` tables: hidden until "Show All n Columns"; always printed.                                                                       |
-| sort           | `TableSort`                                                          | -       | Makes the column header a sort button: its label keeps the header's&#xA;caps \[D165], a ▲ or ▼ follows it, and `aria-sort` carries the state. |
-| sortStateLabel | `string`                                                             | -       | The sort state as words, appended to the button's accessible name.&#xA;Default ", sorted ascending", ", sorted descending" or ", not sorted". |
+| Prop           | Type                                                                 | Default | Description                                                                                                                                                                                                                |
+| :------------- | :------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| numeric        | `boolean`                                                            | -       | Right-aligned lining tabular figures that never wrap; use fixed decimals per column.                                                                                                                                       |
+| onSort         | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | -       | Called when the sort button is pressed; the caller updates `sort` and the rows.                                                                                                                                            |
+| optional       | `boolean`                                                            | -       | `prioritize` tables: hidden until "Show All n Columns"; always printed.                                                                                                                                                    |
+| sort           | `TableSort`                                                          | -       | Makes the column header a sort button: its label keeps the header's&#xA;caps \[D165], a ▲ or ▼ follows it (in a `numeric` column it leads, so&#xA;the label ends on its figures' edge), and `aria-sort` carries the state. |
+| sortStateLabel | `string`                                                             | -       | The sort state as words, appended to the button's accessible name.&#xA;Default ", sorted ascending", ", sorted descending" or ", not sorted".                                                                              |
 
 ### TableRow
 

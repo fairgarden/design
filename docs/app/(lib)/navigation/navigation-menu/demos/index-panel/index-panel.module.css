@@ -5,7 +5,9 @@
   overflow-x: auto;
 }
 
+/* The bar spans the frame, as a Navigation Bar's rule spans the page: an attached panel's top meets it. */
 .bar {
+  flex: 1 1 auto;
   block-size: var(--size-px-9);
   border-block-end: var(--border-size-1) solid var(--role-rule);
 }

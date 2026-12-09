@@ -244,8 +244,8 @@ const pascal = (s) => s[0].toUpperCase() + s.slice(1)
  * scales, which carry no words on step 9). Every secondary class declares
  * it, so an override never inherits its scope's value.
  */
-function lightMark(name) {
-  return contrastInk(name, 'light').ratio >= 4.5 ? 'var(--secondary-contrast)' : 'initial'
+function lightMark(name, slot = 'secondary') {
+  return contrastInk(name, 'light').ratio >= 4.5 ? `var(--${slot}-contrast)` : 'initial'
 }
 
 function scaleClass(slot, name) {
@@ -255,7 +255,8 @@ function scaleClass(slot, name) {
   }
   lines.push(`    --${slot}-contrast: var(--${name}-contrast);`)
   lines.push(`    --${slot}-hover: var(--${name}-hover);`)
-  if (slot === 'secondary') lines.push(`    --secondary-light-mark: ${lightMark(name)};`)
+  // The same mark for a scope's action scale: the solid Button's label reads it [D208].
+  if (slot !== 'primary') lines.push(`    --${slot}-light-mark: ${lightMark(name, slot)};`)
   return `  .${slot}${pascal(name)} {\n${lines.join('\n')}\n  }`
 }
 
@@ -267,7 +268,8 @@ const moduleCss = `${HEADER}/*
  * roots that declare their own scope, so a popup never inherits the root's.
  * --secondary-light-mark: the light-scope mark on step 9, the scale's own
  * contrast ink where it carries text, else \`initial\` so the role maps fall
- * back to --primary12 (§1.4.7).
+ * back to --primary12 (§1.4.7). --action-light-mark is the same mark for a
+ * scope's action scale, which the solid Button's label reads [D208].
  */
 @layer scales {
 ${['primary', 'secondary', 'action']

@@ -23,7 +23,7 @@ import { DemoTableRecords } from './demos/records'
 
 <DemoTableRecords.Title />
 
-`strategy="stack"` is the default for records: below 768 px of the table's width, each row becomes a block, with its row header over a dotted leader list of header → value. A header with `sort` and `onSort` becomes a sort button that keeps the caps, shows ▲ or ▼ after the label and carries `aria-sort`. `TableFoot` opens with the double hairline total rule.
+`strategy="stack"` is the default for records: below 768 px of the table's width, each row becomes a block, with its row header over a dotted leader list of header → value. A header with `sort` and `onSort` becomes a sort button that keeps the caps, shows ▲ or ▼ after the label and carries `aria-sort`. In a `numeric` column the glyph leads the label, so the label ends on its figures' edge. `TableFoot` opens with the double hairline total rule.
 
 <DemoTableRecords />
 

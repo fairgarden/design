@@ -147,6 +147,22 @@
     grid-column: 2;
   }
 
+  /* Stack guard (§5.10.2) [D73]: below 360 px the glyph sits above the words, which take the full frame. */
+  @media (--xs-n-below) {
+    .framed {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--size-px-5);
+    }
+
+    .framed > .mark {
+      grid-row: auto;
+    }
+
+    .framed > :not(.mark) {
+      grid-column: 1;
+    }
+  }
+
   /* Pull: hanging punctuation [D32]; no attribution. */
   .pull .text {
     hanging-punctuation: first last;

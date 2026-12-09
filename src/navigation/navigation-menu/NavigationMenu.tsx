@@ -320,22 +320,29 @@ export function NavigationMenu(props: NavigationMenuProps) {
     }
   }, [value, kind, frame.anchorRef])
 
-  // `index` and `dropdown` end-align to the content container rather than overflow it.
+  // `index` and `dropdown` end-align to their boundary rather than overflow
+  // it: the frame's content container (the Navigation Bar's), or, for a menu
+  // on its own, the viewport inside the page margin, never the menu's own
+  // list, which may be narrower than a panel. The shift stops at the
+  // boundary's start edge, so a panel never opens ahead of it [D212].
   const alignOffset = React.useCallback<OffsetFunction>(
     (data) => {
       if (kind === 'overview' || value == null) return 0
-      const boundary = (
-        frame.boundaryRef?.current ??
-        frame.anchorRef?.current ??
-        rootRef.current
-      )?.getBoundingClientRect()
+      const root = rootRef.current
       const trigger = registry.current.get(value)?.trigger?.getBoundingClientRect()
-      if (!boundary || !trigger || !rootRef.current) return 0
-      const rtl = getComputedStyle(rootRef.current).direction === 'rtl'
+      if (!trigger || !root) return 0
+      const rootStyle = getComputedStyle(root)
+      const frameBox = (frame.boundaryRef?.current ?? frame.anchorRef?.current)?.getBoundingClientRect()
+      const margin = Number.parseFloat(rootStyle.getPropertyValue('--fgd-space-margin')) || 0
+      const start = frameBox ? frameBox.left : margin
+      const end = frameBox ? frameBox.right : document.documentElement.clientWidth - margin
+      const rtl = rootStyle.direction === 'rtl'
       const overflow = rtl
-        ? boundary.left - (trigger.right - data.positioner.width)
-        : trigger.left + data.positioner.width - boundary.right
-      return overflow > 0 ? -overflow : 0
+        ? start - (trigger.right - data.positioner.width)
+        : trigger.left + data.positioner.width - end
+      if (overflow <= 0) return 0
+      const room = rtl ? end - trigger.right : trigger.left - start
+      return -Math.min(overflow, Math.max(room, 0))
     },
     [kind, value, frame.boundaryRef, frame.anchorRef]
   )

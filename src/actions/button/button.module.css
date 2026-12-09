@@ -179,6 +179,8 @@
     --secondary12: var(--action12);
     --secondary-contrast: var(--action-contrast);
     --secondary-hover: var(--action-hover);
+    /* The label's light-scope ink on the fill: the action scale's text-safe mark, else --primary12 [D208]. */
+    --secondary-light-mark: var(--action-light-mark, var(--primary12));
 
     border-color: var(--role-action-edge);
     background-color: var(--role-action);

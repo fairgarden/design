@@ -297,7 +297,9 @@ export function SectionHeader(props: SectionHeaderProps) {
       ) : null}
       {resolvedKind === 'trailed' ? (
         <div className={styles.kickerRow}>
-          <TrailEntry />
+          <span className={styles.trailEntry}>
+            <TrailEntry />
+          </span>
           <p className={cx(styles.kicker, typeRoles.typeKicker)}>{kicker}</p>
           <TrailTail />
         </div>

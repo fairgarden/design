@@ -259,7 +259,7 @@
     background-color: var(--primary12);
   }
 
-  /* Sort header: a button that keeps the column header's caps [D165]; glyph after the label. */
+  /* Sort header: a button that keeps the column header's caps [D165]; glyph after the label (before it in a numeric column). */
   .sortButton {
     position: relative;
     display: inline-flex;
@@ -306,6 +306,14 @@
     inline-size: var(--size-px-2);
     block-size: var(--size-px-2);
     fill: currentColor;
+  }
+
+  /*
+   * A numeric column's glyph leads its label: the label then ends on its
+   * figures' edge, aligned like its data, sorted or not (§8.2).
+   */
+  .numeric > .sortButton {
+    flex-direction: row-reverse;
   }
 
   .sortState {

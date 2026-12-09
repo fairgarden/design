@@ -37,10 +37,10 @@ test('variants renders the ruled, masthead and compact bars', async ({ page }) =
   await expect(ruled).toHaveClass(/ruled/)
   await expect(masthead).toHaveClass(/masthead/)
   await expect(compact).toHaveClass(/compact/)
-  // Only the ruled bar sets a preset: the tide band. The others take the default paper ground.
-  await expect(ruled).toHaveAttribute('data-ground', 'tide')
-  await expect(masthead).toHaveAttribute('data-ground', 'paper')
-  await expect(compact).toHaveAttribute('data-ground', 'paper')
+  // None sets a preset: each takes the page ground it sits in, here paper.
+  for (const bar of [ruled, masthead, compact]) {
+    await expect(bar).toHaveAttribute('data-ground', 'paper')
+  }
   // None is docked: `compact` is set as a prop, not by the sticky observer.
   for (const bar of [ruled, masthead, compact]) {
     await expect(bar).not.toHaveAttribute('data-docked', /.*/)

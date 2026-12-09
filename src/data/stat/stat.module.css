@@ -3,7 +3,7 @@
  * `statBlock`. Pure type, so it works on every ground: every text is
  * --primary12; cell rules are --role-hairline; only the hero's mount takes
  * the secondary (front disc --secondary9, under-disc --secondary7, the
- * numeral on it --secondary-contrast). Colors are role variables only.
+ * numeral on it --role-solid-label [D208]). Colors are role variables only.
  *
  * Column counts: cells span a 12-track grid on the `stat-row` container
  * (the root), so the cells can query it. `--stat-span` is a track count.
@@ -236,7 +236,7 @@
   .hero .numeral,
   .hero .unit {
     position: relative;
-    color: var(--secondary-contrast);
+    color: var(--role-solid-label);
   }
 
   .caption {

@@ -142,8 +142,9 @@
    * ornament-blob, the blob mount (§6.6, §1.5.16): a hand-cut disc at a
    * fixed 136 × 130 px, flat and opaque in --secondary9, over an under-disc
    * 4% larger and turned 8° in --secondary7 (fill.mount.under), which shows
-   * only 2–6 px crescents. The mark sits centred on the front disc in its
-   * contrast ink, --secondary-contrast (§1.4.7), about 42% of the disc's
+   * only 2–6 px crescents. The mark sits centred on the front disc in
+   * --role-solid-label, the text-safe ink on step 9 [D208] (a stat numeral
+   * is a word: --olive12 on --green9, 5.17:1), about 42% of the disc's
    * width. The discs are brand marks, exempt from 3:1 [D117]; on a dark
    * ground the under-disc reads darker than the front disc. Once per page:
    * a logo, block icon or stat numeral. The only color layer allowed behind
@@ -174,7 +175,7 @@
     display: grid;
     grid-area: 1 / 1;
     place-items: center;
-    color: var(--secondary-contrast);
+    color: var(--role-solid-label);
   }
 
   /* Forced colors flatten fills: the discs drop and the mark takes the system ink (§4.11). */

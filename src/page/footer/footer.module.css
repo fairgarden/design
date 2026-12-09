@@ -70,13 +70,21 @@
     padding-inline: var(--fgd-space-margin);
   }
 
-  /* Action blocks: the container `footer-blocks`; blocks → sitemap --size-px-10. */
-  .blocks {
+  /*
+   * Action blocks. Their row is the container `footer-blocks` the grid
+   * queries: a wrapper, since an element never queries itself (§1.11.11)
+   * [D163]. blocks → sitemap --size-px-10.
+   */
+  .blocksRow {
     container: footer-blocks / inline-size;
+    min-inline-size: 0;
+    margin-block-end: calc(var(--size-px-10) - var(--size-px-7));
+  }
+
+  .blocks {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-8-5) var(--fgd-space-margin);
-    margin-block-end: calc(var(--size-px-10) - var(--size-px-7));
   }
 
   /* Icon → heading --size-px-3; heading → body --size-px-7; body → action --size-px-7. */
@@ -146,7 +154,11 @@
     color: var(--primary12);
   }
 
+  /* Each contact stays whole: the line breaks between an address and a number, never inside one that fits. */
   .contactLink {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
     color: var(--primary12);
     text-decoration-line: underline;
     text-decoration-color: var(--role-accent);
@@ -652,6 +664,7 @@
       padding-block: var(--size-px-3) 0;
     }
 
+    .blocksRow,
     .blocks,
     .main,
     .sitemap,

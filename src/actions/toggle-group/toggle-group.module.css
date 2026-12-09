@@ -56,6 +56,8 @@
    * outline, --radius-1 (the 40 px cells plus the edge make 44 px). At
    * baseline the 2–3 cells are equal; from 768 px they hug their labels,
    * so this container sizes to its content and is not a query container.
+   * `fit-content` keeps the outline on the cells where a parent would
+   * stretch it (a grid cell, a column flex): never an empty run of frame.
    */
   .segmented {
     container-type: normal;
@@ -74,6 +76,8 @@
     .segmented {
       display: inline-flex;
       vertical-align: top;
+      inline-size: fit-content;
+      max-inline-size: 100%;
     }
 
     .segmented > :not(.divider) {
@@ -84,6 +88,7 @@
   @container (width < 768px) {
     .segmented {
       display: flex;
+      inline-size: auto;
     }
 
     .segmented > :not(.divider) {
@@ -94,6 +99,8 @@
   @container (width >= 768px) {
     .segmented {
       display: inline-flex;
+      inline-size: fit-content;
+      max-inline-size: 100%;
     }
 
     .segmented > :not(.divider) {

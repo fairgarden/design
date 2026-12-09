@@ -12,6 +12,8 @@
  * variables only. Local custom properties carry dimensions only:
  *   --hero-span  the reading span, columns 3–10 of 12 (616 px at 1024),
  *                resolved against the element that uses it
+ *   --hero-rail  the explore rail's cell: the gutter outside the
+ *                container, the page margin to --size-px-9 [D211]
  *
  * Gaps are visual gaps [D74]: text parts trim half-leading where `text-box`
  * is supported.
@@ -57,6 +59,22 @@
 }
 
 @layer base {
+  /*
+   * --hero-rail, the rail's cell [D185, D211]: the gutter outside the
+   * container, from the page margin up to --size-px-9, so the rotated label
+   * and the trail under it stay outside the container and never cross the
+   * photo. Set on the band (the rail) and on the exit seam (the trail),
+   * both full-bleed, so the two resolve to the same width.
+   */
+  .base,
+  .seam {
+    --hero-rail: clamp(
+      var(--fgd-space-margin),
+      calc((100% - var(--fgd-container-content)) / 2),
+      var(--size-px-9)
+    );
+  }
+
   /* The band: set by content, never 100vh; the rail is pinned to its corner. */
   .base {
     position: relative;
@@ -271,7 +289,7 @@
     display: none;
     position: absolute;
     inset-block-start: calc(-1 * var(--size-px-3));
-    inset-inline-end: calc((var(--size-px-9) - var(--size-px-7-5)) / 2);
+    inset-inline-end: calc((var(--hero-rail) - var(--size-px-7-5)) / 2);
     z-index: var(--layer-1);
     overflow: visible;
     color: var(--role-accent);
@@ -307,7 +325,7 @@
       flex-direction: column;
       align-items: center;
       gap: var(--size-px-2);
-      inline-size: var(--size-px-9);
+      inline-size: var(--hero-rail);
       margin: 0;
     }
 

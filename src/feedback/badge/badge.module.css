@@ -77,8 +77,9 @@
 @layer variants {
   /*
    * The pill badge: --role-pill, the secondary's step-9 fill with its edge
-   * (step 11 where the fill is below 3:1) and the contrast-ink label
-   * [D12, D118]; on saturated fields it resolves to the ink pill [D14].
+   * (step 11 where the fill is below 3:1) and a label in the text-safe ink
+   * on step 9, --role-solid-label [D12, D118, D208]; on saturated fields it
+   * resolves to the ink pill [D14].
    */
   .solid {
     border-color: var(--role-pill-edge);
