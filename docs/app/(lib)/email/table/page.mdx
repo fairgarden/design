@@ -1,0 +1,80 @@
+# Table
+
+The three-rule data table in email: an itemized giving statement with its total, or a schedule as records.
+
+```tsx
+import {
+  Table,
+  TableCaption,
+  TableHead,
+  TableBody,
+  TableFoot,
+  TableRow,
+  TableHeaderCell,
+  TableCell,
+} from '@fairgarden/design/email/table'
+```
+
+The same frame, header rule, hairline row rules, five-row cadence and double-hair total rule as the web Table, resolved where it sits. An email's column is always narrower than the 768 px where the web's records turn back into a table, so the default `stack` strategy always shows records; `fit` is a real table at every width. Dotted rules are the client's dotted border rather than round dots. Sorting, selection, interactive rows, scrolling with a pinned column and optional columns have no email equivalent. Rows and cells may come from components of your own: Table reads the parts they return.
+
+## Giving statement
+
+import { DemoEmailTableStatement } from './demos/statement'
+
+<DemoEmailTableStatement.Title />
+
+`fit` for up to four short columns: real `thead`, `tbody` and `tfoot` markup with `th scope`, numbers right-aligned in lining tabular figures, the total opened by the double hair. Keep the columns narrow enough for a phone: a wider table scrolls only where the client allows it.
+
+<DemoEmailTableStatement />
+
+[See Demo](./demos/statement/)
+
+## Schedule as records
+
+import { DemoEmailTableSchedule } from './demos/schedule'
+
+<DemoEmailTableSchedule.Title />
+
+`stack` (the default) sets each row as a record: its row header, then a leader line per cell, label to value. Values don't wrap, so keep them short.
+
+<DemoEmailTableSchedule />
+
+[See Demo](./demos/schedule/)
+
+## API Reference
+
+import { TypesEmailTable, TypesEmailTableAdditional } from './types'
+
+### Table
+
+<TypesEmailTable.Table />
+
+### TableCaption
+
+<TypesEmailTable.TableCaption />
+
+### TableHead, TableBody, TableFoot
+
+<TypesEmailTable.TableHead />
+
+<TypesEmailTable.TableBody />
+
+<TypesEmailTable.TableFoot />
+
+### TableRow
+
+<TypesEmailTable.TableRow />
+
+### TableHeaderCell, TableCell
+
+<TypesEmailTable.TableHeaderCell />
+
+<TypesEmailTable.TableCell />
+
+### Additional types
+
+<TypesEmailTableAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.2 (tables) and D83 (three rules); the web Table is [Data › Table](../../data/table/page.mdx).

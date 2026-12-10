@@ -62,11 +62,6 @@
     color: var(--primary12);
   }
 
-  .unit,
-  .unitCompact {
-    line-height: inherit;
-  }
-
   /* Change: a ▲ or ▼ at --size-px-3 plus words, never color alone. */
   .delta {
     display: flex;
@@ -90,6 +85,16 @@
 }
 
 @layer variants {
+  /*
+   * The unit sets on the figure's line: its leading, not its role's. In this
+   * layer, above the composed role's own line-height, so it never depends on
+   * load order.
+   */
+  .unit,
+  .unitCompact {
+    line-height: inherit;
+  }
+
   /* Row: rule-topped cells like spec cells; --border-size-1 --role-hairline. */
   .row {
     container: stat-row / inline-size;

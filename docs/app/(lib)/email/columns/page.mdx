@@ -1,0 +1,27 @@
+# Columns
+
+Equal columns side by side, stacking on a phone, for email.
+
+```tsx
+import { Columns } from '@fairgarden/design/email/columns'
+```
+
+Email only: a fixed-layout table whose gutters are cells of their own, so every column takes the same width, as a grid's equal tracks do on the web. `count` fixes the number of columns, so a last row with fewer children keeps their width. Below 480 px the columns stack full width with the gutter as space between them (`stack={false}` keeps the row). Outlook on Windows reads no media queries and keeps the row.
+
+## Equal columns
+
+import { DemoEmailColumnsStacking } from './demos/stacking'
+
+<DemoEmailColumnsStacking.Title />
+
+<DemoEmailColumnsStacking />
+
+[See Demo](./demos/stacking/)
+
+## API Reference
+
+import { TypesEmailColumns } from './types'
+
+<TypesEmailColumns />
+
+[See Types](./types.md)

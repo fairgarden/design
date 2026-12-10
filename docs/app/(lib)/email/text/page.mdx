@@ -1,0 +1,41 @@
+# Text
+
+Text in one of the system's type roles, for email.
+
+```tsx
+import { Text } from '@fairgarden/design/email/text'
+```
+
+On the web the type roles are classes (`utils/type.module.css`) composed into each component's parts; in email they are this component's `type`. Each role keeps its family, weight, size, leading, tracking, case and figures. Sizes follow the web at a 600 px viewport, and at 360 px below 480 px. Text sets no margins: space it with a Section or a Stack. `runIn` opens a paragraph with a bold lead in its own size (`type-runin`), as "P.S." opens a postscript; `lines` sets its text as separate lines, as an address is written.
+
+## Type roles
+
+import { DemoEmailTextRoles } from './demos/roles'
+
+<DemoEmailTextRoles.Title />
+
+<DemoEmailTextRoles />
+
+[See Demo](./demos/roles/)
+
+## Inks
+
+import { DemoEmailTextInks } from './demos/inks'
+
+<DemoEmailTextInks.Title />
+
+`tone` picks the ink: `ink` (`--primary12`), `heading` (`--role-heading`, the default for `displayXl`, `display` and `h2`) or `muted` (`--role-muted`, one weight lighter in dark scopes). On the night band the fine type takes the UI face, as `--fgd-font-fine` does in every dark scope.
+
+<DemoEmailTextInks />
+
+[See Demo](./demos/inks/)
+
+## API Reference
+
+import { TypesEmailText } from './types'
+
+<TypesEmailText />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §1.5.6 (type roles), D152, D170.

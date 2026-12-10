@@ -1,0 +1,55 @@
+# Hero
+
+The email's opening statement and its one `h1`: wayfinding, the display title, the lede and the actions, and a captioned photo, in the web Hero's type, inks and gaps.
+
+```tsx
+import { Hero } from '@fairgarden/design/email/hero'
+```
+
+Place it first in the email's first [Section](../section/page.mdx), or in a night [Ground](../ground/page.mdx) band for the media hero: the Section is the web hero's band and container. `wayfinding` given as text is set as an eyebrow; an element passes through as given. Every word comes from you: the hero has no labels of its own. What differs from the web: the split photo stacks under the text at every email width, as the web's does below 1024 px; the actions stack below 480 px, where the web wraps them as they fit; and the illustrated and technical kinds, the entry cards, the explore rail, the shaped edges and anything laid over the photo are left out.
+
+## A receipt opens
+
+import { DemoEmailHeroOpening } from './demos/opening'
+
+<DemoEmailHeroOpening.Title />
+
+The editorial hero, type only: the eyebrow, the display title in `--role-heading`, about 20ch, the lede, and a `solid` pill with its outline twin. Pass `transactional` when the hero carries the email's single `xl` pill.
+
+<DemoEmailHeroOpening />
+
+[See Demo](./demos/opening/)
+
+## Split photo
+
+import { DemoEmailHeroSplit } from './demos/split'
+
+<DemoEmailHeroSplit.Title />
+
+`kind="split"` sets the text on its ground and the photo as its own figure below it, never text on the photo. Pass an [Image](../image/page.mdx) with its `alt` and its `width` and `height` at the column's width (552 × 368), cropped to 3:2 at the source; below 480 px it is inset 8 px. With images blocked the text reads on its own and the frame keeps the alt text. In print the photo is grayscale in a thin black frame, at most 60 mm tall; a decorative photo (`alt=""`) doesn't print.
+
+<DemoEmailHeroSplit />
+
+[See Demo](./demos/split/)
+
+## The media hero
+
+import { DemoEmailHeroMedia } from './demos/media'
+
+<DemoEmailHeroMedia.Title />
+
+An editorial hero with a `photo` centres its text over the captioned photo; on the web it is the night band's hero, so set it in a night Ground.
+
+<DemoEmailHeroMedia />
+
+[See Demo](./demos/media/)
+
+## API Reference
+
+import { TypesEmailHero } from './types'
+
+<TypesEmailHero />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.9 (hero) and D185; the web Hero is [Page › Hero](../../page/hero/page.mdx).

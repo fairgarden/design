@@ -1,0 +1,4 @@
+/* A parity case's web block: inset as the email's column is, by the page margin, and as tall. */
+.case {
+  padding: var(--size-px-7) var(--fgd-space-margin);
+}

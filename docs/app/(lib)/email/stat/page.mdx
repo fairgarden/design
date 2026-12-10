@@ -1,0 +1,53 @@
+# Stat
+
+The stat block in email: one to four sourced impact numbers, a hero numeral on its mount, or a figure in running text.
+
+```tsx
+import { StatBlock, Stat } from '@fairgarden/design/email/stat'
+```
+
+The same three kinds, type roles and rules as the web block, resolved where the block sits. A row lays out as the web's does at the email's widths: two or four stats 2-up at 600 px (1-up when a figure runs past 5 characters), one or three 1-up, and every stat 1-up below 480 px. The hero's mount is a plain disc, since inline SVG doesn't survive Gmail or Outlook on Windows; the delta's ▲ and ▼ are drawn in borders, so they show in Gmail too.
+
+## Impact numbers
+
+import { DemoEmailStatImpact } from './demos/impact'
+
+<DemoEmailStatImpact.Title />
+
+Give every stat a label, a unit where one applies, and a source. Four stats set every figure compact.
+
+<DemoEmailStatImpact />
+
+[See Demo](./demos/impact/)
+
+## Hero and inline
+
+import { DemoEmailStatHero } from './demos/hero'
+
+<DemoEmailStatHero.Title />
+
+One hero per email, on a light ground or the night band; an inline stat sits in a Text.
+
+<DemoEmailStatHero />
+
+[See Demo](./demos/hero/)
+
+## API Reference
+
+import { TypesEmailStat, TypesEmailStatAdditional } from './types'
+
+### StatBlock
+
+<TypesEmailStat.StatBlock />
+
+### Stat
+
+<TypesEmailStat.Stat />
+
+### Additional types
+
+<TypesEmailStatAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.10 (stat block) and §8.8 (stat typography); the web Stat is [Data › Stat](../../data/stat/page.mdx).

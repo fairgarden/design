@@ -1,0 +1,27 @@
+# Inline
+
+Items at their own width in one row, for email: a row of buttons or links.
+
+```tsx
+import { Inline } from '@fairgarden/design/email/inline'
+```
+
+Email only: a row of table cells with `gap` between them (12 px by default, the web's gap between buttons). An email table can't wrap, so a row that might not fit a phone takes `stack`, which stacks it below 480 px, as the second row here does.
+
+## A row of actions
+
+import { DemoEmailInlineActions } from './demos/actions'
+
+<DemoEmailInlineActions.Title />
+
+<DemoEmailInlineActions />
+
+[See Demo](./demos/actions/)
+
+## API Reference
+
+import { TypesEmailInline } from './types'
+
+<TypesEmailInline />
+
+[See Types](./types.md)

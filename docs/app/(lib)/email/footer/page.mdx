@@ -1,0 +1,53 @@
+# Footer
+
+The email's closing band: the organization, its postal address, contact, a short list of links and the legal row with manage preferences, unsubscribe and privacy.
+
+```tsx
+import { Footer, FooterBlock } from '@fairgarden/design/email/footer'
+```
+
+Place it in Email as a band, after the last Section. It keeps the web Footer's band, type, rules, inks and link builds, at the email's widths: blocks stacked, the brand column above the sitemap, its groups two across (one below 480 px), the legal links above the ©. Commercial email must carry a postal address and a way to unsubscribe: pass `address` and an unsubscribe link in `legal`. There is no newsletter form, sign-off wordmark, back to top or `ruled` kind, and social links are text.
+
+## Field guide footer
+
+import { DemoEmailFooterGuide } from './demos/guide'
+
+<DemoEmailFooterGuide.Title />
+
+`guide` (default) sits on the night band: action blocks, then the brand, address, contact and social links, the sitemap, the legal row and the colophon.
+
+<DemoEmailFooterGuide />
+
+[See Demo](./demos/guide/)
+
+## Minimal footer
+
+import { DemoEmailFooterMinimal } from './demos/minimal'
+
+<DemoEmailFooterMinimal.Title />
+
+`minimal` sits on a page ground under a rule: the brand, one link line, the legal row and the colophon. It has no address slot, as on the web: put the address in the © or colophon line.
+
+<DemoEmailFooterMinimal />
+
+[See Demo](./demos/minimal/)
+
+## API Reference
+
+import { TypesEmailFooter, TypesEmailFooterAdditional } from './types'
+
+### Footer
+
+<TypesEmailFooter.Footer />
+
+### FooterBlock
+
+<TypesEmailFooter.FooterBlock />
+
+### Additional types
+
+<TypesEmailFooterAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.13 (footer) and D179 (seams); the web Footer is [Page › Footer](../../page/footer/page.mdx).

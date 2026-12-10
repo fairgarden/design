@@ -1,0 +1,27 @@
+# Lockup
+
+An organization's mark and name, for the head of an email or its footer.
+
+```tsx
+import { Lockup } from '@fairgarden/design/email/lockup'
+```
+
+Email only: on the web the lockup is the header's own. The mark is a square image drawn for a light ground, 40 px (`--fgd-size-logo`), on a round plate: the ground in a light scope, the scope's light ink in a dark one, so the art always sits on light. The name beside it takes `type-kicker`, `--size-px-2-5` away. The mark's `alt` is empty unless you give one, since the name says the same; with images blocked, the name reads alone. Without a `logo`, the name stands alone.
+
+## Marks and grounds
+
+import { DemoEmailLockupGrounds } from './demos/grounds'
+
+<DemoEmailLockupGrounds.Title />
+
+<DemoEmailLockupGrounds />
+
+[See Demo](./demos/grounds/)
+
+## API Reference
+
+import { TypesEmailLockup } from './types'
+
+<TypesEmailLockup />
+
+[See Types](./types.md)

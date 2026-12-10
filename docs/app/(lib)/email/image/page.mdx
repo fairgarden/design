@@ -1,0 +1,29 @@
+# Image
+
+A picture in an email: at its own size or filling its column, in the system's photo and round frames.
+
+```tsx
+import { Image } from '@fairgarden/design/email/image'
+```
+
+Email only: on the web a picture sits in a Figure, a Card or an Avatar. `width` and `height` are its size in px, and the attributes Outlook on Windows sizes it by; `fill` scales it with its column, never past `width`. `radius` gives it the photo frame's `--radius-2-25` corners or a circle. A logo drawn for light grounds takes `plate`: the ground behind it in a light scope, the scope's light ink in a dark one, as the docs lockup sets its mark. A Card's media takes an Image as its child.
+
+Many clients block images until the reader allows them, so `alt` is required, and every email must read without its pictures.
+
+## Frames and plates
+
+import { DemoEmailImageFrames } from './demos/frames'
+
+<DemoEmailImageFrames.Title />
+
+<DemoEmailImageFrames />
+
+[See Demo](./demos/frames/)
+
+## API Reference
+
+import { TypesEmailImage } from './types'
+
+<TypesEmailImage />
+
+[See Types](./types.md)

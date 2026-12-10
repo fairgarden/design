@@ -1,0 +1,29 @@
+# Separator
+
+A horizontal line for email, in the web Separator's line roles.
+
+```tsx
+import { Separator } from '@fairgarden/design/email/separator'
+```
+
+`rule` (default) in `--role-rule` is a division the reader must find; `hairline` in `--role-hairline` where whitespace also carries structure; `doubleHair` for totals; `ruleDot` for a thematic break. Each is a table cell's border, which every client draws. The web's `dotted` draws true round dots in SVG, which not every client shows, so it has no email equivalent, nor does the vertical orientation.
+
+## Variants
+
+import { DemoEmailSeparatorVariants } from './demos/variants'
+
+<DemoEmailSeparatorVariants.Title />
+
+<DemoEmailSeparatorVariants />
+
+[See Demo](./demos/variants/)
+
+## API Reference
+
+import { TypesEmailSeparator } from './types'
+
+<TypesEmailSeparator />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §9.12 (separator), §4 (lines); the web Separator is [Foundations › Separator](../../foundations/separator/page.mdx).

@@ -280,7 +280,6 @@
     padding-block-start: var(--size-px-3);
     border-block-start: var(--border-size-1) solid var(--role-rule);
     color: var(--role-muted);
-    font-weight: var(--font-weight-6);
   }
 
   .legalLinks {
@@ -344,6 +343,11 @@
 }
 
 @layer variants {
+  /* The legal row's --font-weight-6: in this layer, above the composed role's own weight, so it never depends on load order. */
+  .legal {
+    font-weight: var(--font-weight-6);
+  }
+
   /* Field guide: from --md-n-above the legal row runs on one line, © left, links right. */
   @media (--md-n-above) {
     .legal {

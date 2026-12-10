@@ -58,6 +58,7 @@ Each component is imported from its own path, `@fairgarden/design/<category>/<na
 | `page` | Hero (`hero`), Footer (`footer`), Section Bar (`section-bar`), Section Divider (`section-divider`), Section Header (`section-header`), CTA Block (`cta-block`), Newsletter (`newsletter`), Marquee (`marquee`), Announcement Bar (`announcement-bar`), Docs Layout (`docs-layout`: the documentation frame, with a sidebar from 1024 px, a drawer below it, and a contents column from 1440 px, the contents bar sticky under the header below it) |
 | `content` | Card (`card`), Card Grid (`card-grid`), Feature Grid (`feature-grid`), Carousel (`carousel`), Quote (`quote`), Index Rows (`index-rows`), Profile (`profile`), Pricing (`pricing`), Timeline (`timeline`), Empty State (`empty-state`), Code Block (`code-block`), Demo (`demo`), Types Table (`types-table`) |
 | `data` | Table (`table`), Scroll Area (`scroll-area`), Spec Grid (`spec-grid`), Spec List (`spec-list`), Spec Sheet (`spec-sheet`), Figure (`figure`), Stat (`stat`), Chart (`chart`), Map (`map`) |
+| `email` | See [Email, with `react-email`](#email-with-react-email) |
 
 ### With `@fairgarden/docs`
 
@@ -75,9 +76,50 @@ None of them contains framework code: pass navigation in (`onNavigate`, `Link`).
 
 **Utilities** (`@fairgarden/design/utils/…`): the global stylesheet (`global.css`), the fonts (`fonts`), `ClientProvider`, the pattern tiles (`pattern.module.css`), the type roles (`type.module.css`), the syntax tiers for code outside a Code Block (`syntax.module.css`), the line styles (`line.module.css`), ornaments (`Ornament`), the navigation data type (`navigation`) and the docs factories (`docs`, above).
 
+### Email, with `react-email`
+
+`react-email` (React Email 6, [react.email](https://react.email)) is an optional peer dependency too. The `email` category is a subset of the components built on React Email's primitives, with the same names and props as on the web:
+
+```bash
+pnpm add react-email
+```
+
+```tsx
+import { render } from 'react-email'
+import { Button } from '@fairgarden/design/email/button'
+import { Email } from '@fairgarden/design/email/email'
+import { Section } from '@fairgarden/design/email/section'
+import { Text } from '@fairgarden/design/email/text'
+
+const html = await render(
+  <Email preview="Your gift of $250 arrived. Thank you.">
+    <Section>
+      <Text type="display">Thank you, Maya</Text>
+      <Text>Your gift of $250 arrived on December 9. This email is your receipt.</Text>
+      <Button href="https://example.org/account/giving">Manage Your Gift</Button>
+    </Section>
+  </Email>
+)
+```
+
+An email client resolves no custom properties and reads few stylesheets, so `Email` (`email/email`, every email's root) resolves the role maps for each component in its own scope, exactly as `roles.css` does on the web (`utils/email/cascade.ts` runs the rules `scripts/build-email-rules.js` transcribes from `utils/theme.css` and `utils/roles.css`), inlines the light-mode result and writes the dark maps, hover states and narrow layout into the head. Because a React Server Components environment (a Next.js route handler, for one) has no context, `Email` hands each component its scope by expanding the tree before React renders it, as React Email's Tailwind does: a component of your own inside an `Email` can't use hooks. Emails print as the web does (`utils/print.css`): black on white by default, or in color with `print="color"`, which is the html element's `data-print` attribute, so a rendered email can be switched after. The preview line also opens the plain-text version, where clients such as Thunderbird read their preview from, and every image is sized and described, so an email reads with images blocked. The docs' parity tests (`docs/app/parity`) compare every email component with its web twin in a browser, in both modes, at both widths and in print.
+
+| Import path `@fairgarden/design/email/…` | Exports |
+| --- | --- |
+| `email` | `Email`: every email's root. React Email's Html, Head, Preview and Body around the page ground (`ground`, the scales), `appearance` (`auto` follows the reader's color scheme, `light`), `fontOrigin` (where the webfonts load from; jsDelivr's mirror of the Fontsource packages by default, `null` for none). |
+| `ground`, `section`, `stack`, `columns`, `inline` | `Ground` (bands: the page grounds and `night`; fields), and the email's layout: `Section` (the 600 px column, inset by the page margin), `Stack`, `Columns` (equal columns, stacking below 480 px) and `Inline` (a row, as of buttons). |
+| `text`, `list`, `image` | `Text`: the type roles of `utils/type.module.css` as a component (`type`, `tone`, a `runIn` lead, `lines`). `List`: bulleted and numbered lists, as the web's prose lists. `Image`: a picture at its size or filling its column, in the photo or round frame, on a plate for a logo. |
+| `button`, `link`, `separator`, `lockup` | `Button`, `Link`, `Separator`, and `Lockup` (an organization's mark on its plate beside its name). |
+| `badge`, `alert`, `meter` | `Badge`, `Alert`, `Meter`. |
+| `hero`, `card`, `quote`, `profile` | `Hero` (an email's opening), `Card` and its parts, `Quote` and its parts, `Profile` and its parts (bylines, sign-offs, contacts). |
+| `stat`, `spec-list`, `spec-grid`, `table`, `index-rows` | `StatBlock` and `Stat`, `SpecList` and `SpecListItem`, `SpecGrid` and `SpecGridItem`, `Table` and its parts, `IndexRows` and its parts. |
+| `section-header`, `cta-block`, `footer` | `SectionHeader`, `CTABlock`, `Footer` and `FooterBlock`. |
+
+Each takes its web twin's name and the props that mean something in an email; what an email can't do (focus and pressed states, disabled controls, forms, SVG ornaments and patterns, which Gmail and Outlook on Windows drop) each component's docs page lists.
+
 ## Development
 
-- `pnpm --filter @fairgarden/design build`: generates the color and icon files, the CSS Module typings, then compiles `src/` with `tsc` and PostCSS into one folder per category (`foundations/`, `actions/` … `data/`), `utils/` and `icons/` at the package root.
+- `pnpm --filter @fairgarden/design build`: generates the color and icon files, the CSS Module typings, then compiles `src/` with `tsc` and PostCSS into one folder per category (`foundations/`, `actions/` … `data/`, `email/`), `utils/` and `icons/` at the package root. The email components' role rules (`src/utils/email/rules.ts`) and scale values (`src/utils/email/colors.ts`) are generated with the colors.
 - `pnpm --filter @fairgarden/design lint`
 - Source layout: `src/<category>/<name>/` holds `<Name>.tsx`, `<name>.module.css` (with its generated `.d.ts`) and `index.ts`; the shared utilities are in `src/utils/` and the generated icons in `src/icons/`.
 - Documentation site in `docs/` (`@fairgarden/design-docs`, port 3032): `pnpm --filter @fairgarden/design-docs dev`. It compiles `src/` directly through tsconfig paths, with one section per category (`docs/app/<category>/<name>/`). After changing a component's props or adding a page, run `pnpm validate` in `docs/` to regenerate the `types.md` files and the section indexes.

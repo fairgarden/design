@@ -1,0 +1,31 @@
+# Ground
+
+The ground scope in email: full-width bands and inset fields, whose components resolve their roles in it as they do on the web.
+
+```tsx
+import { Ground } from '@fairgarden/design/email/ground'
+```
+
+A band is a full-width section of the email: a page ground (`paper`, `white` or a pastel), which follows the reader's mode, or `night`, dark in both, for the footer. A field is an inset, fixed-mode surface with its edge, radius and padding, placed inside a Section: `forest`, `royal` and `brick` are always dark, `leaf`, `amber`, `clay` and `pink` always light. The email itself is a page ground; set it on [Email](../email/page.mdx).
+
+## Bands and fields
+
+import { DemoEmailGroundKinds } from './demos/kinds'
+
+<DemoEmailGroundKinds.Title />
+
+A Button on forest keeps the amber action; on leaf it becomes the ink pill, as on the web. The night band's seam shows only in dark mode, where it meets a dark page ground.
+
+<DemoEmailGroundKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailGround } from './types'
+
+<TypesEmailGround />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §1.11.5 (ground scopes), D176–D179; the web Ground is [Foundations › Ground](../../foundations/ground/page.mdx).
