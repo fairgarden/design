@@ -1,0 +1,43 @@
+# Section Header
+
+The opener of an email section: the eyebrow or kicker, the heading, the lede and where to go next, in the web Section Header's builds.
+
+```tsx
+import { SectionHeader } from '@fairgarden/design/email/section-header'
+```
+
+Place it in a Section. The gaps between its parts are the web's visual gaps: email clients don't trim text boxes, so the email restates them as margins, and the header keeps its first and last lines' half-leading. The `trailed` kicker has no trail (dashed SVG art email clients don't all show); `anchored` and `topic` have no email build. Actions in `children` are email Buttons; they wrap as they fit.
+
+## Kinds
+
+import { DemoEmailSectionHeaderKinds } from './demos/kinds'
+
+<DemoEmailSectionHeaderKinds.Title />
+
+`editorial` (default) sets the eyebrow over its hairline, `trailed` a display-serif kicker over a centred heading, `scene` centres the heading, lede and pill, and `technical` sets a mono number and a caps label over a rule. `level="module"` makes the heading an `h3` item head in the text color. `seeAll` adds the caps link with its arrow below the lede.
+
+<DemoEmailSectionHeaderKinds />
+
+[See Demo](./demos/kinds/)
+
+## On grounds
+
+import { DemoEmailSectionHeaderGrounds } from './demos/grounds'
+
+<DemoEmailSectionHeaderGrounds.Title />
+
+The header resolves its inks where it sits, as on the web: on the night band and in fields every text takes the ground's ink.
+
+<DemoEmailSectionHeaderGrounds />
+
+[See Demo](./demos/grounds/)
+
+## API Reference
+
+import { TypesEmailSectionHeader } from './types'
+
+<TypesEmailSectionHeader />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.8 (section header) and D100 (the eyebrow gaps); the web Section Header is [Page › Section Header](../../page/section-header/page.mdx).

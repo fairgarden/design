@@ -1,0 +1,29 @@
+# Link
+
+An anchor for email in the web Link's builds: inline links in running text, the standalone module link and navigation links.
+
+```tsx
+import { Link } from '@fairgarden/design/email/link'
+```
+
+`inline` (default) takes the surrounding type and the `--role-accent` underline; `standalone` is the caps label with its ›; `nav` has no rest underline, and with `list` its hover is an ink change, for footer link lists. `external` adds the arrow-open mark; `externalLabel` names it for assistive technology, in the email's language (email has no visually hidden text: Gmail and Outlook on Windows show it). Hover takes the web's hover where the client supports it. The web's `title`, `noteref`, `backref` and visited-mark builds have no email equivalent. The › and the arrow are inline SVG, which Gmail and Outlook on Windows drop.
+
+## Kinds
+
+import { DemoEmailLinkKinds } from './demos/kinds'
+
+<DemoEmailLinkKinds.Title />
+
+<DemoEmailLinkKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailLink } from './types'
+
+<TypesEmailLink />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §9.3 (link), D181; the web Link is [Actions › Link](../../actions/link/page.mdx).

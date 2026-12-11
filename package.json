@@ -26,7 +26,8 @@
     "content",
     "data",
     "utils",
-    "icons"
+    "icons",
+    "email"
   ],
   "type": "module",
   "scripts": {
@@ -40,7 +41,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "canary": "fg-dist canary",
     "release:check": "fg-dist release --check",
-    "generate": "node scripts/build-colors.js && node scripts/build-icons.js",
+    "generate": "node scripts/build-colors.js && node scripts/build-icons.js && node scripts/build-email-rules.js",
     "changelog": "fg-dist changelog",
     "dist": "fg-dist",
     "next-version": "fg-dist next-version"
@@ -68,8 +69,11 @@
     "@material-symbols/svg-700": "^0.50.0",
     "@protomaps/basemaps": "^5.7.2",
     "@radix-ui/colors": "^3.0.0",
+    "@types/css-tree": "^3.2.0",
     "@types/geojson": "^7946.0.16",
+    "@types/html-to-text": "^9.0.4",
     "@types/node": "^26.6.11",
+    "@types/prismjs": "^1.26.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
@@ -90,6 +94,7 @@
     "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-email": "^6.11.19",
     "tslib": "^2.9.1",
     "typed-css-modules": "^0.9.1",
     "typescript": "^6.0.3"
@@ -101,7 +106,8 @@
     "maplibre-gl": "^6.11.1",
     "pmtiles": "^4.5.0",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "react-email": "^6.11.0"
   },
   "peerDependenciesMeta": {
     "@fairgarden/docs": {
@@ -114,6 +120,9 @@
       "optional": true
     },
     "pmtiles": {
+      "optional": true
+    },
+    "react-email": {
       "optional": true
     }
   },

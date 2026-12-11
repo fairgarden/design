@@ -1,0 +1,27 @@
+# Stack
+
+Children one above the other with a fixed gap, for email.
+
+```tsx
+import { Stack } from '@fairgarden/design/email/stack'
+```
+
+Email only: email clients disagree on margins, so a Stack puts each child in a table row and the gap in the next row's top padding. A Section stacks its own children the same way; nest a Stack for a tighter group, such as an eyebrow over its head. Empty children (`null`, `false`) take no row.
+
+## Gaps
+
+import { DemoEmailStackGaps } from './demos/gaps'
+
+<DemoEmailStackGaps.Title />
+
+<DemoEmailStackGaps />
+
+[See Demo](./demos/gaps/)
+
+## API Reference
+
+import { TypesEmailStack } from './types'
+
+<TypesEmailStack />
+
+[See Types](./types.md)

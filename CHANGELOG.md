@@ -30,6 +30,8 @@
 - An `index` or `dropdown` panel of a `NavigationMenu` outside a `NavigationBar` opens at its trigger and keeps inside the page margin; it end-aligned to the menu's own list and could open far ahead of its trigger ([#14](https://github.com/fairgarden/design/pull/14))
 - A `NavigationBar` over its fit budget drops the lockup's wordmark above the inline threshold too; its items used to run under the search trigger and the action ([#14](https://github.com/fairgarden/design/pull/14))
 - In an `overview` panel the overview link's line starts level with the promo's image ([#14](https://github.com/fairgarden/design/pull/14))
+- Email components, `@fairgarden/design/email/*`: the components an email needs, built on React Email (`react-email`, an optional peer) with the web components' names and props. Each resolves the web's role maps for its scope, so it looks as its web twin in every client that reads styles, with dark mode, hover, a phone layout, print (black and white, or color with `data-print="color"`) and a preview line that also opens the plain-text version ([#15](https://github.com/fairgarden/design/pull/15))
+- A `Footer`'s legal row keeps `--font-weight-6` and a `Stat`'s unit its figure's leading in production builds, where the CSS loaded in an order that undid them ([#15](https://github.com/fairgarden/design/pull/15))
 
 ## 0.1.0-alpha.3
 

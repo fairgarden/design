@@ -21,6 +21,15 @@ const docsPeer = {
 const nextFramework = {
   message: 'The package is framework-free: pass Next.js behavior in through props (e.g. onNavigate).',
 }
+/*
+ * `react-email` is an optional peer too: only the email components and
+ * their utilities (utils/email) import it.
+ */
+const emailModules = ['src/email/**', 'src/utils/email/**']
+const emailPeer = {
+  message: 'react-email is an optional peer: only email and utils/email may import it.',
+}
+const emailPeerPaths = [{ name: 'react-email', ...emailPeer }]
 const docsPeerPaths = [{ name: '@fairgarden/docs', ...docsPeer }]
 const docsPeerPatterns = [{ group: ['@fairgarden/docs/*'], ...docsPeer }]
 const nextPaths = [{ name: 'next', ...nextFramework }]
@@ -102,6 +111,7 @@ const config = [
       'data/**',
       'utils/**',
       'icons/**',
+      'email/**',
       'docs/**',
       // Next builds, wherever Turbopack writes them
       '**/.next/**',
@@ -120,11 +130,27 @@ const config = [
       'no-restricted-imports': [
         'error',
         {
-          paths: [...docsPeerPaths, ...nextPaths],
+          paths: [...docsPeerPaths, ...emailPeerPaths, ...nextPaths],
           patterns: [...docsPeerPatterns, ...nextPatterns],
         },
       ],
       'no-restricted-syntax': ['error', dynamicDocsPeer, dynamicNext, ...inlineStyleRules],
+    },
+  },
+  /*
+   * The email modules: email clients read no stylesheet a module could ship
+   * and no custom property, so their styles are inline, resolved values
+   * (utils/email/styles.ts), and the inline-style rule does not apply.
+   * react-email is allowed; the docs peer and Next.js are not.
+   */
+  {
+    files: emailModules.flatMap((dir) => [`${dir}/*.ts`, `${dir}/*.tsx`]),
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { paths: [...docsPeerPaths, ...nextPaths], patterns: [...docsPeerPatterns, ...nextPatterns] },
+      ],
+      'no-restricted-syntax': ['error', dynamicDocsPeer, dynamicNext],
     },
   },
   // The modules built on the docs engine: the peer is allowed; Next.js still is not.

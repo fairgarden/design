@@ -1,0 +1,43 @@
+# CTA Block
+
+The email's one appeal: a kicker, a centered serif headline, a support line and the action pill with its arrow, on the page ground or a CTA field.
+
+```tsx
+import { CTABlock } from '@fairgarden/design/email/cta-block'
+```
+
+Place it in a Section. `action` and `secondaryAction` take a title-case label and an `href`; the block builds the 48 px solid pill and its outline twin as email Buttons, which wrap as they fit. Email can't draw the web's ornaments: the sunburst pattern, the kicker's trail and the mission blob mount are left out, as is the `framed` kind. Use one per email.
+
+## Kinds
+
+import { DemoEmailCTABlockKinds } from './demos/kinds'
+
+<DemoEmailCTABlockKinds.Title />
+
+`sunburst` (default) starts its kicker 15% of the column in while the headline centers; `mission` centers the kicker too. Both sit on their band's page ground, the headline in the text color.
+
+<DemoEmailCTABlockKinds />
+
+[See Demo](./demos/kinds/)
+
+## CTA fields
+
+import { DemoEmailCTABlockFields } from './demos/fields'
+
+<DemoEmailCTABlockFields.Title />
+
+`saturated` (an `amber`, `leaf`, `clay`, `royal` or `brick` campaign field) and `deep` (a `forest` or `royal` field) set the block on an inset field with its edge, in the field's inks in both modes. A donation appeal goes here.
+
+<DemoEmailCTABlockFields />
+
+[See Demo](./demos/fields/)
+
+## API Reference
+
+import { TypesEmailCTABlock } from './types'
+
+<TypesEmailCTABlock />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.10 (the CTA banner) and D177 (fields); the web CTA Block is [Page › CTA Block](../../page/cta-block/page.mdx).

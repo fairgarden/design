@@ -1,0 +1,41 @@
+# Spec List
+
+The leader list in email: label, a dotted leader, then the value right-aligned in tabular figures. Use it for receipt details.
+
+```tsx
+import { SpecList, SpecListItem } from '@fairgarden/design/email/spec-list'
+```
+
+Each pair is its own row, so its leader starts at its own label and stops 8 px short of its value, on the label's baseline, as on the web. Two things differ: the dots are the email client's dotted border, square on a 2 px pitch instead of the web's round dots on 3 px, and neither text wraps, since a table can't shrink a text around a leader. Keep pairs short: amounts, dates, numbers. Inside a field, below 480 px the label stacks over its value, as the web's does under 320 px of the list.
+
+## Receipt details
+
+import { DemoEmailSpecListReceipt } from './demos/receipt'
+
+<DemoEmailSpecListReceipt.Title />
+
+Labels are caps in the muted ink; values are lining tabular figures in the ink. On a saturated field, keep a list to six pairs.
+
+<DemoEmailSpecListReceipt />
+
+[See Demo](./demos/receipt/)
+
+## API Reference
+
+import { TypesEmailSpecList, TypesEmailSpecListAdditional } from './types'
+
+### SpecList
+
+<TypesEmailSpecList.SpecList />
+
+### SpecListItem
+
+<TypesEmailSpecList.SpecListItem />
+
+### Additional types
+
+<TypesEmailSpecListAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.3 (key-value and spec lists); the web Spec List is [Data › Spec List](../../data/spec-list/page.mdx).

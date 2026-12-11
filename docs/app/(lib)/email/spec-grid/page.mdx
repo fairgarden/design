@@ -1,0 +1,57 @@
+# Spec Grid
+
+The signature spec list in email: a boxless grid of cells, each topped by a hairline at column width, with a caps label over its value. Use it for an event's when, where and cost, or a membership's details.
+
+```tsx
+import { SpecGrid, SpecGridItem } from '@fairgarden/design/email/spec-grid'
+```
+
+The same cells, rules, type and inks as the web Spec Grid, resolved where the grid sits. An email has no container queries, so the grid lays out as the web's does at the email's widths: two columns in the 600 px column or a field in it, with a gutter equal to the page margin, and one column below 480 px. In a narrower container, such as one column of a Columns row, set `columns={1}`. Outlook on Windows keeps two columns on a phone.
+
+## Event details
+
+import { DemoEmailSpecGridEvent } from './demos/event'
+
+<DemoEmailSpecGridEvent.Title />
+
+Every word is yours: the labels and the values. A value may run to several lines, an address with its directions link. `estimated` swaps the hairline for a dotted rule and adds "≈" before the value; the dots are the client's dotted border, square rather than the web's round ones. An `icon` before the label is decoration: Gmail and Outlook on Windows drop it, and a label that wraps runs under it.
+
+<DemoEmailSpecGridEvent />
+
+[See Demo](./demos/event/)
+
+## On a field
+
+import { DemoEmailSpecGridMembership } from './demos/membership'
+
+<DemoEmailSpecGridMembership.Title />
+
+On a field the rules and labels take the field's own inks. Figures set in lining tabular numerals.
+
+<DemoEmailSpecGridMembership />
+
+[See Demo](./demos/membership/)
+
+## In print
+
+As the web's, the grid prints 2-up with no gutter, its rules and dots black, and a row of cells never splits across pages.
+
+## API Reference
+
+import { TypesEmailSpecGrid, TypesEmailSpecGridAdditional } from './types'
+
+### SpecGrid
+
+<TypesEmailSpecGrid.SpecGrid />
+
+### SpecGridItem
+
+<TypesEmailSpecGrid.SpecGridItem />
+
+### Additional types
+
+<TypesEmailSpecGridAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.3 (key-value and spec lists) and §12.7 (spec sheet); the web Spec Grid is [Data › Spec Grid](../../data/spec-grid/page.mdx).

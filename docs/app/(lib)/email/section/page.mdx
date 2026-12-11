@@ -1,0 +1,29 @@
+# Section
+
+The email's column: a band's content at the email's width, inset by the page margin, its children stacked.
+
+```tsx
+import { Section } from '@fairgarden/design/email/section'
+```
+
+Email only: on the web a page lays its content out in its container. A Section centres a column of at most 552 px (the 600 px email less the 24 px page margin each side; 16 px below 480 px) and stacks its children with `gap` between them, a `--size-px-*` step. `density` picks the space above and below from the web's density sets: `compact` 32 px, `default` 56 px, `spacious` 80 px. Place Sections directly in [Email](../email/page.mdx) or inside a band [Ground](../ground/page.mdx).
+
+## Density and gap
+
+import { DemoEmailSectionDensity } from './demos/density'
+
+<DemoEmailSectionDensity.Title />
+
+<DemoEmailSectionDensity />
+
+[See Demo](./demos/density/)
+
+## API Reference
+
+import { TypesEmailSection } from './types'
+
+<TypesEmailSection />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §1.5.10 (space) and §1.5.16 (density sets).

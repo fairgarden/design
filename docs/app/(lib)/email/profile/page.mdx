@@ -1,0 +1,85 @@
+# Profile
+
+The people behind an email: who signs it, who to write to with a question, the author of a story and the board, in the web Profile's builds, type and inks.
+
+```tsx
+import {
+  Profile,
+  ProfileDetails,
+  ProfileName,
+  ProfilePortrait,
+  ProfileRole,
+} from '@fairgarden/design/email/profile'
+```
+
+`kind` is required: `byline`, `author`, `bio` or `team`. Portraits take a photo `src`, set through the email [Image](../image/page.mdx) in its round frame, or 1–2 initials as children, because an email can't swap in initials when a photo fails. Write contact details as text links: an email address with `mailto:`, a phone number with `tel:`. What differs from the web: only the name is a link, with no focus ring; the bio row stacks below 480 px wherever it sits, and its portrait stays 64 px; the team prints 2-up; Outlook on Windows draws portraits square.
+
+## Sign-off and contact
+
+import { DemoEmailProfileSignOff } from './demos/sign-off'
+
+<DemoEmailProfileSignOff.Title />
+
+A bio row without a portrait is a sign-off: the name in `type-itemhead` over the role in `type-label` caps, 12 px apart. With a portrait and `ProfileLinks`, it is the coordinator to write to: the 64 px portrait beside the details, which stack under it below 480 px.
+
+<DemoEmailProfileSignOff />
+
+[See Demo](./demos/sign-off/)
+
+## Bylines and the team
+
+import { DemoEmailProfileTeam } from './demos/team'
+
+<DemoEmailProfileTeam.Title />
+
+A `byline` sets a 32 px portrait, "By Name" and the date after a "·" on one row. `team` lays out square photos with names and roles 2-up, 1-up below 480 px; give each photo the 2-up width, 262 px, which a phone's wider cell scales up. The `author` block stacks a 40 px portrait, the name and a description, 24 px apart.
+
+<DemoEmailProfileTeam />
+
+[See Demo](./demos/team/)
+
+## API Reference
+
+import { TypesEmailProfile, TypesEmailProfileAdditional } from './types'
+
+### Profile
+
+<TypesEmailProfile.Profile />
+
+### ProfilePortrait
+
+<TypesEmailProfile.ProfilePortrait />
+
+### ProfileDetails, ProfileName and ProfileNameLink
+
+<TypesEmailProfile.ProfileDetails />
+
+<TypesEmailProfile.ProfileName />
+
+<TypesEmailProfile.ProfileNameLink />
+
+### ProfileRole, ProfileBio, ProfileLinks and ProfileDate
+
+<TypesEmailProfile.ProfileRole />
+
+<TypesEmailProfile.ProfileBio />
+
+<TypesEmailProfile.ProfileLinks />
+
+<TypesEmailProfile.ProfileDate />
+
+### ProfileTeam, ProfileMember and ProfileTeamPhoto
+
+<TypesEmailProfile.ProfileTeam />
+
+<TypesEmailProfile.ProfileMember />
+
+<TypesEmailProfile.ProfileTeamPhoto />
+
+### Additional types
+
+<TypesEmailProfileAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.15 (profile and team) and §10.12 (avatar); the web Profile is [Content › Profile](../../content/profile/page.mdx).

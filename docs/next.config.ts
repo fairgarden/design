@@ -25,6 +25,7 @@ const extractToIndex = {
     'app/page',
     'app/content',
     'app/data',
+    'app/email',
   ],
   exclude: [],
   indexWrapperComponent: 'PagesIndex',

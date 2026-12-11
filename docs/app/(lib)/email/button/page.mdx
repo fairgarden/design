@@ -1,0 +1,43 @@
+# Button
+
+The Button as an email link, in the web Button's three builds, four heights and colors.
+
+```tsx
+import { Button } from '@fairgarden/design/email/button'
+```
+
+Every email button is a link: pass `href`. Labels are a verb and an object, authored in title case. Hover takes the web Button's hover where the client supports it; an email has no disabled or busy buttons.
+
+## Variants and sizes
+
+import { DemoEmailButtonVariants } from './demos/variants'
+
+<DemoEmailButtonVariants.Title />
+
+`outline` is the default; `solid` is the email's primary action; `text` carries a trailing glyph. Sizes run `sm` (32 px), `md` (40 px, default), `lg` (48 px) and `xl` (56 px, the email's single transactional action). `icon` adds one functional glyph as inline SVG, which Gmail and Outlook on Windows drop, so the label carries the action on its own.
+
+<DemoEmailButtonVariants />
+
+[See Demo](./demos/variants/)
+
+## On grounds
+
+import { DemoEmailButtonGrounds } from './demos/grounds'
+
+<DemoEmailButtonGrounds.Title />
+
+The button resolves its roles where it sits, as on the web: on forest the action stays amber; on leaf, a solid ground with one ink, it becomes the ink pill; on the night band the outline takes the dark map in both modes.
+
+<DemoEmailButtonGrounds />
+
+[See Demo](./demos/grounds/)
+
+## API Reference
+
+import { TypesEmailButton } from './types'
+
+<TypesEmailButton />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §9.2 (button) and D192 (destructive actions); the web Button is [Actions › Button](../../actions/button/page.mdx).

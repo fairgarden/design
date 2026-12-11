@@ -1,0 +1,43 @@
+# Badge
+
+A short static label in caps for email: a state, a category or a count, in the web Badge's builds and colors.
+
+```tsx
+import { Badge } from '@fairgarden/design/email/badge'
+```
+
+A badge is 24 px tall and fully round, authored in sentence case and set in caps, three words at most. It sits inline in text, centred on the line, and resolves its colors where it sits, as on the web. The status glyph is inline SVG, which Gmail and Outlook on Windows drop, so the word carries the status; Outlook on Windows also squares the pill. The web's `render` prop has no email equivalent.
+
+## Kinds
+
+import { DemoEmailBadgeKinds } from './demos/kinds'
+
+<DemoEmailBadgeKinds.Title />
+
+The outline badge is the default. `solid` fills with the secondary's step 9; on a scale with no step-9 text ink (pink, red, crimson, gold, ruby, tomato) it takes the static fill. `static` is the step-4 fill with a step-11 edge. `sticker` is a nested paper face with bold caps, the same on every ground. `status` adds a §1.5.4 glyph on the status fill; `numeric` is a count in `type-data`.
+
+<DemoEmailBadgeKinds />
+
+[See Demo](./demos/kinds/)
+
+## On grounds
+
+import { DemoEmailBadgeGrounds } from './demos/grounds'
+
+<DemoEmailBadgeGrounds.Title />
+
+The badge resolves its roles where it sits, as on the web: on leaf, a solid ground with one ink, the solid pill becomes the ink pill; the sticker stays a light paper face on the fields and the night band.
+
+<DemoEmailBadgeGrounds />
+
+[See Demo](./demos/grounds/)
+
+## API Reference
+
+import { TypesEmailBadge } from './types'
+
+<TypesEmailBadge />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.11 (badge), §1.5.4 (status glyphs), D144 and D160; the web Badge is [Feedback › Badge](../../feedback/badge/page.mdx).

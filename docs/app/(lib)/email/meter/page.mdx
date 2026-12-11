@@ -1,0 +1,43 @@
+# Meter
+
+A measured value in a known range for email, drawn in ink only: a campaign toward its goal, shifts filled, a level on a scale.
+
+```tsx
+import { Meter } from '@fairgarden/design/email/meter'
+```
+
+A meter is the scope's step-12 ink on the ground, its value always in text. It lays out as the web Meter does below 768 px: the label and value above a full-width track. An email has no ARIA meter, so the label and value are read as text and `getAriaValueText` is dropped. Steps don't wrap, the ring is a block, and the ring's arc, the ordinal arrow and the status glyph are inline SVG, which Gmail and Outlook on Windows drop: the value, the bold active stop and the status word carry the meaning.
+
+## Campaign progress
+
+import { DemoEmailMeterCampaign } from './demos/campaign'
+
+<DemoEmailMeterCampaign.Title />
+
+`max` is the goal. `format` takes `Intl.NumberFormat` options for the value, as the web Meter's does, and `formatValue` shapes the readout: "$32,400 of $50,000". `threshold` draws a 12 px tick at a milestone, such as the amount that unlocks a match; nearing or passing a limit is a `status` glyph plus `statusText`, never a color swap. The tick's lower end hangs out of the meter by a negative margin, which Gmail and Outlook drop, adding 2 px below it there.
+
+<DemoEmailMeterCampaign />
+
+[See Demo](./demos/campaign/)
+
+## Kinds
+
+import { DemoEmailMeterKinds } from './demos/kinds'
+
+<DemoEmailMeterKinds.Title />
+
+`bar` is the default: an outlined 8 px track with a solid indicator. `steps` draws one outlined cell per unit; keep `max` − `min` to what a phone fits (23 cells at 360 px). `ring` is a 2 px arc beside its value. `ordinal` is a 1 px scale with a tick and caps label per stop (`stops`); the active stop is bold, one step larger and pointed to.
+
+<DemoEmailMeterKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailMeter } from './types'
+
+<TypesEmailMeter />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.18 (meter), §8.9 (constructions); the web Meter is [Feedback › Meter](../../feedback/meter/page.mdx).

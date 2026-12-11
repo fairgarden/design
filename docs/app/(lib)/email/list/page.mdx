@@ -1,0 +1,27 @@
+# List
+
+A bulleted or numbered list for email, set as the web's prose lists.
+
+```tsx
+import { List } from '@fairgarden/design/email/list'
+```
+
+Email only: on the web, lists are prose, set by the MDX map. Each child is an item: a string, or inline content with links. Items take `type-body` (or `type-body-ui` with `type="bodyUi"`) in `--primary12`, with a `--size-px-5` indent and `--size-px-1` between them.
+
+## Bullets and numbers
+
+import { DemoEmailListKinds } from './demos/kinds'
+
+<DemoEmailListKinds.Title />
+
+<DemoEmailListKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailList } from './types'
+
+<TypesEmailList />
+
+[See Types](./types.md)

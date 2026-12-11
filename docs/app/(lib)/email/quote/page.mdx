@@ -1,0 +1,73 @@
+# Quote
+
+Testimonials from the people a nonprofit serves and the donors who fund it, pull quotes, blockquotes and epigraphs, as a `figure` with a `blockquote` and a `figcaption`.
+
+```tsx
+import {
+  Quote,
+  QuoteAttribution,
+  QuoteName,
+  QuoteRole,
+  QuoteText,
+} from '@fairgarden/design/email/quote'
+```
+
+The web Quote's five builds, type and rules, every part in the scope's one ink. Use curly quotes, keep testimonials to 40 words, and never fabricate or anonymize an attribution. What differs from the web: `QuotePortrait` takes a photo `src` or the initials as children, because an email can't swap in initials when a photo fails; the pull quote's hanging punctuation shows only where the client supports it; and Outlook on Windows shows the framed glyph whole and the portrait square.
+
+## Testimonials
+
+import { DemoEmailQuoteTestimonials } from './demos/testimonials'
+
+<DemoEmailQuoteTestimonials.Title />
+
+`band` centers a testimonial that sits alone on its ground. `framed` draws a 2 px outline with a heavy open-quote glyph and takes an optional 40 px `QuotePortrait`. Inside a deep field such as forest, the frame and text turn light on their own.
+
+<DemoEmailQuoteTestimonials />
+
+[See Demo](./demos/testimonials/)
+
+## Pull quotes, blockquotes and epigraphs
+
+import { DemoEmailQuotePassages } from './demos/passages'
+
+<DemoEmailQuotePassages.Title />
+
+`pull` closes with a short rule and has no attribution; add `duplicate` when it repeats the email's text, which renders an `aside` hidden from assistive technology and from print. `block` indents a quoted passage behind a 3 px rule; a linked `QuoteSource` holds a `Link`. `epigraph` is one or two lines of display bold italic with no marks.
+
+<DemoEmailQuotePassages />
+
+[See Demo](./demos/passages/)
+
+## API Reference
+
+import { TypesEmailQuote, TypesEmailQuoteAdditional } from './types'
+
+### Quote
+
+<TypesEmailQuote.Quote />
+
+### QuoteText
+
+<TypesEmailQuote.QuoteText />
+
+### QuoteAttribution, QuoteName and QuoteRole
+
+<TypesEmailQuote.QuoteAttribution />
+
+<TypesEmailQuote.QuoteName />
+
+<TypesEmailQuote.QuoteRole />
+
+### QuotePortrait and QuoteSource
+
+<TypesEmailQuote.QuotePortrait />
+
+<TypesEmailQuote.QuoteSource />
+
+### Additional types
+
+<TypesEmailQuoteAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.8 (testimonial and quote); the web Quote is [Content › Quote](../../content/quote/page.mdx).

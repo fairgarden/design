@@ -1,0 +1,76 @@
+# Card
+
+A story, event or appeal in a newsletter: a photo, a title link and a few lines, in the web Card's kinds, edges and rhythm.
+
+```tsx
+import {
+  Card,
+  CardBody,
+  CardMedia,
+  CardMeta,
+  CardTitle,
+  CardTitleLink,
+} from '@fairgarden/design/email/card'
+```
+
+`CardTitleLink` is the card's one link; `CardTitle` takes `as="h2"` to fit the outline. Put an [Image](../image/page.mdx) inside `CardMedia`, with an absolute `src` and its `width` and `height` in the email, which Outlook on Windows reads, and crop it to the card's ratio at the source: 3:2, 16:9 in a block card, square in an entry card. What differs from the web: only the title is a link and takes the hover (the web stretches it over the card); there is no focus ring, pressed edge or `CardChoice`; cards in a Columns row keep their own heights; the footer stacks below 480 px rather than in any card narrower than 360 px; and the lead card stacks, as the web's does below 1024 px.
+
+## A newsletter digest
+
+import { DemoEmailCardNewsletter } from './demos/newsletter'
+
+<DemoEmailCardNewsletter.Title />
+
+A faced lead story with its photo flush to the frame, then two bare cards in Columns, which stack below 480 px.
+
+<DemoEmailCardNewsletter />
+
+[See Demo](./demos/newsletter/)
+
+## Kinds
+
+import { DemoEmailCardKinds } from './demos/kinds'
+
+<DemoEmailCardKinds.Title />
+
+Editorial cards are bare by default; `faced` adds a white face and its `--role-edge` edge. `kind="block"` is the featured card, one family per email, with its 3 px and 8 px `--primary12` edge. `kind="entry"` is the compact card with a 120 px square photo. `disabled` marks an unavailable card: a dotted edge, a muted body and no footer; say why in words. On the night band and inside a field, a faced card is a paper light island.
+
+<DemoEmailCardKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailCard, TypesEmailCardAdditional } from './types'
+
+### Card
+
+<TypesEmailCard.Card />
+
+### CardMedia and CardKicker
+
+<TypesEmailCard.CardMedia />
+
+<TypesEmailCard.CardKicker />
+
+### CardTitle and CardTitleLink
+
+<TypesEmailCard.CardTitle />
+
+<TypesEmailCard.CardTitleLink />
+
+### CardMeta, CardBody and CardFooter
+
+<TypesEmailCard.CardMeta />
+
+<TypesEmailCard.CardBody />
+
+<TypesEmailCard.CardFooter />
+
+### Additional types
+
+<TypesEmailCardAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.2 (card); the web Card is [Content › Card](../../content/card/page.mdx).

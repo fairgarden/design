@@ -1,0 +1,84 @@
+# Index Rows
+
+Ruled listing rows in email: upcoming events, recent stories, ranked topics and related pages, each a linked title and its meta, separated by rules.
+
+```tsx
+import {
+  IndexRow,
+  IndexRowMeta,
+  IndexRows,
+  IndexRowsFooter,
+  IndexRowsHeader,
+  IndexRowsList,
+  IndexRowTitle,
+  IndexRowTitleLink,
+} from '@fairgarden/design/email/index-rows'
+```
+
+The web Index Rows' kinds, rules, type and inks, resolved in the module's own scope. Rules run from the text column to the module edge, never under the key column; rows are never boxed; dates and numbers are tabular figures. Each row has one title link, whose hit area is the title alone: an email can't stretch it over the row. Event rows don't expand (`IndexRowDisclosure`), and there are no Tabs, current-row bar or visited marks.
+
+## Coming up
+
+import { DemoEmailIndexRowsEvents } from './demos/events'
+
+<DemoEmailIndexRowsEvents.Title />
+
+`event` rows set a mono date key above each title, as the web does in a container under 768 px, and rule the rows in `--role-rule`. The meta line carries the place and time; past events say "Past" in words, never dimmed. In print the date moves to a left column beside a column rule, as on the web. The footer's link and its words are yours.
+
+<DemoEmailIndexRowsEvents />
+
+[See Demo](./demos/events/)
+
+## Ranked, related and article
+
+import { DemoEmailIndexRowsKinds } from './demos/kinds'
+
+<DemoEmailIndexRowsKinds.Title />
+
+`article` sets serif titles over a caps meta line and an optional dek. `ranked` puts a muted rank numeral (no period) in a narrow column, with a count after each title. `related` puts a 72 px thumbnail beside each title: pass an email `Image` with an empty `alt`, as the title names it. With images blocked the thumbnail's box holds the row; in print it drops.
+
+<DemoEmailIndexRowsKinds />
+
+[See Demo](./demos/kinds/)
+
+## API Reference
+
+import { TypesEmailIndexRows, TypesEmailIndexRowsAdditional } from './types'
+
+### IndexRows
+
+<TypesEmailIndexRows.IndexRows />
+
+### IndexRowsHeader, IndexRowsList and IndexRowsFooter
+
+<TypesEmailIndexRows.IndexRowsHeader />
+
+<TypesEmailIndexRows.IndexRowsList />
+
+<TypesEmailIndexRows.IndexRowsFooter />
+
+### IndexRow
+
+<TypesEmailIndexRows.IndexRow />
+
+### IndexRowTitle, IndexRowTitleLink and IndexRowCount
+
+<TypesEmailIndexRows.IndexRowTitle />
+
+<TypesEmailIndexRows.IndexRowTitleLink />
+
+<TypesEmailIndexRows.IndexRowCount />
+
+### IndexRowMeta and IndexRowDek
+
+<TypesEmailIndexRows.IndexRowMeta />
+
+<TypesEmailIndexRows.IndexRowDek />
+
+### Additional types
+
+<TypesEmailIndexRowsAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.11 (ruled index rows) and §5.10.2 (module reflow); the web Index Rows is [Content › Index Rows](../../content/index-rows/page.mdx).

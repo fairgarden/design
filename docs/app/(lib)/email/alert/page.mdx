@@ -1,0 +1,43 @@
+# Alert
+
+The inline status block for email: start bar, status glyph, word lead, message and an optional action.
+
+```tsx
+import { Alert } from '@fairgarden/design/email/alert'
+```
+
+An alert sits on the ground, never in a tinted panel: a 3 px start bar and the §1.5.4 glyph in the status color, a bold lead that runs into the message, and the message in `type-body-ui`. It needs a `status` and words; without them it renders nothing. The glyph is inline SVG, which Gmail and Outlook on Windows drop, so the lead and message carry the status. An email is no live region, so the web's `role` and `render` have no email equivalent.
+
+## Statuses
+
+import { DemoEmailAlertStatuses } from './demos/statuses'
+
+<DemoEmailAlertStatuses.Title />
+
+`info` (○), `success` (●), `warning` (▲) and `danger` (◆) set the glyph and the status scale (indigo, green, amber, red), which colors the bar and the glyph. Lead with the status in words: "Gift received.", "Card expiring."
+
+<DemoEmailAlertStatuses />
+
+[See Demo](./demos/statuses/)
+
+## With an action
+
+import { DemoEmailAlertAction } from './demos/action'
+
+<DemoEmailAlertAction.Title />
+
+`action` sits under the message, 12 px below it: one outline Button that fixes the problem.
+
+<DemoEmailAlertAction />
+
+[See Demo](./demos/action/)
+
+## API Reference
+
+import { TypesEmailAlert } from './types'
+
+<TypesEmailAlert />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.20 (alert), §1.5.4 (status glyphs), D110 and D141; the web Alert is [Feedback › Alert](../../feedback/alert/page.mdx).

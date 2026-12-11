@@ -32,6 +32,7 @@
       "@fairgarden/design/data/*": ["../src/data/*"],
       "@fairgarden/design/utils/*": ["../src/utils/*"],
       "@fairgarden/design/icons/*": ["../src/icons/*"],
+      "@fairgarden/design/email/*": ["../src/email/*"],
       "@fairgarden/design/*": ["../src/*"]
     }
   },
