@@ -118,15 +118,7 @@ export function Button(props: ButtonProps) {
     if (variant === 'solid') {
       return { backgroundColor: read(destructive ? '--role-danger-hover' : '--role-action-hover') }
     }
-    if (variant === 'outline') {
-      return {
-        backgroundColor: read('--role-soft-hover'),
-        textDecorationLine: read('--fgd-soft-hover-line'),
-        textDecorationColor: destructive ? 'currentColor' : read('--role-accent'),
-        textDecorationThickness: px(borderPx[2]),
-        textUnderlineOffset: px(sizePx[1]),
-      }
-    }
+    if (variant === 'outline') return { backgroundColor: read('--role-soft-hover') }
     return destructive
       ? { color: read('--role-danger-text'), textDecorationLine: 'underline', textDecorationColor: 'currentColor' }
       : {
@@ -135,6 +127,14 @@ export function Button(props: ButtonProps) {
           textDecorationColor: read('--role-accent'),
         }
   }
+  // The outline Button's hover underline, where the soft hover is a line (--fgd-soft-hover-line): on the label, since
+  // React Email's Button sets its content in an inline-block span the link's own decoration doesn't reach.
+  const labelHover = (read: Read): React.CSSProperties => ({
+    textDecorationLine: read('--fgd-soft-hover-line'),
+    textDecorationColor: destructive ? 'currentColor' : read('--role-accent'),
+    textDecorationThickness: px(borderPx[2]),
+    textUnderlineOffset: px(sizePx[1]),
+  })
   // The text Button's glyph: --role-glyph, the danger edge ink when destructive; contained glyphs take the label's ink.
   const glyphInk = (read: Read): React.CSSProperties => ({
     color: read(destructive ? '--role-danger-edge' : '--role-glyph'),
@@ -192,10 +192,12 @@ export function Button(props: ButtonProps) {
       }}
     />
   ) : null
+  const underlines = variant === 'outline' && [light, dark].some((read) => read('--fgd-soft-hover-line') !== 'none')
+  const labelClass = underlines && rootClass ? scope.styles.addHoverWithin(rootClass, labelHover(light), labelHover(dark)) : undefined
   const content = (
     <>
       {iconPosition === 'start' ? glyphElement : null}
-      {children}
+      {labelClass ? <span className={labelClass}>{children}</span> : children}
       {iconPosition === 'end' ? glyphElement : null}
       {/* A text button prints "Label (URL)" as a link does, the web's gap after the label; inline-block keeps the underline off it. */}
       {contained

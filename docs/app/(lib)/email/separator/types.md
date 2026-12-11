@@ -8,9 +8,9 @@
 
 The Separator (§9.12) in email: a horizontal `--border-size-1` line in its
 role's ink, React Email's Hr with its border overridden (the rule–dot–rule
-ornament on its Row and Columns). Hidden from assistive
-technology, as an email's layout tables are; a separator whose grouping
-matters needs a heading. Lines print black at `--border-size-1` (0.75 pt),
+ornament on its Row and Columns). Hidden from assistive technology
+(`aria-hidden`, and the ornament's layout table), as an email's layout
+tables are; a separator whose grouping matters needs a heading. Lines print black at `--border-size-1` (0.75 pt),
 the ornament's dot too.
 
 **Separator Props:**

@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Heading, Text as EmailText } from 'react-email'
+import { Heading } from 'react-email'
 
 import { emailScope } from '../../utils/email/expand'
+import { Paragraph as EmailText } from '../../utils/email/paragraph'
 import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'

@@ -41,6 +41,16 @@ export function ScopeChildren(props: ScopeChildrenProps): React.ReactNode {
 
 type AnyProps = Record<string, unknown> & { children?: React.ReactNode }
 
+/**
+ * Whether `error` is what a hook throws when called outside React's render:
+ * React's "Invalid hook call", a null dispatcher ("reading 'useState'"), or
+ * a hook missing from the react-server build ("useState is not a function").
+ */
+function hookFailure(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : ''
+  return /Invalid hook call|reading '(use[A-Z]\w*|readContext)'|\buse[A-Z]\w*\)? is not a function/.test(message)
+}
+
 function call(type: unknown, props: AnyProps, scope: EmailScope, name: string): React.ReactNode {
   const fresh = { ...props }
   scopes.set(fresh, scope)
@@ -51,6 +61,8 @@ function call(type: unknown, props: AnyProps, scope: EmailScope, name: string): 
         ? (type as (props: AnyProps) => unknown)(fresh)
         : (type as { render: (props: AnyProps, ref: unknown) => unknown }).render(fresh, null)
   } catch (error) {
+    // Only a hook or context failure is about being called outside React; anything else is the component's own.
+    if (!hookFailure(error)) throw error
     throw new Error(
       `@fairgarden/design email: <Email> expands the components inside it by calling them, as React Email's Tailwind does, ` +
         `so <${name}> can't use hooks. Pass it data as props instead.`,

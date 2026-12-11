@@ -31,7 +31,8 @@ export function List(props: ListProps) {
   if (items.length === 0) return null
 
   return (
-    <Element className={className} style={{ ...paint(light), margin: 0, padding: `0 0 0 ${px(sizePx[5])}` }}>
+    // The indent is a margin, which Outlook on Windows reads where it drops a list's padding; the markers hang in it.
+    <Element className={className} style={{ ...paint(light), margin: `0 0 0 ${px(sizePx[5])}`, padding: 0 }}>
       {items.map((item, index) => (
         <li key={index} style={{ margin: 0, padding: 0, marginTop: index > 0 ? px(sizePx[1]) : 0 }}>
           {item}

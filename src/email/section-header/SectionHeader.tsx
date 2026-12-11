@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Column, Heading, Hr, Link as EmailLink, Row, Section, Text } from 'react-email'
+import { Column, Heading, Hr, Link as EmailLink, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { linkPrintUrl, printOnly, urlType } from '../../utils/email/print'
 import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
@@ -134,8 +135,8 @@ const trailRow = 56
  * its arrow keeps its rest weight on hover. Dropped: `render`, the `div`
  * props and `seeAll.render` (no Base UI in email).
  *
- * In print (section-header.module.css) the parts print black at their print
- * sizes; "See all" drops its arrow and its 44 px row and prints "Label
+ * In print (section-header.module.css) the header is kept whole and with
+ * what follows, the parts print black at their print sizes; "See all" drops its arrow and its 44 px row and prints "Label
  * (URL)", the URL at any length, as the email Link prints it.
  */
 export function SectionHeader(props: SectionHeaderProps) {
@@ -317,19 +318,23 @@ export function SectionHeader(props: SectionHeaderProps) {
     )
   }
 
+  // Every slot sits in the header's scope, so a component in the eyebrow, heading or lede reads its scales.
+  // In print the header is kept whole and with what follows it.
   return (
-    <Section style={{ textAlign }}>
-      {top}
-      <Heading as={level === 'module' ? 'h3' : 'h2'} id={headingId} className={headingPart.className} style={headingPart.style}>
-        {heading}
-      </Heading>
-      {ledePart != null ? (
-        <Text className={ledePart.className} style={ledePart.style}>
-          {lede}
-        </Text>
-      ) : null}
-      {seeAllNode}
-      {actions != null ? <ScopeChildren scope={inner}>{actions}</ScopeChildren> : null}
+    <Section className={scope.styles.add({ light: {}, print: { breakInside: 'avoid', breakAfter: 'avoid' } })} style={{ textAlign }}>
+      <ScopeChildren scope={inner}>
+        {top}
+        <Heading as={level === 'module' ? 'h3' : 'h2'} id={headingId} className={headingPart.className} style={headingPart.style}>
+          {heading}
+        </Heading>
+        {ledePart != null ? (
+          <Text className={ledePart.className} style={ledePart.style}>
+            {lede}
+          </Text>
+        ) : null}
+        {seeAllNode}
+        {actions}
+      </ScopeChildren>
     </Section>
   )
 }

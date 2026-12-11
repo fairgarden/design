@@ -4,8 +4,9 @@ import { Html, Head, Section } from 'react-email'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import type { PageGroundPreset } from '../../utils/presets'
 import { expandEmail } from '../../utils/email/expand'
-import { DEFAULT_FONT_ORIGIN, fontFaceCss } from '../../utils/email/fonts'
+import { DEFAULT_FONT_ORIGIN, fontFaceCss, fontSubsets } from '../../utils/email/fonts'
 import { groundEmailScope, resolve, rootEmailScope, type Appearance, type PrintMode, type Read } from '../../utils/email/scope'
+import { chunk } from '../../utils/email/styles'
 import { EMAIL_WIDTH } from '../../utils/email/tokens'
 
 export type { Appearance, PrintMode }
@@ -48,8 +49,9 @@ export interface EmailProps {
    * Where the four webfonts are fetched from: an npm mirror laid out as
    * `<origin>/<package>@<version>/files/<file>`. Default jsDelivr
    * (`https://cdn.jsdelivr.net/npm`), which serves the Fontsource packages'
-   * own files. `null` sends no @font-face, so every client reads the system
-   * faces in the stacks.
+   * own files. `null` declares no webfonts, so every client reads the system
+   * faces in the stacks. The extended Latin faces (ő, ł, ș …) are sent only
+   * when the email's text has such a character.
    */
   fontOrigin?: string | null
   /**
@@ -57,8 +59,9 @@ export interface EmailProps {
    * `mono` (default), as the web prints, black inks and edges on white and
    * no fills; `color`, the light-mode colors with their grounds and fills,
    * for a color printer. Either way it prints light, whatever the reader's
-   * mode, with the print type sizes. It is the html element's `data-print`,
-   * so a rendered email switches by changing that one attribute.
+   * mode, with the print type sizes. The email carries that mode's print
+   * rules only: to post a color letter of an email sent in mono, render it
+   * again with `color`.
    */
   print?: PrintMode
   /** More `<head>` content: meta tags, a `<style>` of your own. */
@@ -90,31 +93,31 @@ const preheaderStyle = {
 /**
  * The print rules every email carries (utils/print.css): the page margins,
  * headings kept with what follows, figures, rows and quotes whole, no
- * single lines at a page's edge; in color (`data-print="color"` on the
- * html element), grounds and fills print.
+ * single lines at a page's edge.
  */
-function printCss() {
-  return [
-    '@media print{',
-    '@page{margin:20mm 18mm}',
-    ':root{color-scheme:light}',
-    'h1,h2,h3,h4,h5,h6{break-after:avoid;break-inside:avoid}',
-    'img,svg,blockquote,tr{break-inside:avoid}',
-    'p,li{orphans:3;widows:3}',
-    'html[data-print="color"] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}',
-    '}',
-  ].join('')
-}
+const printCss = [
+  '@media print{@page{margin:20mm 18mm}}',
+  '@media print{:root{color-scheme:light}}',
+  '@media print{h1,h2,h3,h4,h5,h6{break-after:avoid;break-inside:avoid}img,svg,blockquote,tr{break-inside:avoid}p,li{orphans:3;widows:3}}',
+]
 
-/** Rules every email carries: the scheme, the client resets, Apple's detected links in the text's own ink. */
-function globalCss(appearance: Appearance) {
-  return [
-    `:root{color-scheme:${appearance === 'auto' ? 'light dark' : 'light only'};supported-color-schemes:${appearance === 'auto' ? 'light dark' : 'light'}}`,
-    'body{margin:0;padding:0;width:100% !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}',
-    'table{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}',
-    'img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}',
-    'a[x-apple-data-detectors],#MessageViewBody a{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important}',
-  ].join('\n')
+/** In color, grounds and fills print. */
+const printColorCss = '@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'
+
+/** The client resets every email carries. */
+const resetCss = [
+  'body{margin:0;padding:0;width:100% !important;-webkit-text-size-adjust:100%;text-size-adjust:100%}',
+  'table{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}',
+  'img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}',
+].join('\n')
+
+/** Apple's and Outlook.com's detected links (addresses, dates) in the text's own ink: an attribute and an id selector. */
+const detectedLinksCss =
+  'a[x-apple-data-detectors],#MessageViewBody a{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important}'
+
+/** The scheme the email supports. */
+function schemeCss(appearance: Appearance) {
+  return `:root{color-scheme:${appearance === 'auto' ? 'light dark' : 'light only'};supported-color-schemes:${appearance === 'auto' ? 'light dark' : 'light'}}`
 }
 
 /**
@@ -142,7 +145,7 @@ export function Email(props: EmailProps) {
     children,
   } = props
 
-  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH })
+  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print })
   const { scope } = groundEmailScope(root, { preset: ground, kind: 'band', primary, secondary, action })
   // Expanding the children registers their rules, so the head is written after.
   const body = expandEmail(children, scope)
@@ -159,18 +162,32 @@ export function Email(props: EmailProps) {
   const colorScheme = appearance === 'auto' ? 'light dark' : 'light'
 
   return (
-    <Html lang={lang} dir={dir} data-print={print}>
+    <Html lang={lang} dir={dir}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content={colorScheme} />
         <meta name="supported-color-schemes" content={colorScheme} />
         <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
         {title != null || preview != null ? <title>{title ?? preview}</title> : null}
-        {fontOrigin != null ? <style>{fontFaceCss(fontOrigin)}</style> : null}
-        <style>{[globalCss(appearance), sheets.base].filter(Boolean).join('\n')}</style>
-        {sheets.dark ? <style>{sheets.dark}</style> : null}
-        {sheets.outlook ? <style>{sheets.outlook}</style> : null}
-        <style>{[printCss(), sheets.print].filter(Boolean).join('\n')}</style>
+        {/*
+          One <style> per kind of rule, and each sheet in chunks under 8 KB: Gmail drops a whole <style>
+          that is longer, or holds a selector it doesn't take (an attribute or an id), so the rest still
+          reach it. The selectors Gmail may not take (:root, the detected links) each have their own.
+        */}
+        {fontOrigin != null
+          ? chunk(fontFaceCss(fontOrigin, fontSubsets(body)).split('\n')).map((css, index) => <style key={`font-${index}`}>{css}</style>)
+          : null}
+        <style>{schemeCss(appearance)}</style>
+        <style>{resetCss}</style>
+        <style>{detectedLinksCss}</style>
+        {[
+          ...sheets.base.map((css) => ['base', css]),
+          ...sheets.dark.map((css) => ['dark', css]),
+          ...sheets.outlook.map((css) => ['outlook', css]),
+          ...chunk([...printCss, ...(print === 'color' ? [printColorCss] : []), ...sheets.print]).map((css) => ['print', css]),
+        ].map(([sheet, css], index) => (
+          <style key={`${sheet}-${index}`}>{css}</style>
+        ))}
         {head}
       </Head>
       {/* The body paints the ground past the content; the Section paints it again under the content, for the clients that drop the body's own background, and carries the root's ink and type (React Email's Body would put them on a cell no dark rule reaches). */}

@@ -1,9 +1,11 @@
 import * as React from 'react'
-import { Column, Heading, Row, Section, Text as EmailText } from 'react-email'
+import { Column, Heading, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
-import { componentNode, groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
-import { borderPx, fluid, NARROW_MEDIA, px, radiusPx, sizePx, spaceMargin, type Responsive } from '../../utils/email/tokens'
+import { Paragraph as EmailText } from '../../utils/email/paragraph'
+import { portrait, type PortraitSize } from '../../utils/email/portrait'
+import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import { borderPx, px, radiusPx, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { CardTitleLink, type CardTitleLinkProps } from '../card/Card'
@@ -208,22 +210,6 @@ export function Profile(props: ProfileProps) {
   return root(items)
 }
 
-type PortraitSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-
-/**
- * The Avatar sizes (§10.12, §1.5.12): the diameter, the ring and the
- * initials. Up to 40 px a `--border-size-1` `--role-rule` ring; from 64 px
- * `--border-size-2` `--primary12`. Initials: --font-size-0 (12 px),
- * --font-size-1 (16 px), --font-size-4 (24 px), --fgd-font-size-display.
- */
-const portraits: Record<PortraitSize, { size: number; ring: number; initials: Responsive<number> }> = {
-  xs: { size: sizePx[5], ring: borderPx[1], initials: fluid(12, 12) },
-  sm: { size: sizePx[7], ring: borderPx[1], initials: fluid(12, 12) },
-  md: { size: 40, ring: borderPx[1], initials: fluid(16, 16) },
-  lg: { size: sizePx[9], ring: borderPx[2], initials: fluid(24, 24) },
-  xl: { size: 128, ring: borderPx[2], initials: fluid(34, 49) },
-}
-
 /** The portrait's size per kind (§12.15 Tokens): byline sm, author md, bio and team lg. */
 const kindSizes: Record<ProfileKind, PortraitSize> = { byline: 'sm', author: 'md', bio: 'lg', team: 'lg' }
 
@@ -257,82 +243,12 @@ export interface ProfilePortraitProps {
  * grayscale.
  */
 export function ProfilePortrait(props: ProfilePortraitProps) {
-  const { src, alt = '', children } = props
+  const { src, alt, children } = props
   const scope = emailScope(props)
   const profile = profiles.get(scope)
   const size = props.size ?? kindSizes[profile?.kind ?? 'author']
   const avatar = componentNode(scope, { primary: props.primary ?? profile?.primary, secondary: props.secondary ?? profile?.secondary })
-  const { light, dark, print } = resolve(scope, avatar)
-  const spec = portraits[size]
-  const inner = spec.size - 2 * spec.ring
-  // In print the ring is --border-size-1 and the frame keeps its diameter, so what it holds grows.
-  const printInner = spec.size - 2 * borderPx[1]
-  const ring = (read: Read): React.CSSProperties => ({ borderColor: read(spec.ring > 1 ? '--primary12' : '--role-rule') })
-  const frameClass = scope.styles.add({
-    light: ring(light),
-    dark: ring(dark),
-    print: { ...ring(print), borderWidth: px(borderPx[1]), width: px(printInner), height: px(printInner), filter: 'grayscale(1)' },
-  })
-  const frame: React.CSSProperties = {
-    ...ring(light),
-    display: 'block',
-    width: px(inner),
-    height: px(inner),
-    borderWidth: px(spec.ring),
-    borderStyle: 'solid',
-    borderRadius: '50%',
-    margin: 0,
-    overflow: 'hidden',
-  }
-
-  if (src) {
-    if (frameClass && printInner !== inner) {
-      scope.styles.addRaw('print', `${frameClass} img`, `@media print{.${frameClass} img{width:${px(printInner)} !important;height:${px(printInner)} !important}}`)
-    }
-    return (
-      <div className={frameClass} style={frame}>
-        <ScopeChildren scope={{ ...scope, chain: [...scope.chain, avatar] }}>
-          <Image src={src} alt={alt} width={inner} height={inner} radius="round" />
-        </ScopeChildren>
-      </div>
-    )
-  }
-
-  // The initials face: --primary1 with --primary12 caps, a nested white face [D144].
-  const face = resolve(groundEmailScope({ ...scope, chain: [...scope.chain, avatar] }, { preset: 'white', kind: 'face' }).scope)
-  const initials = (read: Read): React.CSSProperties => ({
-    backgroundColor: read('--primary1'),
-    color: read('--primary12'),
-    fontFamily: read('--fgd-font-ui'),
-  })
-  return (
-    <div className={frameClass} style={frame}>
-      <div
-        className={scope.styles.add({
-          light: initials(face.light),
-          dark: initials(face.dark),
-          print: { ...initials(face.print), width: px(printInner), height: px(printInner), lineHeight: px(printInner) },
-          narrow: spec.initials.narrow !== spec.initials.wide ? { fontSize: px(spec.initials.narrow) } : undefined,
-        })}
-        style={{
-          ...initials(face.light),
-          width: px(inner),
-          height: px(inner),
-          borderRadius: '50%',
-          fontSize: px(spec.initials.wide),
-          fontWeight: 700,
-          lineHeight: px(inner),
-          letterSpacing: 0,
-          textTransform: 'uppercase',
-          textAlign: 'center',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  )
+  return portrait(scope, avatar, { src, alt, size, children })
 }
 
 /** Props for ProfileDetails: the bio row's text parts. */
@@ -622,8 +538,8 @@ export function ProfileTeamPhoto(props: ProfileTeamPhotoProps) {
   const frame = scope.styles.add({ light: edge(light), dark: edge(dark), print: { ...edge(print), filter: 'grayscale(1)' } })
   if (frame) {
     // On a phone the 1-up cell is wider than the 2-up photo: it fills the cell.
-    scope.styles.addRaw('base', `${frame} img`, `@media ${NARROW_MEDIA}{.${frame} img{max-width:100% !important}}`)
-    scope.styles.addRaw('print', `${frame} img`, `@media print{.${frame} img{max-height:${printFigureMax} !important;object-fit:cover !important}}`)
+    scope.styles.addRaw('base', `${frame} img`, `.${frame} img{max-width:100%!important}`, 'narrow')
+    scope.styles.addRaw('print', `${frame} img`, `.${frame} img{max-height:${printFigureMax}!important;object-fit:cover!important}`, 'print')
   }
   return (
     <div

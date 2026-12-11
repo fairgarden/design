@@ -36,8 +36,8 @@ export type Appearance = 'auto' | 'light'
  * How the email prints. `mono` (default): as the web prints (utils/print.css),
  * black inks and edges on white, for a black-and-white printer, a letter or
  * the reader's own printer. `color`: the light-mode colors, grounds and
- * fills included, for a color printer. The html element's `data-print`
- * carries it, so it can be switched in a rendered email.
+ * fills included, for a color printer. The email carries the print rules
+ * of its mode only: render it again to print in the other.
  */
 export type PrintMode = 'mono' | 'color'
 
@@ -54,11 +54,11 @@ export interface EmailScope {
 }
 
 /** The html element's scope, before the page ground: the `paper` root (§1.4.3). */
-export function rootEmailScope(options: { appearance?: Appearance; width?: number } = {}): EmailScope {
+export function rootEmailScope(options: { appearance?: Appearance; width?: number; print?: PrintMode } = {}): EmailScope {
   return {
     chain: [{ root: true }],
     value: rootScope,
-    styles: new StyleRegistry(),
+    styles: new StyleRegistry(options.print),
     appearance: options.appearance ?? 'auto',
     width: options.width ?? EMAIL_WIDTH,
   }

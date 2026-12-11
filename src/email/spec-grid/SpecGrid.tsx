@@ -1,9 +1,10 @@
 import * as React from 'react'
-import { Column, Row, Section, Text, markAsElement } from 'react-email'
+import { Column, Row, Section, markAsElement } from 'react-email'
 
 import type { IconName } from '../../icons/paths'
 import { emailScope, expandEmail } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle } from '../../utils/email/type'

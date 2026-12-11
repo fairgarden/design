@@ -519,6 +519,14 @@ type ProfileTeamProps = {
 };
 ```
 
+## External Types
+
+### PortraitSize
+
+```typescript
+type PortraitSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+```
+
 ## Export Groups
 
 - `Profile`: `Profile`, `ProfilePortrait`, `ProfileDetails`, `ProfileName`, `ProfileNameLink`, `ProfileRole`, `ProfileBio`, `ProfileLinks`, `ProfileDate`, `ProfileTeam`, `ProfileMember`, `ProfileTeamPhoto`, `ProfileKind`, `ProfileProps`, `ProfilePortraitProps`, `ProfileDetailsProps`, `ProfileNameProps`, `ProfileNameLinkProps`, `ProfileRoleProps`, `ProfileBioProps`, `ProfileLinksProps`, `ProfileDateProps`, `ProfileTeamProps`, `ProfileMemberProps`, `ProfileTeamPhotoProps`

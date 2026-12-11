@@ -1,13 +1,14 @@
 import * as React from 'react'
-import { Column, Hr, Row, Section, Text, markAsElement } from 'react-email'
+import { Column, Hr, Row, Section, markAsElement } from 'react-email'
 
 import { emailScope, expandEmail } from '../../utils/email/expand'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { outlookHidden, printOnly } from '../../utils/email/print'
-import { LeaderLine } from '../spec-list/leader'
+import { fits, LeaderLine } from '../spec-list/leader'
 
 /** Props for Table: the strategy, density and color axes, and the notes below it. */
 export interface TableProps {
@@ -565,6 +566,9 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
         const labelText = cell.props.label ?? columnLabels[cell.column]
         const label = styled(scope, readers, (read) => ({ ...typeStyle('label', read), color: color(read), fontVariantNumeric: data }), typeNarrow('label'))
         const value = styled(scope, readers, (read) => ({ ...typeStyle('bodyUi', read), color: color(read), fontVariantNumeric: data }), typeNarrow('bodyUi'))
+        // A pair too long for one line stacks, label over value, where it doesn't fit: the web's flex row
+        // wraps its texts around the leader, which a table can't.
+        const fit = fits(labelText == null ? undefined : { content: labelText, role: 'label' }, { content: cell.content, role: 'bodyUi' })
         const line = (
           <LeaderLine
             key={index}
@@ -572,6 +576,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
             label={labelText == null ? undefined : { content: labelText, ...label }}
             value={{ content: cell.content, ...value }}
             ink={{ light: light('--role-rule'), dark: dark('--role-rule'), print: print('--role-rule') }}
+            stack={fit === true ? undefined : fit === 'wide' ? true : 'always'}
           />
         )
         content.push(

@@ -26,10 +26,8 @@ export function QuotePassages() {
         <Text>We burn a third of it each March, which is what the handbook we work from advises:</Text>
         <Quote kind="block">
           <QuoteText cite="https://example.org/handbook">
-            {[
-              'Burning in late winter keeps woody shrubs back and lets the prairie grasses take the light first.',
-              'Within three seasons the native seed bank does the rest.',
-            ]}
+            <p>Burning in late winter keeps woody shrubs back and lets the prairie grasses take the light first.</p>
+            <p>Within three seasons the native seed bank does the rest.</p>
           </QuoteText>
           <QuoteAttribution>
             <QuoteSource>

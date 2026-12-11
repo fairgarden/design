@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Column, Row, Section, Text, markAsElement } from 'react-email'
+import { Column, Row, Section, markAsElement } from 'react-email'
 
 import { emailScope, expandEmail } from '../../utils/email/expand'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import type { PartStyle } from '../../utils/email/styles'
 import { borderPx, px, sizePx, spaceMargin } from '../../utils/email/tokens'
@@ -252,7 +253,8 @@ function figure(stat: StatProps, ctx: Resolved, options: { onMount?: boolean; ma
       {stat.value}
       {stat.unit == null ? null : (
         <span className={unit.className} style={unit.style}>
-          {' '}
+          {/* A no-break space, as on the web: the unit never wraps away from its figure. */}
+          {'\u00A0'}
           {stat.unit}
         </span>
       )}
@@ -288,7 +290,14 @@ function cell(stat: StatProps, ctx: Resolved) {
  * email's widths: at 600 px (a 360–768 px container) two and four stats go
  * 2-up (1-up when a figure runs past 5 characters) and one or three stats
  * 1-up; below 480 px (under 360 px) every stat is 1-up. Outlook on Windows,
- * which reads no media queries, keeps the wide layout.
+ * which reads no media queries, keeps the wide layout. Its cells are list
+ * items, where the web's row is a `dl`.
+ *
+ * In print (stat.module.css) two stats print 2-up, three 3-up and four
+ * 4-up, long figures 2-up, each cell kept whole: the row's tables give way
+ * to a grid where the client prints with CSS grid (Apple Mail, Gmail and
+ * Outlook.com in a browser; Outlook on Windows prints the screen's rows).
+ * The hero's mount prints white, its numeral black.
  *
  * `hero` draws its mount as two ellipses, the front disc in `--secondary9`
  * on the under-disc in `--secondary7`: inline SVG doesn't survive Gmail or
@@ -320,7 +329,7 @@ export function StatBlock(props: StatBlockProps) {
       <span id={id} className={base.className} style={base.style}>
         <span style={{ fontWeight: 700, fontVariantNumeric: 'lining-nums tabular-nums' }}>
           {stat.value}
-          {stat.unit == null ? null : ' '}
+          {stat.unit == null ? null : '\u00A0'}
           {stat.unit}
         </span>
         {stat.qualifier == null ? null : (
@@ -389,16 +398,40 @@ export function StatBlock(props: StatBlockProps) {
 
   const rule = (read: Read): React.CSSProperties => ({ borderTopColor: read('--role-hairline') })
   const ruleStyle = rule(light)
+  /*
+   * In print (stat.module.css) two stats print 2-up, three 3-up, four 4-up,
+   * long figures 2-up, each cell whole, no column gap (the print
+   * --fgd-space-margin): the block's cell is that grid, the rows' tables
+   * between it and the stats' cells drop their boxes (`display: contents`),
+   * and the gap cells go.
+   */
+  const printAcross = long ? 2 : Math.min(count, 4)
   const narrowCell = { display: 'block', width: '100%' }
-  const first = scope.styles.add({ light: ruleStyle, dark: rule(dark), print: rule(print), narrow: narrowCell })
-  const next = scope.styles.add({ light: ruleStyle, dark: rule(dark), print: rule(print), narrow: { ...narrowCell, marginTop: px(rowGap) } })
-  const hidden = scope.styles.add({ light: {}, narrow: { display: 'none' } })
+  const printCell: React.CSSProperties = { display: 'block', width: 'auto', marginTop: '0', breakInside: 'avoid' }
+  const first = scope.styles.add({ light: ruleStyle, dark: rule(dark), print: { ...rule(print), ...printCell }, narrow: narrowCell })
+  const next = scope.styles.add({
+    light: ruleStyle,
+    dark: rule(dark),
+    print: { ...rule(print), ...printCell },
+    narrow: { ...narrowCell, marginTop: px(rowGap) },
+  })
+  const hidden = scope.styles.add({ light: {}, narrow: { display: 'none' }, print: { display: 'none' } })
+  const grid = scope.styles.add({
+    light: {},
+    print: { display: 'grid', gridTemplateColumns: `repeat(${printAcross}, minmax(0, 1fr))`, columnGap: '0', rowGap: px(rowGap) },
+  })
+  const flat = scope.styles.add({ light: {}, print: { display: 'contents' } })
+  if (flat) scope.styles.addRaw('print', `${flat}>`, `.${flat}>tbody,.${flat}>tbody>tr{display:contents!important}`, 'print')
+  // The block's table and row are blocks in print, so its cell, the grid, is as wide as the block.
+  const block = scope.styles.add({ light: {}, print: { display: 'block' } })
+  if (block) scope.styles.addRaw('print', `${block}>`, `.${block}>tbody,.${block}>tbody>tr{display:block!important}`, 'print')
 
   return (
-    <Section id={id} style={{ width: '100%' }}>
+    // A list: the web's row is a `dl`, which email tables can't be; each stat is a list item.
+    <Section id={id} role="list" className={block} tdClassName={grid} style={{ width: '100%' }}>
       {rows.map((cells, rowIndex) => {
         const row = (
-          <Row key={rowIndex} style={{ width: '100%', tableLayout: 'fixed' }}>
+          <Row key={rowIndex} className={flat} style={{ width: '100%', tableLayout: 'fixed' }}>
             {cells.flatMap((stat, index) => [
               ...(index > 0
                 ? [
@@ -410,6 +443,7 @@ export function StatBlock(props: StatBlockProps) {
               stat ? (
                 <Column
                   key={index}
+                  role="listitem"
                   className={index > 0 ? next : first}
                   valign="top"
                   style={{
@@ -430,7 +464,7 @@ export function StatBlock(props: StatBlockProps) {
           </Row>
         )
         return rowIndex === 0 ? row : (
-          <Section key={rowIndex} style={{ paddingTop: px(rowGap) }}>
+          <Section key={rowIndex} className={flat} tdClassName={flat} style={{ paddingTop: px(rowGap) }}>
             {row}
           </Section>
         )

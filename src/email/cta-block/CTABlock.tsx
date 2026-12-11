@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Column, Heading, Row, Section, Text } from 'react-email'
+import { Column, Heading, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { componentNode, groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, radiusPx, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
@@ -114,9 +115,10 @@ function Actions({ above, children }: { above: number; children: React.ReactNode
  * fit. Actions are links: `onClick` has no email equivalent, nor have the
  * `section` props.
  *
- * In print (cta-block.module.css) the page-ground kinds print between two
- * `--border-size-1` `--primary12` rules, `--size-px-5` in; a CTA field
- * prints white in its black edge; the actions print "Label (URL)".
+ * In print (cta-block.module.css) the block is kept whole on a page; the
+ * page-ground kinds print between two `--border-size-1` `--primary12`
+ * rules, `--size-px-5` in; a CTA field prints white in its black edge; the
+ * actions print "Label (URL)".
  */
 export function CTABlock(props: CTABlockProps) {
   const { kind = 'sunburst', field, headline, headingLevel = 2, kicker, support, action, secondaryAction, patterned, primary, secondary } = props
@@ -176,8 +178,9 @@ export function CTABlock(props: CTABlockProps) {
       : []),
   ]
 
+  // Every slot sits in the inner scope (the field's, or the block's own scales), so a component in it reads that scope's roles.
   const content = (
-    <>
+    <ScopeChildren scope={inner}>
       {kickerNode}
       <Heading
         as={headingLevel === 3 ? 'h3' : 'h2'}
@@ -209,10 +212,8 @@ export function CTABlock(props: CTABlockProps) {
         </Text>
       ) : null}
       {/* Text → actions --size-px-7. */}
-      <ScopeChildren scope={inner}>
-        <Actions above={sizePx[7]}>{actions}</Actions>
-      </ScopeChildren>
-    </>
+      <Actions above={sizePx[7]}>{actions}</Actions>
+    </ScopeChildren>
   )
 
   if (preset == null) {
@@ -224,7 +225,7 @@ export function CTABlock(props: CTABlockProps) {
         className={scope.styles.add({
           light: rules(light),
           dark: rules(dark),
-          print: { ...rules(print), borderTopWidth: edge, borderTopStyle: 'solid', borderBottomWidth: edge, borderBottomStyle: 'solid' },
+          print: { ...rules(print), borderTopWidth: edge, borderTopStyle: 'solid', borderBottomWidth: edge, borderBottomStyle: 'solid', breakInside: 'avoid' },
         })}
         tdClassName={scope.styles.add({ light: {}, print: { paddingTop: px(sizePx[5]), paddingBottom: px(sizePx[5]) } })}
         style={{ textAlign: 'center' }}
@@ -242,7 +243,7 @@ export function CTABlock(props: CTABlockProps) {
   })
   return (
     <Section
-      className={scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print) })}
+      className={scope.styles.add({ light: paint(light), dark: paint(dark), print: { ...paint(print), breakInside: 'avoid' } })}
       data-ground={preset}
       style={{
         ...paint(light),

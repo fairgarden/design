@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Column, Heading, Row, Section, Text } from 'react-email'
+import { Column, Heading, Row, Section } from 'react-email'
 
 import { emailScope, expandItems, ScopeChildren } from '../../utils/email/expand'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'

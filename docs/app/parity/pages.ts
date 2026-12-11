@@ -35,6 +35,14 @@ async function open(page: Page, url: string) {
   await page.evaluate(() => document.fonts.ready)
 }
 
+/** The component's parity email rendered for color print, in `page`'s context. */
+export async function openColorPrint(page: Page, file: string) {
+  const color = await page.context().newPage()
+  await serveFontsLocally(color)
+  await open(color, `/parity/${component(file)}/email?print=color`)
+  return color
+}
+
 /** The parity page and email of the component whose `test.ts` is `file`; `close` ends the context. */
 export async function openParity(
   browser: Browser,

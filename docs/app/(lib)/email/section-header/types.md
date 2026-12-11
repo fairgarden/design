@@ -21,8 +21,8 @@ height) and `topic` (the §10 Tag has no email twin). The heading row's
 its arrow keeps its rest weight on hover. Dropped: `render`, the `div`
 props and `seeAll.render` (no Base UI in email).
 
-In print (section-header.module.css) the parts print black at their print
-sizes; "See all" drops its arrow and its 44 px row and prints "Label
+In print (section-header.module.css) the header is kept whole and with
+what follows, the parts print black at their print sizes; "See all" drops its arrow and its 44 px row and prints "Label
 (URL)", the URL at any length, as the email Link prints it.
 
 **SectionHeader Props:**

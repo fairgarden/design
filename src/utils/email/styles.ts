@@ -12,18 +12,20 @@
  *   Mail, iOS Mail, Outlook for Mac and others honor), and the dark hover;
  * - `outlook`: the same dark colors under Outlook.com's dark-mode markers
  *   (`[data-ogsc]` for text, `[data-ogsb]` for fills and edges);
- * - `print`: the print values, last, so a dark-mode client prints light:
- *   black and white by default (the print remap, utils/print.css, with no
- *   fill printed: the web's print with backgrounds off), and the light
- *   colors with their fills under `html[data-print="color"]`, so one
- *   attribute on the html element switches a rendered email to color.
+ * - `print`: the print values, after the dark ones, so a dark-mode client
+ *   prints light, in the email's print mode: black and white (`mono`, the
+ *   print remap, utils/print.css, with no fill printed: the web's print
+ *   with backgrounds off), or the light colors with their fills (`color`).
  *
- * Three sheets, so a client that drops a whole <style> on a rule it doesn't
- * understand (Gmail and the attribute selectors) keeps the others. Only the
- * values that differ from the inline ones are written.
+ * Separate sheets, so a client that drops a whole <style> on a rule it
+ * doesn't understand (Gmail and the attribute selectors) keeps the others,
+ * each in chunks under Gmail's limit on one <style> (`chunk`), a media
+ * query written once around the rules in it. Only the values that differ
+ * from the inline ones are written.
  */
 import type * as React from 'react'
 
+import type { PrintMode } from './scope'
 import { NARROW_MEDIA } from './tokens'
 
 export type Style = React.CSSProperties
@@ -44,14 +46,57 @@ export interface PartStyle {
   print?: Style
 }
 
+/** Each sheet's rules, in chunks of at most `STYLE_LIMIT` characters: one <style> each. */
 export interface StyleSheets {
-  base: string
-  dark: string
-  outlook: string
-  print: string
+  base: string[]
+  dark: string[]
+  outlook: string[]
+  print: string[]
 }
 
-const DARK_MEDIA = '(prefers-color-scheme: dark)'
+/**
+ * The characters one <style> may hold: Gmail drops a <style> longer than
+ * 8,192 (as Email on Acid reports), so a sheet is written in chunks under
+ * it, a little short for the newlines.
+ */
+export const STYLE_LIMIT = 8000
+
+/** The media a rule is written under: the narrow layout, the dark scheme, print. */
+export const MEDIA = { narrow: NARROW_MEDIA, dark: '(prefers-color-scheme: dark)', print: 'print' } as const
+export type Media = keyof typeof MEDIA
+
+/** One rule of a sheet, without its media query: rules under the same one share it. */
+interface Rule {
+  media: Media | null
+  css: string
+}
+
+/**
+ * `rules`, in order and whole, in chunks of at most `limit` characters, each
+ * run of rules under one media query inside one `@media` block; a longer
+ * rule is a chunk of its own. A plain string is a rule under no query.
+ */
+export function chunk(rules: readonly (Rule | string)[], limit = STYLE_LIMIT): string[] {
+  const chunks: string[] = []
+  let current = ''
+  let open: Media | null = null
+  const close = () => {
+    if (current) chunks.push(open ? `${current}}` : current)
+    current = ''
+    open = null
+  }
+  for (const item of rules) {
+    const rule = typeof item === 'string' ? { media: null, css: item } : item
+    if (!rule.css) continue
+    const opening = rule.media !== open ? `${open ? '}' : ''}${rule.media ? `@media ${MEDIA[rule.media]}{` : ''}` : ''
+    if (current && current.length + opening.length + rule.css.length + (rule.media ? 1 : 0) > limit) close()
+    current += rule.media !== open ? `${open ? '}' : ''}${rule.media ? `@media ${MEDIA[rule.media]}{` : ''}` : ''
+    current += rule.css
+    open = rule.media
+  }
+  close()
+  return chunks
+}
 
 function kebab(property: string): string {
   return property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
@@ -61,7 +106,7 @@ function declarations(style: Style | undefined): string {
   if (!style) return ''
   return Object.entries(style)
     .filter(([, value]) => value != null && value !== '')
-    .map(([property, value]) => `${kebab(property)}:${value} !important`)
+    .map(([property, value]) => `${kebab(property)}:${value}!important`)
     .join(';')
 }
 
@@ -97,6 +142,26 @@ function pick(style: Style | undefined, keys: Set<string>): Style | undefined {
   return entries.length > 0 ? (Object.fromEntries(entries) as Style) : undefined
 }
 
+/**
+ * `rules` with the rules that declare the same under the same media written
+ * once, their selectors joined, where the first of them was. No element
+ * carries two classes that set one property under one media, so the order
+ * that moves decides nothing.
+ */
+function merge(rules: readonly Rule[]): Rule[] {
+  const merged = new Map<string, { media: Media | null; selectors: string[]; body: string }>()
+  for (const rule of rules) {
+    const open = rule.css.indexOf('{')
+    const selectors = rule.css.slice(0, open)
+    const body = rule.css.slice(open)
+    const key = `${rule.media ?? ''}${body}`
+    const entry = merged.get(key)
+    if (entry) entry.selectors.push(selectors)
+    else merged.set(key, { media: rule.media, selectors: [selectors], body })
+  }
+  return [...merged.values()].map(({ media, selectors, body }) => ({ media, css: `${selectors.join(',')}${body}` }))
+}
+
 /** FNV-1a, base 36: a short, stable class name for a set of rules. */
 function hash(text: string): string {
   let value = 0x811c9dc5
@@ -109,12 +174,15 @@ function hash(text: string): string {
 
 /** The rules of the elements in one email, by sheet, each class written once. */
 export class StyleRegistry {
-  private readonly sheets = {
-    base: new Map<string, string>(),
-    dark: new Map<string, string>(),
-    outlook: new Map<string, string>(),
-    print: new Map<string, string>(),
+  private readonly sheets: Record<keyof StyleSheets, Map<string, Rule[]>> = {
+    base: new Map(),
+    dark: new Map(),
+    outlook: new Map(),
+    print: new Map(),
   }
+
+  /** `print`: the print mode whose rules the email carries. */
+  constructor(private readonly print: PrintMode = 'mono') {}
 
   /** The mono print values: those that differ from `light`, and every property `dark` sets; no fill prints. */
   private printed(part: PartStyle, dark: Style | undefined): Style | undefined {
@@ -130,14 +198,17 @@ export class StyleRegistry {
     return entries.length > 0 ? (Object.fromEntries(entries) as Style) : undefined
   }
 
-  /** The color print values: the mono ones with the light inks, edges and fills back. */
-  private printedInColor(part: PartStyle, mono: Style | undefined): Style | undefined {
+  /**
+   * The color print values: the mono ones with the light inks, edges and
+   * fills back; those that differ from `light`, and every property `dark`
+   * sets.
+   */
+  private printedInColor(part: PartStyle, dark: Style | undefined, mono: Style | undefined): Style | undefined {
     if (!mono) return undefined
-    const entries = Object.entries(mono).map(([key, value]) =>
-      colorProperties.has(key) ? [key, part.light[key as keyof Style] ?? value] : [key, value]
-    )
-    const changes = entries.filter(([key, value]) => mono[key as keyof Style] !== value)
-    return changes.length > 0 ? (Object.fromEntries(changes) as Style) : undefined
+    const entries = Object.entries(mono)
+      .map(([key, value]) => [key, colorProperties.has(key) ? (part.light[key as keyof Style] ?? value) : value] as const)
+      .filter(([key, value]) => value !== part.light[key as keyof Style] || (dark && key in dark))
+    return entries.length > 0 ? (Object.fromEntries(entries) as Style) : undefined
   }
 
   /** Adds an element's rules; returns its class name, or none when the inline style says everything. */
@@ -151,41 +222,52 @@ export class StyleRegistry {
     const ogsc = declarations(pick(dark, textColor))
     const ogsb = declarations(pick(dark, fillColor))
     const mono = this.printed(part, dark)
-    const printRule = declarations(mono)
-    const colorRule = declarations(this.printedInColor(part, mono))
+    const printRule = declarations(this.print === 'color' ? this.printedInColor(part, dark, mono) : mono)
     if (!hover && !narrow && !darkRule && !darkHoverRule && !printRule) return undefined
 
-    const name = `fg${hash([hover, narrow, darkRule, darkHoverRule, printRule, colorRule].join('|'))}`
-    const base = [
-      hover ? `.${name}:hover{${hover}}` : '',
-      narrow ? `@media ${NARROW_MEDIA}{.${name}{${narrow}}}` : '',
-    ].join('')
-    const darkSheet =
-      darkRule || darkHoverRule
-        ? `@media ${DARK_MEDIA}{${darkRule ? `.${name}{${darkRule}}` : ''}${darkHoverRule ? `.${name}:hover{${darkHoverRule}}` : ''}}`
-        : ''
-    const outlook = [ogsc ? `[data-ogsc] .${name}{${ogsc}}` : '', ogsb ? `[data-ogsb] .${name}{${ogsb}}` : ''].join('')
-    if (base) this.sheets.base.set(name, base)
-    if (darkSheet) this.sheets.dark.set(name, darkSheet)
-    if (outlook) this.sheets.outlook.set(name, outlook)
-    if (printRule) {
-      const color = colorRule ? `html[data-print="color"] .${name}{${colorRule}}` : ''
-      this.sheets.print.set(name, `@media print{.${name}{${printRule}}${color}}`)
-    }
+    const name = `fg${hash([hover, narrow, darkRule, darkHoverRule, printRule].join('|'))}`
+    const rules = (...list: (Rule | false)[]) => list.filter((rule): rule is Rule => rule !== false)
+    const base = rules(hover !== '' && { media: null, css: `.${name}:hover{${hover}}` }, narrow !== '' && { media: 'narrow', css: `.${name}{${narrow}}` })
+    const darkSheet = rules(
+      darkRule !== '' && { media: 'dark', css: `.${name}{${darkRule}}` },
+      darkHoverRule !== '' && { media: 'dark', css: `.${name}:hover{${darkHoverRule}}` }
+    )
+    const outlook = rules(ogsc !== '' && { media: null, css: `[data-ogsc] .${name}{${ogsc}}` }, ogsb !== '' && { media: null, css: `[data-ogsb] .${name}{${ogsb}}` })
+    if (base.length > 0) this.sheets.base.set(name, base)
+    if (darkSheet.length > 0) this.sheets.dark.set(name, darkSheet)
+    if (outlook.length > 0) this.sheets.outlook.set(name, outlook)
+    if (printRule) this.sheets.print.set(name, [{ media: 'print', css: `.${name}{${printRule}}` }])
     return name
   }
 
-  /** Adds rules written out (the email's own, such as the body's), under `key`. */
-  addRaw(sheet: keyof StyleSheets, key: string, css: string) {
-    this.sheets[sheet].set(key, css)
+  /**
+   * Adds the rules of a part that changes while an ancestor is hovered (a
+   * label inside a link: text decoration doesn't reach an inline-block
+   * inside the link, so it goes on the label itself); returns its class name.
+   */
+  addHoverWithin(parent: string, hover: Style, darkHover?: Style): string {
+    const rule = declarations(hover)
+    const darkRule = declarations(changed(hover, darkHover))
+    const name = `fg${hash(['within', parent, rule, darkRule].join('|'))}`
+    this.sheets.base.set(name, [{ media: null, css: `.${parent}:hover .${name}{${rule}}` }])
+    if (darkRule) this.sheets.dark.set(name, [{ media: 'dark', css: `.${parent}:hover .${name}{${darkRule}}` }])
+    return name
+  }
+
+  /** Adds a rule written out (as for an element's descendants) under `media`, keyed by `key`. */
+  addRaw(sheet: keyof StyleSheets, key: string, css: string, media: Media | null = null) {
+    this.sheets[sheet].set(key, [{ media, css }])
   }
 
   css(): StyleSheets {
+    const rules = (sheet: keyof StyleSheets) => merge([...this.sheets[sheet].values()].flat())
+    // The hover rules, then the narrow ones: the hover's `:hover` outranks a plain class whatever the order.
+    const base = rules('base')
     return {
-      base: [...this.sheets.base.values()].join('\n'),
-      dark: [...this.sheets.dark.values()].join('\n'),
-      outlook: [...this.sheets.outlook.values()].join('\n'),
-      print: [...this.sheets.print.values()].join('\n'),
+      base: chunk([...base.filter((rule) => rule.media === null), ...base.filter((rule) => rule.media !== null)]),
+      dark: chunk(rules('dark')),
+      outlook: chunk(rules('outlook')),
+      print: chunk(rules('print')),
     }
   }
 }

@@ -27,7 +27,8 @@ export function FooterMinimal() {
           { label: 'Manage preferences', href: 'https://example.org/preferences' },
           { label: 'Privacy', href: 'https://example.org/privacy' },
         ]}
-        copyright="© 2026 Riverbend Land Trust · 12 Mill Road, Riverbend, VT 05401"
+        address={['12 Mill Road', 'Riverbend, VT 05401']}
+        copyright="© 2026 Riverbend Land Trust"
         colophon="Riverbend Land Trust is a 501(c)(3) nonprofit; no goods or services were given for this gift."
       />
     </Email>

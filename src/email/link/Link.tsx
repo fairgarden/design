@@ -18,8 +18,15 @@ export interface LinkProps {
    * (footer and utility links) (§9.3).
    */
   kind?: 'inline' | 'standalone' | 'nav'
-  /** Adds the arrow-open mark and "(external site)" for assistive technology. Default `false`. */
+  /** Adds the arrow-open mark after the text. Default `false`. */
   external?: boolean
+  /**
+   * The mark's accessible name, in the email's language, e.g. "(external
+   * site)". Without it the mark is decoration. Email has no visually hidden
+   * text (Gmail and Outlook on Windows show it), so the name is the mark's
+   * own, read where the mark is drawn.
+   */
+  externalLabel?: string
   /** With `kind="nav"`: a list link (footer lists), whose hover is `--role-link-hover` color only. Default `false`. */
   list?: boolean
   /** Rests in `--role-muted` instead of `--primary12`. Default `false`. */
@@ -37,13 +44,13 @@ export interface LinkProps {
 const JOIN = '⁠'
 
 /** The external mark (link.module.css `.arrow`): a long shaft with an arrow-open head, stroked in the text ink. */
-function ArrowOpenMark({ className, color }: { className?: string; color: string }) {
+function ArrowOpenMark({ className, color, label }: { className?: string; color: string; label?: string }) {
   return (
     <svg
       width={16}
       height={16}
       viewBox="0 0 16 16"
-      aria-hidden="true"
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const })}
       focusable="false"
       className={className}
       style={{ display: 'inline-block', width: 16, height: 16, marginLeft: '0.25em', verticalAlign: '-0.125em', color }}
@@ -58,18 +65,6 @@ function ArrowOpenMark({ className, color }: { className?: string; color: string
       />
     </svg>
   )
-}
-
-const visuallyHidden: React.CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  margin: -1,
-  padding: 0,
-  border: 0,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
 }
 
 /**
@@ -87,7 +82,7 @@ const visuallyHidden: React.CSSProperties = {
  * lines, and a dark-mode client prints them light.
  */
 export function Link(props: LinkProps) {
-  const { href, kind = 'inline', external = false, list = false, muted = false, primary, secondary, target, rel, children } = props
+  const { href, kind = 'inline', external = false, externalLabel, list = false, muted = false, primary, secondary, target, rel, children } = props
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope, componentNode(scope, { primary, secondary }))
 
@@ -138,8 +133,11 @@ export function Link(props: LinkProps) {
       {external ? (
         <>
           {JOIN}
-          <ArrowOpenMark className={scope.styles.add({ light: arrowInk(light), dark: arrowInk(dark), print: arrowInk(print) })} color={arrowInk(light).color} />
-          <span style={visuallyHidden}> (external site)</span>
+          <ArrowOpenMark
+            className={scope.styles.add({ light: arrowInk(light), dark: arrowInk(dark), print: arrowInk(print) })}
+            color={arrowInk(light).color}
+            label={externalLabel}
+          />
         </>
       ) : null}
       {printedUrl}

@@ -50,14 +50,14 @@ export function Image(props: ImageProps) {
   const { src, alt, width, height, fill = false, radius = 'none', plate = false } = props
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
-  const dark_ = scope.value.scheme === 'dark'
-  // The plate follows the scope's scheme: a page ground's plate turns with the reader's mode; print is light.
+  // The plate follows the scope's scheme: a page ground's plate turns with the reader's mode (the reader
+  // says which it is: with `appearance: 'light'` the dark reader is the light one); print is light.
   // The alt text, where the image is blocked, reads as a caption.
-  const paint = (read: Read, mode: 'light' | 'dark'): React.CSSProperties => ({
-    ...altText(read),
-    ...(plate ? { backgroundColor: read(dark_ || (scope.value.scheme === 'page' && mode === 'dark') ? '--primary12' : '--role-ground') } : null),
-  })
-  const className = scope.styles.add({ light: paint(light, 'light'), dark: paint(dark, 'dark'), print: paint(print, 'light') })
+  const paint = (read: Read): React.CSSProperties => {
+    const darkPlate = scope.value.scheme === 'dark' || (scope.value.scheme === 'page' && read.mode === 'dark')
+    return { ...altText(read), ...(plate ? { backgroundColor: read(darkPlate ? '--primary12' : '--role-ground') } : null) }
+  }
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print) })
   const borderRadius = radius === 'round' ? '50%' : radius === 'frame' ? px(radiusPx['2-25']) : undefined
 
   return (
@@ -70,7 +70,7 @@ export function Image(props: ImageProps) {
       style={{
         ...(fill ? { width: '100%', maxWidth: px(width), height: 'auto' } : { width: px(width), height: px(height) }),
         ...(borderRadius ? { borderRadius } : null),
-        ...paint(light, 'light'),
+        ...paint(light),
       }}
     />
   )

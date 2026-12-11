@@ -1,11 +1,12 @@
 import * as React from 'react'
-import { Column, Heading, Img, Link as EmailLink, Row, Section, Text as EmailText } from 'react-email'
+import { Column, Heading, Img, Link as EmailLink, Row, Section } from 'react-email'
 
 import { emailScope, expandItems, ScopeChildren } from '../../utils/email/expand'
 import { altText } from '../../utils/email/image'
+import { Paragraph as EmailText } from '../../utils/email/paragraph'
 import { linkPrintUrl, printOnly, urlType } from '../../utils/email/print'
 import { componentNode, groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
-import { borderPx, NARROW_MEDIA, px, radiusPx, sizePx } from '../../utils/email/tokens'
+import { borderPx, px, radiusPx, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import { isPageGroundPreset } from '../../utils/presets'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -169,6 +170,13 @@ function image(children: React.ReactNode, style: React.CSSProperties, alt: Paint
   const element = flatten(children).find((child) => React.isValidElement(child))
   if (!React.isValidElement<React.ImgHTMLAttributes<HTMLImageElement>>(element)) return children
   const { src, alt: text, width, height, style: own, title } = element.props
+  // Outlook on Windows sizes a picture by its attributes alone, and a blocked one keeps only them.
+  if (typeof src !== 'string' || (size == null && !(Number.isFinite(Number(width)) && Number.isFinite(Number(height))))) {
+    throw new Error(
+      '@fairgarden/design email: CardMedia takes an email Image (or an img) with its src, width and height in px, ' +
+        'which Outlook on Windows sizes it by and a blocked image keeps.'
+    )
+  }
   return (
     <Img
       src={src}
@@ -243,7 +251,8 @@ export function Card(props: CardProps) {
     hasFace
       ? { backgroundColor: read('--role-ground'), color: read('--primary12'), borderColor: read(edgeRole) }
       : { color: read('--primary12') }
-  const faceClass = scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print) })
+  // In print each card is kept whole on a page.
+  const faceClass = scope.styles.add({ light: paint(light), dark: paint(dark), print: { ...paint(print), breakInside: 'avoid' } })
 
   const items = flatten(children).filter((child) => !(disabled && isPart(child, CardFooter)))
 
@@ -580,7 +589,8 @@ export function CardFooter(props: CardFooterProps) {
       scope.styles.addRaw(
         'base',
         `${name}>a`,
-        `@media ${NARROW_MEDIA}{.${name}>a,.${name}>span,.${name}>span>a{display:block !important}}`
+        `.${name}>a,.${name}>span,.${name}>span>a{display:block!important}`,
+        'narrow'
       )
     }
     return name

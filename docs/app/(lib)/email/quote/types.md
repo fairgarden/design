@@ -55,9 +55,11 @@ The person's name: `type-label` caps in `--primary12`, on its own line.
 
 The portrait: an Avatar (§10.12) at 40 px (`md`) with its `--role-rule`
 ring, taking the quote's `primary` and `secondary` unless given its own.
-A photo (`src`), or the initials face: `--primary1` with `--primary12`
-caps in the UI sans at weight 700, a nested white face \[D144]. Outlook on
-Windows draws it square.
+A photo (`src`), set through the email Image with `radius="round"`, or
+the initials face: `--primary1` with `--primary12` caps in the UI sans at
+weight 700, a nested white face \[D144]. Blocked, a photo keeps its ring
+and size. Outlook on Windows draws it square. In print the ring is
+`--border-size-1` and the photo grayscale, as Profile's portrait prints.
 
 **QuotePortrait Props:**
 
@@ -99,10 +101,10 @@ its short rule.
 
 **QuoteText Props:**
 
-| Prop     | Type              | Default | Description                                                                             |
-| :------- | :---------------- | :------ | :-------------------------------------------------------------------------------------- |
-| cite     | `string`          | -       | The `blockquote`'s `cite`: the URL of the source.                                       |
-| children | `React.ReactNode` | -       | The words: a string per paragraph (an array of strings for several). Curly quotes only. |
+| Prop     | Type              | Default | Description                                                                                                     |
+| :------- | :---------------- | :------ | :-------------------------------------------------------------------------------------------------------------- |
+| cite     | `string`          | -       | The `blockquote`'s `cite`: the URL of the source.                                                               |
+| children | `React.ReactNode` | -       | The words: text and inline elements for one paragraph, or a `<p>` per paragraph for several. Curly quotes only. |
 
 ## Additional Types
 
@@ -302,9 +304,17 @@ Props for QuoteText: the quoted words, and the source's URL.
 type QuoteTextProps = {
   /** The `blockquote`'s `cite`: the URL of the source. */
   cite?: string;
-  /** The words: a string per paragraph (an array of strings for several). Curly quotes only. */
+  /** The words: text and inline elements for one paragraph, or a `<p>` per paragraph for several. Curly quotes only. */
   children?: React.ReactNode;
 };
+```
+
+## External Types
+
+### PortraitSize
+
+```typescript
+type PortraitSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 ```
 
 ## Export Groups

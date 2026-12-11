@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
-import { component, openParity, viewports } from './pages'
+import { component, openColorPrint, openParity, viewports } from './pages'
 import type { Check, ParityCases, Target } from './parity'
 
 /*
@@ -19,9 +19,9 @@ import type { Check, ParityCases, Target } from './parity'
  * light too): every target the web prints is compared for its ink, edge and
  * type (not its fill: the email prints none in black and white, while the
  * web's computed background keeps one its print drops), and every target
- * the web hides in print is hidden in the email. Last, the email is
- * switched to color print (`data-print="color"` on its html element), where
- * every target takes its light-mode ink and edge again.
+ * the web hides in print is hidden in the email. Last, the email rendered
+ * for color print (`print="color"`, `?print=color`) prints every target in
+ * its light-mode ink and edge again.
  */
 
 /** A RegExp matching `text` at the start: in print a link's or button's name is followed by its URL. */
@@ -168,7 +168,7 @@ export function describeParity(file: string, cases: ParityCases) {
       await web.emulateMedia({ media: 'print' })
       await email.emulateMedia({ media: 'print' })
       // The email's printed targets, for color print below.
-      const printedTargets: { id: string; element: Locator }[] = []
+      const printedTargets: { id: string; email: Target; element: Locator }[] = []
       for (const [id, parity] of Object.entries(cases)) {
         for (const target of parity.targets) {
           const label = `${id} in print`
@@ -177,17 +177,18 @@ export function describeParity(file: string, cases: ParityCases) {
           const visible = await onWeb.isVisible()
           expect.soft(await onEmail.isVisible(), `${label}: shown as on the web`).toBe(visible)
           if (!visible) continue
-          printedTargets.push({ id, element: onEmail })
+          printedTargets.push({ id, email: target.email, element: onEmail })
           const [inEmail, onTheWeb] = [await measure(email, id, target.email, true), await measure(web, id, target.web, true)]
           expect.soft(printed(inEmail.paint), `${label}: paint`).toEqual(printed(onTheWeb.paint))
           expect.soft(inEmail.type, `${label}: type`).toEqual(onTheWeb.type)
         }
       }
 
-      // In color the email prints each target in its light-mode screen ink and edge.
-      await email.evaluate(() => document.documentElement.setAttribute('data-print', 'color'))
+      // Rendered for color print, the email prints each target in its light-mode screen ink and edge.
+      const colorPrint = await openColorPrint(email, file)
+      await colorPrint.emulateMedia({ media: 'print' })
       const inColor = []
-      for (const { element } of printedTargets) inColor.push((await read(element)).paint)
+      for (const { id, email: target } of printedTargets) inColor.push((await read(await locate(colorPrint, id, target, true))).paint)
       await email.emulateMedia({ media: 'screen', colorScheme: 'light' })
       for (const [index, { id, element }] of printedTargets.entries()) {
         const { color, borderColor } = (await read(element)).paint

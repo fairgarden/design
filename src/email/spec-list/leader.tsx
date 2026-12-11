@@ -2,7 +2,8 @@ import * as React from 'react'
 import { Column, Row } from 'react-email'
 
 import type { EmailScope } from '../../utils/email/scope'
-import { borderPx, px, sizePx } from '../../utils/email/tokens'
+import { borderPx, px, sizePx, spaceMargin, VIEWPORT } from '../../utils/email/tokens'
+import { typeRoles, type TypeRole } from '../../utils/email/type'
 
 /** One text of a leader line: its content, inline style and class. */
 export interface LeaderText {
@@ -30,16 +31,36 @@ const minimum = sizePx[5]
  * widens the email on a phone. (Letting the value wrap doesn't work: the
  * leader's full-width cell squeezes it to its longest word.) With `stack`,
  * below 480 px the label stacks over the value and the leader drops, as the
- * web does under 320 px of its list.
+ * web does under 320 px of its list; with `stack="always"` it stacks at
+ * every width (`fits` says which a pair needs).
  */
 export function LeaderLine(props: {
   scope: EmailScope
   label?: LeaderText
   value: LeaderText
   ink: { light: string; dark: string; print: string }
-  stack?: boolean
+  stack?: boolean | 'always'
 }) {
   const { scope, label, value, ink, stack } = props
+  if (stack === 'always') {
+    // The label over the value, start-aligned, both wrapping: no leader.
+    return (
+      <>
+        {label ? (
+          <Row style={{ width: '100%' }}>
+            <Column className={label.className} style={{ ...label.style, padding: 0, textAlign: 'left' }}>
+              {label.content}
+            </Column>
+          </Row>
+        ) : null}
+        <Row style={{ width: '100%' }}>
+          <Column className={value.className} style={{ ...value.style, padding: 0, paddingTop: label ? px(sizePx[1]) : 0, textAlign: 'left' }}>
+            {value.content}
+          </Column>
+        </Row>
+      </>
+    )
+  }
   const dots = scope.styles.add({
     light: { borderBottomColor: ink.light },
     dark: { borderBottomColor: ink.dark },
@@ -90,4 +111,36 @@ export function LeaderLine(props: {
       </Column>
     </Row>
   )
+}
+
+/** The characters of `node`'s text, through its elements. */
+function textLength(node: React.ReactNode): number {
+  let length = 0
+  React.Children.forEach(node, (child) => {
+    if (typeof child === 'string' || typeof child === 'number') length += String(child).length
+    else if (React.isValidElement<{ children?: React.ReactNode }>(child)) length += textLength(child.props.children)
+  })
+  return length
+}
+
+/** About how wide one character of a role sets, in ems: caps with their tracking wider than lowercase. */
+function emsPerCharacter(role: TypeRole) {
+  return typeRoles[role].uppercase ? 0.72 : 0.52
+}
+
+/**
+ * Whether a label and value fit on one leader line in the email's column
+ * (552 px, 328 px below 480 px), with the leader's least length and its
+ * trails, by an estimate from their characters: `true`, `'wide'` (only at
+ * the email's width: stack below 480 px) or `false` (stack at every width).
+ */
+export function fits(label: { content: React.ReactNode; role: TypeRole } | undefined, value: { content: React.ReactNode; role: TypeRole }): true | 'wide' | false {
+  const width = (size: 'wide' | 'narrow') =>
+    (label ? textLength(label.content) * emsPerCharacter(label.role) * typeRoles[label.role].size[size] : 0) +
+    textLength(value.content) * emsPerCharacter(value.role) * typeRoles[value.role].size[size] +
+    minimum +
+    2 * trail
+  if (width('wide') > VIEWPORT.wide - 2 * spaceMargin.wide) return false
+  if (width('narrow') > VIEWPORT.narrow - 2 * spaceMargin.narrow) return 'wide'
+  return true
 }

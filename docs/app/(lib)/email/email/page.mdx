@@ -19,7 +19,7 @@ import { DemoEmailComplete } from './demos/complete'
 
 Email clients resolve no custom properties and read few stylesheets, so `Email` resolves the role maps for every component in its tree, in the component's own scope, exactly as `roles.css` does on the web, and inlines the light-mode result. What an inline style can't say goes into the head as rules on each element's own class: the dark role maps under the reader's color-scheme query (Apple Mail, iOS Mail, Outlook for Mac; Outlook.com's dark mode through its own markers), the hover states, and the narrow layout below 480 px. Gmail and Outlook on Windows read the inline light-mode styles.
 
-The email lays out as the web does at a 600 px viewport, the email's column, and below 480 px as the web does at 360 px: type sizes, the page margin and the section space take those two values. The four webfonts load from jsDelivr's mirror of the Fontsource packages (`fontOrigin`); a client without webfonts (Gmail, Outlook on Windows) reads the system faces in each stack.
+The email lays out as the web does at a 600 px viewport, the email's column, and below 480 px as the web does at 360 px: type sizes, the page margin and the section space take those two values. The four webfonts load from jsDelivr's mirror of the Fontsource packages (`fontOrigin`); a client without webfonts (Gmail, Outlook on Windows) reads the system faces in each stack. The head declares the extended Latin faces (ő, ł, ș …) only when the email's text has such a character, so an email in English carries about 5 KB less.
 
 `Email` hands each component its scope as it expands the tree before React renders it, as React Email's Tailwind does, because a React Server Components environment has no context. A component of your own inside it is called directly, so it can't use hooks.
 
@@ -29,15 +29,15 @@ The email lays out as the web does at a 600 px viewport, the email's column, and
 
 ## Previews
 
-`preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so the preview doesn't run on into the email, and it opens the plain-text version React Email renders (`render(email, { plainText: true })`), which a multipart email sends first and from which clients such as Thunderbird take their preview. A client that reads the body's text without its styles reads the preview first too.
+`preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so the preview doesn't run on into the email, and it opens the plain-text version React Email renders (`render(email, { plainText: true, htmlToTextOptions: plainTextOptions })`: `plainTextOptions`, from this package, keeps headings in the case they were written in, where html-to-text sets them in capitals), which a multipart email sends first and from which clients such as Thunderbird take their preview. A client that reads the body's text without its styles reads the preview first too.
 
 ## Printing
 
-An email prints as the web does: light, whatever the reader's mode, in the print type sizes (§1.11.6). `print="mono"` (the default) prints black inks and edges on white, with no fills, for a black-and-white printer or a letter to post; `print="color"` keeps the light-mode colors, grounds and fills, for a color printer. The choice is the html element's `data-print` attribute, so a rendered email switches by changing that one attribute:
+An email prints as the web does: light, whatever the reader's mode, in the print type sizes (§1.11.6). `print="mono"` (the default) prints black inks and edges on white, with no fills, for a black-and-white printer or a letter to post; `print="color"` keeps the light-mode colors, grounds and fills, for a color printer. An email carries only its own mode's print rules, which keeps it small; to post a color letter of an email sent in black and white, render it again:
 
-```ts
+```tsx
 const html = await render(<Receipt gift={gift} />)
-const forColor = html.replace('data-print="mono"', 'data-print="color"')
+const forColor = await render(<Receipt gift={gift} print="color" />)
 ```
 
 Links and buttons print their address after their words, as on the web, so a printed email can still be followed.

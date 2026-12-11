@@ -23,9 +23,10 @@ stacks centered, as the web does below that. The actions wrap as they
 fit. Actions are links: `onClick` has no email equivalent, nor have the
 `section` props.
 
-In print (cta-block.module.css) the page-ground kinds print between two
-`--border-size-1` `--primary12` rules, `--size-px-5` in; a CTA field
-prints white in its black edge; the actions print "Label (URL)".
+In print (cta-block.module.css) the block is kept whole on a page; the
+page-ground kinds print between two `--border-size-1` `--primary12`
+rules, `--size-px-5` in; a CTA field prints white in its black edge; the
+actions print "Label (URL)".
 
 **CTABlock Props:**
 

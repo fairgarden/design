@@ -1,9 +1,10 @@
 import * as React from 'react'
-import { Column, Heading, Row, Section as EmailSection, Text } from 'react-email'
+import { Column, Heading, Link as EmailLink, Row, Section as EmailSection } from 'react-email'
 
 import type { IconName } from '../../icons/paths'
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
+import { Paragraph as Text } from '../../utils/email/paragraph'
 import { printOnly } from '../../utils/email/print'
 import { groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
@@ -62,7 +63,13 @@ interface FooterCommonProps {
   sitemap?: readonly SitemapSection[]
   /** The sitemap's accessible name. Default "Site". */
   sitemapLabel?: string
-  /** The postal address an email must carry: mixed case, unlabeled lines, one string per line. */
+  /** The accessible name of the sitemap's external marks, in the email's language: Link's `externalLabel`. */
+  externalLabel?: string
+  /**
+   * The postal address an email must carry (CAN-SPAM): mixed case, unlabeled
+   * lines, one string per line. Shown in both kinds: the guide's brand
+   * column, under the minimal kind's brand; and in the printed imprint.
+   */
   address?: readonly string[] | React.ReactNode
   /** The contact line, middle-dot separated; links underlined at rest. */
   contact?: readonly FooterContactItem[]
@@ -70,6 +77,8 @@ interface FooterCommonProps {
   social?: readonly FooterSocialLink[]
   /** The legal links (manage preferences, unsubscribe, privacy), above the ©. */
   legal?: readonly FooterLegalLink[]
+  /** The legal links' accessible name. Default "Legal", as on the web. */
+  legalLabel?: string
   /** The © line, e.g. "© 2026 Riverbend Land Trust". */
   copyright?: React.ReactNode
   /** The colophon, `type-small`: why the reader got this email. */
@@ -122,12 +131,13 @@ function textStyle(scope: EmailScope, readers: Readers, role: TypeRole | null, i
  * space at a line's end is dropped).
  */
 function wrapRow(items: React.ReactNode[], gap: number) {
+  // A list, as the web's `ul` is.
   return (
-    <div style={{ fontSize: '0', lineHeight: '0', wordSpacing: px(gap) }}>
+    <div role="list" style={{ fontSize: '0', lineHeight: '0', wordSpacing: px(gap) }}>
       {items.map((child, index) => (
         <React.Fragment key={index}>
           {index > 0 ? ' ' : null}
-          <span style={{ wordSpacing: 'normal' }}>{child}</span>
+          <span role="listitem" style={{ wordSpacing: 'normal' }}>{child}</span>
         </React.Fragment>
       ))}
     </div>
@@ -159,7 +169,8 @@ function flatten(node: React.ReactNode): React.ReactNode[] {
  * can't know when it is printed), the current-page bar (an email has no
  * current page) and the `footer` props. Social links are text, at the
  * column's edge (the web pulls its icon row 12 px into the margin so the
- * icons align).
+ * icons align). Unlike the web's, the minimal kind shows the address, under
+ * the brand: an email must carry it. Its lists are `div`s with list roles.
  *
  * In print, as on the web (§7.12.3), only the imprint prints: the
  * `organization`, the address, the contact written out, the © and the
@@ -176,10 +187,12 @@ export function Footer(props: FooterProps) {
     blocks,
     sitemap = [],
     sitemapLabel = 'Site',
+    externalLabel,
     address,
     contact = [],
     social = [],
     legal = [],
+    legalLabel = 'Legal',
     copyright,
     colophon,
     headingLevel = 2,
@@ -230,16 +243,17 @@ export function Footer(props: FooterProps) {
     const hover = (read: Read): React.CSSProperties => ({ color: read('--role-link-hover') })
     const className = scope.styles.add({ light: ink(light), dark: ink(dark), print: ink(print), hover: hover(light), darkHover: hover(dark) })
     const rootType: React.CSSProperties = { fontFamily: light('--fgd-font-ui'), fontSize: '16px', fontWeight: 400 }
+    // React Email's Link, its blue and underline overridden.
     return wrapRow(
       social.map((item) => (
-        <a
+        <EmailLink
           key={item.href}
           href={item.href}
           className={className}
           style={{ ...rootType, ...ink(light), display: 'inline-block', minWidth: '44px', lineHeight: '44px', textAlign: 'center', textDecorationLine: 'none' }}
         >
           {item.label}
-        </a>
+        </EmailLink>
       )),
       sizePx[2]
     )
@@ -251,7 +265,7 @@ export function Footer(props: FooterProps) {
   const bodyUi = part('bodyUi', '--primary12')
   const anchor = (link: SitemapLink) => (
     <span className={bodyUi.className} style={bodyUi.style}>
-      <Link kind="nav" list external={link.external} href={link.href}>
+      <Link kind="nav" list external={link.external} externalLabel={externalLabel} href={link.href}>
         {link.label}
       </Link>
     </span>
@@ -279,9 +293,13 @@ export function Footer(props: FooterProps) {
             section.label
           )}
         </Heading>
-        {section.links.map((link) => (
-          <div key={link.href + link.label}>{anchor(link)}</div>
-        ))}
+        <div role="list">
+          {section.links.map((link) => (
+            <div role="listitem" key={link.href + link.label}>
+              {anchor(link)}
+            </div>
+          ))}
+        </div>
       </>
     )
     // 2-up, --fgd-space-margin across and --size-px-7 down; one column below 480 px (the sitemap's container).
@@ -337,14 +355,16 @@ export function Footer(props: FooterProps) {
         >
           <div className={row.className} style={row.style}>
             {legal.length > 0 ? (
-              <div role="navigation" aria-label="Legal">
-                {legal.map((item) => (
-                  <div key={item.href}>
-                    <Link kind="nav" muted href={item.href}>
-                      {item.label}
-                    </Link>
-                  </div>
-                ))}
+              <div role="navigation" aria-label={legalLabel}>
+                <div role="list">
+                  {legal.map((item) => (
+                    <div role="listitem" key={item.href}>
+                      <Link kind="nav" muted href={item.href}>
+                        {item.label}
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : null}
             {copyright != null ? (
@@ -457,7 +477,13 @@ export function Footer(props: FooterProps) {
                 ))}
               </div>
             ) : null}
-            {kind === 'minimal' ? brand : null}
+            {kind === 'minimal' && (brand != null || addressNode != null) ? (
+              // The brand, then the address --size-px-3 below.
+              <div>
+                {brand}
+                {addressNode != null ? <div style={{ paddingTop: brand != null ? px(sizePx[3]) : 0 }}>{addressNode}</div> : null}
+              </div>
+            ) : null}
             {groupsNode}
             {lineNode}
             {legalNode}

@@ -34,7 +34,14 @@ every ground. Every text is `--primary12` and the cell rules
 email's widths: at 600 px (a 360–768 px container) two and four stats go
 2-up (1-up when a figure runs past 5 characters) and one or three stats
 1-up; below 480 px (under 360 px) every stat is 1-up. Outlook on Windows,
-which reads no media queries, keeps the wide layout.
+which reads no media queries, keeps the wide layout. Its cells are list
+items, where the web's row is a `dl`.
+
+In print (stat.module.css) two stats print 2-up, three 3-up and four
+4-up, long figures 2-up, each cell kept whole: the row's tables give way
+to a grid where the client prints with CSS grid (Apple Mail, Gmail and
+Outlook.com in a browser; Outlook on Windows prints the screen's rows).
+The hero's mount prints white, its numeral black.
 
 `hero` draws its mount as two ellipses, the front disc in `--secondary9`
 on the under-disc in `--secondary7`: inline SVG doesn't survive Gmail or

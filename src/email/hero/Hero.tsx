@@ -1,7 +1,8 @@
 import * as React from 'react'
-import { Column, Heading, Row, Section, Text as EmailText } from 'react-email'
+import { Column, Heading, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
+import { Paragraph as EmailText } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, controlPx, px, radiusPx, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
@@ -162,12 +163,14 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
   const width = Number(attributes.width)
   const height = Number(attributes.height)
   // The photo through the email Image: filling the column, never past its width, with the photo frame's corners.
-  const picture =
-    src != null && Number.isFinite(width) && Number.isFinite(height) ? (
-      <Image src={src} alt={alt} width={width} height={height} fill radius="frame" />
-    ) : (
-      photo
+  // Outlook on Windows sizes a picture by its attributes alone, and a blocked one keeps only them.
+  if (typeof src !== 'string' || !Number.isFinite(width) || !Number.isFinite(height)) {
+    throw new Error(
+      "@fairgarden/design email: Hero's photo is an email Image (or an img) with its src, width and height in px, " +
+        'which Outlook on Windows sizes it by and a blocked image keeps.'
     )
+  }
+  const picture = <Image src={src} alt={alt} width={width} height={height} fill radius="frame" />
 
   // `.media`: inset max(0, --size-px-5 − --fgd-space-margin) at the sides, 8 px below 480 px; none in print,
   // where it sits 24 px below the text, kept whole, and drops when it only decorates (`img[alt='']`).
@@ -202,7 +205,8 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
     scope.styles.addRaw(
       'print',
       `${frameClass} img`,
-      `@media print{.${frameClass} img{width:auto !important;max-width:100% !important;height:auto !important;max-height:${printHeroMax} !important;object-fit:contain !important}}`
+      `.${frameClass} img{width:auto!important;max-width:100%!important;height:auto!important;max-height:${printHeroMax}!important;object-fit:contain!important}`,
+      'print'
     )
   }
 
@@ -365,19 +369,22 @@ export function Hero(props: HeroProps) {
     print: sizePx[5] - (actionsNode != null ? 0 : lastTrim('print')),
   }
 
+  // Every slot sits in the hero's scope, so a component in the title, lede or caption reads its scales.
   return (
     <Section style={{ textAlign }}>
-      {wayfindingNode}
-      <Heading as="h1" id={titleId} className={titlePart.className} style={titlePart.style}>
-        {title}
-      </Heading>
-      {ledePart != null ? (
-        <EmailText className={ledePart.className} style={ledePart.style}>
-          {lede}
-        </EmailText>
-      ) : null}
-      {actionsNode}
-      {hasPhoto ? figure(scope, inner, photo, caption, mediaAbove) : null}
+      <ScopeChildren scope={inner}>
+        {wayfindingNode}
+        <Heading as="h1" id={titleId} className={titlePart.className} style={titlePart.style}>
+          {title}
+        </Heading>
+        {ledePart != null ? (
+          <EmailText className={ledePart.className} style={ledePart.style}>
+            {lede}
+          </EmailText>
+        ) : null}
+        {actionsNode}
+        {hasPhoto ? figure(scope, inner, photo, caption, mediaAbove) : null}
+      </ScopeChildren>
     </Section>
   )
 }

@@ -1,10 +1,11 @@
 import * as React from 'react'
-import { Column, Hr, Img, Row, Section, Text as EmailText } from 'react-email'
+import { Column, Hr, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
-import { altText } from '../../utils/email/image'
-import { componentNode, groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
-import { borderPx, fluid, px, sizePx, type Responsive } from '../../utils/email/tokens'
+import { Paragraph as EmailText } from '../../utils/email/paragraph'
+import { portrait, type PortraitSize } from '../../utils/email/portrait'
+import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { Stack } from '../stack/Stack'
@@ -117,8 +118,12 @@ export function Quote(props: QuoteProps) {
   const ink = (read: Read): React.CSSProperties => ({ color: read('--primary12') })
   const isDuplicate = kind === 'pull' && duplicate === true
   const Root = isDuplicate ? 'aside' : 'figure'
-  // A pull quote that repeats the text is hidden in print [D174].
-  const className = scope.styles.add({ light: ink(light), dark: ink(dark), print: { ...ink(print), ...(isDuplicate ? { display: 'none' } : null) } })
+  // In print a quote is kept whole on a page; a pull quote that repeats the text is hidden [D174].
+  const className = scope.styles.add({
+    light: ink(light),
+    dark: ink(dark),
+    print: { ...ink(print), breakInside: 'avoid', ...(isDuplicate ? { display: 'none' } : null) },
+  })
   const content = <ScopeChildren scope={figure}>{children}</ScopeChildren>
 
   if (kind === 'framed') {
@@ -188,7 +193,7 @@ export function Quote(props: QuoteProps) {
 export interface QuoteTextProps {
   /** The `blockquote`'s `cite`: the URL of the source. */
   cite?: string
-  /** The words: a string per paragraph (an array of strings for several). Curly quotes only. */
+  /** The words: text and inline elements for one paragraph, or a `<p>` per paragraph for several. Curly quotes only. */
   children?: React.ReactNode
 }
 
@@ -212,20 +217,28 @@ export function QuoteText(props: QuoteTextProps) {
   })
   const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow(role), print: paint(print) })
 
+  // The paragraphs, as the web's blockquote holds them: each `<p>` one, and each run of text and inline elements between them one.
+  const paragraphs: { children: React.ReactNode; style?: React.CSSProperties }[] = []
+  let run: React.ReactNode[] = []
+  const close = () => {
+    if (run.some((child) => typeof child !== 'string' || child.trim() !== '')) paragraphs.push({ children: run })
+    run = []
+  }
+  for (const child of flatten(children)) {
+    if (React.isValidElement<{ children?: React.ReactNode; style?: React.CSSProperties }>(child) && child.type === 'p') {
+      close()
+      paragraphs.push({ children: child.props.children, style: child.props.style })
+    } else {
+      run.push(child)
+    }
+  }
+  close()
   // `.text > p`: no margins of their own; `p + p` --size-px-3 apart.
-  let paragraph = 0
-  // Each string is a paragraph, as each `<p>` is.
-  const words = flatten(children).map((child, index) => {
-    const text = typeof child === 'string' || typeof child === 'number'
-    if (!text && (!React.isValidElement<{ children?: React.ReactNode; style?: React.CSSProperties }>(child) || child.type !== 'p')) return child
-    const first = paragraph++ === 0
-    const own = text ? undefined : (child as React.ReactElement<{ children?: React.ReactNode; style?: React.CSSProperties }>).props
-    return (
-      <EmailText key={index} className={className} style={{ ...paint(light), ...pretty, margin: 0, marginTop: first ? 0 : px(sizePx[3]), ...own?.style }}>
-        {text ? child : own?.children}
-      </EmailText>
-    )
-  })
+  const words = paragraphs.map((paragraph, index) => (
+    <EmailText key={index} className={className} style={{ ...paint(light), ...pretty, margin: 0, marginTop: index === 0 ? 0 : px(sizePx[3]), ...paragraph.style }}>
+      {paragraph.children}
+    </EmailText>
+  ))
 
   const rule = (read: Read): React.CSSProperties => ({ borderTopColor: read('--primary12') })
   const blockquote = (
@@ -368,22 +381,6 @@ function line(props: { children?: React.ReactNode }, role: TypeRole, Element: 'd
   )
 }
 
-type PortraitSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-
-/**
- * The Avatar sizes (§10.12, §1.5.12): the diameter, the ring and the
- * initials. Up to 40 px a `--border-size-1` `--role-rule` ring; from 64 px
- * `--border-size-2` `--primary12`. Initials: --font-size-0 (12 px),
- * --font-size-1 (16 px), --font-size-4 (24 px), --fgd-font-size-display.
- */
-const portraits: Record<PortraitSize, { size: number; ring: number; initials: Responsive<number> }> = {
-  xs: { size: sizePx[5], ring: borderPx[1], initials: fluid(12, 12) },
-  sm: { size: sizePx[7], ring: borderPx[1], initials: fluid(12, 12) },
-  md: { size: 40, ring: borderPx[1], initials: fluid(16, 16) },
-  lg: { size: sizePx[9], ring: borderPx[2], initials: fluid(24, 24) },
-  xl: { size: 128, ring: borderPx[2], initials: fluid(34, 49) },
-}
-
 /** Props for QuotePortrait: the photo or the initials, the size and the color axes. */
 export interface QuotePortraitProps {
   /** The photo: an absolute URL, cropped to the circle. */
@@ -406,77 +403,16 @@ export interface QuotePortraitProps {
 /**
  * The portrait: an Avatar (§10.12) at 40 px (`md`) with its `--role-rule`
  * ring, taking the quote's `primary` and `secondary` unless given its own.
- * A photo (`src`), or the initials face: `--primary1` with `--primary12`
- * caps in the UI sans at weight 700, a nested white face [D144]. Outlook on
- * Windows draws it square.
+ * A photo (`src`), set through the email Image with `radius="round"`, or
+ * the initials face: `--primary1` with `--primary12` caps in the UI sans at
+ * weight 700, a nested white face [D144]. Blocked, a photo keeps its ring
+ * and size. Outlook on Windows draws it square. In print the ring is
+ * `--border-size-1` and the photo grayscale, as Profile's portrait prints.
  */
 export function QuotePortrait(props: QuotePortraitProps) {
-  const { src, alt = '', size = 'md', children } = props
+  const { src, alt, size = 'md', children } = props
   const scope = emailScope(props)
   const quote = quotes.get(scope)
   const avatar = componentNode(scope, { primary: props.primary ?? quote?.primary, secondary: props.secondary ?? quote?.secondary })
-  const { light, dark, print } = resolve(scope, avatar)
-  const spec = portraits[size]
-  const inner = spec.size - 2 * spec.ring
-  const ring = (read: Read): React.CSSProperties => ({ borderColor: read(spec.ring > 1 ? '--primary12' : '--role-rule') })
-  const frame: React.CSSProperties = {
-    display: 'block',
-    width: px(inner),
-    height: px(inner),
-    borderWidth: px(spec.ring),
-    borderStyle: 'solid',
-    borderRadius: '50%',
-    margin: 0,
-  }
-
-  if (src) {
-    // Blocked, the photo keeps its size and ring, its alt text (if any) a caption in it.
-    const photo = (read: Read): React.CSSProperties => ({ ...altText(read), ...ring(read) })
-    return (
-      <Img
-        src={src}
-        alt={alt}
-        width={inner}
-        height={inner}
-        className={scope.styles.add({ light: photo(light), dark: photo(dark), print: photo(print) })}
-        style={{ ...photo(light), ...frame, objectFit: 'cover', overflow: 'hidden' }}
-      />
-    )
-  }
-
-  // The frame and its ring, around the initials face: --primary1 with --primary12 caps [D144].
-  const face = resolve(groundEmailScope({ ...scope, chain: [...scope.chain, avatar] }, { preset: 'white', kind: 'face' }).scope)
-  const initials = (read: Read): React.CSSProperties => ({
-    backgroundColor: read('--primary1'),
-    color: read('--primary12'),
-    fontFamily: read('--fgd-font-ui'),
-  })
-  return (
-    <div className={scope.styles.add({ light: ring(light), dark: ring(dark), print: ring(print) })} style={{ ...frame, ...ring(light) }}>
-      <div
-        className={scope.styles.add({
-          light: initials(face.light),
-          dark: initials(face.dark),
-          print: initials(face.print),
-          narrow: spec.initials.narrow !== spec.initials.wide ? { fontSize: px(spec.initials.narrow) } : undefined,
-        })}
-        style={{
-          ...initials(face.light),
-          width: px(inner),
-          height: px(inner),
-          borderRadius: '50%',
-          fontSize: px(spec.initials.wide),
-          fontWeight: 700,
-          lineHeight: px(inner),
-          letterSpacing: 0,
-          textTransform: 'uppercase',
-          textAlign: 'center',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  )
+  return portrait(scope, avatar, { src, alt, size, children })
 }

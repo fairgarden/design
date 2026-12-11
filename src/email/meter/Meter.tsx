@@ -109,6 +109,12 @@ interface Run {
   tickStart: boolean
   /** The empty indicator's value edge, a --border-size-1 line at the track's start. */
   valueEdge: boolean
+  /**
+   * The indicator's value edge (its `border-inline-end`), a --border-size-1
+   * line at the run's end: unseen on its fill, it closes the hatch in print.
+   * The tick's half draws it where the value meets the threshold.
+   */
+  valueEnd: boolean
 }
 
 /** The track's runs between 0, the value (none: the tick's ends alone), the threshold and 1, as fractions of its inner width. */
@@ -124,6 +130,7 @@ function runs(fraction: number | null, threshold: number | null): Run[] {
       tickEnd: threshold != null && threshold > 0 && run.end === threshold,
       tickStart: threshold != null && threshold < 1 && run.start === threshold,
       valueEdge: fraction === 0 && run.start === 0,
+      valueEnd: fraction != null && fraction > 0 && run.end === fraction && !(threshold != null && threshold > 0 && run.end === threshold),
     }))
 }
 
@@ -286,7 +293,7 @@ export function Meter(props: MeterProps) {
       const paint = inked(
         [
           ...(run.filled ? (['backgroundColor'] as const) : []),
-          ...(run.tickEnd ? (['borderRightColor'] as const) : []),
+          ...(run.tickEnd || run.valueEnd ? (['borderRightColor'] as const) : []),
           ...(run.tickStart || run.valueEdge ? (['borderLeftColor'] as const) : []),
         ],
         run.filled ? hatch : undefined
@@ -302,6 +309,7 @@ export function Meter(props: MeterProps) {
             height: px(height),
             ...(index < all.length - 1 ? { width: `${(run.end - run.start) * 100}%` } : null),
             ...(run.tickEnd ? { borderRightWidth: px(tick / 2), borderRightStyle: 'solid' } : null),
+            ...(run.valueEnd ? { borderRightWidth: px(edge), borderRightStyle: 'solid' } : null),
             ...(run.tickStart || run.valueEdge ? { borderLeftWidth: px(edge), borderLeftStyle: 'solid' } : null),
           }}
         >

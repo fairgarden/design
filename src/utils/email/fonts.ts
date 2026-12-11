@@ -11,6 +11,7 @@
  * font it doesn't have; each face names the stack's first Windows font as
  * its `mso-font-alt`.
  */
+import * as React from 'react'
 
 /** The `--fgd-font-*` stacks (tokens.css) with Open Props' fallbacks written out. */
 export const fontStacks = {
@@ -34,6 +35,46 @@ const unicodeRanges = {
   'latin-ext':
     'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF',
 } as const
+
+export type FontSubset = keyof typeof unicodeRanges
+
+/** A unicode-range's code points, as `[first, last]` pairs. */
+function codePoints(range: string): [number, number][] {
+  return range.split(', ').map((part) => {
+    const [first, last = first] = part.slice(2).split('-')
+    return [parseInt(first, 16), parseInt(last, 16)]
+  })
+}
+
+const latin = codePoints(unicodeRanges.latin)
+const latinExt = codePoints(unicodeRanges['latin-ext'])
+const within = (code: number, ranges: [number, number][]) => ranges.some(([first, last]) => code >= first && code <= last)
+
+/** Whether `text` has a character only the `latin-ext` files draw (ő, ł, ș, ğ …). */
+function extended(text: string): boolean {
+  for (const char of text) {
+    const code = char.codePointAt(0)!
+    if (within(code, latinExt) && !within(code, latin)) return true
+  }
+  return false
+}
+
+/** Whether a string in `node`, its text or a string prop (alt, title, aria-label), needs `latin-ext`. */
+function needsExtended(node: unknown): boolean {
+  if (typeof node === 'string') return extended(node)
+  if (Array.isArray(node)) return node.some(needsExtended)
+  if (React.isValidElement<Record<string, unknown>>(node)) return Object.values(node.props).some(needsExtended)
+  return false
+}
+
+/**
+ * The subsets an expanded email tree needs: `latin` always, and `latin-ext`
+ * only when its text has a character outside `latin`. An email in English
+ * leaves out the nine `latin-ext` faces, about 5 KB of head.
+ */
+export function fontSubsets(node: React.ReactNode): FontSubset[] {
+  return needsExtended(node) ? ['latin', 'latin-ext'] : ['latin']
+}
 
 interface FaceSet {
   family: string
@@ -86,18 +127,23 @@ const faceSets: readonly FaceSet[] = [
 export const fontPackages: readonly string[] = faceSets.map((set) => set.pkg)
 
 /**
- * The @font-face rules for the four families, fetched from `origin` (an npm
- * mirror laid out as `<origin>/<package>@<version>/files/<file>`, e.g. a
- * copy of each package's `files/` on your own host).
+ * The @font-face rules for the four families in `subsets`, fetched from
+ * `origin` (an npm mirror laid out as
+ * `<origin>/<package>@<version>/files/<file>`, e.g. a copy of each
+ * package's `files/` on your own host).
  */
-export function fontFaceCss(origin: string = DEFAULT_FONT_ORIGIN): string {
+export function fontFaceCss(
+  origin: string = DEFAULT_FONT_ORIGIN,
+  subsets: readonly FontSubset[] = ['latin', 'latin-ext']
+): string {
   const base = origin.replace(/\/+$/, '')
   const rules: string[] = []
   for (const set of faceSets) {
     const name = set.pkg.slice(set.pkg.indexOf('/') + 1, set.pkg.lastIndexOf('@'))
     for (const axis of set.axes) {
       for (const style of set.styles) {
-        for (const [subset, range] of Object.entries(unicodeRanges)) {
+        for (const subset of subsets) {
+          const range = unicodeRanges[subset]
           const url = `url(${base}/${set.pkg}/files/${name}-${subset}-${axis}-${style}.woff2)`
           // A variable file is named twice, so a client that doesn't know `woff2-variations` still takes it.
           const src = /^\d+$/.test(axis)

@@ -71,7 +71,9 @@ const screenHidden = { display: 'none', ...outlookHidden } as React.CSSPropertie
 
 /**
  * A part only print shows: hidden on screen by its inline style, shown in
- * print as `display` by its print rule, with `print`'s other values. Marked
+ * print as `display` by its print rule, which carries its whole style: a
+ * client that drops the print rule never shows it, so nothing else is
+ * inlined, and parts styled alike share one rule. Marked
  * `data-skip-in-text` (React Email's mark), so the plain-text version, which
  * reads as the screen does, leaves it out. A table inside takes
  * `outlookHidden` on its own parts.
@@ -81,17 +83,15 @@ export function printOnly(
   part: {
     display: 'inline' | 'inline-block' | 'block'
     as?: 'span' | 'div'
-    /** Its style in print, as an inline style (what it shows with). */
+    /** Its style in print. */
     style?: Style
-    /** Print values a client must take from the print rule, beside `display`. */
-    print?: Style
     children?: React.ReactNode
   }
 ): React.ReactElement {
   const Element = part.as ?? 'span'
-  const className = scope.styles.add({ light: { display: 'none' }, print: { ...part.print, display: part.display } })
+  const className = scope.styles.add({ light: { display: 'none' }, print: { ...part.style, display: part.display } })
   return (
-    <Element className={className} data-skip-in-text="true" style={{ ...part.style, ...screenHidden }}>
+    <Element className={className} data-skip-in-text="true" style={screenHidden}>
       {part.children}
     </Element>
   )

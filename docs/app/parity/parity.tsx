@@ -60,10 +60,10 @@ export function ParityPage({ cases }: { cases: ParityCases }) {
   )
 }
 
-/** A component's parity email: every case's email side, each in a band of its ground with the column inside. */
-export function parityEmail(cases: ParityCases) {
+/** A component's parity email: every case's email side, each in a band of its ground with the column inside, rendered for `print`. */
+export function parityEmail(cases: ParityCases, print: 'mono' | 'color' = 'mono') {
   return emailResponse(
-    <Email preview="Parity">
+    <Email preview="Parity" print={print}>
       {Object.entries(cases).map(([id, parity]) => (
         <div key={id} data-case={id}>
           <EmailGround preset={parity.ground ?? 'paper'}>
