@@ -130,7 +130,11 @@ export const fontPackages: readonly string[] = faceSets.map((set) => set.pkg)
  * The @font-face rules for the four families in `subsets`, fetched from
  * `origin` (an npm mirror laid out as
  * `<origin>/<package>@<version>/files/<file>`, e.g. a copy of each
- * package's `files/` on your own host).
+ * package's `files/` on your own host). Each face is written as briefly as
+ * it loads: `latin` with no unicode-range, so it draws every character the
+ * `latin-ext` face after it doesn't (a browser tries the faces of one style
+ * from the last); and a variable file as `woff2` only, which every client
+ * that takes WOFF2 loads, variable or not.
  */
 export function fontFaceCss(
   origin: string = DEFAULT_FONT_ORIGIN,
@@ -142,16 +146,13 @@ export function fontFaceCss(
     const name = set.pkg.slice(set.pkg.indexOf('/') + 1, set.pkg.lastIndexOf('@'))
     for (const axis of set.axes) {
       for (const style of set.styles) {
-        for (const subset of subsets) {
-          const range = unicodeRanges[subset]
-          const url = `url(${base}/${set.pkg}/files/${name}-${subset}-${axis}-${style}.woff2)`
-          // A variable file is named twice, so a client that doesn't know `woff2-variations` still takes it.
-          const src = /^\d+$/.test(axis)
-            ? `${url} format('woff2')`
-            : `${url} format('woff2-variations'),${url} format('woff2')`
+        // `latin` first, whatever the order of `subsets`: the `latin-ext` face after it takes its own characters.
+        for (const subset of (['latin', 'latin-ext'] as const).filter((name) => subsets.includes(name))) {
+          const range = subset === 'latin' ? '' : `;unicode-range:${unicodeRanges[subset]}`
+          const src = `url(${base}/${set.pkg}/files/${name}-${subset}-${axis}-${style}.woff2) format('woff2')`
           rules.push(
             `@font-face{font-family:'${set.family}';font-style:${style};font-weight:${set.weight(axis)};` +
-              `font-display:swap;mso-font-alt:'${set.msoFontAlt}';src:${src};unicode-range:${range}}`
+              `font-display:swap;mso-font-alt:'${set.msoFontAlt}';src:${src}${range}}`
           )
         }
       }

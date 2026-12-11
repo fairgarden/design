@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { Column, Row } from 'react-email'
 
 import { Image } from '../../email/image/Image'
 import { ScopeChildren } from './expand'
@@ -24,14 +25,6 @@ const portraits: Record<PortraitSize, { size: number; ring: number; initials: Re
 }
 
 /**
- * A portrait's diameter in px, for the width of the column that holds it:
- * Outlook on Windows ignores a div's width, so it sizes the ring by its cell.
- */
-export function portraitWidth(size: PortraitSize): number {
-  return portraits[size].size
-}
-
-/**
  * An Avatar (§10.12) as a portrait in email, for Profile and Quote: the
  * frame and its ring around a photo (the email Image, `round`) or the
  * initials face, `--primary1` with `--primary12` caps in the UI sans at
@@ -39,6 +32,8 @@ export function portraitWidth(size: PortraitSize): number {
  * and size and shows its alt text. Outlook on Windows draws it square. In
  * print (avatar.module.css) the ring is `--border-size-1`, the frame keeps
  * its diameter, and the photo prints grayscale (in color print, in color).
+ * The frame sits in a one-cell table of its diameter: Outlook on Windows
+ * ignores a div's width, and would draw the ring across its whole cell.
  */
 export function portrait(
   scope: EmailScope,
@@ -69,11 +64,20 @@ export function portrait(
     overflow: 'hidden',
   }
 
+  // Pinned to its diameter at the start of the line (no `align`, which would float it).
+  const pinned = (content: React.ReactNode) => (
+    <Row width={spec.size} align={undefined} style={{ width: px(spec.size) }}>
+      <Column width={spec.size} style={{ width: px(spec.size), padding: 0 }}>
+        {content}
+      </Column>
+    </Row>
+  )
+
   if (src) {
     if (frameClass && printInner !== inner) {
       scope.styles.addRaw('print', `${frameClass} img`, `.${frameClass} img{width:${px(printInner)}!important;height:${px(printInner)}!important}`, 'print')
     }
-    return (
+    return pinned(
       <div className={frameClass} style={frame}>
         <ScopeChildren scope={{ ...scope, chain: [...scope.chain, avatar] }}>
           <Image src={src} alt={alt} width={inner} height={inner} radius="round" />
@@ -89,7 +93,7 @@ export function portrait(
     color: read('--primary12'),
     fontFamily: read('--fgd-font-ui'),
   })
-  return (
+  return pinned(
     <div className={frameClass} style={frame}>
       <div
         className={scope.styles.add({
