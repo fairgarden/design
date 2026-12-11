@@ -112,6 +112,15 @@ const resetCss = [
   'img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}',
 ].join('\n')
 
+/**
+ * Every table cell in the UI face, the root's: Outlook on Windows doesn't
+ * carry a face into a nested table, so the text that inherits its face
+ * (utils/email/trim.ts) takes it from its cell.
+ */
+function cellFontCss(fontFamily: string) {
+  return `td,th{font-family:${fontFamily}}`
+}
+
 /** Apple's and Outlook.com's detected links (addresses, dates) in the text's own ink: an attribute and an id selector. */
 const detectedLinksCss =
   'a[x-apple-data-detectors],#MessageViewBody a{color:inherit !important;text-decoration:none !important;font-size:inherit !important;font-family:inherit !important;font-weight:inherit !important;line-height:inherit !important}'
@@ -169,7 +178,8 @@ export function Email(props: EmailProps) {
     <Section className={ground_} style={{ width: '100%', ...paint(light), ...rootType }}>
       {body}
     </Section>,
-    scope.styles
+    scope.styles,
+    rootType.fontFamily
   )
   const sheets = scope.styles.css()
   const colorScheme = appearance === 'auto' ? 'light dark' : 'light'
@@ -191,7 +201,7 @@ export function Email(props: EmailProps) {
           ? chunk(fontFaceCss(fontOrigin, fontSubsets(body)).split('\n')).map((css, index) => <style key={`font-${index}`}>{css}</style>)
           : null}
         <style>{schemeCss(appearance)}</style>
-        <style>{resetCss}</style>
+        <style>{`${resetCss}\n${cellFontCss(rootType.fontFamily)}`}</style>
         <style>{detectedLinksCss}</style>
         {[
           ...sheets.base.map((css) => ['base', css]),

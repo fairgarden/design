@@ -8,7 +8,11 @@
  *
  * - it repeats the value the element inherits from an ancestor in the same
  *   table cell (Outlook on Windows doesn't carry text styles into a nested
- *   table, so an ancestor across a table doesn't count);
+ *   table, so an ancestor across a table doesn't count). The face is the
+ *   exception: Email's head sets every cell in the UI face (`cellFont`), so
+ *   text in that face leaves it out at the start of a cell too, where the
+ *   ancestors it inherits from through the tables, in a client that drops
+ *   the head, are in that face as well;
  * - or it is the property's initial value (tracking 0, weight 400, upright,
  *   no case change) and no ancestor sets the property at all.
  *
@@ -115,6 +119,10 @@ interface Context {
   above: ReadonlySet<string>
   /** Inside a link. */
   link: boolean
+  /** The face the element inherits through the tables, where no head rule sets each cell's (none where not known). */
+  font?: string
+  /** The face the head sets every table cell in. */
+  cellFont?: string
 }
 
 interface Box {
@@ -129,23 +137,29 @@ interface Box {
 
 /** The context inside `box`. */
 function enter(context: Context, box: Box): Context {
-  const cell = new Map(box.table ? [] : context.cell)
+  // A table's cells start afresh, in the head's face.
+  const cell = new Map<string, Inherited>(
+    box.table ? (context.cellFont != null ? [['fontFamily', { value: context.cellFont, ruled: false }]] : []) : context.cell
+  )
   const above = new Set(context.above)
+  let font = context.font
   for (const property of box.defaults ?? []) {
     above.add(property)
+    if (property === 'fontFamily') font = undefined
     if (!box.table) cell.set(property, { ruled: true })
   }
   for (const [property, raw] of Object.entries(box.style ?? {})) {
     if (raw == null || raw === '') continue
     const value = text(property, raw)
     if (!initial[property]?.includes(value)) above.add(property)
+    if (property === 'fontFamily') font = value
     if (!box.table && property in inherited) cell.set(property, { value, ruled: box.ruled.has(property) })
   }
   for (const property of box.ruled) {
     above.add(property)
     if (!box.table) cell.set(property, { value: cell.get(property)?.value, ruled: true })
   }
-  return { cell, above, link: context.link || Boolean(box.link) }
+  return { ...context, cell, above, font, link: context.link || Boolean(box.link) }
 }
 
 /** Whether the element computes the same `property` without its declaration. */
@@ -155,7 +169,8 @@ function droppable(property: string, raw: unknown, context: Context, defaults: R
   if (context.link && property === 'color') return false
   const value = text(property, raw)
   const entry = context.cell.get(property)
-  if (entry != null && !entry.ruled && entry.value === value && accepts(value)) return true
+  // The face also has to be the one a client without the head's cell rule inherits through the tables.
+  if (entry != null && !entry.ruled && entry.value === value && accepts(value) && (property !== 'fontFamily' || context.font === value)) return true
   return initial[property]?.includes(value) === true && !context.above.has(property)
 }
 
@@ -250,8 +265,9 @@ function trimNode(node: React.ReactNode, context: Context, styles: StyleRegistry
 /**
  * `node`, an expanded email, without the inline declarations its elements
  * compute the same without, and with the webfont's settings in the head.
- * `styles` is the registry the email's rules are in.
+ * `styles` is the registry the email's rules are in; `cellFont` the face the
+ * head sets every table cell in (`td,th{font-family:…}`).
  */
-export function trimStyles(node: React.ReactNode, styles: StyleRegistry): React.ReactNode {
-  return trimNode(node, { cell: new Map(), above: new Set(), link: false }, styles)
+export function trimStyles(node: React.ReactNode, styles: StyleRegistry, cellFont?: string): React.ReactNode {
+  return trimNode(node, { cell: new Map(), above: new Set(), link: false, cellFont }, styles)
 }

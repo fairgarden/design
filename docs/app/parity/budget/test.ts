@@ -29,3 +29,29 @@ test('the head declares the extended Latin faces only for text that needs them',
   expect(await faces('/parity/budget')).toBe(0)
   expect(await faces(`/parity/budget?name=${encodeURIComponent('Zofia Wąsowska')}`)).toBe(9)
 })
+
+/*
+ * The text that leaves its face to inheritance (utils/email/trim.ts) shows
+ * the same face where a client drops the head, and in Outlook on Windows,
+ * which carries no face into a nested table (here a rule on every table)
+ * and takes the head's face for each cell.
+ */
+test('every text keeps its face without the head, and in Outlook’s nested tables', async ({ page, request }) => {
+  const html = await (await request.get('/parity/budget')).text()
+  const faces = async (doc: string) => {
+    await page.setContent(doc)
+    return page.evaluate(() => {
+      const out: string[] = []
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentElement
+        if (walker.currentNode.textContent?.trim() && parent) out.push(getComputedStyle(parent).fontFamily.split(',')[0].trim())
+      }
+      return out
+    })
+  }
+  const full = await faces(html)
+  expect(full.length).toBeGreaterThan(0)
+  expect(await faces(html.replace(/<style[\s\S]*?<\/style>/g, ''))).toEqual(full)
+  expect(await faces(html.replace('</head>', "<style>table{font-family:'Times New Roman'}</style></head>"))).toEqual(full)
+})
