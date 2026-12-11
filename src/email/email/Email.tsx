@@ -58,8 +58,8 @@ export interface EmailProps {
   /**
    * How the email prints, from a mail client or to post as a letter:
    * `mono` (default), as the web prints, black inks and edges on white and
-   * no fills; `color`, the light-mode colors with their grounds and fills,
-   * for a color printer. Either way it prints light, whatever the reader's
+   * no fills, photos in gray; `color`, the light-mode colors with their
+   * grounds, fills and photos in color, for a color printer. Either way it prints light, whatever the reader's
    * mode, with the print type sizes. The email carries that mode's print
    * rules only: to post a color letter of an email sent in mono, render it
    * again with `color`.
@@ -113,12 +113,13 @@ const resetCss = [
 ].join('\n')
 
 /**
- * Every table cell in the UI face, the root's: Outlook on Windows doesn't
- * carry a face into a nested table, so the text that inherits its face
- * (utils/email/trim.ts) takes it from its cell.
+ * Every table cell and caption in the UI face, the root's: Outlook on
+ * Windows doesn't carry a face into a nested table, so the text that
+ * inherits its face (utils/email/trim.ts) takes it from its cell, or from
+ * the caption, which sits in the table outside its cells.
  */
 function cellFontCss(fontFamily: string) {
-  return `td,th{font-family:${fontFamily}}`
+  return `td,th,caption{font-family:${fontFamily}}`
 }
 
 /** Apple's and Outlook.com's detected links (addresses, dates) in the text's own ink: an attribute and an id selector. */

@@ -1,7 +1,9 @@
 import { parityEmail } from '../../parity'
 import { cases } from '../cases'
 
-/** The email side of the Text parity cases (../../parity.tsx); `?print=color` renders it for color print. */
-export function GET(request: Request) {
-  return parityEmail(cases, new URL(request.url).searchParams.get('print') === 'color' ? 'color' : 'mono')
+export const dynamic = 'force-static'
+
+/** The email side of the Text parity cases (../../parity.tsx); ./color renders it for color print. */
+export function GET() {
+  return parityEmail(cases)
 }

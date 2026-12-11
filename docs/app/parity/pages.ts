@@ -39,7 +39,7 @@ async function open(page: Page, url: string) {
 export async function openColorPrint(page: Page, file: string) {
   const color = await page.context().newPage()
   await serveFontsLocally(color)
-  await open(color, `/parity/${component(file)}/email?print=color`)
+  await open(color, `/parity/${component(file)}/email/color`)
   return color
 }
 

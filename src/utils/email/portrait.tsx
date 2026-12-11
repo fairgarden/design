@@ -24,13 +24,21 @@ const portraits: Record<PortraitSize, { size: number; ring: number; initials: Re
 }
 
 /**
+ * A portrait's diameter in px, for the width of the column that holds it:
+ * Outlook on Windows ignores a div's width, so it sizes the ring by its cell.
+ */
+export function portraitWidth(size: PortraitSize): number {
+  return portraits[size].size
+}
+
+/**
  * An Avatar (§10.12) as a portrait in email, for Profile and Quote: the
  * frame and its ring around a photo (the email Image, `round`) or the
  * initials face, `--primary1` with `--primary12` caps in the UI sans at
  * weight 700, a nested white face [D144]. Blocked, a photo keeps its ring
  * and size and shows its alt text. Outlook on Windows draws it square. In
  * print (avatar.module.css) the ring is `--border-size-1`, the frame keeps
- * its diameter, and the photo prints grayscale.
+ * its diameter, and the photo prints grayscale (in color print, in color).
  */
 export function portrait(
   scope: EmailScope,

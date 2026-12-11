@@ -31,6 +31,16 @@ import { Quote, QuoteAttribution, QuoteName, QuotePortrait, QuoteRole, QuoteText
 import { Section } from '@fairgarden/design/email/section'
 import { SectionHeader } from '@fairgarden/design/email/section-header'
 import { Stat, StatBlock } from '@fairgarden/design/email/stat'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFoot,
+  TableHead,
+  TableHeaderCell,
+  TableRow,
+} from '@fairgarden/design/email/table'
 import { Text } from '@fairgarden/design/email/text'
 
 const photo = (id: string, width: number, height: number) =>
@@ -52,8 +62,8 @@ const events = [
 /**
  * The email the size budget is measured on: a monthly newsletter as an
  * organization would send it, with every composed part once (the hero, a
- * lead story and two more, five events, three stats, a testimonial, the
- * appeal and the full footer).
+ * lead story and two more, five events, three stats, a table of spending, a
+ * testimonial, the appeal and the full footer).
  */
 export function Newsletter({ name = 'Maya Ortiz', initials = 'MO' }: { name?: string; initials?: string }) {
   return (
@@ -141,6 +151,37 @@ export function Newsletter({ name = 'Maya Ortiz', initials = 'MO' }: { name?: st
           <Stat label="Trail cleared" value="4" unit="miles" delta="1 mile more than last spring" />
           <Stat label="Volunteers" value="212" unit="people" />
         </StatBlock>
+        <Table strategy="fit" notes="Audited figures follow in the annual report.">
+          <TableCaption label="Spring 2026" note="Amounts in US dollars.">
+            Where your gifts went
+          </TableCaption>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell>Program</TableHeaderCell>
+              <TableHeaderCell numeric>Spent</TableHeaderCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableHeaderCell>Trails</TableHeaderCell>
+              <TableCell numeric>$4,200</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableHeaderCell>Food pantry</TableHeaderCell>
+              <TableCell numeric>$3,100</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableHeaderCell>Classes</TableHeaderCell>
+              <TableCell numeric>$1,800</TableCell>
+            </TableRow>
+          </TableBody>
+          <TableFoot>
+            <TableRow>
+              <TableHeaderCell>Total</TableHeaderCell>
+              <TableCell numeric>$9,100</TableCell>
+            </TableRow>
+          </TableFoot>
+        </Table>
         <Quote kind="band">
           <QuoteText>“The garden kept my kids fed through the winter. Now I volunteer there on Saturdays.”</QuoteText>
           <QuoteAttribution>

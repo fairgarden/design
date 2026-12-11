@@ -187,6 +187,11 @@ export function describeParity(file: string, cases: ParityCases) {
       // Rendered for color print, the email prints each target in its light-mode screen ink and edge.
       const colorPrint = await openColorPrint(email, file)
       await colorPrint.emulateMedia({ media: 'print' })
+      // Photos print in color: no element is grayed, as mono print grays them.
+      const grayed = await colorPrint.evaluate(() =>
+        [...document.querySelectorAll('body *')].filter((element) => getComputedStyle(element).filter.includes('grayscale')).length
+      )
+      expect.soft(grayed, 'in color print: no photo grayed').toBe(0)
       const inColor = []
       for (const { id, email: target } of printedTargets) inColor.push((await read(await locate(colorPrint, id, target, true))).paint)
       await email.emulateMedia({ media: 'screen', colorScheme: 'light' })

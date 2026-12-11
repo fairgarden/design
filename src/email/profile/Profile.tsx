@@ -3,7 +3,7 @@ import { Column, Heading, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Paragraph as EmailText } from '../../utils/email/paragraph'
-import { portrait, type PortraitSize } from '../../utils/email/portrait'
+import { portrait, portraitWidth, type PortraitSize } from '../../utils/email/portrait'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, radiusPx, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
@@ -57,6 +57,11 @@ function flatten(children: React.ReactNode): React.ReactNode[] {
 
 function isPart(child: React.ReactNode, part: React.ElementType): boolean {
   return React.isValidElement(child) && child.type === part
+}
+
+/** The diameter of a ProfilePortrait in a profile of `kind`. */
+function portraitOf(child: React.ReactNode, kind: ProfileKind): number {
+  return portraitWidth((child as React.ReactElement<ProfilePortraitProps>).props.size ?? kindSizes[kind])
 }
 
 /** reset.css: paragraphs avoid a lone last word, headings balance; long words break. */
@@ -159,11 +164,20 @@ export function Profile(props: ProfileProps) {
     // Portrait · "By Name" · date, each centred on the row, --size-px-2 apart.
     return root(
       <Row width={undefined} align={undefined} style={{ width: 'auto' }}>
-        {items.map((child, index) => (
-          <Column key={index} valign="middle" style={{ padding: 0, paddingLeft: index > 0 ? px(bylineGap) : 0, verticalAlign: 'middle' }}>
-            {child}
-          </Column>
-        ))}
+        {items.map((child, index) => {
+          // A portrait's cell is as wide as the portrait (the gap is its padding), for Outlook on Windows.
+          const width = isPart(child, ProfilePortrait) ? portraitOf(child, 'byline') : undefined
+          return (
+            <Column
+              key={index}
+              valign="middle"
+              width={width}
+              style={{ ...(width != null ? { width: px(width) } : null), padding: 0, paddingLeft: index > 0 ? px(bylineGap) : 0, verticalAlign: 'middle' }}
+            >
+              {child}
+            </Column>
+          )
+        })}
       </Row>
     )
   }
@@ -183,6 +197,8 @@ export function Profile(props: ProfileProps) {
     // The portrait at the start, the details beside it after --size-px-5; stacked below 480 px.
     const portraits = items.filter((child) => isPart(child, ProfilePortrait))
     const rest = items.filter((child) => !isPart(child, ProfilePortrait))
+    // The portrait's cell is as wide as the portrait, for Outlook on Windows.
+    const portraitColumn = Math.max(0, ...portraits.map((child) => portraitOf(child, 'bio')))
     const first = scope.styles.add({ light: {}, narrow: { display: 'block', width: 'auto' } })
     const second = scope.styles.add({
       light: {},
@@ -191,7 +207,7 @@ export function Profile(props: ProfileProps) {
     return root(
       <Row>
         {portraits.length > 0 ? (
-          <Column className={first} style={{ padding: 0, verticalAlign: 'top' }}>
+          <Column className={first} width={portraitColumn} style={{ width: px(portraitColumn), padding: 0, verticalAlign: 'top' }}>
             {portraits}
           </Column>
         ) : null}

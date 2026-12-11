@@ -3,7 +3,7 @@ import { Column, Hr, Row, Section } from 'react-email'
 
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Paragraph as EmailText } from '../../utils/email/paragraph'
-import { portrait, type PortraitSize } from '../../utils/email/portrait'
+import { portrait, portraitWidth, type PortraitSize } from '../../utils/email/portrait'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle, type TypeRole } from '../../utils/email/type'
@@ -318,9 +318,12 @@ export function QuoteAttribution(props: QuoteAttributionProps) {
   } else if (portraits.length > 0) {
     // The portrait at the start, the name and role beside it after --size-px-2-5, from its top: on the
     // web the portrait spans three rows, and the space it needs beyond the lines goes to the last.
+    const width = Math.max(...portraits.map((child) => portraitWidth((child as React.ReactElement<QuotePortraitProps>).props.size ?? 'md')))
     layout = (
       <Row>
-        <Column style={{ padding: 0, verticalAlign: 'top' }}>{portraits}</Column>
+        <Column width={width} style={{ width: px(width), padding: 0, verticalAlign: 'top' }}>
+          {portraits}
+        </Column>
         <Column width="100%" style={{ width: '100%', padding: 0, paddingLeft: px(sizePx['2-5']), verticalAlign: 'top' }}>
           {lines}
         </Column>

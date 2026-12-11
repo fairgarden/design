@@ -243,14 +243,18 @@ export class StyleRegistry {
 
   /**
    * The color print values: the mono ones with the light inks, edges and
-   * fills back; those that differ from `light`, and every property `dark`
-   * sets.
+   * fills back, and the photos in color (print's grayscale filter left out);
+   * those that differ from `light`, and every property `dark` sets.
    */
   private printedInColor(part: PartStyle, dark: Style | undefined, mono: Style | undefined): Style | undefined {
     if (!mono) return undefined
     const entries = Object.entries(mono)
-      .map(([key, value]) => [key, colorProperties.has(key) ? (part.light[key as keyof Style] ?? value) : value] as const)
-      .filter(([key, value]) => value !== part.light[key as keyof Style] || (dark && key in dark))
+      .map(([key, value]) => {
+        const light = part.light[key as keyof Style]
+        if (key === 'filter') return [key, light] as const
+        return [key, colorProperties.has(key) ? (light ?? value) : value] as const
+      })
+      .filter(([key, value]) => value != null && (value !== part.light[key as keyof Style] || (dark && key in dark)))
     return entries.length > 0 ? (Object.fromEntries(entries) as Style) : undefined
   }
 

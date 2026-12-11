@@ -27,7 +27,7 @@ test('no <style> in a composed newsletter is longer than Gmail keeps', async ({ 
 test('the head declares the extended Latin faces only for text that needs them', async ({ request }) => {
   const faces = async (path: string) => (await (await request.get(path)).text()).match(/@font-face\{[^}]*-latin-ext-/g)?.length ?? 0
   expect(await faces('/parity/budget')).toBe(0)
-  expect(await faces(`/parity/budget?name=${encodeURIComponent('Zofia Wąsowska')}`)).toBe(9)
+  expect(await faces('/parity/budget/extended')).toBe(9)
 })
 
 /*

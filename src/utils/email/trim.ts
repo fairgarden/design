@@ -9,10 +9,10 @@
  * - it repeats the value the element inherits from an ancestor in the same
  *   table cell (Outlook on Windows doesn't carry text styles into a nested
  *   table, so an ancestor across a table doesn't count). The face is the
- *   exception: Email's head sets every cell in the UI face (`cellFont`), so
- *   text in that face leaves it out at the start of a cell too, where the
- *   ancestors it inherits from through the tables, in a client that drops
- *   the head, are in that face as well;
+ *   exception: Email's head sets every cell and caption in the UI face
+ *   (`cellFont`), so text in that face leaves it out at the start of a cell
+ *   too, where the ancestors it inherits from through the tables, in a
+ *   client that drops the head, are in that face as well;
  * - or it is the property's initial value (tracking 0, weight 400, upright,
  *   no case change) and no ancestor sets the property at all.
  *
@@ -23,6 +23,9 @@
  * their own link color, and for a size or leading relative to the element's
  * own font size. Text alignment always stays: React Email's tables are
  * `align="center"`, which some clients pass on to the text.
+ *
+ * A table cell or caption leaves out its own face the same way, where it
+ * repeats the head's.
  *
  * The webfont's own variation settings (Fraunces' SOFT and WONK axes) go to
  * the head as one shared class: only a client that reads the head loads the
@@ -96,6 +99,9 @@ const trimmable = new Set([
   'blockquote', 'aside', 'small', 'strong', 'b', 'em', 'i', 'cite', 'abbr', 'address', 'dl', 'dt', 'dd',
 ])
 
+/** The table parts the head sets in its face (`cellFont`): of their own declarations, only a face that repeats it may go. */
+const cells = new Set(['td', 'th', 'caption'])
+
 /** The parts of a table: an ancestor's text styles don't reach past them in Outlook on Windows. */
 const tableParts = new Set(['table', 'thead', 'tbody', 'tfoot', 'tr'])
 
@@ -121,7 +127,7 @@ interface Context {
   link: boolean
   /** The face the element inherits through the tables, where no head rule sets each cell's (none where not known). */
   font?: string
-  /** The face the head sets every table cell in. */
+  /** The face the head sets every table cell and caption in. */
   cellFont?: string
 }
 
@@ -137,7 +143,7 @@ interface Box {
 
 /** The context inside `box`. */
 function enter(context: Context, box: Box): Context {
-  // A table's cells start afresh, in the head's face.
+  // A table's cells and caption start afresh, in the head's face.
   const cell = new Map<string, Inherited>(
     box.table ? (context.cellFont != null ? [['fontFamily', { value: context.cellFont, ruled: false }]] : []) : context.cell
   )
@@ -179,6 +185,13 @@ function trimmed(style: Style, context: Context, defaults: ReadonlySet<string>):
   return Object.fromEntries(Object.entries(style).filter(([property, raw]) => !droppable(property, raw, context, defaults)))
 }
 
+/** A cell's `style` without its face where the face repeats the one the head gives the cell. */
+function trimmedFace(style: Style, context: Context): Style {
+  return Object.fromEntries(
+    Object.entries(style).filter(([property, raw]) => property !== 'fontFamily' || !droppable(property, raw, context, new Set()))
+  )
+}
+
 /** `style` without its head-only declarations, and the class that carries them. */
 function moveHeadOnly(props: AnyProps, styles: StyleRegistry): { style?: Style; className?: string } {
   const style = props.style
@@ -218,7 +231,7 @@ function trimElement(child: React.ReactNode, context: Context, styles: StyleRegi
     return clone(own, cell)
   }
   if (type === Row) return clone(own, enter(context, { style: own, ruled, table: true }))
-  if (type === Column) return clone(own, enter(context, { style: own, ruled }))
+  if (type === Column) return clone(own && trimmedFace(own, context), enter(context, { style: own, ruled }))
   if (type === Button) {
     // The link, then the span React Email puts the label in (line height 120%).
     const link = enter(context, { style: { lineHeight: '100%', ...own }, ruled, link: true })
@@ -246,7 +259,7 @@ function trimElement(child: React.ReactNode, context: Context, styles: StyleRegi
   if (tag === 'svg') return own === props.style ? child : clone(own, context)
 
   const defaults = new Set([...(elementDefaults[tag] ?? []), ...ownDefaults])
-  const style = own && trimmable.has(tag) ? trimmed(own, context, defaults) : own
+  const style = own && trimmable.has(tag) ? trimmed(own, context, defaults) : own && cells.has(tag) ? trimmedFace(own, context) : own
   const inside = enter(context, {
     style: { ...shown, ...own },
     ruled,
@@ -266,7 +279,7 @@ function trimNode(node: React.ReactNode, context: Context, styles: StyleRegistry
  * `node`, an expanded email, without the inline declarations its elements
  * compute the same without, and with the webfont's settings in the head.
  * `styles` is the registry the email's rules are in; `cellFont` the face the
- * head sets every table cell in (`td,th{font-family:…}`).
+ * head sets every table cell and caption in (`td,th,caption{font-family:…}`).
  */
 export function trimStyles(node: React.ReactNode, styles: StyleRegistry, cellFont?: string): React.ReactNode {
   return trimNode(node, { cell: new Map(), above: new Set(), link: false, cellFont }, styles)
