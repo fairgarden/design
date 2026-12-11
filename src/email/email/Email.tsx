@@ -7,6 +7,7 @@ import { expandEmail } from '../../utils/email/expand'
 import { DEFAULT_FONT_ORIGIN, fontFaceCss, fontSubsets } from '../../utils/email/fonts'
 import { groundEmailScope, resolve, rootEmailScope, type Appearance, type PrintMode, type Read } from '../../utils/email/scope'
 import { chunk } from '../../utils/email/styles'
+import { trimStyles } from '../../utils/email/trim'
 import { EMAIL_WIDTH } from '../../utils/email/tokens'
 
 export type { Appearance, PrintMode }
@@ -158,6 +159,18 @@ export function Email(props: EmailProps) {
   })
   const rootType = { fontFamily: light('--fgd-font-ui'), fontSize: '16px', lineHeight: '24px' }
   const ground_ = scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(printed) })
+  /*
+    The body paints the ground past the content; the Section paints it again under the content, for the clients
+    that drop the body's own background, and carries the root's ink and type (React Email's Body would put them on
+    a cell no dark rule reaches). The inline values its elements inherit anyway are dropped (utils/email/trim.ts),
+    which may add head rules, so the sheets are written after.
+  */
+  const content = trimStyles(
+    <Section className={ground_} style={{ width: '100%', ...paint(light), ...rootType }}>
+      {body}
+    </Section>,
+    scope.styles
+  )
   const sheets = scope.styles.css()
   const colorScheme = appearance === 'auto' ? 'light dark' : 'light'
 
@@ -190,7 +203,6 @@ export function Email(props: EmailProps) {
         ))}
         {head}
       </Head>
-      {/* The body paints the ground past the content; the Section paints it again under the content, for the clients that drop the body's own background, and carries the root's ink and type (React Email's Body would put them on a cell no dark rule reaches). */}
       <body className={ground_} style={{ margin: 0, padding: 0, backgroundColor: paint(light).backgroundColor }}>
         {/*
           The preheader, first in the body: an inbox's preview line. Its words stay in the plain-text
@@ -205,9 +217,7 @@ export function Email(props: EmailProps) {
             </div>
           </div>
         ) : null}
-        <Section className={ground_} style={{ width: '100%', ...paint(light), ...rootType }}>
-          {body}
-        </Section>
+        {content}
       </body>
     </Html>
   )

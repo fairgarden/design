@@ -21,7 +21,9 @@
  * doesn't understand (Gmail and the attribute selectors) keeps the others,
  * each in chunks under Gmail's limit on one <style> (`chunk`), a media
  * query written once around the rules in it. Only the values that differ
- * from the inline ones are written.
+ * from the inline ones are written. Email then drops the inline values an
+ * element inherits anyway (trim.ts), and reads `ruled` to keep those a head
+ * rule changes.
  */
 import type * as React from 'react'
 
@@ -172,6 +174,30 @@ function hash(text: string): string {
   return (value >>> 0).toString(36)
 }
 
+/** `rule` as one rule per declaration, under the same selectors and media. */
+function split(rule: Rule): Rule[] {
+  const open = rule.css.indexOf('{')
+  const selectors = rule.css.slice(0, open)
+  return rule.css
+    .slice(open + 1, -1)
+    .split(';')
+    .filter(Boolean)
+    .map((declaration) => ({ media: rule.media, css: `${selectors}{${declaration}}` }))
+}
+
+const length = (rules: readonly Rule[]) => rules.reduce((sum, rule) => sum + rule.css.length, 0)
+
+/**
+ * `rules` merged (`merge`) whole, or one rule per declaration where that is
+ * shorter: in the print sheet many classes share a declaration (the black
+ * ink, the print sizes) but few share all of them.
+ */
+function compact(rules: readonly Rule[]): Rule[] {
+  const whole = merge(rules)
+  const declarations = merge(rules.flatMap(split))
+  return length(declarations) < length(whole) ? declarations : whole
+}
+
 /** The rules of the elements in one email, by sheet, each class written once. */
 export class StyleRegistry {
   private readonly sheets: Record<keyof StyleSheets, Map<string, Rule[]>> = {
@@ -179,6 +205,23 @@ export class StyleRegistry {
     dark: new Map(),
     outlook: new Map(),
     print: new Map(),
+  }
+
+  /** The properties each class's rules set, in any sheet (`ruled`). */
+  private readonly properties = new Map<string, Set<string>>()
+
+  private record(name: string, ...styles: (Style | undefined)[]) {
+    const set = this.properties.get(name) ?? new Set<string>()
+    for (const style of styles) for (const [property, value] of Object.entries(style ?? {})) if (value != null && value !== '') set.add(property)
+    this.properties.set(name, set)
+  }
+
+  /** The properties the head's rules set on an element with `className`, under any condition. */
+  ruled(className: unknown): Set<string> {
+    const set = new Set<string>()
+    if (typeof className !== 'string') return set
+    for (const name of className.split(/\s+/)) for (const property of this.properties.get(name) ?? []) set.add(property)
+    return set
   }
 
   /** `print`: the print mode whose rules the email carries. */
@@ -222,7 +265,8 @@ export class StyleRegistry {
     const ogsc = declarations(pick(dark, textColor))
     const ogsb = declarations(pick(dark, fillColor))
     const mono = this.printed(part, dark)
-    const printRule = declarations(this.print === 'color' ? this.printedInColor(part, dark, mono) : mono)
+    const print = this.print === 'color' ? this.printedInColor(part, dark, mono) : mono
+    const printRule = declarations(print)
     if (!hover && !narrow && !darkRule && !darkHoverRule && !printRule) return undefined
 
     const name = `fg${hash([hover, narrow, darkRule, darkHoverRule, printRule].join('|'))}`
@@ -237,6 +281,21 @@ export class StyleRegistry {
     if (darkSheet.length > 0) this.sheets.dark.set(name, darkSheet)
     if (outlook.length > 0) this.sheets.outlook.set(name, outlook)
     if (printRule) this.sheets.print.set(name, [{ media: 'print', css: `.${name}{${printRule}}` }])
+    this.record(name, part.hover, part.narrow, dark, darkHover, print)
+    return name
+  }
+
+  /**
+   * Adds a rule for declarations only a client that reads the head acts on
+   * (the webfont's own variation settings: a client that loads the webfont
+   * loads it from the head); returns its class name. Written once for every
+   * element that shares them, in place of each element's inline copy.
+   */
+  addHeadOnly(style: Style): string {
+    const rule = declarations(style)
+    const name = `fg${hash(['head', rule].join('|'))}`
+    this.sheets.base.set(name, [{ media: null, css: `.${name}{${rule}}` }])
+    this.record(name, style)
     return name
   }
 
@@ -251,16 +310,21 @@ export class StyleRegistry {
     const name = `fg${hash(['within', parent, rule, darkRule].join('|'))}`
     this.sheets.base.set(name, [{ media: null, css: `.${parent}:hover .${name}{${rule}}` }])
     if (darkRule) this.sheets.dark.set(name, [{ media: 'dark', css: `.${parent}:hover .${name}{${darkRule}}` }])
+    this.record(name, hover, darkHover)
     return name
   }
 
-  /** Adds a rule written out (as for an element's descendants) under `media`, keyed by `key`. */
+  /**
+   * Adds a rule written out (as for an element's descendants) under `media`,
+   * keyed by `key`. It mustn't set a property that inherits (a color, the
+   * type): `ruled` doesn't see it, so trim.ts wouldn't know it changes.
+   */
   addRaw(sheet: keyof StyleSheets, key: string, css: string, media: Media | null = null) {
     this.sheets[sheet].set(key, [{ media, css }])
   }
 
   css(): StyleSheets {
-    const rules = (sheet: keyof StyleSheets) => merge([...this.sheets[sheet].values()].flat())
+    const rules = (sheet: keyof StyleSheets) => compact([...this.sheets[sheet].values()].flat())
     // The hover rules, then the narrow ones: the hover's `:hover` outranks a plain class whatever the order.
     const base = rules('base')
     return {
