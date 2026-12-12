@@ -105,20 +105,35 @@ const TableContext = React.createContext<TableContextValue>({ columnLabels: [] }
 const SectionContext = React.createContext<Section>('body')
 const ColumnContext = React.createContext<number>(-1)
 
+type TableStrategyProps =
+  | {
+      /**
+       * The responsive strategy (§8.2), one per table. `stack` (default, for
+       * records): below 768 px of the table's width each row becomes a block,
+       * its row header over a leader list of header → value. `fit`: ≤ 4 short
+       * columns, a table at every width. `scroll`: comparison matrices; the
+       * first column stays pinned while the rest scrolls. `prioritize`: cells
+       * marked `optional` hide behind a toggle (`showAllLabel`); they always
+       * print.
+       */
+      strategy?: Exclude<TableVariants['strategy'], 'prioritize'>
+      showAllLabel?: React.ReactNode
+      showFewerLabel?: React.ReactNode
+    }
+  | {
+      strategy: 'prioritize'
+      /** The toggle's label while optional columns are hidden: "Show All 8 Columns". */
+      showAllLabel: React.ReactNode
+      /** The toggle's label while they show: "Show Fewer Columns". */
+      showFewerLabel: React.ReactNode
+    }
+
 /** Props for Table: `table` props, the strategy, density and color axes, and the chrome around the table. */
-export type TableProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
+export type TableProps = TableOwnProps & TableStrategyProps
+
+type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
   /** Class for the root wrapper (the container that holds the cue, the Scroll Area and the notes). */
   className?: string
-  /**
-   * The responsive strategy (§8.2), one per table. `stack` (default, for
-   * records): below 768 px of the table's width each row becomes a block,
-   * its row header over a leader list of header → value. `fit`: ≤ 4 short
-   * columns, a table at every width. `scroll`: comparison matrices; the
-   * first column stays pinned while the rest scrolls. `prioritize`: cells
-   * marked `optional` hide behind a "Show All n Columns" toggle; they always
-   * print.
-   */
-  strategy?: TableVariants['strategy']
   /** The full matrix grid (`--border-size-1` `--role-rule`), for matrices only: marks in cells, centered headers. */
   grid?: boolean
   /**
@@ -149,10 +164,6 @@ export type TableProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'>
    * way, so the table never moves when the cue shows or hides.
    */
   scrollCue?: React.ReactNode
-  /** `prioritize` only: the toggle label while optional columns are hidden. Default "Show All n Columns". */
-  showAllLabel?: string
-  /** `prioritize` only: the toggle label while they show. Default "Show Fewer Columns". */
-  showFewerLabel?: string
   /**
    * Notes below the table, kept in its own notes block: "Source:" and
    * "Note:" lines in `type-small` and lettered cell notes (§8.12). Define
@@ -224,9 +235,7 @@ export function Table(props: TableProps) {
             aria-controls={tableId}
             onClick={() => setExpanded((value) => !value)}
           >
-            {expanded
-              ? (showFewerLabel ?? 'Show Fewer Columns')
-              : (showAllLabel ?? `Show All ${columnLabels.length} Columns`)}
+            {expanded ? showFewerLabel : showAllLabel}
           </Button>
         </div>
       ) : null}
@@ -369,7 +378,7 @@ export function TableRow(props: TableRowProps) {
 interface CellCommonProps {
   /** Right-aligned lining tabular figures that never wrap; use fixed decimals per column. */
   numeric?: boolean
-  /** `prioritize` tables: hidden until "Show All n Columns"; always printed. */
+  /** `prioritize` tables: hidden until the toggle shows it; always printed. */
   optional?: boolean
 }
 
@@ -385,17 +394,12 @@ export type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
     /** Called when the sort button is pressed; the caller updates `sort` and the rows. */
     onSort?: (event: React.MouseEvent<HTMLButtonElement>) => void
     /**
-     * The sort state as words, appended to the button's accessible name.
-     * Default ", sorted ascending", ", sorted descending" or ", not sorted".
+     * The sort state as words, added to the button's accessible name:
+     * "Sorted ascending". Default: none, since `aria-sort` has assistive
+     * technology say it in the reader's language.
      */
-    sortStateLabel?: string
+    sortStateLabel?: React.ReactNode
   }
-
-const sortStateWords: Record<TableSort, string> = {
-  ascending: ', sorted ascending',
-  descending: ', sorted descending',
-  none: ', not sorted',
-}
 
 /**
  * A header cell. In the head it is a column header (`type-label` caps,
@@ -438,7 +442,9 @@ export function TableHeaderCell(props: TableHeaderCellProps) {
           <path d={sortState === 'descending' ? 'M4 7 .5 1h7z' : 'M4 1 7.5 7h-7z'} />
         )}
       </svg>
-      <span className={styles.sortState}>{sortStateLabel ?? sortStateWords[sortState]}</span>
+      {sortStateLabel == null ? null : (
+        <span className={styles.sortState}> {sortStateLabel}</span>
+      )}
     </BaseButton>
   ) : (
     children

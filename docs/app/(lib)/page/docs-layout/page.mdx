@@ -11,20 +11,22 @@ Compose it from the system's own parts: a `NavigationBar` with `wide` as the `he
 ```tsx
 function Contents() {
   const activeId = useActiveHeading(headings.map((heading) => heading.id))
-  return <TableOfContents items={headings} activeId={activeId} />
+  return <TableOfContents label="On this page" items={headings} activeId={activeId} />
 }
 
 <DocsLayout
+  skipLabel="Skip to main content"
   header={
     <NavigationBar
       wide
+      skipLabel="Skip to main content"
       logo={<Wordmark />}
       logoLabel="Garden Handbook home"
       search={<Search kind="trigger" label="Search the handbook" />}
-      drawer={<DocsLayoutDrawer />}
+      drawer={<DocsLayoutDrawer label="Menu" closeLabel="Close" />}
     />
   }
-  sidebar={<SidebarNav items={handbook} currentPath={pathname} />}
+  sidebar={<SidebarNav label="Handbook" items={handbook} currentPath={pathname} />}
   toc={<Contents />}
 >
   {page}

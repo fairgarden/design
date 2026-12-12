@@ -20,7 +20,7 @@ import { DemoPricingPrices } from './demos/prices'
 
 <DemoPricingPrices.Title />
 
-`kind` is required. `inline` sits in running text (pass `render={<span />}`) with the figure bold. `sale` strikes the original price in the muted ink, with a hidden "Was" for assistive technology, then the current price (`label="Now"`) and the saving as a word. `menu` sets a mono figure, with optional superscript cents, for a leader row. Author the spaces between parts in your locale's order; `PricingPeriod` adds the thin space itself.
+`kind` is required. `inline` sits in running text (pass `render={<span />}`) with the figure bold. `sale` strikes the original price in the muted ink, with a hidden `label` ("Was") for assistive technology, then the current price (`label="Now"`) and the saving as a word. `menu` sets a mono figure, with optional superscript cents, for a leader row. Author the spaces between parts in your locale's order; `PricingPeriod` adds the thin space itself.
 
 <DemoPricingPrices />
 
@@ -32,7 +32,7 @@ import { DemoPricingTiers } from './demos/tiers'
 
 <DemoPricingTiers.Title />
 
-`tiers` holds a `PricingTierList` of two to four `PricingTier`s, each a faced card that opens a light face on every ground. `recommended` draws a 3 px frame and a "Recommended" badge across the top edge; author that tier first, because tiers stack below 1024 px of container and visual order follows source order. From 1024 px they sit side by side. When the plans feed a form, wrap the list in a `RadioGroup` and put each `Radio` in its `PricingChoice`: a checked Radio steps the edge to 3 px, and a disabled one gives a dotted edge and muted text (say "Unavailable" too). `matrix` is a table with row rules and a double-hair total rule; each `PricingCell` repeats its column name when rows become blocks below 360 px of container. Close either with `PricingAsOf`.
+`tiers` holds a `PricingTierList` of two to four `PricingTier`s, each a faced card that opens a light face on every ground. `recommended` draws a 3 px frame and its `badge` ("Recommended") across the top edge; author that tier first, because tiers stack below 1024 px of container and visual order follows source order. From 1024 px they sit side by side. When the plans feed a form, wrap the list in a `RadioGroup` and put each `Radio` in its `PricingChoice`: a checked Radio steps the edge to 3 px, and a disabled one gives a dotted edge and muted text (say "Unavailable" too). `matrix` is a table with row rules and a double-hair total rule; each `PricingCell` repeats its column name when rows become blocks below 360 px of container. Close either with `PricingAsOf`.
 
 <DemoPricingTiers />
 

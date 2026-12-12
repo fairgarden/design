@@ -27,6 +27,8 @@ export function ChartHighlight() {
         highlight="y2026"
         valueLabel="Harvest (kg)"
         caption="2026 against the two years before it: one series solid, the rest outlined."
+        tableLabel="Show Data Table"
+        tableOpenLabel="Hide Data Table"
       />
       <Chart
         data={harvest}
@@ -36,6 +38,8 @@ export function ChartHighlight() {
         oneInk
         valueLabel="Harvest (kg)"
         caption="The same data in one ink, as on a deep or saturated ground: patterns carry the series."
+        tableLabel="Show Data Table"
+        tableOpenLabel="Hide Data Table"
       />
     </div>
   )

@@ -47,7 +47,7 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <DemoTableMatrix.Title />
 
-`grid` draws the full matrix grid in the rule color, for matrices only: marks in cells, centered headers and a legend in the notes. `strategy="scroll"` pins the first column; once columns scroll under it, it takes the 2 px overflow edge, and `scrollCue` shows only while the table overflows. `strategy="prioritize"` hides cells marked `optional` behind a "Show All n Columns" button; they always print. `density="compact"` tightens the padding and uses stronger row rules. Without the prop, a table follows the density of the Ground around it, so `density="compact"` on a Ground compacts every table inside.
+`grid` draws the full matrix grid in the rule color, for matrices only: marks in cells, centered headers and a legend in the notes. `strategy="scroll"` pins the first column; once columns scroll under it, it takes the 2 px overflow edge, and `scrollCue` shows only while the table overflows. `strategy="prioritize"` hides cells marked `optional` behind a button named by `showAllLabel` and `showFewerLabel`; they always print. `density="compact"` tightens the padding and uses stronger row rules. Without the prop, a table follows the density of the Ground around it, so `density="compact"` on a Ground compacts every table inside.
 
 <DemoTableMatrix />
 

@@ -30,7 +30,7 @@ async function openDemo(page: Page) {
 
 // The box is the input's nearest ancestor holding its chevron, so it spans the chips and buttons.
 const boxOf = (input: Locator) =>
-  input.locator('xpath=ancestor::*[.//button[@aria-label="Show options"]][1]')
+  input.locator('xpath=ancestor::*[.//button[contains(., "Show options")]][1]')
 
 test('states shows single, multiple, grouped, creatable, invalid and disabled boxes', async ({
   page,
@@ -136,7 +136,7 @@ test('states removes chips with Backspace and by pointer', async ({ page }) => {
   await expect(birdsBox.getByRole('button', { name: 'Remove Great Egret' })).toHaveCount(0)
 
   // Pointer: the chevron opens the list; choosing adds a chip.
-  await birdsBox.locator('button[aria-label="Show options"]').click()
+  await birdsBox.locator('button:has-text("Show options")').click()
   const listbox = page.getByRole('listbox')
   await expect(listbox).toBeVisible()
   await expect(listbox.getByRole('option')).toHaveCount(16)
@@ -168,7 +168,7 @@ test('states groups habitats and clears the choice', async ({ page }) => {
 
   const habitat = demo.getByRole('combobox', { name: 'Habitat', exact: true })
   const box = boxOf(habitat)
-  await box.locator('button[aria-label="Show options"]').click()
+  await box.locator('button:has-text("Show options")').click()
 
   const listbox = page.getByRole('listbox')
   await expect(listbox).toBeVisible()

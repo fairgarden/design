@@ -69,10 +69,13 @@ async function read(element: Locator) {
   return element.evaluate((node) => {
     const style = getComputedStyle(node)
     const rect = node.getBoundingClientRect()
-    // The first text shown: a part hidden in this medium (a print-only URL, a stacked table's records in print) is skipped.
+    // The first text shown: a part hidden in this medium (a print-only URL, a stacked table's records in print) is
+    // skipped, and so is a word for assistive technology only, clipped to nothing.
+    const shown = (element: Element | null) =>
+      element != null && element.checkVisibility() && getComputedStyle(element).clipPath !== 'inset(50%)'
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
       acceptNode: (text) =>
-        text.textContent?.trim() && text.parentElement?.checkVisibility() !== false ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+        text.textContent?.trim() && shown(text.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
     })
     const first = walker.nextNode()
     const textStyle = getComputedStyle(first?.parentElement ?? node)

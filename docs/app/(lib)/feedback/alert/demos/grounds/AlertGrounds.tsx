@@ -10,7 +10,7 @@ export function AlertGrounds() {
     <div className={styles.row}>
       {presets.map((preset) => (
         <PresetGround key={preset} preset={preset} className={styles.face}>
-          <Alert status="warning" title="High water.">
+          <Alert status="warning" title="High water." statusLabel="Warning">
             Fords may flood on {preset}.
           </Alert>
         </PresetGround>

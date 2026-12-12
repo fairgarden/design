@@ -43,7 +43,7 @@ test('statuses shows each status with its glyph name, role and scale', async ({ 
   ]
 
   for (const { alert, glyph, scale, title, message } of expected) {
-    await expect(alert.getByRole('img', { name: glyph, exact: true })).toBeVisible()
+    await expect(alert.getByText(glyph, { exact: true })).toBeVisible()
     await expect(alert.locator('strong')).toHaveText(title)
     await expect(alert).toContainText(message)
     await expect(alert).toHaveClass(scale)

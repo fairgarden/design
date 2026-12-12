@@ -7,13 +7,14 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function AlertAction() {
   return (
-    <Email preview="Your monthly gift didn't go through">
+    <Email preview="Your monthly gift didn't go through" lang="en">
       <Section gap={5}>
         <Text type="h2">Your monthly gift</Text>
         <Alert
           status="danger"
           title="Payment declined."
           action={<Button href="https://example.org/account/payment">Update Card</Button>}
+          statusLabel="Error"
         >
           Your $25 gift for June didn&apos;t go through. Update your card by June 30 to keep your gift going.
         </Alert>

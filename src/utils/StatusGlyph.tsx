@@ -22,14 +22,6 @@ export const statusScales = {
   danger: 'red',
 } as const satisfies Record<Status, RadixScale>
 
-/** The glyph's accessible name: the status in words, so it is never shape or color alone. */
-export const statusLabels: Record<Status, string> = {
-  info: 'Information',
-  success: 'Success',
-  warning: 'Warning',
-  danger: 'Error',
-}
-
 const glyphs: Record<Status, React.ReactNode> = {
   info: (
     <>
@@ -64,8 +56,9 @@ export type StatusGlyphProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   status: Status
   /**
    * Accessible name, normally the status word. Omit it, or pass `null`, when
-   * an adjacent word already names the status: the glyph is then hidden from
-   * assistive technology.
+   * adjacent words already name the status: the glyph is then hidden from
+   * assistive technology. A component that takes the word as a node sets it
+   * beside the glyph instead, visually hidden.
    */
   label?: string | null
 }

@@ -16,7 +16,6 @@ declare const styles: {
   readonly "text": string;
   readonly "title": string;
   readonly "visitedMark": string;
-  readonly "visuallyHidden": string;
 };
 export = styles;
 

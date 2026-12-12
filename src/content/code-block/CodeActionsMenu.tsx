@@ -20,7 +20,9 @@ import { MenuMorphTrigger } from '../../overlays/menu/morph'
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../../overlays/tooltip'
 import { Icon, type IconName } from '../../foundations/icon'
 import { FileTabsControl } from '../../navigation/file-tabs'
-import { actionLabels, openableUrl } from './CodeBlockFrame'
+import { say, VisuallyHidden } from '../../utils/words'
+import { openableUrl } from './CodeBlockFrame'
+import { useCodeBlockWords } from './CodeBlockWords'
 import styles from './code-block.module.css'
 
 /*
@@ -74,7 +76,8 @@ export type CodeActionsMenuProps = {
   }
 }
 
-const TRANSFORM_LABELS = { off: 'TS', on: 'JS', menu: 'Transpile to JavaScript' } as const
+/** The languages' own names, the same in every language. */
+const TRANSFORM_LABELS = { off: 'TS', on: 'JS' } as const
 
 /** One icon-only action: a small quiet (`text`) Button named by its Tooltip; File Tabs draws its edge on hover and focus. */
 function IconAction({
@@ -84,7 +87,7 @@ function IconAction({
   href,
 }: {
   icon: IconName
-  label: string
+  label: React.ReactNode
   onClick?: (event: React.MouseEvent<Element>) => void
   href?: string
 }) {
@@ -134,9 +137,10 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
 
   // A `file://` URL means the build-time rewrite was skipped; it wouldn't open from the browser.
   const sourceUrl = openableUrl(fileUrl)
-  const { copy: copyLabel, link: linkLabel, source: sourceLabel } = actionLabels(fileName)
-  const markdownLabel = 'Copy all files as Markdown'
-  const resetLabel = 'Reset edits'
+  const words = useCodeBlockWords()
+  const copyLabel = say(words.copy, fileName)
+  const linkLabel = say(words.copyLink, fileName)
+  const sourceLabel = say(words.viewSource, fileName)
 
   if (inline) {
     // End-aligned, and late controls first: Reset (a code controller's) and
@@ -146,13 +150,13 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
     // places.
     return (
       <TooltipProvider>
-        {onReset ? <IconAction icon="restart_alt" label={resetLabel} onClick={onReset} /> : null}
+        {onReset ? <IconAction icon="restart_alt" label={words.reset} onClick={onReset} /> : null}
         {jsTransform ? (
           <span ref={switchRef} className={styles.transformSwitch}>
             <ToggleGroup
               variant="segmented"
               className={styles.transformGroup}
-              aria-label={TRANSFORM_LABELS.menu}
+              aria-label={words.transform}
               value={[jsTransform.enabled ? 'on' : 'off']}
               onValueChange={(value) => {
                 // Pressing the pressed cell would empty a single group; keep one side on.
@@ -173,7 +177,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
         {variants ? (
           <span ref={selectRef} className={styles.variantSelect}>
             <Select
-              aria-label="Variant"
+              aria-label={words.variant}
               className={styles.variantControl}
               items={variants.items}
               value={variants.selected ?? null}
@@ -187,7 +191,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
         {onCopyLink ? <IconAction icon="link" label={linkLabel} onClick={onCopyLink} /> : null}
         {sourceUrl ? <IconAction icon="open_in_new" label={sourceLabel} href={sourceUrl} /> : null}
         {onCopyMarkdown ? (
-          <IconAction icon="content_copy" label={markdownLabel} onClick={onCopyMarkdown} />
+          <IconAction icon="content_copy" label={words.copyMarkdown} onClick={onCopyMarkdown} />
         ) : null}
       </TooltipProvider>
     )
@@ -212,8 +216,9 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
       <Tooltip>
         <TooltipTrigger
           render={
-            <FileTabsControl aria-label={copyLabel} onClick={onCopy}>
+            <FileTabsControl onClick={onCopy}>
               <Icon name="content_copy" size="inline" weight="interactive" />
+              <VisuallyHidden>{copyLabel}</VisuallyHidden>
             </FileTabsControl>
           }
         />
@@ -222,18 +227,18 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
     )
   }
 
-  const moreLabel = 'More actions'
   return (
     <Menu>
       <Tooltip>
         <TooltipTrigger
           render={
-            <MenuMorphTrigger ref={triggerRef} aria-label={moreLabel} render={<FileTabsControl />}>
+            <MenuMorphTrigger ref={triggerRef} render={<FileTabsControl />}>
               <Icon name="more_vert" size="tag" weight="interactive" />
+              <VisuallyHidden>{words.more}</VisuallyHidden>
             </MenuMorphTrigger>
           }
         />
-        <TooltipPopup>{moreLabel}</TooltipPopup>
+        <TooltipPopup>{words.more}</TooltipPopup>
       </Tooltip>
       <MenuPopup align="end">
         {onCopy ? (
@@ -257,7 +262,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
         ) : null}
         {onCopyMarkdown ? (
           <MenuItem icon="content_copy" onClick={onCopyMarkdown}>
-            {markdownLabel}
+            {words.copyMarkdown}
           </MenuItem>
         ) : null}
         {jsTransform ? (
@@ -268,7 +273,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
               closeOnClick={false}
               onCheckedChange={(enabled) => jsTransform.onToggle(enabled, triggerRef.current)}
             >
-              {TRANSFORM_LABELS.menu}
+              {words.transform}
             </MenuCheckboxItem>
           </>
         ) : null}
@@ -289,7 +294,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
         ) : null}
         {onReset ? (
           <MenuItem icon="restart_alt" onClick={onReset}>
-            {resetLabel}
+            {words.reset}
           </MenuItem>
         ) : null}
       </MenuPopup>

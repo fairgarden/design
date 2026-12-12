@@ -43,7 +43,12 @@ export function InputStates() {
       </Field>
       <Field>
         <FieldLabel>Password</FieldLabel>
-        <Input type="password" reveal defaultValue="marsh-lantern" />
+        <Input
+          type="password"
+          reveal
+          defaultValue="marsh-lantern"
+          revealLabels={['Show', 'Hide']}
+        />
       </Field>
       <Field>
         <FieldLabel>Newsletter</FieldLabel>

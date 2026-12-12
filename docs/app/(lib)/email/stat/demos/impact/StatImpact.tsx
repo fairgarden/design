@@ -7,16 +7,29 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function StatImpact() {
   return (
-    <Email preview="What your gifts did this winter">
+    <Email preview="What your gifts did this winter" lang="en">
       <Section gap={5}>
         <Text type="h2">Your Winter in Numbers</Text>
         <StatBlock>
           <Stat label="Meals served" value="1,240" qualifier="at three pantries" source="Pantry log, December 2026" />
-          <Stat label="Volunteers" value="86" unit="people" delta="12% since 2025" deltaDirection="up" />
+          <Stat
+            label="Volunteers"
+            value="86"
+            unit="people"
+            delta="12% since 2025"
+            deltaDirection="up"
+            deltaLabel="Up"
+          />
         </StatBlock>
         <StatBlock>
           <Stat label="Coats given" value="312" />
-          <Stat label="Families waiting" value="14" delta="9 fewer than last year" deltaDirection="down" />
+          <Stat
+            label="Families waiting"
+            value="14"
+            delta="9 fewer than last year"
+            deltaDirection="down"
+            deltaLabel="Down"
+          />
           <Stat label="Pantries open" value="3" qualifier="six days a week" />
           <Stat label="Rides to clinics" value="58" />
         </StatBlock>

@@ -24,7 +24,7 @@ export interface SitemapLink {
    * the drawer also match their `currentPath`; the footer reads only this.
    */
   current?: boolean
-  /** An external site: the arrow-open mark and "(external site)". */
+  /** An external site: the arrow-open mark, named by the component's `externalLabel`. */
   external?: boolean
   /**
    * A third tier, for the mega panels only: in an `overview` panel the link

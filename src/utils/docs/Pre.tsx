@@ -51,10 +51,8 @@ export function Pre(props: PreProps) {
   } = props
 
   if (!props['data-precompute']) {
-    return (
-      <div>
-        Expected precompute data. Ensure the transformHtmlCodeBlock rehype plugin is used.
-      </div>
+    throw new Error(
+      '@fairgarden/design: a fenced code block arrived without its precomputed source. Add the docs engine\'s transformHtmlCodeBlock rehype plugin.',
     )
   }
 

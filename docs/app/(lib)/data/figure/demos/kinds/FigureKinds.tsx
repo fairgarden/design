@@ -40,13 +40,15 @@ export function FigureKinds() {
         <FigureMedia>
           <LeafDrawing />
         </FigureMedia>
-        <FigureCaption number={3}>Leaf of the swamp white oak, lobes shallow and rounded.</FigureCaption>
+        <FigureCaption label="Fig. 3">
+          Leaf of the swamp white oak, lobes shallow and rounded.
+        </FigureCaption>
       </Figure>
       <Figure kind="plate">
         <FigureMedia>
           <LeafDrawing />
         </FigureMedia>
-        <FigureCaption number={1} numbering="catalog" detail>
+        <FigureCaption label="Figure 001 (DETAIL)">
           Specimen from the north meadow collection.
         </FigureCaption>
       </Figure>

@@ -100,8 +100,25 @@ function findInlineItem(trigger: HTMLElement, sheet: HTMLElement | null): HTMLEl
   return match ?? items[0] ?? null
 }
 
+type NavDrawerNavProps =
+  | {
+      /**
+       * A complete navigation shown in the Scroll Area in place of the drawer's
+       * own list: the docs layout's `SidebarNav` [D202]. It carries its own
+       * `nav` landmark, so `sections` and `children` go unused, and
+       * focus moves to its current page's link (`aria-current="page"`), else
+       * its first link.
+       */
+      nav?: React.ReactNode
+      /** The name of the drawer's own `nav`, shown when you pass none: "Main". */
+      navLabel: string
+    }
+  | { nav: Exclude<React.ReactNode, boolean | null | undefined>; navLabel?: string }
+
 /** Props for NavDrawer. */
-export type NavDrawerProps = {
+export type NavDrawerProps = NavDrawerOwnProps & NavDrawerNavProps
+
+type NavDrawerOwnProps = {
   /**
    * The top-level rows from the shared navigation data (utils/navigation),
    * the object that also feeds `NavigationMenuSections` and `Footer`'s
@@ -113,14 +130,6 @@ export type NavDrawerProps = {
   /** The top-level rows: `NavDrawerGroup`s and direct `NavDrawerLink`s. */
   children?: React.ReactNode
   /**
-   * A complete navigation shown in the Scroll Area in place of the drawer's
-   * own list: the docs layout's `SidebarNav` [D202]. It carries its own
-   * `nav` landmark, so `sections`, `children` and `navLabel` go unused, and
-   * focus moves to its current page's link (`aria-current="page"`), else
-   * its first link.
-   */
-  nav?: React.ReactNode
-  /**
    * Where focus goes when the drawer closes because the viewport reached
    * the inline threshold. Default: the Navigation Bar item matching the
    * last open group, else the bar's first item. The docs layout passes the
@@ -129,12 +138,10 @@ export type NavDrawerProps = {
   inlineTarget?: () => HTMLElement | null
   /** The fixed footer zone: a `NavDrawerFooter`. */
   footer?: React.ReactNode
-  /** The menu Button's label, authored in title case [D160]. Default "Menu". */
-  label?: string
-  /** The close control's label. Default "Close". */
-  closeLabel?: string
-  /** The drawer `nav`'s name. Default "Main". */
-  navLabel?: string
+  /** The menu Button's label and the sheet's name: "Menu", authored in title case [D160]. */
+  label: string
+  /** The close control's label: "Close". */
+  closeLabel: React.ReactNode
   /** The logo repeated in the drawer's bar. Default: the Navigation Bar's. */
   logo?: React.ReactNode
   /** The logo link. Default: the Navigation Bar's, else "/". */
@@ -172,7 +179,7 @@ export type NavDrawerProps = {
 
 /**
  * The navigation drawer below --fgd-nav-inline-n-above [D183]: the menu
- * Button (the `menu` icon plus "Menu"; × plus "Close" while open) and a
+ * Button (the `menu` icon plus `label`; × plus `closeLabel` while open) and a
  * modal Dialog sheet in the header's own scope, full screen below
  * --md-n-above and a 480 px side sheet with a --border-size-2-25 inner edge
  * from it. The sheet repeats the header's bar with the close control where
@@ -190,9 +197,9 @@ export function NavDrawer(props: NavDrawerProps) {
     nav,
     inlineTarget,
     footer,
-    label = 'Menu',
-    closeLabel = 'Close',
-    navLabel = 'Main',
+    label,
+    closeLabel,
+    navLabel,
     logo: logoProp,
     logoHref: logoHrefProp,
     logoLabel: logoLabelProp,
@@ -308,7 +315,7 @@ export function NavDrawer(props: NavDrawerProps) {
               </BaseDialog.Close>
             </DrawerBar>
             <ScrollArea className={styles.scroll}>
-              {nav != null ? (
+              {nav != null && typeof nav !== 'boolean' ? (
                 <div ref={navHostRef} className={styles.navHost}>
                   {nav}
                 </div>

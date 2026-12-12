@@ -9,6 +9,8 @@ import { Icon, type IconName } from '../../foundations/icon'
 import { Link } from '../../actions/link'
 import type { SitemapLink, SitemapSection } from '../../utils/navigation'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { useLocale } from '../../utils/ClientProvider'
+import { say, type Words } from '../../utils/words'
 import styles from './footer.module.css'
 
 /** The shared navigation data (utils/navigation), re-exported where it first lived. */
@@ -125,11 +127,36 @@ export interface FooterLegalLink {
 export interface FooterBackToTop {
   /** The target, e.g. "#main". Focus moves there. */
   href: string
-  /** Default "Back to top". */
-  label?: string
+  /** The link's words: "Back to top". */
+  label: React.ReactNode
 }
 
 type HeadingLevel = 2 | 3
+
+type FooterSitemapProps =
+  | {
+      /**
+       * The sitemap: the shared navigation data (utils/navigation), one group
+       * per top-level section, headed by its label and linked to its `href`
+       * [D187]. Each group lists the section's `links`; the mega panels' third
+       * tier (a link's own `links`) stays in the panels.
+       */
+      sitemap: readonly SitemapSection[] | undefined
+      /** The sitemap's accessible name: "Site". */
+      sitemapLabel: string
+      /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
+      externalLabel?: React.ReactNode
+    }
+  | { sitemap?: undefined; sitemapLabel?: string; externalLabel?: React.ReactNode }
+
+type FooterLegalProps =
+  | {
+      /** The legal links, beside the ©. */
+      legal: readonly FooterLegalLink[] | undefined
+      /** The legal links' accessible name: "Legal". */
+      legalLabel: string
+    }
+  | { legal?: undefined; legalLabel?: string }
 
 interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 'children'> {
   /**
@@ -142,23 +169,12 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   brand?: React.ReactNode
   /** The action blocks: `FooterBlock`s (icon → heading → body → action). */
   blocks?: React.ReactNode
-  /**
-   * The sitemap: the shared navigation data (utils/navigation), one group
-   * per top-level section, headed by its label and linked to its `href`
-   * [D187]. Each group lists the section's `links`; the mega panels' third
-   * tier (a link's own `links`) stays in the panels.
-   */
-  sitemap?: readonly SitemapSection[]
-  /** The sitemap's accessible name. Default "Site". */
-  sitemapLabel?: string
   /** The postal address: mixed case, unlabeled lines (one per line). */
   address?: React.ReactNode
   /** The contact line, middle-dot separated; links underlined at rest. */
   contact?: readonly FooterContactItem[]
   /** Social links, outline icons or text. */
   social?: readonly FooterSocialLink[]
-  /** The legal links, beside the ©. */
-  legal?: readonly FooterLegalLink[]
   /** The © line, e.g. "© 2026 FairGarden". */
   copyright?: React.ReactNode
   /**
@@ -175,7 +191,12 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   straddle?: React.ReactNode
   /** Heading level of the block and group headings. Default `2`. */
   headingLevel?: HeadingLevel
-  /** The locale of the printed "Printed on" date. Default `en-GB`. */
+  /**
+   * The printed imprint's date line: "Printed on 22 Sept 2026", from a
+   * function given the date. Omitted, the imprint isn't dated.
+   */
+  printedOnText?: Words<[date: string]>
+  /** The locale `printedOnText`'s date is written in. Default: the provider's. */
   locale?: string
   /** Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground [D133]. */
   primary?: FooterVariants['primary']
@@ -183,7 +204,16 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   secondary?: FooterVariants['secondary']
 }
 
-interface FooterGuideProps extends FooterCommonProps {
+type FooterNewsletterUrlProps =
+  | {
+      /** The newsletter's short URL, printed in the imprint after `newsletterUrlLabel`. */
+      newsletterUrl: string | undefined
+      /** What the imprint calls the newsletter before its URL: "Newsletter" in "Newsletter (example.org/newsletter)". */
+      newsletterUrlLabel: React.ReactNode
+    }
+  | { newsletterUrl?: undefined; newsletterUrlLabel?: React.ReactNode }
+
+interface FooterGuideOwnProps extends FooterCommonProps {
   /**
    * `guide` (default): the field-guide footer on the night band: action
    * blocks → sitemap → contact → legal → colophon. `ruled`: a page ground
@@ -199,25 +229,28 @@ interface FooterGuideProps extends FooterCommonProps {
   newsletterColumn?: boolean
   /** The inline Newsletter for the newsletter column. */
   newsletter?: React.ReactNode
-  /** The newsletter's short URL, printed in the imprint: "Newsletter (example.org/newsletter)". */
-  newsletterUrl?: string
   /** A large wordmark in the tint, cropped by the band's bottom edge. Default `false`. */
   signoff?: boolean
   /** The sign-off wordmark's text (decorative; the brand is named elsewhere). */
   wordmark?: string
 }
 
+type FooterGuideProps = FooterGuideOwnProps & FooterNewsletterUrlProps
+
 interface FooterPageGroundProps extends FooterCommonProps {
   kind: 'ruled' | 'minimal'
   newsletterColumn?: never
   newsletter?: never
   newsletterUrl?: never
+  newsletterUrlLabel?: never
   signoff?: never
   wordmark?: never
 }
 
 /** Props for Footer: `footer` props, the kind and its options, the parts' content and the color axes. */
-export type FooterProps = FooterGuideProps | FooterPageGroundProps
+export type FooterProps = (FooterGuideProps | FooterPageGroundProps) &
+  FooterSitemapProps &
+  FooterLegalProps
 
 const ACCORDION_THRESHOLD = 24
 
@@ -227,12 +260,21 @@ const headingTags = { 2: 'h2', 3: 'h3' } as const
  * A sitemap link: the §9.3 list link (`kind="nav"` with `list`), whose hover
  * is color only [D181]; Link draws the external mark.
  */
-function SitemapAnchor({ link, className }: { link: SitemapLink; className: string }) {
+function SitemapAnchor({
+  link,
+  externalLabel,
+  className,
+}: {
+  link: SitemapLink
+  externalLabel: React.ReactNode
+  className: string
+}) {
   return (
     <Link
       kind="nav"
       list
       external={link.external}
+      externalLabel={externalLabel}
       href={link.href}
       className={className}
       aria-current={link.current ? 'page' : undefined}
@@ -242,7 +284,15 @@ function SitemapAnchor({ link, className }: { link: SitemapLink; className: stri
   )
 }
 
-function LinkList({ section, withIndex }: { section: SitemapSection; withIndex?: boolean }) {
+function LinkList({
+  section,
+  externalLabel,
+  withIndex,
+}: {
+  section: SitemapSection
+  externalLabel: React.ReactNode
+  withIndex?: boolean
+}) {
   return (
     <ul className={styles.links}>
       {withIndex && section.href ? (
@@ -255,7 +305,7 @@ function LinkList({ section, withIndex }: { section: SitemapSection; withIndex?:
       ) : null}
       {section.links.map((link) => (
         <li key={link.href + link.label}>
-          <SitemapAnchor link={link} className={styles.link} />
+          <SitemapAnchor link={link} externalLabel={externalLabel} className={styles.link} />
         </li>
       ))}
     </ul>
@@ -285,21 +335,25 @@ export function Footer(props: FooterProps) {
     brand,
     blocks,
     sitemap = [],
-    sitemapLabel = 'Site',
+    sitemapLabel,
+    externalLabel,
     address,
     contact = [],
     social = [],
     legal = [],
+    legalLabel,
     copyright,
     colophon,
     organization,
     backToTop,
     straddle,
     headingLevel = 2,
-    locale = 'en-GB',
+    printedOnText,
+    locale: localeProp,
     newsletterColumn,
     newsletter,
     newsletterUrl,
+    newsletterUrlLabel,
     signoff,
     wordmark,
     primary,
@@ -308,6 +362,8 @@ export function Footer(props: FooterProps) {
     ...rest
   } = props
 
+  const provided = useLocale()
+  const locale = localeProp ?? provided.locale
   const resolvedKind = kind ?? 'guide'
   const isGuide = resolvedKind === 'guide'
   const HeadingTag = headingTags[headingLevel]
@@ -376,7 +432,7 @@ export function Footer(props: FooterProps) {
     legal.length > 0 || copyright != null ? (
       <div className={styles.legal}>
         {legal.length > 0 ? (
-          <nav aria-label="Legal">
+          <nav aria-label={legalLabel}>
             <ul className={styles.legalLinks}>
               {legal.map((item) => (
                 <li key={item.href}>
@@ -403,7 +459,7 @@ export function Footer(props: FooterProps) {
   const backToTopNode = backToTop ? (
     <p className={styles.backToTop}>
       <Link kind="nav" list href={backToTop.href} className={styles.link} onClick={focusTarget}>
-        {backToTop.label ?? 'Back to top'}
+        {backToTop.label}
       </Link>
     </p>
   ) : null
@@ -417,10 +473,12 @@ export function Footer(props: FooterProps) {
       ) : null}
       {withColumn && newsletterUrl ? (
         <p className={styles.imprintLine}>
-          Newsletter (<span className={styles.imprintUrl}>{newsletterUrl}</span>)
+          {newsletterUrlLabel} (<span className={styles.imprintUrl}>{newsletterUrl}</span>)
         </p>
       ) : null}
-      {printedOn != null ? <p className={styles.imprintLine}>Printed on {printedOn}</p> : null}
+      {printedOn != null && printedOnText != null ? (
+        <p className={styles.imprintLine}>{say(printedOnText, printedOn)}</p>
+      ) : null}
       {copyright != null ? <p className={styles.imprintLine}>{copyright}</p> : null}
       {colophon != null ? <p className={styles.imprintLine}>{colophon}</p> : null}
     </div>
@@ -440,7 +498,7 @@ export function Footer(props: FooterProps) {
               section.label
             )}
           </HeadingTag>
-          {section.links.length > 0 ? <LinkList section={section} /> : null}
+          {section.links.length > 0 ? <LinkList section={section} externalLabel={externalLabel} /> : null}
         </div>
       ))}
     </div>
@@ -453,7 +511,7 @@ export function Footer(props: FooterProps) {
           <Accordion className={styles.sitemapAccordion}>
             {sitemap.map((section) => (
               <AccordionItem key={section.label} title={section.label} headingLevel={headingLevel}>
-                <LinkList section={section} withIndex />
+                <LinkList section={section} externalLabel={externalLabel} withIndex />
               </AccordionItem>
             ))}
           </Accordion>
@@ -475,7 +533,7 @@ export function Footer(props: FooterProps) {
             <ul className={styles.cells}>
               {cells.map((link) => (
                 <li key={link.href + link.label}>
-                  <SitemapAnchor link={link} className={styles.cell} />
+                  <SitemapAnchor link={link} externalLabel={externalLabel} className={styles.cell} />
                 </li>
               ))}
             </ul>
@@ -522,7 +580,7 @@ export function Footer(props: FooterProps) {
             <ul className={styles.linkLine}>
               {line.map((link) => (
                 <li key={link.href + link.label}>
-                  <SitemapAnchor link={link} className={styles.link} />
+                  <SitemapAnchor link={link} externalLabel={externalLabel} className={styles.link} />
                 </li>
               ))}
             </ul>

@@ -20,7 +20,9 @@ export function ChipRemovable() {
           <ul className={styles.row} aria-label="Active filters">
             {chosen.map((value) => (
               <li key={value}>
-                <Chip onRemove={() => remove(value)}>{value}</Chip>
+                <Chip onRemove={() => remove(value)} removeLabel={`Remove ${value}`}>
+                  {value}
+                </Chip>
               </li>
             ))}
             <li>

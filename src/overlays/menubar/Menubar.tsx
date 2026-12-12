@@ -70,9 +70,9 @@ export type MenubarProps = BaseMenubar.Props & {
   secondary?: MenubarVariants['secondary']
   /**
    * The single trigger's label below --lg-n-above, where the menus collapse
-   * into one menu of labelled groups. Title case. Default "Menu".
+   * into one menu of labelled groups: "Menu". Title case.
    */
-  collapsedLabel?: string
+  collapsedLabel: React.ReactNode
   /** Props for the collapsed menu's popup. */
   collapsedPopupProps?: MenuPopupProps
   /**
@@ -94,7 +94,7 @@ export function Menubar(props: MenubarProps) {
   const {
     primary,
     secondary,
-    collapsedLabel = 'Menu',
+    collapsedLabel,
     collapsedPopupProps,
     morph = true,
     className,
@@ -138,7 +138,7 @@ export type MenubarMenuProps = Omit<BaseMenu.Root.Props, 'children'> & {
    * The trigger's label, authored in title case with no tracking ("File",
    * "Edit", "View Options") [D160, D165]; the group label when collapsed.
    */
-  label: string
+  label: React.ReactNode
   /** Disables the trigger. */
   disabled?: boolean
   /** Props for the menu's popup (placement, color axes). */
@@ -151,7 +151,7 @@ export type MenubarMenuProps = Omit<BaseMenu.Root.Props, 'children'> & {
 
 /**
  * One menu of the bar: a `type-button-sm` trigger and a Menu popup of its
- * items. Inside the collapsed "Menu" it renders as a MenuGroup under a
+ * items. Inside the collapsed menu it renders as a MenuGroup under a
  * MenuGroupLabel of the same label.
  */
 export function MenubarMenu(props: MenubarMenuProps) {

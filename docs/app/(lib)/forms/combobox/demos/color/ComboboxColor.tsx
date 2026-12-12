@@ -20,11 +20,27 @@ export function ComboboxColor() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel nativeLabel={false}>Primary Plum</FieldLabel>
-        <Combobox primary="plum" multiple items={towns} defaultValue={[towns[1]]} />
+        <Combobox
+          primary="plum"
+          multiple
+          items={towns}
+          defaultValue={[towns[1]]}
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+          removeLabel={(label) => `Remove ${label}`}
+        />
       </Field>
       <Field>
         <FieldLabel nativeLabel={false}>Primary Slate</FieldLabel>
-        <Combobox primary="slate" items={towns} placeholder="Choose a town…" />
+        <Combobox
+          primary="slate"
+          items={towns}
+          placeholder="Choose a town…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
     </div>
   )

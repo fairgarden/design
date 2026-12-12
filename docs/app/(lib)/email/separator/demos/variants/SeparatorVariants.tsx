@@ -6,7 +6,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function SeparatorVariants() {
   return (
-    <Email preview="Separators">
+    <Email preview="Separators" lang="en">
       <Section gap={5}>
         <Text type="caption">rule</Text>
         <Separator />

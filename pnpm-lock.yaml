@@ -196,7 +196,7 @@ importers:
         version: 0.1.0-alpha.7(supports-color@11.0.0)
       '@fairgarden/docs':
         specifier: ^0.14.0-canary.1
-        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@material-symbols/svg-400':
         specifier: ^0.50.0
         version: 0.50.0
@@ -263,6 +263,9 @@ importers:
       maplibre-gl:
         specifier: ^6.21.0
         version: 6.21.0(@types/react@19.3.3)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      next:
+        specifier: ^16.5.0
+        version: 16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       open-props:
         specifier: ^1.7.23
         version: 1.7.23
@@ -313,7 +316,7 @@ importers:
         version: link:..
       '@fairgarden/docs':
         specifier: ^0.14.0-canary.1
-        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
+        version: 0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)
       '@protomaps/basemaps':
         specifier: ^5.7.2
         version: 5.7.2
@@ -4479,7 +4482,7 @@ snapshots:
       - pg-native
       - supports-color
 
-  '@fairgarden/docs@0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
+  '@fairgarden/docs@0.14.0-canary.1(@types/react@19.3.3)(next@16.5.0(@babel/core@7.29.17(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(prettier@3.10.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@11.0.0)(typescript@6.0.3)':
     dependencies:
       '@babel/runtime': 7.29.17
       '@csstools/postcss-light-dark-function': 3.0.9(postcss@8.5.34)

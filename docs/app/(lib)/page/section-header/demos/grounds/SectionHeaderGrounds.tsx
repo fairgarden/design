@@ -35,7 +35,7 @@ export function SectionHeaderGrounds() {
             eyebrow="Stay in touch"
             heading="The field notes letter"
             lede="On the night band every text takes the light ink; the trail and underlines stay green."
-            seeAll={{ href: '#grounds' }}
+            seeAll={{ href: '#grounds', label: 'See all' }}
           />
         </div>
       </Ground>

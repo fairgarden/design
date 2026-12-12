@@ -164,8 +164,8 @@ export function Tabs(props: TabsProps) {
 
 /** Props for TabsList: Base UI Tabs List props plus the overflow button's label. */
 export type TabsListProps = BaseTabs.List.Props & {
-  /** Accessible name of the overflow › button that scrolls the row. Default "More tabs". */
-  overflowLabel?: string
+  /** Accessible name of the › button that scrolls the row where the tabs overflow it: "More tabs". */
+  overflowLabel: React.ReactNode
 }
 
 /**
@@ -176,7 +176,7 @@ export type TabsListProps = BaseTabs.List.Props & {
  * or a Select.
  */
 export function TabsList(props: TabsListProps) {
-  const { overflowLabel = 'More tabs', className, children, ...rest } = props
+  const { overflowLabel, className, children, ...rest } = props
   const viewportRef = React.useRef<HTMLDivElement | null>(null)
   const [canScroll, setCanScroll] = React.useState(false)
 

@@ -11,7 +11,7 @@ export function TabsColor() {
   return (
     <div className={styles.stack}>
       <Tabs primary="plum" defaultValue="birds">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="birds">Birds</TabsTab>
           <TabsTab value="plants">Plants</TabsTab>
           <TabsTab value="insects">Insects</TabsTab>
@@ -28,7 +28,7 @@ export function TabsColor() {
       </Tabs>
 
       <Tabs variant="segmented" filled secondary="indigo" defaultValue="visit">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="visit">Visit</TabsTab>
           <TabsTab value="volunteer">Volunteer</TabsTab>
           <TabsTab value="give">Give</TabsTab>

@@ -1,3 +1,5 @@
+'use client'
+
 import { Carousel, CarouselPhoto } from '@fairgarden/design/content/carousel'
 import styles from './photos.module.css'
 
@@ -40,7 +42,15 @@ const photos = [
 export function CarouselPhotos() {
   return (
     <div className={styles.frame}>
-      <Carousel kind="photos" label="Wood Thrush photos" printUrl="example.org/wood-thrush/photos">
+      <Carousel
+        kind="photos"
+        label="Wood Thrush photos"
+        printUrl="example.org/wood-thrush/photos"
+        trackLabel="Slides"
+        controlLabels={['Previous', 'Next']}
+        countText={(current, total) => `${current} of ${total}`}
+        printMoreText={(count) => `${count} more images`}
+      >
         {photos.map((photo, index) => (
           <CarouselPhoto
             key={photo.caption}

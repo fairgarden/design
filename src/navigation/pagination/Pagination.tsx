@@ -8,6 +8,7 @@ import { Link } from '../../actions/link'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './pagination.module.css'
 
 /*
@@ -35,10 +36,9 @@ import styles from './pagination.module.css'
  *   space; nothing is ever disabled. The list region the pager drives
  *   carries aria-busy while loading; the pager stays put.
  * - Parts: base (the nav), list, item, page, current, gap, prev, next,
- *   status (with statusWord and statusCount), dots, dot; plus step
- *   (Previous and Next), word (their visible label), more (the "Show More"
- *   Button), visuallyHidden and printLine. The arrows are the Buttons' own
- *   glyphs.
+ *   status (with statusCount), dots, dot; plus step (Previous and Next),
+ *   word (their visible label), more (the outline Button) and printLine.
+ *   The arrows are the Buttons' own glyphs.
  * - Scope: none.
  * - Container: `base` is the inline-size container `pagination`. Baseline:
  *   compact Previous / Next, their words dropped below 360 px; viewport
@@ -77,8 +77,11 @@ export interface PaginationItems {
   total: number
 }
 
-/** The props every form shares: `nav` props, the page, the count, the labels and the color axes. */
-interface PaginationCommonProps extends Omit<React.ComponentPropsWithRef<'nav'>, 'children'> {
+/** The props every form shares: `nav` props, the page, the count and the color axes. */
+interface PaginationCommonProps
+  extends Omit<React.ComponentPropsWithRef<'nav'>, 'children' | 'aria-label'> {
+  /** The landmark's name: "Pagination". */
+  'aria-label': string
   /** The current page (or item), 1-based. */
   page: number
   /** The page (or item) count. */
@@ -95,27 +98,41 @@ interface PaginationCommonProps extends Omit<React.ComponentPropsWithRef<'nav'>,
   primary?: PaginationVariants['primary']
   /** Secondary Radix scale: the Previous and Next arrows on light grounds. Never defaulted. */
   secondary?: PaginationVariants['secondary']
+}
+
+interface PaginationStepProps {
   /**
-   * The Previous label, authored in sentence case; the CSS sets the caps
-   * [D165]. On the step pager it is the ‹ button's accessible name. Default
-   * "Previous".
+   * The Previous label: "Previous", authored in sentence case; the CSS sets
+   * the caps [D165]. On the step pager it is the ‹ button's accessible name.
    */
-  previousLabel?: string
+  previousLabel: React.ReactNode
   /**
-   * The Next label, authored in sentence case; the CSS sets the caps
-   * [D165]. On the step pager it is the › button's accessible name. Default
-   * "Next".
+   * The Next label: "Next", authored in sentence case; the CSS sets the caps
+   * [D165]. On the step pager it is the › button's accessible name.
    */
-  nextLabel?: string
-  /** The items on this page. Given, the pager prints "Items 41–50 of 118." in its place. */
-  items?: PaginationItems
-  /** The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)"). */
-  fullListHref?: string
+  nextLabel: React.ReactNode
+}
+
+type PaginationFullListProps =
+  | {
+      /** The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)"). */
+      fullListHref: string | undefined
+      /** The printed link's words: "Full list". */
+      fullListLabel: React.ReactNode
+    }
+  | { fullListHref?: undefined; fullListLabel?: React.ReactNode }
+
+type PaginationPrintProps = PaginationFullListProps & {
+  /**
+   * The printed state line: "Items 41–50 of 118.", from a function given
+   * them. Omitted, the pager prints nothing in its place.
+   */
+  itemsText?: (items: PaginationItems) => React.ReactNode
 }
 
 /** Which form, and how it moves between pages. */
 type PaginationFormProps =
-  | {
+  | ({
       /**
        * `numbered` (default): ‹ Previous · 1 … 4 5 6 … 12 · Next ›, shown
        * from 768 px of its own width and compact below. `compact`:
@@ -125,10 +142,17 @@ type PaginationFormProps =
       kind?: 'numbered' | 'compact'
       /** Every page's URL: each page is a link, never a click handler alone (P8). */
       getHref: (page: number) => string
+      /** What a page number says to assistive technology: "Page 5", from a function given it. */
+      pageLabel: (page: number) => React.ReactNode
+      /** The compact status: "Page 5 of 12", from a function given the page and the count. */
+      statusText: (page: number, count: number) => React.ReactNode
+      /** The items on this page, for the printed state line (`itemsText`). */
+      items?: PaginationItems
       onPageChange?: never
-      moreLabel?: never
-    }
-  | {
+      moreLabel?: React.ReactNode
+    } & PaginationStepProps &
+      PaginationPrintProps)
+  | ({
       /**
        * `step`: icon-only ‹ › circles around a mono "3 of 12", for carousels
        * and figures. `dots`: the step pager plus up to 8 dots, the count
@@ -140,9 +164,16 @@ type PaginationFormProps =
       getHref?: (page: number) => string
       /** Called with the target page when a step button is pressed. Pass it, `getHref`, or both. */
       onPageChange?: (page: number) => void
-      moreLabel?: never
-    }
-  | {
+      /** The count between the circles: "3 of 12", from a function given both. Default: the figures alone, "3/12". */
+      statusText?: (page: number, count: number) => React.ReactNode
+      pageLabel?: (page: number) => React.ReactNode
+      moreLabel?: React.ReactNode
+      items?: never
+      itemsText?: (items: PaginationItems) => React.ReactNode
+      fullListHref?: never
+      fullListLabel?: React.ReactNode
+    } & PaginationStepProps)
+  | ({
       /**
        * `more`: the count ("Showing 20 of 54") over an outline "Show More"
        * Button, for feeds. Each step is a link to the next page's URL (P8);
@@ -151,12 +182,17 @@ type PaginationFormProps =
       kind: 'more'
       /** Every page's URL; the Button links to the next one. */
       getHref: (page: number) => string
-      /** The items showing, for "Showing 20 of 54" and the printed state line. */
+      /** The items showing, for `statusText` and the printed state line (`itemsText`). */
       items: PaginationItems
-      /** The Button's label, authored in title case [D160]. Default "Show More". */
-      moreLabel?: string
+      /** The count: "Showing 20 of 54", from a function given both. */
+      statusText: (shown: number, total: number) => React.ReactNode
+      /** The Button's label, "Show More", authored in title case [D160]. */
+      moreLabel: React.ReactNode
       onPageChange?: never
-    }
+      pageLabel?: (page: number) => React.ReactNode
+      previousLabel?: React.ReactNode
+      nextLabel?: React.ReactNode
+    } & PaginationPrintProps)
 
 /** Props for Pagination: `nav` props, the page, the count, the form and how it moves, and the color axes. */
 export type PaginationProps = PaginationCommonProps & PaginationFormProps
@@ -202,6 +238,22 @@ function pageSlots(page: number, count: number): PageSlot[] {
   return slots
 }
 
+/** A page's number, which assistive technology reads as `label`. */
+function PageNumber({
+  page,
+  label,
+}: {
+  page: number
+  label: ((page: number) => React.ReactNode) | undefined
+}) {
+  return (
+    <>
+      <span aria-hidden="true">{page}</span>
+      <VisuallyHidden>{label?.(page)}</VisuallyHidden>
+    </>
+  )
+}
+
 /** An icon-only ‹ or › step button: a link when `getHref` is given, else a button calling `onPageChange`. */
 function StepButton({
   direction,
@@ -213,7 +265,7 @@ function StepButton({
 }: {
   direction: 'previous' | 'next'
   target: number
-  label: string
+  label: React.ReactNode
   getHref?: (page: number) => string
   onPageChange?: (page: number) => void
   renderLink?: (href: string) => React.ReactElement
@@ -247,7 +299,7 @@ function StepButton({
 }
 
 /**
- * A `nav` named "Pagination". `numbered` and `compact`: Previous at the
+ * The pager's `nav`. `numbered` and `compact`: Previous at the
  * start, the page numbers (or the "Page 5 of 12" status) centered, Next at
  * the end; Previous and Next are `type-label` caps with Material Symbols
  * `chevron_left` / `chevron_right` at the inline tier; page numerals are
@@ -256,8 +308,8 @@ function StepButton({
  * barred. `step` and `dots`: icon-only ‹ › circles around a mono "3 of 12"
  * (plus up to 8 dots). `more`: "Showing 20 of 54" over a "Show More"
  * Button. At the ends a control is omitted and its space kept, never
- * disabled. The pager is hidden in print; with `items` the linked forms
- * print one state line instead.
+ * disabled. The pager is hidden in print; with `items` and `itemsText` the
+ * linked forms print one state line instead.
  */
 export function Pagination(props: PaginationProps) {
   const {
@@ -269,11 +321,15 @@ export function Pagination(props: PaginationProps) {
     kind,
     primary,
     secondary,
-    previousLabel = 'Previous',
-    nextLabel = 'Next',
+    previousLabel,
+    nextLabel,
+    pageLabel,
+    statusText,
     items,
+    itemsText,
     fullListHref,
-    moreLabel = 'Show More',
+    fullListLabel,
+    moreLabel,
     className,
     ...rest
   } = props
@@ -296,14 +352,14 @@ export function Pagination(props: PaginationProps) {
 
   // Step pagers print nothing: carousels and figures print as grids (§9.9).
   const printLine =
-    items != null && !stepForm ? (
+    items != null && itemsText != null && !stepForm ? (
       <p className={styles.printLine}>
-        Items {items.first}–{items.last} of {items.total}.
+        {itemsText(items)}
         {fullListHref != null ? (
           <>
             {' '}
             <Link href={fullListHref} render={renderLink?.(fullListHref)}>
-              Full list
+              {fullListLabel}
             </Link>
           </>
         ) : null}
@@ -313,7 +369,6 @@ export function Pagination(props: PaginationProps) {
   if (total < 1) return null
 
   const navProps = {
-    'aria-label': 'Pagination',
     ...rest,
     ...scope,
     className: pagination({ kind: resolvedKind, primary, secondary, className }),
@@ -347,7 +402,7 @@ export function Pagination(props: PaginationProps) {
         ) : null}
         <p className={styles.status} aria-live="polite" aria-atomic="true">
           <span className={styles.statusCount}>
-            {page} of {total}
+            {statusText == null ? `${page}/${total}` : statusText(page, total)}
           </span>
         </p>
         {page < total ? (
@@ -370,10 +425,7 @@ export function Pagination(props: PaginationProps) {
     return (
       <nav {...navProps}>
         <p className={styles.status} aria-live="polite" aria-atomic="true">
-          <span className={styles.statusWord}>Showing</span>{' '}
-          <span className={styles.statusCount}>
-            {shown} of {of}
-          </span>
+          <span className={styles.statusCount}>{statusText?.(shown, of)}</span>
         </p>
         {page < total ? (
           <Button
@@ -424,13 +476,11 @@ export function Pagination(props: PaginationProps) {
               >
                 {slot.page === page ? (
                   <span className={styles.current} aria-current="page">
-                    <span className={styles.visuallyHidden}>Page </span>
-                    {slot.page}
+                    <PageNumber page={slot.page} label={pageLabel} />
                   </span>
                 ) : (
                   <Link kind="nav" {...pageLink(slot.page)} className={styles.page}>
-                    <span className={styles.visuallyHidden}>Page </span>
-                    {slot.page}
+                    <PageNumber page={slot.page} label={pageLabel} />
                   </Link>
                 )}
               </li>
@@ -440,10 +490,7 @@ export function Pagination(props: PaginationProps) {
       ) : null}
 
       <p className={styles.status} aria-live="polite" aria-atomic="true">
-        <span className={styles.statusWord}>Page</span>{' '}
-        <span className={styles.statusCount}>
-          {page} of {total}
-        </span>
+        <span className={styles.statusCount}>{statusText?.(page, total)}</span>
       </p>
 
       {page < total ? (

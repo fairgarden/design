@@ -13,6 +13,7 @@ import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../../ov
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, type Words } from '../../utils/words'
 import {
   PatternDefs,
   patternId,
@@ -178,33 +179,27 @@ export interface MapDrawing {
   center?: readonly [number, number]
 }
 
-/** Interface strings, for localization. */
+/** The map's own words. */
 export interface MapMessages {
-  /** Default "Zoom in". */
-  zoomIn: string
-  /** Default "Zoom out". */
-  zoomOut: string
-  /** Default "Reset map view". */
-  reset: string
-  /** The toolbar's accessible name. Default "Map controls". */
+  /** The + button's name: "Zoom in". */
+  zoomIn: React.ReactNode
+  /** The − button's name: "Zoom out". */
+  zoomOut: React.ReactNode
+  /** The name of the button back to the first view: "Reset map view". */
+  reset: React.ReactNode
+  /** The toolbar's accessible name: "Map controls". */
   toolbar: string
-  /** How to operate the map, read with the frame. */
-  instructions: string
-  /** The announced zoom step. Default "Zoom 2 of 4". */
-  zoomStatus: (level: number, levels: number) => string
-  /** The index's accessible name. Default "Index". */
+  /**
+   * How to operate the map, read with the frame: "Drag or use the arrow keys
+   * to pan; press plus or minus to zoom. The index lists every place."
+   */
+  instructions: React.ReactNode
+  /** The announced zoom step: "Zoom 2 of 4", from a function given both. Default: the figures alone, "2/4". */
+  zoomStatus?: Words<[level: number, levels: number]>
+  /** The index's accessible name: "Index". */
   index: string
-}
-
-const defaultMessages: MapMessages = {
-  zoomIn: 'Zoom in',
-  zoomOut: 'Zoom out',
-  reset: 'Reset map view',
-  toolbar: 'Map controls',
-  instructions:
-    'Drag or use the arrow keys to pan; press plus or minus to zoom. The index lists every place.',
-  zoomStatus: (level, levels) => `Zoom ${level} of ${levels}`,
-  index: 'Index',
+  /** What assistive technology calls the map's frame, such as "map". Omitted, a region. */
+  roleDescription?: string
 }
 
 type HeadingLevel = 2 | 3 | 4 | 5 | 6
@@ -269,8 +264,8 @@ export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'ti
   primary?: MapVariants['primary']
   /** Secondary Radix scale: odd-slot area patterns. Never defaulted [D133]. */
   secondary?: MapVariants['secondary']
-  /** Interface strings. */
-  messages?: Partial<MapMessages>
+  /** The map's own words, in the page's language. */
+  messages: MapMessages
 }
 
 /** A view: the center in normalized units (0–1 across the base) and a zoom step. */
@@ -356,6 +351,9 @@ function pixelsPerUnit(mode: Mode, zoom: number, size: Size, tileSize: number): 
     : [tileSize * scale, tileSize * scale]
 }
 
+/** The project's own name, the same in every language, which its license asks for. */
+const OSM_NAME = 'OpenStreetMap'
+
 /**
  * The minimal credit the tiles need: "© OpenStreetMap", its name linked to
  * the copyright page, whose URL Link prints beside it (§7.6.1). Protomaps
@@ -366,7 +364,7 @@ function OsmCredit() {
     <>
       {'© '}
       <Link href="https://www.openstreetmap.org/copyright" muted>
-        OpenStreetMap
+        {OSM_NAME}
       </Link>
     </>
   )
@@ -374,7 +372,7 @@ function OsmCredit() {
 
 interface ToolButtonProps {
   icon: IconName
-  label: string
+  label: React.ReactNode
   disabled: boolean
   onClick: () => void
 }
@@ -433,7 +431,7 @@ export function Map(props: MapProps) {
     oneInk = false,
     primary,
     secondary,
-    messages,
+    messages: text,
     className,
     style,
     ...rest
@@ -441,7 +439,6 @@ export function Map(props: MapProps) {
 
   const scope = useScopeAttributes()
   const id = safeId(React.useId(), 'map')
-  const text = { ...defaultMessages, ...messages }
   const frameRef = React.useRef<HTMLDivElement>(null)
   const scheme = useColorScheme(frameRef)
 
@@ -792,7 +789,9 @@ export function Map(props: MapProps) {
                 />
                 <ToolButton icon="recenter" label={text.reset} disabled={false} onClick={reset} />
                 <output className={styles.zoomLevel} aria-live="polite">
-                  {text.zoomStatus(view.zoom - minZoom + 1, levels)}
+                  {text.zoomStatus == null
+                    ? `${view.zoom - minZoom + 1}/${levels}`
+                    : say(text.zoomStatus, view.zoom - minZoom + 1, levels)}
                 </output>
               </Toolbar.Root>
             </TooltipProvider>
@@ -801,7 +800,7 @@ export function Map(props: MapProps) {
               className={styles.frame}
               style={frameStyle}
               role="region"
-              aria-roledescription="map"
+              aria-roledescription={text.roleDescription}
               aria-label={title}
               aria-describedby={instructionsId}
               tabIndex={0}

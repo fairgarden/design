@@ -32,9 +32,9 @@ or a Select.
 
 **TabsList Props:**
 
-| Prop          | Type     | Default | Description                                                                         |
-| :------------ | :------- | :------ | :---------------------------------------------------------------------------------- |
-| overflowLabel | `string` | -       | Accessible name of the overflow › button that scrolls the row. Default "More tabs". |
+| Prop            | Type              | Default | Description                                                                                   |
+| :-------------- | :---------------- | :------ | :-------------------------------------------------------------------------------------------- |
+| overflowLabel\* | `React.ReactNode` | -       | Accessible name of the › button that scrolls the row where the tabs overflow it: "More tabs". |
 
 ### TabsPanel
 
@@ -74,7 +74,7 @@ type tabs = tabs;
 Props for TabsList: Base UI Tabs List props plus the overflow button's label.
 
 ```typescript
-type TabsListProps = TabsListProps & { overflowLabel?: string };
+type TabsListProps = TabsListProps & { overflowLabel: React.ReactNode };
 ```
 
 ### TabsPanelProps

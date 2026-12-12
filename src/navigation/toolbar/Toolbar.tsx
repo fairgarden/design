@@ -274,8 +274,8 @@ export function ToolbarCount(props: ToolbarCountProps) {
 export type ToolbarMoreProps = Omit<MenuPopupProps, 'children'> & {
   /** MenuItems mirroring the toolbar's `lowPriority` items, lowest priority last. */
   children?: React.ReactNode
-  /** The trigger's accessible name and tooltip. Default "More". */
-  label?: string
+  /** The trigger's accessible name and tooltip: "More". */
+  label: React.ReactNode
   /**
    * The outline morph: the "…" button's ring (or box) grows into the
    * menu's frame as it opens and back as it closes [D204]. Default `true`;
@@ -285,12 +285,12 @@ export type ToolbarMoreProps = Omit<MenuPopupProps, 'children'> & {
 }
 
 /**
- * The "…" overflow: an icon-only `more_horiz` `text` Button named "More"
+ * The "…" overflow: an icon-only `more_horiz` `text` Button named `label`
  * that opens a Menu. It shows only below 768 px of the toolbar's width,
  * while the `lowPriority` items are hidden, so list those items here.
  */
 export function ToolbarMore(props: ToolbarMoreProps) {
-  const { label = 'More', align = 'end', morph = true, children, ...popupProps } = props
+  const { label, align = 'end', morph = true, children, ...popupProps } = props
   return (
     <Menu morph={morph}>
       <Tooltip>

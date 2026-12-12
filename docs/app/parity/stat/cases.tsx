@@ -13,10 +13,17 @@ const text = (value: string, checks: Check[]): { web: Target; email: Target; che
   email: { text: value },
   checks,
 })
+// On the web the glyph's word is visually hidden text before the change; in email it names the glyph.
+const delta = (word: string, value: string, checks: Check[]): { web: Target; email: Target; checks: Check[] } => ({
+  web: { text: `${word} ${value}` },
+  email: { text: value },
+  checks,
+})
 const block = { web: { testId: 'block' }, email: { testId: 'block' }, checks: ['box'] as Check[] }
 const all: Check[] = ['paint', 'type', 'box', 'text']
 
-type StatData = React.ComponentProps<typeof Stat>
+// Both take the same props; the email's glyph is named by a string, which the web takes too.
+type StatData = React.ComponentProps<typeof EmailStat>
 
 function both(stats: StatData[], kind?: 'row' | 'hero' | 'inline') {
   return {
@@ -42,8 +49,8 @@ function both(stats: StatData[], kind?: 'row' | 'hero' | 'inline') {
 }
 
 const meals: StatData = { label: 'Meals served', value: '1,240', qualifier: 'in December', source: 'Pantry log' }
-const volunteers: StatData = { label: 'Volunteers', value: '86', unit: 'people', delta: '12% since 2025', deltaDirection: 'up' }
-const waitlist: StatData = { label: 'Families waiting', value: '14', delta: '9 fewer than last year', deltaDirection: 'down' }
+const volunteers: StatData = { label: 'Volunteers', value: '86', unit: 'people', delta: '12% since 2025', deltaDirection: 'up', deltaLabel: 'Up' }
+const waitlist: StatData = { label: 'Families waiting', value: '14', delta: '9 fewer than last year', deltaDirection: 'down', deltaLabel: 'Down' }
 const raised: StatData = { label: 'Raised', value: '$48,500', qualifier: 'of a $60,000 goal' }
 
 // Two stats: 2-up at 600 px, 1-up below 480 px.
@@ -54,7 +61,7 @@ cases['row-two'] = {
     text('1,240', all),
     text('people', ['paint', 'type', 'box']),
     text('in December', all),
-    text('12% since 2025', all),
+    delta('Up', '12% since 2025', all),
     text('Pantry log', all),
     block,
   ],
@@ -67,7 +74,7 @@ cases['row-four'] = {
     text('Meals served', all),
     text('1,240', all),
     text('people', ['paint', 'type', 'box']),
-    text('9 fewer than last year', all),
+    delta('Down', '9 fewer than last year', all),
     text('7', all),
     block,
   ],
@@ -86,13 +93,13 @@ cases['row-long'] = {
 }
 
 cases.hero = {
-  ...both([{ label: 'Meals served', value: '1,240', qualifier: 'by 86 volunteers this winter', delta: '12% since 2025' }], 'hero'),
+  ...both([{ label: 'Meals served', value: '1,240', qualifier: 'by 86 volunteers this winter', delta: '12% since 2025', deltaLabel: 'Up' }], 'hero'),
   targets: [
     // On the web the mount is SVG behind the numeral, in the email its cell's own fill: the type, not the paint.
     text('1,240', ['type']),
     text('Meals served', ['paint', 'type']),
     text('by 86 volunteers this winter', ['paint', 'type']),
-    text('12% since 2025', ['paint', 'type']),
+    delta('Up', '12% since 2025', ['paint', 'type']),
     block,
   ],
 }
@@ -129,7 +136,7 @@ for (const { id, ground, field } of grounds) {
     targets: [
       text('Meals served', ['paint', 'type', 'box']),
       text('1,240', ['paint', 'type']),
-      text('12% since 2025', ['paint', 'type']),
+      delta('Up', '12% since 2025', ['paint', 'type']),
       block,
     ],
   }

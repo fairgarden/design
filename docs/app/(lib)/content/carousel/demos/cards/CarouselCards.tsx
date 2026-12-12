@@ -1,3 +1,5 @@
+'use client'
+
 import { Carousel, CarouselSlide } from '@fairgarden/design/content/carousel'
 import {
   Card,
@@ -38,6 +40,9 @@ export function CarouselCards() {
         kind="cards"
         label="Similar species"
         header={<h3 className={styles.head}>Similar Species</h3>}
+        trackLabel="Slides"
+        controlLabels={['Previous', 'Next']}
+        countText={(current, total) => `${current} of ${total}`}
       >
         {species.map(([name, latin]) => (
           <CarouselSlide key={name}>
@@ -61,6 +66,9 @@ export function CarouselCards() {
         post
         label="Related stories"
         header={<h3 className={styles.head}>Related Stories</h3>}
+        trackLabel="Slides"
+        controlLabels={['Previous', 'Next']}
+        countText={(current, total) => `${current} of ${total}`}
       >
         {posts.map(([title, meta]) => (
           <CarouselSlide key={title}>

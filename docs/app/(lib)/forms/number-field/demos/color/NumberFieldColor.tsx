@@ -8,7 +8,15 @@ export function NumberFieldColor() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel>Primary Plum</FieldLabel>
-        <NumberField primary="plum" defaultValue={4} min={0} max={20} suffix="kg" />
+        <NumberField
+          primary="plum"
+          defaultValue={4}
+          min={0}
+          max={20}
+          suffix="kg"
+          decrementLabel="Decrease"
+          incrementLabel="Increase"
+        />
       </Field>
       <Field>
         <FieldLabel>Primary Slate</FieldLabel>

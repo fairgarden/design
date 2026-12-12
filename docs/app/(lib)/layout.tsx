@@ -1,7 +1,7 @@
 import { CodeProviderLazy } from '@fairgarden/docs/CodeProvider'
-import { ToastProvider } from '@fairgarden/design/feedback/toast'
 import { toSidebarItems } from '@fairgarden/design/utils/docs/toSidebarItems'
 import { DocsFrame } from '@/components/DocsFrame'
+import { DocsWords } from '@/components/DocsWords'
 import { sitemap } from '../sitemap'
 
 /** The sidebar's page tree: the sitemap's sections and pages, built once on the server. */
@@ -25,7 +25,8 @@ const sidebarItems = toSidebarItems(sitemap)
  * through `serverSourceEnhancers`) records that pass, which then skips it:
  * every window is in the server HTML, so nothing resizes after hydration.
  *
- * `ToastProvider` renders the docked toast bar every docs page shares: a
+ * `DocsWords` gives the toasts, code blocks, demos and types tables their
+ * words. Its `ToastProvider` renders the docked toast bar every docs page shares: a
  * code block's or demo's copy actions confirm there ("Link copied"), and the
  * Toast page's demos add their toasts to it. It is the site's only toast
  * provider; a demo that wrapped its own would dock a second bar.
@@ -35,10 +36,10 @@ const sidebarItems = toSidebarItems(sitemap)
  */
 export default function DocsLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ToastProvider>
+    <DocsWords>
       <CodeProviderLazy>
         <DocsFrame items={sidebarItems}>{children}</DocsFrame>
       </CodeProviderLazy>
-    </ToastProvider>
+    </DocsWords>
   )
 }

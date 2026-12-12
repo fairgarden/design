@@ -2,7 +2,7 @@
  * Link (§9.3). CVA function `link` in Link.tsx.
  * Parts: base (the anchor: text and underline), text (standalone label),
  * glyph (› chevron, ↗ external arrow-open), visitedMark (`index` only),
- * visuallyHidden ("(external site)"), printUrl (short URL, print only).
+ * printUrl (short URL, print only).
  * Colors follow the §9.3 Color roles table through role variables only.
  */
 
@@ -58,18 +58,6 @@
   /* Material Symbols Rounded check, inline tier; always present, space reserved. */
   .visitedMark {
     margin-inline-start: 0.25em;
-  }
-
-  .visuallyHidden {
-    position: absolute;
-    inline-size: var(--border-size-1);
-    block-size: var(--border-size-1);
-    margin: calc(var(--border-size-1) * -1);
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .printUrl {

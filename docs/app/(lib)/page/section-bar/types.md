@@ -6,8 +6,7 @@
 
 ### SectionBar
 
-The page's sticky section bar: a Base UI Toolbar in a `nav` named "In
-this section", on the covered band's page ground, with a
+The page's sticky section bar: a Base UI Toolbar in a `nav`, on the covered band's page ground, with a
 `--border-size-1` `--role-rule` bottom rule and no shadow; one line, at
 least `--fgd-size-hit` tall.
 
@@ -17,7 +16,7 @@ least `--fgd-size-hit` tall.
 - From `--md-n-above`: the inline breadcrumb (root → current, the current
   crumb at `--font-weight-7`) replaces glyph and title, and the Jump label
   carries the section in view, announced politely once per change.
-- The Jump panel is a Popover of links in a `nav` "On this page",
+- The Jump panel is a Popover of links in a `nav` named by the trigger,
   `--size-px-14` wide: Tab moves through the links, Escape closes it, and
   following a link closes it and moves focus to the section's heading.
 - `kind="tabs"`: from `--lg-n-above`, with 6 or fewer sections, equal
@@ -34,18 +33,20 @@ masthead.
 
 | Prop                  | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                   |
 | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label                 | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name. Default "In this section".                                                                                                                                                                                                                                                                                                               |
+| label\*               | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "In this section".                                                                                                                                                                                                                                                                                                                       |
 | activeSection         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The section in view, controlled. Omitted, the bar follows scroll (scrollspy).                                                                                                                                                                                                                                                                                 |
+| breadcrumbLabel\*     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The name of the breadcrumb landmark inside it: "Breadcrumb".                                                                                                                                                                                                                                                                                                  |
 | capped                | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The optional top rule: `--border-size-2` in the brand green, decorative like the strip. Default `false`.                                                                                                                                                                                                                                                      |
 | current\*             | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The current page: the last crumb, at `--font-weight-7`, acting as the title \[D184].                                                                                                                                                                                                                                                                          |
 | docked                | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The docked position: sticky at the top edge on `--layer-2`. The page&#xA;shell sets it from `onDockChange` and swaps it with the header on&#xA;upward scroll; the two never stack \[D89, D183]. Default `false`.                                                                                                                                              |
 | items                 | `BreadcrumbCrumb[]`                                                                                                                                                                                                                                                                                                                                | -       | The ancestors, root first: the inline breadcrumb from `--md-n-above`, the staircase below it.                                                                                                                                                                                                                                                                 |
-| jumpLabel             | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The Jump trigger's word. Default "Jump to".                                                                                                                                                                                                                                                                                                                   |
+| jumpLabel             | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The Jump trigger's words, which also name its panel: "Jump to".                                                                                                                                                                                                                                                                                               |
 | kind                  | `'section' \| 'guide' \| 'tabs'`                                                                                                                                                                                                                                                                                                                   | -       | `section` (default): glyph, caps title and Jump to at base; from&#xA;`--md-n-above` the inline breadcrumb and the live Jump label.&#xA;`guide`: an optional start `search`, the centred breadcrumb, and&#xA;Jump to with an optional `listen` jump at the end. `tabs`: from&#xA;`--lg-n-above`, with 6 or fewer sections, the tab strip replaces&#xA;Jump to. |
 | listen                | `SectionBarListen`                                                                                                                                                                                                                                                                                                                                 | -       | -                                                                                                                                                                                                                                                                                                                                                             |
 | morph                 | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The outline morph for the Jump panel and the breadcrumb's "…" menu:&#xA;the trigger's ring (or box) grows into the panel's frame as it opens&#xA;and back as it closes \[D204]. Default `true`; `false` opens and closes&#xA;them at once.                                                                                                                    |
 | onActiveSectionChange | `((id: string) => void)`                                                                                                                                                                                                                                                                                                                           | -       | Called when the section in view changes.                                                                                                                                                                                                                                                                                                                      |
 | onDockChange          | `((docked: boolean) => void)`                                                                                                                                                                                                                                                                                                                      | -       | Called when the sentinel at the bar's in-flow position leaves (`true`)&#xA;or re-enters (`false`) the viewport top \[D183]. Pass it to wire `docked`.                                                                                                                                                                                                         |
+| overflowLabel         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Accessible name and tooltip of the breadcrumb's "…" button: "More levels".                                                                                                                                                                                                                                                                                    |
 | preset                | `'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather'`                                                                                                                                                                                                                                                         | -       | The page ground of the band the bar covers. Default: the enclosing page ground, else `paper`.                                                                                                                                                                                                                                                                 |
 | primary               | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's scope. Never defaulted \[D133].                                                                                                                                                                                                                                                                                             |
 | renderLink            | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each crumb anchor, e.g. `(href) => <NextLink href={href} />`.                                                                                                                                                                                                                                                                                          |
@@ -53,8 +54,8 @@ masthead.
 | secondary             | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the Jump indicator, tab hover and link hover. Never defaulted.                                                                                                                                                                                                                                                                         |
 | sections              | `SectionBarSection[]`                                                                                                                                                                                                                                                                                                                              | -       | The page's sections, in order: the Jump list, the base title and the tab strip.                                                                                                                                                                                                                                                                               |
 | share                 | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Share links (inline-tier icon links), from `--xl-n-above` \[D184].                                                                                                                                                                                                                                                                                            |
-| toTop                 | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                                                                                                                                                                                                                                                             |
-| toggleLabel           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The staircase toggle's accessible name. Default "Page path".                                                                                                                                                                                                                                                                                                  |
+| toTop                 | `SectionBarToTop`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                                                                                             |
+| toggleLabel           | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The staircase toggle's accessible name: "Page path".                                                                                                                                                                                                                                                                                                          |
 | tools                 | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | End tools, such as the §9.4 audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel.                                                                                                                                                                                                                                                   |
 
 ## Additional Types
@@ -81,8 +82,8 @@ The guide bar's `listen` jump \[D184]: a standalone link with an opaque count ba
 type SectionBarListen = {
   /** The recordings' anchor, e.g. "#recordings"; following it moves focus to that heading. */
   href: string;
-  /** Default "Listen". */
-  label?: React.ReactNode;
+  /** The link's words: "Listen". */
+  label: React.ReactNode;
   /** The number of recordings, shown in a count Badge. */
   count?: number;
 };
@@ -94,9 +95,138 @@ Props for SectionBar: `nav` props, the kind with its parts, the path, the sectio
 
 ```typescript
 type SectionBarProps = (
-  | { kind?: 'section'; search?: undefined; listen?: undefined; toTop?: undefined }
-  | { kind: 'guide'; search?: React.ReactNode; listen?: SectionBarListen; toTop?: undefined }
-  | { kind: 'tabs'; toTop?: string; search?: undefined; listen?: undefined }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind?: 'section';
+      search?: undefined;
+      listen?: undefined;
+      toTop?: undefined;
+    }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind: 'guide';
+      search?: React.ReactNode;
+      listen?: SectionBarListen;
+      toTop?: undefined;
+    }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind: 'tabs';
+      toTop?: SectionBarToTop;
+      search?: undefined;
+      listen?: undefined;
+    }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind?: 'section';
+      search?: undefined;
+      listen?: undefined;
+      toTop?: undefined;
+    }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind: 'guide';
+      search?: React.ReactNode;
+      listen?: SectionBarListen;
+      toTop?: undefined;
+    }
+  | {
+      items: BreadcrumbCrumb[] | undefined;
+      toggleLabel: React.ReactNode;
+      overflowLabel: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind: 'tabs';
+      toTop?: SectionBarToTop;
+      search?: undefined;
+      listen?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind?: 'section';
+      search?: undefined;
+      listen?: undefined;
+      toTop?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind: 'guide';
+      search?: React.ReactNode;
+      listen?: SectionBarListen;
+      toTop?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
+      jumpLabel: React.ReactNode;
+      kind: 'tabs';
+      toTop?: SectionBarToTop;
+      search?: undefined;
+      listen?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind?: 'section';
+      search?: undefined;
+      listen?: undefined;
+      toTop?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind: 'guide';
+      search?: React.ReactNode;
+      listen?: SectionBarListen;
+      toTop?: undefined;
+    }
+  | {
+      items?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections?: undefined;
+      jumpLabel?: React.ReactNode;
+      kind: 'tabs';
+      toTop?: SectionBarToTop;
+      search?: undefined;
+      listen?: undefined;
+    }
 ) & {
   /** The optional top rule: `--border-size-2` in the brand green, decorative like the strip. Default `false`. */
   capped?: boolean;
@@ -164,14 +294,12 @@ type SectionBarProps = (
     | null;
   /** The page ground of the band the bar covers. Default: the enclosing page ground, else `paper`. */
   preset?: 'paper' | 'white' | 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather';
-  /** The landmark's name. Default "In this section". */
-  label?: string;
-  /** The ancestors, root first: the inline breadcrumb from `--md-n-above`, the staircase below it. */
-  items?: BreadcrumbCrumb[];
+  /** The landmark's name: "In this section". */
+  label: string;
+  /** The name of the breadcrumb landmark inside it: "Breadcrumb". */
+  breadcrumbLabel: string;
   /** The current page: the last crumb, at `--font-weight-7`, acting as the title [D184]. */
   current: React.ReactNode;
-  /** The page's sections, in order: the Jump list, the base title and the tab strip. */
-  sections?: SectionBarSection[];
   /** The section in view, controlled. Omitted, the bar follows scroll (scrollspy). */
   activeSection?: string;
   /** Called when the section in view changes. */
@@ -181,10 +309,6 @@ type SectionBarProps = (
    * or re-enters (`false`) the viewport top [D183]. Pass it to wire `docked`.
    */
   onDockChange?: (docked: boolean) => void;
-  /** The Jump trigger's word. Default "Jump to". */
-  jumpLabel?: string;
-  /** The staircase toggle's accessible name. Default "Page path". */
-  toggleLabel?: string;
   /** End tools, such as the §9.4 audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel. */
   tools?: React.ReactNode;
   /** Share links (inline-tier icon links), from `--xl-n-above` [D184]. */
@@ -210,6 +334,19 @@ type SectionBarSection = {
   /** The section's element `id`; its first heading takes focus when the section is followed. */
   id: string;
   /** The label, authored in sentence case. */
+  label: React.ReactNode;
+};
+```
+
+### SectionBarToTop
+
+The tab strip's way back up \[D184].
+
+```typescript
+type SectionBarToTop = {
+  /** The skip link's target, e.g. "#main". Focus moves there. */
+  href: string;
+  /** The cell's accessible name: "Back to top". */
   label: React.ReactNode;
 };
 ```

@@ -59,13 +59,11 @@ type SwitchVariants = VariantProps<typeof switchRoot>
 
 /** The state words shown beside the track. */
 export interface SwitchStateLabels {
-  /** Shown while on. Default "On". */
-  on: string
-  /** Shown while off. Default "Off". */
-  off: string
+  /** Shown while on: "On". */
+  on: React.ReactNode
+  /** Shown while off: "Off". */
+  off: React.ReactNode
 }
-
-const defaultStateLabels: SwitchStateLabels = { on: 'On', off: 'Off' }
 
 /**
  * Props for Switch: Base UI Switch.Root props (on the track) plus the
@@ -93,17 +91,17 @@ export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> 
   children?: React.ReactNode
   /** Optional helper text under the label, in sentence case. */
   description?: React.ReactNode
-  /** The state words; default "On" / "Off". Set in `type-label` caps. */
-  stateLabels?: SwitchStateLabels
-  /** The state word while `aria-busy` is set; default "Saving…". */
-  busyLabel?: string
+  /** The state words beside the track: "On" and "Off". Set in `type-label` caps. */
+  stateLabels: SwitchStateLabels
+  /** The state word while `aria-busy` is set: "Saving…". Omitted, the state's own word stays. */
+  busyLabel?: React.ReactNode
 }
 
 /**
  * A Base UI Switch for a setting that takes effect the moment it flips.
  * Off → on changes position, thumb shape (ring → disc), edge weight and
  * fill, so state is never fill alone [D15]. While the change is saving,
- * pass `aria-busy`: the state word reads "Saving…" and the switch is
+ * pass `aria-busy`: the state word reads `busyLabel` and the switch is
  * inert; on failure revert `checked` and explain in a toast (§10.17).
  */
 export function Switch(props: SwitchProps) {
@@ -114,8 +112,8 @@ export function Switch(props: SwitchProps) {
     className,
     children,
     description,
-    stateLabels = defaultStateLabels,
-    busyLabel = 'Saving…',
+    stateLabels,
+    busyLabel,
     checked: checkedProp,
     defaultChecked,
     onCheckedChange,
@@ -140,7 +138,8 @@ export function Switch(props: SwitchProps) {
     if (!isControlled && !details.isCanceled) setUncontrolled(next)
   }
 
-  const word = busy ? busyLabel : checked ? stateLabels.on : stateLabels.off
+  const state = checked ? stateLabels.on : stateLabels.off
+  const word = busy ? (busyLabel ?? state) : state
 
   return (
     <label {...scope} className={switchRoot({ kind, primary, secondary, className })}>

@@ -69,7 +69,7 @@ export function ToolbarKinds() {
               </MenuRadioGroup>
             </MenuPopup>
           </Menu>
-          <ToolbarMore>
+          <ToolbarMore label="More">
             <MenuItem icon="download" onClick={() => setLast('Exported the list.')}>
               Export list
             </MenuItem>

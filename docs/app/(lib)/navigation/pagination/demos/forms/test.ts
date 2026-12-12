@@ -56,7 +56,7 @@ test('forms numbered moves between pages by pointer and keyboard', async ({ page
 
   await expect(status(nav)).toHaveText('Page 5 of 12')
   await expect(current).toHaveCount(1)
-  await expect(current).toHaveText(/^\s*Page\s*5\s*$/)
+  await expect(current).toHaveText(/Page 5$/)
   await expect(current).not.toHaveAttribute('href', /.*/)
   // Every page has its own URL.
   await expect(previous).toHaveAttribute('href', '#page-4')
@@ -70,7 +70,7 @@ test('forms numbered moves between pages by pointer and keyboard', async ({ page
 
   await next.click()
   await expect(status(nav)).toHaveText('Page 6 of 12')
-  await expect(current).toHaveText(/^\s*Page\s*6\s*$/)
+  await expect(current).toHaveText(/Page 6$/)
   await expect(next).toHaveAttribute('href', '#page-7')
 
   await previous.focus()

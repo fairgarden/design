@@ -26,6 +26,7 @@ import {
   overlayAttributes,
   overlayScales,
 } from '../../utils/overlay'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import { searchDialog, searchDialogTypeIcons, type SearchDialogVariants } from './variants'
 import styles from './search-dialog.module.css'
 
@@ -49,7 +50,11 @@ export type SearchDialogPopupProps = {
   inputRef: React.RefObject<HTMLInputElement | null>
   inputId: string
   label: string
-  keyboardShortcut: boolean
+  closeLabel: React.ReactNode
+  emptyText: Words<[query: string]>
+  statusText: Words<[count: number, elapsed: string]>
+  /** The Escape key's words: the keyboard shortcut is on. */
+  escapeLabel: string | undefined
   /** The engine's results to show (the delayed copy): groups, count and elapsed time. */
   results: UseSearchResult<unknown>['results']
   query: string
@@ -113,7 +118,10 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
     inputRef,
     inputId,
     label,
-    keyboardShortcut,
+    closeLabel,
+    emptyText,
+    statusText,
+    escapeLabel,
     results,
     query,
     onValueChange,
@@ -152,15 +160,15 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
             placeholder={label}
             aria-label={label}
           />
-          {keyboardShortcut ? (
+          {escapeLabel != null ? (
             <button
               type="button"
               aria-keyshortcuts="Escape"
               className={cx(expandingBoxParts.end, styles.esc)}
               onClick={onClose}
             >
-              <kbd className={styles.escKey}>esc</kbd>
-              <span className={styles.visuallyHidden}>, close {label.toLowerCase()}</span>
+              <kbd className={styles.escKey}>{escapeLabel}</kbd>{' '}
+              <VisuallyHidden>{closeLabel}</VisuallyHidden>
             </button>
           ) : null}
           <Button
@@ -170,13 +178,13 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
             className={cx(expandingBoxParts.end, styles.closeIcon)}
             onClick={onClose}
           >
-            {`Close ${label.toLowerCase()}`}
+            {closeLabel}
           </Button>
         </ExpandingBoxMain>
         <ExpandingBoxExtra className={styles.results}>
           <ScrollArea kind="panel" maxBlockSize="none" className={styles.scroll}>
             <BaseAutocomplete.Empty className={styles.empty}>
-              {trimmed ? `No results for '${trimmed}'` : null}
+              {trimmed ? say(emptyText, trimmed) : null}
             </BaseAutocomplete.Empty>
             <BaseAutocomplete.List className={styles.list}>
               {(group: SearchResults[number]) => (
@@ -212,7 +220,7 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
             className={styles.statsText}
             data-hidden={results.elapsed.raw > 0 ? undefined : ''}
           >
-            {`Found ${results.count} in ${results.elapsed.formatted}`}
+            {say(statusText, results.count, results.elapsed.formatted)}
           </span>
         </BaseAutocomplete.Status>
       </BaseAutocomplete.Root>

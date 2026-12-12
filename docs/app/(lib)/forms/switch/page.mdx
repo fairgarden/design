@@ -14,7 +14,7 @@ import { DemoSwitchStates } from './demos/states'
 
 <DemoSwitchStates.Title />
 
-`kind="row"` (default) puts the label left and the switch right, with a hairline rule under each row; `kind="inline"` puts the switch first. Hover gives an off track a soft `--primary3` fill where soft fills apply, lightens an on track to `--role-select-hover` and underlines the label; the edge and thumb never change. Disabled draws a dotted track and a muted thumb ring. While a change saves remotely, pass `aria-busy`: the state word reads "Saving…" and the switch is inert; on failure revert `checked` and explain in a toast.
+`kind="row"` (default) puts the label left and the switch right, with a hairline rule under each row, and the state in words beside it (`stateLabels`, "On" and "Off"); `kind="inline"` puts the switch first. Hover gives an off track a soft `--primary3` fill where soft fills apply, lightens an on track to `--role-select-hover` and underlines the label; the edge and thumb never change. Disabled draws a dotted track and a muted thumb ring. While a change saves remotely, pass `aria-busy`: the state word reads `busyLabel` ("Saving…") and the switch is inert; on failure revert `checked` and explain in a toast.
 
 <DemoSwitchStates />
 

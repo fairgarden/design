@@ -33,8 +33,21 @@ export interface StatBlockProps {
   children?: React.ReactNode
 }
 
+type StatDeltaProps =
+  | {
+      /** The change as words: "12% since 2025". Drawn after a ▲ or ▼, never color alone. */
+      delta: React.ReactNode
+      /** The direction of `delta`: `up` ▲ or `down` ▼. Default `up`. */
+      deltaDirection?: 'up' | 'down'
+      /** The glyph's accessible name: "Up" or "Down". */
+      deltaLabel: string
+    }
+  | { delta?: undefined; deltaDirection?: 'up' | 'down'; deltaLabel?: string }
+
 /** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
-export interface StatProps {
+export type StatProps = StatOwnProps & StatDeltaProps
+
+interface StatOwnProps {
   /** The caps label above the figure (`type-label`); author it in sentence case. */
   label?: React.ReactNode
   /**
@@ -47,12 +60,6 @@ export interface StatProps {
   unit?: React.ReactNode
   /** A qualifier ("per plot") in `type-caption`. */
   qualifier?: React.ReactNode
-  /** The change as words: "12% since 2025". Drawn after a ▲ or ▼, never color alone. */
-  delta?: React.ReactNode
-  /** The direction of `delta`: `up` ▲ or `down` ▼. Default `up`. */
-  deltaDirection?: 'up' | 'down'
-  /** The glyph's accessible name. Default "Up" or "Down". */
-  deltaLabel?: string
   /** The source: a note reference (§8.12), in `type-small`. */
   source?: React.ReactNode
 }
@@ -204,7 +211,7 @@ function lines(stat: StatProps, ctx: Resolved, gap: number, align?: 'center') {
       <Text key="delta" className={className} style={textStyle({ ...style, ...textAlign }, gap)}>
         <DeltaGlyph
           direction={direction}
-          label={stat.deltaLabel ?? (direction === 'down' ? 'Down' : 'Up')}
+          label={stat.deltaLabel}
           ink={{ light: light('--primary12'), dark: dark('--primary12'), print: print('--primary12') }}
           lineHeight={parseFloat(String(style.lineHeight))}
           scope={scope}

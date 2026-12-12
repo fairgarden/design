@@ -43,6 +43,9 @@ export function NavDrawerBasic() {
             <NavDrawerLink href="/accessibility">Accessibility settings</NavDrawerLink>
           </NavDrawerFooter>
         }
+        label="Menu"
+        closeLabel="Close"
+        navLabel="Main"
       >
         <NavDrawerGroup label="Our Work">
           <NavDrawerLink href="/our-work">Our work</NavDrawerLink>

@@ -31,12 +31,12 @@ always paired with a word, so fill is never the only signal \[D58].
 
 **RadioFeedback Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                 |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the word. Never defaulted \[D133].                     |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the glyph. Omitted, the status scale (green or red). |
-| status    | `RadioFeedbackStatus`                                                                                                                                                                                                                                                                                                                              | -       | `success` for the correct answer, `danger` for a wrong pick.                |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The word; defaults to "Correct" or "Not quite".                             |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                     |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------ |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the word. Never defaulted \[D133].                         |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the glyph. Omitted, the status scale (green or red).     |
+| status    | `RadioFeedbackStatus`                                                                                                                                                                                                                                                                                                                              | -       | `success` for the correct answer, `danger` for a wrong pick.                    |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The word: "Correct", "Not quite". Required: the glyph is never the only signal. |
 
 ### RadioGroup
 
@@ -132,8 +132,8 @@ type RadioFeedbackProps = {
     | 'teal'
     | 'yellow'
     | null;
-  /** The word; defaults to "Correct" or "Not quite". */
-  children?: React.ReactNode;
+  /** The word: "Correct", "Not quite". Required: the glyph is never the only signal. */
+  children: React.ReactNode;
 };
 ```
 

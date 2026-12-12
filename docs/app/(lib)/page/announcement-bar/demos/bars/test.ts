@@ -56,7 +56,8 @@ test('bars renders a ruled bar, a countdown and two fields', async ({ page }) =>
   await expect(time).toHaveAttribute('datetime', '2026-12-31T17:00:00.000Z')
   await expect(time.locator('[aria-hidden="true"]')).toHaveText(/01\s*d\s*01\s*h\s*30\s*min/)
   await expect(time.locator('[aria-live="polite"]')).toHaveText('1 d, 1 h, 30 min left')
-  await expect(time).toContainText('Ends 31 Dec 2026')
+  // The date is written in the page's locale.
+  await expect(time).toContainText('Ends Dec 31, 2026')
 
   // A forest field bar with its link, set in a field Ground inside the aside.
   const field = bars.nth(2)

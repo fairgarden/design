@@ -31,6 +31,11 @@ export function SectionBarSection() {
         ]}
         current="Neighbor-led stewardship"
         sections={sections}
+        label="In this section"
+        breadcrumbLabel="Breadcrumb"
+        toggleLabel="Page path"
+        overflowLabel="More levels"
+        jumpLabel="Jump to"
       />
       {sections.map((section) => (
         <section key={section.id} id={section.id} className={styles.section}>

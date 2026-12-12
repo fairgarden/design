@@ -6,7 +6,7 @@ A value chosen from a filtered list, such as countries, species or members, with
 import { Combobox } from '@fairgarden/design/forms/combobox'
 ```
 
-Options are `{ value, label }` objects, or titled groups. The box is the field box, with the ring on any focus; focus stays in the input while the arrow keys highlight rows. Label it with `<FieldLabel nativeLabel={false}>`. When nothing matches, the empty row keeps what the user typed ("No matches for 'egrit'") instead of closing; while suggestions load it reads "Searching…"; a fetch failure shows the danger glyph and a message.
+Options are `{ value, label }` objects, or titled groups. The box is the field box, with the ring on any focus; focus stays in the input while the arrow keys highlight rows. Label it with `<FieldLabel nativeLabel={false}>`. When nothing matches, the empty row, `emptyText`, shows instead of closing; pass a function to keep what the user typed ("No matches for 'egrit'"). While suggestions load it reads `loadingText`; a fetch failure shows the danger glyph and a message.
 
 ## Single, multiple and states
 

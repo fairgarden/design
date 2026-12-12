@@ -33,12 +33,25 @@ export function AutocompleteStates() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel>Street Address</FieldLabel>
-        <Autocomplete items={streets} placeholder="Start with the number…" />
+        <Autocomplete
+          items={streets}
+          placeholder="Start with the number…"
+          clearLabel="Clear"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
         <FieldDescription>Pick a suggestion or keep typing.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel>Meeting Place</FieldLabel>
-        <Autocomplete items={places} icon="search" showTrigger placeholder="Town or park…" />
+        <Autocomplete
+          items={places}
+          icon="search"
+          showTrigger
+          placeholder="Town or park…"
+          triggerLabel="Show suggestions"
+          clearLabel="Clear"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
       <Field>
         <FieldLabel>Nearest Station</FieldLabel>
@@ -48,6 +61,9 @@ export function AutocompleteStates() {
           loading={loading}
           onValueChange={(value) => setLoading(value.trim() !== '')}
           placeholder="Type to search…"
+          clearLabel="Clear"
+          emptyText={(query) => `No matches for '${query}'`}
+          loadingText="Searching…"
         />
       </Field>
       <Field>
@@ -57,11 +73,18 @@ export function AutocompleteStates() {
           filter={null}
           error="Couldn't load suggestions. Keep typing or try again."
           placeholder="Type to search…"
+          clearLabel="Clear"
+          emptyText={(query) => `No matches for '${query}'`}
         />
       </Field>
       <Field disabled>
         <FieldLabel>County</FieldLabel>
-        <Autocomplete items={streets} defaultValue="Heron County" />
+        <Autocomplete
+          items={streets}
+          defaultValue="Heron County"
+          clearLabel="Clear"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
     </div>
   )

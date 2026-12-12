@@ -24,6 +24,13 @@ interface Options {
   field?: (typeof grounds)[number]['field']
 }
 
+const statusLabels: Record<Status, string> = {
+  info: 'Information',
+  success: 'Success',
+  warning: 'Warning',
+  danger: 'Error',
+}
+
 function add(id: string, status: Status, options: Options = {}) {
   const { title = true, body = true, withAction = false, ground, field } = options
   const targets: ParityCase['targets'] = [{ web: { testId: 'alert' }, email: { testId: 'alert' }, checks: ['box', 'text'] }]
@@ -37,6 +44,7 @@ function add(id: string, status: Status, options: Options = {}) {
       <div data-testid="alert">
         <Alert
           status={status}
+          statusLabel={statusLabels[status]}
           title={title ? lead : undefined}
           action={withAction ? <Button variant="outline">{action}</Button> : undefined}
         >
@@ -48,6 +56,7 @@ function add(id: string, status: Status, options: Options = {}) {
       <div data-testid="alert">
         <EmailAlert
           status={status}
+          statusLabel={statusLabels[status]}
           title={title ? lead : undefined}
           action={withAction ? <EmailButton href="https://example.org/give">{action}</EmailButton> : undefined}
         >

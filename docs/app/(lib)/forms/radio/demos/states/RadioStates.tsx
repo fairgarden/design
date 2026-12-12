@@ -51,19 +51,23 @@ export function RadioStates() {
         >
           <Radio
             value="killdeer"
-            feedback={answer ? <RadioFeedback status="success" /> : null}
+            feedback={answer ? <RadioFeedback status="success">Correct</RadioFeedback> : null}
           >
             Killdeer
           </Radio>
           <Radio
             value="heron"
-            feedback={answer === 'heron' ? <RadioFeedback status="danger" /> : null}
+            feedback={
+              answer === 'heron' ? <RadioFeedback status="danger">Not quite</RadioFeedback> : null
+            }
           >
             Great Blue Heron
           </Radio>
           <Radio
             value="swift"
-            feedback={answer === 'swift' ? <RadioFeedback status="danger" /> : null}
+            feedback={
+              answer === 'swift' ? <RadioFeedback status="danger">Not quite</RadioFeedback> : null
+            }
           >
             Chimney Swift
           </Radio>

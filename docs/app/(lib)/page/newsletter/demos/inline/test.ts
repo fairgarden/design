@@ -1,10 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
-
-// Ground's own element. Every component root writes data-ground too, so
-// the Ground is the one carrying a class of ground.module.css, whose hash
-// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
-const GROUND = '[class*="NWVyXW_"]'
+import { groundSelector } from '../../../../moduleSelector'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -33,7 +29,9 @@ test('inline shows the footer form on the night band', async ({ page }) => {
 
   const demo = await openDemo(page)
 
-  const band = demo.locator(`[data-ground="night"]${GROUND}`)
+  // Every component root writes data-ground too; this is a Ground's own element.
+  const ground = await groundSelector(page)
+  const band = demo.locator(`[data-ground="night"]${ground}`)
   await expect(band).toHaveCount(1)
   await expect(band).toHaveAttribute('data-theme', 'dark')
 

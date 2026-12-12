@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import { SidebarNav, type SidebarNavItem } from '@fairgarden/design/navigation/sidebar-nav'
 import styles from './collapsible.module.css'
@@ -47,7 +49,13 @@ const handbook: SidebarNavItem[] = [
 export function SidebarNavCollapsible() {
   return (
     <div className={styles.column}>
-      <SidebarNav items={handbook} currentPath="/handbook/watering" label="Handbook" collapsible />
+      <SidebarNav
+        items={handbook}
+        currentPath="/handbook/watering"
+        label="Handbook"
+        collapsible
+        toggleLabel={(title) => `${title} pages`}
+      />
     </div>
   )
 }

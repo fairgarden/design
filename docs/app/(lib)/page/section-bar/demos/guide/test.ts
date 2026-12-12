@@ -85,7 +85,7 @@ test('guide Listen and Jump to move focus to the section heading', async ({ page
 
   // Jump to by keyboard: Escape closes it with focus back on the trigger.
   const trigger = bar.getByRole('button', { name: /^Jump to/ })
-  const panel = page.getByRole('navigation', { name: 'On this page' })
+  const panel = page.getByRole('navigation', { name: 'Jump to', exact: true })
   await trigger.focus()
   await page.keyboard.press('Enter')
   await expect(panel).toBeVisible()

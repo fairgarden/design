@@ -8,6 +8,7 @@ import { useScrollAnchor } from '@fairgarden/docs/useScrollAnchor'
 
 import type { CodeBlockOptions } from '../code-block/CodeBlock'
 import { SWAP_ANCHOR_MS, variantItems } from '../code-block/CodeBlockFrame'
+import { useCodeBlockWords } from '../code-block/CodeBlockWords'
 import { Select } from '../../forms/select'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -96,6 +97,7 @@ export type DemoFrameProps = ContentFrameProps<object> & {
 export function DemoFrame(props: DemoFrameProps) {
   const { component, children, renderPreview, primary, secondary, className } = props
   const scope = useScopeAttributes()
+  const words = useCodeBlockWords()
   const { variants, selectedVariant, selectVariant, hasComponent, error, focusRef } =
     useContentFrame()
 
@@ -116,7 +118,7 @@ export function DemoFrame(props: DemoFrameProps) {
         {items.length > 1 ? (
           <div ref={barRef} className={styles.bar}>
             <Select
-              aria-label="Variant"
+              aria-label={words.variant}
               items={items}
               value={selectedVariant}
               // The code selects the variant: nothing can until it has loaded.

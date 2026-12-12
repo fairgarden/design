@@ -40,8 +40,7 @@ test('tabs shows the strip with Back to top on a white band', async ({ page }) =
   // Back to top leads, then the cells in section order.
   const links = bar.getByRole('link')
   await expect(links).toHaveCount(sections.length + 1)
-  // Back to top is icon-only (aria-label), so the labelled cells follow in section order.
-  await expect(links.filter({ hasText: /\S/ })).toHaveText(sections)
+  await expect(links).toHaveText(['Back to top', ...sections])
   await expect(links.first()).toHaveAccessibleName('Back to top')
   await expect(links.first()).toHaveAttribute('href', '#tabs-top')
   for (const name of sections) {
@@ -109,7 +108,7 @@ test.describe('below 1024 px', () => {
     const trigger = bar.getByRole('button', { name: /^Jump to/ })
     await expect(trigger).toHaveAccessibleName('Jump to: FairGarden')
     await trigger.click()
-    const panel = page.getByRole('navigation', { name: 'On this page' })
+    const panel = page.getByRole('navigation', { name: 'Jump to', exact: true })
     await expect(panel.getByRole('link')).toHaveText(sections)
     await page.keyboard.press('Escape')
     await expect(panel).toBeHidden()

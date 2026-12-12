@@ -21,14 +21,14 @@ nothing moves around it. Hidden in print.
 
 | Prop        | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                           |
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name. Default "Documentation".                                                                                                                                         |
-| collapsible | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Groups become independent Collapsibles, each heading with the D109&#xA;glyph; the group holding the current page opens by default. Default&#xA;`false`: every group open, no toggles. |
+| label\*     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Documentation".                                                                                                                                                 |
+| collapsible | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | Groups become independent Collapsibles, each heading with the D109&#xA;glyph; the group holding the current page opens by default. Default&#xA;`false`: every group open, no toggles. |
 | currentPath | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path; its link takes `aria-current="page"`.                                                                                                                    |
-| items       | `SidebarNavItem[]`                                                                                                                                                                                                                                                                                                                                 | -       | The page tree: groups (a caps heading over its pages) and, rarely,&#xA;top-level pages. Plain data, so the desktop column and the drawer&#xA;render the same object.                  |
+| items\*     | `SidebarNavItem[]`                                                                                                                                                                                                                                                                                                                                 | -       | The page tree: groups (a caps heading over its pages) and, rarely,&#xA;top-level pages. Plain data, so the desktop column and the drawer&#xA;render the same object.                  |
 | primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted \[D133].                                                                                                                                |
 | renderLink  | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`.&#xA;Default: a plain `<a href>`.                                                                                       |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                      |
-| toggleLabel | `((title: string) => string)`                                                                                                                                                                                                                                                                                                                      | -       | The toggle's accessible name for a group. Default: "{title} pages".                                                                                                                   |
+| toggleLabel | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The accessible name of a linked group's toggle: "Guides pages", from&#xA;a function given the group's title.                                                                          |
 
 ## Additional Types
 
@@ -68,7 +68,10 @@ type SidebarNavItem = {
 Props for SidebarNav: `nav` props, the page tree, the current path and the color axes.
 
 ```typescript
-type SidebarNavProps = {
+type SidebarNavProps = (
+  | { collapsible: boolean | undefined; toggleLabel: Words<[string]> }
+  | { collapsible?: false; toggleLabel?: Words<[string]> }
+) & {
   /**
    * The page tree: groups (a caps heading over its pages) and, rarely,
    * top-level pages. Plain data, so the desktop column and the drawer
@@ -77,16 +80,8 @@ type SidebarNavProps = {
   items: SidebarNavItem[];
   /** The current page's URL path; its link takes `aria-current="page"`. */
   currentPath?: string;
-  /** The landmark's name. Default "Documentation". */
-  label?: string;
-  /**
-   * Groups become independent Collapsibles, each heading with the D109
-   * glyph; the group holding the current page opens by default. Default
-   * `false`: every group open, no toggles.
-   */
-  collapsible?: boolean;
-  /** The toggle's accessible name for a group. Default: "{title} pages". */
-  toggleLabel?: (title: string) => string;
+  /** The landmark's name: "Documentation". */
+  label: string;
   /**
    * Builds each anchor, e.g. `(href) => <NextLink href={href} />`.
    * Default: a plain `<a href>`.

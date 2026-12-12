@@ -22,7 +22,7 @@ a Number Field. A range passes an array `value` / `defaultValue`.
 | primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every part (track edge, indicator, thumb edge,&#xA;ticks, value). Never defaulted; omitted, it inherits the scope \[D133].                                    |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: unused by the slider itself. Never defaulted.                                                                                                               |
 | stepped     | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Shows the tick scale under the track: minor and major ticks, major labels. Default `false`.                                                                                        |
-| thumbLabels | `string[]`                                                                                                                                                                                                                                                                                                                                         | -       | Accessible names per thumb, needed for a range ("Minimum price", "Maximum price").                                                                                                 |
+| thumbLabels | `string[]`                                                                                                                                                                                                                                                                                                                                         | -       | Each thumb's accessible name, in order: "Minimum price" and "Maximum price". Required for a range.                                                                                 |
 
 ## Additional Types
 
@@ -125,7 +125,7 @@ type SliderProps<Value extends number | number[] = number | number[]> = {
   marks?: SliderMark[];
   /** `stepped` only: the minor tick spacing. Default `step`. */
   minorStep?: number;
-  /** Accessible names per thumb, needed for a range ("Minimum price", "Maximum price"). */
+  /** Each thumb's accessible name, in order: "Minimum price" and "Maximum price". Required for a range. */
   thumbLabels?: string[];
 };
 ```

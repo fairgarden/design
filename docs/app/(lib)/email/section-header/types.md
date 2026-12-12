@@ -144,7 +144,7 @@ The "See all" link: a standalone link in `type-label` caps with a trailing arrow
 type SectionHeaderSeeAll = {
   /** The destination. */
   href: string;
-  /** Authored in sentence case; the style sets the caps. Default "See all". */
-  label?: React.ReactNode;
+  /** The link's words, "See all", authored in sentence case; the style sets the caps. */
+  label: React.ReactNode;
 };
 ```

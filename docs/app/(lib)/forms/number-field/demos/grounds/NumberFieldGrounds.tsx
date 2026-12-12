@@ -14,7 +14,13 @@ export function NumberFieldGrounds() {
           <p className={styles.name}>{preset}</p>
           <Field>
             <FieldLabel>Campers</FieldLabel>
-            <NumberField min={1} max={8} defaultValue={2} />
+            <NumberField
+              min={1}
+              max={8}
+              defaultValue={2}
+              decrementLabel="Decrease"
+              incrementLabel="Increase"
+            />
           </Field>
           <Field>
             <FieldLabel>Distance</FieldLabel>

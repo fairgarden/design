@@ -5,6 +5,7 @@ import { Meter as BaseMeter } from '@base-ui/react/meter'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { resolveClassName } from '../../utils/className'
+import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
@@ -93,13 +94,14 @@ export type MeterProps = Omit<BaseMeter.Root.Props, 'children' | 'value'> & {
   secondary?: MeterVariants['secondary']
   /** The label, in caps (`type-label`); author it in sentence case. */
   label?: React.ReactNode
-  /** Formats the visible value (`type-data`): "62%", "4.2 of 10 GB". Default: the Base UI formatted value. */
+  /** Formats the visible value (`type-data`): "62%", "4.2 of 10 GB". Default: the formatted value in the provider's locale. */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /**
    * `ordinal` only: the stop labels in order (author them in sentence case;
-   * CSS sets the caps). `min` becomes 0 and `max` the last index.
+   * CSS sets the caps). `min` becomes 0 and `max` the last index. Strings,
+   * since the active one is also the meter's `aria-valuetext`.
    */
-  stops?: readonly React.ReactNode[]
+  stops?: readonly string[]
   /** A limit, drawn as a --size-px-2-5 tick at --border-size-2 across the track (`bar`). */
   threshold?: number
   /** The status beside the value; always with `statusText`. */
@@ -126,6 +128,7 @@ export function Meter(props: MeterProps) {
     status,
     statusText,
     getAriaValueText,
+    locale: localeProp,
     className,
     value,
     min: minProp = 0,
@@ -134,6 +137,7 @@ export function Meter(props: MeterProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const statusId = React.useId()
   const resolvedKind = kind ?? 'bar'
   const ordinalStops = resolvedKind === 'ordinal' ? (stops ?? []) : null
@@ -150,9 +154,7 @@ export function Meter(props: MeterProps) {
   const activeStop = ordinalStops?.[activeIndex]
   const ariaValueText =
     getAriaValueText ??
-    (ordinalStops && (typeof activeStop === 'string' || typeof activeStop === 'number')
-      ? () => String(activeStop)
-      : undefined)
+    (activeStop === undefined ? undefined : () => activeStop)
 
   let track: React.ReactNode
   let after: React.ReactNode = null
@@ -246,6 +248,7 @@ export function Meter(props: MeterProps) {
       value={value}
       min={min}
       max={max}
+      locale={localeProp ?? locale}
       getAriaValueText={ariaValueText}
       aria-describedby={status ? statusId : rest['aria-describedby']}
       className={resolvedClassName}

@@ -27,6 +27,8 @@ export function ChartLines() {
       valueLabel="Birds counted"
       caption="Warblers overtook sparrows in 2024 as the hedgerows matured."
       source="Source: Spring bird count, one morning each May."
+      tableLabel="Show Data Table"
+      tableOpenLabel="Hide Data Table"
     />
   )
 }

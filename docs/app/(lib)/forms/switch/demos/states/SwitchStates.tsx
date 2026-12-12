@@ -28,16 +28,18 @@ export function SwitchStates() {
           onCheckedChange={save}
           aria-busy={saving}
           description="Applies at once; saving takes a moment."
+          stateLabels={{ on: 'On', off: 'Off' }}
+          busyLabel="Saving…"
         >
           Email Alerts
         </Switch>
-        <Switch>Trail Closures</Switch>
-        <Switch disabled>Text Messages</Switch>
-        <Switch disabled defaultChecked>
+        <Switch stateLabels={{ on: 'On', off: 'Off' }}>Trail Closures</Switch>
+        <Switch disabled stateLabels={{ on: 'On', off: 'Off' }}>Text Messages</Switch>
+        <Switch disabled defaultChecked stateLabels={{ on: 'On', off: 'Off' }}>
           Member Mail
         </Switch>
       </div>
-      <Switch kind="inline" defaultChecked>
+      <Switch kind="inline" defaultChecked stateLabels={{ on: 'On', off: 'Off' }}>
         Show Elevation
       </Switch>
     </div>

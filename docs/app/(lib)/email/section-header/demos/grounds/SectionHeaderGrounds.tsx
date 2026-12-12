@@ -6,7 +6,7 @@ import { SectionHeader } from '@fairgarden/design/email/section-header'
 
 export function SectionHeaderGrounds() {
   return (
-    <Email preview="Section heads on a tide band, a forest field and the night band">
+    <Email preview="Section heads on a tide band, a forest field and the night band" lang="en">
       <Ground preset="tide">
         <Section>
           <SectionHeader

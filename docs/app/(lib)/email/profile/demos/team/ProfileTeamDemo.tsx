@@ -26,7 +26,7 @@ const board = [
 
 export function ProfileTeamDemo() {
   return (
-    <Email preview="Meet the board that will guide Riverbend through 2027.">
+    <Email preview="Meet the board that will guide Riverbend through 2027." lang="en">
       <Section gap={5}>
         <Text type="h2">Meet your new board</Text>
         <Profile kind="byline">

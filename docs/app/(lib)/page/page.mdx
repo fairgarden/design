@@ -67,7 +67,7 @@ The page's heaviest band and closing summary, required on every page: action blo
     - Additional types
 - Exports:
   - Footer
-    - Props: address, backToTop, blocks, brand, colophon, contact, copyright, headingLevel, kind, legal, locale, newsletter, newsletterColumn, newsletterUrl, organization, preset, primary, secondary, signoff, sitemap, sitemapLabel, social, straddle, wordmark
+    - Props: address, backToTop, blocks, brand, colophon, contact, copyright, externalLabel, headingLevel, kind, legal, legalLabel, locale, newsletter, newsletterColumn, newsletterUrl, newsletterUrlLabel, organization, preset, primary, printedOnText, secondary, signoff, sitemap, sitemapLabel, social, straddle, wordmark
   - FooterBlock
     - Props: action, children, heading, headingLevel, icon
 - Types: FooterBackToTop, FooterBlockProps, FooterContactItem, FooterLegalLink, FooterProps, FooterSocialLink, SitemapLink, SitemapSection, footer
@@ -94,8 +94,8 @@ The page's one sticky bar on deep content: where you are, and a jump to any sect
   - API Reference
 - Exports:
   - SectionBar
-    - Props: activeSection, capped, current, docked, items, jumpLabel, kind, label, listen, morph, onActiveSectionChange, onDockChange, preset, primary, renderLink, search, secondary, sections, share, toTop, toggleLabel, tools
-- Types: SectionBarKind, SectionBarListen, SectionBarProps, SectionBarSection, sectionBar
+    - Props: activeSection, breadcrumbLabel, capped, current, docked, items, jumpLabel, kind, label, listen, morph, onActiveSectionChange, onDockChange, overflowLabel, preset, primary, renderLink, search, secondary, sections, share, toTop, toggleLabel, tools
+- Types: SectionBarKind, SectionBarListen, SectionBarProps, SectionBarSection, SectionBarToTop, sectionBar
 
 </details>
 
@@ -189,8 +189,8 @@ Email capture, as the inline footer form, the royal straddle card, a band or a r
   - API Reference
 - Exports:
   - Newsletter
-    - Props: busy, busyLabel, consent, emailError, emailLabel, emailPlaceholder, field, grained, heading, headingLevel, icon, kind, legal, onSubscribe, pitch, postcode, primary, printUrl, reading, secondary, status, statusMessage, submitLabel, successTitle
-- Types: NewsletterBandField, NewsletterProps, NewsletterStatusKind, NewsletterValues, newsletter, newsletterStatus
+    - Props: busy, busyLabel, consent, emailError, emailLabel, emailPlaceholder, field, grained, heading, headingLevel, icon, kind, legal, onSubscribe, pitch, postcode, primary, printLabel, printUrl, reading, secondary, status, statusMessage, submitLabel, successTitle, warningLabel
+- Types: NewsletterBandField, NewsletterPostcode, NewsletterProps, NewsletterStatusKind, NewsletterValues, newsletter, newsletterStatus
 
 </details>
 
@@ -238,9 +238,9 @@ One short, authored site notice per page: a closure, a deadline, shipping terms,
     - Additional types
 - Exports:
   - AnnouncementBar
-    - Props: children, countdown, dismissLabel, dismissible, kind, link, onDismiss, preset, primary, record, ruled, secondary, storageKey, voice
+    - Props: aria-label, children, countdown, dismissLabel, dismissible, kind, link, onDismiss, preset, primary, record, ruled, secondary, storageKey, voice
   - AnnouncementBarAccent
-- Types: AnnouncementBarAccentProps, AnnouncementBarProps, AnnouncementCountdown, AnnouncementField, announcementBar
+- Types: AnnouncementBarAccentProps, AnnouncementBarProps, AnnouncementCountdown, AnnouncementField, AnnouncementRemaining, announcementBar
 
 </details>
 

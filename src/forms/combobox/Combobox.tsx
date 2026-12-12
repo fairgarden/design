@@ -18,6 +18,7 @@ import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './combobox.module.css'
 
 /*
@@ -115,8 +116,43 @@ type RootProps<Multiple extends boolean | undefined> = Omit<
   | 'isItemEqualToValue'
 >
 
+type ComboboxLoadingProps =
+  | {
+      /** Shows the loading row, in `loadingText`, while suggestions load. */
+      loading: boolean | undefined
+      /** The loading row's words: "Searching…". */
+      loadingText: React.ReactNode
+    }
+  | { loading?: false; loadingText?: React.ReactNode }
+
+type ComboboxCreateProps =
+  | {
+      /**
+       * Adds the creatable row, in `createText`, when nothing matches exactly
+       * (flat lists only). Called with the query; add the option to `items`
+       * and select it through `value`.
+       */
+      onCreate: ((query: string) => void) | undefined
+      /** The add row's words, after its +: "Add 'Hemlock'", from a function given what the reader typed. */
+      createText: Words<[query: string]>
+    }
+  | { onCreate?: undefined; createText?: Words<[query: string]> }
+
+type ComboboxChipsProps<Multiple extends boolean | undefined> = Multiple extends true
+  ? {
+      /** A chip ×'s accessible name: "Remove Oak Savanna", from a function given the chip's label. */
+      removeLabel: Words<[label: string]>
+    }
+  : { removeLabel?: Words<[label: string]> }
+
 /** Props for Combobox: Base UI Combobox.Root props plus the options, rows and color axes. */
-export type ComboboxProps<Multiple extends boolean | undefined = false> = RootProps<Multiple> & {
+export type ComboboxProps<Multiple extends boolean | undefined = false> =
+  ComboboxOwnProps<Multiple> &
+    ComboboxLoadingProps &
+    ComboboxCreateProps &
+    ComboboxChipsProps<Multiple>
+
+type ComboboxOwnProps<Multiple extends boolean | undefined> = RootProps<Multiple> & {
   /** The options, or titled groups. Base UI filters them as the user types. */
   items: ComboboxItems
   /** `true` chooses several values, shown as removable chips in the box. Default `false`. */
@@ -133,31 +169,17 @@ export type ComboboxProps<Multiple extends boolean | undefined = false> = RootPr
   placeholder?: string
   /** A leading icon in the box, such as `search` (inline tier). */
   icon?: IconName
-  /** The empty row. Default "No matches for '[query]'". Keep what the user typed. */
-  emptyText?: (query: string) => React.ReactNode
-  /** Shows the loading row ("Searching…") while suggestions load. */
-  loading?: boolean
-  /** The loading row's words. Default "Searching…". */
-  loadingText?: React.ReactNode
+  /** The empty row: "No matches for 'hemlok'", from a function given what the reader typed, or words without it. */
+  emptyText: Words<[query: string]>
   /**
    * A fetch failure, shown with the danger glyph instead of silently
    * closing: "Couldn't load suggestions. Keep typing or try again."
    */
   error?: React.ReactNode
-  /**
-   * Adds the creatable row "+ Add '[query]'" when nothing matches exactly
-   * (flat lists only). Called with the query; add the option to `items`
-   * and select it through `value`.
-   */
-  onCreate?: (query: string) => void
-  /** The add row's words. Default "Add '[query]'". */
-  createText?: (query: string) => React.ReactNode
-  /** The clear ×'s accessible name. Default "Clear". */
-  clearLabel?: string
-  /** The chevron's accessible name. Default "Show options". */
-  triggerLabel?: string
-  /** A chip ×'s accessible name. Default "Remove [label]". */
-  removeLabel?: (label: string) => string
+  /** The clear ×'s accessible name: "Clear". */
+  clearLabel: React.ReactNode
+  /** The chevron's accessible name: "Show options". */
+  triggerLabel: React.ReactNode
   /** Names the input when no visible label exists. Prefer a `FieldLabel`. */
   'aria-label'?: string
   /** Class names for the box, added after the module's own. */
@@ -210,15 +232,15 @@ export function Combobox<Multiple extends boolean | undefined = false>(
     onInputValueChange,
     placeholder,
     icon,
-    emptyText = (query: string) => `No matches for '${query}'`,
+    emptyText,
     loading = false,
-    loadingText = 'Searching…',
+    loadingText,
     error,
     onCreate,
-    createText = (query: string) => `Add '${query}'`,
-    clearLabel = 'Clear',
-    triggerLabel = 'Show options',
-    removeLabel = (label: string) => `Remove ${label}`,
+    createText,
+    clearLabel,
+    triggerLabel,
+    removeLabel,
     'aria-label': ariaLabel,
     className,
     plate,
@@ -327,9 +349,9 @@ export function Combobox<Multiple extends boolean | undefined = false>(
                   <span className={chipParts.label}>{option.label}</span>
                   <BaseCombobox.ChipRemove
                     className={`${chipParts.remove} ${iconHost}`}
-                    aria-label={removeLabel(option.label)}
                   >
                     <Icon name="close" weight="interactive" />
+                    <VisuallyHidden>{say(removeLabel, option.label)}</VisuallyHidden>
                   </BaseCombobox.ChipRemove>
                   <svg className={chipParts.edge} aria-hidden="true" focusable="false">
                     <rect className={chipParts.edgeLine} width="100%" height="100%" />
@@ -343,16 +365,17 @@ export function Combobox<Multiple extends boolean | undefined = false>(
       ) : (
         inputNode
       )}
-      <BaseCombobox.Clear className={`${styles.clear} ${iconHost}`} aria-label={clearLabel}>
+      <BaseCombobox.Clear className={`${styles.clear} ${iconHost}`}>
         <Icon name="close" weight="interactive" />
+        <VisuallyHidden>{clearLabel}</VisuallyHidden>
       </BaseCombobox.Clear>
       <BaseCombobox.Trigger
         className={`${styles.trigger} ${iconHost}`}
-        aria-label={triggerLabel}
         // Base UI points the chevron at the field label; its name is `triggerLabel`.
         aria-labelledby={undefined}
       >
         <Icon name="expand_more" weight="interactive" className={styles.chevron} />
+        <VisuallyHidden>{triggerLabel}</VisuallyHidden>
       </BaseCombobox.Trigger>
       <svg className={styles.edge} aria-hidden="true" focusable="false">
         <rect className={styles.edgeLine} width="100%" height="100%" />
@@ -368,7 +391,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
         className={[styles.item, styles.addRow].join(' ')}
       >
         <Icon name="add" className={styles.addGlyph} />
-        <span className={styles.itemText}>{createText(option.label)}</span>
+        <span className={styles.itemText}>{say(createText, option.label)}</span>
       </BaseCombobox.Item>
     ) : (
       <BaseCombobox.Item
@@ -440,7 +463,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
             <OverlayScope>
               <ComboboxStatusRow loading={loading} loadingText={loadingText} error={error} />
               <BaseCombobox.Empty className={styles.empty}>
-                {loading || error ? null : emptyText(query)}
+                {loading || error ? null : say(emptyText, query)}
               </BaseCombobox.Empty>
               <BaseCombobox.List className={styles.list}>
                 {isGroups(viewItems)
@@ -469,7 +492,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
 }
 
 /**
- * The loading row ("Searching…", busy wording [D84]) and the fetch-failure
+ * The loading row (`loadingText`, busy wording [D84]) and the fetch-failure
  * row, in a polite live region that stays mounted. The failure carries the
  * danger scale for its glyph.
  */

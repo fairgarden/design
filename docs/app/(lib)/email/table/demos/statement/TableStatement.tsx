@@ -42,7 +42,7 @@ function GiftRow({ gift }: { gift: Gift }) {
 export function TableStatement() {
   const total = gifts.reduce((sum, gift) => sum + gift.amount, 0)
   return (
-    <Email preview="Your 2026 giving statement">
+    <Email preview="Your 2026 giving statement" lang="en">
       <Section gap={5}>
         <Text type="h2">Your 2026 Giving Statement</Text>
         <Text>Thank you for giving four times this year. Here is every gift, for your tax records.</Text>

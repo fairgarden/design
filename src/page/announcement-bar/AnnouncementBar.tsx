@@ -7,8 +7,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Ground, type PageGroundPreset } from '../../foundations/ground'
 import { Icon, iconHost } from '../../foundations/icon'
 import { Link } from '../../actions/link'
+import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './announcement-bar.module.css'
 
 /*
@@ -95,20 +97,45 @@ export interface AnnouncementCountdown {
   /** The text that replaces the digits at zero, e.g. "Sale ended". */
   expired: React.ReactNode
   /**
-   * The printed end date line. Default "Ends 30 Sept 2026", formatted from
-   * `end` in `locale` and the reader's time zone once the page has loaded.
+   * The printed end date line: "Ends 30 Sept 2026", from a function given
+   * the date, in `locale` and the reader's time zone once the page has
+   * loaded. Default: the date alone.
    */
-  endLabel?: string
-  /** The locale for the default end label. Default `en-GB`. */
+  endText?: Words<[date: string]>
+  /** The locale `endText`'s date is written in. Default: the provider's. */
   locale?: string
-  /** Unit labels after the day, hour and minute cells. Default `d`, `h`, `min`. */
-  units?: readonly [days: string, hours: string, minutes: string]
+  /** Unit labels after the day, hour and minute cells: "d", "h" and "min". */
+  units: readonly [days: string, hours: string, minutes: string]
+  /**
+   * The time left, announced at most once a minute: "2 days, 4 hours and
+   * 10 minutes left", from a function given it, so each unit takes its own
+   * plural. Default: the cells read in order, "2 d, 4 h, 10 min".
+   */
+  remainingText?: Words<[left: AnnouncementRemaining]>
 }
+
+/** The time left to a countdown's end. */
+export interface AnnouncementRemaining {
+  days: number
+  hours: number
+  minutes: number
+}
+
+type AnnouncementDismissProps =
+  | {
+      /** Adds the dismiss button (`close`, in a 44 px target). Default `false`. */
+      dismissible: boolean | undefined
+      /** The dismiss button's accessible name: "Dismiss announcement". */
+      dismissLabel: React.ReactNode
+    }
+  | { dismissible?: false; dismissLabel?: React.ReactNode }
 
 interface AnnouncementBarCommonProps extends Omit<
   React.ComponentPropsWithRef<'aside'>,
-  'children'
+  'children' | 'aria-label'
 > {
+  /** The landmark's name: "Announcement". */
+  'aria-label': string
   /** The message: one short notice, authored; ≤ 2 lines at base, 1 from `--md-n-above`. */
   children: React.ReactNode
   /**
@@ -129,10 +156,6 @@ interface AnnouncementBarCommonProps extends Omit<
   record?: boolean
   /** Boxed countdown digits; a polite live region announces at most once a minute. */
   countdown?: AnnouncementCountdown
-  /** Adds the dismiss button (`close`, in a 44 px target). Default `false`. */
-  dismissible?: boolean
-  /** The dismiss button's accessible name. Default "Dismiss announcement". */
-  dismissLabel?: string
   /**
    * Remembers the dismissal per viewer under this key (browser storage), so
    * the bar stays gone on later visits. Change the key for a new notice.
@@ -177,7 +200,8 @@ interface AnnouncementBarFieldProps extends AnnouncementBarCommonProps {
  * record, countdown and dismissal, the kind with its preset, and the color
  * axes. `ruled` is required with `kind: bar` and excluded with `kind: field`.
  */
-export type AnnouncementBarProps = AnnouncementBarBarProps | AnnouncementBarFieldProps
+export type AnnouncementBarProps = (AnnouncementBarBarProps | AnnouncementBarFieldProps) &
+  AnnouncementDismissProps
 
 const STORAGE_PREFIX = 'fg-announcement-dismissed:'
 
@@ -206,7 +230,7 @@ function toDate(value: Date | string): Date {
 const pad = (value: number) => String(value).padStart(2, '0')
 
 /** Remaining whole days, hours and minutes to `end`, or null once it has passed. */
-function remaining(end: Date, now: number) {
+function remaining(end: Date, now: number): AnnouncementRemaining | null {
   const total = Math.floor((end.getTime() - now) / 60000)
   if (total <= 0) return null
   return {
@@ -217,7 +241,9 @@ function remaining(end: Date, now: number) {
 }
 
 function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
-  const { expired, locale = 'en-GB', units = ['d', 'h', 'min'] } = countdown
+  const { expired, units, endText, remainingText } = countdown
+  const provided = useLocale()
+  const locale = countdown.locale ?? provided.locale
   const end = toDate(countdown.end)
   // Server rendering cannot know "now": the digits fill in after mount.
   const [now, setNow] = React.useState<number | null>(null)
@@ -231,11 +257,10 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
   }, [])
 
   // Formatted in the reader's time zone, so only once mounted (print comes later).
-  const endLabel =
-    countdown.endLabel ??
-    (now == null
+  const endDate =
+    now == null
       ? null
-      : `Ends ${new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(end)}`)
+      : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(end)
   const left = now == null ? undefined : remaining(end, now)
 
   if (left === null) {
@@ -249,8 +274,10 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
   ]
   const spoken =
     left == null
-      ? ''
-      : `${left.days} ${units[0]}, ${left.hours} ${units[1]}, ${left.minutes} ${units[2]} left`
+      ? null
+      : remainingText == null
+        ? `${left.days} ${units[0]}, ${left.hours} ${units[1]}, ${left.minutes} ${units[2]}`
+        : say(remainingText, left)
 
   return (
     <time className={styles.countdown} dateTime={end.toISOString()}>
@@ -265,7 +292,9 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
       <span className={styles.visuallyHidden} aria-live="polite">
         {spoken}
       </span>
-      <span className={styles.endDate}>{endLabel}</span>
+      <span className={styles.endDate}>
+        {endDate == null || endText == null ? endDate : say(endText, endDate)}
+      </span>
     </time>
   )
 }
@@ -285,7 +314,7 @@ export function AnnouncementBar(props: AnnouncementBarProps) {
     link,
     countdown,
     dismissible,
-    dismissLabel = 'Dismiss announcement',
+    dismissLabel,
     storageKey,
     onDismiss,
     primary,
@@ -338,20 +367,18 @@ export function AnnouncementBar(props: AnnouncementBarProps) {
       {dismissible ? (
         <BaseButton
           className={`${styles.dismiss} ${iconHost}`}
-          aria-label={dismissLabel}
           onClick={dismiss}
         >
           <Icon name="close" weight="interactive" />
+          <VisuallyHidden>{dismissLabel}</VisuallyHidden>
         </BaseButton>
       ) : null}
     </>
   )
 
-  const aside = { ...rest, 'aria-label': rest['aria-label'] ?? 'Announcement' }
-
   if (resolvedKind === 'field') {
     return (
-      <aside {...aside} {...scope} className={classes}>
+      <aside {...rest} {...scope} className={classes}>
         <div className={styles.container}>
           <Ground
             kind="field"
@@ -371,7 +398,7 @@ export function AnnouncementBar(props: AnnouncementBarProps) {
   if (preset) {
     return (
       <Ground
-        {...aside}
+        {...rest}
         kind="band"
         preset={preset as PageGroundPreset}
         // The color props override the preset on the Ground itself.
@@ -386,7 +413,7 @@ export function AnnouncementBar(props: AnnouncementBarProps) {
   }
 
   return (
-    <aside {...aside} {...scope} className={classes}>
+    <aside {...rest} {...scope} className={classes}>
       {inner}
     </aside>
   )

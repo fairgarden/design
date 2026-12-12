@@ -8,13 +8,18 @@ import styles from './color.module.css'
 export function SwitchColor() {
   return (
     <div className={styles.grid}>
-      <Switch kind="inline" defaultChecked>
+      <Switch kind="inline" defaultChecked stateLabels={{ on: 'On', off: 'Off' }}>
         Scope Colors
       </Switch>
-      <Switch kind="inline" defaultChecked secondary="indigo">
+      <Switch
+        kind="inline"
+        defaultChecked
+        secondary="indigo"
+        stateLabels={{ on: 'On', off: 'Off' }}
+      >
         Secondary Indigo
       </Switch>
-      <Switch kind="inline" primary="plum">
+      <Switch kind="inline" primary="plum" stateLabels={{ on: 'On', off: 'Off' }}>
         Primary Plum
       </Switch>
     </div>

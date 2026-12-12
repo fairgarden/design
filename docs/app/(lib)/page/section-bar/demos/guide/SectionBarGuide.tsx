@@ -21,17 +21,31 @@ export function SectionBarGuide() {
         kind="guide"
         docked={docked}
         onDockChange={setDocked}
-        search={<Search label="Search the guide" hideSubmit items={birds} />}
+        search={
+          <Search
+            label="Search the guide"
+            placeholder="Search…"
+            clearLabel="Clear search"
+            hideSubmit
+            items={birds}
+            emptyText={(query) => `No results for '${query}'`}
+          />
+        }
         items={[
           { label: 'Field guide', href: '#guide-overview' },
           { label: 'Thrushes', href: '#guide-overview' },
         ]}
         current="Wood Thrush"
-        listen={{ href: '#guide-recordings', count: 6 }}
+        listen={{ href: '#guide-recordings', label: 'Listen', count: 6 }}
         sections={[
           { id: 'guide-overview', label: 'Overview' },
           { id: 'guide-recordings', label: 'Songs and calls' },
         ]}
+        label="In this section"
+        breadcrumbLabel="Breadcrumb"
+        toggleLabel="Page path"
+        overflowLabel="More levels"
+        jumpLabel="Jump to"
       />
       <section id="guide-overview" className={styles.section}>
         <h2 className={styles.heading}>Overview</h2>

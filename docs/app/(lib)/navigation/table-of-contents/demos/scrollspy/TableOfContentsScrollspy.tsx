@@ -62,7 +62,7 @@ export function TableOfContentsScrollspy() {
         </div>
       </div>
       <div className={styles.column}>
-        <TableOfContents items={headings} activeId={activeId} />
+        <TableOfContents items={headings} activeId={activeId} label="On this page" />
       </div>
     </div>
   )

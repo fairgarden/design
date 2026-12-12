@@ -103,14 +103,14 @@ export function Field(props: FieldProps) {
   )
 }
 
-/** Props for FieldLabel: Base UI Field.Label props plus the "(optional)" marker. */
+/** Props for FieldLabel: Base UI Field.Label props plus the marker. */
 export type FieldLabelProps = BaseField.Label.Props & {
   /**
-   * Appends the marker inside the label (§10.1): `true` writes
-   * "(optional)"; a string writes that marker instead, such as
-   * "(required)" where most fields are optional. Never an asterisk alone.
+   * The marker, after the label, part of it and in its ink (§10.1):
+   * "(optional)", or "(required)" where most fields are optional. Never an
+   * asterisk alone.
    */
-  optional?: boolean | string
+  marker?: React.ReactNode
 }
 
 /**
@@ -120,8 +120,7 @@ export type FieldLabelProps = BaseField.Label.Props & {
  * label then renders a `div` that focuses the control without opening it.
  */
 export function FieldLabel(props: FieldLabelProps) {
-  const { optional, className, children, nativeLabel, render, ...rest } = props
-  const marker = optional === true ? '(optional)' : optional || null
+  const { marker, className, children, nativeLabel, render, ...rest } = props
 
   return (
     <BaseField.Label
@@ -131,10 +130,10 @@ export function FieldLabel(props: FieldLabelProps) {
       className={resolveClassName(className, (extra) => cx(styles.label, extra))}
     >
       {children}
-      {marker ? (
+      {marker != null && marker !== false ? (
         <>
           {' '}
-          <span className={styles.optional}>{marker}</span>
+          <span className={styles.marker}>{marker}</span>
         </>
       ) : null}
     </BaseField.Label>
@@ -167,7 +166,8 @@ export type FieldErrorProps = Omit<BaseField.Error.Props, 'render'>
  * the `match` it names): the danger glyph in `--role-status`, then the
  * message in `type-caption` at `--font-weight-6` in `--primary12`. Word it
  * as what happened plus how to fix it (§1.9.2). Without children it shows
- * the browser's validation message.
+ * the browser's validation message, which is in the browser's language, not
+ * the page's.
  */
 export function FieldError(props: FieldErrorProps) {
   const { className, ...rest } = props

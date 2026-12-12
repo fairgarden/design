@@ -92,8 +92,8 @@ export type DocsLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children
     preset?: PageGroundPreset
     /** The `main` element's id, the skip link's target. Default "main". */
     mainId?: string
-    /** The skip link's words. Default "Skip to main content". */
-    skipLabel?: string
+    /** The skip link's words: "Skip to main content". */
+    skipLabel: React.ReactNode
     /** Override the page ground's primary. Never defaulted [D133]. */
     primary?: DocsLayoutVariants['primary']
     /** Override the page ground's secondary. Never defaulted. */
@@ -123,7 +123,7 @@ export function DocsLayout(props: DocsLayoutProps) {
     footer,
     preset: presetProp,
     mainId = 'main',
-    skipLabel = 'Skip to main content',
+    skipLabel,
     primary,
     secondary,
     className,
@@ -207,7 +207,8 @@ export function DocsLayoutDrawer(props: DocsLayoutDrawerProps) {
   return (
     <NavDrawer
       {...rest}
-      nav={layout?.sidebar}
+      // Outside a layout there is no sidebar to show.
+      nav={<>{layout?.sidebar}</>}
       inlineTarget={inlineTarget}
       triggerClassName={cx(styles.drawerTrigger, triggerClassName)}
     />

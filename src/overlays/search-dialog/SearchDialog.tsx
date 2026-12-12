@@ -10,6 +10,7 @@ import type {
 } from '@fairgarden/docs/useSearch/types'
 
 import { startExpandingTransition, useExpandingBoxName } from '../../foundations/expanding-box'
+import type { Words } from '../../utils/words'
 import { SearchDialogPopup } from './SearchDialogPopup'
 import { SearchDialogTrigger } from './SearchDialogTrigger'
 import type { SearchDialogVariants } from './variants'
@@ -75,8 +76,34 @@ export type SearchDialogSearchOptions = Omit<UseSearchOptions, 'sitemap'> & {
   searchBy?: SearchDialogSearchBy
 }
 
+/** A shortcut's keys, as the reader's keyboard prints them. */
+export interface SearchDialogKeyLabels {
+  /** The Control key: "Ctrl". Apple keyboards show ⌘ instead. */
+  control: string
+  /** The Escape key: "esc". */
+  escape: string
+}
+
+type SearchDialogShortcutProps =
+  | {
+      /**
+       * ⌘K / Ctrl K: a `keydown` listener on `window` in the capture phase,
+       * `preventDefault` + `stopPropagation`, guarded while open, opening or
+       * closing. Also shows the platform-aware hint and, from `--lg-n-above`,
+       * the Escape button in place of the close button. The hint renders
+       * nothing on the server, then "⌘K" on Apple platforms or the Control
+       * key and "K" elsewhere. One per page. Default `false`.
+       */
+      keyboardShortcut: boolean | undefined
+      /** The words on the shortcut's keys. */
+      keyLabels: SearchDialogKeyLabels
+    }
+  | { keyboardShortcut?: false; keyLabels?: SearchDialogKeyLabels }
+
 /** Props for SearchDialog. */
-export type SearchDialogProps = {
+export type SearchDialogProps = SearchDialogOwnProps & SearchDialogShortcutProps
+
+type SearchDialogOwnProps = {
   /**
    * The sitemap loader `useSearch` indexes, e.g. `() => import('./sitemap')`.
    * Read once, on mount, when the index builds; an inline arrow is fine.
@@ -108,19 +135,19 @@ export type SearchDialogProps = {
   onOpenChange?: (open: boolean) => void
   /** After the morph (or fallback) finishes. On close, the results are already reset to the engine's `defaultResults`. */
   onOpenChangeComplete?: (open: boolean) => void
-  /**
-   * ⌘K / Ctrl K: a `keydown` listener on `window` in the capture phase,
-   * `preventDefault` + `stopPropagation`, guarded while open, opening or
-   * closing. Also shows the platform-aware hint and, from `--lg-n-above`,
-   * the "esc" button in place of the "Close search" button. The hint renders
-   * nothing on the server, then "⌘K" on Apple platforms or "Ctrl K"
-   * elsewhere. One per page. Default `false`.
-   */
-  keyboardShortcut?: boolean
   /** Milliseconds before empty results replace the list. Default `400`. */
   emptyDelay?: number
-  /** Trigger text, input placeholder and the dialog's accessible name. Default `"Search"`. */
-  label?: string
+  /** Trigger text, input placeholder and the dialog's accessible name: "Search". */
+  label: string
+  /** The close control's accessible name: "Close search". */
+  closeLabel: React.ReactNode
+  /** The empty row: "No results for 'hemlok'", from a function given the query, or words without it. */
+  emptyText: Words<[query: string]>
+  /**
+   * The status under the results, announced politely: "Found 12 in 3ms", from
+   * a function given the count and the time taken, as the engine writes it.
+   */
+  statusText: Words<[count: number, elapsed: string]>
   /** The score badge on each row. Default: outside production builds, as in the source. */
   showScores?: boolean
   /**
@@ -180,8 +207,12 @@ export function SearchDialog(props: SearchDialogProps): React.JSX.Element {
     onOpenChange,
     onOpenChangeComplete,
     keyboardShortcut = false,
+    keyLabels,
     emptyDelay = 400,
-    label = 'Search',
+    label,
+    closeLabel,
+    emptyText,
+    statusText,
     showScores = process.env.NODE_ENV !== 'production',
     primary,
     secondary,
@@ -410,6 +441,7 @@ export function SearchDialog(props: SearchDialogProps): React.JSX.Element {
         name={name}
         open={open}
         label={label}
+        controlLabel={keyLabels?.control}
         keyboardShortcut={keyboardShortcut}
         onClick={requestOpen}
         primary={primary}
@@ -426,7 +458,10 @@ export function SearchDialog(props: SearchDialogProps): React.JSX.Element {
         inputRef={inputRef}
         inputId={inputId}
         label={label}
-        keyboardShortcut={keyboardShortcut}
+        closeLabel={closeLabel}
+        emptyText={emptyText}
+        statusText={statusText}
+        escapeLabel={keyboardShortcut ? keyLabels?.escape : undefined}
         results={current}
         query={query}
         onValueChange={handleValueChange}

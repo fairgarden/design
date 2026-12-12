@@ -12,6 +12,7 @@ import {
   type RadixScale,
 } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useTypesTableWords } from './TypesTableWords'
 import styles from './types-table.module.css'
 
 /*
@@ -63,18 +64,18 @@ type Row = {
   description?: React.ReactNode
 }
 
-function Rows(props: { head: readonly [string, string, string]; rows: Row[] }) {
+/** One table of the reference, under the words for its first column. */
+function Rows(props: { head: React.ReactNode; rows: Row[] }) {
+  const words = useTypesTableWords()
   if (props.rows.length === 0) return null
   return (
     <div className={styles.scroll}>
       <table className={styles.table}>
         <thead>
           <tr>
-            {props.head.map((cell) => (
-              <th key={cell} scope="col">
-                {cell}
-              </th>
-            ))}
+            <th scope="col">{props.head}</th>
+            <th scope="col">{words.type}</th>
+            <th scope="col">{words.description}</th>
           </tr>
         </thead>
         <tbody>
@@ -86,7 +87,9 @@ function Rows(props: { head: readonly [string, string, string]; rows: Row[] }) {
               <td>
                 {row.type}
                 {row.fallback ? (
-                  <div className={styles.fallback}>Default: {row.fallback}</div>
+                  <div className={styles.fallback}>
+                    {words.defaultValue} {row.fallback}
+                  </div>
                 ) : null}
               </td>
               <td>{row.description}</td>
@@ -99,6 +102,7 @@ function Rows(props: { head: readonly [string, string, string]; rows: Row[] }) {
 }
 
 function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
+  const words = useTypesTableWords()
   switch (meta.type) {
     case 'component': {
       const { description, props, dataAttributes, cssVariables } = meta.data
@@ -106,7 +110,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
         <>
           {description ? <div className={styles.description}>{description}</div> : null}
           <Rows
-            head={['Prop', 'Type', 'Description']}
+            head={words.prop}
             rows={Object.entries(props).map(([key, prop]) => ({
               key,
               type: prop.type,
@@ -115,7 +119,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
             }))}
           />
           <Rows
-            head={['Data attribute', 'Type', 'Description']}
+            head={words.dataAttribute}
             rows={Object.entries(dataAttributes).map(([key, attr]) => ({
               key,
               type: attr.type,
@@ -123,7 +127,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
             }))}
           />
           <Rows
-            head={['CSS variable', 'Type', 'Description']}
+            head={words.cssVariable}
             rows={Object.entries(cssVariables).map(([key, cssVar]) => ({
               key,
               type: cssVar.type,
@@ -141,7 +145,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
           {description ? <div className={styles.description}>{description}</div> : null}
           {expandedProperties ? (
             <Rows
-              head={['Property', 'Type', 'Description']}
+              head={words.property}
               rows={Object.entries(expandedProperties).map(([key, prop]) => ({
                 key,
                 type: prop.type,
@@ -151,7 +155,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
             />
           ) : (
             <Rows
-              head={['Parameter', 'Type', 'Description']}
+              head={words.parameter}
               rows={(parameters ?? []).map((param) => ({
                 key: param.name,
                 type: param.type,
@@ -162,7 +166,7 @@ function TypeDoc({ meta }: { meta: EnhancedTypesMeta }) {
           )}
           {returnValue?.kind === 'simple' ? (
             <div className={styles.returns}>
-              <span className={styles.label}>Returns</span>
+              <span className={styles.label}>{words.returns}</span>
               {returnValue.type}
             </div>
           ) : null}

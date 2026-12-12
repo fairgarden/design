@@ -12,8 +12,24 @@ const items = [{ value: 'Owls' }, { value: 'Otters' }, { value: 'Orchids' }]
 export function SearchColor() {
   return (
     <div className={styles.stack}>
-      <Search label="Search, primary plum" primary="plum" items={items} />
-      <Search kind="ruled" label="Filter, primary indigo" primary="indigo" items={items} />
+      <Search
+        label="Search, primary plum"
+        primary="plum"
+        items={items}
+        placeholder="Search…"
+        clearLabel="Clear search"
+        submitLabel="Search"
+        emptyText={(query) => `No results for '${query}'`}
+      />
+      <Search
+        kind="ruled"
+        label="Filter, primary indigo"
+        primary="indigo"
+        items={items}
+        placeholder="Search…"
+        clearLabel="Clear search"
+        emptyText={(query) => `No results for '${query}'`}
+      />
     </div>
   )
 }

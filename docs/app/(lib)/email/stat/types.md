@@ -18,7 +18,7 @@ source. On its own it renders as a block of one.
 | value\*        | `React.ReactNode` | -       | The figure in lining tabular numerals, with locale separators and a&#xA;stated rounding ("1,240", "15,000+", "≈ 2.4 M"). A currency symbol&#xA;leads it at full size. |
 | delta          | `React.ReactNode` | -       | The change as words: "12% since 2025". Drawn after a ▲ or ▼, never color alone.                                                                                       |
 | deltaDirection | `'up' \| 'down'`  | -       | The direction of `delta`: `up` ▲ or `down` ▼. Default `up`.                                                                                                           |
-| deltaLabel     | `string`          | -       | The glyph's accessible name. Default "Up" or "Down".                                                                                                                  |
+| deltaLabel     | `string`          | -       | The glyph's accessible name: "Up" or "Down".                                                                                                                          |
 | qualifier      | `React.ReactNode` | -       | A qualifier ("per plot") in `type-caption`.                                                                                                                           |
 | source         | `React.ReactNode` | -       | The source: a note reference (§8.12), in `type-small`.                                                                                                                |
 | unit           | `React.ReactNode` | -       | The unit, set after a space at roughly half the figure's size.                                                                                                        |
@@ -145,7 +145,9 @@ type StatBlockProps = {
 Props for Stat: the label, figure, unit, qualifier, delta and source of one stat.
 
 ```typescript
-type StatProps = {
+type StatProps = (
+  { delta: React.ReactNode; deltaLabel: string } | { delta?: undefined; deltaLabel?: string }
+) & {
   /** The caps label above the figure (`type-label`); author it in sentence case. */
   label?: React.ReactNode;
   /**
@@ -158,14 +160,10 @@ type StatProps = {
   unit?: React.ReactNode;
   /** A qualifier ("per plot") in `type-caption`. */
   qualifier?: React.ReactNode;
-  /** The change as words: "12% since 2025". Drawn after a ▲ or ▼, never color alone. */
-  delta?: React.ReactNode;
-  /** The direction of `delta`: `up` ▲ or `down` ▼. Default `up`. */
-  deltaDirection?: 'up' | 'down';
-  /** The glyph's accessible name. Default "Up" or "Down". */
-  deltaLabel?: string;
   /** The source: a note reference (§8.12), in `type-small`. */
   source?: React.ReactNode;
+  /** The direction of `delta`: `up` ▲ or `down` ▼. Default `up`. */
+  deltaDirection?: 'up' | 'down';
 };
 ```
 

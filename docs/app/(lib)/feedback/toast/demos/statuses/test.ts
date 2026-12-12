@@ -45,7 +45,7 @@ test('statuses undoes a removal from the action toast', async ({ page }) => {
   const toast = bar.getByRole('dialog', { name: '3 items removed' })
   await expect(toast).toBeVisible()
   await expect(toast).toHaveAccessibleDescription('They left your trip list.')
-  await expect(toast.getByRole('img', { name: 'Success' })).toBeVisible()
+  await expect(toast.getByText('Success', { exact: true })).toBeVisible()
   // Base UI keeps the close button aria-hidden until the stack expands (hover or focus).
   await expect(toast.getByRole('button', { name: 'Close', includeHidden: true })).toBeVisible()
 
@@ -80,7 +80,7 @@ test('statuses shows each status glyph and queues toasts one at a time', async (
   const info = bar.getByRole('dialog', { name: 'Trail map updated' })
   await expect(info).toBeVisible()
   await expect(info).toHaveAccessibleDescription('The Alder crossing detour is marked.')
-  await expect(info.getByRole('img', { name: 'Information' })).toBeVisible()
+  await expect(info.getByText('Information', { exact: true })).toBeVisible()
   await expect(info.getByText('1 of 2')).toBeVisible()
   await expect(draft).toBeHidden()
 
@@ -98,7 +98,7 @@ test('statuses shows each status glyph and queues toasts one at a time', async (
   const warning = bar.getByRole('dialog', { name: 'Storm warning' })
   await expect(warning).toBeVisible()
   await expect(warning).toHaveAccessibleDescription('Ridge trails close at 3 pm today.')
-  await expect(warning.getByRole('img', { name: 'Warning' })).toBeVisible()
+  await expect(warning.getByText('Warning', { exact: true })).toBeVisible()
   await warning.getByRole('button', { name: 'Close', includeHidden: true }).click()
   await expect(warning).toBeHidden()
 
@@ -120,7 +120,7 @@ test('statuses announces the error toast and dismisses it from the keyboard', as
   const error = bar.getByRole('alertdialog', { name: title, includeHidden: true })
   await expect(error).toBeVisible()
   await expect(page.getByRole('alert').filter({ hasText: title })).toHaveCount(1)
-  await expect(error.getByRole('img', { name: 'Error', includeHidden: true })).toHaveCount(1)
+  await expect(error.getByText('Error', { exact: true })).toHaveCount(1)
   await expect(
     error.getByRole('button', { name: 'Try Again', includeHidden: true }),
   ).toBeVisible()

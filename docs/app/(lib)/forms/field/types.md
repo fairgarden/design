@@ -29,7 +29,8 @@ The error message, shown by Base UI while the field is invalid (or for
 the `match` it names): the danger glyph in `--role-status`, then the
 message in `type-caption` at `--font-weight-6` in `--primary12`. Word it
 as what happened plus how to fix it (§1.9.2). Without children it shows
-the browser's validation message.
+the browser's validation message, which is in the browser's language, not
+the page's.
 
 ### FieldLabel
 
@@ -40,9 +41,9 @@ label then renders a `div` that focuses the control without opening it.
 
 **FieldLabel Props:**
 
-| Prop     | Type                | Default | Description                                                                                                                                                                                         |
-| :------- | :------------------ | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| optional | `boolean \| string` | -       | Appends the marker inside the label (§10.1): `true` writes&#xA;"(optional)"; a string writes that marker instead, such as&#xA;"(required)" where most fields are optional. Never an asterisk alone. |
+| Prop   | Type              | Default | Description                                                                                                                                                    |
+| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| marker | `React.ReactNode` | -       | The marker, after the label, part of it and in its ink (§10.1):&#xA;"(optional)", or "(required)" where most fields are optional. Never an&#xA;asterisk alone. |
 
 ### useFieldInvalid
 
@@ -89,10 +90,10 @@ type FieldErrorProps = Omit<FieldError.FieldErrorProps, 'render'>;
 
 ### FieldLabelProps
 
-Props for FieldLabel: Base UI Field.Label props plus the "(optional)" marker.
+Props for FieldLabel: Base UI Field.Label props plus the marker.
 
 ```typescript
-type FieldLabelProps = FieldLabelProps & { optional?: boolean | string };
+type FieldLabelProps = FieldLabelProps & { marker?: React.ReactNode };
 ```
 
 ### FieldProps

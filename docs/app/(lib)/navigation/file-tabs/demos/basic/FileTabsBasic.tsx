@@ -69,7 +69,7 @@ export function FileTabsBasic() {
         </FileTabsPanel>
       </FileTabs>
       <FileTabs tabs={[{ id: 'Welcome letter', name: 'Welcome letter' }]} className={styles.frame}>
-        <FileTabsList />
+        <FileTabsList aria-label="Documents" />
         <FileTabsPanel>
           <div className={styles.doc}>
             <p>

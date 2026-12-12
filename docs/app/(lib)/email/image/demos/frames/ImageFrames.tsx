@@ -11,7 +11,7 @@ const mark = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=96&
 
 export function ImageFrames() {
   return (
-    <Email preview="Images">
+    <Email preview="Images" lang="en">
       <Section gap={5}>
         <Image src={photo} alt="Morning light through alder woods along the river" width={552} height={368} fill radius="frame" />
         <Inline gap="2-5">

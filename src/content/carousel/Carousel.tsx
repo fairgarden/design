@@ -8,16 +8,17 @@ import { Figure, FigureCaption, FigureMedia } from '../../data/figure'
 import { ScrollArea } from '../../data/scroll-area'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScope, useScopeAttributes } from '../../utils/scope'
+import { say, type Words } from '../../utils/words'
 import styles from './carousel.module.css'
 
 /*
  * Carousel (§12.4): secondary items in short horizontal space (similar
  * species, related products, photo sets), at least four. No Base UI
- * primitive exists, so it is composed: a `section` with
- * aria-roledescription="carousel", a Scroll Area in its `rail` kind
- * (§10.19: the native scroller, whose horizontal scrollbar is the position
- * rail [D207]), a `ul` of slides each labelled "n of N", Previous and Next Buttons
- * and a polite count. It never autoplays or loops, has no dots, and a
+ * primitive exists, so it is composed: a named `section`, a Scroll Area in
+ * its `rail` kind (§10.19: the native scroller, whose horizontal scrollbar
+ * is the position rail [D207]), a `ul` of slides, whose count and positions
+ * the screen reader says in its own words, Previous and Next Buttons and a
+ * polite count. It never autoplays or loops, has no dots, and a
  * vertical wheel never moves the track [D186].
  *
  * Implementation (CSS Modules + CVA)
@@ -89,13 +90,6 @@ export const carousel = cva(styles.base, {
 
 type CarouselVariants = VariantProps<typeof carousel>
 
-interface CarouselContextValue {
-  total: number
-}
-
-const CarouselContext = React.createContext<CarouselContextValue>({ total: 0 })
-const SlideIndexContext = React.createContext(0)
-
 interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
   /** The carousel's accessible name, e.g. "Similar species". */
   label: string
@@ -103,12 +97,19 @@ interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'
   header?: React.ReactNode
   /** The slides: `CarouselSlide`s (cards) or `CarouselPhoto`s (photos), at least four. */
   children: React.ReactNode
-  /** Previous and Next accessible names. Default "Previous" and "Next". */
-  controlLabels?: readonly [previous: string, next: string]
+  /** The accessible name of the scrolling track inside it, a focus stop of its own: "Slides". */
+  trackLabel: string
+  /** The buttons' accessible names: "Previous" and "Next". */
+  controlLabels: readonly [previous: React.ReactNode, next: React.ReactNode]
+  /** The count beside the buttons: "3 of 12", from a function given both. Default: the figures alone, "3/12". */
+  countText?: Words<[current: number, total: number]>
   /**
-   * The short URL printed after a photo set of more than 6 slides: "5 more
-   * images (example.org/gallery)". No protocol.
+   * What a photo set of more than 6 slides prints after its first one: "5
+   * more images", from a function given how many. Default: the figure alone,
+   * "+5".
    */
+  printMoreText?: Words<[count: number]>
+  /** The short URL printed after `printMoreText`, in parentheses: "example.org/gallery". No protocol. */
   printUrl?: string
   /**
    * Primary Radix scale: buttons, count, rail and thumb, and the slides'
@@ -189,8 +190,10 @@ type SnapChangeEvent = Event & { snapTargetInline?: Element | null }
  * Next buttons and the arrow, Home and End keys on the focused track move
  * it one slide at a time to exactly the position snap would choose. In
  * print, card slides become a 2-up grid and photo sets of up to 6 a 3-up
- * grid; a larger photo set prints its first slide and "n more images
- * (short URL)".
+ * grid; a larger photo set prints its first slide, how many more there are
+ * and the short URL. The slides are a list, so assistive technology says
+ * each one's place in it; `aria-roledescription` on the Carousel and its
+ * slides names them otherwise.
  */
 export function Carousel(props: CarouselProps) {
   const {
@@ -198,7 +201,10 @@ export function Carousel(props: CarouselProps) {
     post,
     label,
     header,
-    controlLabels = ['Previous', 'Next'],
+    trackLabel,
+    controlLabels,
+    countText,
+    printMoreText,
     printUrl,
     primary,
     secondary,
@@ -356,7 +362,6 @@ export function Carousel(props: CarouselProps) {
     event.preventDefault()
   }
 
-  const context = React.useMemo(() => ({ total }), [total])
   const bleedStyle = { ...style, '--carousel-bleed': `${bleed}px` } as React.CSSProperties
 
   return (
@@ -365,7 +370,6 @@ export function Carousel(props: CarouselProps) {
       {...scopeAttributes}
       ref={rootRef}
       style={bleedStyle}
-      aria-roledescription="carousel"
       aria-label={label}
       className={carousel({
         kind,
@@ -382,7 +386,7 @@ export function Carousel(props: CarouselProps) {
       {header != null ? <div className={styles.header}>{header}</div> : null}
       <ScrollArea
         kind="rail"
-        label="Slides"
+        label={trackLabel}
         viewportRef={viewportRef}
         className={styles.viewport}
         // The track (the Scroll Area's content) keeps the viewport's width, so
@@ -391,21 +395,16 @@ export function Carousel(props: CarouselProps) {
         fitContent={false}
         onKeyDown={onKeyDown}
       >
-        <ul ref={listRef} className={styles.list}>
-          <CarouselContext.Provider value={context}>
-            {slides.map((slide, index) => (
-              <SlideIndexContext.Provider key={slide.key ?? index} value={index}>
-                {slide}
-              </SlideIndexContext.Provider>
-            ))}
-          </CarouselContext.Provider>
+        {/* The explicit role keeps list semantics in Safari, which drops them without markers. */}
+        <ul ref={listRef} role="list" className={styles.list}>
+          {slides}
         </ul>
       </ScrollArea>
       <div className={styles.controls}>
         <p className={styles.count} aria-live="polite">
-          {state.current}
-          {THIN}of{THIN}
-          {total}
+          {countText == null
+            ? `${state.current}${THIN}/${THIN}${total}`
+            : say(countText, state.current, total)}
         </p>
         <div className={styles.pager}>
           <Button
@@ -430,7 +429,7 @@ export function Carousel(props: CarouselProps) {
       </div>
       {summarized ? (
         <p className={styles.printSummary}>
-          {total - 1} more images
+          {printMoreText == null ? `+${total - 1}` : say(printMoreText, total - 1)}
           {printUrl ? (
             <>
               {' '}
@@ -464,20 +463,13 @@ export type CarouselSlideProps = React.ComponentPropsWithRef<'li'> & {
   ratio?: number
 }
 
-/**
- * One slide, labelled "n of N" for assistive technology. It snaps to its
- * start; slides are focusable only through their own links.
- */
+/** One slide. It snaps to its start; slides are focusable only through their own links. */
 export function CarouselSlide(props: CarouselSlideProps) {
   const { ratio, className, style, ...rest } = props
-  const { total } = React.useContext(CarouselContext)
-  const index = React.useContext(SlideIndexContext)
   const ratioStyle =
     ratio == null ? style : ({ ...style, '--carousel-ratio': String(ratio) } as React.CSSProperties)
   return (
     <li
-      aria-roledescription="slide"
-      aria-label={`${index + 1} of ${total}`}
       {...rest}
       style={ratioStyle}
       className={className ? `${styles.slide} ${className}` : styles.slide}

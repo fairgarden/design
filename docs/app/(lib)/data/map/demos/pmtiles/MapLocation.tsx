@@ -30,6 +30,17 @@ export function MapLocation() {
       caption="Leave the station by the Lincoln Road exit; the garden is a four-minute walk east."
       url="fg.example/parkside"
       pmtiles={pmtiles}
+      messages={{
+        zoomIn: 'Zoom in',
+        zoomOut: 'Zoom out',
+        reset: 'Reset map view',
+        toolbar: 'Map controls',
+        instructions:
+          'Drag or use the arrow keys to pan; press plus or minus to zoom. The index lists every place.',
+        zoomStatus: (level, levels) => `Zoom ${level} of ${levels}`,
+        index: 'Index',
+        roleDescription: 'map',
+      }}
       routes={[
         {
           // Lincoln Road, from Flatbush Avenue east.

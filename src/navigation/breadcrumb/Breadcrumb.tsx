@@ -13,6 +13,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from '../../overlays/tooltip'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './breadcrumb.module.css'
 
 /*
@@ -95,29 +96,58 @@ export interface BreadcrumbCrumb {
   href?: string
 }
 
-/** Props for Breadcrumb: `nav` props, the levels, the kind and the color axes. */
-export interface BreadcrumbProps
-  extends Omit<React.ComponentPropsWithRef<'nav'>, 'children'>,
-    BreadcrumbVariants {
+type BreadcrumbKindProps =
+  | {
+      /**
+       * `inline` (default): the in-page breadcrumb, a module that reflows on its
+       * own width (parent link only, then one line). `staircase`: the section-bar
+       * breadcrumb, the staircase below `--md-n-above` and one line from it,
+       * the current crumb at `--font-weight-7` acting as the title [D184].
+       * `parent`: always the single "‹ Parent" link.
+       */
+      kind?: BreadcrumbKind | null
+      /**
+       * `kind="staircase"` only: render the staircase's own Collapsible (toggle,
+       * truncated title and rows) below `--md-n-above`. Pass `false` when a host
+       * reveals the staircase itself, as the §11.7 SectionBar does across its
+       * whole bar; the breadcrumb then renders only its one line. Default `true`.
+       */
+      withStaircase?: boolean
+      /** Accessible name and tooltip of the "…" button that holds the middle levels: "More levels". */
+      overflowLabel: React.ReactNode
+      /** Accessible name of the staircase toggle: "Page path". */
+      toggleLabel: React.ReactNode
+    }
+  | {
+      kind?: 'inline' | null
+      withStaircase?: boolean
+      overflowLabel: React.ReactNode
+      toggleLabel?: React.ReactNode
+    }
+  | {
+      kind: 'staircase'
+      withStaircase: false
+      overflowLabel: React.ReactNode
+      toggleLabel?: React.ReactNode
+    }
+  | {
+      kind: 'parent'
+      withStaircase?: boolean
+      overflowLabel?: React.ReactNode
+      toggleLabel?: React.ReactNode
+    }
+
+/** Props for Breadcrumb: `nav` props, the levels, the kind with its words and the color axes. */
+export type BreadcrumbProps = BreadcrumbOwnProps & BreadcrumbKindProps
+
+interface BreadcrumbOwnProps
+  extends Omit<React.ComponentPropsWithRef<'nav'>, 'children' | 'aria-label'> {
+  /** The landmark's name: "Breadcrumb". */
+  'aria-label': string
   /** The ancestors, root first. The current page is `current`, never an item. */
   items: readonly BreadcrumbCrumb[]
   /** The current page's title: last, unlinked, `aria-current="page"`. */
   current: React.ReactNode
-  /**
-   * `inline` (default): the in-page breadcrumb, a module that reflows on its
-   * own width (parent link only, then one line). `staircase`: the section-bar
-   * breadcrumb, the staircase below `--md-n-above` and one line from it,
-   * the current crumb at `--font-weight-7` acting as the title [D184].
-   * `parent`: always the single "‹ Parent" link.
-   */
-  kind?: BreadcrumbVariants['kind']
-  /**
-   * `kind="staircase"` only: render the staircase's own Collapsible (toggle,
-   * truncated title and rows) below `--md-n-above`. Pass `false` when a host
-   * reveals the staircase itself, as the §11.7 SectionBar does across its
-   * whole bar; the breadcrumb then renders only its one line. Default `true`.
-   */
-  withStaircase?: boolean
   /**
    * Primary Radix scale: every part's ink and the focus ring. Never
    * defaulted; omitted, it inherits the scope [D133].
@@ -139,10 +169,6 @@ export interface BreadcrumbProps
    * toolbar's arrow-key roving.
    */
   renderCrumb?: (href: string) => React.ReactElement
-  /** Accessible name and tooltip of the "…" overflow button. Default "More levels". */
-  overflowLabel?: string
-  /** Accessible name of the staircase toggle. Default "Page path". */
-  toggleLabel?: string
   /**
    * Prints the path as one plain line of caps, ancestors joined by " / ",
    * current page omitted, no URLs (§7.8) [D80, D105]. Pass `false` when the
@@ -208,7 +234,7 @@ function Overflow({
 }: {
   tier: string
   crumbs: readonly BreadcrumbCrumb[]
-  label: string
+  label: React.ReactNode
   renderLink?: (href: string) => React.ReactElement
   morph: boolean
 }) {
@@ -259,7 +285,7 @@ function CrumbList({
   domainGlyph?: React.ReactNode
   renderLink?: (href: string) => React.ReactElement
   renderCrumb?: (href: string) => React.ReactElement
-  overflowLabel: string
+  overflowLabel: React.ReactNode
   morph: boolean
 }) {
   const md = collapse(items.length, 4)
@@ -353,7 +379,7 @@ function Staircase({
   items: readonly BreadcrumbCrumb[]
   current: React.ReactNode
   renderLink?: (href: string) => React.ReactElement
-  toggleLabel: string
+  toggleLabel: React.ReactNode
 }) {
   const level = (index: number) => Math.min(index + 1, 6) as StairLevel
   const chevron = (
@@ -367,8 +393,8 @@ function Staircase({
       <div className={styles.stairBar}>
         <BaseCollapsible.Trigger
           className={cx(styles.stairToggle, disclosureGlyphHost)}
-          aria-label={toggleLabel}
         >
+          <VisuallyHidden>{toggleLabel}</VisuallyHidden>
           <span className={styles.stairGlyph}>
             <DisclosureGlyph size="chrome" />
           </span>
@@ -396,7 +422,7 @@ function Staircase({
 }
 
 /**
- * A `nav` named "Breadcrumb" holding the ancestors in order, then the
+ * A `nav` holding the ancestors in order, then the
  * current page, unlinked and marked `aria-current="page"`. Crumbs are
  * `type-label` caps; ancestors are `--role-muted` at `--font-weight-4`, the
  * current page `--primary12` at `--font-weight-6`, and › chevrons separate
@@ -413,8 +439,8 @@ export function Breadcrumb(props: BreadcrumbProps) {
     domainGlyph,
     renderLink,
     renderCrumb,
-    overflowLabel = 'More levels',
-    toggleLabel = 'Page path',
+    overflowLabel,
+    toggleLabel,
     printLine = true,
     withStaircase = true,
     morph = true,
@@ -427,7 +453,6 @@ export function Breadcrumb(props: BreadcrumbProps) {
 
   return (
     <nav
-      aria-label="Breadcrumb"
       {...rest}
       {...scope}
       className={breadcrumb({ kind, primary, secondary, className })}

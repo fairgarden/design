@@ -44,9 +44,9 @@ function remove(list: Locator, label: string) {
   return list.getByRole('button', { name: `Remove ${label}`, exact: true })
 }
 
-/** The chip labels a set shows, in order. */
+/** The chip labels a set shows, in order, without the × buttons' hidden names. */
 function chips(list: Locator) {
-  return list.getByRole('listitem')
+  return list.getByRole('listitem').locator('[class*="_label"]')
 }
 
 test('removable shows the filters as removable chips on paper and on the forest field', async ({ page }) => {

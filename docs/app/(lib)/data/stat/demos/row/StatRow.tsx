@@ -20,9 +20,21 @@ export function StatRow() {
             </Link>
           }
         />
-        <Stat label="Members" value="15,000+" delta="12% since 2025" deltaDirection="up" />
+        <Stat
+          label="Members"
+          value="15,000+"
+          delta="12% since 2025"
+          deltaDirection="up"
+          deltaLabel="Up"
+        />
         <Stat label="Species counted" value="312" qualifier="in the 2026 bird count" />
-        <Stat label="Trail closures" value="3" delta="2 fewer than last spring" deltaDirection="down" />
+        <Stat
+          label="Trail closures"
+          value="3"
+          delta="2 fewer than last spring"
+          deltaDirection="down"
+          deltaLabel="Down"
+        />
       </StatBlock>
       <StatBlock>
         <Stat label="Volunteer hours" value="8,640" unit="h" qualifier="in 2026" />

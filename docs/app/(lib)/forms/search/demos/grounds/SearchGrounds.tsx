@@ -18,8 +18,22 @@ export function SearchGrounds() {
       {presets.map((preset) => (
         <PresetGround key={preset} preset={preset} className={styles.face}>
           <p className={styles.name}>{preset}</p>
-          <Search label={`Search on ${preset}`} items={items} />
-          <Search kind="ruled" label={`Filter on ${preset}`} items={items} />
+          <Search
+            label={`Search on ${preset}`}
+            items={items}
+            placeholder="Search…"
+            clearLabel="Clear search"
+            submitLabel="Search"
+            emptyText={(query) => `No results for '${query}'`}
+          />
+          <Search
+            kind="ruled"
+            label={`Filter on ${preset}`}
+            items={items}
+            placeholder="Search…"
+            clearLabel="Clear search"
+            emptyText={(query) => `No results for '${query}'`}
+          />
         </PresetGround>
       ))}
     </div>

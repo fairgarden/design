@@ -8,8 +8,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, iconHost } from '../../foundations/icon'
 import { cx } from '../../utils/className'
 import { cleanUrl, printUrl } from '../../utils/printUrl'
+import { renderHref } from '../../utils/renderHref'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './link.module.css'
 
 /**
@@ -62,11 +64,13 @@ export interface LinkProps
    * and archive lists. Default `false` [D174, D175].
    */
   index?: LinkVariants['index']
-  /**
-   * Adds the arrow-open mark and "(external site)" for assistive technology.
-   * Default `false`.
-   */
+  /** Marks a link to another site: adds the arrow-open mark. Default `false`. */
   external?: LinkVariants['external']
+  /**
+   * What the external mark says to assistive technology, after the link's
+   * words: "(external site)". Omitted, only the eye sees the mark.
+   */
+  externalLabel?: React.ReactNode
   /**
    * With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb
    * lists), whose hover is `--role-link-hover` color only, plus the
@@ -143,7 +147,7 @@ function ArrowOpenMark({ className }: { className: string }) {
  * - `kind="title"`: stretched card or list-item title link [D157].
  * - `kind="noteref"` / `kind="backref"`: note call and ↩ return, never underlined.
  * - `index`: the screen-only visited ✓ for long indexes [D174, D175].
- * - `external`: the arrow-open mark plus "(external site)" for assistive technology.
+ * - `external`: the arrow-open mark plus `externalLabel` for assistive technology.
  * - `list`: with `nav`, the list link's color-only hover (nav panels, footers, drawers).
  * - `muted`: the `--role-muted` ancestor ink with a color-only hover (breadcrumbs).
  */
@@ -155,6 +159,7 @@ export function Link(props: LinkProps) {
     kind,
     index,
     external,
+    externalLabel,
     list,
     muted,
     primary,
@@ -166,12 +171,8 @@ export function Link(props: LinkProps) {
   const scope = useScopeAttributes()
   const resolvedKind: LinkKind = kind ?? 'inline'
 
-  const renderHref =
-    React.isValidElement(render) && typeof render.props === 'object' && render.props !== null
-      ? (render.props as { href?: unknown }).href
-      : undefined
   const shortUrl = PRINT_URL_KINDS.has(resolvedKind)
-    ? printedUrl(elementProps.href ?? renderHref, children)
+    ? printedUrl(elementProps.href ?? renderHref(render), children)
     : null
 
   const trailing = (
@@ -180,7 +181,8 @@ export function Link(props: LinkProps) {
         <>
           {JOIN}
           <ArrowOpenMark className={`${styles.glyph} ${styles.arrow}`} />
-          <span className={styles.visuallyHidden}> (external site)</span>
+          {externalLabel == null ? null : ' '}
+          <VisuallyHidden>{externalLabel}</VisuallyHidden>
         </>
       ) : null}
       {shortUrl !== null ? <span className={styles.printUrl}>({shortUrl})</span> : null}

@@ -21,6 +21,8 @@ export function ChartSteps() {
       steps={{ key: 'demand', name: 'Demand', labels: ['1/5 low', '5/5 high'] }}
       valueLabel="Households waiting for a plot"
       caption="The longest waiting lists sit where demand is rated highest."
+      tableLabel="Show Data Table"
+      tableOpenLabel="Hide Data Table"
     />
   )
 }

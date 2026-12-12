@@ -22,7 +22,7 @@ const events = [
 
 export function IndexRowsEvents() {
   return (
-    <Email preview="Coming up at Riverside Food Bank">
+    <Email preview="Coming up at Riverside Food Bank" lang="en">
       <Section>
         <IndexRows kind="event">
           <IndexRowsHeader>

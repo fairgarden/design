@@ -15,7 +15,7 @@ H3 and H4 nested on the --role-hairline guide. The section in view
 start-edge bar and weight 700; every entry reserves that weight's box, so
 marking a section never moves the list.
 
-`kind="bar"`: one field-box line, "On this page" and the section in view
+`kind="bar"`: one field-box line, the label and the section in view
 (the first before scrollspy runs), truncated, with a chevron. It opens
 the same list in an anchored panel about a third of the viewport tall,
 scrolled inside so the section in view sits centered and marked, with
@@ -32,7 +32,7 @@ in print.
 
 | Prop       | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                  |
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| label      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The visible heading (the bar's label) and the landmark's name. Default "On this page".                                                                                                                                       |
+| label      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The visible heading (the bar's label) and the landmark's name: "On this page".                                                                                                                                               |
 | activeId   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The id of the section in view: its entry takes `aria-current="location"`,&#xA;and the bar names it. Pass `useActiveHeading(ids)` for scrollspy.&#xA;Omitted, no entry is marked and the bar names the first section.         |
 | items      | `TableOfContentsItem[]`                                                                                                                                                                                                                                                                                                                            | -       | The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it).                                                                                                                                      |
 | kind       | `'list' \| 'bar' \| null`                                                                                                                                                                                                                                                                                                                          | -       | `list` (default): the full list. `bar`: one line naming the section in&#xA;view, which opens the list in an anchored panel. Omitted, a host's&#xA;`TableOfContentsContext` may set it (the docs layout does).                |
@@ -147,8 +147,8 @@ type TableOfContentsProps = {
    * Omitted, no entry is marked and the bar names the first section.
    */
   activeId?: string;
-  /** The visible heading (the bar's label) and the landmark's name. Default "On this page". */
-  label?: string;
+  /** The visible heading (the bar's label) and the landmark's name: "On this page". */
+  label: string;
   /**
    * `list` (default): the full list. `bar`: one line naming the section in
    * view, which opens the list in an anchored panel. Omitted, a host's

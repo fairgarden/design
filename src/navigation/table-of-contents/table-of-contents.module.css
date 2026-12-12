@@ -176,7 +176,6 @@
     flex: 1 1 auto;
     min-inline-size: 0;
     overflow: hidden;
-    font-weight: var(--font-weight-6);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -261,6 +260,13 @@
     .barChevron {
       transition: rotate var(--fgd-duration-quick) var(--ease-out-3);
     }
+  }
+}
+
+@layer variants {
+  /* The bar title's weight, in this layer, above the composed role's own, so it never depends on load order. */
+  .barTitle {
+    font-weight: var(--font-weight-6);
   }
 }
 

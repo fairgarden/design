@@ -25,13 +25,14 @@ outline morph it grows out of the frame's edge as the panel lands.
 
 The optional close X, top end: an icon-only Button with the inline-tier
 `close` glyph and a --fgd-size-hit target (§9.2). Pass `render` to close
-from another control instead; `label` is then ignored.
+from another control instead of the X.
 
 **PopoverClose Props:**
 
-| Prop  | Type     | Default | Description                                                      |
-| :---- | :------- | :------ | :--------------------------------------------------------------- |
-| label | `string` | -       | The close X's accessible name, visually hidden. Default "Close". |
+| Prop   | Type                                                                                        | Default | Description                                              |
+| :----- | :------------------------------------------------------------------------------------------ | :------ | :------------------------------------------------------- |
+| label  | `React.ReactNode`                                                                           | -       | The close X's accessible name, visually hidden: "Close". |
+| render | `NonNullable<ReactElement \| ComponentRenderFn<HTMLProps, PopoverCloseState> \| undefined>` | -       | -                                                        |
 
 ### PopoverDescription
 
@@ -115,7 +116,14 @@ type PopoverArrowProps = PopoverArrow.PopoverArrowProps;
 Props for PopoverClose: Base UI Popover.Close props plus the X's accessible name.
 
 ```typescript
-type PopoverCloseProps = PopoverCloseProps & { label?: string };
+type PopoverCloseProps =
+  | { label: React.ReactNode; render?: undefined }
+  | {
+      label?: React.ReactNode;
+      render: NonNullable<
+        ReactElement | ComponentRenderFn<HTMLProps, PopoverCloseState> | undefined
+      >;
+    };
 ```
 
 ### PopoverDescriptionProps

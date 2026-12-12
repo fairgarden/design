@@ -18,22 +18,33 @@ export function AnnouncementBarBars() {
         preset="white"
         link={{ href: 'https://example.org/hours', label: 'See Hours' }}
         dismissible
+        aria-label="Announcement"
+        dismissLabel="Dismiss announcement"
       >
         The visitor center is closed 24–26 December.
       </AnnouncementBar>
       <AnnouncementBar
         voice="mono"
-        countdown={{ end: '2026-12-31T17:00:00Z', expired: 'Registration closed' }}
+        countdown={{
+          end: '2026-12-31T17:00:00Z',
+          expired: 'Registration closed',
+          units: ['d', 'h', 'min'],
+          endText: (date) => `Ends ${date}`,
+          remainingText: ({ days, hours, minutes }) =>
+            `${days} d, ${hours} h, ${minutes} min left`,
+        }}
+        aria-label="Announcement"
       >
         Registration closes in
       </AnnouncementBar>
       <AnnouncementBar
         kind="field"
         link={{ href: 'https://example.org/walks', label: 'Book a Walk' }}
+        aria-label="Announcement"
       >
         Guided spring walks are open for booking.
       </AnnouncementBar>
-      <AnnouncementBar kind="field" preset="amber" voice="dual" record>
+      <AnnouncementBar kind="field" preset="amber" voice="dual" record aria-label="Announcement">
         Product recall: <AnnouncementBarAccent>Trail Mix No. 4</AnnouncementBarAccent>, lots 12–19
       </AnnouncementBar>
       <p className={styles.status}>

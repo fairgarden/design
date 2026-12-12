@@ -18,7 +18,12 @@ export function HeroStacked() {
         edge="hill"
         next="paper"
         wayfinding={
-          <Breadcrumb items={[{ label: 'News', href: '#stacked' }]} current="Stories" />
+          <Breadcrumb
+            items={[{ label: 'News', href: '#stacked' }]}
+            current="Stories"
+            aria-label="Breadcrumb"
+            overflowLabel="More levels"
+          />
         }
         title="The birds came back to Boone Creek"
         lede="Five years after the dams came out, the creek's thrushes are nesting again."

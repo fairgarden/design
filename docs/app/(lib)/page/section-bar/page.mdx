@@ -28,7 +28,7 @@ import { DemoSectionBarTabs } from './demos/tabs'
 
 <DemoSectionBarTabs.Title />
 
-With `kind="tabs"` and 6 or fewer sections, from 1024 px equal cells of at least 160 px replace the breadcrumb and Jump to. The cell in view carries `aria-current="location"`, a 3 px bar and bold weight. A click scrolls to the section and writes its hash. `toTop` adds the square "Back to top" cell at the start, part of the docked bar, so nothing floats; it moves focus to the skip link's target. With more than 6 sections the bar stays a section bar. The bar follows the viewport, not its container, so these demos run in a frame that is its own viewport: the strip shows once the frame is 1024 px wide, and "Full page" opens it at the window's width.
+With `kind="tabs"` and 6 or fewer sections, from 1024 px equal cells of at least 160 px replace the breadcrumb and Jump to. The cell in view carries `aria-current="location"`, a 3 px bar and bold weight. A click scrolls to the section and writes its hash. `toTop` adds the square cell back to the top at the start, named by its `label`, part of the docked bar, so nothing floats; it moves focus to the skip link's target. With more than 6 sections the bar stays a section bar. The bar follows the viewport, not its container, so these demos run in a frame that is its own viewport: the strip shows once the frame is 1024 px wide, and "Full page" opens it at the window's width.
 
 <DemoSectionBarTabs frame="scroll" />
 

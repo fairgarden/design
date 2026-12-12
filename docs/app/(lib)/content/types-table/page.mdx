@@ -16,6 +16,10 @@ Each related type, such as a namespaced `Props` or a type the export uses, is a 
 
 `TypePre` sets a signature unframed, inline in its cell, in the Code Block's syntax tiers. A long type name breaks rather than running past a narrow viewport.
 
+## Words
+
+The column heads and the labels come from `TypesTableWordsProvider`, once, in the site's layout; without it the table throws. See [Localization](../../overview/localization/page.mdx).
+
 ## Print
 
 Tables print in full, their rows never split, and every disclosure prints open, black on white.
@@ -31,6 +35,10 @@ import { TypesTypesTable, TypesTypesTableAdditional } from './types'
 ### TypePre
 
 <TypesTypesTable.TypePre />
+
+### TypesTableWordsProvider
+
+<TypesTypesTable.TypesTableWordsProvider />
 
 ### Additional types
 

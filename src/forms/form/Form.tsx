@@ -148,6 +148,8 @@ export function FormSummary(props: FormSummaryProps) {
     <Alert
       ref={ref}
       status="danger"
+      // The heading says what is wrong.
+      statusLabel={null}
       tabIndex={-1}
       className={cx(styles.summary, className)}
     >

@@ -21,7 +21,11 @@ import styles from './index-panel.module.css'
 export function NavigationMenuIndex() {
   return (
     <div className={styles.frame}>
-      <NavigationMenu currentPath="/guide/plants/butternut-squash" className={styles.bar}>
+      <NavigationMenu
+        currentPath="/guide/plants/butternut-squash"
+        className={styles.bar}
+        label="Main"
+      >
         <NavigationMenuItem>
           <NavigationMenuTrigger section="/our-work">Our Work</NavigationMenuTrigger>
           <NavigationMenuContent

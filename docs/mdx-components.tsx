@@ -12,6 +12,7 @@ import { PagesIndex } from './components/PagesIndex'
  */
 export const mdxComponents: MDXComponents = createMdxComponents({
   Link: NextLink,
+  externalLabel: '(external site)',
   components: { PagesIndex },
 })
 

@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
 import { resolveClassName } from '../../utils/className'
+import { useLocale } from '../../utils/ClientProvider'
 import {
   primaryScaleVariants,
   secondaryScaleVariants,
@@ -70,6 +71,13 @@ export interface SliderMark {
 /** Above this many minor ticks, the minor scale is dropped. */
 const MAX_MINOR_TICKS = 100
 
+type SliderThumbProps<Value extends number | readonly number[]> = Value extends readonly number[]
+  ? {
+      /** Each thumb's accessible name, in order: "Minimum price" and "Maximum price". Required for a range. */
+      thumbLabels: readonly string[]
+    }
+  : { thumbLabels?: readonly string[] }
+
 /**
  * Props for Slider: Base UI Slider.Root props plus the stepped and color
  * axes, the label, the value readout and the tick scale.
@@ -97,9 +105,7 @@ export type SliderProps<Value extends number | readonly number[] = number | read
     marks?: readonly SliderMark[]
     /** `stepped` only: the minor tick spacing. Default `step`. */
     minorStep?: number
-    /** Accessible names per thumb, needed for a range ("Minimum price", "Maximum price"). */
-    thumbLabels?: readonly string[]
-  }
+  } & SliderThumbProps<Value>
 
 function DisabledEdge() {
   return (
@@ -134,12 +140,14 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
     max = 100,
     step = 1,
     format,
-    locale,
+    locale: localeProp,
     orientation,
     ...rest
   } = props
 
   const scope = useScopeAttributes()
+  const provided = useLocale()
+  const locale = localeProp ?? provided.locale
 
   const initial = rest.value ?? rest.defaultValue
   const thumbCount = Array.isArray(initial) ? initial.length : 1
@@ -229,6 +237,8 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
               key={index}
               index={thumbCount > 1 ? index : undefined}
               aria-label={thumbLabels?.[index]}
+              // Base UI would add which end a range's thumb is, in English; `thumbLabels` says it.
+              getAriaValueText={thumbCount > 1 ? (formatted) => formatted : undefined}
               className={styles.thumb}
             >
               <Ground

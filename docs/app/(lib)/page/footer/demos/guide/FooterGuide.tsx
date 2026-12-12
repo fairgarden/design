@@ -85,7 +85,9 @@ export function FooterGuide() {
         copyright="© 2026 FairGarden"
         colophon="Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last updated 22 Sept 2026."
         organization="FairGarden"
-        backToTop={{ href: '#top' }}
+        backToTop={{ href: '#top', label: 'Back to top' }}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </div>
   )

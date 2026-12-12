@@ -71,9 +71,9 @@ or to the one document's label.
 
 **FileTabsList Props:**
 
-| Prop       | Type     | Default | Description                                                                         |
-| :--------- | :------- | :------ | :---------------------------------------------------------------------------------- |
-| aria-label | `string` | -       | The tablist's accessible name. Default `"Documents"` (Code Block passes `"Files"`). |
+| Prop       | Type     | Default | Description                                          |
+| :--------- | :------- | :------ | :--------------------------------------------------- |
+| aria-label | `string` | -       | The tablist's accessible name: "Documents", "Files". |
 
 ### FileTabsPanel
 
@@ -133,8 +133,8 @@ Props for FileTabsList: Base UI Tabs List props; the tabs, controls and status c
 
 ```typescript
 type FileTabsListProps = {
-  /** The tablist's accessible name. Default `"Documents"` (Code Block passes `"Files"`). */
-  'aria-label'?: string;
+  /** The tablist's accessible name: "Documents", "Files". */
+  'aria-label': string;
 };
 ```
 

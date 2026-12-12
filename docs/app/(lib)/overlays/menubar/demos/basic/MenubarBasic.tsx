@@ -20,7 +20,7 @@ export function MenubarBasic() {
 
   return (
     <div className={styles.stack}>
-      <Menubar>
+      <Menubar collapsedLabel="Menu">
         <MenubarMenu label="File">
           <MenuItem shortcut="⌘ N" onClick={run('New survey.')}>
             New survey

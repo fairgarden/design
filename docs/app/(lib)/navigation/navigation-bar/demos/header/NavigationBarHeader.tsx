@@ -44,7 +44,7 @@ export function NavigationBarHeader() {
         currentPath="/programs/gardens"
         skipHref="#header-demo-content"
         utility={
-          <NavigationBarUtility>
+          <NavigationBarUtility label="Utility">
             <NavigationBarUtilityLink href="/about">About</NavigationBarUtilityLink>
             <NavigationBarUtilityLink href="/jobs">Job Board</NavigationBarUtilityLink>
             <NavigationBarUtilityLink href="/newsroom">Newsroom</NavigationBarUtilityLink>
@@ -72,6 +72,9 @@ export function NavigationBarHeader() {
                 <NavDrawerLink href="/accessibility">Accessibility settings</NavDrawerLink>
               </NavDrawerFooter>
             }
+            label="Menu"
+            closeLabel="Close"
+            navLabel="Main"
           >
             <NavDrawerGroup label="Our Work">
               <NavDrawerLink href="/our-work">Our work</NavDrawerLink>
@@ -91,8 +94,9 @@ export function NavigationBarHeader() {
             <NavDrawerLink href="/find-a-garden">Find a Garden</NavDrawerLink>
           </NavDrawer>
         }
+        skipLabel="Skip to main content"
       >
-        <NavigationMenu>
+        <NavigationMenu label="Main">
           <NavigationMenuItem>
             <NavigationMenuTrigger section="/our-work">Our Work</NavigationMenuTrigger>
             <NavigationMenuContent

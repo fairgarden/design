@@ -58,7 +58,17 @@ export function PaginationGrounds() {
       {grounds.map((preset) => (
         <Sample key={preset} preset={preset} className={styles.face}>
           <p className={styles.name}>{preset}</p>
-          <Pagination kind="compact" page={3} count={12} getHref={href} />
+          <Pagination
+            kind="compact"
+            page={3}
+            count={12}
+            getHref={href}
+            aria-label="Pagination"
+            previousLabel="Previous"
+            nextLabel="Next"
+            pageLabel={(page) => `Page ${page}`}
+            statusText={(page, count) => `Page ${page} of ${count}`}
+          />
         </Sample>
       ))}
     </div>

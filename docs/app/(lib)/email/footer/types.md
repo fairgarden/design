@@ -42,17 +42,17 @@ column, links and legal row drop: on paper a link can't be followed.
 | colophon      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The colophon, `type-small`: why the reader got this email.                                                                                                                                                                                                 |
 | contact       | `FooterContactItem[]`                                                                                                                                                                                                                                                                                                                      | -       | The contact line, middle-dot separated; links underlined at rest.                                                                                                                                                                                          |
 | copyright     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The © line, e.g. "© 2026 Riverbend Land Trust".                                                                                                                                                                                                            |
-| externalLabel | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The accessible name of the sitemap's external marks, in the email's language: Link's `externalLabel`.                                                                                                                                                      |
+| externalLabel | `string`                                                                                                                                                                                                                                                                                                                                   | -       | What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)".                                                                                                                                                     |
 | headingLevel  | `HeadingLevel`                                                                                                                                                                                                                                                                                                                             | -       | Heading level of the group headings. Default `2`.                                                                                                                                                                                                          |
 | kind          | `'guide' \| 'minimal'`                                                                                                                                                                                                                                                                                                                     | -       | `guide` (default): the field-guide footer on the night band: action&#xA;blocks → brand, address, contact and social → sitemap → legal →&#xA;colophon. `minimal`: a page ground under a rule: the brand, one link&#xA;line, the legal row and the colophon. |
 | legal         | `FooterLegalLink[]`                                                                                                                                                                                                                                                                                                                        | -       | The legal links (manage preferences, unsubscribe, privacy), above the ©.                                                                                                                                                                                   |
-| legalLabel    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The legal links' accessible name. Default "Legal", as on the web.                                                                                                                                                                                          |
+| legalLabel    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The legal links' accessible name: "Legal".                                                                                                                                                                                                                 |
 | organization  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The organization's name, first (bold) in the printed imprint.                                                                                                                                                                                              |
 | preset        | `BandPreset`                                                                                                                                                                                                                                                                                                                               | -       | The footer's band: `night` (default for `guide`, slate × green, amber&#xA;action), or a page ground (default `paper` for `minimal`). Never a&#xA;field \[D177].                                                                                            |
 | primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: text and rules. Never defaulted; omitted, it inherits the band \[D133].                                                                                                                                                               |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted.                                                                                                                                                                   |
 | sitemap       | `SitemapSection[]`                                                                                                                                                                                                                                                                                                                         | -       | The sitemap: the shared navigation data (utils/navigation), one group&#xA;per section, headed by its label and linked to its `href` \[D187]. Keep&#xA;it short in an email.                                                                                |
-| sitemapLabel  | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The sitemap's accessible name. Default "Site".                                                                                                                                                                                                             |
+| sitemapLabel  | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The sitemap's accessible name: "Site".                                                                                                                                                                                                                     |
 | social        | `FooterSocialLink[]`                                                                                                                                                                                                                                                                                                                       | -       | Social links, as text.                                                                                                                                                                                                                                     |
 
 ### FooterBlock
@@ -154,7 +154,27 @@ type FooterLegalLink = { label: string; href: string };
 Props for Footer: the kind, the parts' content and the color axes.
 
 ```typescript
-type FooterProps = {
+type FooterProps = (
+  | {
+      sitemap: SitemapSection[] | undefined;
+      sitemapLabel: string;
+      legal: FooterLegalLink[] | undefined;
+      legalLabel: string;
+    }
+  | {
+      sitemap: SitemapSection[] | undefined;
+      sitemapLabel: string;
+      legal?: undefined;
+      legalLabel?: string;
+    }
+  | {
+      sitemap?: undefined;
+      sitemapLabel?: string;
+      legal: FooterLegalLink[] | undefined;
+      legalLabel: string;
+    }
+  | { sitemap?: undefined; sitemapLabel?: string; legal?: undefined; legalLabel?: string }
+) & {
   /**
    * The footer's band: `night` (default for `guide`, slate × green, amber
    * action), or a page ground (default `paper` for `minimal`). Never a
@@ -168,16 +188,6 @@ type FooterProps = {
   /** The action blocks: `FooterBlock`s (icon → heading → body → action), stacked. */
   blocks?: React.ReactNode;
   /**
-   * The sitemap: the shared navigation data (utils/navigation), one group
-   * per section, headed by its label and linked to its `href` [D187]. Keep
-   * it short in an email.
-   */
-  sitemap?: SitemapSection[];
-  /** The sitemap's accessible name. Default "Site". */
-  sitemapLabel?: string;
-  /** The accessible name of the sitemap's external marks, in the email's language: Link's `externalLabel`. */
-  externalLabel?: string;
-  /**
    * The postal address an email must carry (CAN-SPAM): mixed case, unlabeled
    * lines, one string per line. Shown in both kinds: the guide's brand
    * column, under the minimal kind's brand; and in the printed imprint.
@@ -187,10 +197,6 @@ type FooterProps = {
   contact?: FooterContactItem[];
   /** Social links, as text. */
   social?: FooterSocialLink[];
-  /** The legal links (manage preferences, unsubscribe, privacy), above the ©. */
-  legal?: FooterLegalLink[];
-  /** The legal links' accessible name. Default "Legal", as on the web. */
-  legalLabel?: string;
   /** The © line, e.g. "© 2026 Riverbend Land Trust". */
   copyright?: React.ReactNode;
   /** The colophon, `type-small`: why the reader got this email. */
@@ -251,6 +257,8 @@ type FooterProps = {
     | 'sky'
     | 'teal'
     | 'yellow';
+  /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
+  externalLabel?: string;
   /**
    * `guide` (default): the field-guide footer on the night band: action
    * blocks → brand, address, contact and social → sitemap → legal →
@@ -284,7 +292,7 @@ type SitemapLink = {
    * the drawer also match their `currentPath`; the footer reads only this.
    */
   current?: boolean;
-  /** An external site: the arrow-open mark and "(external site)". */
+  /** An external site: the arrow-open mark, named by the component's `externalLabel`. */
   external?: boolean;
   /**
    * A third tier, for the mega panels only: in an `overview` panel the link

@@ -169,16 +169,13 @@ export function FigureMedia(props: FigureMediaProps) {
   return <div {...rest} ref={ref} className={cx(styles.media, className)} />
 }
 
-/** Props for FigureCaption: `figcaption` props plus the numbering and the credit. */
+/** Props for FigureCaption: `figcaption` props plus the label and the credit. */
 export type FigureCaptionProps = React.ComponentPropsWithRef<'figcaption'> & {
-  /** The figure number; renders "Fig. 3" (or "Figure 003" with `numbering="catalog"`). */
-  number?: number | string
-  /** `short` (default): "Fig. 3", "Fig. 3.2". `catalog`: "Figure 001" (menus, specimen sets, product sheets). */
-  numbering?: 'short' | 'catalog'
-  /** Replaces the generated label entirely. */
+  /**
+   * The label, before the caption: "Fig. 3", or "Figure 001" in menus,
+   * specimen sets and product sheets; for a crop, "Figure 001 (DETAIL)".
+   */
   label?: React.ReactNode
-  /** Adds "(DETAIL)" to the label, for a crop. */
-  detail?: boolean
   /** The credit, in the same run: "Photo: Name / Program" (`type-small`). */
   credit?: React.ReactNode
 }
@@ -189,25 +186,13 @@ export type FigureCaptionProps = React.ComponentPropsWithRef<'figcaption'> & {
  * Number figures only where the text refers to them.
  */
 export function FigureCaption(props: FigureCaptionProps) {
-  const { number, numbering = 'short', label, detail, credit, className, children, ...rest } = props
-  const generated =
-    number == null
-      ? null
-      : numbering === 'catalog'
-        ? `Figure ${String(number).padStart(3, '0')}`
-        : `Fig. ${number}`
-  const labelText = label ?? generated
+  const { label, credit, className, children, ...rest } = props
   return (
     <figcaption {...rest} className={cx(styles.caption, className)}>
-      {labelText == null ? null : (
-        <span className={styles.label}>
-          {labelText}
-          {detail ? ' (DETAIL)' : null}
-        </span>
-      )}
-      {labelText != null && children != null ? ' ' : null}
+      {label == null ? null : <span className={styles.label}>{label}</span>}
+      {label != null && children != null ? ' ' : null}
       {children == null ? null : <span className={styles.text}>{children}</span>}
-      {credit != null && (labelText != null || children != null) ? ' ' : null}
+      {credit != null && (label != null || children != null) ? ' ' : null}
       {credit == null ? null : <span className={styles.credit}>{credit}</span>}
     </figcaption>
   )

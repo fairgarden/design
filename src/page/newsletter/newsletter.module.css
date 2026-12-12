@@ -155,7 +155,6 @@
   .legal {
     margin: 0;
     color: var(--primary12);
-    font-weight: var(--font-weight-6);
   }
 
   /*
@@ -195,18 +194,6 @@
     font-weight: var(--font-weight-7);
   }
 
-  .visuallyHidden {
-    position: absolute;
-    inline-size: var(--border-size-1);
-    block-size: var(--border-size-1);
-    margin: calc(var(--border-size-1) * -1);
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   .printLine {
     display: none;
   }
@@ -222,6 +209,11 @@
 }
 
 @layer variants {
+  /* The legal line's weight, in this layer, above the composed role's own, so it never depends on load order. */
+  .legal {
+    font-weight: var(--font-weight-6);
+  }
+
   /*
    * Success replaces the form (● with its check, "Subscribed", one
    * sentence); a server-failure warning (▲ with !) sits above the submit,

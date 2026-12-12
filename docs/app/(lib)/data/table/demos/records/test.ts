@@ -78,14 +78,14 @@ test('records sorts by name and length with the pointer and the keyboard', async
 
   await expect(trailHeader).toHaveAttribute('aria-sort', 'ascending')
   await expect(lengthHeader).toHaveAttribute('aria-sort', 'none')
-  await expect(trail).toHaveAccessibleName(/^Trail\s*, sorted ascending$/)
-  await expect(length).toHaveAccessibleName(/^Length \(km\)\s*, not sorted$/)
+  await expect(trail).toHaveAccessibleName(/^Trail$/)
+  await expect(length).toHaveAccessibleName(/^Length \(km\)$/)
 
   // Pointer: the length header sorts ascending, then descending.
   await length.click()
   await expect(lengthHeader).toHaveAttribute('aria-sort', 'ascending')
   await expect(trailHeader).toHaveAttribute('aria-sort', 'none')
-  await expect(length).toHaveAccessibleName(/^Length \(km\)\s*, sorted ascending$/)
+  await expect(length).toHaveAccessibleName(/^Length \(km\)$/)
   await expect(bodyHeaders).toHaveText(byLength)
   await length.click()
   await expect(lengthHeader).toHaveAttribute('aria-sort', 'descending')
@@ -100,7 +100,7 @@ test('records sorts by name and length with the pointer and the keyboard', async
   await expect(bodyHeaders).toHaveText(byName)
   await page.keyboard.press('Space')
   await expect(trailHeader).toHaveAttribute('aria-sort', 'descending')
-  await expect(trail).toHaveAccessibleName(/^Trail\s*, sorted descending$/)
+  await expect(trail).toHaveAccessibleName(/^Trail$/)
   await expect(bodyHeaders).toHaveText([...byName].reverse())
   await expect(trail).toBeFocused()
 

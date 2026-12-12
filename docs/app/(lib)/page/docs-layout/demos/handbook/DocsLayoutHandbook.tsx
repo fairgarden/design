@@ -20,7 +20,7 @@ const ids = contents.map((item) => item.id)
 /** The page's contents, marking the section in view: the column from 1440 px, the compact bar below. */
 function Contents() {
   const activeId = useActiveHeading(ids)
-  return <TableOfContents items={contents} activeId={activeId} />
+  return <TableOfContents items={contents} activeId={activeId} label="On this page" />
 }
 
 /**
@@ -45,11 +45,13 @@ export function DocsLayoutHandbook() {
           logoHref="/handbook"
           currentPath="/handbook/composting"
           search={<Search kind="trigger" label="Search the handbook" />}
-          drawer={<DocsLayoutDrawer />}
+          drawer={<DocsLayoutDrawer label="Menu" closeLabel="Close" />}
+          skipLabel="Skip to main content"
         />
       }
       sidebar={<SidebarNav items={handbook} currentPath="/handbook/composting" label="Handbook" />}
       toc={<Contents />}
+      skipLabel="Skip to main content"
     >
       <article className={styles.article}>
         <h1 className={styles.title}>Composting</h1>

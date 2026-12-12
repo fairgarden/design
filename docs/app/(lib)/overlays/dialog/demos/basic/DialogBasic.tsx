@@ -52,7 +52,7 @@ export function DialogBasic() {
           <DialogTopBar>
             <DialogEyebrow>Trail 12</DialogEyebrow>
             <DialogTitle>Rename Trail</DialogTitle>
-            <DialogClose />
+            <DialogClose label="Close" />
           </DialogTopBar>
           <DialogBody>
             <DialogDescription>
@@ -80,7 +80,7 @@ export function DialogBasic() {
               <AlertDialogTrigger variant="text" destructive>
                 Delete Trail
               </AlertDialogTrigger>
-              <AlertDialogPopup status="danger">
+              <AlertDialogPopup status="danger" statusLabel="Error">
                 <AlertDialogBody>
                   <AlertDialogTitle>Delete {name}?</AlertDialogTitle>
                   <AlertDialogDescription>

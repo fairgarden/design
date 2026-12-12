@@ -7,7 +7,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function SectionHeaderKinds() {
   return (
-    <Email preview="Spring on the river, a new trail and where your gifts went">
+    <Email preview="Spring on the river, a new trail and where your gifts went" lang="en">
       <Section gap={5}>
         <SectionHeader
           eyebrow="From the field"

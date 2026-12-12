@@ -6,7 +6,7 @@ import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeRoles, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
-import { StatusGlyph, statusLabels, statusScales, type Status } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
 
 export type AlertStatus = Status
 
@@ -21,8 +21,11 @@ export interface AlertProps {
   title?: React.ReactNode
   /** An optional action, normally one Button (`variant="outline"`, `size="md"`). */
   action?: React.ReactNode
-  /** The glyph's accessible name; defaults to the English status word. */
-  statusLabel?: string
+  /**
+   * The glyph's accessible name: the status word ("Error"). Pass `null` only
+   * when the words beside it already say it.
+   */
+  statusLabel: string | null
   /** Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope [D133]. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red) [D129]. */
@@ -105,7 +108,7 @@ export function Alert(props: AlertProps) {
           <Column width={glyphSize} valign="top" style={{ width: px(glyphSize), padding: 0, verticalAlign: 'top' }}>
             <StatusGlyph
               status={status}
-              label={statusLabel ?? statusLabels[status]}
+              label={statusLabel}
               width={glyphSize}
               height={glyphHeight('wide')}
               className={glyphClass}

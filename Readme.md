@@ -69,10 +69,10 @@ Each component is imported from its own path, `@fairgarden/design/<category>/<na
 | `@fairgarden/design/content/code-block` | `CodeBlock`: a Content component for `CodeHighlighter`. It calls `useCode(props)` and renders the engine's highlighted files, variants, TS \| JS transform, copy, swap and window. `CodeBlockLazy` is the same in its own chunk, and `CodeBlockLoading` its light loading state (the precomputed fallback in the same frame). Copies confirm with a toast through a `ToastProvider` (`feedback/toast`) in the app shell; without one they're silent. |
 | `@fairgarden/design/content/demo` | `DemoFrame`: the demo factories' frame. It renders the live component, with the variant Select and any runtime error, above the code; `renderPreview` wraps the preview (an iframe, say). `DemoContent`: the demo factories' content. It calls `useDemo(props)` and renders the Code Block's code section. `DemoLazy` and `DemoLoading` as above. |
 | `@fairgarden/design/content/types-table` | `TypesTable` and `TypePre`: the types factories' API table (through `useTypes`) and type signatures. |
-| `@fairgarden/design/overlays/search-dialog` | `SearchDialog`: the header search. It calls `useSearch` over your `sitemap` loader and renders the engine's results; a chosen row calls `onNavigate(href, result)` with `buildResultUrl(result)`, so pass your router: `<SearchDialog sitemap={() => import('./sitemap')} onNavigate={(href) => router.push(href)} keyboardShortcut />`. |
+| `@fairgarden/design/overlays/search-dialog` | `SearchDialog`: the header search. It calls `useSearch` over your `sitemap` loader and renders the engine's results, with your words for its label, close button, empty message and count; a chosen row calls `onNavigate(href, result)` with `buildResultUrl(result)`, so pass your router: `onNavigate={(href) => router.push(href)}`. |
 | `@fairgarden/design/utils/docs` | `createDemo`, `createDemoWithVariants`, `createTypes`, `createMultipleTypes` (the engine's factories pre-wired with the components above; `createDemoFactory`, `createDemoWithVariantsFactory`, `createTypesFactory` and `createMultipleTypesFactory` take overrides) and `createMdxComponents({ Link, Image, components, … })` (the MDX map: fenced blocks as Code Blocks, headings, links, prose). `toSidebarItems(sitemap)` maps the engine's sitemap to the Sidebar Nav's page tree. Each also has its own path: `…/utils/docs/createDemo`, `…/createTypes`, `…/createMdxComponents`, `…/toSidebarItems`. |
 
-None of them contains framework code: pass navigation in (`onNavigate`, `Link`). Put the engine's `CodeProviderLazy` (`@fairgarden/docs/CodeProvider`) in your root layout, so code the browser produces is highlighted too.
+None of them contains framework code: pass navigation in (`onNavigate`, `Link`). Put the engine's `CodeProviderLazy` (`@fairgarden/docs/CodeProvider`) in your root layout, so code the browser produces is highlighted too. Under it, put `CodeBlockWordsProvider` (`@fairgarden/design/content/code-block/CodeBlockWords`) and, for types tables, `TypesTableWordsProvider` (`@fairgarden/design/content/types-table/TypesTableWords`), with your site's words: the engine renders these components itself, so they can't take words as props, and without the providers they throw.
 
 **Utilities** (`@fairgarden/design/utils/…`): the global stylesheet (`global.css`), the fonts (`fonts`), `ClientProvider`, the pattern tiles (`pattern.module.css`), the type roles (`type.module.css`), the syntax tiers for code outside a Code Block (`syntax.module.css`), the line styles (`line.module.css`), ornaments (`Ornament`), the navigation data type (`navigation`) and the docs factories (`docs`, above).
 
@@ -92,7 +92,7 @@ import { Section } from '@fairgarden/design/email/section'
 import { Text } from '@fairgarden/design/email/text'
 
 const html = await render(
-  <Email preview="Your gift of $250 arrived. Thank you.">
+  <Email lang="en" preview="Your gift of $250 arrived. Thank you.">
     <Section>
       <Text type="display">Thank you, Maya</Text>
       <Text>Your gift of $250 arrived on December 9. This email is your receipt.</Text>
@@ -120,7 +120,9 @@ Each takes its web twin's name and the props that mean something in an email; wh
 ## Development
 
 - `pnpm --filter @fairgarden/design build`: generates the color and icon files, the CSS Module typings, then compiles `src/` with `tsc` and PostCSS into one folder per category (`foundations/`, `actions/` … `data/`, `email/`), `utils/` and `icons/` at the package root. The email components' role rules (`src/utils/email/rules.ts`) and scale values (`src/utils/email/colors.ts`) are generated with the colors.
-- `pnpm --filter @fairgarden/design lint`
+- `pnpm --filter @fairgarden/design lint`, which also finds words written into a component (`eslint-rules/no-baked-text.js`): every one is a prop.
+- `pnpm --filter @fairgarden/design test`: what the components render on a server, what TypeScript asks of their words (`test/props.tsx`) and the lint rule. It compiles `src/` as it goes, so it needs no build. The components' behavior in a browser is tested in `docs/`.
+- `next` is a dev dependency though no module imports it: it gives this package and its docs the same copy of `@fairgarden/docs`, whose contexts they share. With two copies, the docs' code blocks don't find their provider.
 - Source layout: `src/<category>/<name>/` holds `<Name>.tsx`, `<name>.module.css` (with its generated `.d.ts`) and `index.ts`; the shared utilities are in `src/utils/` and the generated icons in `src/icons/`.
 - Documentation site in `docs/` (`@fairgarden/design-docs`, port 3032): `pnpm --filter @fairgarden/design-docs dev`. It compiles `src/` directly through tsconfig paths, with one section per category (`docs/app/<category>/<name>/`). After changing a component's props or adding a page, run `pnpm validate` in `docs/` to regenerate the `types.md` files and the section indexes.
 

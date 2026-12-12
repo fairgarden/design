@@ -80,6 +80,8 @@ for (const preset of ['night', 'paper', 'tide'] as BandPreset[]) {
         legal={legal}
         copyright={copyright}
         colophon={colophon}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     ),
     email: () => (
@@ -106,6 +108,8 @@ for (const preset of ['night', 'paper', 'tide'] as BandPreset[]) {
         legal={legal}
         copyright={copyright}
         colophon={colophon}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     ),
     targets: [
@@ -129,6 +133,8 @@ for (const preset of ['paper', 'night'] as BandPreset[]) {
         legal={legal}
         copyright={copyright}
         colophon={colophon}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     ),
     email: () => (
@@ -140,6 +146,8 @@ for (const preset of ['paper', 'night'] as BandPreset[]) {
         legal={legal}
         copyright={copyright}
         colophon={colophon}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     ),
     targets: [

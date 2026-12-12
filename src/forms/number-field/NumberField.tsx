@@ -7,8 +7,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { dangerScale, FieldLabel, useFieldInvalid } from '../field'
 import { Ground } from '../../foundations/ground'
 import { Icon, iconHost } from '../../foundations/icon'
+import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './number-field.module.css'
 
 /*
@@ -81,10 +83,11 @@ interface NumberFieldOwnProps {
   scrub?: boolean
   /** The input's placeholder, ending in "…". */
   placeholder?: string
-  /** The decrement cell's accessible name. Default "Decrease" (Base UI). */
-  decrementLabel?: string
-  /** The increment cell's accessible name. Default "Increase" (Base UI). */
-  incrementLabel?: string
+  /**
+   * What assistive technology calls the control in place of "text field",
+   * such as "Number field". Omitted, it uses its own words.
+   */
+  roleDescription?: string
   /**
    * Primary Radix scale: group edge, dividers, glyphs and value. Never
    * defaulted; omitted, it inherits the scope [D133].
@@ -94,18 +97,26 @@ interface NumberFieldOwnProps {
   secondary?: NumberFieldVariants['secondary']
 }
 
+type StepperProps = {
+  /** The − cell's accessible name: "Decrease". */
+  decrementLabel: React.ReactNode
+  /** The + cell's accessible name: "Increase". */
+  incrementLabel: React.ReactNode
+}
+
 type KindProps =
-  | {
+  | ({
       /**
        * `stepper` (default): square −/+ cells joined to the input. `amount`:
        * no steppers, the value in the display serif. `readout`: circular
        * −/+ buttons around a large mono value, for dashboards.
        */
-      kind?: 'stepper' | 'amount'
+      kind?: 'stepper'
       /** The group's face becomes a nested `white` scope; patterned grounds only (§10.1). */
       plate?: boolean
-    }
-  | { kind: 'readout'; plate?: false }
+    } & StepperProps)
+  | ({ kind: 'amount'; plate?: boolean } & Partial<StepperProps>)
+  | ({ kind: 'readout'; plate?: false } & StepperProps)
 
 /** Props for NumberField: Base UI NumberField.Root props plus the kind, units and color axes. */
 export type NumberFieldProps = RootProps & NumberFieldOwnProps & KindProps
@@ -127,6 +138,8 @@ export function NumberField(props: NumberFieldProps) {
     placeholder,
     decrementLabel,
     incrementLabel,
+    roleDescription,
+    locale: localeProp,
     primary,
     secondary,
     className,
@@ -134,6 +147,7 @@ export function NumberField(props: NumberFieldProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const invalid = useFieldInvalid()
   const resolvedSecondary = invalid ? dangerScale : secondary
   const resolvedKind = kind ?? 'stepper'
@@ -172,9 +186,11 @@ export function NumberField(props: NumberFieldProps) {
       {steppers ? (
         <BaseNumberField.Decrement
           className={`${styles.decrement} ${iconHost}`}
-          {...(decrementLabel ? { 'aria-label': decrementLabel } : null)}
+          // Base UI would name the cell in English; its own text names it instead.
+          aria-label={undefined}
         >
           <Icon name="remove" weight="interactive" />
+          <VisuallyHidden>{decrementLabel}</VisuallyHidden>
           {cellEdge}
         </BaseNumberField.Decrement>
       ) : null}
@@ -187,6 +203,8 @@ export function NumberField(props: NumberFieldProps) {
       <BaseNumberField.Input
         className={[styles.input, valueClass].join(' ')}
         placeholder={placeholder}
+        // Base UI's own words here are English.
+        aria-roledescription={roleDescription}
       />
       {suffix != null ? (
         <span className={[styles.affix, unitClass].join(' ')}>
@@ -197,9 +215,10 @@ export function NumberField(props: NumberFieldProps) {
       {steppers ? (
         <BaseNumberField.Increment
           className={`${styles.increment} ${iconHost}`}
-          {...(incrementLabel ? { 'aria-label': incrementLabel } : null)}
+          aria-label={undefined}
         >
           <Icon name="add" weight="interactive" />
+          <VisuallyHidden>{incrementLabel}</VisuallyHidden>
           {cellEdge}
         </BaseNumberField.Increment>
       ) : null}
@@ -215,6 +234,7 @@ export function NumberField(props: NumberFieldProps) {
     <BaseNumberField.Root
       {...rest}
       {...scope}
+      locale={localeProp ?? locale}
       className={numberField({
         kind,
         plate,

@@ -14,7 +14,7 @@ import { DemoProgressKinds } from './demos/kinds'
 
 <DemoProgressKinds.Title />
 
-`bar` is the default: an outlined 8 px track with a solid indicator. `steps` draws one outlined 12 px cell per step and reads "2 of 4". `ring` is a 2 px arc beside its value, and `rail` is the 2 px carousel position rail. At the maximum, the bar shows "Done" with the success glyph. `value={null}` is indeterminate: a dashed track with "Loading…", whose dashes move only when motion is allowed; show it only after one second. A failure or a limit is a status glyph plus words (`status`, `statusText`), never an indicator color swap; put a Retry button beside it.
+`bar` is the default: an outlined 8 px track with a solid indicator. `steps` draws one outlined 12 px cell per step and reads "2/4"; pass `formatValue` for "2 of 4". `ring` is a 2 px arc beside its value, and `rail` is the 2 px carousel position rail. At the maximum, the bar shows `completeLabel` ("Done") with the success glyph. `value={null}` is indeterminate: a dashed track with `indeterminateLabel` ("Loading…"), whose dashes move only when motion is allowed; show it only after one second. A failure or a limit is a status glyph plus words (`status`, `statusText`), never an indicator color swap; put a Retry button beside it.
 
 <DemoProgressKinds />
 

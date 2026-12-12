@@ -1,8 +1,12 @@
+'use client'
+
 import * as React from 'react'
 import type { UseCodeResult } from '@fairgarden/docs/useCode'
 
 import { FileTabs, FileTabsList, FileTabsPanel, type FileTab } from '../../navigation/file-tabs'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
+import { say } from '../../utils/words'
+import { useCodeBlockWords } from './CodeBlockWords'
 
 /*
  * Internal to Code Block and Demo: the 56 px header, as fg-docs'
@@ -61,7 +65,8 @@ export function CodeBlockHeader(props: CodeBlockHeaderProps) {
     secondary,
     children,
   } = props
-  const status = pending !== undefined ? `Switching to ${pendingLabel(pending)}…` : ''
+  const words = useCodeBlockWords()
+  const status = pending !== undefined ? say(words.switching, pendingLabel(pending)) : ''
 
   return (
     <FileTabs
@@ -76,7 +81,7 @@ export function CodeBlockHeader(props: CodeBlockHeaderProps) {
       primary={primary}
       secondary={secondary}
     >
-      <FileTabsList aria-label="Files" />
+      <FileTabsList aria-label={words.files} />
       <FileTabsPanel>{children}</FileTabsPanel>
     </FileTabs>
   )

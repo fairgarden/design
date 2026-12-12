@@ -11,6 +11,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { renderHref } from '../../utils/renderHref'
 import { useScopeAttributes } from '../../utils/scope'
 import { useReleaseMark } from '../../utils/useReleaseMark'
 
@@ -188,11 +189,7 @@ export function Button(props: ButtonProps) {
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
   // A navigating Button keeps link semantics: drop Base UI's role="button".
   const linkSemantics =
-    React.isValidElement<{ href?: unknown }>(rest.render) &&
-    rest.render.props.href != null &&
-    !('role' in rest)
-      ? { role: undefined }
-      : null
+    renderHref(rest.render) != null && !('role' in rest) ? { role: undefined } : null
 
   const element = React.useRef<HTMLElement | null>(null)
   const restWidth = React.useRef<number | null>(null)

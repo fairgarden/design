@@ -36,7 +36,7 @@ export function NewsletterStraddle() {
             kind="straddle"
             grained
             reading={reading}
-            postcode
+            postcode={{ label: 'Postcode', marker: '(optional)' }}
             heading="Get the Latest Garden Stewardship News"
             printUrl="example.org/newsletter"
             submitLabel="Sign Up"
@@ -45,6 +45,9 @@ export function NewsletterStraddle() {
                 By signing up you agree to our <Link href="https://example.org/terms">terms</Link>.
               </>
             }
+            emailLabel="Email Address"
+            emailError="Enter an email address, like name@example.org."
+            printLabel="Subscribe at"
           />
           <p className={styles.after}>The footer continues here.</p>
         </div>

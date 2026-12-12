@@ -68,25 +68,25 @@ test('variants shows the outline, pill, static, sticker, status and count badges
   await expect(sticker).toHaveClass(moduleClass('sticker'))
   await expect(sticker).toHaveAttribute('data-ground', 'paper')
 
-  // Each status badge draws its glyph, named by the status word, beside the label.
+  // Each status badge draws its glyph beside the label, which names the status.
   const statuses = [
-    ['Guided', 'info', 'Information'],
-    ['Open', 'success', 'Success'],
-    ['Muddy', 'warning', 'Warning'],
-    ['Closed', 'danger', 'Error'],
+    ['Guided', 'info'],
+    ['Open', 'success'],
+    ['Muddy', 'warning'],
+    ['Closed', 'danger'],
   ] as const
-  await expect(demo.getByRole('img')).toHaveCount(statuses.length)
-  for (const [label, status, word] of statuses) {
+  await expect(demo.getByRole('img')).toHaveCount(0)
+  for (const [label, status] of statuses) {
     const root = badge(demo, label)
     await expect(root).toHaveClass(moduleClass(status))
-    await expect(root.getByRole('img', { name: word, exact: true })).toHaveCount(1)
+    await expect(root.locator('svg')).toHaveCount(1)
   }
 
   // Counts are set in the data face, without a glyph.
   for (const count of ['3', '12', '128']) {
     const root = badge(demo, count)
     await expect(root).toHaveClass(moduleClass('numeric'))
-    await expect(root.getByRole('img')).toHaveCount(0)
+    await expect(root.locator('svg')).toHaveCount(0)
   }
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

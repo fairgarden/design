@@ -25,12 +25,17 @@ export function SectionBarTabs() {
     <Ground kind="band" preset="white" className={styles.page} id="tabs-top" tabIndex={-1}>
       <SectionBar
         kind="tabs"
-        toTop="#tabs-top"
+        toTop={{ href: '#tabs-top', label: 'Back to top' }}
         docked={docked}
         onDockChange={setDocked}
         items={[{ label: 'Home', href: '#tabs-top' }]}
         current="Contact"
         sections={sections}
+        label="In this section"
+        breadcrumbLabel="Breadcrumb"
+        toggleLabel="Page path"
+        overflowLabel="More levels"
+        jumpLabel="Jump to"
       />
       {sections.map((section) => (
         <section key={section.id} id={section.id} className={styles.section}>

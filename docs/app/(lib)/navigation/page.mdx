@@ -147,7 +147,7 @@ Where the page sits in the hierarchy: one line of caps crumbs, the staircase in 
   - API Reference
 - Exports:
   - Breadcrumb
-    - Props: current, domainGlyph, items, kind, morph, overflowLabel, primary, printLine, renderCrumb, renderLink, secondary, toggleLabel, withStaircase
+    - Props: aria-label, current, domainGlyph, items, kind, morph, overflowLabel, primary, printLine, renderCrumb, renderLink, secondary, toggleLabel, withStaircase
 - Types: BreadcrumbCrumb, BreadcrumbKind, BreadcrumbProps, BreadcrumbVariants, breadcrumb, breadcrumbStairRow
 
 </details>
@@ -170,7 +170,7 @@ Moving through long paged lists: Previous and Next around the page numbers, or a
   - API Reference
 - Exports:
   - Pagination
-    - Props: count, fullListHref, getHref, items, kind, moreLabel, nextLabel, onPageChange, page, previousLabel, primary, renderLink, secondary
+    - Props: aria-label, count, fullListHref, fullListLabel, getHref, items, itemsText, kind, moreLabel, nextLabel, onPageChange, page, pageLabel, previousLabel, primary, renderLink, secondary, statusText
 - Types: PaginationItems, PaginationKind, PaginationProps, PaginationVariants, pagination
 
 </details>
@@ -243,7 +243,7 @@ A compact row of tools acting on one object or region: a list's count and action
   - ToolbarGroup
   - ToolbarItem
   - ToolbarLink
-    - Props: className, external, index, kind, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, kind, list, muted, primary, secondary
   - ToolbarMore
     - Props: align, alignOffset, children, collisionPadding, container, keepMounted, label, morph, primary, secondary, side, sideOffset
   - ToolbarSeparator

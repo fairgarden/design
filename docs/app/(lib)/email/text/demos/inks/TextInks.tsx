@@ -18,7 +18,7 @@ function Inks() {
 
 export function TextInks() {
   return (
-    <Email preview="Inks" ground="heather">
+    <Email preview="Inks" ground="heather" lang="en">
       <Section gap={3}>
         <Inks />
       </Section>

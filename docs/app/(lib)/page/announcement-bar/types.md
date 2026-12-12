@@ -14,16 +14,17 @@ a `record`, whose countdown prints its end date.
 
 | Prop         | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                        |
 | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| aria-label\* | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Announcement".                                                                                                                                                                               |
 | countdown    | `AnnouncementCountdown`                                                                                                                                                                                                                                                                                                                            | -       | Boxed countdown digits; a polite live region announces at most once a minute.                                                                                                                                      |
-| dismissLabel | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The dismiss button's accessible name. Default "Dismiss announcement".                                                                                                                                              |
-| dismissible  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Adds the dismiss button (`close`, in a 44 px target). Default `false`.                                                                                                                                             |
+| dismissLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The dismiss button's accessible name: "Dismiss announcement".                                                                                                                                                      |
+| dismissible  | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | Adds the dismiss button (`close`, in a 44 px target). Default `false`.                                                                                                                                             |
 | kind         | `'bar' \| 'field'`                                                                                                                                                                                                                                                                                                                                 | -       | `bar` (default): a full-bleed page-ground bar with its bottom rule.&#xA;`field`: a full-container field with its `--primary12` edge \[D180].                                                                       |
 | link         | `{ href: string; label: React.ReactNode }`                                                                                                                                                                                                                                                                                                         | -       | The one link, after the message: underlined at rest in `--role-accent`&#xA;(§9.3 body link); it prints its short URL.                                                                                              |
 | onDismiss    | `(() => void)`                                                                                                                                                                                                                                                                                                                                     | -       | Called after the bar is dismissed.                                                                                                                                                                                 |
 | preset       | `'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather' \| AnnouncementField`                                                                                                                                                                                                                                    | -       | The bar's page ground: `white`, `paper` or the page's pastel. Omitted,&#xA;the bar sits on the surrounding page ground.                                                                                            |
 | primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: message, digits, cells, glyph and focus ring. Never&#xA;defaulted; omitted, it inherits the bar's preset \[D133].                                                                             |
 | record       | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A notice of record (a legal change, a recall): it prints once, between&#xA;two 0.75 pt rules. Default `false`: the bar is hidden in print.                                                                         |
-| ruled        | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The bottom rule is required on every page-ground bar.                                                                                                                                                              |
+| ruled        | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The bottom rule is required on every page-ground bar.                                                                                                                                                              |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the link underline and its hover ink. Never defaulted.                                                                                                                                      |
 | storageKey   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Remembers the dismissal per viewer under this key (browser storage), so&#xA;the bar stays gone on later visits. Change the key for a new notice.                                                                   |
 | voice        | `'standard' \| 'mono' \| 'dual' \| null`                                                                                                                                                                                                                                                                                                           | -       | `standard` (default): caps `type-label`, centered. `mono`: `type-data`&#xA;caps for dated or technical notices ("CLOSED 24–26 DEC"). `dual`: the&#xA;caps run plus one serif caps phrase, `AnnouncementBarAccent`. |
@@ -57,7 +58,125 @@ record, countdown and dismissal, the kind with its preset, and the color
 axes. `ruled` is required with `kind: bar` and excluded with `kind: field`.
 
 ```typescript
-type AnnouncementBarProps = AnnouncementBarBarProps | AnnouncementBarFieldProps;
+type AnnouncementBarProps = (
+  | {
+      kind?: 'bar';
+      preset?: 'paper' | 'white' | 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather';
+      ruled?: true;
+      dismissible: boolean | undefined;
+      dismissLabel: React.ReactNode;
+    }
+  | {
+      kind?: 'bar';
+      preset?: 'paper' | 'white' | 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather';
+      ruled?: true;
+      dismissible?: false;
+      dismissLabel?: React.ReactNode;
+    }
+  | {
+      kind: 'field';
+      preset?: AnnouncementField;
+      ruled?: false;
+      dismissible: boolean | undefined;
+      dismissLabel: React.ReactNode;
+    }
+  | {
+      kind: 'field';
+      preset?: AnnouncementField;
+      ruled?: false;
+      dismissible?: false;
+      dismissLabel?: React.ReactNode;
+    }
+) & {
+  /** The landmark's name: "Announcement". */
+  'aria-label': string;
+  /** The message: one short notice, authored; ≤ 2 lines at base, 1 from `--md-n-above`. */
+  children: React.ReactNode;
+  /**
+   * The one link, after the message: underlined at rest in `--role-accent`
+   * (§9.3 body link); it prints its short URL.
+   */
+  link?: { href: string; label: React.ReactNode };
+  /**
+   * `standard` (default): caps `type-label`, centered. `mono`: `type-data`
+   * caps for dated or technical notices ("CLOSED 24–26 DEC"). `dual`: the
+   * caps run plus one serif caps phrase, `AnnouncementBarAccent`.
+   */
+  voice?: 'standard' | 'mono' | 'dual' | null;
+  /**
+   * A notice of record (a legal change, a recall): it prints once, between
+   * two 0.75 pt rules. Default `false`: the bar is hidden in print.
+   */
+  record?: boolean;
+  /** Boxed countdown digits; a polite live region announces at most once a minute. */
+  countdown?: AnnouncementCountdown;
+  /**
+   * Remembers the dismissal per viewer under this key (browser storage), so
+   * the bar stays gone on later visits. Change the key for a new notice.
+   */
+  storageKey?: string;
+  /** Called after the bar is dismissed. */
+  onDismiss?: () => void;
+  /**
+   * Primary Radix scale: message, digits, cells, glyph and focus ring. Never
+   * defaulted; omitted, it inherits the bar's preset [D133].
+   */
+  primary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | null;
+  /** Secondary Radix scale: the link underline and its hover ink. Never defaulted. */
+  secondary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | 'amber'
+    | 'blue'
+    | 'cyan'
+    | 'grass'
+    | 'green'
+    | 'jade'
+    | 'lime'
+    | 'mint'
+    | 'orange'
+    | 'sky'
+    | 'teal'
+    | 'yellow'
+    | null;
+};
 ```
 
 ### AnnouncementCountdown
@@ -71,14 +190,21 @@ type AnnouncementCountdown = {
   /** The text that replaces the digits at zero, e.g. "Sale ended". */
   expired: React.ReactNode;
   /**
-   * The printed end date line. Default "Ends 30 Sept 2026", formatted from
-   * `end` in `locale` and the reader's time zone once the page has loaded.
+   * The printed end date line: "Ends 30 Sept 2026", from a function given
+   * the date, in `locale` and the reader's time zone once the page has
+   * loaded. Default: the date alone.
    */
-  endLabel?: string;
-  /** The locale for the default end label. Default `en-GB`. */
+  endText?: Words<[string]>;
+  /** The locale `endText`'s date is written in. Default: the provider's. */
   locale?: string;
-  /** Unit labels after the day, hour and minute cells. Default `d`, `h`, `min`. */
-  units?: [string, string, string];
+  /** Unit labels after the day, hour and minute cells: "d", "h" and "min". */
+  units: [string, string, string];
+  /**
+   * The time left, announced at most once a minute: "2 days, 4 hours and
+   * 10 minutes left", from a function given it, so each unit takes its own
+   * plural. Default: the cells read in order, "2 d, 4 h, 10 min".
+   */
+  remainingText?: Words<[AnnouncementRemaining]>;
 };
 ```
 
@@ -90,7 +216,15 @@ The fields a full-container bar may take \[D180]: never `pink`, never `royal`.
 type AnnouncementField = 'forest' | 'leaf' | 'amber' | 'brick';
 ```
 
+### AnnouncementRemaining
+
+The time left to a countdown's end.
+
+```typescript
+type AnnouncementRemaining = { days: number; hours: number; minutes: number };
+```
+
 ## Export Groups
 
-- `AnnouncementBar`: `AnnouncementBar`, `AnnouncementBarAccent`, `announcementBar`, `AnnouncementField`, `AnnouncementCountdown`, `AnnouncementBarProps`, `AnnouncementBarAccentProps`
-- `AnnouncementBarAccent`: `AnnouncementBar`, `AnnouncementBarAccent`, `announcementBar`, `AnnouncementField`, `AnnouncementCountdown`, `AnnouncementBarProps`, `AnnouncementBarAccentProps`
+- `AnnouncementBar`: `AnnouncementBar`, `AnnouncementBarAccent`, `announcementBar`, `AnnouncementField`, `AnnouncementCountdown`, `AnnouncementRemaining`, `AnnouncementBarProps`, `AnnouncementBarAccentProps`
+- `AnnouncementBarAccent`: `AnnouncementBar`, `AnnouncementBarAccent`, `announcementBar`, `AnnouncementField`, `AnnouncementCountdown`, `AnnouncementRemaining`, `AnnouncementBarProps`, `AnnouncementBarAccentProps`

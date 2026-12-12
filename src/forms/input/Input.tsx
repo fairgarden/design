@@ -96,22 +96,29 @@ export const inputParts = {
 type InputVariants = VariantProps<typeof input>
 
 /** The butted action cell (§10.3): a solid Button joined to the box's end. */
-export interface InputAction {
+export type InputAction = InputActionOwnProps &
+  (
+    | {
+        /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…" [D84]. */
+        busy: boolean | undefined
+        /** The "-ing…" wording while busy: "Sending…". */
+        busyLabel: React.ReactNode
+      }
+    | { busy?: false; busyLabel?: React.ReactNode }
+  )
+
+interface InputActionOwnProps {
   /**
    * The action's accessible name, and its visible `type-button` label from
    * `--md-n-above` when `labelled`. Title case, no tracking [D160].
    */
-  label: string
+  label: React.ReactNode
   /**
    * Shows `label` in the cell from `--md-n-above` (with `--size-px-5`
    * padding). It stays the icon-only 64 × 48 px cell at base, below
    * `--xs-n-below` and below 360 px of Form width. Default `false`.
    */
   labelled?: boolean
-  /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…" [D84]. */
-  busy?: boolean
-  /** The "-ing…" wording while busy, e.g. "Sending…". Default "Sending…". */
-  busyLabel?: string
   /** Default `submit`. */
   type?: 'submit' | 'button'
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
@@ -150,19 +157,23 @@ interface InputOwnProps {
   suffix?: React.ReactNode
 }
 
-interface SingleLineProps {
+type SingleLineProps = {
   /** `true` renders the textarea. Default `false`. */
   multiline?: false
   rows?: never
   limit?: never
-  /**
-   * Password fields: adds a "Show" / "Hide" text toggle, never an eye icon
-   * alone (§10.3).
-   */
-  reveal?: boolean
-  /** The toggle's two labels. Default `['Show', 'Hide']`. */
-  revealLabels?: readonly [show: string, hide: string]
-}
+} & (
+  | {
+      /**
+       * Password fields: adds a text toggle in `revealLabels`, never an eye
+       * icon alone (§10.3).
+       */
+      reveal: boolean | undefined
+      /** The toggle's two labels: "Show" and "Hide". */
+      revealLabels: readonly [show: React.ReactNode, hide: React.ReactNode]
+    }
+  | { reveal?: false; revealLabels?: readonly [show: React.ReactNode, hide: React.ReactNode] }
+)
 
 interface MultilineProps {
   /** The textarea: at least 3 lines, vertical resize only. */
@@ -240,7 +251,7 @@ type InputPropsLoose = ControlProps &
     rows?: number
     limit?: number
     reveal?: boolean
-    revealLabels?: readonly [string, string]
+    revealLabels?: readonly [React.ReactNode, React.ReactNode]
     labelInside?: boolean
     label?: React.ReactNode
     butted?: 'end'
@@ -260,7 +271,7 @@ export function Input(props: InputProps) {
     rows = 3,
     limit,
     reveal,
-    revealLabels = ['Show', 'Hide'],
+    revealLabels,
     labelInside,
     label,
     butted,
@@ -362,7 +373,7 @@ export function Input(props: InputProps) {
           disabled={controlProps.disabled}
           onClick={() => setRevealed((shown) => !shown)}
         >
-          {revealed ? revealLabels[1] : revealLabels[0]}
+          {revealLabels?.[revealed ? 1 : 0]}
         </Button>
       ) : null}
       {multiline && limit !== undefined ? (
@@ -436,7 +447,7 @@ function ActionCell({ action }: { action: InputAction }) {
     label,
     labelled = false,
     busy = false,
-    busyLabel = 'Sending…',
+    busyLabel,
     type = 'submit',
     onClick,
     disabled,

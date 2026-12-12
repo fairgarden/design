@@ -19,7 +19,7 @@ export function FieldsetVariants() {
           <Input type="email" />
         </Field>
         <Field>
-          <FieldLabel optional>Phone Number</FieldLabel>
+          <FieldLabel marker="(optional)">Phone Number</FieldLabel>
           <Input type="tel" />
         </Field>
       </Fieldset>
@@ -27,7 +27,14 @@ export function FieldsetVariants() {
         <FieldsetLegend>Water Calculator</FieldsetLegend>
         <Field>
           <FieldLabel>Hiking Hours</FieldLabel>
-          <NumberField min={1} max={12} defaultValue={4} suffix="h" />
+          <NumberField
+            min={1}
+            max={12}
+            defaultValue={4}
+            suffix="h"
+            decrementLabel="Decrease"
+            incrementLabel="Increase"
+          />
         </Field>
       </Fieldset>
       <Fieldset variant="ledger">

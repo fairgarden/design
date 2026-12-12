@@ -21,7 +21,7 @@ const photo = (id: string, width: number, height: number) =>
 
 export function CardKinds() {
   return (
-    <Email preview="Card kinds in email">
+    <Email preview="Card kinds in email" lang="en">
       <Section gap={5}>
         <Text type="h2">Editorial, bare and faced</Text>
         <Card>

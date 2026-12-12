@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "rootDir": "..", "noEmit": true, "sourceMap": false, "declaration": false, "declarationMap": false },
+  "include": ["props.tsx", "../src/**/*.d.ts"],
+  "exclude": []
+}

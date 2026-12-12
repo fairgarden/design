@@ -241,9 +241,6 @@
 
   .markerNumber {
     position: relative;
-    font-weight: var(--font-weight-6);
-    line-height: 1;
-    letter-spacing: 0;
   }
 
   /* Labels: live text on a nested opaque plate with a --border-size-1 edge (§8.10). */
@@ -392,6 +389,13 @@
 }
 
 @layer variants {
+  /* A marker's number, in this layer, above the composed role's own, so it never depends on load order. */
+  .markerNumber {
+    font-weight: var(--font-weight-6);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
   /* Technical maps: square corners, a --border-size-1 --role-rule frame. */
   .technical .frame {
     border-width: var(--border-size-1);

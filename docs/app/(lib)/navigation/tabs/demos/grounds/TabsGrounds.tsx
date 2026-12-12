@@ -17,7 +17,7 @@ export function TabsGrounds() {
         <PresetGround key={preset} preset={preset} className={styles.face}>
           <p className={styles.name}>{preset}</p>
           <Tabs defaultValue="map">
-            <TabsList>
+            <TabsList overflowLabel="More tabs">
               <TabsTab value="map">Map</TabsTab>
               <TabsTab value="list">List</TabsTab>
             </TabsList>
@@ -30,7 +30,7 @@ export function TabsGrounds() {
           </Tabs>
           {preset === 'paper' ? (
             <Tabs variant="segmented" filled defaultValue="now">
-              <TabsList>
+              <TabsList overflowLabel="More tabs">
                 <TabsTab value="now">Now</TabsTab>
                 <TabsTab value="later">Later</TabsTab>
               </TabsList>
@@ -43,7 +43,7 @@ export function TabsGrounds() {
             </Tabs>
           ) : (
             <Tabs variant="segmented" defaultValue="now">
-              <TabsList>
+              <TabsList overflowLabel="More tabs">
                 <TabsTab value="now">Now</TabsTab>
                 <TabsTab value="later">Later</TabsTab>
               </TabsList>

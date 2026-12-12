@@ -10,7 +10,7 @@ const roles: TypeRole[] = [
 
 export function TextRoles() {
   return (
-    <Email preview="Type roles">
+    <Email preview="Type roles" lang="en">
       <Section gap={3}>
         {roles.map((role) => (
           <Text key={role} type={role} as="p">

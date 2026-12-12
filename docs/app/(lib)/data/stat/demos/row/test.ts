@@ -59,17 +59,17 @@ test('row sets each stat as a term and its definitions', async ({ page }) => {
   await expect(twoDefs.filter({ hasText: 'since 2019' })).toHaveCount(1)
   await expect(twoDefs.filter({ hasText: 'in 2026' })).toHaveCount(1)
 
-  // Deltas are drawn after a named glyph, never colour alone.
-  const up = four.getByRole('img', { name: 'Up' })
-  const down = four.getByRole('img', { name: 'Down' })
+  // Deltas are drawn after a glyph and its word, never colour alone.
+  const up = four.getByText('Up', { exact: true })
+  const down = four.getByText('Down', { exact: true })
   await expect(up).toHaveCount(1)
   await expect(down).toHaveCount(1)
   // `has` resolves relative to each definition, so the inner locators start from the page.
-  await expect(fourDefs.filter({ has: page.getByRole('img', { name: 'Up' }) })).toHaveText(
-    '12% since 2025',
+  await expect(fourDefs.filter({ has: page.getByText('Up', { exact: true }) })).toHaveText(
+    'Up 12% since 2025',
   )
-  await expect(fourDefs.filter({ has: page.getByRole('img', { name: 'Down' }) })).toHaveText(
-    '2 fewer than last spring',
+  await expect(fourDefs.filter({ has: page.getByText('Down', { exact: true }) })).toHaveText(
+    'Down 2 fewer than last spring',
   )
   await expect(two.getByRole('img')).toHaveCount(0)
 

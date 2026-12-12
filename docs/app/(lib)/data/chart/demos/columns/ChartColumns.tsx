@@ -23,6 +23,8 @@ export function ChartColumns() {
       valueLabel="Visitors"
       caption="Visits peaked in June and eased through the late summer."
       source="Source: Gate counters, April to September 2026."
+      tableLabel="Show Data Table"
+      tableOpenLabel="Hide Data Table"
     />
   )
 }

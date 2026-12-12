@@ -25,6 +25,17 @@ linkable by its slug.
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary scale: keyword inks in the signatures. Never defaulted.             |
 | className | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                             |
 
+### TypesTableWordsProvider
+
+Gives every Types Table below it its words. Place it once, in the docs site's layout.
+
+**TypesTableWordsProvider Props:**
+
+| Prop     | Type              | Default | Description |
+| :------- | :---------------- | :------ | :---------- |
+| words\*  | `TypesTableWords` | -       | -           |
+| children | `React.ReactNode` | -       | -           |
+
 ## Additional Types
 
 ### TypePreProps
@@ -103,7 +114,43 @@ type TypesTableProps = EngineTypesTableProps<{
 }>;
 ```
 
+### TypesTableWords
+
+Every word the Types Table shows of its own: its column heads and two labels.
+
+```typescript
+type TypesTableWords = {
+  /** Head of a component's props: "Prop". */
+  prop: React.ReactNode;
+  /** Head of a component's data attributes: "Data attribute". */
+  dataAttribute: React.ReactNode;
+  /** Head of a component's CSS variables: "CSS variable". */
+  cssVariable: React.ReactNode;
+  /** Head of a function's options: "Property". */
+  property: React.ReactNode;
+  /** Head of a function's parameters: "Parameter". */
+  parameter: React.ReactNode;
+  /** Head of the type column: "Type". */
+  type: React.ReactNode;
+  /** Head of the last column: "Description". */
+  description: React.ReactNode;
+  /** Before a default value, under the type: "Default:". */
+  defaultValue: React.ReactNode;
+  /** Over a function's return type: "Returns". */
+  returns: React.ReactNode;
+};
+```
+
+### TypesTableWordsProviderProps
+
+Props for TypesTableWordsProvider.
+
+```typescript
+type TypesTableWordsProviderProps = { words: TypesTableWords; children?: React.ReactNode };
+```
+
 ## Export Groups
 
-- `TypesTable`: `TypesTable`, `typesTable`, `TypesTableProps`, `TypePre`, `TypePreProps`
-- `TypePre`: `TypesTable`, `typesTable`, `TypesTableProps`, `TypePre`, `TypePreProps`
+- `TypesTable`: `TypesTableWordsProvider`, `TypesTableWords`, `TypesTableWordsProviderProps`, `TypesTable`, `typesTable`, `TypesTableProps`, `TypePre`, `TypePreProps`
+- `TypesTableWordsProvider`: `TypesTableWordsProvider`, `TypesTableWords`, `TypesTableWordsProviderProps`, `TypesTable`, `typesTable`, `TypesTableProps`, `TypePre`, `TypePreProps`
+- `TypePre`: `TypesTableWordsProvider`, `TypesTableWords`, `TypesTableWordsProviderProps`, `TypesTable`, `typesTable`, `TypesTableProps`, `TypePre`, `TypePreProps`

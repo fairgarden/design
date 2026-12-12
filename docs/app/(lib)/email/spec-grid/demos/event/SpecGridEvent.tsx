@@ -7,7 +7,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function SpecGridEvent() {
   return (
-    <Email preview="Winter tree planting: Saturday, January 17, at Mill Road Barn">
+    <Email preview="Winter tree planting: Saturday, January 17, at Mill Road Barn" lang="en">
       <Section gap={5}>
         <Text type="h2">Winter Tree Planting</Text>
         <Text>

@@ -44,7 +44,13 @@ export function OutlineMorphComponents() {
       </Field>
       <Field>
         <FieldLabel nativeLabel={false}>Species</FieldLabel>
-        <Combobox items={species} placeholder="Search species…" />
+        <Combobox
+          items={species}
+          placeholder="Search species…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
       <div className={styles.row}>
         <Menu>

@@ -6,10 +6,16 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function StatHero() {
   return (
-    <Email preview="Thank you for feeding your neighbors">
+    <Email preview="Thank you for feeding your neighbors" lang="en">
       <Section gap={7}>
         <StatBlock kind="hero">
-          <Stat label="Meals served" value="1,240" qualifier="by 86 volunteers this winter" delta="12% since 2025" />
+          <Stat
+            label="Meals served"
+            value="1,240"
+            qualifier="by 86 volunteers this winter"
+            delta="12% since 2025"
+            deltaLabel="Up"
+          />
         </StatBlock>
         <Text>
           Your gift helped serve{' '}

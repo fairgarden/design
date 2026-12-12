@@ -32,6 +32,13 @@ export type CreateMdxComponentsOptions = {
   Link?: MdxLinkComponent
   /** Renders `img`, such as next/image. Default: the plain element. */
   Image?: React.ElementType<ElementProps<'img'>>
+  /**
+   * What the mark on links to other sites says to assistive technology:
+   * Link's `externalLabel`, "(external site)". The map is made once for
+   * every page, so pass an element that finds the page's language as it
+   * renders. Omitted, only the eye sees the mark.
+   */
+  externalLabel?: React.ReactNode
   /** Fenced blocks' CodeHighlighter `Content`. Default: `CodeBlockLazy`. */
   Content?: PreProps['Content']
   /** Fenced blocks' CodeHighlighter `ContentLoading`. Default: `CodeBlockLoading`. */
@@ -86,8 +93,16 @@ function heading<T extends 'h2' | 'h3' | 'h4'>(Tag: T, className: string) {
  * `components`.
  */
 export function createMdxComponents(options: CreateMdxComponentsOptions = {}): MdxComponents {
-  const { Link, Image, Content, ContentLoading, highlightAfter, sourceEnhancers, components } =
-    options
+  const {
+    Link,
+    Image,
+    externalLabel,
+    Content,
+    ContentLoading,
+    highlightAfter,
+    sourceEnhancers,
+    components,
+  } = options
 
   function MdxPre(props: PreProps) {
     return (
@@ -115,7 +130,12 @@ export function createMdxComponents(options: CreateMdxComponentsOptions = {}): M
       )
     }
     return (
-      <DesignLink id={id} href={href} external={/^https?:\/\//.test(href) || undefined}>
+      <DesignLink
+        id={id}
+        href={href}
+        external={/^https?:\/\//.test(href) || undefined}
+        externalLabel={externalLabel}
+      >
         {children}
       </DesignLink>
     )

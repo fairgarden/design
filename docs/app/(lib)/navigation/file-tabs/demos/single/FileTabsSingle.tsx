@@ -89,7 +89,7 @@ export function FileTabsSingle() {
         }
         className={styles.frame}
       >
-        <FileTabsList />
+        <FileTabsList aria-label="Documents" />
         <FileTabsPanel>
           <div className={styles.doc}>
             <p>

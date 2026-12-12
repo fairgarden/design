@@ -59,6 +59,17 @@ content loads. Pass it as CodeHighlighter's `ContentLoading`.
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
 | className | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                  |
 
+### CodeBlockWordsProvider
+
+Gives every Code Block and Demo below it their words. Place it once, in the docs site's layout.
+
+**CodeBlockWordsProvider Props:**
+
+| Prop     | Type              | Default | Description |
+| :------- | :---------------- | :------ | :---------- |
+| words\*  | `CodeBlockWords`  | -       | -           |
+| children | `React.ReactNode` | -       | -           |
+
 ## Additional Types
 
 ### codeBlock
@@ -67,6 +78,18 @@ Code Block's CVA function. `embedded` is the Demo's code section.
 
 ```typescript
 type codeBlock = codeBlock;
+```
+
+### CodeBlockCopy
+
+What a copy wrote: the file's source, every file as Markdown, or the file's deep link.
+
+```typescript
+type CodeBlockCopy = {
+  kind: 'source' | 'markdown' | 'link';
+  /** The file's name; a lone snippet has none. */
+  file?: string;
+};
 ```
 
 ### CodeBlockLoadingProps
@@ -215,7 +238,55 @@ type CodeBlockProps = CodeIdentityProps &
   };
 ```
 
+### CodeBlockWords
+
+Every word Code Block and Demo show or announce.
+
+```typescript
+type CodeBlockWords = {
+  /** The file tabs' accessible name: "Files". */
+  files: string;
+  /** The variant Select's accessible name: "Variant". */
+  variant: string;
+  /** The TS | JS switch's accessible name, and its item in the menu: "Transpile to JavaScript". */
+  transform: string;
+  /** The busy status while the code switches: "Switching to JS…", from a function given the language. */
+  switching: Words<[string]>;
+  /** The ⋮ menu's accessible name and tooltip: "More actions". */
+  more: React.ReactNode;
+  /** The copy action: "Copy VolunteerShift.tsx source", from a function given the file, or "Copy code" without one. */
+  copy: Words<[string | undefined]>;
+  /** The deep-link action: "Copy VolunteerShift.tsx link", from a function given the file. */
+  copyLink: Words<[string | undefined]>;
+  /** The link to the hosted source: "View VolunteerShift.tsx source", from a function given the file. */
+  viewSource: Words<[string | undefined]>;
+  /** The copy action for several files: "Copy all files as Markdown". */
+  copyMarkdown: React.ReactNode;
+  /** The code controller's action: "Reset edits". */
+  reset: React.ReactNode;
+  /** The window's toggle while it is closed: "Show all 48 lines", from a function given how many, where it is known. */
+  showAll: Words<[number | undefined]>;
+  /** The window's toggle while it is open: "Show fewer lines". */
+  showFewer: React.ReactNode;
+  /** The toast after a copy: "VolunteerShift.tsx copied", from a function given what. */
+  copied: Words<[CodeBlockCopy]>;
+  /** The toast after a copy the browser refused: "Couldn't copy the link", from a function given what. */
+  copyFailed: Words<[CodeBlockCopy]>;
+  /** Why it failed, under it: "The browser didn't allow access to the clipboard." */
+  copyFailedReason: React.ReactNode;
+};
+```
+
+### CodeBlockWordsProviderProps
+
+Props for CodeBlockWordsProvider.
+
+```typescript
+type CodeBlockWordsProviderProps = { words: CodeBlockWords; children?: React.ReactNode };
+```
+
 ## Export Groups
 
-- `CodeBlock`: `CodeBlockLoading`, `CodeBlockLoadingProps`, `CodeBlock`, `codeBlock`, `CodeBlockOptions`, `CodeBlockProps`, `CodeBlockLazy`
-- `CodeBlockLoading`: `CodeBlockLoading`, `CodeBlockLoadingProps`, `CodeBlock`, `codeBlock`, `CodeBlockOptions`, `CodeBlockProps`, `CodeBlockLazy`
+- `CodeBlock`: `CodeBlockLoading`, `CodeBlockLoadingProps`, `CodeBlockWordsProvider`, `CodeBlockCopy`, `CodeBlockWords`, `CodeBlockWordsProviderProps`, `CodeBlock`, `codeBlock`, `CodeBlockOptions`, `CodeBlockProps`, `CodeBlockLazy`
+- `CodeBlockLoading`: `CodeBlockLoading`, `CodeBlockLoadingProps`, `CodeBlockWordsProvider`, `CodeBlockCopy`, `CodeBlockWords`, `CodeBlockWordsProviderProps`, `CodeBlock`, `codeBlock`, `CodeBlockOptions`, `CodeBlockProps`, `CodeBlockLazy`
+- `CodeBlockWordsProvider`: `CodeBlockLoading`, `CodeBlockLoadingProps`, `CodeBlockWordsProvider`, `CodeBlockCopy`, `CodeBlockWords`, `CodeBlockWordsProviderProps`, `CodeBlock`, `codeBlock`, `CodeBlockOptions`, `CodeBlockProps`, `CodeBlockLazy`

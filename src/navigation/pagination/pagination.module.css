@@ -3,9 +3,8 @@
  * base (the nav, the `pagination` container), list, item, page (a number:
  * Link kind="nav"), current, gap ("…"), step / prev / next (Previous and
  * Next: `text` Buttons; on the step pager, icon-only outline Buttons), word
- * (their label), status (statusWord + statusCount), dots / dot (the step
- * pager's position dots), more (the "Show More" Button), visuallyHidden,
- * printLine. Colors follow the §9.9 Color roles table through role
+ * (their label), status (statusCount), dots / dot (the step pager's
+ * position dots), more (the outline Button), printLine. Colors follow the §9.9 Color roles table through role
  * variables only; the arrows' --role-glyph, the page numbers' hover and the
  * step buttons' states come from Button and Link. Local custom properties
  * carry dimensions only:
@@ -39,10 +38,6 @@
 
 .statusCount {
   composes: typeData from '../../utils/type.module.css';
-}
-
-.statusWord {
-  composes: typeCaption from '../../utils/type.module.css';
 }
 
 .printLine {
@@ -172,18 +167,6 @@
       transition-duration: var(--fgd-duration-quick);
       transition-timing-function: var(--ease-out-3);
     }
-  }
-
-  .visuallyHidden {
-    position: absolute;
-    inline-size: var(--border-size-1);
-    block-size: var(--border-size-1);
-    margin: calc(var(--border-size-1) * -1);
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .printLine {

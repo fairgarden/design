@@ -34,7 +34,7 @@ const staticContents: Record<string, readonly TableOfContentsItem[]> = {
 function DocsToc({ items }: { items: readonly TableOfContentsItem[] }) {
   const ids = React.useMemo(() => items.map((item) => item.id), [items])
   const activeId = useActiveHeading(ids)
-  return <TableOfContents items={items} activeId={activeId} />
+  return <TableOfContents items={items} activeId={activeId} label="On this page" />
 }
 
 /** The table of contents for a route, or `undefined`, so the layout shows none. */

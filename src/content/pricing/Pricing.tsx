@@ -240,17 +240,17 @@ export function PricingPeriod(props: PricingPartProps) {
 
 /** Props for PricingStruck: `s` props, `render` and the hidden label. */
 export type PricingStruckProps = useRender.ComponentProps<'s'> & {
-  /** Words for assistive technology only, read before the struck price. Default "Was". */
-  label?: React.ReactNode
+  /** Words for assistive technology only, read before the struck price: "Was". */
+  label: React.ReactNode
 }
 
 /**
  * The original price of a sale, struck through at `--border-size-1-5` in
- * `--role-muted` (never a status color), with a hidden "Was" for assistive
+ * `--role-muted` (never a status color), with a hidden `label` for assistive
  * technology. Put a `PricingPrice` inside.
  */
 export function PricingStruck(props: PricingStruckProps) {
-  const { render, ref, className, label = 'Was', children, ...rest } = props
+  const { render, ref, className, label, children, ...rest } = props
   return useRender({
     defaultTagName: 's',
     render,
@@ -295,19 +295,22 @@ export function PricingTierList(props: PricingTierListProps) {
   })
 }
 
+type PricingTierRecommendedProps =
+  | {
+      /**
+       * Marks the recommended plan: a `--border-size-2-25` `--primary12` frame and
+       * the badge. Default `false`. Never fill-only.
+       */
+      recommended: boolean | undefined
+      /** The badge word straddling the top edge: "Recommended". `null` for none. */
+      badge: React.ReactNode
+    }
+  | { recommended?: false; badge?: React.ReactNode }
+
 /** Props for PricingTier: list-item props, `render`, `recommended` and the badge word. */
 export type PricingTierProps = useRender.ComponentProps<'li'> &
-  VariantProps<typeof pricingTier> & {
-    /**
-     * Marks the recommended plan: a `--border-size-2-25` `--primary12` frame and
-     * the badge. Default `false`. Never fill-only.
-     */
-    recommended?: boolean
-    /**
-     * The badge word straddling the top edge. Defaults to "Recommended" on
-     * the recommended tier; pass your own words, or `null` for none.
-     */
-    badge?: React.ReactNode
+  Omit<VariantProps<typeof pricingTier>, 'recommended'> &
+  PricingTierRecommendedProps & {
     /** Props for the tier's frame, the faced Card (an `article`), such as `aria-labelledby`. */
     frameProps?: Omit<useRender.ComponentProps<'article'>, 'children'>
   }
@@ -331,7 +334,6 @@ export function PricingTier(props: PricingTierProps) {
     ...rest
   } = props
   const { primary, secondary } = React.useContext(PricingContext)
-  const badgeWord = badge === undefined ? (recommended ? 'Recommended' : null) : badge
 
   return useRender({
     defaultTagName: 'li',
@@ -342,11 +344,11 @@ export function PricingTier(props: PricingTierProps) {
         className: pricingTier({ recommended, className }),
         children: (
           <>
-            {badgeWord != null ? (
+            {badge != null ? (
               <span className={styles.badge}>
                 <span className={styles.badgeHalo}>
                   <Badge primary={primary} secondary={secondary}>
-                    {badgeWord}
+                    {badge}
                   </Badge>
                 </span>
               </span>

@@ -43,7 +43,7 @@ export function LinkKinds() {
       </nav>
       <p className={styles.text}>
         Elevation data from the{' '}
-        <Link href="https://www.usgs.gov" external>
+        <Link href="https://www.usgs.gov" external externalLabel="(external site)">
           USGS
         </Link>
         .

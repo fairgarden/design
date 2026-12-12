@@ -1,10 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
-
-// The Input's own element: the one carrying a class of input.module.css,
-// whose hash is ZaOkDG. Next names a production CSS module class
-// `<hash>_<name>`.
-const INPUT = '[class*="ZaOkDG_"]'
+import { moduleSelector } from '../../../../moduleSelector'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -71,9 +67,10 @@ test('grounds sets each preset scope and its plate', async ({ page }) => {
   // On paper the plate follows the page; inside the dark field it is a light island.
   await expect(paper.locator('[data-ground="white"]')).not.toHaveAttribute('data-theme', /.*/)
   await expect(forest.locator('[data-ground="white"]')).toHaveAttribute('data-theme', 'light')
-  // The open boxes carry their scope's attributes.
+  // The open boxes carry their scope's attributes. An Input's own element, not its parts.
+  const input = await moduleSelector(page, 'labelInside')
   await expect(
-    forest.locator(`[data-ground="forest"]${INPUT}`).filter({ has: page.getByLabel('Email Address') }),
+    forest.locator(`[data-ground="forest"]${input}`).filter({ has: page.getByLabel('Email Address') }),
   ).toHaveAttribute('data-scheme', 'dark')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

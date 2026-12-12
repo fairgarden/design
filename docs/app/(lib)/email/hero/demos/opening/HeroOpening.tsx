@@ -7,7 +7,7 @@ import { Hero } from '@fairgarden/design/email/hero'
 
 export function HeroOpening() {
   return (
-    <Email preview="Thank you for your monthly gift of $25 to Riverbend Land Trust.">
+    <Email preview="Thank you for your monthly gift of $25 to Riverbend Land Trust." lang="en">
       <Section gap={5}>
         <Hero
           wayfinding="Monthly gift confirmed"

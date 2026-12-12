@@ -1,11 +1,7 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 import { expectOpenGraph } from '../../../../og'
-
-// Ground's own element. Every component root writes data-ground too, so
-// the Ground is the one carrying a class of ground.module.css, whose hash
-// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
-const GROUND = '[class*="NWVyXW_"]'
+import { groundSelector } from '../../../../moduleSelector'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -51,11 +47,13 @@ test('band shows two bands and a ruled row, each a named section', async ({ page
     'email',
   )
   await expect(notes.getByRole('button', { name: 'Subscribe' })).toBeVisible()
-  await expect(notes.locator(`[data-ground]${GROUND}`)).toHaveCount(0)
+  // Every component root writes data-ground too; this is a Ground's own element.
+  const ground = await groundSelector(page)
+  await expect(notes.locator(`[data-ground]${ground}`)).toHaveCount(0)
 
   // The leaf campaign field: an always-light field card with its own submit label.
   const planting = demo.getByRole('region', { name: 'Join the Spring Planting' })
-  const leaf = planting.locator(`[data-ground="leaf"]${GROUND}`)
+  const leaf = planting.locator(`[data-ground="leaf"]${ground}`)
   await expect(leaf).toHaveCount(1)
   await expect(leaf).toHaveAttribute('data-theme', 'light')
   await expect(planting.getByText("We'll send dates and places near you.")).toBeVisible()

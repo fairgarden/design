@@ -42,11 +42,20 @@ export function DocsFrame({
           renderLink={renderLink}
           currentPath={pathname}
           search={<Search />}
-          drawer={<DocsLayoutDrawer />}
+          drawer={<DocsLayoutDrawer label="Menu" closeLabel="Close" />}
+          skipLabel="Skip to main content"
         />
       }
-      sidebar={<SidebarNav items={items} currentPath={pathname} renderLink={renderLink} />}
+      sidebar={
+        <SidebarNav
+          label="Documentation"
+          items={items}
+          currentPath={pathname}
+          renderLink={renderLink}
+        />
+      }
       toc={tableOfContentsFor(pathname)}
+      skipLabel="Skip to main content"
     >
       {children}
     </DocsLayout>

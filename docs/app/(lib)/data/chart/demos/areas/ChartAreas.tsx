@@ -27,6 +27,8 @@ export function ChartAreas() {
       valueLabel="Compost collected (kg)"
       formatValue={(value) => `${value.toLocaleString('en-US')} kg`}
       caption="Yard waste drives the autumn rise; kitchen scraps grow steadily."
+      tableLabel="Show Data Table"
+      tableOpenLabel="Hide Data Table"
     />
   )
 }

@@ -8,7 +8,11 @@ import { Link } from '@fairgarden/design/email/link'
 
 export function EmailComplete() {
   return (
-    <Email preview="The spring planting is on: 40 volunteers, 600 seedlings, one Saturday." ground="meadow">
+    <Email
+      preview="The spring planting is on: 40 volunteers, 600 seedlings, one Saturday."
+      ground="meadow"
+      lang="en"
+    >
       <Section>
         <Text type="eyebrow" tone="muted">
           Riverbend Land Trust

@@ -74,8 +74,8 @@ export type SectionHeaderKind = NonNullable<SectionHeaderVariants['kind']>
 export interface SectionHeaderSeeAll {
   /** The destination; a short absolute URL also prints after the label (§7.6). */
   href: string
-  /** Authored in sentence case; the CSS sets the caps. Default "See all". */
-  label?: React.ReactNode
+  /** The link's words, "See all", authored in sentence case; the CSS sets the caps. */
+  label: React.ReactNode
   /** Base UI `render`, e.g. `<NextLink href="/trails" />`. */
   render?: React.ReactElement
 }
@@ -236,7 +236,7 @@ function SeeAll({ href, label, render }: SectionHeaderSeeAll) {
       className: cx(styles.seeAll, iconHost),
       children: (
         <>
-          <span className={styles.seeAllLabel}>{label ?? 'See all'}</span>
+          <span className={styles.seeAllLabel}>{label}</span>
           <Icon name="arrow_forward" weight="interactive" className={styles.seeAllArrow} />
           {url !== null ? <span className={styles.printUrl}>({url})</span> : null}
         </>

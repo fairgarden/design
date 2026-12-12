@@ -18,7 +18,7 @@ function Pair() {
 
 export function ButtonGrounds() {
   return (
-    <Email preview="Buttons on grounds">
+    <Email preview="Buttons on grounds" lang="en">
       <Section gap={5}>
         <Pair />
         <Ground kind="field" preset="forest">

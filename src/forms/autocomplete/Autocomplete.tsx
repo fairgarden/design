@@ -17,6 +17,7 @@ import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './autocomplete.module.css'
 
 /*
@@ -94,28 +95,42 @@ type RootProps = Omit<
   'items' | 'children' | 'itemToStringValue'
 >
 
+type AutocompleteLoadingProps =
+  | {
+      /** Shows the loading row, in `loadingText`, while suggestions load. */
+      loading: boolean | undefined
+      /** The loading row's words: "Searching…". */
+      loadingText: React.ReactNode
+    }
+  | { loading?: false; loadingText?: React.ReactNode }
+
+type AutocompleteTriggerProps =
+  | {
+      /** Shows the chevron that opens the full list. Default `false`. */
+      showTrigger: boolean | undefined
+      /** The chevron's accessible name: "Show suggestions". */
+      triggerLabel: React.ReactNode
+    }
+  | { showTrigger?: false; triggerLabel?: React.ReactNode }
+
 /** Props for Autocomplete: Base UI Autocomplete.Root props plus the suggestions, rows and color axes. */
-export type AutocompleteProps = RootProps & {
+export type AutocompleteProps = AutocompleteOwnProps &
+  AutocompleteLoadingProps &
+  AutocompleteTriggerProps
+
+type AutocompleteOwnProps = RootProps & {
   /** The suggestions, or titled groups. Pass `filter={null}` when the server filters them. */
   items?: AutocompleteItems
   /** The input's placeholder, ending in "…"; never the label. */
   placeholder?: string
   /** A leading icon in the box, such as `search` (inline tier). */
   icon?: IconName
-  /** Shows the chevron that opens the full list. Default `false`. */
-  showTrigger?: boolean
-  /** The empty row. Default "No matches for '[query]'". Keep what the user typed. */
-  emptyText?: (query: string) => React.ReactNode
-  /** Shows the loading row ("Searching…") while suggestions load. */
-  loading?: boolean
-  /** The loading row's words. Default "Searching…". */
-  loadingText?: React.ReactNode
+  /** The empty row: "No matches for 'hemlok'", from a function given what the reader typed, or words without it. */
+  emptyText: Words<[query: string]>
   /** A fetch failure, shown with the danger glyph instead of silently closing. */
   error?: React.ReactNode
-  /** The clear ×'s accessible name. Default "Clear". */
-  clearLabel?: string
-  /** The chevron's accessible name. Default "Show suggestions". */
-  triggerLabel?: string
+  /** The clear ×'s accessible name: "Clear". */
+  clearLabel: React.ReactNode
   /** Names the input when no visible label exists. Prefer a `FieldLabel`. */
   'aria-label'?: string
   /** Class names for the box, added after the module's own. */
@@ -153,12 +168,12 @@ export function Autocomplete(props: AutocompleteProps) {
     placeholder,
     icon,
     showTrigger = false,
-    emptyText = (query: string) => `No matches for '${query}'`,
+    emptyText,
     loading = false,
-    loadingText = 'Searching…',
+    loadingText,
     error,
-    clearLabel = 'Clear',
-    triggerLabel = 'Show suggestions',
+    clearLabel,
+    triggerLabel,
     'aria-label': ariaLabel,
     className,
     plate,
@@ -211,17 +226,18 @@ export function Autocomplete(props: AutocompleteProps) {
         aria-label={ariaLabel}
       />
       {/* The cells host their glyph's hover and press weight (§10.1 icon states) [D181]. */}
-      <BaseAutocomplete.Clear className={`${styles.clear} ${iconHost}`} aria-label={clearLabel}>
+      <BaseAutocomplete.Clear className={`${styles.clear} ${iconHost}`}>
         <Icon name="close" weight="interactive" />
+        <VisuallyHidden>{clearLabel}</VisuallyHidden>
       </BaseAutocomplete.Clear>
       {showTrigger ? (
         <BaseAutocomplete.Trigger
           className={`${styles.trigger} ${iconHost}`}
-          aria-label={triggerLabel}
           // Base UI names the trigger by the field's label, hiding `triggerLabel`.
           aria-labelledby={undefined}
         >
           <Icon name="expand_more" weight="interactive" className={styles.chevron} />
+          <VisuallyHidden>{triggerLabel}</VisuallyHidden>
         </BaseAutocomplete.Trigger>
       ) : null}
     </>
@@ -293,7 +309,7 @@ export function Autocomplete(props: AutocompleteProps) {
             <OverlayScope>
               <AutocompleteStatusRow loading={loading} loadingText={loadingText} error={error} />
               <BaseAutocomplete.Empty className={styles.empty}>
-                {loading || error ? null : emptyText(query)}
+                {loading || error ? null : say(emptyText, query)}
               </BaseAutocomplete.Empty>
               <BaseAutocomplete.List className={styles.list}>
                 {/* Render the groups Base UI filtered, not the `items` prop, so rows narrow. */}
@@ -325,7 +341,7 @@ export function Autocomplete(props: AutocompleteProps) {
 }
 
 /**
- * The loading row ("Searching…", busy wording [D84]) and the fetch-failure
+ * The loading row (`loadingText`, busy wording [D84]) and the fetch-failure
  * row, in a polite live region that stays mounted.
  */
 function AutocompleteStatusRow({

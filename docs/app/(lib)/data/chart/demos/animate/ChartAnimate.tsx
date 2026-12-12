@@ -31,6 +31,8 @@ export function ChartAnimate() {
         valueLabel="Seedlings planted"
         caption="Planting peaked in May, once the last frost had passed."
         source="Source: FairGarden nursery log, 2026."
+        tableLabel="Show Data Table"
+        tableOpenLabel="Hide Data Table"
       />
       <div>
         <Button variant="outline" size="sm" onClick={() => setRun((count) => count + 1)}>

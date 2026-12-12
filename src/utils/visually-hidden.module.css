@@ -1,0 +1,19 @@
+/*
+ * Text for assistive technology only: a control's name, or a word the eye
+ * reads from a glyph. 1 px and clipped, so it never widens the page.
+ */
+@layer base {
+  .hidden {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    margin: calc(var(--border-size-1) * -1);
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    /* Out of a copied selection: the eye never saw it. */
+    user-select: none;
+  }
+}

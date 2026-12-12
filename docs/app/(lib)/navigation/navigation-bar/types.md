@@ -37,7 +37,7 @@ items never wrap: overflow goes to the utility row, then a "More" item
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the preset's secondary. Never defaulted.                                                                                                                                                                      |
 | sentinelRef  | `React.RefObject<Element \| null>`                                                                                                                                                                                                                                                                                                                 | -       | With `dock="swap"`: a zero-height element at the section bar's in-flow position.                                                                                                                                       |
 | skipHref     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The skip link's target. Default "#main". Inside the docs layout, which&#xA;renders the page's skip link itself, the bar renders none.                                                                                  |
-| skipLabel    | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The skip link's words. Default "Skip to main content".                                                                                                                                                                 |
+| skipLabel    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The skip link's words: "Skip to main content". Pass `null` inside the&#xA;docs layout, whose own skip link comes first.                                                                                                |
 | utility      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A `NavigationBarUtility` row above the bar, from --fgd-nav-inline-n-above; never docks.                                                                                                                                |
 | wide         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | `true`: the bar's content box, and the utility row's, run to&#xA;`--fgd-container-wide` rather than `--fgd-container-content`, aligned&#xA;with a wide page frame: the docs layout's columns \[D202]. Default `false`. |
 | children     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The `NavigationMenu`, inline from --fgd-nav-inline-n-above.                                                                                                                                                            |
@@ -45,7 +45,7 @@ items never wrap: overflow goes to the utility row, then a "More" item
 ### NavigationBarUtility
 
 The 36 px utility row above the bar (§11.3): secondary destinations as
-text links in a `nav` labelled "Utility", divided from the bar by a
+text links in a `nav` of their own, divided from the bar by a
 \--role-hairline rule, aligned to --fgd-container-content. Shown from
 \--fgd-nav-inline-n-above (below it, repeat its links in the drawer
 footer); the compact docked header drops it \[D183]. Put it in the bar's
@@ -55,7 +55,7 @@ footer); the compact docked header drops it \[D183]. Put it in the bar's
 
 | Prop     | Type              | Default | Description                                                                                  |
 | :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------- |
-| label    | `string`          | -       | The landmark's name. Default "Utility".                                                      |
+| label    | `string`          | -       | The landmark's name: "Utility".                                                              |
 | locale   | `React.ReactNode` | -       | An optional locale link at the end ("English ▾ Change language"); a control never sits here. |
 | start    | `React.ReactNode` | -       | An optional start slot: a phone number or tagline, in --primary12.                           |
 | children | `React.ReactNode` | -       | The row's `NavigationBarUtilityLink`s: text links only.                                      |
@@ -272,8 +272,11 @@ type NavigationBarProps = {
    * renders the page's skip link itself, the bar renders none.
    */
   skipHref?: string;
-  /** The skip link's words. Default "Skip to main content". */
-  skipLabel?: string;
+  /**
+   * The skip link's words: "Skip to main content". Pass `null` inside the
+   * docs layout, whose own skip link comes first.
+   */
+  skipLabel: React.ReactNode;
   /** `true`: the stacked masthead. Default `false`. */
   masthead?: boolean | null;
   /** `true`: vertical --border-size-1 rules between items. Default `false`. */
@@ -313,8 +316,8 @@ type NavigationBarUtilityProps = {
   start?: React.ReactNode;
   /** An optional locale link at the end ("English ▾ Change language"); a control never sits here. */
   locale?: React.ReactNode;
-  /** The landmark's name. Default "Utility". */
-  label?: string;
+  /** The landmark's name: "Utility". */
+  label: string;
   /** The row's `NavigationBarUtilityLink`s: text links only. */
   children?: React.ReactNode;
 };

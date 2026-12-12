@@ -15,28 +15,30 @@ Show one docked bar at a time.
 | Prop              | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | name              | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The query's name in a native submission. Default `q`.                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| label\*           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The field's label and the landmark's name ("Search the guide"). A&#xA;placeholder never replaces it.                                                                                                                                                                                                                                                                                                                                                                             |
+| label\*           | `string \| React.ReactNode`                                                                                                                                                                                                                                                                                                                        | -       | The field's label and the landmark's name ("Search the guide"). A&#xA;placeholder never replaces it.                                                                                                                                                                                                                                                                                                                                                                             |
 | defaultValue      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The initial query.                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | value             | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The query, controlled.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | onValueChange     | `((value: string) => void)`                                                                                                                                                                                                                                                                                                                        | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | onClick           | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)`                                                                                                                                                                                                                                                                               | -       | Opens the app's search sheet (a Dialog below `--lg-n-above`) or docked bar.                                                                                                                                                                                                                                                                                                                                                                                                      |
 | action            | `string`                                                                                                                                                                                                                                                                                                                                           | -       | A native form action, used when `onSubmit` is not given.                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| emptyText         | `((query: string) => React.ReactNode)`                                                                                                                                                                                                                                                                                                             | -       | The empty status. Default "No results for '\[query]'"; add a next step where you can.                                                                                                                                                                                                                                                                                                                                                                                            |
+| clearLabel        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The clear ×'s accessible name: "Clear search".                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| emptyText         | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The empty status: "No results for 'hemlok'", from a function given&#xA;the query, or words without it. Add a next step where you can.                                                                                                                                                                                                                                                                                                                                            |
 | filter            | `__type \| null`                                                                                                                                                                                                                                                                                                                                   | -       | Base UI's filter; `null` when the server already filtered the items.                                                                                                                                                                                                                                                                                                                                                                                                             |
-| hideSubmit        | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Hides the butted submit (boxed and docked); Enter still submits.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| hideSubmit        | `boolean \| true`                                                                                                                                                                                                                                                                                                                                  | -       | Hides the butted submit (boxed and docked); Enter still submits.                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | items             | `SearchItems`                                                                                                                                                                                                                                                                                                                                      | -       | The suggestions, or titled groups. Pass `filter={null}` when the server filters them.                                                                                                                                                                                                                                                                                                                                                                                            |
 | kind              | `'boxed' \| 'ruled' \| 'docked' \| 'trigger'`                                                                                                                                                                                                                                                                                                      | -       | `boxed` (default): the field box with the butted submit. `ruled`:&#xA;the field between two --border-size-2 rules. `docked`: the boxed&#xA;field in the full-width top bar. `trigger`: the header's icon-only&#xA;Button that opens the search sheet or bar.                                                                                                                                                                                                                     |
 | labelVisible      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Shows `label` above the field. Default `false`: it names the input for assistive technology.                                                                                                                                                                                                                                                                                                                                                                                     |
-| loading           | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Shows "Searching…" in the status row while suggestions load.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| loading           | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | Shows `loadingText` in the status row while suggestions load.                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| loadingText       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The status while suggestions load: "Searching…".                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | morph             | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The outline morph: the field's focus ring grows into the suggestions'&#xA;frame as they open and shrinks back onto the ring as they close. Opens&#xA;you ask for (the arrow keys) and the first open after focus arrives&#xA;morph; later opens and closes caused by typing are instant.&#xA;Instant under reduced motion; off in forced colors and print, and&#xA;wherever `--fgd-outline-morph: none` applies. Default `true`; `false`&#xA;opens and closes the popup at once. |
 | onSubmit          | `((query: string, event: React.FormEvent<HTMLFormElement>) => void)`                                                                                                                                                                                                                                                                               | -       | Called with the query on submit (Enter, or the submit cell); the page does not reload.                                                                                                                                                                                                                                                                                                                                                                                           |
-| placeholder       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Default "Search…", ending in the ellipsis character.                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| placeholder       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The input's placeholder, ending in "…"; never the label.                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | primary           | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: field, rules, rows and focus ring. Never defaulted \[D133].                                                                                                                                                                                                                                                                                                                                                                                                 |
 | secondary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: accepted; the submit takes the scope's action scale.                                                                                                                                                                                                                                                                                                                                                                                                      |
 | seeAllHref        | `((query: string) => string)`                                                                                                                                                                                                                                                                                                                      | -       | The "See all results" row's destination for a query.                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| seeAllText        | `((query: string) => React.ReactNode)`                                                                                                                                                                                                                                                                                                             | -       | The "See all" row's words. Default "See all results for '\[query]'".                                                                                                                                                                                                                                                                                                                                                                                                             |
+| seeAllText        | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The "See all" row's words: "See all results for 'hemlock'", from a function given the query.                                                                                                                                                                                                                                                                                                                                                                                     |
 | status            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Status text: "12 results". Announced politely.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| submitLabel       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The submit cell's accessible name (and label from `--md-n-above` when `submitLabelled`). Default "Search".                                                                                                                                                                                                                                                                                                                                                                       |
+| submitLabel       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The submit cell's accessible name (and label from `--md-n-above` when `submitLabelled`): "Search".                                                                                                                                                                                                                                                                                                                                                                               |
 | submitLabelled    | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Shows the submit's label from `--md-n-above`. Default `false`: the icon-only cell.                                                                                                                                                                                                                                                                                                                                                                                               |
 | submitOnItemClick | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Submits the chosen suggestion when a row is pressed.                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | disabled          | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -57,101 +59,69 @@ Props for Search. `kind="trigger"` takes only the trigger props; the
 other kinds take the field props.
 
 ```typescript
-type SearchProps = (
-  | {
-      kind?: 'boxed' | 'ruled' | 'docked';
-      labelVisible?: boolean;
-      placeholder?: string;
-      value?: string;
-      defaultValue?: string;
-      onValueChange?: (value: string) => void;
-      onSubmit?: (query: string, event: React.FormEvent<HTMLFormElement>) => void;
-      action?: string;
-      name?: string;
-      items?: SearchItems;
-      filter?: __type | null;
-      status?: React.ReactNode;
-      loading?: boolean;
-      emptyText?: (query: string) => React.ReactNode;
-      seeAllHref?: (query: string) => string;
-      seeAllText?: (query: string) => React.ReactNode;
-      submitLabel?: string;
-      submitLabelled?: boolean;
-      hideSubmit?: boolean;
-      submitOnItemClick?: boolean;
-      disabled?: boolean;
-      morph?: boolean;
-    }
+type SearchProps =
+  | SearchFieldProps
   | {
       kind: 'trigger';
+      label: React.ReactNode;
       onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
       render?: ReactElement;
-    }
-) & {
-  /**
-   * The field's label and the landmark's name ("Search the guide"). A
-   * placeholder never replaces it.
-   */
-  label: string;
-  /** Class names for the landmark, added after the module's own. */
-  className?: string;
-  /** Primary Radix scale: field, rules, rows and focus ring. Never defaulted [D133]. */
-  primary?:
-    | 'olive'
-    | 'sage'
-    | 'slate'
-    | 'sand'
-    | 'gray'
-    | 'mauve'
-    | 'brown'
-    | 'bronze'
-    | 'gold'
-    | 'red'
-    | 'ruby'
-    | 'crimson'
-    | 'tomato'
-    | 'pink'
-    | 'plum'
-    | 'indigo'
-    | 'iris'
-    | 'violet'
-    | 'purple'
-    | null;
-  /** Secondary Radix scale: accepted; the submit takes the scope's action scale. */
-  secondary?:
-    | 'olive'
-    | 'sage'
-    | 'slate'
-    | 'sand'
-    | 'gray'
-    | 'mauve'
-    | 'brown'
-    | 'bronze'
-    | 'gold'
-    | 'red'
-    | 'ruby'
-    | 'crimson'
-    | 'tomato'
-    | 'pink'
-    | 'plum'
-    | 'indigo'
-    | 'iris'
-    | 'violet'
-    | 'purple'
-    | 'amber'
-    | 'blue'
-    | 'cyan'
-    | 'grass'
-    | 'green'
-    | 'jade'
-    | 'lime'
-    | 'mint'
-    | 'orange'
-    | 'sky'
-    | 'teal'
-    | 'yellow'
-    | null;
-};
+      className?: string;
+      primary?:
+        | 'olive'
+        | 'sage'
+        | 'slate'
+        | 'sand'
+        | 'gray'
+        | 'mauve'
+        | 'brown'
+        | 'bronze'
+        | 'gold'
+        | 'red'
+        | 'ruby'
+        | 'crimson'
+        | 'tomato'
+        | 'pink'
+        | 'plum'
+        | 'indigo'
+        | 'iris'
+        | 'violet'
+        | 'purple'
+        | null;
+      secondary?:
+        | 'olive'
+        | 'sage'
+        | 'slate'
+        | 'sand'
+        | 'gray'
+        | 'mauve'
+        | 'brown'
+        | 'bronze'
+        | 'gold'
+        | 'red'
+        | 'ruby'
+        | 'crimson'
+        | 'tomato'
+        | 'pink'
+        | 'plum'
+        | 'indigo'
+        | 'iris'
+        | 'violet'
+        | 'purple'
+        | 'amber'
+        | 'blue'
+        | 'cyan'
+        | 'grass'
+        | 'green'
+        | 'jade'
+        | 'lime'
+        | 'mint'
+        | 'orange'
+        | 'sky'
+        | 'teal'
+        | 'yellow'
+        | null;
+    };
 ```
 
 ### SearchSuggestion

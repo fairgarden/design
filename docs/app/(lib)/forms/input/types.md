@@ -25,8 +25,8 @@ a patterned ground; everywhere else the box is open.
 | plate        | `boolean \| false`                                                                                                                                                                                                                                                                                                                                                                                                                                       | -       | The box face becomes a nested `white` scope; patterned grounds only (§10.1).                                                                                                                                                                                                               |
 | prefix       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                        | -       | A prefix unit inside the box, in --role-muted ("$").                                                                                                                                                                                                                                       |
 | primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                                                                                                                                     | -       | Primary Radix scale: box edge, value, placeholder, icon and focus ring.&#xA;Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                       |
-| reveal       | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                | -       | Password fields: adds a "Show" / "Hide" text toggle, never an eye icon&#xA;alone (§10.3).                                                                                                                                                                                                  |
-| revealLabels | `[string, string]`                                                                                                                                                                                                                                                                                                                                                                                                                                       | -       | The toggle's two labels. Default `['Show', 'Hide']`.                                                                                                                                                                                                                                       |
+| reveal       | `boolean \| false`                                                                                                                                                                                                                                                                                                                                                                                                                                       | -       | Password fields: adds a text toggle in `revealLabels`, never an eye&#xA;icon alone (§10.3).                                                                                                                                                                                                |
+| revealLabels | `[React.ReactNode, React.ReactNode]`                                                                                                                                                                                                                                                                                                                                                                                                                     | -       | The toggle's two labels: "Show" and "Hide".                                                                                                                                                                                                                                                |
 | rows         | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                 | -       | -                                                                                                                                                                                                                                                                                          |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null`                                                                                                       | -       | Secondary Radix scale. Unused at rest; while the Field is invalid it is&#xA;the danger scale (the error edge).                                                                                                                                                                             |
 | suffix       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                        | -       | A suffix unit inside the box, in --role-muted ("USD"). Never the unit only in the placeholder.                                                                                                                                                                                             |
@@ -47,22 +47,21 @@ type input = input;
 The butted action cell (§10.3): a solid Button joined to the box's end.
 
 ```typescript
-type InputAction = {
+type InputAction = (
+  | { busy: boolean | undefined; busyLabel: React.ReactNode }
+  | { busy?: false; busyLabel?: React.ReactNode }
+) & {
   /**
    * The action's accessible name, and its visible `type-button` label from
    * `--md-n-above` when `labelled`. Title case, no tracking [D160].
    */
-  label: string;
+  label: React.ReactNode;
   /**
    * Shows `label` in the cell from `--md-n-above` (with `--size-px-5`
    * padding). It stays the icon-only 64 × 48 px cell at base, below
    * `--xs-n-below` and below 360 px of Form width. Default `false`.
    */
   labelled?: boolean;
-  /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…" [D84]. */
-  busy?: boolean;
-  /** The "-ing…" wording while busy, e.g. "Sending…". Default "Sending…". */
-  busyLabel?: string;
   /** Default `submit`. */
   type?: 'submit' | 'button';
   onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
@@ -102,8 +101,8 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal?: boolean;
-      revealLabels?: [string, string];
+      reveal: boolean | undefined;
+      revealLabels: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
       butted: 'end';
@@ -115,8 +114,8 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal?: boolean;
-      revealLabels?: [string, string];
+      reveal: boolean | undefined;
+      revealLabels: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
       butted?: undefined;
@@ -128,8 +127,8 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal?: boolean;
-      revealLabels?: [string, string];
+      reveal: boolean | undefined;
+      revealLabels: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted: 'end';
@@ -141,8 +140,60 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal?: boolean;
-      revealLabels?: [string, string];
+      reveal: boolean | undefined;
+      revealLabels: [React.ReactNode, React.ReactNode];
+      labelInside?: false;
+      label?: undefined;
+      butted?: undefined;
+      action?: undefined;
+    }
+  | {
+      variant?: 'outline';
+      plate?: boolean;
+      multiline?: false;
+      rows?: undefined;
+      limit?: undefined;
+      reveal?: false;
+      revealLabels?: [React.ReactNode, React.ReactNode];
+      labelInside: true;
+      label: React.ReactNode;
+      butted: 'end';
+      action: InputAction;
+    }
+  | {
+      variant?: 'outline';
+      plate?: boolean;
+      multiline?: false;
+      rows?: undefined;
+      limit?: undefined;
+      reveal?: false;
+      revealLabels?: [React.ReactNode, React.ReactNode];
+      labelInside: true;
+      label: React.ReactNode;
+      butted?: undefined;
+      action?: undefined;
+    }
+  | {
+      variant?: 'outline';
+      plate?: boolean;
+      multiline?: false;
+      rows?: undefined;
+      limit?: undefined;
+      reveal?: false;
+      revealLabels?: [React.ReactNode, React.ReactNode];
+      labelInside?: false;
+      label?: undefined;
+      butted: 'end';
+      action: InputAction;
+    }
+  | {
+      variant?: 'outline';
+      plate?: boolean;
+      multiline?: false;
+      rows?: undefined;
+      limit?: undefined;
+      reveal?: false;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted?: undefined;
@@ -167,8 +218,21 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal?: boolean;
-      revealLabels?: [string, string];
+      reveal: boolean | undefined;
+      revealLabels: [React.ReactNode, React.ReactNode];
+      labelInside?: false;
+      label?: undefined;
+      butted?: undefined;
+      action?: undefined;
+    }
+  | {
+      variant: 'underline';
+      plate?: false;
+      multiline?: false;
+      rows?: undefined;
+      limit?: undefined;
+      reveal?: false;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted?: undefined;
