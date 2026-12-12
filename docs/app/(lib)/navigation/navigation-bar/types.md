@@ -6,7 +6,7 @@
 
 ### NavigationBar
 
-The site header: a skip link first, the green brand strip, an optional
+The site header: a skip link first, the brand strip, an optional
 utility row, then the bar holding the logo (a home link), the Navigation
 Menu (from --fgd-nav-inline-n-above), icon Buttons, the one action and,
 below the threshold, the drawer's menu Button. It is opaque, ruled at the

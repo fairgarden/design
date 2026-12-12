@@ -1,0 +1,20 @@
+/* Beside the sidebar: no wider than a form or a line of text reads well. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-7);
+  max-inline-size: 46rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2-5);
+}
+
+/* As tall as the bar's logo slot makes it, with the name in the middle. */
+.wordmark {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}

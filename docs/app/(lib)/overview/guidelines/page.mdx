@@ -1,0 +1,119 @@
+# Usage guidelines
+
+How to put the components together into a page, a site or an app: what to reach for, and where to stop. Each component's page says what that part does.
+
+## An app's page
+
+import { DemoGuidelinesApp } from './demos/work-days'
+
+<DemoGuidelinesApp.Title />
+
+One ground, one bar, the app's pages in a sidebar, and what the page is for straight on the ground. The demo runs in a frame that is its own viewport, so at this column's width its sidebar is in the drawer. Open the full page to see the columns.
+
+<DemoGuidelinesApp frame="scroll" />
+
+[See Demo](./demos/work-days/)
+
+## Give each app one ground
+
+Pick one page ground and keep it on every page. A site is `paper` unless there is a reason. Where several apps share a site, give each its own pastel and people know which one they are in before they read a word: FairGarden's sign-in is `rose`, its members' pages `heather`.
+
+Set it on `body` with [Ground](../../foundations/ground/page.mdx), and name it on `html` too, for what is outside the body: the gutter the scrollbar keeps to itself, and past the end of the page.
+
+```tsx filename=layout.tsx
+// First: it says which of the components' cascade layers comes first.
+import '@fairgarden/design/utils/global.css'
+import '@fairgarden/design/utils/fonts'
+import { Ground } from '@fairgarden/design/foundations/ground'
+import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-ground="heather" data-scroll-behavior="smooth">
+      <Ground preset="heather" render={<body />}>
+        <ClientProvider locale="en-US">{children}</ClientProvider>
+      </Ground>
+    </html>
+  )
+}
+```
+
+- A pastel page takes `paper` and `white` as its secondary bands, never another pastel.
+- Let the ground color the components. Pass `primary` or `secondary` only for a meaning the ground doesn't have.
+- Danger on `rose`, success on `meadow` and warning on `pollen` are tone on tone. Their glyph and word carry them, so always pass a `statusLabel`, or a first word that says it.
+
+## Put the page on the ground
+
+The ground is the page. A title, text, a form and a list go straight on it, held together by spacing, with a hairline between parts. Don't put a page in a [Card](../../content/card/page.mdx): a box around everything says nothing about what is in it, and takes the room the content needed.
+
+A card is one of several. If it would be the only card there, it isn't one. Reach for what the content is:
+
+| You have | Use |
+| --- | --- |
+| The page itself: a title, a form, some text | Nothing. The ground |
+| Things of one kind, to read down and open | [Index Rows](../../content/index-rows/page.mdx) |
+| Things of one kind, picked by their picture | [Card Grid](../../content/card-grid/page.mdx) |
+| Facts with labels | [Spec List](../../data/spec-list/page.mdx) |
+| Figures to compare | [Table](../../data/table/page.mdx) |
+| Nothing yet | [Empty State](../../content/empty-state/page.mdx) |
+| Something to know or put right first | [Alert](../../feedback/alert/page.mdx), with its Button under it |
+| One thing to do next, on a page that sells it | [CTA Block](../../page/cta-block/page.mdx) |
+| Media, or a short message in strong color | A `field` [Ground](../../foundations/ground/page.mdx), with page ground around it |
+
+Never put a box in a box.
+
+## Pick a frame
+
+| The page is | Frame |
+| --- | --- |
+| One of an app's, or of a handbook | [Docs Layout](../../page/docs-layout/page.mdx), with a `wide` [Navigation Bar](../../navigation/navigation-bar/page.mdx) and a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) |
+| One step on the way somewhere: signing in, agreeing, confirming | The bar with the logo alone, and a 30rem column in the middle |
+| A site's: a home page, an article | The bar with a [Navigation Menu](../../navigation/navigation-menu/page.mdx), full-width bands, a [Footer](../../page/footer/page.mdx) |
+
+**The bar says where you are and who you are:** the logo, search, the account menu, one action. It is the same on every page of every app on a site, so put nothing in it that belongs to one page.
+
+**The sidebar says which page.** List the app's pages in one or two groups, named as their titles are. Two pages that always go together are one page; a page with five sections that don't is five. Give a page the sidebar only if the sidebar lists it: a step has nothing to wander off to.
+
+Below 1024 px the sidebar is the bar's drawer. Pass both the same `items`, through `DocsLayoutDrawer`.
+
+## Keep one next step
+
+One `solid` [Button](../../actions/button/page.mdx) to a view: what most people came to do. Everything beside it is `outline`, then `text`. A destructive action is never the solid one unless confirming it is all the page is for.
+
+## Mind the measure
+
+- A form or a step runs to 30rem, a page beside a sidebar to about 46rem, running text to `--fgd-measure-reading`. The room left over stays empty.
+- One `h1` to a page, the same words as its entry in the sidebar. Sections are `h2`. Pick the size with a [type role](../typography/page.mdx), not with the heading's level.
+- `--size-px-7` (32 px) between the parts of a page, `--size-px-2-5` (12 px) between a title and what explains it, or an Alert and its Button. Things that belong together are nearer each other than anything else.
+
+## Show the logo
+
+The bar takes the logo at `--fgd-size-logo`. Give the image its `width` and `height`, so nothing moves when it loads.
+
+- A mark, as wide as it is tall or nearly, has the name beside it in `type-kicker`, and drops the name where the bar is narrow. A wordmark stands alone.
+- Art drawn for paper goes on a round plate of `--primary12` in dark mode, or gives way to a dark version. Never recolor it to suit the mode.
+- Apps on one site share the mark, each with the part that isn't ink in step 9 of its ground's scale: `red9` on `rose`, `purple9` on `heather`. The bar's brand strip is that color too, by itself.
+
+## Before it ships
+
+- **Both modes.** Force each with `data-theme`, and look at the logo, the status colors and the links.
+- **A phone, at 320 px.** The bar keeps the logo's mark, the account and the menu.
+- **Right to left.** Set `dir="rtl"`. An email address or a URL in a line goes in `<bdi dir="ltr">`.
+- **The first paint.** What isn't known yet leaves its room, or says nothing: a title is there from the start, and no part jumps when an answer arrives.
+- **The keyboard.** Tab from the skip link through the bar, the sidebar and the page, in that order.
+- **No color.** Print it. Anything lost was only ever said in color.
+
+Specification: `DESIGN-SYSTEM.md` §1.4.2 (grounds and their allocation), §11.5 (navigation bar), §11.15 (docs layout) and §12.2 (card).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/overview/guidelines/demos/work-days.png */
+          url: '/overview/guidelines/demos/work-days.png',
+          alt: "Usage guidelines: an app's page",
+        },
+      ],
+    },
+  });

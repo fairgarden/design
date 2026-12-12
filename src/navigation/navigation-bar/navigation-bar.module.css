@@ -62,7 +62,7 @@
     white-space: nowrap;
   }
 
-  /* The brand strip: the first bar's --border-size-2-25 top line in --secondary9 (green, passed explicitly). */
+  /* The brand strip: the first bar's --border-size-2-25 top line, in the scope's --secondary9, so it is the ground's own color. */
   .strip {
     block-size: 0;
     border-block-start: var(--border-size-2-25) solid var(--secondary9);

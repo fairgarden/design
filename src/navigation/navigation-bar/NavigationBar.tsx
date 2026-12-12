@@ -39,7 +39,8 @@ import styles from './navigation-bar.module.css'
  * - Defaults: masthead false, ruled false, compact false, wide false; color
  *   axes none.
  * - Color fallback: inherits the scope; the action is the §9.2 `solid`
- *   Button on the scope's action scale; the strip passes secondary green.
+ *   Button on the scope's action scale; the strip is the scope's secondary
+ *   at step 9: green on paper and white, a pastel's own bright step on it [D213].
  * - States: item states are the Navigation Menu's (§9.6); `data-docked`
  *   (written by the sticky observer) → the frame fixed at the top edge on
  *   --layer-2, swapped in by a --fgd-duration-quick clip cut; utility links
@@ -190,7 +191,7 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
 }
 
 /**
- * The site header: a skip link first, the green brand strip, an optional
+ * The site header: a skip link first, the brand strip, an optional
  * utility row, then the bar holding the logo (a home link), the Navigation
  * Menu (from --fgd-nav-inline-n-above), icon Buttons, the one action and,
  * below the threshold, the drawer's menu Button. It is opaque, ruled at the
@@ -383,7 +384,7 @@ export function NavigationBar(props: NavigationBarProps) {
                 {skipLabel}
               </a>
             )}
-            <div className={cx(styles.strip, secondaryScaleVariants.green)} aria-hidden="true" />
+            <div className={styles.strip} aria-hidden="true" />
             {utility}
             <div ref={barRef} className={styles.bar}>
               <div ref={innerRef} className={styles.inner}>

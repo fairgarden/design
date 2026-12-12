@@ -24,14 +24,14 @@ They load with a dynamic import when a PMTiles map mounts, so pages without one 
 
 ## Global CSS and fonts
 
-Import both once, in the app shell. Components import their own CSS Modules; only these two are manual.
+Import both once, in the app shell, before any component. Components import their own CSS Modules; only these two are manual.
 
 ```tsx filename=layout.tsx
 import '@fairgarden/design/utils/global.css'
 import '@fairgarden/design/utils/fonts'
 ```
 
-- **`global.css`** declares the cascade layer order, then the reset, the tokens, the 31 Radix scales with their light and dark values, the mode blocks, the role maps and the print remap.
+- **`global.css`** declares the cascade layer order, so it has to come first: after a component, that component's layers are in the wrong order, and sizes, weights and underlines go wrong across the page. Then come the reset, the tokens, the 31 Radix scales with their light and dark values, the mode blocks, the role maps and the print remap.
 - **`fonts`** self-hosts the four families (Fraunces, Source Serif 4, Figtree and IBM Plex Mono) from Fontsource under the SIL OFL, with no font CDN. See [Typography](../typography/page.mdx).
 
 ## ClientProvider

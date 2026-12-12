@@ -70,7 +70,7 @@
     margin-block-end: calc(-1 * var(--border-size-1));
   }
 
-  /* The optional top rule: --border-size-2 in the brand green, like the strip. */
+  /* The optional top rule: --border-size-2 in the scope's --secondary9, like the strip [D213]. */
   .topRule {
     display: block;
     block-size: var(--border-size-2);
