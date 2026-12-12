@@ -259,7 +259,7 @@
     display: block;
   }
 
-  /* The dashes advance slowly, and only under --motionOK; never shimmer, pulse or opacity (§10.20). */
+  /* The dashes advance slowly, and only under --motionOK; never a gradient or opacity. */
   @media (--motionOK) {
     .base[data-indeterminate] .dashLine {
       animation: dashAdvance calc(var(--fgd-duration-disclosure) * 6) linear infinite;

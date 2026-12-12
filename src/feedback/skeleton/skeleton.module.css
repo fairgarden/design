@@ -29,11 +29,11 @@
 
 @keyframes skeletonPulseWords {
   from {
-    color: color-mix(in oklab, var(--role-ground), var(--primary12) 7%);
+    text-decoration-color: color-mix(in oklab, var(--role-ground), var(--primary12) 7%);
   }
 
   to {
-    color: color-mix(in oklab, var(--role-ground), var(--primary12) 16%);
+    text-decoration-color: color-mix(in oklab, var(--role-ground), var(--primary12) 16%);
   }
 }
 
@@ -64,17 +64,14 @@
 
   /*
    * Over words: their own lines, each with a mark the height of its letters.
-   * One flat color, as the others: a gradient only because that is what a
-   * background can be given a size with. It is the text's color, which no
-   * letter is drawn in.
+   * The mark is an underline as tall as they are, which every line has one of.
+   * The letters are drawn in no color, so only it is seen.
    */
   .words {
-    color: color-mix(in oklab, var(--role-ground), var(--primary12) 10%);
-    -webkit-text-fill-color: transparent;
-    background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.07em) / 100% 1em no-repeat;
-    border-radius: var(--radius-1);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    color: transparent;
+    text-decoration: underline 1em color-mix(in oklab, var(--role-ground), var(--primary12) 10%);
+    text-decoration-skip-ink: none;
+    text-underline-offset: -0.78em;
     user-select: none;
   }
 }
@@ -144,7 +141,7 @@
     /* Its words would be forced into sight. */
     .words {
       forced-color-adjust: none;
-      color: GrayText;
+      text-decoration-color: GrayText;
       animation: none;
     }
   }
@@ -159,7 +156,7 @@
     }
 
     .words {
-      background: none;
+      text-decoration: none;
     }
   }
 }
