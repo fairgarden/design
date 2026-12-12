@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.5
+
 ## 0.1.0-alpha.4
 
 - `Accordion` and `FAQ` move between their triggers with the arrow keys again (ArrowDown and ArrowUp, or ArrowRight and ArrowLeft when horizontal), wrapping and skipping disabled ones, and Home and End go to the first and last. Base UI 1.8 had dropped this ([#9](https://github.com/fairgarden/design/pull/9))
