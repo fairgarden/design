@@ -196,6 +196,37 @@ test.describe('the drawer on a phone', () => {
     await expect(menu).toBeFocused()
   })
 
+  test('closes when a link in it is followed, the current page’s too, and not for a new tab', async ({ page, context }) => {
+    await page.goto('/data/table')
+    const drawer = page.getByRole('dialog', { name: 'Menu' })
+    const open = async () => {
+      await page.getByRole('button', { name: 'Menu' }).click()
+      await expect(drawer).toBeVisible()
+    }
+
+    await open()
+    await drawer.getByRole('link', { name: 'Chart', exact: true }).click()
+    await expect(page).toHaveURL('/data/chart')
+    await expect(drawer).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 1, name: 'Chart' })).toBeVisible()
+
+    await open()
+    await drawer.getByRole('link', { name: 'Chart', exact: true }).click()
+    await expect(drawer).toHaveCount(0)
+
+    await open()
+    const tab = context.waitForEvent('page')
+    await drawer.getByRole('link', { name: 'Table', exact: true }).click({ modifiers: ['ControlOrMeta'] })
+    await (await tab).close()
+    await expect(drawer).toBeVisible()
+    await expect(page).toHaveURL('/data/chart')
+
+    // The logo is a link like any other.
+    await drawer.getByRole('link', { name: 'FairGarden Design home' }).click()
+    await expect(page).toHaveURL('/')
+    await expect(drawer).toHaveCount(0)
+  })
+
   test('closes when the window widens past the threshold and focuses the sidebar', async ({ page }) => {
     await page.goto('/data/table')
     await page.getByRole('button', { name: 'Menu' }).click()

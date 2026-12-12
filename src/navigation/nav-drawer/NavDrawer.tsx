@@ -178,6 +178,18 @@ type NavDrawerOwnProps = {
 }
 
 /**
+ * Whether a click takes this tab to another page, or another part of it: on a
+ * link, and not asking for a new tab, a new window or a download.
+ */
+function followsLink(event: React.MouseEvent): boolean {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+  if (link === null || link.hasAttribute('download')) return false
+  const target = link.getAttribute('target')
+  return target === null || target === '' || target === '_self'
+}
+
+/**
  * The navigation drawer below --fgd-nav-inline-n-above [D183]: the menu
  * Button (the `menu` icon plus `label`; × plus `closeLabel` while open) and a
  * modal Dialog sheet in the header's own scope, full screen below
@@ -186,7 +198,9 @@ type NavDrawerOwnProps = {
  * the menu Button was, lists independent Collapsible groups and direct
  * links in a Scroll Area, and keeps its footer fixed. Focus moves to the
  * first row, is trapped, and returns to the menu Button; no backdrop is
- * painted. If the viewport reaches the inline threshold while open, it
+ * painted. Following a link in it closes it, the current page's too: a
+ * client-side router leaves the header, and an open drawer with it, as it
+ * is. If the viewport reaches the inline threshold while open, it
  * closes and focus goes to the matching bar item. Put it in the Navigation
  * Bar's `drawer` slot.
  */
@@ -280,6 +294,9 @@ export function NavDrawer(props: NavDrawerProps) {
           <DialogMorphPopup
             ref={sheetRef}
             aria-label={label}
+            onClick={(event) => {
+              if (followsLink(event)) setOpen(false)
+            }}
             initialFocus={() => {
               const host = navHostRef.current
               if (host != null) {
