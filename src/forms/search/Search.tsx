@@ -104,19 +104,19 @@ function isGroups(items: SearchItems): items is readonly SearchSuggestionGroup[]
 type SearchItemsProps =
   | {
       /** The suggestions, or titled groups. Pass `filter={null}` when the server filters them. */
-      items: SearchItems
+      items: SearchItems | undefined
       /**
        * The empty status: "No results for 'hemlok'", from a function given
        * the query, or words without it. Add a next step where you can.
        */
       emptyText: Words<[query: string]>
     }
-  | { items?: undefined; emptyText?: undefined }
+  | { items?: undefined; emptyText?: Words<[query: string]> }
 
 type SearchLoadingProps =
   | {
       /** Shows `loadingText` in the status row while suggestions load. */
-      loading: boolean
+      loading: boolean | undefined
       /** The status while suggestions load: "Searching…". */
       loadingText: React.ReactNode
     }
@@ -125,17 +125,23 @@ type SearchLoadingProps =
 type SearchSeeAllProps =
   | {
       /** The "See all results" row's destination for a query. */
-      seeAllHref: (query: string) => string
+      seeAllHref: ((query: string) => string) | undefined
       /** The "See all" row's words: "See all results for 'hemlock'", from a function given the query. */
       seeAllText: Words<[query: string]>
     }
-  | { seeAllHref?: undefined; seeAllText?: undefined }
+  | { seeAllHref?: undefined; seeAllText?: Words<[query: string]> }
 
 type SearchSubmitProps =
   | {
-      kind?: 'boxed' | 'docked'
+      /**
+       * `boxed` (default): the field box with the butted submit. `ruled`:
+       * the field between two --border-size-2 rules. `docked`: the boxed
+       * field in the full-width top bar. `trigger`: the header's icon-only
+       * Button that opens the search sheet or bar.
+       */
+      kind?: 'boxed' | 'ruled' | 'docked'
       /** Hides the butted submit (boxed and docked); Enter still submits. */
-      hideSubmit?: false
+      hideSubmit?: boolean
       /** The submit cell's accessible name (and label from `--md-n-above` when `submitLabelled`): "Search". */
       submitLabel: React.ReactNode
       /** Shows the submit's label from `--md-n-above`. Default `false`: the icon-only cell. */
@@ -144,20 +150,14 @@ type SearchSubmitProps =
   | {
       kind?: 'boxed' | 'docked'
       hideSubmit: true
-      submitLabel?: undefined
-      submitLabelled?: undefined
+      submitLabel?: React.ReactNode
+      submitLabelled?: boolean
     }
   | {
-      /**
-       * `boxed` (default): the field box with the butted submit. `ruled`:
-       * the field between two --border-size-2 rules. `docked`: the boxed
-       * field in the full-width top bar. `trigger`: the header's icon-only
-       * Button that opens the search sheet or bar.
-       */
       kind: 'ruled'
       hideSubmit?: boolean
-      submitLabel?: undefined
-      submitLabelled?: undefined
+      submitLabel?: React.ReactNode
+      submitLabelled?: boolean
     }
 
 type SearchFieldProps = SearchFieldOwnProps &

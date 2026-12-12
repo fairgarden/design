@@ -3,7 +3,7 @@ import { Html, Head, Section } from 'react-email'
 
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import type { PageGroundPreset } from '../../utils/presets'
-import { getDirection } from '../../utils/direction'
+import { getDirection, localeTag } from '../../utils/direction'
 import { expandEmail } from '../../utils/email/expand'
 import { DEFAULT_FONT_ORIGIN, fontFaceCss, fontSubsets } from '../../utils/email/fonts'
 import { groundEmailScope, resolve, rootEmailScope, type Appearance, type PrintMode, type Read } from '../../utils/email/scope'
@@ -157,7 +157,7 @@ export function Email(props: EmailProps) {
     children,
   } = props
 
-  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print, lang })
+  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print, lang: localeTag(lang) })
   const { scope } = groundEmailScope(root, { preset: ground, kind: 'band', primary, secondary, action })
   // Expanding the children registers their rules, so the head is written after.
   const body = expandEmail(children, scope)
@@ -187,7 +187,7 @@ export function Email(props: EmailProps) {
   const colorScheme = appearance === 'auto' ? 'light dark' : 'light'
 
   return (
-    <Html lang={lang} dir={dir}>
+    <Html lang={localeTag(lang)} dir={dir}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content={colorScheme} />

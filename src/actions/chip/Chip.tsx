@@ -69,11 +69,11 @@ type ChipRemoveProps =
        * Called when the × is pressed. Omitted, the chip renders without its ×
        * (a read-only value).
        */
-      onRemove: (event: React.MouseEvent<HTMLButtonElement>) => void
+      onRemove: ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined
       /** The ×'s accessible name, with the value in it: "Remove Oak Savanna". */
       removeLabel: React.ReactNode
     }
-  | { onRemove?: undefined; removeLabel?: undefined }
+  | { onRemove?: undefined; removeLabel?: React.ReactNode }
 
 /** Props for Chip: `span` props, `render`, the remove handler and label, and the color axes. */
 export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & ChipRemoveProps & {

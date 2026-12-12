@@ -106,7 +106,7 @@ export function Field(props: FieldProps) {
 /** Props for FieldLabel: Base UI Field.Label props plus the marker. */
 export type FieldLabelProps = BaseField.Label.Props & {
   /**
-   * The marker, in --role-muted after the label and part of it (§10.1):
+   * The marker, after the label, part of it and in its ink (§10.1):
    * "(optional)", or "(required)" where most fields are optional. Never an
    * asterisk alone.
    */

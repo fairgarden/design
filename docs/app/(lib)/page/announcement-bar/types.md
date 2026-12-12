@@ -63,7 +63,7 @@ type AnnouncementBarProps = (
       kind?: 'bar';
       preset?: 'paper' | 'white' | 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather';
       ruled?: true;
-      dismissible: boolean;
+      dismissible: boolean | undefined;
       dismissLabel: React.ReactNode;
     }
   | {
@@ -71,13 +71,13 @@ type AnnouncementBarProps = (
       preset?: 'paper' | 'white' | 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather';
       ruled?: true;
       dismissible?: false;
-      dismissLabel?: undefined;
+      dismissLabel?: React.ReactNode;
     }
   | {
       kind: 'field';
       preset?: AnnouncementField;
       ruled?: false;
-      dismissible: boolean;
+      dismissible: boolean | undefined;
       dismissLabel: React.ReactNode;
     }
   | {
@@ -85,7 +85,7 @@ type AnnouncementBarProps = (
       preset?: AnnouncementField;
       ruled?: false;
       dismissible?: false;
-      dismissLabel?: undefined;
+      dismissLabel?: React.ReactNode;
     }
 ) & {
   /** The landmark's name: "Announcement". */

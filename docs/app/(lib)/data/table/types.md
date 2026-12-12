@@ -176,8 +176,8 @@ Props for Table: `table` props, the strategy, density and color axes, and the ch
 type TableProps = (
   | {
       strategy?: 'stack' | 'fit' | 'scroll' | null;
-      showAllLabel?: undefined;
-      showFewerLabel?: undefined;
+      showAllLabel?: React.ReactNode;
+      showFewerLabel?: React.ReactNode;
     }
   | { strategy: 'prioritize'; showAllLabel: React.ReactNode; showFewerLabel: React.ReactNode }
 ) & {

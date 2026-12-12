@@ -30,16 +30,16 @@ becomes one 0.75 pt box: the heading, `printLabel` and `printUrl`.
 | onSubscribe      | `((values: NewsletterValues, details: Form.SubmitEventDetails) => void)`                                                                                                                                                                                                                                                                           | -       | Called with the values once the form validates.                                                                                                                                                                                                                                                                                               |
 | pitch            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A one-line pitch, `type-body-ui`, ≤ 2 lines.                                                                                                                                                                                                                                                                                                  |
 | postcode         | `NewsletterPostcode`                                                                                                                                                                                                                                                                                                                               | -       | Adds a postcode field. It shares Email's row from 480 px of form width.                                                                                                                                                                                                                                                                       |
-| primary          | `'ruby' \| 'bronze' \| 'brown' \| 'crimson' \| 'gold' \| 'gray' \| 'indigo' \| 'iris' \| 'mauve' \| 'olive' \| 'pink' \| 'plum' \| 'purple' \| 'red' \| 'sage' \| 'sand' \| 'slate' \| 'tomato' \| 'violet' \| null`                                                                                                                               | -       | Primary Radix scale: text, field edges and focus rings. Never defaulted \[D133].                                                                                                                                                                                                                                                              |
+| primary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, field edges and focus rings. Never defaulted \[D133].                                                                                                                                                                                                                                                              |
 | printLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the print says before `printUrl`: "Subscribe at".                                                                                                                                                                                                                                                                                        |
 | printUrl\*       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The short URL printed in place of the form, after `printLabel`: "example.org/newsletter" (no protocol).                                                                                                                                                                                                                                       |
 | reading          | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                             |
-| secondary        | `'ruby' \| 'amber' \| 'blue' \| 'bronze' \| 'brown' \| 'crimson' \| 'cyan' \| 'gold' \| 'grass' \| 'gray' \| 'green' \| 'indigo' \| 'iris' \| 'jade' \| 'lime' \| 'mauve' \| 'mint' \| 'olive' \| 'orange' \| 'pink' \| 'plum' \| 'purple' \| 'red' \| 'sage' \| 'sand' \| 'sky' \| 'slate' \| 'teal' \| 'tomato' \| 'violet' \| 'yellow' \| null` | -       | Secondary Radix scale: the icon, band heading and link underlines. Never defaulted.                                                                                                                                                                                                                                                           |
-| status           | `NewsletterStatusKind`                                                                                                                                                                                                                                                                                                                             | -       | The result: `success` replaces the form with the ● glyph, `successTitle`&#xA;and `statusMessage`, and moves focus there; `warning` (a server&#xA;failure) shows the ▲ glyph and `statusMessage` above the submit.                                                                                                                             |
+| secondary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the icon, band heading and link underlines. Never defaulted.                                                                                                                                                                                                                                                           |
+| status           | `NewsletterStatusKind \| 'warning'`                                                                                                                                                                                                                                                                                                                | -       | The result: `success` replaces the form with the ● glyph, `successTitle`&#xA;and `statusMessage`, and moves focus there; `warning` (a server&#xA;failure) shows the ▲ glyph and `statusMessage` above the submit.                                                                                                                             |
 | statusMessage    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The one sentence that goes with the status: what happened, and what to do about a failure.                                                                                                                                                                                                                                                    |
 | submitLabel\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The submit's label (and the butted cell's accessible name), title case,&#xA;untracked: "Subscribe".                                                                                                                                                                                                                                           |
 | successTitle     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The status word for success, before `statusMessage`: "Subscribed".                                                                                                                                                                                                                                                                            |
-| warningLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:".                                                                                                                                                                                                                                                      |
+| warningLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". Omitted, only the eye sees it.                                                                                                                                                                                                                       |
 
 ## Additional Types
 
@@ -84,8 +84,21 @@ type NewsletterProps = (
       grained?: undefined;
       reading?: undefined;
       field?: undefined;
-      busy: boolean;
+      busy: boolean | undefined;
       busyLabel: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind?: 'inline';
+      icon?: React.ReactNode;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy: boolean | undefined;
+      busyLabel: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind?: 'inline';
@@ -95,6 +108,19 @@ type NewsletterProps = (
       field?: undefined;
       busy?: false;
       busyLabel?: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind?: 'inline';
+      icon?: React.ReactNode;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'straddle';
@@ -102,8 +128,21 @@ type NewsletterProps = (
       grained?: boolean;
       reading?: boolean;
       field?: undefined;
-      busy: boolean;
+      busy: boolean | undefined;
       busyLabel: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'straddle';
+      icon?: undefined;
+      grained?: boolean;
+      reading?: boolean;
+      field?: undefined;
+      busy: boolean | undefined;
+      busyLabel: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'straddle';
@@ -113,6 +152,19 @@ type NewsletterProps = (
       field?: undefined;
       busy?: false;
       busyLabel?: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'straddle';
+      icon?: undefined;
+      grained?: boolean;
+      reading?: boolean;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'band';
@@ -120,8 +172,21 @@ type NewsletterProps = (
       grained?: undefined;
       reading?: undefined;
       field?: NewsletterBandField;
-      busy: boolean;
+      busy: boolean | undefined;
       busyLabel: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'band';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: NewsletterBandField;
+      busy: boolean | undefined;
+      busyLabel: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'band';
@@ -131,6 +196,19 @@ type NewsletterProps = (
       field?: NewsletterBandField;
       busy?: false;
       busyLabel?: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'band';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: NewsletterBandField;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'ruled';
@@ -138,8 +216,21 @@ type NewsletterProps = (
       grained?: undefined;
       reading?: undefined;
       field?: undefined;
-      busy: boolean;
+      busy: boolean | undefined;
       busyLabel: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'ruled';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy: boolean | undefined;
+      busyLabel: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
   | {
       kind: 'ruled';
@@ -149,6 +240,19 @@ type NewsletterProps = (
       field?: undefined;
       busy?: false;
       busyLabel?: React.ReactNode;
+      status: NewsletterStatusKind | undefined;
+      successTitle: React.ReactNode;
+    }
+  | {
+      kind: 'ruled';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+      status?: 'warning';
+      successTitle?: React.ReactNode;
     }
 ) & {
   /**
@@ -183,17 +287,9 @@ type NewsletterProps = (
    * untracked: "Subscribe".
    */
   submitLabel: React.ReactNode;
-  /**
-   * The result: `success` replaces the form with the ● glyph, `successTitle`
-   * and `statusMessage`, and moves focus there; `warning` (a server
-   * failure) shows the ▲ glyph and `statusMessage` above the submit.
-   */
-  status?: NewsletterStatusKind;
   /** The one sentence that goes with the status: what happened, and what to do about a failure. */
   statusMessage?: React.ReactNode;
-  /** The status word for success, before `statusMessage`: "Subscribed". */
-  successTitle?: React.ReactNode;
-  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". */
+  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". Omitted, only the eye sees it. */
   warningLabel?: React.ReactNode;
   /** Called with the values once the form validates. */
   onSubscribe?: (values: NewsletterValues, details: Form.SubmitEventDetails) => void;
@@ -204,57 +300,57 @@ type NewsletterProps = (
   /** Primary Radix scale: text, field edges and focus rings. Never defaulted [D133]. */
   primary?:
     | 'ruby'
-    | 'bronze'
-    | 'brown'
-    | 'crimson'
-    | 'gold'
-    | 'gray'
-    | 'indigo'
-    | 'iris'
-    | 'mauve'
     | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
     | 'pink'
     | 'plum'
-    | 'purple'
-    | 'red'
-    | 'sage'
-    | 'sand'
-    | 'slate'
-    | 'tomato'
+    | 'indigo'
+    | 'iris'
     | 'violet'
+    | 'purple'
     | null;
   /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
   secondary?:
     | 'ruby'
-    | 'amber'
-    | 'blue'
-    | 'bronze'
-    | 'brown'
-    | 'crimson'
-    | 'cyan'
-    | 'gold'
-    | 'grass'
-    | 'gray'
-    | 'green'
-    | 'indigo'
-    | 'iris'
-    | 'jade'
-    | 'lime'
-    | 'mauve'
-    | 'mint'
     | 'olive'
-    | 'orange'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
     | 'pink'
     | 'plum'
-    | 'purple'
-    | 'red'
-    | 'sage'
-    | 'sand'
-    | 'sky'
-    | 'slate'
-    | 'teal'
-    | 'tomato'
+    | 'indigo'
+    | 'iris'
     | 'violet'
+    | 'purple'
+    | 'amber'
+    | 'blue'
+    | 'cyan'
+    | 'grass'
+    | 'green'
+    | 'jade'
+    | 'lime'
+    | 'mint'
+    | 'orange'
+    | 'sky'
+    | 'teal'
     | 'yellow'
     | null;
 };

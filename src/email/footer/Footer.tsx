@@ -49,22 +49,22 @@ type FooterSitemapProps =
        * per section, headed by its label and linked to its `href` [D187]. Keep
        * it short in an email.
        */
-      sitemap: readonly SitemapSection[]
+      sitemap: readonly SitemapSection[] | undefined
       /** The sitemap's accessible name: "Site". */
       sitemapLabel: string
       /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
       externalLabel?: string
     }
-  | { sitemap?: undefined; sitemapLabel?: undefined; externalLabel?: undefined }
+  | { sitemap?: undefined; sitemapLabel?: string; externalLabel?: string }
 
 type FooterLegalProps =
   | {
       /** The legal links (manage preferences, unsubscribe, privacy), above the ©. */
-      legal: readonly FooterLegalLink[]
+      legal: readonly FooterLegalLink[] | undefined
       /** The legal links' accessible name: "Legal". */
       legalLabel: string
     }
-  | { legal?: undefined; legalLabel?: undefined }
+  | { legal?: undefined; legalLabel?: string }
 
 interface FooterCommonProps {
   /**

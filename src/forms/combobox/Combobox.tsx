@@ -119,7 +119,7 @@ type RootProps<Multiple extends boolean | undefined> = Omit<
 type ComboboxLoadingProps =
   | {
       /** Shows the loading row, in `loadingText`, while suggestions load. */
-      loading: boolean
+      loading: boolean | undefined
       /** The loading row's words: "Searching…". */
       loadingText: React.ReactNode
     }
@@ -132,18 +132,18 @@ type ComboboxCreateProps =
        * (flat lists only). Called with the query; add the option to `items`
        * and select it through `value`.
        */
-      onCreate: (query: string) => void
+      onCreate: ((query: string) => void) | undefined
       /** The add row's words, after its +: "Add 'Hemlock'", from a function given what the reader typed. */
       createText: Words<[query: string]>
     }
-  | { onCreate?: undefined; createText?: undefined }
+  | { onCreate?: undefined; createText?: Words<[query: string]> }
 
 type ComboboxChipsProps<Multiple extends boolean | undefined> = Multiple extends true
   ? {
       /** A chip ×'s accessible name: "Remove Oak Savanna", from a function given the chip's label. */
       removeLabel: Words<[label: string]>
     }
-  : { removeLabel?: undefined }
+  : { removeLabel?: Words<[label: string]> }
 
 /** Props for Combobox: Base UI Combobox.Root props plus the options, rows and color axes. */
 export type ComboboxProps<Multiple extends boolean | undefined = false> =

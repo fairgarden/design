@@ -161,7 +161,7 @@ type StatDeltaProps =
       /** What the ▲ or ▼ says to assistive technology: "Up" or "Down". */
       deltaLabel: React.ReactNode
     }
-  | { delta?: undefined; deltaDirection?: undefined; deltaLabel?: undefined }
+  | { delta?: undefined; deltaDirection?: 'up' | 'down'; deltaLabel?: React.ReactNode }
 
 /** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
 export type StatProps = StatOwnProps & StatDeltaProps

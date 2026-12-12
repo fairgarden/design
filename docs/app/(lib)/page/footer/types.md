@@ -165,57 +165,105 @@ type FooterProps = (
       kind?: 'guide';
       newsletterColumn?: boolean;
       newsletter?: React.ReactNode;
-      newsletterUrl?: string;
-      newsletterUrlLabel?: React.ReactNode;
       signoff?: boolean;
       wordmark?: string;
-      sitemap: SitemapSection[];
+      newsletterUrl: string | undefined;
+      newsletterUrlLabel: React.ReactNode;
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: React.ReactNode;
-      legal: FooterLegalLink[];
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
   | {
       kind?: 'guide';
       newsletterColumn?: boolean;
       newsletter?: React.ReactNode;
-      newsletterUrl?: string;
-      newsletterUrlLabel?: React.ReactNode;
       signoff?: boolean;
       wordmark?: string;
-      sitemap: SitemapSection[];
+      newsletterUrl: string | undefined;
+      newsletterUrlLabel: React.ReactNode;
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: React.ReactNode;
       legal?: undefined;
-      legalLabel?: undefined;
+      legalLabel?: string;
     }
   | {
       kind?: 'guide';
       newsletterColumn?: boolean;
       newsletter?: React.ReactNode;
-      newsletterUrl?: string;
-      newsletterUrlLabel?: React.ReactNode;
       signoff?: boolean;
       wordmark?: string;
+      newsletterUrl: string | undefined;
+      newsletterUrlLabel: React.ReactNode;
       sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
-      legal: FooterLegalLink[];
+      sitemapLabel?: string;
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
   | {
       kind?: 'guide';
       newsletterColumn?: boolean;
       newsletter?: React.ReactNode;
-      newsletterUrl?: string;
-      newsletterUrlLabel?: React.ReactNode;
       signoff?: boolean;
       wordmark?: string;
+      newsletterUrl: string | undefined;
+      newsletterUrlLabel: React.ReactNode;
       sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
+      sitemapLabel?: string;
       legal?: undefined;
-      legalLabel?: undefined;
+      legalLabel?: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: React.ReactNode;
+      sitemap: SitemapSection[] | undefined;
+      sitemapLabel: string;
+      legal: FooterLegalLink[] | undefined;
+      legalLabel: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: React.ReactNode;
+      sitemap: SitemapSection[] | undefined;
+      sitemapLabel: string;
+      legal?: undefined;
+      legalLabel?: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: React.ReactNode;
+      sitemap?: undefined;
+      sitemapLabel?: string;
+      legal: FooterLegalLink[] | undefined;
+      legalLabel: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: React.ReactNode;
+      sitemap?: undefined;
+      sitemapLabel?: string;
+      legal?: undefined;
+      legalLabel?: string;
     }
   | {
       kind: 'ruled' | 'minimal';
@@ -225,10 +273,9 @@ type FooterProps = (
       newsletterUrlLabel?: undefined;
       signoff?: undefined;
       wordmark?: undefined;
-      sitemap: SitemapSection[];
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: React.ReactNode;
-      legal: FooterLegalLink[];
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
   | {
@@ -239,11 +286,10 @@ type FooterProps = (
       newsletterUrlLabel?: undefined;
       signoff?: undefined;
       wordmark?: undefined;
-      sitemap: SitemapSection[];
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: React.ReactNode;
       legal?: undefined;
-      legalLabel?: undefined;
+      legalLabel?: string;
     }
   | {
       kind: 'ruled' | 'minimal';
@@ -254,9 +300,8 @@ type FooterProps = (
       signoff?: undefined;
       wordmark?: undefined;
       sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
-      legal: FooterLegalLink[];
+      sitemapLabel?: string;
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
   | {
@@ -268,10 +313,9 @@ type FooterProps = (
       signoff?: undefined;
       wordmark?: undefined;
       sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
+      sitemapLabel?: string;
       legal?: undefined;
-      legalLabel?: undefined;
+      legalLabel?: string;
     }
 ) & {
   /**
@@ -369,6 +413,8 @@ type FooterProps = (
     | 'teal'
     | 'yellow'
     | null;
+  /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
+  externalLabel?: React.ReactNode;
 };
 ```
 

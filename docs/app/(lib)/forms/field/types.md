@@ -41,9 +41,9 @@ label then renders a `div` that focuses the control without opening it.
 
 **FieldLabel Props:**
 
-| Prop   | Type              | Default | Description                                                                                                                                                        |
-| :----- | :---------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| marker | `React.ReactNode` | -       | The marker, in --role-muted after the label and part of it (§10.1):&#xA;"(optional)", or "(required)" where most fields are optional. Never an&#xA;asterisk alone. |
+| Prop   | Type              | Default | Description                                                                                                                                                    |
+| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| marker | `React.ReactNode` | -       | The marker, after the label, part of it and in its ink (§10.1):&#xA;"(optional)", or "(required)" where most fields are optional. Never an&#xA;asterisk alone. |
 
 ### useFieldInvalid
 

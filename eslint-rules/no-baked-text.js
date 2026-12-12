@@ -5,7 +5,8 @@
  * - text written in JSX;
  * - a string that becomes a child, or an attribute people read or hear;
  * - a prop's default words;
- * - any other string that reads like words, wherever it is kept.
+ * - any other string that reads like words, wherever it is kept, and a
+ *   template that puts words between its values.
  *
  * Errors for developers, class names, types, key names and identifiers pass.
  */
@@ -30,6 +31,15 @@ function readsLikeWords(text) {
   )
 }
 
+/** Words a template puts between two values, `${n} of ${total}`, but for a border's style. */
+const joinsWithWords = (node) =>
+  node.type === 'TemplateLiteral' &&
+  node.quasis
+    .slice(1, -1)
+    .some(({ value }) => /^ (?!(solid|dashed|dotted|double) $)\p{Ll}[\p{L} ]* $/u.test(value.cooked))
+
+const COMPARES = /^([=!]==?|[<>]=?|in|instanceof)$/
+
 /** The literal text of a string or a template, without its values. */
 function textOf(node) {
   if (node.type === 'Literal') return typeof node.value === 'string' ? node.value : null
@@ -44,13 +54,16 @@ const nameOf = (key) =>
       ? String(key.value)
       : null
 
-/** Where a value can end up, from the string out: through `??`, `||`, `&&`, `?:`, arrays and functions' results. */
+/** Where a value can end up, from the string out: through `+`, `??`, `||`, `&&`, `?:`, arrays and functions' results. */
 function destination(node) {
   let child = node
   let parent = node.parent
   for (;;) {
     switch (parent?.type) {
       case 'LogicalExpression':
+        break
+      case 'BinaryExpression':
+        if (parent.operator !== '+') return null
         break
       case 'ConditionalExpression':
         if (parent.test === child) return null
@@ -80,7 +93,8 @@ function isForDevelopers(node) {
     if (parent.type === 'ImportExpression') return true
     if (parent.type === 'NewExpression' && /Error$/.test(parent.callee.name ?? '')) return true
     if (parent.type === 'CallExpression' && parent.callee.object?.name === 'console') return true
-    if (parent.type === 'BinaryExpression' || parent.type === 'SwitchCase') return true
+    if (parent.type === 'BinaryExpression' && COMPARES.test(parent.operator)) return true
+    if (parent.type === 'SwitchCase' && parent.test === child) return true
     if (parent.type === 'AssignmentExpression' && parent.left.property?.name === 'displayName') return true
     if (parent.type === 'BlockStatement') return false
   }
@@ -103,7 +117,7 @@ export default {
     const check = (node) => {
       const text = textOf(node)
       if (text === null || !LETTERS.test(text) || isForDevelopers(node)) return
-      if (readsLikeWords(text)) return report(node, text)
+      if (readsLikeWords(text) || joinsWithWords(node)) return report(node, text)
 
       const end = destination(node)
       if (end === null) return

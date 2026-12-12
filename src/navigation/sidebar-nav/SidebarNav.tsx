@@ -77,14 +77,14 @@ type SidebarNavCollapsibleProps =
        * glyph; the group holding the current page opens by default. Default
        * `false`: every group open, no toggles.
        */
-      collapsible: boolean
+      collapsible: boolean | undefined
       /**
        * The accessible name of a linked group's toggle: "Guides pages", from
        * a function given the group's title.
        */
       toggleLabel: Words<[title: string]>
     }
-  | { collapsible?: false; toggleLabel?: undefined }
+  | { collapsible?: false; toggleLabel?: Words<[title: string]> }
 
 /** Props for SidebarNav: `nav` props, the page tree, the current path and the color axes. */
 export type SidebarNavProps = SidebarNavOwnProps & SidebarNavCollapsibleProps

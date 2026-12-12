@@ -85,12 +85,11 @@ type PaginationProps = (
       statusText: (page: number, count: number) => React.ReactNode;
       items?: PaginationItems;
       onPageChange?: undefined;
-      moreLabel?: undefined;
+      moreLabel?: React.ReactNode;
       previousLabel: React.ReactNode;
       nextLabel: React.ReactNode;
-      fullListHref: string;
+      fullListHref: string | undefined;
       fullListLabel: React.ReactNode;
-      itemsText?: (items: PaginationItems) => React.ReactNode;
     }
   | {
       kind?: 'numbered' | 'compact';
@@ -99,24 +98,22 @@ type PaginationProps = (
       statusText: (page: number, count: number) => React.ReactNode;
       items?: PaginationItems;
       onPageChange?: undefined;
-      moreLabel?: undefined;
+      moreLabel?: React.ReactNode;
       previousLabel: React.ReactNode;
       nextLabel: React.ReactNode;
       fullListHref?: undefined;
-      fullListLabel?: undefined;
-      itemsText?: (items: PaginationItems) => React.ReactNode;
+      fullListLabel?: React.ReactNode;
     }
   | {
       kind: 'step' | 'dots';
       getHref?: (page: number) => string;
       onPageChange?: (page: number) => void;
       statusText?: (page: number, count: number) => React.ReactNode;
-      pageLabel?: undefined;
-      moreLabel?: undefined;
+      pageLabel?: (page: number) => React.ReactNode;
+      moreLabel?: React.ReactNode;
       items?: undefined;
-      itemsText?: undefined;
       fullListHref?: undefined;
-      fullListLabel?: undefined;
+      fullListLabel?: React.ReactNode;
       previousLabel: React.ReactNode;
       nextLabel: React.ReactNode;
     }
@@ -127,12 +124,11 @@ type PaginationProps = (
       statusText: (shown: number, total: number) => React.ReactNode;
       moreLabel: React.ReactNode;
       onPageChange?: undefined;
-      pageLabel?: undefined;
-      previousLabel?: undefined;
-      nextLabel?: undefined;
-      fullListHref: string;
+      pageLabel?: (page: number) => React.ReactNode;
+      previousLabel?: React.ReactNode;
+      nextLabel?: React.ReactNode;
+      fullListHref: string | undefined;
       fullListLabel: React.ReactNode;
-      itemsText?: (items: PaginationItems) => React.ReactNode;
     }
   | {
       kind: 'more';
@@ -141,12 +137,11 @@ type PaginationProps = (
       statusText: (shown: number, total: number) => React.ReactNode;
       moreLabel: React.ReactNode;
       onPageChange?: undefined;
-      pageLabel?: undefined;
-      previousLabel?: undefined;
-      nextLabel?: undefined;
+      pageLabel?: (page: number) => React.ReactNode;
+      previousLabel?: React.ReactNode;
+      nextLabel?: React.ReactNode;
       fullListHref?: undefined;
-      fullListLabel?: undefined;
-      itemsText?: (items: PaginationItems) => React.ReactNode;
+      fullListLabel?: React.ReactNode;
     }
 ) & {
   /** The landmark's name: "Pagination". */
@@ -219,6 +214,11 @@ type PaginationProps = (
     | 'teal'
     | 'yellow'
     | null;
+  /**
+   * The printed state line: "Items 41–50 of 118.", from a function given
+   * them. Omitted, the pager prints nothing in its place.
+   */
+  itemsText?: (items: PaginationItems) => React.ReactNode;
 };
 ```
 

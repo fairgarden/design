@@ -141,22 +141,22 @@ type FooterSitemapProps =
        * [D187]. Each group lists the section's `links`; the mega panels' third
        * tier (a link's own `links`) stays in the panels.
        */
-      sitemap: readonly SitemapSection[]
+      sitemap: readonly SitemapSection[] | undefined
       /** The sitemap's accessible name: "Site". */
       sitemapLabel: string
       /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
       externalLabel?: React.ReactNode
     }
-  | { sitemap?: undefined; sitemapLabel?: undefined; externalLabel?: undefined }
+  | { sitemap?: undefined; sitemapLabel?: string; externalLabel?: React.ReactNode }
 
 type FooterLegalProps =
   | {
       /** The legal links, beside the ©. */
-      legal: readonly FooterLegalLink[]
+      legal: readonly FooterLegalLink[] | undefined
       /** The legal links' accessible name: "Legal". */
       legalLabel: string
     }
-  | { legal?: undefined; legalLabel?: undefined }
+  | { legal?: undefined; legalLabel?: string }
 
 interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 'children'> {
   /**
@@ -204,7 +204,16 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   secondary?: FooterVariants['secondary']
 }
 
-interface FooterGuideProps extends FooterCommonProps {
+type FooterNewsletterUrlProps =
+  | {
+      /** The newsletter's short URL, printed in the imprint after `newsletterUrlLabel`. */
+      newsletterUrl: string | undefined
+      /** What the imprint calls the newsletter before its URL: "Newsletter" in "Newsletter (example.org/newsletter)". */
+      newsletterUrlLabel: React.ReactNode
+    }
+  | { newsletterUrl?: undefined; newsletterUrlLabel?: React.ReactNode }
+
+interface FooterGuideOwnProps extends FooterCommonProps {
   /**
    * `guide` (default): the field-guide footer on the night band: action
    * blocks → sitemap → contact → legal → colophon. `ruled`: a page ground
@@ -220,15 +229,13 @@ interface FooterGuideProps extends FooterCommonProps {
   newsletterColumn?: boolean
   /** The inline Newsletter for the newsletter column. */
   newsletter?: React.ReactNode
-  /** The newsletter's short URL, printed in the imprint after `newsletterUrlLabel`. */
-  newsletterUrl?: string
-  /** What the imprint calls the newsletter before its URL: "Newsletter" in "Newsletter (example.org/newsletter)". */
-  newsletterUrlLabel?: React.ReactNode
   /** A large wordmark in the tint, cropped by the band's bottom edge. Default `false`. */
   signoff?: boolean
   /** The sign-off wordmark's text (decorative; the brand is named elsewhere). */
   wordmark?: string
 }
+
+type FooterGuideProps = FooterGuideOwnProps & FooterNewsletterUrlProps
 
 interface FooterPageGroundProps extends FooterCommonProps {
   kind: 'ruled' | 'minimal'

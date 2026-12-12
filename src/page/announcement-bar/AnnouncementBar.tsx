@@ -124,11 +124,11 @@ export interface AnnouncementRemaining {
 type AnnouncementDismissProps =
   | {
       /** Adds the dismiss button (`close`, in a 44 px target). Default `false`. */
-      dismissible: boolean
+      dismissible: boolean | undefined
       /** The dismiss button's accessible name: "Dismiss announcement". */
       dismissLabel: React.ReactNode
     }
-  | { dismissible?: false; dismissLabel?: undefined }
+  | { dismissible?: false; dismissLabel?: React.ReactNode }
 
 interface AnnouncementBarCommonProps extends Omit<
   React.ComponentPropsWithRef<'aside'>,

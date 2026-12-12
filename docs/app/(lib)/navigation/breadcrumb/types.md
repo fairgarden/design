@@ -21,7 +21,7 @@ Use it on pages two or more levels deep, never as a history trail.
 | current\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The current page's title: last, unlinked, `aria-current="page"`.                                                                                                                                                                                                                                                                                         |
 | domainGlyph   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | An optional solid domain glyph at `--size-px-3`, drawn before the root in `--primary12`.                                                                                                                                                                                                                                                                 |
 | items\*       | `BreadcrumbCrumb[]`                                                                                                                                                                                                                                                                                                                                | -       | The ancestors, root first. The current page is `current`, never an item.                                                                                                                                                                                                                                                                                 |
-| kind          | `'inline' \| 'staircase' \| 'parent' \| null`                                                                                                                                                                                                                                                                                                      | -       | `inline` (default): the in-page breadcrumb, a module that reflows on its&#xA;own width (parent link only, then one line). `staircase`: the section-bar&#xA;breadcrumb, the staircase below `--md-n-above` and one line from it,&#xA;the current crumb at `--font-weight-7` acting as the title \[D184].&#xA;`parent`: always the single "‹ Parent" link. |
+| kind          | `BreadcrumbKind \| 'inline' \| 'staircase' \| 'parent' \| null`                                                                                                                                                                                                                                                                                    | -       | `inline` (default): the in-page breadcrumb, a module that reflows on its&#xA;own width (parent link only, then one line). `staircase`: the section-bar&#xA;breadcrumb, the staircase below `--md-n-above` and one line from it,&#xA;the current crumb at `--font-weight-7` acting as the title \[D184].&#xA;`parent`: always the single "‹ Parent" link. |
 | morph         | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The "…" menu's outline morph: the button's ring (or box) grows into&#xA;the menu's frame as it opens and back as it closes \[D204]. Default&#xA;`true`; `false` opens and closes the menu at once.                                                                                                                                                       |
 | overflowLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Accessible name and tooltip of the "…" button that holds the middle levels: "More levels".                                                                                                                                                                                                                                                               |
 | primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every part's ink and the focus ring. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                   |
@@ -29,8 +29,8 @@ Use it on pages two or more levels deep, never as a history trail.
 | renderCrumb   | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds the one line's ancestor links in place of `renderLink`; the "…"&#xA;menu's items, the staircase rows and the parent link keep `renderLink`.&#xA;The §11.7 SectionBar passes a Toolbar link here, so its crumbs join the&#xA;toolbar's arrow-key roving.                                                                                           |
 | renderLink    | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`. Default: a&#xA;plain `<a href>`.                                                                                                                                                                                                                                                          |
 | secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; the breadcrumb carries no accent.                                                                                                                                                                                                                                                               |
-| toggleLabel   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                                                                                        |
-| withStaircase | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                                        |
+| toggleLabel   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Accessible name of the staircase toggle: "Page path".                                                                                                                                                                                                                                                                                                    |
+| withStaircase | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | `kind="staircase"` only: render the staircase's own Collapsible (toggle,&#xA;truncated title and rows) below `--md-n-above`. Pass `false` when a host&#xA;reveals the staircase itself, as the §11.7 SectionBar does across its&#xA;whole bar; the breadcrumb then renders only its one line. Default `true`.                                            |
 
 ## Additional Types
 
@@ -66,28 +66,28 @@ Props for Breadcrumb: `nav` props, the levels, the kind with its words and the c
 ```typescript
 type BreadcrumbProps = (
   | {
-      kind?: 'inline' | null;
-      withStaircase?: undefined;
-      overflowLabel: React.ReactNode;
-      toggleLabel?: undefined;
-    }
-  | {
-      kind: 'staircase';
-      withStaircase?: true;
+      kind?: BreadcrumbKind | null;
+      withStaircase?: boolean;
       overflowLabel: React.ReactNode;
       toggleLabel: React.ReactNode;
+    }
+  | {
+      kind?: 'inline' | null;
+      withStaircase?: boolean;
+      overflowLabel: React.ReactNode;
+      toggleLabel?: React.ReactNode;
     }
   | {
       kind: 'staircase';
       withStaircase: false;
       overflowLabel: React.ReactNode;
-      toggleLabel?: undefined;
+      toggleLabel?: React.ReactNode;
     }
   | {
       kind: 'parent';
-      withStaircase?: undefined;
-      overflowLabel?: undefined;
-      toggleLabel?: undefined;
+      withStaircase?: boolean;
+      overflowLabel?: React.ReactNode;
+      toggleLabel?: React.ReactNode;
     }
 ) & {
   /** The landmark's name: "Breadcrumb". */

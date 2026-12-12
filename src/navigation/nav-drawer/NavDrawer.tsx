@@ -109,14 +109,11 @@ type NavDrawerNavProps =
        * focus moves to its current page's link (`aria-current="page"`), else
        * its first link.
        */
-      nav: React.ReactNode
-      navLabel?: undefined
-    }
-  | {
-      nav?: undefined
-      /** The name of the drawer's own `nav`: "Main". */
+      nav?: React.ReactNode
+      /** The name of the drawer's own `nav`, shown when you pass none: "Main". */
       navLabel: string
     }
+  | { nav: Exclude<React.ReactNode, boolean | null | undefined>; navLabel?: string }
 
 /** Props for NavDrawer. */
 export type NavDrawerProps = NavDrawerOwnProps & NavDrawerNavProps
@@ -318,7 +315,7 @@ export function NavDrawer(props: NavDrawerProps) {
               </BaseDialog.Close>
             </DrawerBar>
             <ScrollArea className={styles.scroll}>
-              {nav != null ? (
+              {nav != null && typeof nav !== 'boolean' ? (
                 <div ref={navHostRef} className={styles.navHost}>
                   {nav}
                 </div>

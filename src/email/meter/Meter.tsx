@@ -39,7 +39,7 @@ export interface MeterProps {
   /** Formats the visible value (`type-data`): "62%", "$32,400 of $50,000". Default: the formatted value. */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /** `ordinal` only: the stop labels in order (author them in sentence case; the caps are set). `min` becomes 0 and `max` the last index. */
-  stops?: readonly React.ReactNode[]
+  stops?: readonly string[]
   /** A limit or milestone, drawn as a --size-px-2-5 tick at --border-size-2 across the track (`bar`). */
   threshold?: number
   /** The status beside the value; always with `statusText`. */
@@ -478,7 +478,7 @@ function OrdinalTrack(props: { count: number; active: number; inked: Inked }) {
 }
 
 /** The stop labels under their stops, in caps, --size-px-1 apart; the active one bold and one step larger. */
-function OrdinalStops(props: { stops: readonly React.ReactNode[]; active: number; typed: Typed }) {
+function OrdinalStops(props: { stops: readonly string[]; active: number; typed: Typed }) {
   const { stops, active, typed } = props
   const caption = typeSize('caption').wide
   // The active stop takes --fgd-font-size-caption: 8.5 pt in print.

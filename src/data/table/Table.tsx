@@ -117,8 +117,8 @@ type TableStrategyProps =
        * print.
        */
       strategy?: Exclude<TableVariants['strategy'], 'prioritize'>
-      showAllLabel?: undefined
-      showFewerLabel?: undefined
+      showAllLabel?: React.ReactNode
+      showFewerLabel?: React.ReactNode
     }
   | {
       strategy: 'prioritize'

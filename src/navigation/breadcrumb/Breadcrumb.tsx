@@ -105,32 +105,37 @@ type BreadcrumbKindProps =
        * the current crumb at `--font-weight-7` acting as the title [D184].
        * `parent`: always the single "‹ Parent" link.
        */
-      kind?: 'inline' | null
-      withStaircase?: undefined
-      /** Accessible name and tooltip of the "…" button that holds the middle levels: "More levels". */
-      overflowLabel: React.ReactNode
-      toggleLabel?: undefined
-    }
-  | {
-      kind: 'staircase'
+      kind?: BreadcrumbKind | null
       /**
        * `kind="staircase"` only: render the staircase's own Collapsible (toggle,
        * truncated title and rows) below `--md-n-above`. Pass `false` when a host
        * reveals the staircase itself, as the §11.7 SectionBar does across its
        * whole bar; the breadcrumb then renders only its one line. Default `true`.
        */
-      withStaircase?: true
+      withStaircase?: boolean
+      /** Accessible name and tooltip of the "…" button that holds the middle levels: "More levels". */
       overflowLabel: React.ReactNode
       /** Accessible name of the staircase toggle: "Page path". */
       toggleLabel: React.ReactNode
     }
   | {
+      kind?: 'inline' | null
+      withStaircase?: boolean
+      overflowLabel: React.ReactNode
+      toggleLabel?: React.ReactNode
+    }
+  | {
       kind: 'staircase'
       withStaircase: false
       overflowLabel: React.ReactNode
-      toggleLabel?: undefined
+      toggleLabel?: React.ReactNode
     }
-  | { kind: 'parent'; withStaircase?: undefined; overflowLabel?: undefined; toggleLabel?: undefined }
+  | {
+      kind: 'parent'
+      withStaircase?: boolean
+      overflowLabel?: React.ReactNode
+      toggleLabel?: React.ReactNode
+    }
 
 /** Props for Breadcrumb: `nav` props, the levels, the kind with its words and the color axes. */
 export type BreadcrumbProps = BreadcrumbOwnProps & BreadcrumbKindProps

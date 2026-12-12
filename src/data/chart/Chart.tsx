@@ -617,7 +617,8 @@ interface PlotProps {
   oneInk: boolean
   animate: boolean
   format: (value: number) => string
-  title?: string
+  /** The id of the caption, which names the plot. */
+  captionId: string
 }
 
 function Plot(props: PlotProps) {
@@ -636,7 +637,7 @@ function Plot(props: PlotProps) {
     oneInk,
     animate,
     format,
-    title,
+    captionId,
   } = props
 
   const last = rows.length - 1
@@ -658,7 +659,7 @@ function Plot(props: PlotProps) {
     id: prefix,
     data: rows,
     accessibilityLayer: !print,
-    title,
+    'aria-labelledby': print ? undefined : captionId,
     width,
     height: width == null ? undefined : height,
     tabIndex: print ? -1 : undefined,
@@ -1196,7 +1197,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
     labels,
     oneInk: ink,
     format,
-    title: typeof caption === 'string' ? caption : undefined,
+    captionId: `${id}-caption`,
   }
 
   const screenVariant: PlotVariant = isBar ? 'bars' : resolvedKind
@@ -1274,7 +1275,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
           </div>
         </FigureMedia>
         <FigureCaption label={figureLabel} credit={source}>
-          {caption}
+          <span id={`${id}-caption`}>{caption}</span>
         </FigureCaption>
       </Figure>
       <Collapsible className={styles.dataTable}>

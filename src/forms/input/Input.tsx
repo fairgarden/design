@@ -100,7 +100,7 @@ export type InputAction = InputActionOwnProps &
   (
     | {
         /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…" [D84]. */
-        busy: boolean
+        busy: boolean | undefined
         /** The "-ing…" wording while busy: "Sending…". */
         busyLabel: React.ReactNode
       }
@@ -168,11 +168,11 @@ type SingleLineProps = {
        * Password fields: adds a text toggle in `revealLabels`, never an eye
        * icon alone (§10.3).
        */
-      reveal: boolean
+      reveal: boolean | undefined
       /** The toggle's two labels: "Show" and "Hide". */
       revealLabels: readonly [show: React.ReactNode, hide: React.ReactNode]
     }
-  | { reveal?: false; revealLabels?: undefined }
+  | { reveal?: false; revealLabels?: readonly [show: React.ReactNode, hide: React.ReactNode] }
 )
 
 interface MultilineProps {

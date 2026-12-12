@@ -96,10 +96,10 @@ Props for SectionBar: `nav` props, the kind with its parts, the path, the sectio
 ```typescript
 type SectionBarProps = (
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
-      sections: SectionBarSection[];
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind?: 'section';
       search?: undefined;
@@ -107,10 +107,10 @@ type SectionBarProps = (
       toTop?: undefined;
     }
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
-      sections: SectionBarSection[];
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind: 'guide';
       search?: React.ReactNode;
@@ -118,10 +118,10 @@ type SectionBarProps = (
       toTop?: undefined;
     }
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
-      sections: SectionBarSection[];
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind: 'tabs';
       toTop?: SectionBarToTop;
@@ -129,33 +129,33 @@ type SectionBarProps = (
       listen?: undefined;
     }
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind?: 'section';
       search?: undefined;
       listen?: undefined;
       toTop?: undefined;
     }
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind: 'guide';
       search?: React.ReactNode;
       listen?: SectionBarListen;
       toTop?: undefined;
     }
   | {
-      items: BreadcrumbCrumb[];
+      items: BreadcrumbCrumb[] | undefined;
       toggleLabel: React.ReactNode;
       overflowLabel: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind: 'tabs';
       toTop?: SectionBarToTop;
       search?: undefined;
@@ -163,9 +163,9 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
-      sections: SectionBarSection[];
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind?: 'section';
       search?: undefined;
@@ -174,9 +174,9 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
-      sections: SectionBarSection[];
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind: 'guide';
       search?: React.ReactNode;
@@ -185,9 +185,9 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
-      sections: SectionBarSection[];
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
+      sections: SectionBarSection[] | undefined;
       jumpLabel: React.ReactNode;
       kind: 'tabs';
       toTop?: SectionBarToTop;
@@ -196,10 +196,10 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind?: 'section';
       search?: undefined;
       listen?: undefined;
@@ -207,10 +207,10 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind: 'guide';
       search?: React.ReactNode;
       listen?: SectionBarListen;
@@ -218,10 +218,10 @@ type SectionBarProps = (
     }
   | {
       items?: undefined;
-      toggleLabel?: undefined;
-      overflowLabel?: undefined;
+      toggleLabel?: React.ReactNode;
+      overflowLabel?: React.ReactNode;
       sections?: undefined;
-      jumpLabel?: undefined;
+      jumpLabel?: React.ReactNode;
       kind: 'tabs';
       toTop?: SectionBarToTop;
       search?: undefined;

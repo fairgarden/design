@@ -317,7 +317,7 @@ export type PopoverCloseProps = Omit<BasePopover.Close.Props, 'render'> &
         render?: undefined
       }
     | {
-        label?: undefined
+        label?: React.ReactNode
         /** Closes from another control instead of the X; its own words name it. */
         render: NonNullable<BasePopover.Close.Props['render']>
       }

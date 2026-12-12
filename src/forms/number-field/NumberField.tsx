@@ -115,7 +115,7 @@ type KindProps =
       /** The group's face becomes a nested `white` scope; patterned grounds only (§10.1). */
       plate?: boolean
     } & StepperProps)
-  | { kind: 'amount'; plate?: boolean; decrementLabel?: undefined; incrementLabel?: undefined }
+  | ({ kind: 'amount'; plate?: boolean } & Partial<StepperProps>)
   | ({ kind: 'readout'; plate?: false } & StepperProps)
 
 /** Props for NumberField: Base UI NumberField.Root props plus the kind, units and color axes. */

@@ -65,8 +65,8 @@ Props for SearchDialog.
 
 ```typescript
 type SearchDialogProps = (
-  | { keyboardShortcut: boolean; keyLabels: SearchDialogKeyLabels }
-  | { keyboardShortcut?: false; keyLabels?: undefined }
+  | { keyboardShortcut: boolean | undefined; keyLabels: SearchDialogKeyLabels }
+  | { keyboardShortcut?: false; keyLabels?: SearchDialogKeyLabels }
 ) & {
   /**
    * The sitemap loader `useSearch` indexes, e.g. `() => import('./sitemap')`.

@@ -98,9 +98,10 @@ export type MeterProps = Omit<BaseMeter.Root.Props, 'children' | 'value'> & {
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /**
    * `ordinal` only: the stop labels in order (author them in sentence case;
-   * CSS sets the caps). `min` becomes 0 and `max` the last index.
+   * CSS sets the caps). `min` becomes 0 and `max` the last index. Strings,
+   * since the active one is also the meter's `aria-valuetext`.
    */
-  stops?: readonly React.ReactNode[]
+  stops?: readonly string[]
   /** A limit, drawn as a --size-px-2-5 tick at --border-size-2 across the track (`bar`). */
   threshold?: number
   /** The status beside the value; always with `statusText`. */
@@ -153,9 +154,7 @@ export function Meter(props: MeterProps) {
   const activeStop = ordinalStops?.[activeIndex]
   const ariaValueText =
     getAriaValueText ??
-    (ordinalStops && (typeof activeStop === 'string' || typeof activeStop === 'number')
-      ? () => String(activeStop)
-      : undefined)
+    (activeStop === undefined ? undefined : () => activeStop)
 
   let track: React.ReactNode
   let after: React.ReactNode = null

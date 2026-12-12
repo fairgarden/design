@@ -156,33 +156,24 @@ Props for Footer: the kind, the parts' content and the color axes.
 ```typescript
 type FooterProps = (
   | {
-      sitemap: SitemapSection[];
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: string;
-      legal: FooterLegalLink[];
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
   | {
-      sitemap: SitemapSection[];
+      sitemap: SitemapSection[] | undefined;
       sitemapLabel: string;
-      externalLabel?: string;
       legal?: undefined;
-      legalLabel?: undefined;
+      legalLabel?: string;
     }
   | {
       sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
-      legal: FooterLegalLink[];
+      sitemapLabel?: string;
+      legal: FooterLegalLink[] | undefined;
       legalLabel: string;
     }
-  | {
-      sitemap?: undefined;
-      sitemapLabel?: undefined;
-      externalLabel?: undefined;
-      legal?: undefined;
-      legalLabel?: undefined;
-    }
+  | { sitemap?: undefined; sitemapLabel?: string; legal?: undefined; legalLabel?: string }
 ) & {
   /**
    * The footer's band: `night` (default for `guide`, slate × green, amber
@@ -266,6 +257,8 @@ type FooterProps = (
     | 'sky'
     | 'teal'
     | 'yellow';
+  /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
+  externalLabel?: string;
   /**
    * `guide` (default): the field-guide footer on the night band: action
    * blocks → brand, address, contact and social → sitemap → legal →

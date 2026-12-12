@@ -49,7 +49,12 @@ type NumberFieldProps = (
       decrementLabel: React.ReactNode;
       incrementLabel: React.ReactNode;
     }
-  | { kind: 'amount'; plate?: boolean; decrementLabel?: undefined; incrementLabel?: undefined }
+  | {
+      kind: 'amount';
+      plate?: boolean;
+      decrementLabel?: React.ReactNode;
+      incrementLabel?: React.ReactNode;
+    }
   | {
       kind: 'readout';
       plate?: false;

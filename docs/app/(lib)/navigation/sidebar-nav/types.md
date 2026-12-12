@@ -69,8 +69,8 @@ Props for SidebarNav: `nav` props, the page tree, the current path and the color
 
 ```typescript
 type SidebarNavProps = (
-  | { collapsible: boolean; toggleLabel: Words<[string]> }
-  | { collapsible?: false; toggleLabel?: undefined }
+  | { collapsible: boolean | undefined; toggleLabel: Words<[string]> }
+  | { collapsible?: false; toggleLabel?: Words<[string]> }
 ) & {
   /**
    * The page tree: groups (a caps heading over its pages) and, rarely,

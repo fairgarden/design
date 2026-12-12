@@ -94,11 +94,11 @@ type SearchDialogShortcutProps =
        * nothing on the server, then "⌘K" on Apple platforms or the Control
        * key and "K" elsewhere. One per page. Default `false`.
        */
-      keyboardShortcut: boolean
+      keyboardShortcut: boolean | undefined
       /** The words on the shortcut's keys. */
       keyLabels: SearchDialogKeyLabels
     }
-  | { keyboardShortcut?: false; keyLabels?: undefined }
+  | { keyboardShortcut?: false; keyLabels?: SearchDialogKeyLabels }
 
 /** Props for SearchDialog. */
 export type SearchDialogProps = SearchDialogOwnProps & SearchDialogShortcutProps

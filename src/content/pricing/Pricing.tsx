@@ -301,7 +301,7 @@ type PricingTierRecommendedProps =
        * Marks the recommended plan: a `--border-size-2-25` `--primary12` frame and
        * the badge. Default `false`. Never fill-only.
        */
-      recommended: boolean
+      recommended: boolean | undefined
       /** The badge word straddling the top edge: "Recommended". `null` for none. */
       badge: React.ReactNode
     }

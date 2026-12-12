@@ -143,22 +143,22 @@ export interface SectionBarToTop {
 type SectionBarItemsProps =
   | {
       /** The ancestors, root first: the inline breadcrumb from `--md-n-above`, the staircase below it. */
-      items: readonly BreadcrumbCrumb[]
+      items: readonly BreadcrumbCrumb[] | undefined
       /** The staircase toggle's accessible name: "Page path". */
       toggleLabel: React.ReactNode
       /** Accessible name and tooltip of the breadcrumb's "…" button: "More levels". */
       overflowLabel: React.ReactNode
     }
-  | { items?: undefined; toggleLabel?: undefined; overflowLabel?: undefined }
+  | { items?: undefined; toggleLabel?: React.ReactNode; overflowLabel?: React.ReactNode }
 
 type SectionBarSectionsProps =
   | {
       /** The page's sections, in order: the Jump list, the base title and the tab strip. */
-      sections: readonly SectionBarSection[]
+      sections: readonly SectionBarSection[] | undefined
       /** The Jump trigger's words, which also name its panel: "Jump to". */
       jumpLabel: React.ReactNode
     }
-  | { sections?: undefined; jumpLabel?: undefined }
+  | { sections?: undefined; jumpLabel?: React.ReactNode }
 
 type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
   /** The optional top rule: `--border-size-2` in the brand green, decorative like the strip. Default `false`. */

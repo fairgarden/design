@@ -119,7 +119,7 @@ Props for PopoverClose: Base UI Popover.Close props plus the X's accessible name
 type PopoverCloseProps =
   | { label: React.ReactNode; render?: undefined }
   | {
-      label?: undefined;
+      label?: React.ReactNode;
       render: NonNullable<
         ReactElement | ComponentRenderFn<HTMLProps, PopoverCloseState> | undefined
       >;

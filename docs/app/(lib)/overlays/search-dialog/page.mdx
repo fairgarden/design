@@ -21,9 +21,14 @@ export function HeaderSearch() {
   const router = useRouter()
   return (
     <SearchDialog
+      label="Search the handbook"
       sitemap={() => import('./sitemap')}
       onNavigate={(href) => router.push(href)}
+      closeLabel="Close search"
+      emptyText={(query) => `No results for '${query}'`}
+      statusText={(count, elapsed) => `Found ${count} in ${elapsed}`}
       keyboardShortcut
+      keyLabels={{ control: 'Ctrl', escape: 'esc' }}
     />
   )
 }

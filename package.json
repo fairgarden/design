@@ -38,7 +38,7 @@
     "css-types": "tcm -p '**/*.module.css' ./src",
     "css-types-watch": "tcm -p '**/*.module.css' ./src --watch",
     "lint": "eslint",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsc -p test && node --import ./test/register.js --test \"test/*.test.js\"",
     "canary": "fg-dist canary",
     "release:check": "fg-dist release --check",
     "generate": "node scripts/build-colors.js && node scripts/build-icons.js && node scripts/build-email-rules.js",

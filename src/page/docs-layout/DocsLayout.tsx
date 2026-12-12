@@ -207,7 +207,8 @@ export function DocsLayoutDrawer(props: DocsLayoutDrawerProps) {
   return (
     <NavDrawer
       {...rest}
-      nav={layout?.sidebar}
+      // Outside a layout there is no sidebar to show.
+      nav={<>{layout?.sidebar}</>}
       inlineTarget={inlineTarget}
       triggerClassName={cx(styles.drawerTrigger, triggerClassName)}
     />

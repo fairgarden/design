@@ -33,7 +33,7 @@ chip, and a second Backspace removes it.
 | placeholder    | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                 | -       | The input's placeholder, ending in "…"; never the label.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | plate          | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                | -       | The box face becomes a nested `white` scope; patterned grounds only (§10.1).                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                                                                                                                                     | -       | Primary Radix scale: edge, value, icons, chips and focus ring. Never defaulted \[D133].                                                                                                                                                                                                                                                                                                                                                                                                       |
-| removeLabel    | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                                                                                                                        | -       | A chip ×'s accessible name: "Remove Oak Savanna", from a function given the chip's label.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| removeLabel    | `string \| number \| bigint \| boolean \| ReactElement \| Iterable<React.ReactNode, any, any> \| React.ReactPortal \| Promise<AwaitedReactNode> \| ((values: [string]) => React.ReactNode) \| null`                                                                                                                                                                                                                                                      | -       | A chip ×'s accessible name: "Remove Oak Savanna", from a function given the chip's label.                                                                                                                                                                                                                                                                                                                                                                                                     |
 | secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null`                                                                                                       | -       | Secondary Radix scale. Unused at rest; the danger scale while invalid.                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | triggerLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                        | -       | The chevron's accessible name: "Show options".                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | className      | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                 | -       | Class names for the box, added after the module's own.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -73,19 +73,29 @@ Props for Combobox: Base UI Combobox.Root props plus the options, rows and color
 ```typescript
 type ComboboxProps<Multiple extends boolean | undefined = false> = (
   | {
-      loading: boolean;
+      loading: boolean | undefined;
       loadingText: React.ReactNode;
-      onCreate: (query: string) => void;
+      onCreate: ((query: string) => void) | undefined;
       createText: Words<[string]>;
     }
-  | { loading: boolean; loadingText: React.ReactNode; onCreate?: undefined; createText?: undefined }
+  | {
+      loading: boolean | undefined;
+      loadingText: React.ReactNode;
+      onCreate?: undefined;
+      createText?: Words<[string]>;
+    }
   | {
       loading?: false;
       loadingText?: React.ReactNode;
-      onCreate: (query: string) => void;
+      onCreate: ((query: string) => void) | undefined;
       createText: Words<[string]>;
     }
-  | { loading?: false; loadingText?: React.ReactNode; onCreate?: undefined; createText?: undefined }
+  | {
+      loading?: false;
+      loadingText?: React.ReactNode;
+      onCreate?: undefined;
+      createText?: Words<[string]>;
+    }
 ) & {
   /** The options, or titled groups. Base UI filters them as the user types. */
   items: ComboboxItems;
@@ -218,6 +228,16 @@ type ComboboxProps<Multiple extends boolean | undefined = false> = (
    */
   morph?: boolean;
   /** A chip ×'s accessible name: "Remove Oak Savanna", from a function given the chip's label. */
-  removeLabel?: Words<[string]>;
+  removeLabel?:
+    | string
+    | number
+    | bigint
+    | boolean
+    | ReactElement
+    | Iterable<React.ReactNode, any, any>
+    | React.ReactPortal
+    | Promise<AwaitedReactNode>
+    | ((values: [string]) => React.ReactNode)
+    | null;
 };
 ```

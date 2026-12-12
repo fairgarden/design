@@ -150,7 +150,7 @@ Props for DialogClose: Base UI Dialog.Close props plus the X's accessible name.
 type DialogCloseProps =
   | { label: React.ReactNode; render?: undefined }
   | {
-      label?: undefined;
+      label?: React.ReactNode;
       render: NonNullable<
         ReactElement | ComponentRenderFn<HTMLProps, DialogCloseState> | undefined
       >;

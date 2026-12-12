@@ -47,10 +47,10 @@ Props for Chip: `span` props, `render`, the remove handler and label, and the co
 ```typescript
 type ChipProps = (
   | {
-      onRemove: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+      onRemove: ((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void) | undefined;
       removeLabel: React.ReactNode;
     }
-  | { onRemove?: undefined; removeLabel?: undefined }
+  | { onRemove?: undefined; removeLabel?: React.ReactNode }
 ) & {
   /** The chosen value, e.g. "Oak Savanna". Never truncated in print. */
   children: React.ReactNode;

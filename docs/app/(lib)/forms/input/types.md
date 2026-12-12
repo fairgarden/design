@@ -48,7 +48,8 @@ The butted action cell (§10.3): a solid Button joined to the box's end.
 
 ```typescript
 type InputAction = (
-  { busy: boolean; busyLabel: React.ReactNode } | { busy?: false; busyLabel?: React.ReactNode }
+  | { busy: boolean | undefined; busyLabel: React.ReactNode }
+  | { busy?: false; busyLabel?: React.ReactNode }
 ) & {
   /**
    * The action's accessible name, and its visible `type-button` label from
@@ -100,7 +101,7 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal: boolean;
+      reveal: boolean | undefined;
       revealLabels: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
@@ -113,7 +114,7 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal: boolean;
+      reveal: boolean | undefined;
       revealLabels: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
@@ -126,7 +127,7 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal: boolean;
+      reveal: boolean | undefined;
       revealLabels: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
@@ -139,7 +140,7 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal: boolean;
+      reveal: boolean | undefined;
       revealLabels: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
@@ -153,7 +154,7 @@ type InputProps = (
       rows?: undefined;
       limit?: undefined;
       reveal?: false;
-      revealLabels?: undefined;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
       butted: 'end';
@@ -166,7 +167,7 @@ type InputProps = (
       rows?: undefined;
       limit?: undefined;
       reveal?: false;
-      revealLabels?: undefined;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside: true;
       label: React.ReactNode;
       butted?: undefined;
@@ -179,7 +180,7 @@ type InputProps = (
       rows?: undefined;
       limit?: undefined;
       reveal?: false;
-      revealLabels?: undefined;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted: 'end';
@@ -192,7 +193,7 @@ type InputProps = (
       rows?: undefined;
       limit?: undefined;
       reveal?: false;
-      revealLabels?: undefined;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted?: undefined;
@@ -217,7 +218,7 @@ type InputProps = (
       multiline?: false;
       rows?: undefined;
       limit?: undefined;
-      reveal: boolean;
+      reveal: boolean | undefined;
       revealLabels: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
@@ -231,7 +232,7 @@ type InputProps = (
       rows?: undefined;
       limit?: undefined;
       reveal?: false;
-      revealLabels?: undefined;
+      revealLabels?: [React.ReactNode, React.ReactNode];
       labelInside?: false;
       label?: undefined;
       butted?: undefined;

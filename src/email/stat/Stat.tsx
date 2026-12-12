@@ -42,7 +42,7 @@ type StatDeltaProps =
       /** The glyph's accessible name: "Up" or "Down". */
       deltaLabel: string
     }
-  | { delta?: undefined; deltaDirection?: undefined; deltaLabel?: undefined }
+  | { delta?: undefined; deltaDirection?: 'up' | 'down'; deltaLabel?: string }
 
 /** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
 export type StatProps = StatOwnProps & StatDeltaProps

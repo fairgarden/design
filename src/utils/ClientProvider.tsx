@@ -9,16 +9,17 @@ import React, {
 } from 'react'
 import { DirectionProvider } from '@base-ui/react/direction-provider'
 
-import { getDirection, type Direction } from './direction'
+import { DEFAULT_LOCALE, getDirection, localeTag, type Direction } from './direction'
 
 export { getDirection, type Direction }
 
 export interface LocaleValue {
+  /** The locale as a BCP 47 tag, such as `en-US`. */
   locale: string
   direction: Direction
 }
 
-const defaultLocale: LocaleValue = { locale: 'en-US', direction: 'ltr' }
+const defaultLocale: LocaleValue = { locale: DEFAULT_LOCALE, direction: 'ltr' }
 const LocaleContext = createContext<LocaleValue>(defaultLocale)
 LocaleContext.displayName = 'LocaleContext'
 
@@ -35,7 +36,7 @@ export const ClientProvider: FunctionComponent<
   PropsWithChildren<{ locale: string }>
 > = ({ children, locale }) => {
   const value = useMemo<LocaleValue>(
-    () => ({ locale, direction: getDirection(locale) }),
+    () => ({ locale: localeTag(locale), direction: getDirection(locale) }),
     [locale]
   )
   return (

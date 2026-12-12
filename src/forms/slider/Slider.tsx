@@ -71,6 +71,13 @@ export interface SliderMark {
 /** Above this many minor ticks, the minor scale is dropped. */
 const MAX_MINOR_TICKS = 100
 
+type SliderThumbProps<Value extends number | readonly number[]> = Value extends readonly number[]
+  ? {
+      /** Each thumb's accessible name, in order: "Minimum price" and "Maximum price". Required for a range. */
+      thumbLabels: readonly string[]
+    }
+  : { thumbLabels?: readonly string[] }
+
 /**
  * Props for Slider: Base UI Slider.Root props plus the stepped and color
  * axes, the label, the value readout and the tick scale.
@@ -98,9 +105,7 @@ export type SliderProps<Value extends number | readonly number[] = number | read
     marks?: readonly SliderMark[]
     /** `stepped` only: the minor tick spacing. Default `step`. */
     minorStep?: number
-    /** Accessible names per thumb, needed for a range ("Minimum price", "Maximum price"). */
-    thumbLabels?: readonly string[]
-  }
+  } & SliderThumbProps<Value>
 
 function DisabledEdge() {
   return (

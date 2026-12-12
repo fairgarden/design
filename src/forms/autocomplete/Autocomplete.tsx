@@ -98,7 +98,7 @@ type RootProps = Omit<
 type AutocompleteLoadingProps =
   | {
       /** Shows the loading row, in `loadingText`, while suggestions load. */
-      loading: boolean
+      loading: boolean | undefined
       /** The loading row's words: "Searching…". */
       loadingText: React.ReactNode
     }
@@ -107,7 +107,7 @@ type AutocompleteLoadingProps =
 type AutocompleteTriggerProps =
   | {
       /** Shows the chevron that opens the full list. Default `false`. */
-      showTrigger: boolean
+      showTrigger: boolean | undefined
       /** The chevron's accessible name: "Show suggestions". */
       triggerLabel: React.ReactNode
     }

@@ -14,11 +14,11 @@ import styles from './carousel.module.css'
 /*
  * Carousel (§12.4): secondary items in short horizontal space (similar
  * species, related products, photo sets), at least four. No Base UI
- * primitive exists, so it is composed: a `section` with
- * aria-roledescription="carousel", a Scroll Area in its `rail` kind
- * (§10.19: the native scroller, whose horizontal scrollbar is the position
- * rail [D207]), a `ul` of slides each labelled "n of N", Previous and Next Buttons
- * and a polite count. It never autoplays or loops, has no dots, and a
+ * primitive exists, so it is composed: a named `section`, a Scroll Area in
+ * its `rail` kind (§10.19: the native scroller, whose horizontal scrollbar
+ * is the position rail [D207]), a `ul` of slides, whose count and positions
+ * the screen reader says in its own words, Previous and Next Buttons and a
+ * polite count. It never autoplays or loops, has no dots, and a
  * vertical wheel never moves the track [D186].
  *
  * Implementation (CSS Modules + CVA)

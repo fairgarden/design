@@ -141,8 +141,8 @@ Props for Stat: the label, figure, unit, qualifier, delta and source of one stat
 
 ```typescript
 type StatProps = (
-  | { delta: React.ReactNode; deltaDirection?: 'up' | 'down'; deltaLabel: React.ReactNode }
-  | { delta?: undefined; deltaDirection?: undefined; deltaLabel?: undefined }
+  | { delta: React.ReactNode; deltaLabel: React.ReactNode }
+  | { delta?: undefined; deltaLabel?: React.ReactNode }
 ) & {
   /** The caps label above the figure (`type-label`); author it in sentence case. */
   label?: React.ReactNode;
@@ -159,6 +159,8 @@ type StatProps = (
   /** The source: a note reference (§8.12), in `type-small`. */
   source?: React.ReactNode;
   className?: string;
+  /** The direction of `delta`: `up` ▲ (default) or `down` ▼. */
+  deltaDirection?: 'up' | 'down';
 };
 ```
 

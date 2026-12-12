@@ -116,11 +116,11 @@ interface PaginationStepProps {
 type PaginationFullListProps =
   | {
       /** The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)"). */
-      fullListHref: string
+      fullListHref: string | undefined
       /** The printed link's words: "Full list". */
       fullListLabel: React.ReactNode
     }
-  | { fullListHref?: undefined; fullListLabel?: undefined }
+  | { fullListHref?: undefined; fullListLabel?: React.ReactNode }
 
 type PaginationPrintProps = PaginationFullListProps & {
   /**
@@ -149,7 +149,7 @@ type PaginationFormProps =
       /** The items on this page, for the printed state line (`itemsText`). */
       items?: PaginationItems
       onPageChange?: never
-      moreLabel?: never
+      moreLabel?: React.ReactNode
     } & PaginationStepProps &
       PaginationPrintProps)
   | ({
@@ -166,12 +166,12 @@ type PaginationFormProps =
       onPageChange?: (page: number) => void
       /** The count between the circles: "3 of 12", from a function given both. Default: the figures alone, "3/12". */
       statusText?: (page: number, count: number) => React.ReactNode
-      pageLabel?: never
-      moreLabel?: never
+      pageLabel?: (page: number) => React.ReactNode
+      moreLabel?: React.ReactNode
       items?: never
-      itemsText?: never
+      itemsText?: (items: PaginationItems) => React.ReactNode
       fullListHref?: never
-      fullListLabel?: never
+      fullListLabel?: React.ReactNode
     } & PaginationStepProps)
   | ({
       /**
@@ -189,9 +189,9 @@ type PaginationFormProps =
       /** The Button's label, "Show More", authored in title case [D160]. */
       moreLabel: React.ReactNode
       onPageChange?: never
-      pageLabel?: never
-      previousLabel?: never
-      nextLabel?: never
+      pageLabel?: (page: number) => React.ReactNode
+      previousLabel?: React.ReactNode
+      nextLabel?: React.ReactNode
     } & PaginationPrintProps)
 
 /** Props for Pagination: `nav` props, the page, the count, the form and how it moves, and the color axes. */

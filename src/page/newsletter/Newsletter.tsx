@@ -127,11 +127,24 @@ export interface NewsletterPostcode {
 type NewsletterBusyProps =
   | {
       /** While the submission is pending: the form is inert and `aria-busy`. */
-      busy: boolean
+      busy: boolean | undefined
       /** The submit's words while busy, held at the rest width: "Sending…". */
       busyLabel: React.ReactNode
     }
   | { busy?: false; busyLabel?: React.ReactNode }
+
+type NewsletterStatusProps =
+  | {
+      /**
+       * The result: `success` replaces the form with the ● glyph, `successTitle`
+       * and `statusMessage`, and moves focus there; `warning` (a server
+       * failure) shows the ▲ glyph and `statusMessage` above the submit.
+       */
+      status: NewsletterStatusKind | undefined
+      /** The status word for success, before `statusMessage`: "Subscribed". */
+      successTitle: React.ReactNode
+    }
+  | { status?: 'warning'; successTitle?: React.ReactNode }
 
 interface NewsletterCommonProps extends Omit<
   useRender.ComponentProps<'section'>,
@@ -169,17 +182,9 @@ interface NewsletterCommonProps extends Omit<
    * untracked: "Subscribe".
    */
   submitLabel: React.ReactNode
-  /**
-   * The result: `success` replaces the form with the ● glyph, `successTitle`
-   * and `statusMessage`, and moves focus there; `warning` (a server
-   * failure) shows the ▲ glyph and `statusMessage` above the submit.
-   */
-  status?: NewsletterStatusKind
   /** The one sentence that goes with the status: what happened, and what to do about a failure. */
   statusMessage?: React.ReactNode
-  /** The status word for success, before `statusMessage`: "Subscribed". */
-  successTitle?: React.ReactNode
-  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". */
+  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". Omitted, only the eye sees it. */
   warningLabel?: React.ReactNode
   /** Called with the values once the form validates. */
   onSubscribe?: (values: NewsletterValues, details: BaseForm.SubmitEventDetails) => void
@@ -254,7 +259,8 @@ export type NewsletterProps = (
   | NewsletterBandProps
   | NewsletterRuledProps
 ) &
-  NewsletterBusyProps
+  NewsletterBusyProps &
+  NewsletterStatusProps
 
 const headingTags = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 

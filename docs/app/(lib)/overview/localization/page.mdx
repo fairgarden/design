@@ -4,7 +4,9 @@ A component holds no words. It asks for every one it shows or announces in its p
 
 ## Every word is a prop
 
-There are no default words. Where a control would have no name without one, or the reader would miss something, the prop is required and TypeScript says so. A word that only an option needs is required with that option: `onRemove` asks for `removeLabel`, `loading` for `loadingText`.
+There are no default words. Where a control would have no name without one, or a part nothing to show, the prop is required and TypeScript says so. A word that only an option needs is required with that option: `onRemove` asks for `removeLabel`, `loading` for `loadingText`, a range `Slider` for `thumbLabels`. It's welcome while the option is off, so an option can be conditional and its words not.
+
+The other words are optional, since the component reads without them: the figures alone in a `Carousel`'s count, the status word beside a `Badge`'s glyph, which its own text may already say. Each prop says what shows when it's omitted, so look through them when you translate an app.
 
 ```tsx
 <DialogClose label="Close" />
@@ -21,7 +23,7 @@ A word drawn as text, or that names a control, is a React node. A message compon
 <DialogClose label={<Locale.Close />} />
 ```
 
-A word only an HTML attribute can hold is a string: a landmark's `label` or `aria-label`, a `placeholder`, a `roleDescription`. With `@fairgarden/localization`, a server component awaits the message's `.text()` and a client component calls `useText`.
+A word only an HTML attribute can hold is a string: a landmark's `label` or `aria-label`, a `placeholder`, a `roleDescription`, the `stops` of an ordinal `Meter`, whose active one is its value. With `@fairgarden/localization`, a server component awaits the message's `.text()` and a client component calls `useText`.
 
 ## Words that say a value
 
@@ -41,7 +43,7 @@ They also take plain words, which is what a server component passes, since it ca
 
 ## Numbers and dates
 
-Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'s labels, a [Meter](../../feedback/meter/page.mdx)'s percentage or an [Announcement Bar](../../page/announcement-bar/page.mdx)'s end date, follow the locale of [`ClientProvider`](../installation/page.mdx#clientprovider), on the server and in the browser alike. An email follows its `lang`.
+Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'s labels, a [Meter](../../feedback/meter/page.mdx)'s percentage or an [Announcement Bar](../../page/announcement-bar/page.mdx)'s end date, follow the locale of [`ClientProvider`](../installation/page.mdx#clientprovider), on the server and in the browser alike. It takes `en-US` or `en_US`, and reads one it doesn't know as `en-US`. An email follows its `lang`.
 
 ## Direction
 

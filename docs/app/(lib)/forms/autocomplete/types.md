@@ -72,13 +72,13 @@ Props for Autocomplete: Base UI Autocomplete.Root props plus the suggestions, ro
 ```typescript
 type AutocompleteProps = (
   | {
-      loading: boolean;
+      loading: boolean | undefined;
       loadingText: React.ReactNode;
-      showTrigger: boolean;
+      showTrigger: boolean | undefined;
       triggerLabel: React.ReactNode;
     }
   | {
-      loading: boolean;
+      loading: boolean | undefined;
       loadingText: React.ReactNode;
       showTrigger?: false;
       triggerLabel?: React.ReactNode;
@@ -86,7 +86,7 @@ type AutocompleteProps = (
   | {
       loading?: false;
       loadingText?: React.ReactNode;
-      showTrigger: boolean;
+      showTrigger: boolean | undefined;
       triggerLabel: React.ReactNode;
     }
   | {

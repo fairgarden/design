@@ -365,7 +365,7 @@ type PricingTierProps =
       React.LiHTMLAttributes<HTMLLIElement> &
       __type &
       Omit<VariantProps<__type>, 'recommended'> & {
-        recommended: boolean;
+        recommended: boolean | undefined;
         badge: React.ReactNode;
       } & { frameProps?: Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'> })
   | (React.ClassAttributes<HTMLLIElement> &
