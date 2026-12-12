@@ -1,0 +1,23 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr));
+  gap: var(--size-px-7);
+  inline-size: 100%;
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: var(--size-px-3);
+  min-inline-size: 0;
+}
+
+.stack :is(h3, p) {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-px-3);
+}

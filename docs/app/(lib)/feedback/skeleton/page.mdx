@@ -1,0 +1,102 @@
+# Skeleton
+
+The loading state of text, pictures and controls. It takes the room the content will, pulsing slowly between two colors of the ground it is on, so nothing moves when the content loads.
+
+```tsx
+import { Skeleton, SkeletonGroup, SkeletonText } from '@fairgarden/design/feedback/skeleton'
+```
+
+## Loading a list
+
+import { DemoSkeletonRows } from './demos/rows'
+
+<DemoSkeletonRows.Title />
+
+Use the same component to load as when loaded, with the same class names and the same type, and put a `Skeleton` wherever the data will go. The component lays out both, so a row is as tall while it loads as it is afterwards, and there is no second layout to keep in step with the first.
+
+<DemoSkeletonRows />
+
+[See Demo](./demos/rows/)
+
+## Text, boxes and controls
+
+import { DemoSkeletonShapes } from './demos/shapes'
+
+<DemoSkeletonShapes.Title />
+
+- **`Skeleton`** is one line of text unless told otherwise. It is as tall as a line of whatever type it is in, so give it only a `width`, in `ch`.
+- **`SkeletonText`** is a paragraph: `lines` of it, the last one shorter. Or give it words about as long as the text that is loading, and it wraps as they would at any width.
+- **`shape="box"`** is a picture, a chart or a map, and takes a `height`. **`shape="round"`** is a circle, or the pill of a Button.
+- **Around a control** it takes the control's size, so put the real one inside: `<Skeleton><Input /></Skeleton>`. A control that leaves some of its row empty, such as a postal code, also takes `width="fit-content"`.
+
+Only what has to load is a skeleton. A title, a field's label and a column's heading are there from the start.
+
+<DemoSkeletonShapes />
+
+[See Demo](./demos/shapes/)
+
+## Say that it is loading
+
+A skeleton says nothing to someone who can't see it, so wrap what is loading in one `SkeletonGroup`, with a `label` that names it: "Loading your services…". It is read out once, if loading takes longer than a second. Nothing in the group can be focused, pressed or read. Use one for everything that loads together, since each says its label.
+
+The group takes no part in layout. Its children are laid out as if it were not there, so it goes wherever the loaded content will.
+
+## When
+
+- **From the first paint.** Put it in the server's HTML, so it shows before any script has run.
+- **As many rows as there usually are.** Three, if you can't tell. Keep what may or may not be there, such as an [Alert](../alert/page.mdx), off the top of a list.
+- **Not for a step that has no shape yet.** Say what is happening in its title: "Signing you in…".
+- **Not for a button that was pressed.** It says so itself: "Saving…", at its own width.
+- **Not for progress.** A task with a length takes [Progress](../progress/page.mdx).
+- **Once loaded,** show the content. If there is none, an [Empty State](../../content/empty-state/page.mdx); if it failed, an Alert, in the same place.
+
+## On grounds
+
+import { DemoSkeletonGrounds } from './demos/grounds'
+
+<DemoSkeletonGrounds.Title />
+
+Both colors are the ground with a little of its own ink in it, so a skeleton suits whatever it is on. Both are solid, so never put one straight on a pattern.
+
+<DemoSkeletonGrounds />
+
+[See Demo](./demos/grounds/)
+
+Under reduced motion skeletons stay still. In forced colors they are outlined, and they don't print.
+
+## API Reference
+
+import { TypesSkeleton, TypesSkeletonAdditional } from './types'
+
+### Skeleton
+
+<TypesSkeleton.Skeleton />
+
+### SkeletonText
+
+<TypesSkeleton.SkeletonText />
+
+### SkeletonGroup
+
+<TypesSkeleton.SkeletonGroup />
+
+### Additional types
+
+<TypesSkeletonAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.20 (loading and error states) and §1.8 (layout shift).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/feedback/skeleton/demos/rows.png */
+          url: '/feedback/skeleton/demos/rows.png',
+          alt: 'Skeleton: loading a list',
+        },
+      ],
+    },
+  });

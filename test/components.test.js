@@ -7,6 +7,7 @@ import { Button } from '../src/actions/button/index.ts'
 import { Link } from '../src/actions/link/index.ts'
 import { Chart } from '../src/data/chart/index.ts'
 import { Meter } from '../src/feedback/meter/index.ts'
+import { Skeleton, SkeletonGroup, SkeletonText } from '../src/feedback/skeleton/index.ts'
 import { Slider } from '../src/forms/slider/index.ts'
 import { ClientProvider, useLocale } from '../src/utils/ClientProvider.tsx'
 
@@ -75,3 +76,19 @@ for (const [given, tag] of Object.entries(locales)) {
     assert.match(render(h(ClientProvider, { locale: given }, h(Meter, { value: 40 }))), /aria-valuetext/)
   })
 }
+
+test('a Skeleton says nothing, and takes the size it is given', () => {
+  const html = render(h(Skeleton, { width: '12ch', shape: 'box', height: 40 }))
+  assert.match(html, /^<span [^>]*aria-hidden="true"/)
+  assert.match(html, /--skeleton-width:12ch/)
+  assert.match(html, /--skeleton-height:40px/)
+  assert.equal(render(h(SkeletonText, { lines: 4 })).match(/--skeleton-width:60%/g).length, 1)
+})
+
+test('what is in a SkeletonGroup is out of reach, and its words wait to be said', () => {
+  const html = render(h(SkeletonGroup, { label: 'Loading your trips…' }, h('a', { href: '/trips' }, 'Trips')))
+  // What is busy is beside its words, not around them: they may be held back in there.
+  assert.match(html, /^<div class="[^"]*"><div [^>]*aria-busy="true"[^>]*inert=""[^>]*><a .*<\/a><\/div><span role="status"/)
+  assert.match(html, /<span role="status"[^>]*><\/span>/)
+  assert.doesNotMatch(html, /Loading your trips/)
+})

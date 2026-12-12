@@ -56,6 +56,7 @@ A card is one of several. If it would be the only card there, it isn't one. Reac
 | Facts with labels | [Spec List](../../data/spec-list/page.mdx) |
 | Figures to compare | [Table](../../data/table/page.mdx) |
 | Nothing yet | [Empty State](../../content/empty-state/page.mdx) |
+| Something that is still loading | The same component, with a [Skeleton](../../feedback/skeleton/page.mdx) wherever its data will go |
 | Something to know or put right first | [Alert](../../feedback/alert/page.mdx), with its Button under it |
 | One thing to do next, on a page that sells it | [CTA Block](../../page/cta-block/page.mdx) |
 | Media, or a short message in strong color | A `field` [Ground](../../foundations/ground/page.mdx), with page ground around it |
@@ -80,6 +81,35 @@ Below 1024 px the sidebar is the bar's drawer. Pass both the same `items`, throu
 
 One `solid` [Button](../../actions/button/page.mdx) to a view: what most people came to do. Everything beside it is `outline`, then `text`. A destructive action is never the solid one unless confirming it is all the page is for.
 
+## Load without moving
+
+Nothing a reader is looking at moves unless they moved it. A page is laid out from the first paint, in the server's HTML, and loading only fills it in.
+
+**Draw the page, and load what is missing.** The title, the labels and the headings need no loading, so they are there from the start. Wherever data will go, put a [Skeleton](../../feedback/skeleton/page.mdx), inside the component that will hold it:
+
+```tsx
+<IndexRow thumb={<Skeleton shape="round" width={72} height={72} />}>
+  <IndexRowTitle>
+    <Skeleton width="14ch" />
+  </IndexRowTitle>
+</IndexRow>
+```
+
+- **The same components, loading and loaded.** A gray box of about the right height is a second layout, and it will be wrong by a few pixels.
+- **One `SkeletonGroup` for what loads together,** with words for those who can't see it. Two requests that finish at different times are two groups, so neither waits for the other.
+- **What might not be there goes last.** An Alert that turns up over a list pushes the whole list down, and a line over a title moves the title. A button goes over a list that grows, not under it.
+- **Use what you have, above all in a line that wraps.** A long name takes two lines on a phone. Who is signed in has usually loaded before the rest, so show it. Where you know only how long the text will be, give `SkeletonText` words of that length.
+- **Never show a default as if it were the data.** An unticked checkbox says "no". Until its value has loaded, it is a skeleton. So is a control that can't work yet.
+- **Content replaces its skeleton at once:** the data, an Empty State, or an Alert that says it failed. No part fades or slides in.
+- **Pictures have their size.** Give every image its `width` and `height`.
+- **Nothing to draw yet?** A step that could become one of several pages has no skeleton. Its title says what is happening.
+- **Saving isn't loading.** The Button that was pressed says "Saving…", and what is on the page stays there.
+- **A change made while the page loads is kept.** It is newer than the data that was asked for before it.
+
+In Next, a page that reads its address has its skeleton in the `fallback` of its `Suspense`, so it is in the server's HTML. Don't use `loading.tsx` for a page that may redirect: with one, the server has replied before the page can send anyone elsewhere. Let the frame draw the next page while it loads, as the [Members](https://github.com/fairgarden/members) app does, and drop it at once if they turn back.
+
+Measure it: hold the requests back in a browser test, note where every part is, let them go, and compare, on a phone as well.
+
 ## Mind the measure
 
 - A form or a step runs to 30rem, a page beside a sidebar to about 46rem, running text to `--fgd-measure-reading`. The room left over stays empty.
@@ -99,7 +129,7 @@ The bar takes the logo at `--fgd-size-logo`. Give the image its `width` and `hei
 - **Both modes.** Force each with `data-theme`, and look at the logo, the status colors and the links.
 - **A phone, at 320 px.** The bar keeps the logo's mark, the account and the menu.
 - **Right to left.** Set `dir="rtl"`. An email address or a URL in a line goes in `<bdi dir="ltr">`.
-- **The first paint.** What isn't known yet leaves its room, or says nothing: a title is there from the start, and no part jumps when an answer arrives.
+- **A slow connection.** Hold the page's requests back for a few seconds. It shows that it is loading, and nothing moves when it has.
 - **The keyboard.** Tab from the skip link through the bar, the sidebar and the page, in that order.
 - **No color.** Print it. Anything lost was only ever said in color.
 
