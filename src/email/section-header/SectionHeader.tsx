@@ -7,7 +7,7 @@ import { Paragraph as Text } from '../../utils/email/paragraph'
 import { linkPrintUrl, printOnly, urlType } from '../../utils/email/print'
 import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
-import { typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
+import { typeLeading, typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
 /** The §11.8 builds an email takes. */
@@ -100,13 +100,13 @@ const faceMetrics: Record<string, { ascent: number; descent: number; cap: number
  * leading's top half floored. No email client trims, so the gaps the web
  * measures between trimmed parts [D74, D100] are measured from these.
  */
-function trim(role: TypeRole, width: Width): { top: number; bottom: number } {
+function trim(role: TypeRole, width: Width, read: Read): { top: number; bottom: number } {
   const spec = typeRoles[role]
   const metrics = faceMetrics[spec.family]
   const size = spec.size[width]
   const ascent = Math.round(metrics.ascent * size)
   const descent = Math.round(metrics.descent * size)
-  const leading = size * spec.leading - ascent - descent
+  const leading = size * typeLeading(role, read) - ascent - descent
   const above = Math.floor(leading / 2)
   return { top: above + ascent - metrics.cap * size, bottom: leading - above + descent }
 }
@@ -154,7 +154,7 @@ export function SectionHeader(props: SectionHeaderProps) {
   /** A text part in its role and ink, with its space above at each width; headings balance their lines, paragraphs wrap pretty (reset.css). */
   const textPart = (role: TypeRole, ink: string, above?: Responsive<number>, wrap: 'balance' | 'pretty' = 'pretty') => {
     const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(role, read), color: read(ink) })
-    const narrow = { ...typeNarrow(role), ...(above && above.narrow !== above.wide ? { marginTop: px(above.narrow) } : null) }
+    const narrow = { ...typeNarrow(role, light), ...(above && above.narrow !== above.wide ? { marginTop: px(above.narrow) } : null) }
     return {
       className: scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print), narrow: Object.keys(narrow).length > 0 ? narrow : undefined }),
       style: { ...paint(light), margin: 0, marginTop: px(above?.wide ?? 0), textWrap: wrap, overflowWrap: 'break-word' } as React.CSSProperties,
@@ -165,7 +165,7 @@ export function SectionHeader(props: SectionHeaderProps) {
   const rule = (bottomTrim: (width: Width) => number) => {
     const ink = (read: Read): React.CSSProperties => ({ borderTopColor: read('--role-hairline') })
     const above = both((width) => eyebrowRule - bottomTrim(width))
-    const below = both((width) => eyebrowContent - trim(headingRole, width).top)
+    const below = both((width) => eyebrowContent - trim(headingRole, width, light).top)
     return (
       <Hr
         className={scope.styles.add({
@@ -195,7 +195,7 @@ export function SectionHeader(props: SectionHeaderProps) {
         <Text className={part.className} style={part.style}>
           {eyebrow}
         </Text>
-        {rule((width) => trim('eyebrow', width).bottom)}
+        {rule((width) => trim('eyebrow', width, light).bottom)}
       </>
     )
   } else if (kind === 'technical') {
@@ -217,7 +217,7 @@ export function SectionHeader(props: SectionHeaderProps) {
   } else if (kind === 'trailed') {
     // The kicker centred in the trail's row, the heading --size-px-8-5 below the row.
     const part = textPart('kicker', '--role-heading')
-    headingAbove = both((width) => sizePx['8-5'] - trim(headingRole, width).top)
+    headingAbove = both((width) => sizePx['8-5'] - trim(headingRole, width, light).top)
     top = (
       <Row>
         <Column align="center" valign="middle" height={trailRow} style={{ height: px(trailRow), padding: 0, verticalAlign: 'middle', textAlign: 'center' }}>
@@ -230,9 +230,9 @@ export function SectionHeader(props: SectionHeaderProps) {
   }
 
   const headingPart = textPart(headingRole, headingInk, headingAbove, 'balance')
-  const ledePart = lede != null ? textPart('lead', '--primary12', both((width) => sizePx[5] - trim(headingRole, width).bottom - trim('lead', width).top)) : null
+  const ledePart = lede != null ? textPart('lead', '--primary12', both((width) => sizePx[5] - trim(headingRole, width, light).bottom - trim('lead', width, light).top)) : null
   // The last text part's baseline: what the "See all" link or the action row is measured from.
-  const lastTrim = (width: Width) => trim(lede != null ? 'lead' : headingRole, width).bottom
+  const lastTrim = (width: Width) => trim(lede != null ? 'lead' : headingRole, width, light).bottom
 
   let seeAllNode: React.ReactNode = null
   if (seeAll != null) {
@@ -261,7 +261,7 @@ export function SectionHeader(props: SectionHeaderProps) {
             print: { ...ink(print), lineHeight: printLine },
             hover: { color: light('--role-link-hover') },
             darkHover: { color: dark('--role-link-hover') },
-            narrow: typeNarrow('label'),
+            narrow: typeNarrow('label', light),
           })}
           style={{
             ...ink(light),

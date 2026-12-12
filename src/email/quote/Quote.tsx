@@ -4,7 +4,7 @@ import { Column, Hr, Row, Section } from 'react-email'
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Paragraph as EmailText } from '../../utils/email/paragraph'
 import { portrait, type PortraitSize } from '../../utils/email/portrait'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import { componentNode, resolve, turnedScope, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -30,15 +30,15 @@ interface QuoteState {
   secondary?: RadixScale
 }
 
-/** The quote each part sits in, by the scope the Quote hands its parts. */
-const quotes = new WeakMap<EmailScope, QuoteState>()
+/** The quote each part sits in, by the chain of the scope the Quote hands its parts. */
+const quotes = new WeakMap<EmailScope['chain'], QuoteState>()
 
 function roleStyle(role: TypeRole, read: Read): React.CSSProperties {
   return typeStyle(role, read)
 }
 
-function roleNarrow(role: TypeRole): React.CSSProperties | undefined {
-  return typeNarrow(role)
+function roleNarrow(role: TypeRole, read: Read): React.CSSProperties | undefined {
+  return typeNarrow(role, read)
 }
 
 /** reset.css: paragraphs, quotes and captions avoid a lone last word; long words break. */
@@ -113,7 +113,7 @@ export function Quote(props: QuoteProps) {
   const { kind, duplicate, primary, secondary, children } = props
   const scope = emailScope(props)
   const figure: EmailScope = { ...scope, chain: [...scope.chain, componentNode(scope, { primary, secondary })] }
-  quotes.set(figure, { kind, primary, secondary })
+  quotes.set(figure.chain, { kind, primary, secondary })
   const { light, dark, print } = resolve(figure)
   const ink = (read: Read): React.CSSProperties => ({ color: read('--primary12') })
   const isDuplicate = kind === 'pull' && duplicate === true
@@ -206,7 +206,7 @@ export interface QuoteTextProps {
 export function QuoteText(props: QuoteTextProps) {
   const { cite, children } = props
   const scope = emailScope(props)
-  const kind = quotes.get(scope)?.kind ?? 'block'
+  const kind = quotes.get(scope.chain)?.kind ?? 'block'
   const { light, dark, print } = resolve(scope)
   const role: TypeRole = kind === 'block' ? 'body' : 'quote'
   // Epigraph: the quote role at --font-weight-7.
@@ -215,30 +215,49 @@ export function QuoteText(props: QuoteTextProps) {
     ...(kind === 'epigraph' ? { fontWeight: 700 } : null),
     color: read('--primary12'),
   })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow(role), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow(role, light), print: paint(print) })
+  /** A paragraph's type, in its own direction and language where it says one. */
+  const painted = (own: { dir?: string; lang?: string }) => {
+    const at = turnedScope(scope, own)
+    if (at === scope) return { className, style: paint(light) }
+    const readers = resolve(at)
+    return {
+      className: at.styles.add({ light: paint(readers.light), dark: paint(readers.dark), narrow: roleNarrow(role, readers.light), print: paint(readers.print) }),
+      style: paint(readers.light),
+    }
+  }
 
   // The paragraphs, as the web's blockquote holds them: each `<p>` one, and each run of text and inline elements between them one.
-  const paragraphs: { children: React.ReactNode; style?: React.CSSProperties }[] = []
+  const paragraphs: { children: React.ReactNode; style?: React.CSSProperties; own?: { dir?: string; lang?: string } }[] = []
   let run: React.ReactNode[] = []
   const close = () => {
     if (run.some((child) => typeof child !== 'string' || child.trim() !== '')) paragraphs.push({ children: run })
     run = []
   }
   for (const child of flatten(children)) {
-    if (React.isValidElement<{ children?: React.ReactNode; style?: React.CSSProperties }>(child) && child.type === 'p') {
+    if (React.isValidElement<{ children?: React.ReactNode; style?: React.CSSProperties; dir?: string; lang?: string }>(child) && child.type === 'p') {
       close()
-      paragraphs.push({ children: child.props.children, style: child.props.style })
+      const { children: text, style, dir, lang } = child.props
+      paragraphs.push({ children: text, style, own: { dir, lang } })
     } else {
       run.push(child)
     }
   }
   close()
   // `.text > p`: no margins of their own; `p + p` --size-px-3 apart.
-  const words = paragraphs.map((paragraph, index) => (
-    <EmailText key={index} className={className} style={{ ...paint(light), ...pretty, margin: 0, marginTop: index === 0 ? 0 : px(sizePx[3]), ...paragraph.style }}>
-      {paragraph.children}
-    </EmailText>
-  ))
+  const words = paragraphs.map((paragraph, index) => {
+    const type = painted(paragraph.own ?? {})
+    return (
+      <EmailText
+        key={index}
+        {...paragraph.own}
+        className={type.className}
+        style={{ ...type.style, ...pretty, margin: 0, marginTop: index === 0 ? 0 : px(sizePx[3]), ...paragraph.style }}
+      >
+        {paragraph.children}
+      </EmailText>
+    )
+  })
 
   const rule = (read: Read): React.CSSProperties => ({ borderTopColor: read('--primary12') })
   const blockquote = (
@@ -298,7 +317,7 @@ export interface QuoteAttributionProps {
  */
 export function QuoteAttribution(props: QuoteAttributionProps) {
   const scope = emailScope(props)
-  const kind = quotes.get(scope)?.kind ?? 'block'
+  const kind = quotes.get(scope.chain)?.kind ?? 'block'
   const { light, dark, print } = resolve(scope)
   const ink = (read: Read): React.CSSProperties => ({ color: read('--primary12') })
   const items = flatten(props.children)
@@ -373,7 +392,7 @@ function line(props: { children?: React.ReactNode }, role: TypeRole, Element: 'd
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...roleStyle(role, read), color: read('--primary12') })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow(role), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow(role, light), print: paint(print) })
   return (
     <Element className={className} style={{ ...paint(light), display: 'block', margin: 0, fontStyle: 'normal' }}>
       {props.children}
@@ -412,7 +431,7 @@ export interface QuotePortraitProps {
 export function QuotePortrait(props: QuotePortraitProps) {
   const { src, alt, size = 'md', children } = props
   const scope = emailScope(props)
-  const quote = quotes.get(scope)
+  const quote = quotes.get(scope.chain)
   const avatar = componentNode(scope, { primary: props.primary ?? quote?.primary, secondary: props.secondary ?? quote?.secondary })
   return portrait(scope, avatar, { src, alt, size, children })
 }

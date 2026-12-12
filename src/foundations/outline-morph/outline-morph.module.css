@@ -44,9 +44,9 @@
 
   /*
    * The tail cap: a copy of a popup's tail, above the frame, on the tail's
-   * own subpixels (the engine's placement, custom properties). Its size and
-   * rotation are the adopter's; its clip and stroke color animate with the
-   * frame.
+   * own subpixels (the engine's physical placement, custom properties). Its
+   * size and rotation are the adopter's; its clip and stroke color animate
+   * with the frame.
    */
   .tail {
     display: none;

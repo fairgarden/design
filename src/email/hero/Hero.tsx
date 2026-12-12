@@ -5,7 +5,7 @@ import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Paragraph as EmailText } from '../../utils/email/paragraph'
 import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, controlPx, px, radiusPx, sizePx, spaceMargin } from '../../utils/email/tokens'
-import { typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
+import { typeLeading, typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { Image } from '../image/Image'
 import { Inline } from '../inline/Inline'
@@ -106,14 +106,13 @@ const faceMetrics: Record<string, { ascent: number; descent: number; cap: number
 }
 
 /** A role's size in px and its leading at one width: in print, its print size (pt in px) and print leading. */
-function metricsAt(role: TypeRole, width: Width): { size: number; leading: number } {
+function metricsAt(role: TypeRole, width: Width, read: Read): { size: number; leading: number } {
   if (width === 'print') {
-    const { fontSize, lineHeight } = typePrint(role)
+    const { fontSize, lineHeight } = typePrint(role, read)
     const size = parseFloat(String(fontSize))
     return { size: (size * 4) / 3, leading: parseFloat(String(lineHeight)) / size }
   }
-  const spec = typeRoles[role]
-  return { size: spec.size[width], leading: spec.leading }
+  return { size: typeRoles[role].size[width], leading: typeLeading(role, read) }
 }
 
 /**
@@ -122,9 +121,9 @@ function metricsAt(role: TypeRole, width: Width): { size: number; leading: numbe
  * browser lays the line out: ascent and descent rounded to the pixel, the
  * leading's top half floored.
  */
-function trim(role: TypeRole, width: Width): { top: number; bottom: number } {
+function trim(role: TypeRole, width: Width, read: Read): { top: number; bottom: number } {
   const metrics = faceMetrics[typeRoles[role].family]
-  const { size, leading: lineHeight } = metricsAt(role, width)
+  const { size, leading: lineHeight } = metricsAt(role, width, read)
   const ascent = Math.round(metrics.ascent * size)
   const descent = Math.round(metrics.descent * size)
   const leading = size * lineHeight - ascent - descent
@@ -216,7 +215,7 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
     light: { ...ink(light), textAlign: 'right' },
     dark: { ...ink(dark), textAlign: 'right' },
     print: { ...ink(print), textAlign: 'left' },
-    narrow: typeNarrow('caption'),
+    narrow: typeNarrow('caption', light),
   })
 
   return (
@@ -279,7 +278,7 @@ export function Hero(props: HeroProps) {
   /** A text part in its role and ink, `above` px of space above it at each width (headings balance, paragraphs wrap pretty). */
   const textPart = (role: TypeRole, ink: string, above: Gap, extra: React.CSSProperties = {}) => {
     const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(role, read), color: read(ink) })
-    const narrow = { ...typeNarrow(role), ...(above.narrow !== above.wide ? { marginTop: px(above.narrow) } : null) }
+    const narrow = { ...typeNarrow(role, light), ...(above.narrow !== above.wide ? { marginTop: px(above.narrow) } : null) }
     return {
       className: scope.styles.add({
         light: paint(light),
@@ -321,15 +320,15 @@ export function Hero(props: HeroProps) {
   }
 
   // The title: --size-px-5 below the wayfinding box, to its cap height; about 20ch, balanced.
-  const titleAbove = wayfindingNode != null ? gap((width) => sizePx[5] - trim('display', width).top) : none
+  const titleAbove = wayfindingNode != null ? gap((width) => sizePx[5] - trim('display', width, light).top) : none
   const titlePart = textPart('display', '--role-heading', titleAbove, { maxWidth: '20ch', textWrap: 'balance' } as React.CSSProperties)
 
   // The lede: --size-px-7 from the title's baseline to its cap height (--size-px-7-5 from 1024 px).
-  const ledeAbove = gap((width) => sizePx[7] - trim('display', width).bottom - trim('lead', width).top)
+  const ledeAbove = gap((width) => sizePx[7] - trim('display', width, light).bottom - trim('lead', width, light).top)
   const ledePart = lede != null ? textPart('lead', '--primary12', ledeAbove, { maxWidth: '66ch', textWrap: 'pretty' } as React.CSSProperties) : null
 
   // The last text's baseline, which the actions and the photo are measured from.
-  const lastTrim = (width: Width) => trim(lede != null ? 'lead' : 'display', width).bottom
+  const lastTrim = (width: Width) => trim(lede != null ? 'lead' : 'display', width, light).bottom
 
   let actionsNode: React.ReactNode = null
   if (actions != null && actions !== false) {

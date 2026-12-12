@@ -13,7 +13,8 @@ import styles from './parity.module.css'
  * web component and its email twin in the same scope, and serves them
  * twice: every web side on its page (`page.tsx`, `/parity/<component>`),
  * every email side in one email (`email/route.tsx`,
- * `/parity/<component>/email`, the HTML React Email renders). Each case
+ * `/parity/<component>/email`, the HTML React Email renders), and again
+ * for color print (`email/color`) and right to left (`email/rtl`). Each case
  * sits in a block marked `data-case`; its `test.ts` compares the two
  * (expectParity.ts). None of it is linked from the docs.
  */
@@ -60,10 +61,15 @@ export function ParityPage({ cases }: { cases: ParityCases }) {
   )
 }
 
-/** A component's parity email: every case's email side, each in a band of its ground with the column inside, rendered for `print`. */
-export function parityEmail(cases: ParityCases, print: 'mono' | 'color' = 'mono') {
+/**
+ * A component's parity email: every case's email side, each in a band of its
+ * ground with the column inside, rendered for `print` and in `dir`. The
+ * right-to-left one keeps the English words, so it is the mirror image of
+ * the other (../rtl/test.ts).
+ */
+export function parityEmail(cases: ParityCases, print: 'mono' | 'color' = 'mono', dir: 'ltr' | 'rtl' = 'ltr') {
   return emailResponse(
-    <Email preview="Parity" print={print} lang="en">
+    <Email preview="Parity" print={print} lang="en" dir={dir}>
       {Object.entries(cases).map(([id, parity]) => (
         <div key={id} data-case={id}>
           <EmailGround preset={parity.ground ?? 'paper'}>

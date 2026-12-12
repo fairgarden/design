@@ -326,6 +326,60 @@
     }
   }
 
+  /*
+   * The writing direction, for what CSS has no logical form of [A8]: a
+   * drawing to flip (`scale: var(--fgd-mirror)`), and a physical keyword
+   * (`object-position`). Set by the nearest `dir`, so a left-to-right part
+   * of a right-to-left page reads its own. Never `:dir()`: build tools write
+   * it out as a list of languages for browsers without it, which then
+   * mirrors by the page's `lang` instead of its direction.
+   */
+  :root,
+  [dir='ltr'] {
+    --fgd-mirror: none;
+    --fgd-inline-start: left;
+    --fgd-inline-end: right;
+  }
+
+  [dir='rtl'] {
+    --fgd-mirror: -1 1;
+    --fgd-inline-start: right;
+    --fgd-inline-end: left;
+  }
+
+  /*
+   * The leading of headings (§1.5.6), solid for Latin capitals. Arabic
+   * letters reach further above and below the line, so there two lines would
+   * cross, and the headings open. Set by the nearest `lang`. Hebrew needs no
+   * more room than Latin does, so this follows the language, not `dir`.
+   */
+  :root,
+  [lang] {
+    --fgd-leading-heading-xl: var(--fgd-leading-display); /* type-display-xl */
+    --fgd-leading-heading: var(--font-lineheight-0); /* type-display to type-kicker */
+    --fgd-leading-lockup: var(--font-lineheight-00); /* the Display Lockup */
+  }
+
+  /*
+   * Every language written in the Arabic script by default, then those that
+   * are in some countries, or where the tag says so, less the ones that are
+   * not. A range like `*-Arab` would say it whole, but Chromium reads none.
+   * An email works it out from its `lang` (`scriptOf`, utils/direction.ts);
+   * test/direction.test.js compares the two.
+   */
+  :is(:root, [lang]):where(
+      :lang(
+          aeb, ar, arq, ars, ary, arz, bal, bej, bgn, bqi, brh, chg, ckb, fa, gbz, glk, khw, ks, lah, lrc, mde, mzn, ota,
+          pnb, prs, ps, sd, sdh, shu, swb, trw, ug, ur, az-Arab, az-IQ, az-IR, ha-Arab, ha-CM, ha-SD, kk-Arab, kk-AF,
+          kk-CN, kk-IR, kk-MN, ku-Arab, ku-IQ, ku-IR, ku-LB, ky-Arab, ky-CN, ms-Arab, ms-CC, pa-Arab, pa-PK, tg-Arab,
+          tg-PK, uz-Arab, uz-AF
+        ):not(:lang(ks-Deva, sd-Deva, sd-IN, ug-Cyrl, ug-KZ, ug-MN))
+    ) {
+    --fgd-leading-heading-xl: var(--font-lineheight-2);
+    --fgd-leading-heading: var(--font-lineheight-2);
+    --fgd-leading-lockup: var(--font-lineheight-2);
+  }
+
   /* Density sets (§1.5.16), set per module, never by breakpoint (§5.8). */
   [data-density='spacious'] {
     --fgd-space-section: var(--size-px-10);

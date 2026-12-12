@@ -43,5 +43,5 @@
   font-size: var(--fgd-font-size-h2);
   font-weight: var(--font-weight-7);
   font-variant-numeric: var(--fgd-numerals-data);
-  line-height: var(--fgd-leading-display);
+  line-height: var(--fgd-leading-heading-xl);
 }

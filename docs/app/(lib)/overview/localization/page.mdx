@@ -47,7 +47,45 @@ Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'
 
 ## Direction
 
-`ClientProvider` sets the direction from the locale, and every layout mirrors under `dir="rtl"`. Code stays left to right.
+A page in Arabic, Hebrew, Persian or Urdu runs right to left, and every component mirrors with it. Say so twice: `dir` on `<html>`, which the styles follow, and the locale of `ClientProvider`, which gives the keyboard, the popups and the charts the same direction. `getDirection` reads it from the locale, on the server too.
+
+```tsx filename=layout.tsx
+import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'
+import { getDirection } from '@fairgarden/design/utils/direction'
+
+export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {
+  const { locale } = await params
+  return (
+    <html lang={locale} dir={getDirection(locale)}>
+      <body>
+        <ClientProvider locale={locale}>{children}</ClientProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+What mirrors, and what doesn't:
+
+- Layout, alignment, chevrons, arrows and trails mirror. So do a `Meter`, a `Slider` and a `Chart`, whose categories then run from the right, time included. `plotDirection="ltr"` keeps one `Chart`'s plot left to right, in a figure that still reads right to left.
+- Code, file names, a `Map`'s geography, check marks and logos don't.
+- An address, a URL or a phone number keeps its own order in an `Input`, in a `tel:` `Link` and in a `Footer`'s contacts. In a sentence of your own, put it in `<bdi dir="ltr">`.
+
+In your own styles, write `margin-inline-start`, not `margin-left`. To flip a drawing that points along the text, give it `scale: var(--fgd-mirror)`. Leave out `:dir()`: build tools turn it into a list of languages, which then decides in place of `dir`.
+
+An [Email](../../email/email/page.mdx) takes its direction from its `lang`, and mirrors by itself. In one, a phone number in a sentence goes in `<span dir="ltr">`: Gmail and Outlook drop `<bdi>`.
+
+## Letters
+
+The four webfonts are Latin, so another script shows in the reader's own system faces. To choose one, load it and name it in the family tokens, after the Latin face:
+
+```css
+:root {
+  --fgd-font-ui: 'Figtree Variable', 'Vazirmatn Variable', sans-serif;
+}
+```
+
+Headings in the Arabic script have more room between their lines, by the nearest `lang`, and nothing in Arabic or Hebrew is slanted. A heading you style yourself reads that leading too: `line-height: var(--fgd-leading-heading)`.
 
 ## Words from a provider
 

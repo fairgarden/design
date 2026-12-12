@@ -3,17 +3,18 @@ import type * as React from 'react'
 /*
  * Arrow-key movement between accordion triggers. Base UI 1.8 dropped its
  * roving focus (Accordion.Root `loopFocus` is now a no-op), so the Root's
- * keydown restores it: ArrowDown / ArrowUp (ArrowRight / ArrowLeft when
- * horizontal) move to the next / previous enabled trigger, wrapping; Home and
- * End go to the first and last. Triggers inside a nested accordion's panel
- * are left to that accordion.
+ * keydown restores it: ArrowDown / ArrowUp (when horizontal, ArrowRight /
+ * ArrowLeft, the other way round in right-to-left layouts) move to the next /
+ * previous enabled trigger, wrapping; Home and End go to the first and last.
+ * Triggers inside a nested accordion's panel are left to that accordion.
  */
 export function moveAccordionFocus(
   event: React.KeyboardEvent<HTMLElement>,
   orientation: 'vertical' | 'horizontal' = 'vertical',
 ) {
-  const next = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown'
-  const previous = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp'
+  const rtl = orientation === 'horizontal' && getComputedStyle(event.currentTarget).direction === 'rtl'
+  const next = orientation === 'vertical' ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight'
+  const previous = orientation === 'vertical' ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft'
   if (![next, previous, 'Home', 'End'].includes(event.key)) return
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
 

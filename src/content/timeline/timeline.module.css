@@ -327,6 +327,7 @@
     display: block;
     inline-size: var(--fgd-size-icon-block);
     block-size: var(--fgd-size-icon-block);
+    scale: var(--fgd-mirror); /* it points along the text */
     overflow: visible;
     fill: none;
     stroke: var(--role-accent);

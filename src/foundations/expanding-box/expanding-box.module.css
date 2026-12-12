@@ -6,7 +6,7 @@
  * holds the rows), row, head / content / foot (the rows), corner and edge
  * (the head and foot cells), inner (the content wrapper), face, left and
  * right (the face and the side edges), main, extra, extraFallback, end
- * (exported: the piece that rides the right edge), landing (the trigger box
+ * (exported: the piece that rides the end edge), landing (the trigger box
  * landing from a close).
  *
  * Geometry: head and foot are rows of --xb-cell cells (corner, edge,
@@ -256,13 +256,13 @@
     min-block-size: 0;
   }
 
-  /* Rides the left edge. */
+  /* Rides the start edge. */
   .main {
     view-transition-name: var(--xb-main);
     --xb-class: fgd-xb fgd-xb-main;
   }
 
-  /* Rides the right edge: one element inside main. */
+  /* Rides the end edge: one element inside main. */
   .main .end {
     view-transition-name: var(--xb-end);
     --xb-class: fgd-xb fgd-xb-end;

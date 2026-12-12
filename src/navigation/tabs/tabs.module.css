@@ -121,8 +121,9 @@
     font-weight: var(--font-weight-7);
   }
 
-  /* The current bar: --border-size-2-25 in --primary12, placed from Base UI's active-tab variables. */
   /*
+   * The current bar: --border-size-2-25 in --primary12, placed from Base
+   * UI's active-tab variables, which are physical in either direction.
    * The bar never reaches past the list: before hydration, Base UI's
    * indicator script can measure the current tab wider than it is, and a
    * bar past the list would widen the row's scroll area, showing a native

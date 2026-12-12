@@ -26,7 +26,7 @@ export function List(props: ListProps) {
   const items = expandItems(children, scope)
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(type, read), color: read('--primary12') })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type, light), print: paint(print) })
   const Element = kind === 'number' ? 'ol' : 'ul'
   if (items.length === 0) return null
 

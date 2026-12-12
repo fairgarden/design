@@ -38,8 +38,8 @@ interface ProfileState {
   secondary?: RadixScale
 }
 
-/** The profile each part sits in, by the scope the Profile hands its parts. */
-const profiles = new WeakMap<EmailScope, ProfileState>()
+/** The profile each part sits in, by the chain of the scope the Profile hands its parts. */
+const profiles = new WeakMap<EmailScope['chain'], ProfileState>()
 
 /** Fragments flattened and empty children dropped, as a flex box sees its items. */
 function flatten(children: React.ReactNode): React.ReactNode[] {
@@ -68,7 +68,7 @@ function textPart(scope: EmailScope, role: TypeRole, extra: React.CSSProperties 
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(role, read), ...extra, color: read('--primary12') })
   return {
-    className: scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print), narrow: typeNarrow(role) }),
+    className: scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print), narrow: typeNarrow(role, light) }),
     style: paint(light),
   }
 }
@@ -139,7 +139,7 @@ export function Profile(props: ProfileProps) {
   const { kind, primary, secondary, children } = props
   const scope = emailScope(props)
   const inner: EmailScope = { ...scope, chain: [...scope.chain, componentNode(scope, { primary, secondary })] }
-  profiles.set(inner, { kind, primary, secondary })
+  profiles.set(inner.chain, { kind, primary, secondary })
   const { light, dark, print } = resolve(inner)
   const ink = (read: Read): React.CSSProperties => ({ color: read('--primary12') })
   // A profile is kept whole in print; a team's members are, each.
@@ -245,7 +245,7 @@ export interface ProfilePortraitProps {
 export function ProfilePortrait(props: ProfilePortraitProps) {
   const { src, alt, children } = props
   const scope = emailScope(props)
-  const profile = profiles.get(scope)
+  const profile = profiles.get(scope.chain)
   const size = props.size ?? kindSizes[profile?.kind ?? 'author']
   const avatar = componentNode(scope, { primary: props.primary ?? profile?.primary, secondary: props.secondary ?? profile?.secondary })
   return portrait(scope, avatar, { src, alt, size, children })
@@ -291,7 +291,7 @@ export interface ProfileNameProps {
 export function ProfileName(props: ProfileNameProps) {
   const { as, render, children } = props
   const scope = emailScope(props)
-  const byline = profiles.get(scope)?.kind === 'byline'
+  const byline = profiles.get(scope.chain)?.kind === 'byline'
   const part = byline ? textPart(scope, 'bodyUi', { fontWeight: 600 }) : textPart(scope, 'itemhead')
   const tag = as ?? (typeof render?.type === 'string' ? (render.type as NameElement) : byline ? 'span' : 'h3')
   // A flex item on the web, so a block of its own here, its line its own.
@@ -381,14 +381,17 @@ export interface ProfileLinksProps {
  * email Link does (a `mailto:` or `tel:` link's text is its address).
  */
 export function ProfileLinks(props: ProfileLinksProps) {
-  const items = flatten(props.children).map((child) =>
-    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === 'li' ? child.props.children : child
-  )
+  const items = flatten(props.children).map((child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode; dir?: string; lang?: string }>(child) || child.type !== 'li') return { link: child }
+    const { children, dir, lang } = child.props
+    return { link: children, own: { dir, lang } }
+  })
   return (
     <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-      {items.map((child, index) => (
+      {items.map(({ link, own }, index) => (
         <li
           key={index}
+          {...own}
           style={{
             display: 'inline-block',
             margin: 0,
@@ -398,7 +401,7 @@ export function ProfileLinks(props: ProfileLinksProps) {
             verticalAlign: 'top',
           }}
         >
-          {child}
+          {link}
         </li>
       ))}
     </ul>
@@ -416,7 +419,7 @@ export interface ProfileDateProps {
 export function ProfileDate(props: ProfileDateProps) {
   const { dateTime, children } = props
   const scope = emailScope(props)
-  const byline = profiles.get(scope)?.kind === 'byline'
+  const byline = profiles.get(scope.chain)?.kind === 'byline'
   const part = textPart(scope, 'caption')
   // The separator is the web's `::before`, which an email client may not draw: text of its own, before the time.
   return (

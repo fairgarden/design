@@ -154,8 +154,8 @@
 
   /*
    * The off-screen host the print snapshot renders into (a second MapLibre
-   * instance, appended to the body while it draws): fixed at the viewport
-   * origin, hidden and never hit-tested, at the snapshot's size, which the
+   * instance, appended to the body while it draws): fixed at the viewport's
+   * physical origin, hidden and never hit-tested, at the snapshot's size, which the
    * component writes as --map-snapshot-width and --map-snapshot-height.
    */
   .snapshotHost {
@@ -179,6 +179,7 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
+    direction: ltr; /* map coordinates don't mirror, so neither do the drawing's text anchors */
   }
 
   /* Strokes keep their screen weight at every zoom step [I7]. */
@@ -196,7 +197,8 @@
    * marker-index: a --size-px-5 circle, --primary1 face (named directly, a
    * face is not a knockout [D144]), --border-size-1-5 --primary12 edge, a
    * zero-padded numeral in `type-label` at --font-weight-6. Screen size at
-   * every zoom; the face layer carries the shape.
+   * every zoom; the face layer carries the shape. A place on the map is
+   * physical: east stays right.
    */
   .marker {
     position: absolute;
@@ -243,7 +245,7 @@
     position: relative;
   }
 
-  /* Labels: live text on a nested opaque plate with a --border-size-1 edge (§8.10). */
+  /* Labels: live text on a nested opaque plate with a --border-size-1 edge (§8.10), at a physical place, as the markers. */
   .label {
     position: absolute;
     top: var(--map-y);

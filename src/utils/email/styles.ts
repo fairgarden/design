@@ -27,6 +27,7 @@
  */
 import type * as React from 'react'
 
+import { mirrorStyle } from './mirror'
 import type { PrintMode } from './scope'
 import { NARROW_MEDIA } from './tokens'
 
@@ -200,15 +201,10 @@ function compact(rules: readonly Rule[]): Rule[] {
 
 /** The rules of the elements in one email, by sheet, each class written once. */
 export class StyleRegistry {
-  private readonly sheets: Record<keyof StyleSheets, Map<string, Rule[]>> = {
-    base: new Map(),
-    dark: new Map(),
-    outlook: new Map(),
-    print: new Map(),
-  }
+  private readonly sheets: Record<keyof StyleSheets, Map<string, Rule[]>>
 
   /** The properties each class's rules set, in any sheet (`ruled`). */
-  private readonly properties = new Map<string, Set<string>>()
+  private readonly properties: Map<string, Set<string>>
 
   private record(name: string, ...styles: (Style | undefined)[]) {
     const set = this.properties.get(name) ?? new Set<string>()
@@ -224,8 +220,30 @@ export class StyleRegistry {
     return set
   }
 
-  /** `print`: the print mode whose rules the email carries. */
-  constructor(private readonly print: PrintMode = 'mono') {}
+  /**
+   * `print`: the print mode whose rules the email carries; `rtl`: whether it
+   * mirrors every style it is given (mirror.ts); `email`: the registry whose
+   * sheets it writes to (`turned`).
+   */
+  constructor(
+    private readonly print: PrintMode = 'mono',
+    private readonly rtl = false,
+    email?: StyleRegistry
+  ) {
+    this.sheets = email?.sheets ?? { base: new Map(), dark: new Map(), outlook: new Map(), print: new Map() }
+    this.properties = email?.properties ?? new Map()
+  }
+
+  /** The registry for a part of the email that runs the other way: the same sheets, its own side for each style. */
+  turned(rtl: boolean): StyleRegistry {
+    return rtl === this.rtl ? this : new StyleRegistry(this.print, rtl, this)
+  }
+
+  /** Every style of a part, in the direction of the text it is in. */
+  private directed<Styles extends object>(styles: Styles): Styles {
+    if (!this.rtl) return styles
+    return Object.fromEntries(Object.entries(styles).map(([condition, style]) => [condition, mirrorStyle(style as Style | undefined)])) as Styles
+  }
 
   /** The mono print values: those that differ from `light`, and every property `dark` sets; no fill prints. */
   private printed(part: PartStyle, dark: Style | undefined): Style | undefined {
@@ -259,7 +277,8 @@ export class StyleRegistry {
   }
 
   /** Adds an element's rules; returns its class name, or none when the inline style says everything. */
-  add(part: PartStyle): string | undefined {
+  add(given: PartStyle): string | undefined {
+    const part = this.directed(given)
     const dark = changed(part.light, part.dark)
     const darkHover = part.hover ? changed(part.hover, part.darkHover) : undefined
     const hover = declarations(part.hover)
@@ -295,7 +314,8 @@ export class StyleRegistry {
    * loads it from the head); returns its class name. Written once for every
    * element that shares them, in place of each element's inline copy.
    */
-  addHeadOnly(style: Style): string {
+  addHeadOnly(given: Style): string {
+    const { style } = this.directed({ style: given })
     const rule = declarations(style)
     const name = `fg${hash(['head', rule].join('|'))}`
     this.sheets.base.set(name, [{ media: null, css: `.${name}{${rule}}` }])
@@ -308,7 +328,8 @@ export class StyleRegistry {
    * label inside a link: text decoration doesn't reach an inline-block
    * inside the link, so it goes on the label itself); returns its class name.
    */
-  addHoverWithin(parent: string, hover: Style, darkHover?: Style): string {
+  addHoverWithin(parent: string, given: Style, givenDark?: Style): string {
+    const { hover, darkHover } = this.directed({ hover: given, darkHover: givenDark })
     const rule = declarations(hover)
     const darkRule = declarations(changed(hover, darkHover))
     const name = `fg${hash(['within', parent, rule, darkRule].join('|'))}`
@@ -321,7 +342,8 @@ export class StyleRegistry {
   /**
    * Adds a rule written out (as for an element's descendants) under `media`,
    * keyed by `key`. It mustn't set a property that inherits (a color, the
-   * type): `ruled` doesn't see it, so trim.ts wouldn't know it changes.
+   * type): `ruled` doesn't see it, so trim.ts wouldn't know it changes. Nor
+   * may it name a side: it is written as given in right-to-left text too.
    */
   addRaw(sheet: keyof StyleSheets, key: string, css: string, media: Media | null = null) {
     this.sheets[sheet].set(key, [{ media, css }])

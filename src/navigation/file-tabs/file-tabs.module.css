@@ -428,7 +428,8 @@
     position: absolute;
     z-index: -1;
     display: none;
-    inset: 0 0 0 calc(-1 * var(--border-size-1));
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--border-size-1)) 0;
     border: var(--border-size-1) solid var(--primary12);
     border-start-end-radius: var(--radius-2-25);
     border-end-end-radius: var(--radius-2-25);

@@ -7,6 +7,7 @@ import { getDirection, localeTag } from '../../utils/direction'
 import { expandEmail } from '../../utils/email/expand'
 import { DEFAULT_FONT_ORIGIN, fontFaceCss, fontSubsets } from '../../utils/email/fonts'
 import { groundEmailScope, resolve, rootEmailScope, type Appearance, type PrintMode, type Read } from '../../utils/email/scope'
+import { mirrorTree } from '../../utils/email/mirror'
 import { chunk } from '../../utils/email/styles'
 import { trimStyles } from '../../utils/email/trim'
 import { EMAIL_WIDTH } from '../../utils/email/tokens'
@@ -26,7 +27,15 @@ export interface EmailProps {
   title?: string
   /** The language of the email, a BCP 47 locale such as `fr` or `en-US`. Its numbers are written in it too. */
   lang: string
-  /** The direction of the email. Default: the direction `lang` is written in. */
+  /**
+   * The direction of the email. Default: the direction `lang` is written in.
+   * A right-to-left email mirrors: every component's layout, and the left
+   * and right of a `style` of your own, so write `left` for the start. An
+   * element with a `dir` of its own decides for all it holds: `dir="ltr"`
+   * keeps a passage as written in a right-to-left email, and `dir="rtl"`
+   * mirrors one in a left-to-right email. A passage in another language says
+   * its `lang` too, which its type and numbers follow.
+   */
   dir?: 'ltr' | 'rtl'
   /**
    * The page ground (§1.4.2) [D176]: `paper` (default), `white`, or one
@@ -157,7 +166,7 @@ export function Email(props: EmailProps) {
     children,
   } = props
 
-  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print, lang: localeTag(lang) })
+  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print, lang: localeTag(lang), dir })
   const { scope } = groundEmailScope(root, { preset: ground, kind: 'band', primary, secondary, action })
   // Expanding the children registers their rules, so the head is written after.
   const body = expandEmail(children, scope)
@@ -175,10 +184,13 @@ export function Email(props: EmailProps) {
     that drop the body's own background, and carries the root's ink and type (React Email's Body would put them on
     a cell no dark rule reaches). The inline values its elements inherit anyway are dropped (utils/email/trim.ts),
     which may add head rules, so the sheets are written after.
+    It says the direction again: Gmail and Outlook.com drop the html element, and an email shown in a mailbox of
+    the other direction would take that one's. Right to left it says so in its style too, which Orange (it drops a
+    table's `dir`), GMX and WEB.DE (any `dir`) read.
   */
   const content = trimStyles(
-    <Section className={ground_} style={{ width: '100%', ...paint(light), ...rootType }}>
-      {body}
+    <Section className={ground_} dir={dir} style={{ width: '100%', ...(dir === 'rtl' ? { direction: dir } : null), ...paint(light), ...rootType }}>
+      {mirrorTree(body, dir)}
     </Section>,
     scope.styles,
     rootType.fontFamily

@@ -28,12 +28,12 @@ import { CardTitleLink, type CardTitleLinkProps } from '../card'
 /** The four listing builds (§12.11). */
 export type IndexRowsKind = 'ranked' | 'related' | 'event' | 'article'
 
-/** The kind of the IndexRows each part sits in, by the scope IndexRows hands its parts. */
-const modules = new WeakMap<EmailScope, IndexRowsKind>()
+/** The kind of the IndexRows each part sits in, by the chain of the scope IndexRows hands its parts. */
+const modules = new WeakMap<EmailScope['chain'], IndexRowsKind>()
 
 /** The kind a part sits in; `article` outside an IndexRows, as on the web. */
 function kindOf(props: object): IndexRowsKind {
-  return modules.get(emailScope(props)) ?? 'article'
+  return modules.get(emailScope(props).chain) ?? 'article'
 }
 
 const textGap = sizePx[1]
@@ -127,7 +127,7 @@ export function IndexRows(props: IndexRowsProps) {
   const scope = emailScope(props)
   // The module: its scope attributes and scales; its parts resolve below them.
   const module: EmailScope = { ...scope, chain: [...scope.chain, componentNode(scope, { primary, secondary })] }
-  modules.set(module, kind)
+  modules.set(module.chain, kind)
   const readers = resolve(module)
   const ink = part(scope, readers, (read) => ({ color: read('--primary12') }))
   return (
@@ -245,7 +245,7 @@ export function IndexRow(props: IndexRowProps) {
       scope,
       readers,
       (read) => ({ ...typeStyle('data', read), color: read('--primary12') }),
-      typeNarrow('data'),
+      typeNarrow('data', readers.light),
       { paddingBottom: px(space) }
     )
     return (
@@ -267,7 +267,7 @@ export function IndexRow(props: IndexRowProps) {
             scope,
             readers,
             (read) => ({ ...typeStyle('bodyUi', read, true), color: read('--role-muted'), fontVariantNumeric: 'lining-nums tabular-nums' }),
-            typeNarrow('bodyUi')
+            typeNarrow('bodyUi', readers.light)
           )
           return (
             <Column
@@ -335,7 +335,8 @@ export function IndexRowTitle(props: IndexRowTitleProps) {
   const kind = kindOf(props)
   const ui = kind === 'ranked' || kind === 'related'
   const role: TypeRole = ui ? 'bodyUi' : 'itemhead'
-  const title = part(scope, resolve(scope), (read) => ({ ...typeStyle(role, read), ...(ui ? { fontWeight: 600 } : null), color: read('--primary12') }), typeNarrow(role))
+  const readers = resolve(scope)
+  const title = part(scope, readers, (read) => ({ ...typeStyle(role, read), ...(ui ? { fontWeight: 600 } : null), color: read('--primary12') }), typeNarrow(role, readers.light))
   const tag = as ?? (typeof render?.type === 'string' ? render.type : 'h3')
   const style = { ...title.style, margin: 0 }
   if (tag === 'p') {
@@ -375,7 +376,8 @@ export interface IndexRowCountProps {
 /** The ranked label's count, "(29)": `type-body-ui` in `--role-muted` (one weight lighter in dark scopes), `--size-px-1` after the title. */
 export function IndexRowCount(props: IndexRowCountProps) {
   const scope = emailScope(props)
-  const count = part(scope, resolve(scope), (read) => ({ ...typeStyle('bodyUi', read, true), color: read('--role-muted') }), typeNarrow('bodyUi'))
+  const readers = resolve(scope)
+  const count = part(scope, readers, (read) => ({ ...typeStyle('bodyUi', read, true), color: read('--role-muted') }), typeNarrow('bodyUi', readers.light))
   return (
     <span className={count.className} style={{ ...count.style, marginLeft: px(sizePx[1]) }}>
       {props.children}
@@ -396,7 +398,8 @@ export interface IndexRowMetaProps {
 export function IndexRowMeta(props: IndexRowMetaProps) {
   const scope = emailScope(props)
   const role: TypeRole = kindOf(props) === 'article' ? 'label' : 'caption'
-  const meta = part(scope, resolve(scope), (read) => ({ ...typeStyle(role, read, true), color: read('--role-muted') }), typeNarrow(role))
+  const readers = resolve(scope)
+  const meta = part(scope, readers, (read) => ({ ...typeStyle(role, read, true), color: read('--role-muted') }), typeNarrow(role, readers.light))
   return (
     <Text className={meta.className} style={{ ...meta.style, ...pretty, margin: 0 }}>
       {props.children}
@@ -412,7 +415,8 @@ export interface IndexRowDekProps {
 /** An optional one- or two-line dek under an article title: `type-body-ui` in `--primary12`, `--size-px-1` further down. */
 export function IndexRowDek(props: IndexRowDekProps) {
   const scope = emailScope(props)
-  const dek = part(scope, resolve(scope), (read) => ({ ...typeStyle('bodyUi', read), color: read('--primary12') }), typeNarrow('bodyUi'))
+  const readers = resolve(scope)
+  const dek = part(scope, readers, (read) => ({ ...typeStyle('bodyUi', read), color: read('--primary12') }), typeNarrow('bodyUi', readers.light))
   return (
     <Text className={dek.className} style={{ ...dek.style, ...pretty, marginTop: px(textGap), marginRight: 0, marginBottom: 0, marginLeft: 0 }}>
       {props.children}

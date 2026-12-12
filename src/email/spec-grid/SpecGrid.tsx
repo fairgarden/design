@@ -5,7 +5,15 @@ import type { IconName } from '../../icons/paths'
 import { emailScope, expandEmail } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
 import { Paragraph as Text } from '../../utils/email/paragraph'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import {
+  collectingScope,
+  componentNode,
+  ownAttributes,
+  resolve,
+  writtenElsewhere,
+  type EmailScope,
+  type Read,
+} from '../../utils/email/scope'
 import { borderPx, px, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -61,18 +69,21 @@ const rowGap = sizePx['2-5']
 const columnGap = spaceMargin.wide
 const iconGap = sizePx[1]
 
-/** The scopes SpecGrid reads its items in: there an item hands its props up instead of rendering. */
-const collecting = new WeakSet<EmailScope>()
+/** The chains of the scopes SpecGrid reads its items in: there an item hands its props up instead of rendering. */
+const collecting = new WeakSet<EmailScope['chain']>()
+
+/** An item as its SpecGrid reads it, with the scope it was written in. */
+type ReadItem = SpecGridItemProps & { written: EmailScope }
 
 /** A SpecGridItem read by its SpecGrid. Never rendered: an item outside a SpecGrid renders as a grid of one. */
-function SpecGridPart(_props: { item: SpecGridItemProps }): React.ReactNode {
+function SpecGridPart(_props: { item: ReadItem }): React.ReactNode {
   throw new Error('@fairgarden/design email: a SpecGridItem renders only inside an <Email>.')
 }
 markAsElement(SpecGridPart)
 
-function readItems(node: React.ReactNode, items: SpecGridItemProps[] = []): SpecGridItemProps[] {
+function readItems(node: React.ReactNode, items: ReadItem[] = []): ReadItem[] {
   React.Children.forEach(node, (child) => {
-    if (!React.isValidElement<{ children?: React.ReactNode; item?: SpecGridItemProps }>(child)) return
+    if (!React.isValidElement<{ children?: React.ReactNode; item?: ReadItem }>(child)) return
     if (child.type === SpecGridPart) items.push(child.props.item!)
     else readItems(child.props.children, items)
   })
@@ -120,15 +131,16 @@ function part(scope: EmailScope, readers: Readers, paint: (read: Read) => React.
 export function SpecGrid(props: SpecGridProps) {
   const { primary, secondary, label, columns = 2, id, children } = props
   const scope = emailScope(props)
-  const reading: EmailScope = { ...scope }
-  collecting.add(reading)
+  const reading = collectingScope(scope)
+  collecting.add(reading.chain)
   const items = readItems(expandEmail(children, reading))
-  const readers = resolve(scope, componentNode(scope, { primary, secondary }))
+  const readersIn = (at: EmailScope) => resolve(at, componentNode(at, { primary, secondary }))
+  const readers = readersIn(scope)
   if (items.length === 0) return null
 
-  const rows: (SpecGridItemProps | null)[][] = []
+  const rows: (ReadItem | null)[][] = []
   for (let index = 0; index < items.length; index += columns) {
-    const slice: (SpecGridItemProps | null)[] = items.slice(index, index + columns)
+    const slice: (ReadItem | null)[] = items.slice(index, index + columns)
     while (slice.length < columns) slice.push(null)
     rows.push(slice)
   }
@@ -155,7 +167,14 @@ export function SpecGrid(props: SpecGridProps) {
                   ]
                 : []),
               item ? (
-                <Cell key={index} item={item} scope={scope} readers={readers} narrow={index > 0 ? stacked.next : stacked.first} />
+                <Cell
+                  key={index}
+                  item={item}
+                  {...(writtenElsewhere(item.written, scope)
+                    ? { scope: item.written, readers: readersIn(item.written), own: ownAttributes(item.written, scope) }
+                    : { scope, readers })}
+                  narrow={index > 0 ? stacked.next : stacked.first}
+                />
               ) : (
                 <Column key={index} className={hidden} style={{ padding: 0 }} />
               ),
@@ -179,8 +198,15 @@ export function SpecGrid(props: SpecGridProps) {
  * tall as a value line (spec-grid.module.css `.label`), so label → value is
  * the value pitch; then the value, flush with the column edge.
  */
-function Cell(props: { item: SpecGridItemProps; scope: EmailScope; readers: Readers; narrow: React.CSSProperties }) {
-  const { item, scope, readers, narrow } = props
+function Cell(props: {
+  item: SpecGridItemProps
+  scope: EmailScope
+  readers: Readers
+  narrow: React.CSSProperties
+  /** The item's `dir` and `lang` where they aren't the grid's. */
+  own?: { dir?: string; lang?: string }
+}) {
+  const { item, scope, readers, narrow, own } = props
   const { label: labelText, icon, estimated = false, children } = item
 
   const rule = part(scope, readers, (read) => ({ borderTopColor: read(estimated ? '--role-rule' : '--role-hairline') }), narrow)
@@ -196,7 +222,7 @@ function Cell(props: { item: SpecGridItemProps; scope: EmailScope; readers: Read
     scope,
     readers,
     (read) => ({ ...typeStyle('label', read, true), lineHeight: valueLine(read), color: read('--role-muted') }),
-    { ...typeNarrow('label'), lineHeight: px(bodyUi.narrow * 1.5) }
+    { ...typeNarrow('label', readers.light), lineHeight: px(bodyUi.narrow * 1.5) }
   )
   const value = part(
     scope,
@@ -210,7 +236,7 @@ function Cell(props: { item: SpecGridItemProps; scope: EmailScope; readers: Read
         textWrap: 'pretty',
         overflowWrap: 'break-word',
       }) as React.CSSProperties,
-    typeNarrow('bodyUi')
+    typeNarrow('bodyUi', readers.light)
   )
   // The icon, centred in the label's line as the flex row centres it.
   const iconOffset = (line: string | number | undefined) => `calc((${line} - ${px(glyphPx.inline)}) / 2)`
@@ -235,6 +261,7 @@ function Cell(props: { item: SpecGridItemProps; scope: EmailScope; readers: Read
 
   return (
     <Column
+      {...own}
       className={rule.className}
       valign="top"
       style={{
@@ -266,7 +293,8 @@ function Cell(props: { item: SpecGridItemProps; scope: EmailScope; readers: Read
  * one.
  */
 export function SpecGridItem(props: SpecGridItemProps) {
-  if (collecting.has(emailScope(props))) return <SpecGridPart item={props} />
+  const scope = emailScope(props)
+  if (collecting.has(scope.chain)) return <SpecGridPart item={{ ...props, written: scope }} />
   return (
     <SpecGrid>
       <SpecGridItem {...props} />

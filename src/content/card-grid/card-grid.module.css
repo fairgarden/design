@@ -108,7 +108,7 @@
     }
   }
 
-  /* Block edge: --size-px-2 more on the heavy right and bottom sides, so the
+  /* Block edge: --size-px-2 more on the heavy end and bottom sides, so the
      --border-size-3-5 edge never touches a neighbor. */
   .block .item {
     padding-inline-end: var(--size-px-2);

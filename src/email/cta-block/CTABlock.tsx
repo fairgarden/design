@@ -134,7 +134,7 @@ export function CTABlock(props: CTABlockProps) {
   const textPart = (role: TypeRole, ink: string) => {
     const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(role, read), color: read(ink) })
     return {
-      className: scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print), narrow: typeNarrow(role) }),
+      className: scope.styles.add({ light: paint(light), dark: paint(dark), print: paint(print), narrow: typeNarrow(role, light) }),
       style: paint(light),
     }
   }

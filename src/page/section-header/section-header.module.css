@@ -150,10 +150,11 @@
     overflow-x: clip;
   }
 
-  /* ornament-trail (§4.7.1): line-dashed at --border-size-2 in --role-accent; fixed art. */
+  /* ornament-trail (§4.7.1): line-dashed at --border-size-2 in --role-accent; fixed art, mirrored with the page [A8]. */
   .trail {
     display: block;
     flex: none;
+    scale: var(--fgd-mirror);
     overflow: visible;
     color: var(--role-accent);
     fill: none;

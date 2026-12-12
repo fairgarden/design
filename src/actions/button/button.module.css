@@ -485,6 +485,7 @@
     /* A navigating button prints "Label (URL)" (§7.6). */
     .base[href]::after {
       content: '(' attr(href) ')';
+      unicode-bidi: plaintext;
       position: static;
       inline-size: auto;
       block-size: auto;

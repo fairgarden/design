@@ -291,6 +291,7 @@
     inset-block-start: calc(-1 * var(--size-px-3));
     inset-inline-end: calc((var(--hero-rail) - var(--size-px-7-5)) / 2);
     z-index: var(--layer-1);
+    scale: var(--fgd-mirror);
     overflow: visible;
     color: var(--role-accent);
     fill: none;
@@ -438,7 +439,7 @@
       font-variation-settings: var(--fgd-font-display-settings);
       font-size: var(--fgd-font-size-kicker);
       font-weight: var(--font-weight-7);
-      line-height: var(--font-lineheight-0);
+      line-height: var(--fgd-leading-heading);
     }
   }
 
@@ -542,7 +543,7 @@
     /* Landing pages may take type-display-xl. */
     .landing .title {
       font-size: var(--fgd-font-size-display-xl);
-      line-height: var(--fgd-leading-display);
+      line-height: var(--fgd-leading-heading-xl);
     }
 
     /* A: the reading span, columns 3–10, centred. */

@@ -3,7 +3,14 @@ import { Column, Hr, Row, Section, markAsElement } from 'react-email'
 
 import { emailScope, expandEmail } from '../../utils/email/expand'
 import { Paragraph as Text } from '../../utils/email/paragraph'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import {
+  componentNode,
+  ownAttributes,
+  resolve,
+  writtenElsewhere,
+  type EmailScope,
+  type Read,
+} from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -113,6 +120,8 @@ type PartKind = 'caption' | 'head' | 'body' | 'foot' | 'row' | 'th' | 'td'
 interface PartProps {
   part: PartKind
   props: object
+  /** The scope the part was written in. */
+  written: EmailScope
   children?: React.ReactNode
 }
 
@@ -128,7 +137,7 @@ markAsElement(TablePart)
 
 function marker(part: PartKind, props: { children?: React.ReactNode }) {
   return (
-    <TablePart part={part} props={props}>
+    <TablePart part={part} props={props} written={emailScope(props)}>
       {props.children}
     </TablePart>
   )
@@ -203,12 +212,24 @@ function parts(node: React.ReactNode, kinds: readonly PartKind[], out: React.Rea
   return out
 }
 
-function readRows(node: React.ReactNode): RowModel[] {
+/**
+ * A part's `content` as its table in `scope` holds it: in an element with
+ * the `dir` and `lang` it was written in where they aren't the table's,
+ * since the element that said them is left behind. The cell itself keeps
+ * its column's alignment.
+ */
+function carried(content: React.ReactNode, written: EmailScope, scope: EmailScope): React.ReactNode {
+  return content == null || !writtenElsewhere(written, scope) ? content : <span {...ownAttributes(written, scope)}>{content}</span>
+}
+
+function readRows(node: React.ReactNode, scope: EmailScope): RowModel[] {
   return parts(node, ['row']).map((row) => {
     let column = 0
     const cells = parts(row.props.children, ['th', 'td']).map((cell) => {
-      const props = cell.props.props as CellModel['props']
-      const model = { header: cell.props.part === 'th', props, content: cell.props.children, column }
+      const { label, ...given } = cell.props.props as CellModel['props']
+      const { written } = cell.props
+      const props = label == null ? given : { ...given, label: carried(label, written, scope) }
+      const model = { header: cell.props.part === 'th', props, content: carried(cell.props.children, written, scope), column }
       column += props.colSpan ?? 1
       return model
     })
@@ -298,7 +319,7 @@ export function Table(props: TableProps) {
   const groups: GroupModel[] = parts(tree, ['head', 'body', 'foot']).map((group) => ({
     kind: group.props.part as GroupModel['kind'],
     props: group.props.props as TableBodyProps,
-    rows: readRows(group.props.children),
+    rows: readRows(group.props.children, scope),
   }))
   // Header labels by column, repeated in stacked records.
   const columnLabels: React.ReactNode[] = []
@@ -320,9 +341,11 @@ export function Table(props: TableProps) {
           label == null ? null : { role: 'data' as const, content: label },
           caption.props.children == null ? null : { role: 'subhead' as const, content: caption.props.children },
           note == null ? null : { role: 'caption' as const, content: note },
-        ].filter((line) => line != null)
+        ]
+          .filter((line) => line != null)
+          .map((line) => ({ ...line, content: carried(line.content, caption.props.written, scope) }))
         return lines.map((line, index) => {
-          const { style, className } = styled(scope, readers, (read) => ({ ...typeStyle(line.role, read), color: ink(read) }), typeNarrow(line.role))
+          const { style, className } = styled(scope, readers, (read) => ({ ...typeStyle(line.role, read), color: ink(read) }), typeNarrow(line.role, readers.light))
           return (
             <Text key={index} className={className} style={{ ...style, ...margins(index > 0 ? innerGap : 0), textAlign: 'left' }}>
               {line.content}
@@ -404,7 +427,7 @@ export function Table(props: TableProps) {
               ...(edges.bottom ? { borderBottomColor: edges.bottom[2](read) } : null),
               ...(edges.left ? { borderLeftColor: edges.left[2](read) } : null),
             })
-            const { style, className } = styled(scope, readers, paint, typeNarrow(role))
+            const { style, className } = styled(scope, readers, paint, typeNarrow(role, readers.light))
             const box: React.CSSProperties = {
               ...style,
               boxSizing: 'border-box',
@@ -552,7 +575,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
       row.cells.forEach((cell, index) => {
         if (cell.header) {
           // The row header restates type-itemhead's tokens; it keeps the table's data numerals.
-          const header = styled(scope, readers, (read) => ({ ...typeStyle('itemhead', read), color: color(read), fontVariantNumeric: data }), typeNarrow('itemhead'))
+          const header = styled(scope, readers, (read) => ({ ...typeStyle('itemhead', read), color: color(read), fontVariantNumeric: data }), typeNarrow('itemhead', readers.light))
           content.push(
             <Row key={index}>
               <Column className={header.className} style={{ ...header.style, padding: `0 0 ${px(stackHeaderSpace)}`, textAlign: 'left' }}>
@@ -564,8 +587,8 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
           return
         }
         const labelText = cell.props.label ?? columnLabels[cell.column]
-        const label = styled(scope, readers, (read) => ({ ...typeStyle('label', read), color: color(read), fontVariantNumeric: data }), typeNarrow('label'))
-        const value = styled(scope, readers, (read) => ({ ...typeStyle('bodyUi', read), color: color(read), fontVariantNumeric: data }), typeNarrow('bodyUi'))
+        const label = styled(scope, readers, (read) => ({ ...typeStyle('label', read), color: color(read), fontVariantNumeric: data }), typeNarrow('label', readers.light))
+        const value = styled(scope, readers, (read) => ({ ...typeStyle('bodyUi', read), color: color(read), fontVariantNumeric: data }), typeNarrow('bodyUi', readers.light))
         // A pair too long for one line stacks, label over value, where it doesn't fit: the web's flex row
         // wraps its texts around the leader, which a table can't.
         const fit = fits(labelText == null ? undefined : { content: labelText, role: 'label' }, { content: cell.content, role: 'bodyUi' })
@@ -626,7 +649,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
 /** The notes block (table.module.css `.notes`): type-small in --primary12, a --size-px-1 gap between lines. */
 function Notes(props: ResolvedProps & { notes: React.ReactNode }) {
   const { notes, scope, readers } = props
-  const { style, className } = styled(scope, readers, (read) => ({ ...typeStyle('small', read), color: read('--primary12') }), typeNarrow('small'))
+  const { style, className } = styled(scope, readers, (read) => ({ ...typeStyle('small', read), color: read('--primary12') }), typeNarrow('small', readers.light))
   const items: React.ReactNode[] = []
   const collect = (node: React.ReactNode) =>
     React.Children.forEach(node, (child) => {

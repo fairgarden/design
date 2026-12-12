@@ -36,7 +36,7 @@ import '@fairgarden/design/utils/fonts'
 
 ## ClientProvider
 
-`ClientProvider` gives the design system and Base UI the locale and its writing direction. Place it once, inside `<html lang>`. Numbers and dates the components format follow it. `useLocale()` reads it back. The words are the app's: see [Localization](../localization/page.mdx).
+`ClientProvider` gives the design system and Base UI the locale and its writing direction. Place it once, inside `<html lang>`. Numbers and dates the components format follow it. `useLocale()` reads it back. A page in a right-to-left language also says `dir` on `<html>`. For that, and for the words, which are the app's, see [Localization](../localization/page.mdx#direction).
 
 In Next, put `data-scroll-behavior="smooth"` on `<html>`. The reset scrolls smoothly to a part of a page, and this has Next turn that off while it goes to another.
 

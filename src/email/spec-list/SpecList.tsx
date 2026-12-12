@@ -2,7 +2,15 @@ import * as React from 'react'
 import { Section, markAsElement } from 'react-email'
 
 import { emailScope, expandEmail } from '../../utils/email/expand'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import {
+  collectingScope,
+  componentNode,
+  ownAttributes,
+  resolve,
+  writtenElsewhere,
+  type EmailScope,
+  type Read,
+} from '../../utils/email/scope'
 import { px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -30,18 +38,21 @@ export interface SpecListItemProps {
 /** The list's row gap (spec-list.module.css `.base`, --size-px-2). */
 const rowGap = sizePx[2]
 
-/** The scopes SpecList reads its items in: there an item hands its props up instead of rendering. */
-const collecting = new WeakSet<EmailScope>()
+/** The chains of the scopes SpecList reads its items in: there an item hands its props up instead of rendering. */
+const collecting = new WeakSet<EmailScope['chain']>()
+
+/** An item as its SpecList reads it, with the scope it was written in. */
+type ReadItem = SpecListItemProps & { written: EmailScope }
 
 /** A SpecListItem read by its SpecList. Never rendered: an item outside a SpecList renders as a list of one. */
-function SpecListPart(_props: { label: React.ReactNode; children?: React.ReactNode }): React.ReactNode {
+function SpecListPart(_props: ReadItem): React.ReactNode {
   throw new Error('@fairgarden/design email: a SpecListItem renders only inside an <Email>.')
 }
 markAsElement(SpecListPart)
 
-function readItems(node: React.ReactNode, items: SpecListItemProps[] = []): SpecListItemProps[] {
+function readItems(node: React.ReactNode, items: ReadItem[] = []): ReadItem[] {
   React.Children.forEach(node, (child) => {
-    if (!React.isValidElement<SpecListItemProps>(child)) return
+    if (!React.isValidElement<ReadItem>(child)) return
     if (child.type === SpecListPart) items.push(child.props)
     else readItems(child.props.children, items)
   })
@@ -66,10 +77,9 @@ function readItems(node: React.ReactNode, items: SpecListItemProps[] = []): Spec
 export function SpecList(props: SpecListProps) {
   const { primary, secondary, id, children } = props
   const scope = emailScope(props)
-  const reading: EmailScope = { ...scope }
-  collecting.add(reading)
+  const reading = collectingScope(scope)
+  collecting.add(reading.chain)
   const items = readItems(expandEmail(children, reading))
-  const { light, dark, print } = resolve(scope, componentNode(scope, { primary, secondary }))
 
   const labelPaint = (read: Read): React.CSSProperties => ({ ...typeStyle('label', read, true), color: read('--role-muted') })
   const valuePaint = (read: Read): React.CSSProperties => ({
@@ -80,23 +90,47 @@ export function SpecList(props: SpecListProps) {
     textWrap: 'pretty',
     overflowWrap: 'break-word',
   }) as React.CSSProperties
-  const labelClass = scope.styles.add({ light: labelPaint(light), dark: labelPaint(dark), narrow: typeNarrow('label'), print: labelPaint(print) })
-  const valueClass = scope.styles.add({ light: valuePaint(light), dark: valuePaint(dark), narrow: typeNarrow('bodyUi'), print: valuePaint(print) })
+  /** A pair's label, value and leader, painted in `at`: the list's scope, or an item's own. */
+  const painted = (at: EmailScope) => {
+    const { light, dark, print } = resolve(at, componentNode(at, { primary, secondary }))
+    return {
+      label: {
+        style: labelPaint(light),
+        className: at.styles.add({ light: labelPaint(light), dark: labelPaint(dark), narrow: typeNarrow('label', light), print: labelPaint(print) }),
+      },
+      value: {
+        style: valuePaint(light),
+        className: at.styles.add({ light: valuePaint(light), dark: valuePaint(dark), narrow: typeNarrow('bodyUi', light), print: valuePaint(print) }),
+      },
+      ink: { light: light('--role-rule'), dark: dark('--role-rule'), print: print('--role-rule') },
+    }
+  }
+  const own = painted(scope)
   // Only a field leaves the list under 320 px at 360 px (328 px less the field's padding and edge).
   const stack = scope.value.kind === 'field'
 
   return (
     <Section id={id} style={{ width: '100%' }}>
       {items.map((item, index) => {
-        const line = (
+        const elsewhere = writtenElsewhere(item.written, scope)
+        const at = elsewhere ? item.written : scope
+        const { label, value, ink } = elsewhere ? painted(at) : own
+        const pair = (
           <LeaderLine
             key={index}
-            scope={scope}
-            label={{ content: item.label, style: labelPaint(light), className: labelClass }}
-            value={{ content: item.children, style: valuePaint(light), className: valueClass }}
-            ink={{ light: light('--role-rule'), dark: dark('--role-rule'), print: print('--role-rule') }}
+            scope={at}
+            label={{ content: item.label, ...label }}
+            value={{ content: item.children, ...value }}
+            ink={ink}
             stack={stack}
           />
+        )
+        const line = elsewhere ? (
+          <div key={index} {...ownAttributes(item.written, scope)}>
+            {pair}
+          </div>
+        ) : (
+          pair
         )
         return index === 0 ? line : (
           <Section key={index} style={{ paddingTop: px(rowGap) }}>
@@ -114,7 +148,8 @@ export function SpecList(props: SpecListProps) {
  * list of one.
  */
 export function SpecListItem(props: SpecListItemProps) {
-  if (collecting.has(emailScope(props))) return <SpecListPart label={props.label}>{props.children}</SpecListPart>
+  const scope = emailScope(props)
+  if (collecting.has(scope.chain)) return <SpecListPart label={props.label} written={scope}>{props.children}</SpecListPart>
   return (
     <SpecList>
       <SpecListItem {...props} />

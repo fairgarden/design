@@ -46,8 +46,8 @@
   }
 
   /* Directional glyphs mirror in right-to-left layouts (§6.10, §1.3.6). */
-  .directional:dir(rtl) {
-    scale: -1 1;
+  .directional {
+    scale: var(--fgd-mirror);
   }
 }
 
