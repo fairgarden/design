@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
 ## 0.1.0-alpha.5
 
 - The docs have usage guidelines: which ground and which frame a page takes, when a card isn't one, and what to check before it ships ([#18](https://github.com/fairgarden/design/pull/18))
