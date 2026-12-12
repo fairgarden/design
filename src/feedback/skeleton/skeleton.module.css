@@ -1,0 +1,162 @@
+/*
+ * Skeleton (§10.20). CVA function `skeleton`. Parts: base, whose ::after is
+ * the mark; covers (a Skeleton over children); lines and words (SkeletonText,
+ * by count and over words); group,
+ * contents and status (SkeletonGroup), which take no part in layout: not even
+ * a gap in a grid or a flex parent.
+ * Colors are the ground with a little of its ink mixed in, so they belong to
+ * any ground without being told which. Both are opaque: no gradient, no
+ * opacity. Local custom properties carry dimensions only:
+ *   --skeleton-width    inline size (all the room there is)
+ *   --skeleton-height   block size of a box or a round
+ */
+
+/* Composition sits in top-level rules, outside the layers: Lightning CSS
+ * (Next.js with Turbopack) rejects `composes` inside @layer or any nesting. */
+.status {
+  composes: hidden from '../../utils/visually-hidden.module.css';
+}
+
+@keyframes skeletonPulse {
+  from {
+    background-color: color-mix(in oklab, var(--role-ground), var(--primary12) 7%);
+  }
+
+  to {
+    background-color: color-mix(in oklab, var(--role-ground), var(--primary12) 16%);
+  }
+}
+
+@keyframes skeletonPulseWords {
+  from {
+    text-decoration-color: color-mix(in oklab, var(--role-ground), var(--primary12) 7%);
+  }
+
+  to {
+    text-decoration-color: color-mix(in oklab, var(--role-ground), var(--primary12) 16%);
+  }
+}
+
+@layer base {
+  .base {
+    position: relative;
+    max-inline-size: 100%;
+    inline-size: var(--skeleton-width, 100%);
+    user-select: none;
+  }
+
+  .base::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-2-25);
+    background-color: color-mix(in oklab, var(--role-ground), var(--primary12) 10%);
+  }
+
+  .lines {
+    display: block;
+  }
+
+  .group,
+  .contents {
+    display: contents;
+  }
+
+  /*
+   * Over words: their own lines, each with a mark the height of its letters.
+   * The mark is an underline as tall as they are, which every line has one of.
+   * The letters are drawn in no color, so only it is seen.
+   */
+  .words {
+    color: transparent;
+    text-decoration: underline 1em color-mix(in oklab, var(--role-ground), var(--primary12) 10%);
+    text-decoration-skip-ink: none;
+    text-underline-offset: -0.78em;
+    user-select: none;
+  }
+}
+
+@layer variants {
+  /*
+   * A line box of whatever type it is in: a space gives it that type's height
+   * and baseline, as the words will. The mark covers the letters, from the top
+   * of a tall one to the foot of a p: in every type role that is 1em, a little
+   * below the middle of the line.
+   */
+  .text {
+    display: inline-block;
+  }
+
+  .text::before {
+    content: '\00a0';
+  }
+
+  .text::after {
+    inset-block: calc((100% - 1em) / 2 + 0.07em) calc((100% - 1em) / 2 - 0.07em);
+    border-radius: var(--radius-1);
+  }
+
+  .lines > .text {
+    display: block;
+  }
+
+  .box,
+  .round {
+    display: block;
+    block-size: var(--skeleton-height, auto);
+  }
+
+  .round::after {
+    border-radius: var(--radius-round);
+  }
+
+  /* Over children: their height, and the width a block has in their place. */
+  .covers {
+    display: grid;
+    inline-size: var(--skeleton-width, auto);
+  }
+
+  .covers > * {
+    visibility: hidden;
+  }
+}
+
+@layer states {
+  @media (--motionOK) {
+    .base::after {
+      animation: skeletonPulse var(--fgd-duration-skeleton) var(--ease-in-out-2) infinite alternate;
+    }
+
+    .words {
+      animation: skeletonPulseWords var(--fgd-duration-skeleton) var(--ease-in-out-2) infinite alternate;
+    }
+  }
+
+  /* Fills are dropped there, so the room is drawn by its edge. */
+  @media (--forcedColors) {
+    .base::after {
+      border: var(--border-size-1) solid GrayText;
+    }
+
+    /* Its words would be forced into sight. */
+    .words {
+      forced-color-adjust: none;
+      text-decoration-color: GrayText;
+      animation: none;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* Paper has nothing on its way (§10.20). */
+    .group,
+    .base::after {
+      display: none;
+    }
+
+    .words {
+      text-decoration: none;
+    }
+  }
+}

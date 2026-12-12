@@ -14,7 +14,9 @@ from it. The sheet repeats the header's bar with the close control where
 the menu Button was, lists independent Collapsible groups and direct
 links in a Scroll Area, and keeps its footer fixed. Focus moves to the
 first row, is trapped, and returns to the menu Button; no backdrop is
-painted. If the viewport reaches the inline threshold while open, it
+painted. Following a link in it closes it, the current page's too: a
+client-side router leaves the header, and an open drawer with it, as it
+is. If the viewport reaches the inline threshold while open, it
 closes and focus goes to the matching bar item. Put it in the Navigation
 Bar's `drawer` slot.
 

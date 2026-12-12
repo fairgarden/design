@@ -27,7 +27,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   preloadCoreFonts()
   return (
-    <html lang="en">
+    // The reset scrolls smoothly; this has Next turn that off while it changes pages.
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <ClientProvider locale="en-US">{children}</ClientProvider>
       </body>

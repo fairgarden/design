@@ -205,6 +205,8 @@
     --fgd-duration-quick: 120ms;
     --fgd-duration-disclosure: 200ms;
     --fgd-delay-tooltip: 500ms;
+    /* A Skeleton's mark (§10.20), one way between its two colors. */
+    --fgd-duration-skeleton: 900ms;
     --fgd-duration-toast: 6s;
     /*
      * The expanding box's View Transitions morph (a field-like trigger into

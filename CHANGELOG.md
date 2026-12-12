@@ -5,6 +5,8 @@
 - The docs have usage guidelines: which ground and which frame a page takes, when a card isn't one, and what to check before it ships ([#18](https://github.com/fairgarden/design/pull/18))
 - `NavigationBar`'s brand strip follows its ground: the secondary's step 9, such as red on `rose` and purple on `heather`, where it was green on every one. It is still green on `paper`, `white`, `meadow` and `night`. A `capped` `SectionBar`'s top rule, which continues it, does the same ([#18](https://github.com/fairgarden/design/pull/18))
 - The Installation page says to import `global.css` before any component, since it declares the order of their cascade layers ([#18](https://github.com/fairgarden/design/pull/18))
+- `Skeleton`, `SkeletonText` and `SkeletonGroup`, at `@fairgarden/design/feedback/skeleton`: the loading state of text, pictures and controls. They pulse between two solid colors of the ground they are on, in the room the content will take, so nothing moves when it loads. The usage guidelines say how to load a page without moving it ([#20](https://github.com/fairgarden/design/pull/20))
+- `NavDrawer`, and `DocsLayoutDrawer` with it, closes when a link in it is followed. It stayed open over the next page with a client-side router ([#20](https://github.com/fairgarden/design/pull/20))
 
 ## 0.1.0-alpha.4
 

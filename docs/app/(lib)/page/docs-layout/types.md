@@ -40,10 +40,11 @@ The docs layout's drawer \[D202]: a `NavDrawer` whose sheet shows the
 layout's `sidebar` (the same `SidebarNav`, from the same data). Put it in
 the header's `drawer` slot: the Navigation Bar shows its menu Button
 below --fgd-nav-inline-n-above, exactly where the sidebar column is
-absent. Focus moves to the current page's link, is trapped, Escape
-closes, and focus returns to the menu Button; the page behind is inert
-and does not scroll. If the window widens past the threshold while it is
-open, it closes and focus moves to the sidebar column's current link.
+absent. Focus moves to the current page's link and is trapped. Escape
+closes it, as does following a link in it, and focus returns to the menu
+Button; the page behind is inert and does not scroll. If the window widens
+past the threshold while it is open, it closes and focus moves to the
+sidebar column's current link.
 
 **DocsLayoutDrawer Props:**
 
