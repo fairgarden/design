@@ -2,9 +2,9 @@
 
 ## 0.1.0-alpha.5
 
-- The docs have usage guidelines: which ground and which frame a page takes, when a card isn't one, and what to check before it ships
-- `NavigationBar`'s brand strip follows its ground: the secondary's step 9, such as red on `rose` and purple on `heather`, where it was green on every one. It is still green on `paper`, `white`, `meadow` and `night`. A `capped` `SectionBar`'s top rule, which continues it, does the same
-- The Installation page says to import `global.css` before any component, since it declares the order of their cascade layers
+- The docs have usage guidelines: which ground and which frame a page takes, when a card isn't one, and what to check before it ships ([#18](https://github.com/fairgarden/design/pull/18))
+- `NavigationBar`'s brand strip follows its ground: the secondary's step 9, such as red on `rose` and purple on `heather`, where it was green on every one. It is still green on `paper`, `white`, `meadow` and `night`. A `capped` `SectionBar`'s top rule, which continues it, does the same ([#18](https://github.com/fairgarden/design/pull/18))
+- The Installation page says to import `global.css` before any component, since it declares the order of their cascade layers ([#18](https://github.com/fairgarden/design/pull/18))
 
 ## 0.1.0-alpha.4
 
