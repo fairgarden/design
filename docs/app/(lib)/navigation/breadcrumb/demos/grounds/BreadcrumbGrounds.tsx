@@ -62,7 +62,14 @@ export function BreadcrumbGrounds() {
       {grounds.map((preset) => (
         <Sample key={preset} preset={preset} className={styles.face}>
           <p className={styles.name}>{preset}</p>
-          <Breadcrumb kind="staircase" items={path} current="Warblers of the Northeast" />
+          <Breadcrumb
+            kind="staircase"
+            items={path}
+            current="Warblers of the Northeast"
+            aria-label="Breadcrumb"
+            overflowLabel="More levels"
+            toggleLabel="Page path"
+          />
         </Sample>
       ))}
     </div>

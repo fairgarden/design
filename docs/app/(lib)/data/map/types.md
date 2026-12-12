@@ -28,7 +28,7 @@ beside its QR code.
 | kind             | `'technical' \| 'location' \| null`                                                                                                                                                                                                                                                                                                                | -       | `technical` (default): --radius-0, a --border-size-1 --role-rule&#xA;frame. `location`: --radius-3-25, a --border-size-2 --primary12 frame,&#xA;always with a mixed-case `address`.                                                                                                 |
 | labels           | `MapLabel[]`                                                                                                                                                                                                                                                                                                                                       | -       | Live text labels (areas, water) at screen size.                                                                                                                                                                                                                                     |
 | markers          | `MapMarker[]`                                                                                                                                                                                                                                                                                                                                      | -       | The places, numbered in this order (01, 02 …) and listed in the index.                                                                                                                                                                                                              |
-| messages         | `Partial<MapMessages>`                                                                                                                                                                                                                                                                                                                             | -       | Interface strings.                                                                                                                                                                                                                                                                  |
+| messages         | `MapMessages`                                                                                                                                                                                                                                                                                                                                      | -       | The map's own words, in the page's language.                                                                                                                                                                                                                                        |
 | onSelectedChange | `((id: string \| null) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called when the selection changes, from a marker or the index.                                                                                                                                                                                                                      |
 | oneInk           | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | One ink: area patterns in --primary12 (a vector map also hatches its&#xA;water). Pass it on any ground but a light base or a `white` plate&#xA;(§8.10). Default `false`.                                                                                                            |
 | pmtiles          | `MapPmtiles`                                                                                                                                                                                                                                                                                                                                       | -       | A vector base map: a Protomaps PMTiles archive drawn by MapLibre GL JS&#xA;in the role variables. Pass `drawing` or `pmtiles`. Needs the optional&#xA;peers `maplibre-gl`, `pmtiles` and `@protomaps/basemaps`, and MapLibre's&#xA;worker URL under bundlers (`pmtiles.workerUrl`). |
@@ -166,24 +166,29 @@ type MapMarkerShape = 'circle' | 'square' | 'diamond';
 
 ### MapMessages
 
-Interface strings, for localization.
+The map's own words.
 
 ```typescript
 type MapMessages = {
-  /** Default "Zoom in". */
-  zoomIn: string;
-  /** Default "Zoom out". */
-  zoomOut: string;
-  /** Default "Reset map view". */
-  reset: string;
-  /** The toolbar's accessible name. Default "Map controls". */
+  /** The + button's name: "Zoom in". */
+  zoomIn: React.ReactNode;
+  /** The − button's name: "Zoom out". */
+  zoomOut: React.ReactNode;
+  /** The name of the button back to the first view: "Reset map view". */
+  reset: React.ReactNode;
+  /** The toolbar's accessible name: "Map controls". */
   toolbar: string;
-  /** How to operate the map, read with the frame. */
-  instructions: string;
-  /** The announced zoom step. Default "Zoom 2 of 4". */
-  zoomStatus: (level: number, levels: number) => string;
-  /** The index's accessible name. Default "Index". */
+  /**
+   * How to operate the map, read with the frame: "Drag or use the arrow keys
+   * to pan; press plus or minus to zoom. The index lists every place."
+   */
+  instructions: React.ReactNode;
+  /** The announced zoom step: "Zoom 2 of 4", from a function given both. Default: the figures alone, "2/4". */
+  zoomStatus?: Words<[number, number]>;
+  /** The index's accessible name: "Index". */
   index: string;
+  /** What assistive technology calls the map's frame, such as "map". Omitted, a region. */
+  roleDescription?: string;
 };
 ```
 
@@ -211,7 +216,7 @@ type MapPmtiles = {
   maxZoom?: number;
   /** The frame's aspect ratio (width ÷ height). Default 3 / 2. */
   ratio?: number;
-  /** The label language, a Protomaps `lang` code. Default `"en"`. */
+  /** The label language, a Protomaps `lang` code. Default: the provider's locale's. */
   lang?: string;
   /**
    * Glyphs URL template (`{fontstack}`, `{range}`) for the characters the
@@ -352,8 +357,8 @@ type MapProps = {
     | 'teal'
     | 'yellow'
     | null;
-  /** Interface strings. */
-  messages?: Partial<MapMessages>;
+  /** The map's own words, in the page's language. */
+  messages: MapMessages;
 };
 ```
 

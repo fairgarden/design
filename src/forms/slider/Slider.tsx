@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
 import { resolveClassName } from '../../utils/className'
+import { useLocale } from '../../utils/ClientProvider'
 import {
   primaryScaleVariants,
   secondaryScaleVariants,
@@ -134,12 +135,14 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
     max = 100,
     step = 1,
     format,
-    locale,
+    locale: localeProp,
     orientation,
     ...rest
   } = props
 
   const scope = useScopeAttributes()
+  const provided = useLocale()
+  const locale = localeProp ?? provided.locale
 
   const initial = rest.value ?? rest.defaultValue
   const thumbCount = Array.isArray(initial) ? initial.length : 1
@@ -229,6 +232,8 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
               key={index}
               index={thumbCount > 1 ? index : undefined}
               aria-label={thumbLabels?.[index]}
+              // Base UI would add which end a range's thumb is, in English; `thumbLabels` says it.
+              getAriaValueText={thumbCount > 1 ? (formatted) => formatted : undefined}
               className={styles.thumb}
             >
               <Ground

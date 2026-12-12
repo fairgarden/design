@@ -6,7 +6,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function StackGaps() {
   return (
-    <Email preview="Stacks">
+    <Email preview="Stacks" lang="en">
       <Section gap={7}>
         <Stack gap={1}>
           <Text type="eyebrow" tone="muted">

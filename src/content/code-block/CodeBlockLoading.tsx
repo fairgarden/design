@@ -11,16 +11,17 @@ import { Select } from '../../forms/select'
 import { FileTabsControl } from '../../navigation/file-tabs'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, VisuallyHidden } from '../../utils/words'
 import type { CodeBlockOptions } from './CodeBlock'
 import { CodeBlockHeader } from './CodeBlockHeader'
 import {
-  actionLabels,
   codeBlock,
   CodeBlockToggle,
   isOn,
   openableUrl,
   variantItems,
 } from './CodeBlockFrame'
+import { useCodeBlockWords } from './CodeBlockWords'
 import styles from './code-block.module.css'
 
 /*
@@ -43,6 +44,10 @@ export type CodeBlockLoadingProps = ContentLoadingProps<CodeBlockOptions> & {
   className?: string
 }
 
+/** The engine's key for a lone variant; `variants.length > 1` keeps it off the screen. */
+// eslint-disable-next-line design/no-baked-text -- an identifier
+const MAIN_VARIANT = 'Default'
+
 export type CodeBlockSectionLoadingProps = {
   /** The ContentLoading props (the fallback). */
   fallback: ContentLoadingProps<object>
@@ -59,7 +64,7 @@ export function fallbackSlugs(fallback: ContentLoadingProps<object>, fileNames: 
   const mainSlug = fallback.slug ?? ''
   const slugs = new Set<string>()
   for (const name of fileNames) {
-    if (name) slugs.add(generateFileSlug(mainSlug, name, fallback.initialVariant ?? 'Default'))
+    if (name) slugs.add(generateFileSlug(mainSlug, name, fallback.initialVariant ?? MAIN_VARIANT))
   }
   for (const [variant, data] of Object.entries(fallback.extraVariants ?? {})) {
     for (const name of data.fileNames ?? []) {
@@ -74,12 +79,13 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
   const { fallback, collapsible, embedded = false, primary, secondary, className } = props
   const scope = useScopeAttributes()
   const checkboxId = `${React.useId()}-expand`
+  const words = useCodeBlockWords()
 
   // `code` is the ready `<code>` for the displayed file, with the attributes
   // the loaded `<pre>` carries (`data-collapsible`, line counts, language).
   const { code, collapsed, fileNames: decodedNames, totalLines } = useCodeFallback(fallback)
   const fileNames = decodedNames ?? fallback.fileNames ?? []
-  const mainVariant = fallback.initialVariant ?? 'Default'
+  const mainVariant = fallback.initialVariant ?? MAIN_VARIANT
   const tabs = fileNames
     .filter(Boolean)
     .map((name) => ({ id: name, name, slug: generateFileSlug(fallback.slug ?? '', name, mainVariant) }))
@@ -87,7 +93,6 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
   // for several files or a nameless one (which has no header row).
   const inline = tabs.length === 1
   const fileName = fallback.initialFilename ?? tabs[0]?.id
-  const labels = actionLabels(fileName)
   // The variants the loaded block's Select lists (a Demo's are in its bar),
   // known when the fallback carries every variant (`fallbackUsesAllVariants`).
   const variants = embedded
@@ -127,19 +132,21 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
           // swap (an engine gap), at its start: the header never wraps, the
           // label gives them room, and these stand-ins' places hold.
           copyOnly ? (
-            <FileTabsControl aria-label={labels.copy} disabled>
+            <FileTabsControl disabled>
               <Icon name="content_copy" size="inline" weight="interactive" />
+              <VisuallyHidden>{say(words.copy, fileName)}</VisuallyHidden>
             </FileTabsControl>
           ) : !inline ? (
-            <FileTabsControl aria-label="More actions" disabled>
+            <FileTabsControl disabled>
               <Icon name="more_vert" size="tag" weight="interactive" />
+              <VisuallyHidden>{words.more}</VisuallyHidden>
             </FileTabsControl>
           ) : (
             <>
               {variants.length > 1 ? (
                 <span className={styles.variantSelect}>
                   <Select
-                    aria-label="Variant"
+                    aria-label={words.variant}
                     className={styles.variantControl}
                     items={variantItems(variants)}
                     value={mainVariant}
@@ -148,16 +155,16 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
                 </span>
               ) : null}
               <Button variant="text" iconOnly size="sm" icon="content_copy" disabled>
-                {labels.copy}
+                {say(words.copy, fileName)}
               </Button>
               {fileName ? (
                 <Button variant="text" iconOnly size="sm" icon="link" disabled>
-                  {labels.link}
+                  {say(words.copyLink, fileName)}
                 </Button>
               ) : null}
               {openableUrl(fallback.url) ? (
                 <Button variant="text" iconOnly size="sm" icon="open_in_new" disabled>
-                  {labels.source}
+                  {say(words.viewSource, fileName)}
                 </Button>
               ) : null}
             </>

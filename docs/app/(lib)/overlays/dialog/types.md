@@ -34,13 +34,14 @@ bar or above the action bar (the §10.19 overflow edge), never a fade.
 Closes the dialog. By default the top bar's X: an icon-only Button with
 the inline-tier `close` glyph and a --fgd-size-hit target (§9.2). Pass
 `render` (for example `<Button variant="outline">Cancel</Button>`) to
-close from an action instead; `label` is then ignored.
+close from an action instead of the X.
 
 **DialogClose Props:**
 
-| Prop  | Type     | Default | Description                                                      |
-| :---- | :------- | :------ | :--------------------------------------------------------------- |
-| label | `string` | -       | The close X's accessible name, visually hidden. Default "Close". |
+| Prop   | Type                                                                                       | Default | Description                                              |
+| :----- | :----------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------- |
+| label  | `React.ReactNode`                                                                          | -       | The close X's accessible name, visually hidden: "Close". |
+| render | `NonNullable<ReactElement \| ComponentRenderFn<HTMLProps, DialogCloseState> \| undefined>` | -       | -                                                        |
 
 ### DialogDescription
 
@@ -146,7 +147,14 @@ type DialogBodyProps = useRender.ComponentProps<'div'>;
 Props for DialogClose: Base UI Dialog.Close props plus the X's accessible name.
 
 ```typescript
-type DialogCloseProps = DialogCloseProps & { label?: string };
+type DialogCloseProps =
+  | { label: React.ReactNode; render?: undefined }
+  | {
+      label?: undefined;
+      render: NonNullable<
+        ReactElement | ComponentRenderFn<HTMLProps, DialogCloseState> | undefined
+      >;
+    };
 ```
 
 ### DialogDescriptionProps

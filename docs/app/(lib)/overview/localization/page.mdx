@@ -1,0 +1,69 @@
+# Localization
+
+A component holds no words. It asks for every one it shows or announces in its props, so an app in any language passes its own and no English is left behind.
+
+## Every word is a prop
+
+There are no default words. Where a control would have no name without one, or the reader would miss something, the prop is required and TypeScript says so. A word that only an option needs is required with that option: `onRemove` asks for `removeLabel`, `loading` for `loadingText`.
+
+```tsx
+<DialogClose label="Close" />
+<Chip onRemove={remove} removeLabel="Remove Oak Savanna">Oak Savanna</Chip>
+```
+
+A lint rule keeps it so: text written into a component fails `pnpm lint`.
+
+## Text, names and attributes
+
+A word drawn as text, or that names a control, is a React node. A message component goes straight in, from a server component too:
+
+```tsx
+<DialogClose label={<Locale.Close />} />
+```
+
+A word only an HTML attribute can hold is a string: a landmark's `label` or `aria-label`, a `placeholder`, a `roleDescription`. With `@fairgarden/localization`, a server component awaits the message's `.text()` and a client component calls `useText`.
+
+## Words that say a value
+
+Some words say what only the component knows: what the reader typed, the page in view, how many are waiting. Those props take a function of the value that returns the whole message, so its word order and its plurals are the translation's own:
+
+```tsx
+<Combobox
+  emptyText={(query) => <Locale.NoMatches query={query} />}
+  removeLabel={(label) => <Locale.Remove name={label} />}
+  clearLabel={<Locale.Clear />}
+  triggerLabel={<Locale.ShowOptions />}
+  // …
+/>
+```
+
+They also take plain words, which is what a server component passes, since it can't hand a function to a client component. Where figures say enough, the function is optional and the component shows them alone: a toast's `queueText` is "1/3" without one.
+
+## Numbers and dates
+
+Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'s labels, a [Meter](../../feedback/meter/page.mdx)'s percentage or an [Announcement Bar](../../page/announcement-bar/page.mdx)'s end date, follow the locale of [`ClientProvider`](../installation/page.mdx#clientprovider), on the server and in the browser alike. An email follows its `lang`.
+
+## Direction
+
+`ClientProvider` sets the direction from the locale, and every layout mirrors under `dir="rtl"`. Code stays left to right.
+
+## Words from a provider
+
+The docs engine renders a [Code Block](../../content/code-block/page.mdx), a [Demo](../../content/demo/page.mdx) and a [Types Table](../../content/types-table/page.mdx) itself, where an app can't pass props. They take their words from `CodeBlockWordsProvider` and `TypesTableWordsProvider`, once, in the site's layout.
+
+## What the platform says
+
+Some words are the browser's or the screen reader's, in the reader's own language, and the components leave those to it: a sorted column is `aria-sort`, a carousel is a list. Two come from elsewhere and may not match the page:
+
+- `FieldError` without children shows the browser's validation message. Pass your own.
+- Base UI puts a hidden "Dismiss" button in an open [Combobox](../../forms/combobox/page.mdx), [Autocomplete](../../forms/autocomplete/page.mdx) and [Search](../../forms/search/page.mdx) for screen readers. It can't be renamed yet.
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    robots: {
+      index: false,
+    },
+    other: {
+      audience: 'private',
+    },
+  });

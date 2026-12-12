@@ -103,7 +103,6 @@
     background-color: var(--primary1);
     color: var(--primary12);
     font-variant-numeric: var(--fgd-numerals-data);
-    line-height: 1;
   }
 
   /*
@@ -197,6 +196,11 @@
 }
 
 @layer variants {
+  /* The index marker's leading, in this layer, above the composed role's own, so it never depends on load order. */
+  .markerIndex {
+    line-height: 1;
+  }
+
   /* On a timeline, origin and terminal take --fgd-marker-timeline (8 px) (§4.7.2). */
   .markerTimeline {
     --marker-size: var(--fgd-marker-timeline);

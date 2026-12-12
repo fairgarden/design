@@ -55,7 +55,7 @@ test('grounds shows the warning alert on paper, forest and leaf scopes', async (
     await expect(alert).toHaveAttribute('data-scheme', scheme)
     await expect(alert.locator('strong')).toHaveText('High water.')
     await expect(alert).toContainText(`Fords may flood on ${preset}.`)
-    await expect(alert.getByRole('img', { name: 'Warning' })).toBeVisible()
+    await expect(alert.getByText('Warning', { exact: true })).toBeVisible()
     await expect(alert).toHaveClass(/secondaryAmber/)
   }
 

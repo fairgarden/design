@@ -25,6 +25,8 @@ export function ChartBars() {
       figureLabel="Fig. 1"
       caption="Parkside logged the most volunteer hours in both seasons."
       source="Source: FairGarden sign-in sheets, 2026."
+      tableLabel="Show Data Table"
+      tableOpenLabel="Hide Data Table"
     />
   )
 }

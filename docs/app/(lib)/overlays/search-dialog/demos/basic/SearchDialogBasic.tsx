@@ -16,6 +16,9 @@ export function SearchDialogBasic() {
       label="Search the docs"
       sitemap={() => import('@/app/sitemap')}
       onNavigate={(href) => router.push(href)}
+      closeLabel="Close search"
+      emptyText={(query) => `No results for '${query}'`}
+      statusText={(count, elapsed) => `Found ${count} in ${elapsed}`}
     />
   )
 }

@@ -4,7 +4,7 @@ declare const styles: {
   readonly "error": string;
   readonly "errorGlyph": string;
   readonly "label": string;
-  readonly "optional": string;
+  readonly "marker": string;
 };
 export = styles;
 

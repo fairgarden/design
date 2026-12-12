@@ -10,13 +10,13 @@ export function AlertStatuses() {
 
   return (
     <div className={styles.stack}>
-      <Alert status="info" title="Trail closed.">
+      <Alert status="info" title="Trail closed." statusLabel="Information">
         The ridge loop reopens after the nesting season.
       </Alert>
-      <Alert status="success" title="Saved.">
+      <Alert status="success" title="Saved." statusLabel="Success">
         Your volunteer shift is on the calendar.
       </Alert>
-      <Alert status="warning" title="High water.">
+      <Alert status="warning" title="High water." statusLabel="Warning">
         The lower ford may be impassable after rain.
       </Alert>
       <Alert
@@ -27,6 +27,7 @@ export function AlertStatuses() {
             Retry
           </Button>
         }
+        statusLabel="Error"
       >
         The map service didn&apos;t answer{retries > 0 ? ` (${retries} retries)` : ''}.
       </Alert>

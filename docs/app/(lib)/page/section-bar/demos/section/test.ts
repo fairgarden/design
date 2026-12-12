@@ -68,7 +68,7 @@ test('section Jump panel opens, closes on Escape and follows a section by keyboa
   const demo = await openDemo(page)
   const bar = demo.getByRole('navigation', { name: 'In this section' })
   const trigger = bar.getByRole('button', { name: /^Jump to/ })
-  const panel = page.getByRole('navigation', { name: 'On this page' })
+  const panel = page.getByRole('navigation', { name: 'Jump to', exact: true })
 
   await trigger.focus()
   await page.keyboard.press('Enter')
@@ -109,7 +109,7 @@ test('section Jump panel follows a section by pointer', async ({ page }) => {
   const trigger = demo
     .getByRole('navigation', { name: 'In this section' })
     .getByRole('button', { name: /^Jump to/ })
-  const panel = page.getByRole('navigation', { name: 'On this page' })
+  const panel = page.getByRole('navigation', { name: 'Jump to', exact: true })
 
   // A press outside the panel closes it.
   await trigger.click()

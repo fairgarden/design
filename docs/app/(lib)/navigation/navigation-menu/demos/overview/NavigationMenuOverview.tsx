@@ -23,7 +23,7 @@ import styles from './overview.module.css'
 export function NavigationMenuOverview() {
   return (
     <div className={styles.frame}>
-      <NavigationMenu currentPath="/programs/gardens" className={styles.bar}>
+      <NavigationMenu currentPath="/programs/gardens" className={styles.bar} label="Main">
         <NavigationMenuItem>
           <NavigationMenuTrigger section="/our-work">Our Work</NavigationMenuTrigger>
           <NavigationMenuContent
@@ -116,7 +116,14 @@ export function NavigationMenuOverview() {
                 Get Involved
               </NavigationMenuFeatured>
             }
-            search={<Search label="Find a garden near you" placeholder="Search by street or town…" />}
+            search={
+              <Search
+                label="Find a garden near you"
+                placeholder="Search by street or town…"
+                clearLabel="Clear search"
+                submitLabel="Search"
+              />
+            }
             promo={
               <NavigationMenuPromo
                 href="/get-involved/give/keepers"

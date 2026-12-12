@@ -40,7 +40,7 @@
   }
 
   /* "(optional)" sits in the label and takes its ink (§10.1). */
-  .optional {
+  .marker {
     color: inherit;
   }
 

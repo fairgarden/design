@@ -43,7 +43,7 @@ export function AlertDialogStatuses() {
           <AlertDialogTrigger variant="outline" destructive>
             Delete Photos
           </AlertDialogTrigger>
-          <AlertDialogPopup status="danger">
+          <AlertDialogPopup status="danger" statusLabel="Error">
             <AlertDialogBody>
               <AlertDialogTitle>Delete 3 photos?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -63,7 +63,7 @@ export function AlertDialogStatuses() {
           <AlertDialogTrigger variant="outline" destructive>
             Discard Changes
           </AlertDialogTrigger>
-          <AlertDialogPopup status="warning">
+          <AlertDialogPopup status="warning" statusLabel="Warning">
             <AlertDialogBody>
               <AlertDialogTitle>Discard your edits to Ridge Loop?</AlertDialogTitle>
               <AlertDialogDescription>

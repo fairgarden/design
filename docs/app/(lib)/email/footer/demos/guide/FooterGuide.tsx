@@ -7,7 +7,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function FooterGuide() {
   return (
-    <Email preview="Riverbend Land Trust: the May newsletter">
+    <Email preview="Riverbend Land Trust: the May newsletter" lang="en">
       <Section>
         <Text>Thank you for reading. See you on the trail.</Text>
       </Section>
@@ -64,6 +64,8 @@ export function FooterGuide() {
         ]}
         copyright="© 2026 Riverbend Land Trust, a 501(c)(3) nonprofit"
         colophon="You receive this because you joined the trust's mailing list."
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </Email>
   )

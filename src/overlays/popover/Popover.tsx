@@ -309,18 +309,27 @@ export function PopoverSource(props: PopoverSourceProps) {
 }
 
 /** Props for PopoverClose: Base UI Popover.Close props plus the X's accessible name. */
-export type PopoverCloseProps = BasePopover.Close.Props & {
-  /** The close X's accessible name, visually hidden. Default "Close". */
-  label?: string
-}
+export type PopoverCloseProps = Omit<BasePopover.Close.Props, 'render'> &
+  (
+    | {
+        /** The close X's accessible name, visually hidden: "Close". */
+        label: React.ReactNode
+        render?: undefined
+      }
+    | {
+        label?: undefined
+        /** Closes from another control instead of the X; its own words name it. */
+        render: NonNullable<BasePopover.Close.Props['render']>
+      }
+  )
 
 /**
  * The optional close X, top end: an icon-only Button with the inline-tier
  * `close` glyph and a --fgd-size-hit target (§9.2). Pass `render` to close
- * from another control instead; `label` is then ignored.
+ * from another control instead of the X.
  */
 export function PopoverClose(props: PopoverCloseProps) {
-  const { label = 'Close', render, className, children, ...rest } = props
+  const { label, render, className, children, ...rest } = props
 
   if (render) {
     return (

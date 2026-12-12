@@ -16,7 +16,7 @@ import {
 
 export function ProfileSignOff() {
   return (
-    <Email preview="You’re on the schedule for Saturday’s trail crew.">
+    <Email preview="You’re on the schedule for Saturday’s trail crew." lang="en">
       <Section gap={5}>
         <Text type="lead">You’re on the schedule for Saturday’s trail crew at Heron Bend, 9 am to noon.</Text>
         <Text>We’ll meet at the north lot. Wear sturdy shoes and bring water; we have gloves and tools for everyone.</Text>

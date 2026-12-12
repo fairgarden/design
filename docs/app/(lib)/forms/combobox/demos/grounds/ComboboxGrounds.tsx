@@ -26,7 +26,16 @@ export function ComboboxGrounds() {
           <p className={styles.name}>{preset}</p>
           <Field>
             <FieldLabel nativeLabel={false}>Parks Visited</FieldLabel>
-            <Combobox multiple items={parks} defaultValue={[parks[0]]} placeholder="Add a park…" />
+            <Combobox
+              multiple
+              items={parks}
+              defaultValue={[parks[0]]}
+              placeholder="Add a park…"
+              clearLabel="Clear"
+              triggerLabel="Show options"
+              emptyText={(query) => `No matches for '${query}'`}
+              removeLabel={(label) => `Remove ${label}`}
+            />
           </Field>
         </PresetGround>
       ))}

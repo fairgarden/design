@@ -5,7 +5,7 @@ import { componentNode, groundEmailScope, resolve, type Read } from '../../utils
 import { borderPx, px, radiusPx, sizePx } from '../../utils/email/tokens'
 import { typeRoles, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
-import { StatusGlyph, statusLabels, statusScales, type Status } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
 
 export type BadgeStatus = Status
 
@@ -47,7 +47,10 @@ export type BadgeProps = BadgeKindProps & {
   primary?: PrimaryScale
   /** Secondary Radix scale: the solid pill's fill (the accent or taxonomy scale). With `status`, the status scale replaces it unless passed. */
   secondary?: RadixScale
-  /** The status glyph's accessible name; defaults to the English status word. */
+  /**
+   * The status glyph's accessible name, for a badge whose own words don't
+   * name the status. Default: none, since the word beside the glyph does.
+   */
   statusLabel?: string
   /** The label, authored in sentence case (badges keep caps [D160]); at most three words. */
   children?: React.ReactNode
@@ -117,7 +120,7 @@ export function Badge(props: BadgeProps) {
   const glyph = status ? (
     <StatusGlyph
       status={status}
-      label={statusLabel ?? statusLabels[status]}
+      label={statusLabel}
       width={glyphSize}
       height={glyphSize}
       className={scope.styles.add({ light: glyphPaint(light), dark: glyphPaint(dark), print: glyphPaint(print) })}

@@ -85,6 +85,7 @@ function expandElement(child: React.ReactNode, scope: EmailScope): React.ReactNo
   const exotic = typeof type === 'object' && type !== null ? (type as unknown as Record<PropertyKey, unknown>) : null
   const name =
     (typeof type === 'function' ? (type as { displayName?: string }).displayName || type.name : undefined) ??
+    // eslint-disable-next-line design/no-baked-text -- names the component in errors
     (typeof exotic?.displayName === 'string' ? exotic.displayName : 'Component')
 
   const ownElement = (typeof type === 'function' || exotic) && reactEmailElement in (type as object)

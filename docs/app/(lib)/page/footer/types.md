@@ -12,32 +12,36 @@ sitemap, social links, buttons, forms, sign-off and back-to-top drop.
 
 **Footer Props:**
 
-| Prop             | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                 |
-| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| address          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The postal address: mixed case, unlabeled lines (one per line).                                                                                                                                                                                                                                                             |
-| backToTop        | `FooterBackToTop`                                                                                                                                                                                                                                                                                                                                  | -       | An in-flow "Back to top" link; never fixed.                                                                                                                                                                                                                                                                                 |
-| blocks           | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The action blocks: `FooterBlock`s (icon → heading → body → action).                                                                                                                                                                                                                                                         |
-| brand            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The logo link or wordmark, at the head of the brand column.                                                                                                                                                                                                                                                                 |
-| colophon         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The colophon, `type-small` (dates and versions in `<data>` or `<time>`):&#xA;"Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last&#xA;updated 22 Sept 2026."                                                                                                                                                   |
-| contact          | `FooterContactItem[]`                                                                                                                                                                                                                                                                                                                              | -       | The contact line, middle-dot separated; links underlined at rest.                                                                                                                                                                                                                                                           |
-| copyright        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The © line, e.g. "© 2026 FairGarden".                                                                                                                                                                                                                                                                                       |
-| headingLevel     | `HeadingLevel`                                                                                                                                                                                                                                                                                                                                     | -       | Heading level of the block and group headings. Default `2`.                                                                                                                                                                                                                                                                 |
-| kind             | `'guide' \| 'ruled' \| 'minimal'`                                                                                                                                                                                                                                                                                                                  | -       | `guide` (default): the field-guide footer on the night band: action&#xA;blocks → sitemap → contact → legal → colophon. `ruled`: a page ground&#xA;opened by the chrome rule, a full-bleed cell grid of caps links and&#xA;contact rows. `minimal`: a top rule, the logo, one link line, the legal&#xA;row and the colophon. |
-| legal            | `FooterLegalLink[]`                                                                                                                                                                                                                                                                                                                                | -       | The legal links, beside the ©.                                                                                                                                                                                                                                                                                              |
-| locale           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The locale of the printed "Printed on" date. Default `en-GB`.                                                                                                                                                                                                                                                               |
-| newsletter       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The inline Newsletter for the newsletter column.                                                                                                                                                                                                                                                                            |
-| newsletterColumn | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The sitemap in columns 1–7 and the inline newsletter in 8–12 behind a&#xA;vertical rule, from `--lg-n-above` \[D187]. Default `false`.                                                                                                                                                                                      |
-| newsletterUrl    | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The newsletter's short URL, printed in the imprint: "Newsletter (example.org/newsletter)".                                                                                                                                                                                                                                  |
-| organization     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The organization's name, first in the printed imprint.                                                                                                                                                                                                                                                                      |
-| preset           | `BandPreset`                                                                                                                                                                                                                                                                                                                                       | -       | The footer's band: `night` (default for `guide`, slate × green, amber&#xA;action), or a page ground (default `paper` for `ruled` and `minimal`).&#xA;Never a field \[D177].                                                                                                                                                 |
-| primary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground \[D133].                                                                                                                                                                                                                          |
-| secondary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted.                                                                                                                                                                                                                                    |
-| signoff          | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A large wordmark in the tint, cropped by the band's bottom edge. Default `false`.                                                                                                                                                                                                                                           |
-| sitemap          | `SitemapSection[]`                                                                                                                                                                                                                                                                                                                                 | -       | The sitemap: the shared navigation data (utils/navigation), one group&#xA;per top-level section, headed by its label and linked to its `href`&#xA;\[D187]. Each group lists the section's `links`; the mega panels' third&#xA;tier (a link's own `links`) stays in the panels.                                              |
-| sitemapLabel     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The sitemap's accessible name. Default "Site".                                                                                                                                                                                                                                                                              |
-| social           | `FooterSocialLink[]`                                                                                                                                                                                                                                                                                                                               | -       | Social links, outline icons or text.                                                                                                                                                                                                                                                                                        |
-| straddle         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A straddle Newsletter (`kind="straddle"`) across the footer's top seam.                                                                                                                                                                                                                                                     |
-| wordmark         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The sign-off wordmark's text (decorative; the brand is named elsewhere).                                                                                                                                                                                                                                                    |
+| Prop               | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                 |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| address            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The postal address: mixed case, unlabeled lines (one per line).                                                                                                                                                                                                                                                             |
+| backToTop          | `FooterBackToTop`                                                                                                                                                                                                                                                                                                                                  | -       | An in-flow "Back to top" link; never fixed.                                                                                                                                                                                                                                                                                 |
+| blocks             | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The action blocks: `FooterBlock`s (icon → heading → body → action).                                                                                                                                                                                                                                                         |
+| brand              | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The logo link or wordmark, at the head of the brand column.                                                                                                                                                                                                                                                                 |
+| colophon           | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The colophon, `type-small` (dates and versions in `<data>` or `<time>`):&#xA;"Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last&#xA;updated 22 Sept 2026."                                                                                                                                                   |
+| contact            | `FooterContactItem[]`                                                                                                                                                                                                                                                                                                                              | -       | The contact line, middle-dot separated; links underlined at rest.                                                                                                                                                                                                                                                           |
+| copyright          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The © line, e.g. "© 2026 FairGarden".                                                                                                                                                                                                                                                                                       |
+| externalLabel      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)".                                                                                                                                                                                                                      |
+| headingLevel       | `HeadingLevel`                                                                                                                                                                                                                                                                                                                                     | -       | Heading level of the block and group headings. Default `2`.                                                                                                                                                                                                                                                                 |
+| kind               | `'guide' \| 'ruled' \| 'minimal'`                                                                                                                                                                                                                                                                                                                  | -       | `guide` (default): the field-guide footer on the night band: action&#xA;blocks → sitemap → contact → legal → colophon. `ruled`: a page ground&#xA;opened by the chrome rule, a full-bleed cell grid of caps links and&#xA;contact rows. `minimal`: a top rule, the logo, one link line, the legal&#xA;row and the colophon. |
+| legal              | `FooterLegalLink[]`                                                                                                                                                                                                                                                                                                                                | -       | The legal links, beside the ©.                                                                                                                                                                                                                                                                                              |
+| legalLabel         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The legal links' accessible name: "Legal".                                                                                                                                                                                                                                                                                  |
+| locale             | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The locale `printedOnText`'s date is written in. Default: the provider's.                                                                                                                                                                                                                                                   |
+| newsletter         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The inline Newsletter for the newsletter column.                                                                                                                                                                                                                                                                            |
+| newsletterColumn   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The sitemap in columns 1–7 and the inline newsletter in 8–12 behind a&#xA;vertical rule, from `--lg-n-above` \[D187]. Default `false`.                                                                                                                                                                                      |
+| newsletterUrl      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The newsletter's short URL, printed in the imprint after `newsletterUrlLabel`.                                                                                                                                                                                                                                              |
+| newsletterUrlLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the imprint calls the newsletter before its URL: "Newsletter" in "Newsletter (example.org/newsletter)".                                                                                                                                                                                                                |
+| organization       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The organization's name, first in the printed imprint.                                                                                                                                                                                                                                                                      |
+| preset             | `BandPreset`                                                                                                                                                                                                                                                                                                                                       | -       | The footer's band: `night` (default for `guide`, slate × green, amber&#xA;action), or a page ground (default `paper` for `ruled` and `minimal`).&#xA;Never a field \[D177].                                                                                                                                                 |
+| primary            | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground \[D133].                                                                                                                                                                                                                          |
+| printedOnText      | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The printed imprint's date line: "Printed on 22 Sept 2026", from a&#xA;function given the date. Omitted, the imprint isn't dated.                                                                                                                                                                                           |
+| secondary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted.                                                                                                                                                                                                                                    |
+| signoff            | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A large wordmark in the tint, cropped by the band's bottom edge. Default `false`.                                                                                                                                                                                                                                           |
+| sitemap            | `SitemapSection[]`                                                                                                                                                                                                                                                                                                                                 | -       | The sitemap: the shared navigation data (utils/navigation), one group&#xA;per top-level section, headed by its label and linked to its `href`&#xA;\[D187]. Each group lists the section's `links`; the mega panels' third&#xA;tier (a link's own `links`) stays in the panels.                                              |
+| sitemapLabel       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The sitemap's accessible name: "Site".                                                                                                                                                                                                                                                                                      |
+| social             | `FooterSocialLink[]`                                                                                                                                                                                                                                                                                                                               | -       | Social links, outline icons or text.                                                                                                                                                                                                                                                                                        |
+| straddle           | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A straddle Newsletter (`kind="straddle"`) across the footer's top seam.                                                                                                                                                                                                                                                     |
+| wordmark           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The sign-off wordmark's text (decorative; the brand is named elsewhere).                                                                                                                                                                                                                                                    |
 
 ### FooterBlock
 
@@ -69,8 +73,8 @@ Links from the page to its in-flow "Back to top" target (the skip-link target).
 type FooterBackToTop = {
   /** The target, e.g. "#main". Focus moves there. */
   href: string;
-  /** Default "Back to top". */
-  label?: string;
+  /** The link's words: "Back to top". */
+  label: React.ReactNode;
 };
 ```
 
@@ -156,7 +160,216 @@ type FooterLegalLink = { label: string; href: string; current?: boolean };
 Props for Footer: `footer` props, the kind and its options, the parts' content and the color axes.
 
 ```typescript
-type FooterProps = FooterGuideProps | FooterPageGroundProps;
+type FooterProps = (
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      newsletterUrl?: string;
+      newsletterUrlLabel?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      sitemap: SitemapSection[];
+      sitemapLabel: string;
+      externalLabel?: React.ReactNode;
+      legal: FooterLegalLink[];
+      legalLabel: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      newsletterUrl?: string;
+      newsletterUrlLabel?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      sitemap: SitemapSection[];
+      sitemapLabel: string;
+      externalLabel?: React.ReactNode;
+      legal?: undefined;
+      legalLabel?: undefined;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      newsletterUrl?: string;
+      newsletterUrlLabel?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      sitemap?: undefined;
+      sitemapLabel?: undefined;
+      externalLabel?: undefined;
+      legal: FooterLegalLink[];
+      legalLabel: string;
+    }
+  | {
+      kind?: 'guide';
+      newsletterColumn?: boolean;
+      newsletter?: React.ReactNode;
+      newsletterUrl?: string;
+      newsletterUrlLabel?: React.ReactNode;
+      signoff?: boolean;
+      wordmark?: string;
+      sitemap?: undefined;
+      sitemapLabel?: undefined;
+      externalLabel?: undefined;
+      legal?: undefined;
+      legalLabel?: undefined;
+    }
+  | {
+      kind: 'ruled' | 'minimal';
+      newsletterColumn?: undefined;
+      newsletter?: undefined;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: undefined;
+      signoff?: undefined;
+      wordmark?: undefined;
+      sitemap: SitemapSection[];
+      sitemapLabel: string;
+      externalLabel?: React.ReactNode;
+      legal: FooterLegalLink[];
+      legalLabel: string;
+    }
+  | {
+      kind: 'ruled' | 'minimal';
+      newsletterColumn?: undefined;
+      newsletter?: undefined;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: undefined;
+      signoff?: undefined;
+      wordmark?: undefined;
+      sitemap: SitemapSection[];
+      sitemapLabel: string;
+      externalLabel?: React.ReactNode;
+      legal?: undefined;
+      legalLabel?: undefined;
+    }
+  | {
+      kind: 'ruled' | 'minimal';
+      newsletterColumn?: undefined;
+      newsletter?: undefined;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: undefined;
+      signoff?: undefined;
+      wordmark?: undefined;
+      sitemap?: undefined;
+      sitemapLabel?: undefined;
+      externalLabel?: undefined;
+      legal: FooterLegalLink[];
+      legalLabel: string;
+    }
+  | {
+      kind: 'ruled' | 'minimal';
+      newsletterColumn?: undefined;
+      newsletter?: undefined;
+      newsletterUrl?: undefined;
+      newsletterUrlLabel?: undefined;
+      signoff?: undefined;
+      wordmark?: undefined;
+      sitemap?: undefined;
+      sitemapLabel?: undefined;
+      externalLabel?: undefined;
+      legal?: undefined;
+      legalLabel?: undefined;
+    }
+) & {
+  /**
+   * The footer's band: `night` (default for `guide`, slate × green, amber
+   * action), or a page ground (default `paper` for `ruled` and `minimal`).
+   * Never a field [D177].
+   */
+  preset?: BandPreset;
+  /** The logo link or wordmark, at the head of the brand column. */
+  brand?: React.ReactNode;
+  /** The action blocks: `FooterBlock`s (icon → heading → body → action). */
+  blocks?: React.ReactNode;
+  /** The postal address: mixed case, unlabeled lines (one per line). */
+  address?: React.ReactNode;
+  /** The contact line, middle-dot separated; links underlined at rest. */
+  contact?: FooterContactItem[];
+  /** Social links, outline icons or text. */
+  social?: FooterSocialLink[];
+  /** The © line, e.g. "© 2026 FairGarden". */
+  copyright?: React.ReactNode;
+  /**
+   * The colophon, `type-small` (dates and versions in `<data>` or `<time>`):
+   * "Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last
+   * updated 22 Sept 2026."
+   */
+  colophon?: React.ReactNode;
+  /** The organization's name, first in the printed imprint. */
+  organization?: React.ReactNode;
+  /** An in-flow "Back to top" link; never fixed. */
+  backToTop?: FooterBackToTop;
+  /** A straddle Newsletter (`kind="straddle"`) across the footer's top seam. */
+  straddle?: React.ReactNode;
+  /** Heading level of the block and group headings. Default `2`. */
+  headingLevel?: HeadingLevel;
+  /**
+   * The printed imprint's date line: "Printed on 22 Sept 2026", from a
+   * function given the date. Omitted, the imprint isn't dated.
+   */
+  printedOnText?: Words<[string]>;
+  /** The locale `printedOnText`'s date is written in. Default: the provider's. */
+  locale?: string;
+  /** Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground [D133]. */
+  primary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | null;
+  /** Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted. */
+  secondary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | 'amber'
+    | 'blue'
+    | 'cyan'
+    | 'grass'
+    | 'green'
+    | 'jade'
+    | 'lime'
+    | 'mint'
+    | 'orange'
+    | 'sky'
+    | 'teal'
+    | 'yellow'
+    | null;
+};
 ```
 
 ### FooterSocialLink
@@ -182,7 +395,7 @@ type SitemapLink = {
    * the drawer also match their `currentPath`; the footer reads only this.
    */
   current?: boolean;
-  /** An external site: the arrow-open mark and "(external site)". */
+  /** An external site: the arrow-open mark, named by the component's `externalLabel`. */
   external?: boolean;
   /**
    * A third tier, for the mega panels only: in an `overview` panel the link

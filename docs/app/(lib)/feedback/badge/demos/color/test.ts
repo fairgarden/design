@@ -70,13 +70,13 @@ test('color applies primary and secondary scales, with the static fill on red', 
   await expect(count).toHaveClass(moduleClass('numeric'))
   await expect(count).toHaveClass(moduleClass('primarySlate'))
 
-  // A passed `secondary` overrides the status scale; the glyph still names the status.
+  // A passed `secondary` overrides the status scale.
   const status = badge(demo, 'Status override')
   await expect(status).toHaveClass(moduleClass('warning'))
   await expect(status).toHaveClass(moduleClass('secondaryOrange'))
   await expect(status).not.toHaveClass(moduleClass('secondaryAmber'))
-  await expect(status.getByRole('img', { name: 'Warning', exact: true })).toHaveCount(1)
-  await expect(demo.getByRole('img')).toHaveCount(1)
+  await expect(status.locator('svg')).toHaveCount(1)
+  await expect(demo.getByRole('img')).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

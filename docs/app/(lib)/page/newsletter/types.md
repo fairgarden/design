@@ -8,17 +8,17 @@
 
 The newsletter signup. At most one per page besides the footer block;
 when a page carries one, the footer shows only a link. In print it
-becomes one 0.75 pt box: the heading and "Subscribe at <printUrl>".
+becomes one 0.75 pt box: the heading, `printLabel` and `printUrl`.
 
 **Newsletter Props:**
 
 | Prop             | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                   |
 | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| busy             | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | While the submission is pending: the form is inert and `aria-busy`.                                                                                                                                                                                                                                                                           |
-| busyLabel        | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The busy label, held at the rest width. Default "Sending…".                                                                                                                                                                                                                                                                                   |
+| busy             | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | While the submission is pending: the form is inert and `aria-busy`.                                                                                                                                                                                                                                                                           |
+| busyLabel        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The submit's words while busy, held at the rest width: "Sending…".                                                                                                                                                                                                                                                                            |
 | consent          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Adds an optional consent Checkbox with this label.                                                                                                                                                                                                                                                                                            |
-| emailError       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The error shown when the email is missing or malformed.                                                                                                                                                                                                                                                                                       |
-| emailLabel       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The email field's visible label. Default "Email Address" (title case \[D160]).                                                                                                                                                                                                                                                                |
+| emailError\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The error shown when the email is missing or malformed: "Enter an email&#xA;address, like name\@example.org."                                                                                                                                                                                                                                 |
+| emailLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The email field's visible label: "Email Address" (title case \[D160]).                                                                                                                                                                                                                                                                        |
 | emailPlaceholder | `string`                                                                                                                                                                                                                                                                                                                                           | -       | A placeholder: an example only, never the label; end it with "…".                                                                                                                                                                                                                                                                             |
 | field            | `NewsletterBandField`                                                                                                                                                                                                                                                                                                                              | -       | -                                                                                                                                                                                                                                                                                                                                             |
 | grained          | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                             |
@@ -29,15 +29,17 @@ becomes one 0.75 pt box: the heading and "Subscribe at <printUrl>".
 | legal            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The legal or consent line, `type-small` at weight 600; links are Links,&#xA;underlined at rest.                                                                                                                                                                                                                                               |
 | onSubscribe      | `((values: NewsletterValues, details: Form.SubmitEventDetails) => void)`                                                                                                                                                                                                                                                                           | -       | Called with the values once the form validates.                                                                                                                                                                                                                                                                                               |
 | pitch            | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A one-line pitch, `type-body-ui`, ≤ 2 lines.                                                                                                                                                                                                                                                                                                  |
-| postcode         | `boolean \| string`                                                                                                                                                                                                                                                                                                                                | -       | Adds a postcode field (`true` labels it "Postcode"; a string is its&#xA;label). It shares Email's row from 480 px of form width.                                                                                                                                                                                                              |
+| postcode         | `NewsletterPostcode`                                                                                                                                                                                                                                                                                                                               | -       | Adds a postcode field. It shares Email's row from 480 px of form width.                                                                                                                                                                                                                                                                       |
 | primary          | `'ruby' \| 'bronze' \| 'brown' \| 'crimson' \| 'gold' \| 'gray' \| 'indigo' \| 'iris' \| 'mauve' \| 'olive' \| 'pink' \| 'plum' \| 'purple' \| 'red' \| 'sage' \| 'sand' \| 'slate' \| 'tomato' \| 'violet' \| null`                                                                                                                               | -       | Primary Radix scale: text, field edges and focus rings. Never defaulted \[D133].                                                                                                                                                                                                                                                              |
-| printUrl\*       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The short URL printed in place of the form: "Subscribe at&#xA;example.org/newsletter" (no protocol).                                                                                                                                                                                                                                          |
+| printLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the print says before `printUrl`: "Subscribe at".                                                                                                                                                                                                                                                                                        |
+| printUrl\*       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The short URL printed in place of the form, after `printLabel`: "example.org/newsletter" (no protocol).                                                                                                                                                                                                                                       |
 | reading          | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                             |
 | secondary        | `'ruby' \| 'amber' \| 'blue' \| 'bronze' \| 'brown' \| 'crimson' \| 'cyan' \| 'gold' \| 'grass' \| 'gray' \| 'green' \| 'indigo' \| 'iris' \| 'jade' \| 'lime' \| 'mauve' \| 'mint' \| 'olive' \| 'orange' \| 'pink' \| 'plum' \| 'purple' \| 'red' \| 'sage' \| 'sand' \| 'sky' \| 'slate' \| 'teal' \| 'tomato' \| 'violet' \| 'yellow' \| null` | -       | Secondary Radix scale: the icon, band heading and link underlines. Never defaulted.                                                                                                                                                                                                                                                           |
-| status           | `NewsletterStatusKind`                                                                                                                                                                                                                                                                                                                             | -       | The result: `success` replaces the form with the ● glyph, "Subscribed"&#xA;and `statusMessage`, and moves focus there; `warning` (a server&#xA;failure) shows the ▲ glyph and `statusMessage` above the submit.                                                                                                                               |
-| statusMessage    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The one sentence that goes with the status.                                                                                                                                                                                                                                                                                                   |
-| submitLabel      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The submit's label (and the butted cell's accessible name), title case,&#xA;untracked. Default "Subscribe".                                                                                                                                                                                                                                   |
-| successTitle     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The status word for success. Default "Subscribed".                                                                                                                                                                                                                                                                                            |
+| status           | `NewsletterStatusKind`                                                                                                                                                                                                                                                                                                                             | -       | The result: `success` replaces the form with the ● glyph, `successTitle`&#xA;and `statusMessage`, and moves focus there; `warning` (a server&#xA;failure) shows the ▲ glyph and `statusMessage` above the submit.                                                                                                                             |
+| statusMessage    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The one sentence that goes with the status: what happened, and what to do about a failure.                                                                                                                                                                                                                                                    |
+| submitLabel\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The submit's label (and the butted cell's accessible name), title case,&#xA;untracked: "Subscribe".                                                                                                                                                                                                                                           |
+| successTitle     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The status word for success, before `statusMessage`: "Subscribed".                                                                                                                                                                                                                                                                            |
+| warningLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:".                                                                                                                                                                                                                                                      |
 
 ## Additional Types
 
@@ -55,6 +57,19 @@ The campaign fields a `band` newsletter may sit in \[D177, D180].
 type NewsletterBandField = 'leaf' | 'amber';
 ```
 
+### NewsletterPostcode
+
+The optional postcode field.
+
+```typescript
+type NewsletterPostcode = {
+  /** The field's visible label: "Postcode". */
+  label: React.ReactNode;
+  /** The label's marker: "(optional)". */
+  marker?: React.ReactNode;
+};
+```
+
 ### NewsletterProps
 
 Props for Newsletter: `section` props, the kind (with its card options),
@@ -62,8 +77,187 @@ the heading and copy, the fields, the submission state, the print URL and
 the color axes.
 
 ```typescript
-type NewsletterProps =
-  NewsletterInlineProps | NewsletterStraddleProps | NewsletterBandProps | NewsletterRuledProps;
+type NewsletterProps = (
+  | {
+      kind?: 'inline';
+      icon?: React.ReactNode;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy: boolean;
+      busyLabel: React.ReactNode;
+    }
+  | {
+      kind?: 'inline';
+      icon?: React.ReactNode;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+    }
+  | {
+      kind: 'straddle';
+      icon?: undefined;
+      grained?: boolean;
+      reading?: boolean;
+      field?: undefined;
+      busy: boolean;
+      busyLabel: React.ReactNode;
+    }
+  | {
+      kind: 'straddle';
+      icon?: undefined;
+      grained?: boolean;
+      reading?: boolean;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+    }
+  | {
+      kind: 'band';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: NewsletterBandField;
+      busy: boolean;
+      busyLabel: React.ReactNode;
+    }
+  | {
+      kind: 'band';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: NewsletterBandField;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+    }
+  | {
+      kind: 'ruled';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy: boolean;
+      busyLabel: React.ReactNode;
+    }
+  | {
+      kind: 'ruled';
+      icon?: undefined;
+      grained?: undefined;
+      reading?: undefined;
+      field?: undefined;
+      busy?: false;
+      busyLabel?: React.ReactNode;
+    }
+) & {
+  /**
+   * The heading: `type-itemhead` (inline, straddle, ruled) or `type-h2`
+   * in `--role-heading` (band). It names the section.
+   */
+  heading: React.ReactNode;
+  /** The heading level. Default `2`. */
+  headingLevel?: HeadingLevel;
+  /** A one-line pitch, `type-body-ui`, ≤ 2 lines. */
+  pitch?: React.ReactNode;
+  /**
+   * The legal or consent line, `type-small` at weight 600; links are Links,
+   * underlined at rest.
+   */
+  legal?: React.ReactNode;
+  /** The email field's visible label: "Email Address" (title case [D160]). */
+  emailLabel: React.ReactNode;
+  /** A placeholder: an example only, never the label; end it with "…". */
+  emailPlaceholder?: string;
+  /**
+   * The error shown when the email is missing or malformed: "Enter an email
+   * address, like name@example.org."
+   */
+  emailError: React.ReactNode;
+  /** Adds a postcode field. It shares Email's row from 480 px of form width. */
+  postcode?: NewsletterPostcode;
+  /** Adds an optional consent Checkbox with this label. */
+  consent?: React.ReactNode;
+  /**
+   * The submit's label (and the butted cell's accessible name), title case,
+   * untracked: "Subscribe".
+   */
+  submitLabel: React.ReactNode;
+  /**
+   * The result: `success` replaces the form with the ● glyph, `successTitle`
+   * and `statusMessage`, and moves focus there; `warning` (a server
+   * failure) shows the ▲ glyph and `statusMessage` above the submit.
+   */
+  status?: NewsletterStatusKind;
+  /** The one sentence that goes with the status: what happened, and what to do about a failure. */
+  statusMessage?: React.ReactNode;
+  /** The status word for success, before `statusMessage`: "Subscribed". */
+  successTitle?: React.ReactNode;
+  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". */
+  warningLabel?: React.ReactNode;
+  /** Called with the values once the form validates. */
+  onSubscribe?: (values: NewsletterValues, details: Form.SubmitEventDetails) => void;
+  /** The short URL printed in place of the form, after `printLabel`: "example.org/newsletter" (no protocol). */
+  printUrl: string;
+  /** What the print says before `printUrl`: "Subscribe at". */
+  printLabel: React.ReactNode;
+  /** Primary Radix scale: text, field edges and focus rings. Never defaulted [D133]. */
+  primary?:
+    | 'ruby'
+    | 'bronze'
+    | 'brown'
+    | 'crimson'
+    | 'gold'
+    | 'gray'
+    | 'indigo'
+    | 'iris'
+    | 'mauve'
+    | 'olive'
+    | 'pink'
+    | 'plum'
+    | 'purple'
+    | 'red'
+    | 'sage'
+    | 'sand'
+    | 'slate'
+    | 'tomato'
+    | 'violet'
+    | null;
+  /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
+  secondary?:
+    | 'ruby'
+    | 'amber'
+    | 'blue'
+    | 'bronze'
+    | 'brown'
+    | 'crimson'
+    | 'cyan'
+    | 'gold'
+    | 'grass'
+    | 'gray'
+    | 'green'
+    | 'indigo'
+    | 'iris'
+    | 'jade'
+    | 'lime'
+    | 'mauve'
+    | 'mint'
+    | 'olive'
+    | 'orange'
+    | 'pink'
+    | 'plum'
+    | 'purple'
+    | 'red'
+    | 'sage'
+    | 'sand'
+    | 'sky'
+    | 'slate'
+    | 'teal'
+    | 'tomato'
+    | 'violet'
+    | 'yellow'
+    | null;
+};
 ```
 
 ### newsletterStatus

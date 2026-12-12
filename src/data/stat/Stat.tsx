@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './stat.module.css'
 
 /*
@@ -151,8 +152,21 @@ export function StatBlock(props: StatBlockProps) {
   )
 }
 
+type StatDeltaProps =
+  | {
+      /** The change as words: "12% since 2023". Drawn after a ▲ or ▼, never color alone. */
+      delta: React.ReactNode
+      /** The direction of `delta`: `up` ▲ (default) or `down` ▼. */
+      deltaDirection?: 'up' | 'down'
+      /** What the ▲ or ▼ says to assistive technology: "Up" or "Down". */
+      deltaLabel: React.ReactNode
+    }
+  | { delta?: undefined; deltaDirection?: undefined; deltaLabel?: undefined }
+
 /** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
-export interface StatProps {
+export type StatProps = StatOwnProps & StatDeltaProps
+
+interface StatOwnProps {
   /** The caps label above the figure (`type-label`); author it in sentence case. */
   label?: React.ReactNode
   /**
@@ -165,12 +179,6 @@ export interface StatProps {
   unit?: React.ReactNode
   /** A qualifier ("per plot") in `type-caption`; pass a `TooltipTrigger kind="term"` for a defined term. */
   qualifier?: React.ReactNode
-  /** The change as words: "12% since 2023". Drawn after a ▲ or ▼, never color alone. */
-  delta?: React.ReactNode
-  /** The direction of `delta`: `up` ▲ or `down` ▼. */
-  deltaDirection?: 'up' | 'down'
-  /** The glyph's accessible name. Default "Up" or "Down". */
-  deltaLabel?: string
   /** The source: a note reference (§8.12), in `type-small`. */
   source?: React.ReactNode
   className?: string
@@ -209,12 +217,12 @@ export function Stat(props: StatProps) {
         <svg
           className={styles.deltaGlyph}
           viewBox="0 0 16 16"
-          role="img"
-          aria-label={deltaLabel ?? (deltaDirection === 'down' ? 'Down' : 'Up')}
+          aria-hidden="true"
           focusable="false"
         >
           <path d={deltaDirection === 'down' ? 'M8 13 2 3h12z' : 'M8 3l6 10H2z'} />
         </svg>
+        <VisuallyHidden>{deltaLabel}</VisuallyHidden>{' '}
         {delta}
       </>
     )

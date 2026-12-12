@@ -12,7 +12,7 @@ const shifts = [
 
 export function TableSchedule() {
   return (
-    <Email preview="Your volunteer shifts this week">
+    <Email preview="Your volunteer shifts this week" lang="en">
       <Section gap={5}>
         <Text type="h2">Your Shifts This Week</Text>
         <Table notes="Closed-toe shoes, please. Gloves are provided.">

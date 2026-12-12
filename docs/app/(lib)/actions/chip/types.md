@@ -16,11 +16,11 @@ edge, the label in `type-body-ui` and the × (`close`, inline tier) in a
 | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------- |
 | onRemove     | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)`                                                                                                                                                                                                                                                                               | -       | Called when the × is pressed. Omitted, the chip renders without its ×&#xA;(a read-only value).                                         |
 | primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edge, label, × and focus rings. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                      |
-| removeLabel  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The ×'s accessible name. Default "Remove \[label]" when `children` is a&#xA;string, otherwise "Remove".                                |
+| removeLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The ×'s accessible name, with the value in it: "Remove Oak Savanna".                                                                   |
 | removeRender | `ReactElement`                                                                                                                                                                                                                                                                                                                                     | -       | Replaces the × element, e.g. `<Combobox.ChipRemove />`, which then&#xA;receives the module's class, the glyph and the accessible name. |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: accepted for the shared contract; unused. Never defaulted.                                                      |
 | disabled     | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The value can't be removed: muted label and ×, dotted edge. Default `false`.                                                           |
-| children     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The chosen value, e.g. "Oak Savanna". Never truncated in print.                                                                        |
+| children\*   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The chosen value, e.g. "Oak Savanna". Never truncated in print.                                                                        |
 
 ## Additional Types
 
@@ -45,19 +45,15 @@ type chipParts = { base: string; label: string; remove: string; edge: string; ed
 Props for Chip: `span` props, `render`, the remove handler and label, and the color axes.
 
 ```typescript
-type ChipProps = {
+type ChipProps = (
+  | {
+      onRemove: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+      removeLabel: React.ReactNode;
+    }
+  | { onRemove?: undefined; removeLabel?: undefined }
+) & {
   /** The chosen value, e.g. "Oak Savanna". Never truncated in print. */
   children: React.ReactNode;
-  /**
-   * Called when the × is pressed. Omitted, the chip renders without its ×
-   * (a read-only value).
-   */
-  onRemove?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
-  /**
-   * The ×'s accessible name. Default "Remove [label]" when `children` is a
-   * string, otherwise "Remove".
-   */
-  removeLabel?: string;
   /**
    * Replaces the × element, e.g. `<Combobox.ChipRemove />`, which then
    * receives the module's class, the glyph and the accessible name.

@@ -27,6 +27,8 @@ export type SearchDialogTriggerProps = {
   /** The dialog is open: the trigger's box hands its names to the dialog's and hides. */
   open: boolean
   label: string
+  /** The Control key's words, for the hint. */
+  controlLabel: string | undefined
   keyboardShortcut: boolean
   onClick: () => void
   primary: SearchDialogVariants['primary']
@@ -41,10 +43,20 @@ export type SearchDialogTriggerProps = {
  * always, `visibility: hidden` while open.
  */
 export function SearchDialogTrigger(props: SearchDialogTriggerProps): React.JSX.Element {
-  const { ref, name, open, label, keyboardShortcut, onClick, primary, secondary, className } =
-    props
+  const {
+    ref,
+    name,
+    open,
+    label,
+    controlLabel,
+    keyboardShortcut,
+    onClick,
+    primary,
+    secondary,
+    className,
+  } = props
   const scope = useScopeAttributes()
-  const shortcut = useShortcutLabel()
+  const shortcut = useShortcutLabel(controlLabel)
   const hint = keyboardShortcut ? shortcut : null
 
   return (

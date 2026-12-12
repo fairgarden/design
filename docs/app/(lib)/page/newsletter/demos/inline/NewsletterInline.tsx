@@ -47,6 +47,12 @@ export function NewsletterInline() {
               setStatus('success')
             }, 1200)
           }}
+          emailLabel="Email Address"
+          emailError="Enter an email address, like name@example.org."
+          submitLabel="Subscribe"
+          busyLabel="Sending…"
+          successTitle="Subscribed"
+          printLabel="Subscribe at"
         />
       </div>
     </Ground>

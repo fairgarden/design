@@ -29,6 +29,7 @@ import {
   useScope,
   type PageGroundPreset,
 } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './section-bar.module.css'
 
 /*
@@ -125,11 +126,39 @@ export interface SectionBarSection {
 export interface SectionBarListen {
   /** The recordings' anchor, e.g. "#recordings"; following it moves focus to that heading. */
   href: string
-  /** Default "Listen". */
-  label?: React.ReactNode
+  /** The link's words: "Listen". */
+  label: React.ReactNode
   /** The number of recordings, shown in a count Badge. */
   count?: number
 }
+
+/** The tab strip's way back up [D184]. */
+export interface SectionBarToTop {
+  /** The skip link's target, e.g. "#main". Focus moves there. */
+  href: string
+  /** The cell's accessible name: "Back to top". */
+  label: React.ReactNode
+}
+
+type SectionBarItemsProps =
+  | {
+      /** The ancestors, root first: the inline breadcrumb from `--md-n-above`, the staircase below it. */
+      items: readonly BreadcrumbCrumb[]
+      /** The staircase toggle's accessible name: "Page path". */
+      toggleLabel: React.ReactNode
+      /** Accessible name and tooltip of the breadcrumb's "…" button: "More levels". */
+      overflowLabel: React.ReactNode
+    }
+  | { items?: undefined; toggleLabel?: undefined; overflowLabel?: undefined }
+
+type SectionBarSectionsProps =
+  | {
+      /** The page's sections, in order: the Jump list, the base title and the tab strip. */
+      sections: readonly SectionBarSection[]
+      /** The Jump trigger's words, which also name its panel: "Jump to". */
+      jumpLabel: React.ReactNode
+    }
+  | { sections?: undefined; jumpLabel?: undefined }
 
 type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
   /** The optional top rule: `--border-size-2` in the brand green, decorative like the strip. Default `false`. */
@@ -146,14 +175,12 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   secondary?: SectionBarVariants['secondary']
   /** The page ground of the band the bar covers. Default: the enclosing page ground, else `paper`. */
   preset?: PageGroundPreset
-  /** The landmark's name. Default "In this section". */
-  label?: string
-  /** The ancestors, root first: the inline breadcrumb from `--md-n-above`, the staircase below it. */
-  items?: readonly BreadcrumbCrumb[]
+  /** The landmark's name: "In this section". */
+  label: string
+  /** The name of the breadcrumb landmark inside it: "Breadcrumb". */
+  breadcrumbLabel: string
   /** The current page: the last crumb, at `--font-weight-7`, acting as the title [D184]. */
   current: React.ReactNode
-  /** The page's sections, in order: the Jump list, the base title and the tab strip. */
-  sections?: readonly SectionBarSection[]
   /** The section in view, controlled. Omitted, the bar follows scroll (scrollspy). */
   activeSection?: string
   /** Called when the section in view changes. */
@@ -163,10 +190,6 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
    * or re-enters (`false`) the viewport top [D183]. Pass it to wire `docked`.
    */
   onDockChange?: (docked: boolean) => void
-  /** The Jump trigger's word. Default "Jump to". */
-  jumpLabel?: string
-  /** The staircase toggle's accessible name. Default "Page path". */
-  toggleLabel?: string
   /** End tools, such as the §9.4 audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel. */
   tools?: React.ReactNode
   /** Share links (inline-tier icon links), from `--xl-n-above` [D184]. */
@@ -207,23 +230,28 @@ type SectionBarKindProps =
     }
   | {
       kind: 'tabs'
-      /**
-       * The `toTop` cell's target: the skip link's target, e.g. "#main". It
-       * moves focus there. Omitted, no cell.
-       */
-      toTop?: string
+      /** The `toTop` cell at the strip's start. Omitted, no cell. */
+      toTop?: SectionBarToTop
       search?: never
       listen?: never
     }
 
 /** Props for SectionBar: `nav` props, the kind with its parts, the path, the sections and the color axes. */
-export type SectionBarProps = SectionBarCommonProps & SectionBarKindProps
+export type SectionBarProps = SectionBarCommonProps &
+  SectionBarItemsProps &
+  SectionBarSectionsProps &
+  SectionBarKindProps
 
 type SectionBarAllProps = SectionBarCommonProps & {
   kind?: SectionBarKind
+  items?: readonly BreadcrumbCrumb[]
+  toggleLabel?: React.ReactNode
+  overflowLabel?: React.ReactNode
+  sections?: readonly SectionBarSection[]
+  jumpLabel?: React.ReactNode
   search?: React.ReactNode
   listen?: SectionBarListen
-  toTop?: string
+  toTop?: SectionBarToTop
 }
 
 /**
@@ -293,8 +321,7 @@ function useSectionInView(
 }
 
 /**
- * The page's sticky section bar: a Base UI Toolbar in a `nav` named "In
- * this section", on the covered band's page ground, with a
+ * The page's sticky section bar: a Base UI Toolbar in a `nav`, on the covered band's page ground, with a
  * `--border-size-1` `--role-rule` bottom rule and no shadow; one line, at
  * least `--fgd-size-hit` tall.
  *
@@ -304,7 +331,7 @@ function useSectionInView(
  * - From `--md-n-above`: the inline breadcrumb (root → current, the current
  *   crumb at `--font-weight-7`) replaces glyph and title, and the Jump label
  *   carries the section in view, announced politely once per change.
- * - The Jump panel is a Popover of links in a `nav` "On this page",
+ * - The Jump panel is a Popover of links in a `nav` named by the trigger,
  *   `--size-px-14` wide: Tab moves through the links, Escape closes it, and
  *   following a link closes it and moves focus to the section's heading.
  * - `kind="tabs"`: from `--lg-n-above`, with 6 or fewer sections, equal
@@ -325,15 +352,17 @@ export function SectionBar(props: SectionBarProps) {
     primary,
     secondary,
     preset: presetProp,
-    label = 'In this section',
+    label,
+    breadcrumbLabel,
     items = [],
     current,
     sections = [],
     activeSection,
     onActiveSectionChange,
     onDockChange,
-    jumpLabel = 'Jump to',
-    toggleLabel = 'Page path',
+    jumpLabel,
+    toggleLabel,
+    overflowLabel,
     tools,
     share,
     search,
@@ -354,6 +383,7 @@ export function SectionBar(props: SectionBarProps) {
 
   const barRef = React.useRef<HTMLElement | null>(null)
   const sentinelRef = React.useRef<HTMLSpanElement | null>(null)
+  const jumpLabelId = React.useId()
   const pendingFocus = React.useRef<HTMLElement | null>(null)
   const [jumpOpen, setJumpOpen] = React.useState(false)
   // The Jump trigger's ring (or box) grows into the panel's frame [D204].
@@ -415,6 +445,8 @@ export function SectionBar(props: SectionBarProps) {
   // staircase in its own Collapsible below. Its links join the toolbar.
   const crumbs = (
     <Breadcrumb
+      aria-label={breadcrumbLabel}
+      overflowLabel={overflowLabel}
       kind="staircase"
       withStaircase={false}
       printLine={false}
@@ -436,7 +468,9 @@ export function SectionBar(props: SectionBarProps) {
           className={cx(styles.jumpTrigger, iconHost)}
         >
           <span className={styles.jumpLabel}>
-            <span className={styles.jumpStatic}>{jumpLabel}</span>
+            <span id={jumpLabelId} className={styles.jumpStatic}>
+              {jumpLabel}
+            </span>
             <span className={styles.jumpLive}>
               <span className={styles.visuallyHidden}>{jumpLabel}: </span>
               {activeLabel ?? jumpLabel}
@@ -464,7 +498,7 @@ export function SectionBar(props: SectionBarProps) {
               }}
             >
               <OverlayScope>
-                <nav aria-label="On this page" className={styles.jumpNav}>
+                <nav aria-labelledby={jumpLabelId} className={styles.jumpNav}>
                   <ol className={styles.jumpList}>
                     {sections.map((section) => (
                       <li key={section.id}>
@@ -497,11 +531,11 @@ export function SectionBar(props: SectionBarProps) {
         {toTop != null ? (
           <li className={styles.toTopItem}>
             <BaseToolbar.Link
-              href={toTop}
-              aria-label="Back to top"
+              href={toTop.href}
               className={cx(styles.toTop, iconHost)}
-              onClick={() => focusTargetFor(toTop, false)?.focus({ preventScroll: true })}
+              onClick={() => focusTargetFor(toTop.href, false)?.focus({ preventScroll: true })}
             >
+              <VisuallyHidden>{toTop.label}</VisuallyHidden>
               <Icon name="arrow_upward" weight="interactive" />
             </BaseToolbar.Link>
           </li>
@@ -534,7 +568,7 @@ export function SectionBar(props: SectionBarProps) {
           />
         }
       >
-        {listen.label ?? 'Listen'}
+        {listen.label}
         {listen.count != null ? (
           <Badge numeric className={styles.listenCount}>
             {listen.count}
@@ -550,8 +584,8 @@ export function SectionBar(props: SectionBarProps) {
           <BaseCollapsible.Trigger
             render={<BaseToolbar.Button />}
             className={styles.glyph}
-            aria-label={toggleLabel}
           >
+            <VisuallyHidden>{toggleLabel}</VisuallyHidden>
             <DisclosureGlyph size="chrome" />
           </BaseCollapsible.Trigger>
         ) : null}

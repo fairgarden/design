@@ -33,7 +33,7 @@ const related = [
 
 export function IndexRowsKinds() {
   return (
-    <Email preview="This month at Riverside Food Bank">
+    <Email preview="This month at Riverside Food Bank" lang="en">
       <Section gap={8}>
         <IndexRows kind="article">
           <IndexRowsHeader>

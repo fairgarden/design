@@ -8,11 +8,11 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function LinkKinds() {
   return (
-    <Email preview="Links in email">
+    <Email preview="Links in email" lang="en">
       <Section gap={5}>
         <Text>
           The <Link href="https://example.org/report">2026 annual report</Link> is out, with a letter from our{' '}
-          <Link href="https://example.org/board" external>
+          <Link href="https://example.org/board" external externalLabel="(external site)">
             board chair
           </Link>
           .

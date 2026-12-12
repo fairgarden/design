@@ -10,6 +10,10 @@ export function NewsletterBand() {
         heading="Field Notes, Every Friday"
         pitch="One story, one walk and one thing to do this weekend."
         printUrl="example.org/notes"
+        emailLabel="Email Address"
+        emailError="Enter an email address, like name@example.org."
+        submitLabel="Subscribe"
+        printLabel="Subscribe at"
       />
       <Newsletter
         kind="band"
@@ -18,6 +22,9 @@ export function NewsletterBand() {
         pitch="We'll send dates and places near you."
         submitLabel="Count Me In"
         printUrl="example.org/planting"
+        emailLabel="Email Address"
+        emailError="Enter an email address, like name@example.org."
+        printLabel="Subscribe at"
       />
       <Newsletter
         kind="ruled"
@@ -25,6 +32,12 @@ export function NewsletterBand() {
         printUrl="example.org/letters"
         status="warning"
         statusMessage="We couldn't reach the server. Try again in a minute."
+        emailLabel="Email Address"
+        emailError="Enter an email address, like name@example.org."
+        submitLabel="Subscribe"
+        successTitle="Subscribed"
+        warningLabel="Warning:"
+        printLabel="Subscribe at"
       />
     </div>
   )

@@ -3,6 +3,7 @@ import { Html, Head, Section } from 'react-email'
 
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import type { PageGroundPreset } from '../../utils/presets'
+import { getDirection } from '../../utils/direction'
 import { expandEmail } from '../../utils/email/expand'
 import { DEFAULT_FONT_ORIGIN, fontFaceCss, fontSubsets } from '../../utils/email/fonts'
 import { groundEmailScope, resolve, rootEmailScope, type Appearance, type PrintMode, type Read } from '../../utils/email/scope'
@@ -23,9 +24,9 @@ export interface EmailProps {
   preview?: string
   /** The document's `<title>`. Default: `preview`. */
   title?: string
-  /** The language of the email. Default `en`. */
-  lang?: string
-  /** The direction of the email. Default `ltr`. */
+  /** The language of the email, a BCP 47 locale such as `fr` or `en-US`. Its numbers are written in it too. */
+  lang: string
+  /** The direction of the email. Default: the direction `lang` is written in. */
   dir?: 'ltr' | 'rtl'
   /**
    * The page ground (§1.4.2) [D176]: `paper` (default), `white`, or one
@@ -143,8 +144,8 @@ export function Email(props: EmailProps) {
   const {
     preview,
     title,
-    lang = 'en',
-    dir = 'ltr',
+    lang,
+    dir = getDirection(lang),
     ground = 'paper',
     primary,
     secondary,
@@ -156,7 +157,7 @@ export function Email(props: EmailProps) {
     children,
   } = props
 
-  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print })
+  const root = rootEmailScope({ appearance, width: EMAIL_WIDTH, print, lang })
   const { scope } = groundEmailScope(root, { preset: ground, kind: 'band', primary, secondary, action })
   // Expanding the children registers their rules, so the head is written after.
   const body = expandEmail(children, scope)

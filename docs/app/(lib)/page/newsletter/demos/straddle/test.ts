@@ -1,10 +1,6 @@
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
-
-// Ground's own element. Every component root writes data-ground too, so
-// the Ground is the one carrying a class of ground.module.css, whose hash
-// is NWVyXW: Next names a production CSS module class `<hash>_<name>`.
-const GROUND = '[class*="NWVyXW_"]'
+import { groundSelector } from '../../../../moduleSelector'
 
 // The standalone demo route, derived from this file's location under `app`.
 // Route groups such as `(lib)` are not part of the URL.
@@ -34,15 +30,17 @@ test('straddle shows the royal card across the night band', async ({ page }) => 
   const demo = await openDemo(page)
 
   // The paper band above follows the page mode; the night band below is always dark.
-  await expect(demo.locator(`[data-ground="paper"]${GROUND}`)).toHaveCount(1)
-  await expect(demo.locator(`[data-ground="paper"]${GROUND}`)).not.toHaveAttribute('data-theme', /.+/)
-  const night = demo.locator(`[data-ground="night"]${GROUND}`)
+  // Every component root writes data-ground too; this is a Ground's own element.
+  const ground = await groundSelector(page)
+  await expect(demo.locator(`[data-ground="paper"]${ground}`)).toHaveCount(1)
+  await expect(demo.locator(`[data-ground="paper"]${ground}`)).not.toHaveAttribute('data-theme', /.+/)
+  const night = demo.locator(`[data-ground="night"]${ground}`)
   await expect(night).toHaveAttribute('data-theme', 'dark')
 
   const card = night.getByRole('region', { name: 'Get the Latest Garden Stewardship News' })
   await expect(card).toBeVisible()
   // The card is the page's one royal field, always dark.
-  const royal = card.locator(`[data-ground="royal"]${GROUND}`)
+  const royal = card.locator(`[data-ground="royal"]${ground}`)
   await expect(royal).toHaveCount(1)
   await expect(royal).toHaveAttribute('data-theme', 'dark')
 

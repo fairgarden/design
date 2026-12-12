@@ -21,7 +21,7 @@ import { DemoToolbarKinds } from './demos/kinds'
 
 <DemoToolbarKinds.Title />
 
-`list` (the default) puts the mono count first and its actions at the end. `figure` spreads its groups under the figure. A toolbar reflows on its own width and never scrolls or wraps: below 768 px a `text` Button with an icon shows only its glyph, its label kept as the accessible name and shown in a tooltip, and `lowPriority` items leave the row for `ToolbarMore`, whose menu lists them again. From 768 px labels and low-priority items return and "More" goes. The root is an inline-size container named `toolbar`. Drag a frame's corner to watch the reflow.
+`list` (the default) puts the mono count first and its actions at the end. `figure` spreads its groups under the figure. A toolbar reflows on its own width and never scrolls or wraps: below 768 px a `text` Button with an icon shows only its glyph, its label kept as the accessible name and shown in a tooltip, and `lowPriority` items leave the row for `ToolbarMore`, whose menu lists them again. From 768 px labels and low-priority items return and `ToolbarMore` goes. The root is an inline-size container named `toolbar`. Drag a frame's corner to watch the reflow.
 
 <DemoToolbarKinds />
 

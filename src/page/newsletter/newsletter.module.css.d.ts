@@ -31,7 +31,6 @@ declare const styles: {
   readonly "straddle": string;
   readonly "submit": string;
   readonly "success": string;
-  readonly "visuallyHidden": string;
   readonly "warning": string;
 };
 export = styles;

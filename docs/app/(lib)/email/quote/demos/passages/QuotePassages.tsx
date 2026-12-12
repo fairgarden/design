@@ -7,7 +7,7 @@ import { Quote, QuoteAttribution, QuoteSource, QuoteText } from '@fairgarden/des
 
 export function QuotePassages() {
   return (
-    <Email preview="The meadow, three years on">
+    <Email preview="The meadow, three years on" lang="en">
       <Section gap={5}>
         <Quote kind="epigraph">
           <QuoteText>

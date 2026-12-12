@@ -14,7 +14,7 @@ import {
 
 export function QuoteTestimonials() {
   return (
-    <Email preview="What our neighbors say about the pantry">
+    <Email preview="What our neighbors say about the pantry" lang="en">
       <Ground preset="meadow">
         <Section>
           <Quote kind="band">

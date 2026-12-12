@@ -9,7 +9,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function SpecGridMembership() {
   return (
-    <Email preview="Your Steward membership ends on December 31">
+    <Email preview="Your Steward membership ends on December 31" lang="en">
       <Section>
         <Ground kind="field" preset="forest">
           <Stack gap={5}>

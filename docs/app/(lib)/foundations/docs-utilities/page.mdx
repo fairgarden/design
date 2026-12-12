@@ -64,6 +64,7 @@ export const TypesButton = createTypes(import.meta.url, Button)
 The options:
 
 - `Link`: renders links to internal paths (`/…`), such as next/link, as the Link's element. Default: a plain `a`.
+- `externalLabel`: what the external mark says to assistive technology, "(external site)". The map is made once for every page, so in several languages pass an element that finds the page's own.
 - `Image`: renders `img`, such as next/image. Default: the plain element.
 - `Content`, `ContentLoading` and `highlightAfter`: the fenced blocks' `CodeHighlighter` slots. Defaults: `CodeBlockLazy`, `CodeBlockLoading` and the engine's own (`'idle'`).
 - `sourceEnhancers`: the enhancers the server runs on the blocks' code. Default: [`serverSourceEnhancers`](#serversourceenhancers), so each block's emphasis window is in the server HTML. Pass `[]` to run none.

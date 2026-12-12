@@ -8,7 +8,7 @@ import { Hero } from '@fairgarden/design/email/hero'
 
 export function HeroSplit() {
   return (
-    <Email preview="Join us for the spring planting day at the Mill Road garden.">
+    <Email preview="Join us for the spring planting day at the Mill Road garden." lang="en">
       <Section gap={5}>
         <Hero
           kind="split"

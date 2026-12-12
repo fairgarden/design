@@ -11,7 +11,7 @@ export function FigureSideCaption() {
           <path className={styles.series} d="M40 150 110 120l70-70 70 20 70 40 70 10 70 20" />
         </svg>
       </FigureMedia>
-      <FigureCaption number={4} credit="Source: County water survey">
+      <FigureCaption label="Fig. 4" credit="Source: County water survey">
         Water level peaks in April, a month earlier than in 2020.
       </FigureCaption>
     </Figure>

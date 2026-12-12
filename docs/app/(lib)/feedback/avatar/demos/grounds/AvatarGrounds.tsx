@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Avatar,
   AvatarFallback,
@@ -28,7 +30,7 @@ export function AvatarGrounds() {
               <AvatarStatus status="success" label="Online" />
             </Avatar>
           </div>
-          <AvatarGroup size="sm" aria-label="Volunteers">
+          <AvatarGroup size="sm" aria-label="Volunteers" moreLabel={(count) => `${count} more`}>
             <Avatar>
               <AvatarImage src={portrait} alt="Ana Díaz" />
               <AvatarFallback>AD</AvatarFallback>

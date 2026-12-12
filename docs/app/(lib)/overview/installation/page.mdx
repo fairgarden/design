@@ -36,7 +36,7 @@ import '@fairgarden/design/utils/fonts'
 
 ## ClientProvider
 
-`ClientProvider` gives the design system and Base UI the locale and its writing direction. Place it once, inside `<html lang>`. `useLocale()` reads it back.
+`ClientProvider` gives the design system and Base UI the locale and its writing direction. Place it once, inside `<html lang>`. Numbers and dates the components format follow it. `useLocale()` reads it back. The words are the app's: see [Localization](../localization/page.mdx).
 
 ```tsx filename=layout.tsx
 import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'

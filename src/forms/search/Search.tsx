@@ -18,6 +18,7 @@ import { highlightMatch } from '../../utils/highlightMatch'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, type Words } from '../../utils/words'
 import styles from './search.module.css'
 
 /*
@@ -100,7 +101,72 @@ function isGroups(items: SearchItems): items is readonly SearchSuggestionGroup[]
   return items.length > 0 && 'items' in items[0]
 }
 
-interface SearchFieldProps {
+type SearchItemsProps =
+  | {
+      /** The suggestions, or titled groups. Pass `filter={null}` when the server filters them. */
+      items: SearchItems
+      /**
+       * The empty status: "No results for 'hemlok'", from a function given
+       * the query, or words without it. Add a next step where you can.
+       */
+      emptyText: Words<[query: string]>
+    }
+  | { items?: undefined; emptyText?: undefined }
+
+type SearchLoadingProps =
+  | {
+      /** Shows `loadingText` in the status row while suggestions load. */
+      loading: boolean
+      /** The status while suggestions load: "Searching…". */
+      loadingText: React.ReactNode
+    }
+  | { loading?: false; loadingText?: React.ReactNode }
+
+type SearchSeeAllProps =
+  | {
+      /** The "See all results" row's destination for a query. */
+      seeAllHref: (query: string) => string
+      /** The "See all" row's words: "See all results for 'hemlock'", from a function given the query. */
+      seeAllText: Words<[query: string]>
+    }
+  | { seeAllHref?: undefined; seeAllText?: undefined }
+
+type SearchSubmitProps =
+  | {
+      kind?: 'boxed' | 'docked'
+      /** Hides the butted submit (boxed and docked); Enter still submits. */
+      hideSubmit?: false
+      /** The submit cell's accessible name (and label from `--md-n-above` when `submitLabelled`): "Search". */
+      submitLabel: React.ReactNode
+      /** Shows the submit's label from `--md-n-above`. Default `false`: the icon-only cell. */
+      submitLabelled?: boolean
+    }
+  | {
+      kind?: 'boxed' | 'docked'
+      hideSubmit: true
+      submitLabel?: undefined
+      submitLabelled?: undefined
+    }
+  | {
+      /**
+       * `boxed` (default): the field box with the butted submit. `ruled`:
+       * the field between two --border-size-2 rules. `docked`: the boxed
+       * field in the full-width top bar. `trigger`: the header's icon-only
+       * Button that opens the search sheet or bar.
+       */
+      kind: 'ruled'
+      hideSubmit?: boolean
+      submitLabel?: undefined
+      submitLabelled?: undefined
+    }
+
+type SearchFieldProps = SearchFieldOwnProps &
+  SearchItemsProps &
+  SearchLoadingProps &
+  SearchSeeAllProps &
+  SearchSubmitProps
+
+interface SearchFieldOwnProps {
   /**
    * The field's label and the landmark's name ("Search the guide"). A
    * placeholder never replaces it.
@@ -108,8 +174,10 @@ interface SearchFieldProps {
   label: string
   /** Shows `label` above the field. Default `false`: it names the input for assistive technology. */
   labelVisible?: boolean
-  /** Default "Search…", ending in the ellipsis character. */
+  /** The input's placeholder, ending in "…"; never the label. */
   placeholder?: string
+  /** The clear ×'s accessible name: "Clear search". */
+  clearLabel: React.ReactNode
   /** The query, controlled. */
   value?: string
   /** The initial query. */
@@ -121,26 +189,10 @@ interface SearchFieldProps {
   action?: string
   /** The query's name in a native submission. Default `q`. */
   name?: string
-  /** The suggestions, or titled groups. Pass `filter={null}` when the server filters them. */
-  items?: SearchItems
   /** Base UI's filter; `null` when the server already filtered the items. */
   filter?: BaseAutocomplete.Root.Props<SearchSuggestion>['filter']
   /** Status text: "12 results". Announced politely. */
   status?: React.ReactNode
-  /** Shows "Searching…" in the status row while suggestions load. */
-  loading?: boolean
-  /** The empty status. Default "No results for '[query]'"; add a next step where you can. */
-  emptyText?: (query: string) => React.ReactNode
-  /** The "See all results" row's destination for a query. */
-  seeAllHref?: (query: string) => string
-  /** The "See all" row's words. Default "See all results for '[query]'". */
-  seeAllText?: (query: string) => React.ReactNode
-  /** The submit cell's accessible name (and label from `--md-n-above` when `submitLabelled`). Default "Search". */
-  submitLabel?: string
-  /** Shows the submit's label from `--md-n-above`. Default `false`: the icon-only cell. */
-  submitLabelled?: boolean
-  /** Hides the butted submit (boxed and docked); Enter still submits. */
-  hideSubmit?: boolean
   /** Submits the chosen suggestion when a row is pressed. */
   submitOnItemClick?: boolean
   disabled?: boolean
@@ -164,7 +216,7 @@ interface SearchFieldProps {
 
 interface SearchTriggerProps {
   /** The trigger's accessible name ("Search"). */
-  label: string
+  label: React.ReactNode
   /** Opens the app's search sheet (a Dialog below `--lg-n-above`) or docked bar. */
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
   /** Base UI `render`, to compose the trigger with a Dialog trigger. */
@@ -181,17 +233,7 @@ interface SearchTriggerProps {
  * Props for Search. `kind="trigger"` takes only the trigger props; the
  * other kinds take the field props.
  */
-export type SearchProps =
-  | ({
-      /**
-       * `boxed` (default): the field box with the butted submit. `ruled`:
-       * the field between two --border-size-2 rules. `docked`: the boxed
-       * field in the full-width top bar. `trigger`: the header's icon-only
-       * Button that opens the search sheet or bar.
-       */
-      kind?: 'boxed' | 'ruled' | 'docked'
-    } & SearchFieldProps)
-  | ({ kind: 'trigger' } & SearchTriggerProps)
+export type SearchProps = SearchFieldProps | ({ kind: 'trigger' } & SearchTriggerProps)
 
 /**
  * Search in a `search` landmark. Matches are marked by weight, never
@@ -219,12 +261,13 @@ export function Search(props: SearchProps) {
   return <SearchField {...props} />
 }
 
-function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFieldProps) {
+function SearchField(props: SearchFieldProps) {
   const {
     kind,
     label,
     labelVisible = false,
-    placeholder = 'Search…',
+    placeholder,
+    clearLabel,
     value,
     defaultValue,
     onValueChange,
@@ -235,10 +278,11 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
     filter,
     status,
     loading = false,
-    emptyText = (query: string) => `No results for '${query}'`,
+    loadingText,
+    emptyText,
     seeAllHref,
-    seeAllText = (query: string) => `See all results for '${query}'`,
-    submitLabel = 'Search',
+    seeAllText,
+    submitLabel,
     submitLabelled = false,
     hideSubmit = false,
     submitOnItemClick,
@@ -340,7 +384,7 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
           <BaseAutocomplete.Clear
             render={
               <Button iconOnly size="sm" icon="close">
-                Clear search
+                {clearLabel}
               </Button>
             }
           />
@@ -391,10 +435,10 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
             >
               <OverlayScope>
                 <BaseAutocomplete.Status className={styles.status}>
-                  {loading ? 'Searching…' : status}
+                  {loading ? loadingText : status}
                 </BaseAutocomplete.Status>
                 <BaseAutocomplete.Empty className={styles.status}>
-                  {loading || trimmed === '' ? null : emptyText(trimmed)}
+                  {loading || trimmed === '' ? null : say(emptyText, trimmed)}
                 </BaseAutocomplete.Empty>
                 <BaseAutocomplete.List className={styles.list}>
                   {/* Render the groups Base UI filtered, not the `items` prop, so rows narrow. */}
@@ -418,7 +462,7 @@ function SearchField(props: { kind?: 'boxed' | 'ruled' | 'docked' } & SearchFiel
                 {seeAllHref && trimmed !== '' ? (
                   <div className={styles.seeAll}>
                     <Link kind="standalone" href={seeAllHref(trimmed)}>
-                      {seeAllText(trimmed)}
+                      {say(seeAllText, trimmed)}
                     </Link>
                   </div>
                 ) : null}

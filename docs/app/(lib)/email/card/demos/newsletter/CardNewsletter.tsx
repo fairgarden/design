@@ -21,7 +21,7 @@ const photo = (id: string, width: number, height: number) =>
 
 export function CardNewsletter() {
   return (
-    <Email preview="Riverside Community Garden: news for May">
+    <Email preview="Riverside Community Garden: news for May" lang="en">
       <Section gap={5}>
         <Text type="h2">News from the garden</Text>
         <Card faced>

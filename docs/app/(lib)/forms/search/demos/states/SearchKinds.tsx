@@ -41,6 +41,10 @@ export function SearchKinds() {
           seeAllHref={(query) => `#results-${encodeURIComponent(query)}`}
           submitLabelled
           onSubmit={(query) => setSubmitted(query)}
+          clearLabel="Clear search"
+          submitLabel="Search"
+          emptyText={(query) => `No results for '${query}'`}
+          seeAllText={(query) => `See all results for '${query}'`}
         />
         <p className={styles.label} aria-live="polite">
           {submitted ? `Searched for "${submitted}"` : 'Type "egret", then press Enter.'}
@@ -48,7 +52,12 @@ export function SearchKinds() {
       </div>
       <div>
         <p className={styles.label}>ruled</p>
-        <Search kind="ruled" label="Filter events" placeholder="Filter events…" />
+        <Search
+          kind="ruled"
+          label="Filter events"
+          placeholder="Filter events…"
+          clearLabel="Clear search"
+        />
       </div>
       <div>
         <p className={styles.label}>trigger</p>
@@ -57,7 +66,15 @@ export function SearchKinds() {
       <div>
         <p className={styles.label}>docked</p>
         <div className={styles.dockFrame}>
-          <Search kind="docked" label="Search the guide" items={suggestions} />
+          <Search
+            kind="docked"
+            label="Search the guide"
+            items={suggestions}
+            placeholder="Search…"
+            clearLabel="Clear search"
+            submitLabel="Search"
+            emptyText={(query) => `No results for '${query}'`}
+          />
           <p>Scroll this frame: the docked bar holds the top edge, alone.</p>
           <p>Herons stand still in the shallows and strike fast.</p>
           <p>Egrets hunt the same water in brighter white.</p>

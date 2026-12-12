@@ -7,6 +7,8 @@ import { DisclosureGlyph } from '../../disclosure/collapsible'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { SWAP_DURATION_MS } from '../../utils/tokens'
+import { say } from '../../utils/words'
+import { useCodeBlockWords } from './CodeBlockWords'
 import styles from './code-block.module.css'
 
 /*
@@ -36,25 +38,12 @@ export const codeBlock = cva(styles.base, {
 /** A swap's scroll-anchor window: twice the swap (the source's 700 ms). */
 export const SWAP_ANCHOR_MS = 2 * SWAP_DURATION_MS
 
-/** Display names for variant keys, as in the source. */
+/** Display names for variant keys, as in the source: products' own names, the same in every language. */
 const VARIANT_LABELS: Readonly<Record<string, string>> = { CssModules: 'CSS Modules' }
 
 /** A variant Select's items from variant keys (`useCode().variants`, or a fallback's). */
 export function variantItems(variants: readonly string[]) {
   return variants.map((value) => ({ value, label: VARIANT_LABELS[value] ?? value }))
-}
-
-/**
- * The one-file actions' names, shared by the loaded row (CodeActionsMenu)
- * and the loading state's stand-ins, so both read the same. A nameless
- * file's copy is "Copy code" (its toast says "Code copied").
- */
-export function actionLabels(fileName: string | undefined) {
-  return {
-    copy: fileName ? `Copy ${fileName} source` : 'Copy code',
-    link: fileName ? `Copy ${fileName} link` : 'Copy link',
-    source: fileName ? `View ${fileName} source` : 'View source',
-  }
 }
 
 /**
@@ -76,7 +65,7 @@ export function isOn(value: unknown) {
 export type CodeBlockToggleProps = {
   /** The hidden checkbox's id (the label's `htmlFor`). */
   id: string
-  /** The file's line count, for "Show all {n} lines". */
+  /** The file's line count, for the words' `showAll`. */
   lines: number | undefined
   /** Controlled by useCode's `expanded` once loaded. */
   checked?: boolean
@@ -96,6 +85,7 @@ export type CodeBlockToggleProps = {
  */
 export function CodeBlockToggle(props: CodeBlockToggleProps) {
   const { id, lines, checked, defaultChecked, disabled, onChange, toggleRef } = props
+  const words = useCodeBlockWords()
 
   // As the source: a pointer press never leaves the hidden checkbox focused.
   const blurPointerFocus = (event: React.FocusEvent<HTMLInputElement>) => {
@@ -123,9 +113,9 @@ export function CodeBlockToggle(props: CodeBlockToggleProps) {
       >
         <DisclosureGlyph size="chrome" />
         <span className={cx(styles.toggleLabel, styles.showAll)}>
-          {lines != null ? `Show all ${lines} lines` : 'Show all lines'}
+          {say(words.showAll, lines)}
         </span>
-        <span className={cx(styles.toggleLabel, styles.showFewer)}>Show fewer lines</span>
+        <span className={cx(styles.toggleLabel, styles.showFewer)}>{words.showFewer}</span>
       </label>
     </>
   )

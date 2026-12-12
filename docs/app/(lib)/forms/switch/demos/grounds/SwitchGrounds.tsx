@@ -12,9 +12,9 @@ export function SwitchGrounds() {
         <PresetGround key={preset} preset={preset} className={styles.face}>
           <span className={styles.name}>{preset}</span>
           <div>
-            <Switch defaultChecked>Map Labels</Switch>
-            <Switch>Contour Lines</Switch>
-            <Switch disabled>Satellite View</Switch>
+            <Switch defaultChecked stateLabels={{ on: 'On', off: 'Off' }}>Map Labels</Switch>
+            <Switch stateLabels={{ on: 'On', off: 'Off' }}>Contour Lines</Switch>
+            <Switch disabled stateLabels={{ on: 'On', off: 'Off' }}>Satellite View</Switch>
           </div>
         </PresetGround>
       ))}

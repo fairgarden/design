@@ -10,7 +10,8 @@ import { Ground } from '../../foundations/ground'
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes, type PageGroundPreset } from '../../utils/scope'
-import { StatusGlyph, statusLabels, statusScales, type Status } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './avatar.module.css'
 import groupStyles from './avatar-group.module.css'
 
@@ -168,10 +169,11 @@ export type AvatarStatusProps = Omit<React.ComponentPropsWithRef<'span'>, 'child
   /** The presence or state: info, success, warning or danger (§1.5.4). */
   status: Status
   /**
-   * The state in words, e.g. "Away": the glyph's accessible name. Show the
-   * word beside the avatar too; presence is never a color dot alone.
+   * The state in words, e.g. "Away": what the glyph says to assistive
+   * technology. Show the word beside the avatar too; presence is never a
+   * color dot alone. `null` when that word is already in the text.
    */
-  label?: string
+  label: React.ReactNode
 }
 
 /**
@@ -190,11 +192,8 @@ export function AvatarStatus(props: AvatarStatusProps) {
       render={<span />}
       className={avatarStatus({ className })}
     >
-      <StatusGlyph
-        status={status}
-        label={label ?? statusLabels[status]}
-        className={styles.statusGlyph}
-      />
+      <StatusGlyph status={status} className={styles.statusGlyph} />
+      <VisuallyHidden>{label}</VisuallyHidden>
     </Ground>
   )
 }
@@ -212,11 +211,9 @@ export type AvatarGroupProps = useRender.ComponentProps<'div'> & {
   primary?: AvatarVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; no part uses it. */
   secondary?: AvatarVariants['secondary']
-  /** Accessible name for the "+N" avatar; receives N. Default "N more". */
-  moreLabel?: (count: number) => string
+  /** What the "+N" avatar says to assistive technology, given N: "4 more". Omitted, it reads as drawn. */
+  moreLabel?: Words<[count: number]>
 }
-
-const defaultMoreLabel = (count: number) => `${count} more`
 
 /**
  * Overlapping avatars (−25%) separated by a `--size-px-1` ring in
@@ -232,7 +229,7 @@ export function AvatarGroup(props: AvatarGroupProps) {
     total,
     primary,
     secondary,
-    moreLabel = defaultMoreLabel,
+    moreLabel,
     children,
     ...rest
   } = props
@@ -247,9 +244,10 @@ export function AvatarGroup(props: AvatarGroupProps) {
 
   const more = (n: number, visibility?: string) => (
     <span key={`more-${visibility ?? 'all'}`} className={cx(groupStyles.item, visibility)}>
-      <Avatar size={resolvedSize} role="img" aria-label={moreLabel(n)} className={groupStyles.more}>
-        <AvatarFallback aria-hidden="true">+{n}</AvatarFallback>
+      <Avatar size={resolvedSize} className={groupStyles.more}>
+        <AvatarFallback aria-hidden={moreLabel == null ? undefined : true}>+{n}</AvatarFallback>
       </Avatar>
+      <VisuallyHidden>{say(moreLabel, n)}</VisuallyHidden>
     </span>
   )
 

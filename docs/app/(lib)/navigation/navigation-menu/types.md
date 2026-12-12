@@ -42,7 +42,7 @@ type ReturnValue = boolean;
 
 ### NavigationMenu
 
-The desktop site navigation \[D182]: a `nav` labelled "Main" holding the
+The desktop site navigation \[D182]: a `nav` holding the
 bar's items. Triggers are buttons that open their panel on click, Enter,
 Space or ArrowDown, and on hover intent under a mouse
 (--fgd-delay-nav-open, closing --fgd-delay-nav-close after the pointer
@@ -55,7 +55,7 @@ instantly and scroll in a Scroll Area when taller than the viewport.
 
 | Prop        | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                |
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| label       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name. Default "Main".                                                                                                                                                                                                                                       |
+| label       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Main".                                                                                                                                                                                                                                               |
 | currentPath | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path. A link whose path equals it is current&#xA;(`aria-current="page"`); a bar item whose section is a path prefix of it&#xA;is the parent of current (`aria-current="true"`). Inside a Navigation&#xA;Bar it defaults to the bar's `currentPath`. |
 | primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's parts: labels, bars and focus ring.&#xA;Never defaulted; omitted, it inherits the scope \[D133]. The panels keep&#xA;the `white` preset's scales.                                                                                        |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for the bar's parts: the chevrons and the hover&#xA;underline (`--role-glyph`, `--role-accent`). Never defaulted.                                                                                                                                    |
@@ -451,8 +451,8 @@ type NavigationMenuProps = {
    * Bar it defaults to the bar's `currentPath`.
    */
   currentPath?: string;
-  /** The landmark's name. Default "Main". */
-  label?: string;
+  /** The landmark's name: "Main". */
+  label: string;
   /** `NavigationMenuItem`s, in bar order. */
   children?: React.ReactNode;
 };

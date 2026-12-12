@@ -6,7 +6,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function FooterMinimal() {
   return (
-    <Email preview="Your gift receipt from Riverbend Land Trust">
+    <Email preview="Your gift receipt from Riverbend Land Trust" lang="en">
       <Section gap={5}>
         <Text type="h2">Thank you for your gift</Text>
         <Text>We received your gift of $50 on 9 May 2026. Keep this email as your receipt.</Text>
@@ -30,6 +30,8 @@ export function FooterMinimal() {
         address={['12 Mill Road', 'Riverbend, VT 05401']}
         copyright="© 2026 Riverbend Land Trust"
         colophon="Riverbend Land Trust is a 501(c)(3) nonprofit; no goods or services were given for this gift."
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </Email>
   )

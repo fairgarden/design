@@ -9,7 +9,10 @@ import { Hero } from '@fairgarden/design/email/hero'
 
 export function HeroMedia() {
   return (
-    <Email preview="Our year at the pantry: 48,000 meals, and the neighbors who made them possible.">
+    <Email
+      preview="Our year at the pantry: 48,000 meals, and the neighbors who made them possible."
+      lang="en"
+    >
       <Ground preset="night">
         <Section>
           <Hero

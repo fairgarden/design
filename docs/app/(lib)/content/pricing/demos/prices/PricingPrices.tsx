@@ -28,7 +28,7 @@ export function PricingPrices() {
       </p>
 
       <Pricing kind="sale">
-        <PricingStruck>
+        <PricingStruck label="Was">
           <PricingPrice value="480">
             <PricingCurrency>$</PricingCurrency>
             <PricingAmount>480</PricingAmount>

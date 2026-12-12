@@ -43,10 +43,14 @@ export function FooterNavigation() {
                 <NavDrawerLink href="/accessibility">Accessibility settings</NavDrawerLink>
               </NavDrawerFooter>
             }
+            label="Menu"
+            closeLabel="Close"
+            navLabel="Main"
           />
         }
+        skipLabel="Skip to main content"
       >
-        <NavigationMenu>
+        <NavigationMenu label="Main">
           <NavigationMenuSections sections={navigation} />
         </NavigationMenu>
       </NavigationBar>
@@ -66,7 +70,10 @@ export function FooterNavigation() {
         ]}
         copyright="© 2026 FairGarden"
         organization="FairGarden"
-        backToTop={{ href: '#navigation-demo-content' }}
+        printedOnText={(date) => `Printed on ${date}`}
+        backToTop={{ href: '#navigation-demo-content', label: 'Back to top' }}
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </div>
   )

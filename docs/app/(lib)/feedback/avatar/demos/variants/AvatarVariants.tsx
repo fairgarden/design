@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Avatar,
   AvatarFallback,
@@ -50,7 +52,12 @@ export function AvatarVariants() {
         </Avatar>
         <span className={styles.copy}>Ben Okafor · Away</span>
       </div>
-      <AvatarGroup size="md" total={9} aria-label="Stewardship team">
+      <AvatarGroup
+        size="md"
+        total={9}
+        aria-label="Stewardship team"
+        moreLabel={(count) => `${count} more`}
+      >
         {people.map((name) => (
           <Avatar key={name}>
             <AvatarFallback>{initials(name)}</AvatarFallback>

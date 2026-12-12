@@ -336,19 +336,28 @@ export function DialogDescription(props: DialogDescriptionProps) {
 }
 
 /** Props for DialogClose: Base UI Dialog.Close props plus the X's accessible name. */
-export type DialogCloseProps = BaseDialog.Close.Props & {
-  /** The close X's accessible name, visually hidden. Default "Close". */
-  label?: string
-}
+export type DialogCloseProps = Omit<BaseDialog.Close.Props, 'render'> &
+  (
+    | {
+        /** The close X's accessible name, visually hidden: "Close". */
+        label: React.ReactNode
+        render?: undefined
+      }
+    | {
+        label?: undefined
+        /** Closes from another control instead of the X; its own words name it. */
+        render: NonNullable<BaseDialog.Close.Props['render']>
+      }
+  )
 
 /**
  * Closes the dialog. By default the top bar's X: an icon-only Button with
  * the inline-tier `close` glyph and a --fgd-size-hit target (§9.2). Pass
  * `render` (for example `<Button variant="outline">Cancel</Button>`) to
- * close from an action instead; `label` is then ignored.
+ * close from an action instead of the X.
  */
 export function DialogClose(props: DialogCloseProps) {
-  const { label = 'Close', render, className, children, ...rest } = props
+  const { label, render, className, children, ...rest } = props
 
   if (render) {
     return (

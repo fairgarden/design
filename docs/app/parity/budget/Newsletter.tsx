@@ -67,7 +67,7 @@ const events = [
  */
 export function Newsletter({ name = 'Maya Ortiz', initials = 'MO' }: { name?: string; initials?: string }) {
   return (
-    <Email preview="Riverbend Land Trust: news for June, and five ways to join in.">
+    <Email preview="Riverbend Land Trust: news for June, and five ways to join in." lang="en">
       <Section>
         <Hero
           wayfinding="June newsletter"
@@ -148,7 +148,13 @@ export function Newsletter({ name = 'Maya Ortiz', initials = 'MO' }: { name?: st
         <SectionHeader eyebrow="This spring" heading="What your gifts did" />
         <StatBlock>
           <Stat label="Pounds of produce" value="1,200" qualifier="for the pantry" source="Harvest log, May 2026" />
-          <Stat label="Trail cleared" value="4" unit="miles" delta="1 mile more than last spring" />
+          <Stat
+            label="Trail cleared"
+            value="4"
+            unit="miles"
+            delta="1 mile more than last spring"
+            deltaLabel="Up"
+          />
           <Stat label="Volunteers" value="212" unit="people" />
         </StatBlock>
         <Table strategy="fit" notes="Audited figures follow in the annual report.">
@@ -253,6 +259,8 @@ export function Newsletter({ name = 'Maya Ortiz', initials = 'MO' }: { name?: st
         ]}
         copyright="© 2026 Riverbend Land Trust, a 501(c)(3) nonprofit"
         colophon="You receive this because you joined the trust's mailing list."
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </Email>
   )

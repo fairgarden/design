@@ -51,16 +51,19 @@ export interface EmailScope {
   appearance: Appearance
   /** The column's width, in px. */
   width: number
+  /** The email's `lang`, which its numbers are written in. */
+  lang?: string
 }
 
 /** The html element's scope, before the page ground: the `paper` root (§1.4.3). */
-export function rootEmailScope(options: { appearance?: Appearance; width?: number; print?: PrintMode } = {}): EmailScope {
+export function rootEmailScope(options: { appearance?: Appearance; width?: number; print?: PrintMode; lang?: string } = {}): EmailScope {
   return {
     chain: [{ root: true }],
     value: rootScope,
     styles: new StyleRegistry(options.print),
     appearance: options.appearance ?? 'auto',
     width: options.width ?? EMAIL_WIDTH,
+    lang: options.lang,
   }
 }
 

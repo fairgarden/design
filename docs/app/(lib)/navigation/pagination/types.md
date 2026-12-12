@@ -6,7 +6,7 @@
 
 ### Pagination
 
-A `nav` named "Pagination". `numbered` and `compact`: Previous at the
+The pager's `nav`. `numbered` and `compact`: Previous at the
 start, the page numbers (or the "Page 5 of 12" status) centered, Next at
 the end; Previous and Next are `type-label` caps with Material Symbols
 `chevron_left` / `chevron_right` at the inline tier; page numerals are
@@ -15,26 +15,31 @@ shifts the row \[D165, D174, D175]. The current page is unlinked, bold and
 barred. `step` and `dots`: icon-only ‹ › circles around a mono "3 of 12"
 (plus up to 8 dots). `more`: "Showing 20 of 54" over a "Show More"
 Button. At the ends a control is omitted and its space kept, never
-disabled. The pager is hidden in print; with `items` the linked forms
-print one state line instead.
+disabled. The pager is hidden in print; with `items` and `itemsText` the
+linked forms print one state line instead.
 
 **Pagination Props:**
 
 | Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                          |
 | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| aria-label\*  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Pagination".                                                                                                                                                                                   |
 | count\*       | `number`                                                                                                                                                                                                                                                                                                                                           | -       | The page (or item) count.                                                                                                                                                                                            |
 | fullListHref  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)").                                                                                                                        |
+| fullListLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The printed link's words: "Full list".                                                                                                                                                                               |
 | getHref       | `((page: number) => string)`                                                                                                                                                                                                                                                                                                                       | -       | Every page's URL: each page is a link, never a click handler alone (P8).                                                                                                                                             |
-| items         | `PaginationItems`                                                                                                                                                                                                                                                                                                                                  | -       | The items on this page. Given, the pager prints "Items 41–50 of 118." in its place.                                                                                                                                  |
+| items         | `PaginationItems`                                                                                                                                                                                                                                                                                                                                  | -       | The items on this page, for the printed state line (`itemsText`).                                                                                                                                                    |
+| itemsText     | `((items: PaginationItems) => React.ReactNode)`                                                                                                                                                                                                                                                                                                    | -       | The printed state line: "Items 41–50 of 118.", from a function given&#xA;them. Omitted, the pager prints nothing in its place.                                                                                       |
 | kind          | `'numbered' \| 'compact' \| 'step' \| 'dots' \| 'more'`                                                                                                                                                                                                                                                                                            | -       | `numbered` (default): ‹ Previous · 1 … 4 5 6 … 12 · Next ›, shown&#xA;from 768 px of its own width and compact below. `compact`:&#xA;‹ Previous · Page 5 of 12 · Next › at every width, for lists over 50&#xA;pages. |
-| moreLabel     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                                                                                                                    |
-| nextLabel     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The Next label, authored in sentence case; the CSS sets the caps&#xA;\[D165]. On the step pager it is the › button's accessible name. Default&#xA;"Next".                                                            |
+| moreLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                    |
+| nextLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The Next label: "Next", authored in sentence case; the CSS sets the caps&#xA;\[D165]. On the step pager it is the › button's accessible name.                                                                        |
 | onPageChange  | `((page: number) => void)`                                                                                                                                                                                                                                                                                                                         | -       | -                                                                                                                                                                                                                    |
 | page\*        | `number`                                                                                                                                                                                                                                                                                                                                           | -       | The current page (or item), 1-based.                                                                                                                                                                                 |
-| previousLabel | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The Previous label, authored in sentence case; the CSS sets the caps&#xA;\[D165]. On the step pager it is the ‹ button's accessible name. Default&#xA;"Previous".                                                    |
+| pageLabel     | `((page: number) => React.ReactNode)`                                                                                                                                                                                                                                                                                                              | -       | What a page number says to assistive technology: "Page 5", from a function given it.                                                                                                                                 |
+| previousLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The Previous label: "Previous", authored in sentence case; the CSS sets&#xA;the caps \[D165]. On the step pager it is the ‹ button's accessible name.                                                                |
 | primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: numerals, labels, the current bar and the focus&#xA;ring. Never defaulted; omitted, it inherits the scope \[D133].                                                                              |
 | renderLink    | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`. Default: a&#xA;plain `<a href>`.                                                                                                                      |
 | secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the Previous and Next arrows on light grounds. Never defaulted.                                                                                                                               |
+| statusText    | `((page: number, count: number) => React.ReactNode) \| ((shown: number, total: number) => React.ReactNode)`                                                                                                                                                                                                                                        | -       | The compact status: "Page 5 of 12", from a function given the page and the count.                                                                                                                                    |
 
 ## Additional Types
 
@@ -76,22 +81,76 @@ type PaginationProps = (
   | {
       kind?: 'numbered' | 'compact';
       getHref: (page: number) => string;
+      pageLabel: (page: number) => React.ReactNode;
+      statusText: (page: number, count: number) => React.ReactNode;
+      items?: PaginationItems;
       onPageChange?: undefined;
       moreLabel?: undefined;
+      previousLabel: React.ReactNode;
+      nextLabel: React.ReactNode;
+      fullListHref: string;
+      fullListLabel: React.ReactNode;
+      itemsText?: (items: PaginationItems) => React.ReactNode;
+    }
+  | {
+      kind?: 'numbered' | 'compact';
+      getHref: (page: number) => string;
+      pageLabel: (page: number) => React.ReactNode;
+      statusText: (page: number, count: number) => React.ReactNode;
+      items?: PaginationItems;
+      onPageChange?: undefined;
+      moreLabel?: undefined;
+      previousLabel: React.ReactNode;
+      nextLabel: React.ReactNode;
+      fullListHref?: undefined;
+      fullListLabel?: undefined;
+      itemsText?: (items: PaginationItems) => React.ReactNode;
     }
   | {
       kind: 'step' | 'dots';
       getHref?: (page: number) => string;
       onPageChange?: (page: number) => void;
+      statusText?: (page: number, count: number) => React.ReactNode;
+      pageLabel?: undefined;
       moreLabel?: undefined;
+      items?: undefined;
+      itemsText?: undefined;
+      fullListHref?: undefined;
+      fullListLabel?: undefined;
+      previousLabel: React.ReactNode;
+      nextLabel: React.ReactNode;
     }
   | {
       kind: 'more';
       getHref: (page: number) => string;
-      moreLabel?: string;
+      items: PaginationItems;
+      statusText: (shown: number, total: number) => React.ReactNode;
+      moreLabel: React.ReactNode;
       onPageChange?: undefined;
+      pageLabel?: undefined;
+      previousLabel?: undefined;
+      nextLabel?: undefined;
+      fullListHref: string;
+      fullListLabel: React.ReactNode;
+      itemsText?: (items: PaginationItems) => React.ReactNode;
+    }
+  | {
+      kind: 'more';
+      getHref: (page: number) => string;
+      items: PaginationItems;
+      statusText: (shown: number, total: number) => React.ReactNode;
+      moreLabel: React.ReactNode;
+      onPageChange?: undefined;
+      pageLabel?: undefined;
+      previousLabel?: undefined;
+      nextLabel?: undefined;
+      fullListHref?: undefined;
+      fullListLabel?: undefined;
+      itemsText?: (items: PaginationItems) => React.ReactNode;
     }
 ) & {
+  /** The landmark's name: "Pagination". */
+  'aria-label': string;
   /** The current page (or item), 1-based. */
   page: number;
   /** The page (or item) count. */
@@ -160,22 +219,6 @@ type PaginationProps = (
     | 'teal'
     | 'yellow'
     | null;
-  /**
-   * The Previous label, authored in sentence case; the CSS sets the caps
-   * [D165]. On the step pager it is the ‹ button's accessible name. Default
-   * "Previous".
-   */
-  previousLabel?: string;
-  /**
-   * The Next label, authored in sentence case; the CSS sets the caps
-   * [D165]. On the step pager it is the › button's accessible name. Default
-   * "Next".
-   */
-  nextLabel?: string;
-  /** The items on this page. Given, the pager prints "Items 41–50 of 118." in its place. */
-  items?: PaginationItems;
-  /** The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)"). */
-  fullListHref?: string;
 };
 ```
 

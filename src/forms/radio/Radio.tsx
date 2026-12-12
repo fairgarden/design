@@ -183,8 +183,7 @@ export function Radio<Value>(props: RadioProps<Value>) {
 export type RadioFeedbackStatus = 'success' | 'danger'
 
 /*
- * RadioFeedback: `status` selects the glyph, the default word and the
- * computed secondary; like the Alert's status it carries no class.
+ * RadioFeedback: `status` selects the glyph and the computed secondary; like the Alert's status it carries no class.
  */
 export const radioFeedback = cva(styles.feedback, {
   variants: {
@@ -195,11 +194,6 @@ export const radioFeedback = cva(styles.feedback, {
 
 type RadioFeedbackVariants = VariantProps<typeof radioFeedback>
 
-const feedbackWords: Record<RadioFeedbackStatus, string> = {
-  success: 'Correct',
-  danger: 'Not quite',
-}
-
 /** Props for RadioFeedback: `span` props, the status, the word and the color axes. */
 export type RadioFeedbackProps = Omit<React.ComponentPropsWithRef<'span'>, 'color'> & {
   /** `success` for the correct answer, `danger` for a wrong pick. */
@@ -208,8 +202,8 @@ export type RadioFeedbackProps = Omit<React.ComponentPropsWithRef<'span'>, 'colo
   primary?: RadioFeedbackVariants['primary']
   /** Secondary Radix scale: the glyph. Omitted, the status scale (green or red). */
   secondary?: RadioFeedbackVariants['secondary']
-  /** The word; defaults to "Correct" or "Not quite". */
-  children?: React.ReactNode
+  /** The word: "Correct", "Not quite". Required: the glyph is never the only signal. */
+  children: React.ReactNode
 }
 
 /**
@@ -232,7 +226,7 @@ export function RadioFeedback(props: RadioFeedbackProps) {
       })}
     >
       <StatusGlyph status={status} className={styles.feedbackGlyph} />
-      <span className={styles.feedbackWord}>{children ?? feedbackWords[status]}</span>
+      <span className={styles.feedbackWord}>{children}</span>
     </span>
   )
 }

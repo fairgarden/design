@@ -16,7 +16,7 @@ function Badges() {
 
 export function BadgeGrounds() {
   return (
-    <Email preview="Badges on grounds">
+    <Email preview="Badges on grounds" lang="en">
       <Section gap={5}>
         <Badges />
         <Ground kind="field" preset="forest">

@@ -114,7 +114,6 @@
     display: flex;
     align-items: center;
     min-block-size: var(--fgd-size-hit);
-    font-family: var(--fgd-font-mono);
     cursor: pointer;
   }
 
@@ -129,6 +128,13 @@
     color: var(--primary12);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+}
+
+@layer variants {
+  /* The summary's face, in this layer, above the composed role's own, so it never depends on load order. */
+  .summary {
+    font-family: var(--fgd-font-mono);
   }
 }
 

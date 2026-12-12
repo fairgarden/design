@@ -41,7 +41,7 @@ A modal panel for a focused sub-task: a titled top bar, a scrolling body and an 
   - DialogActions
   - DialogBody
   - DialogClose
-    - Props: label
+    - Props: label, render
   - DialogDescription
   - DialogEyebrow
   - DialogPopup
@@ -118,7 +118,7 @@ Non-modal content anchored to a trigger: a small details panel, a definition, or
     - Props: morph
   - PopoverArrow
   - PopoverClose
-    - Props: label
+    - Props: label, render
   - PopoverDescription
   - PopoverPopup
     - Props: align, alignOffset, collisionPadding, container, keepMounted, kind, primary, secondary, side, sideOffset
@@ -159,7 +159,7 @@ A hover preview of a linked page: a thumbnail, the page's title, one line of des
   - PreviewCardThumb
   - PreviewCardTitle
   - PreviewCardTrigger
-    - Props: className, closeDelay, delay, external, handle, index, kind, list, muted, payload, primary, secondary
+    - Props: className, closeDelay, delay, external, externalLabel, handle, index, kind, list, muted, payload, primary, secondary
 - Types: PreviewCardArrowProps, PreviewCardDescriptionProps, PreviewCardDomainProps, PreviewCardPopupProps, PreviewCardProps, PreviewCardThumbProps, PreviewCardTitleProps, PreviewCardTriggerProps, previewCard
 
 </details>
@@ -327,8 +327,8 @@ The header search for a site with a search index: a field-like trigger that grow
     - Additional types
 - Exports:
   - SearchDialog
-    - Props: className, defaultOpen, emptyDelay, keyboardShortcut, label, morph, onNavigate, onOpenChange, onOpenChangeComplete, open, primary, searchOptions, secondary, showScores, sitemap
-- Types: SearchDialogProps, SearchDialogSearchBy, SearchDialogSearchOptions, searchDialog, searchDialogTypeIcons
+    - Props: className, closeLabel, defaultOpen, emptyDelay, emptyText, keyLabels, keyboardShortcut, label, morph, onNavigate, onOpenChange, onOpenChangeComplete, open, primary, searchOptions, secondary, showScores, sitemap, statusText
+- Types: SearchDialogKeyLabels, SearchDialogProps, SearchDialogSearchBy, SearchDialogSearchOptions, searchDialog, searchDialogTypeIcons
 
 </details>
 

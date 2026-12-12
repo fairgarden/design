@@ -1,6 +1,8 @@
 import tsParser from '@typescript-eslint/parser'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 
+import noBakedText from './eslint-rules/no-baked-text.js'
+
 /*
  * Import guardrails. `@fairgarden/docs` is an optional peer: only the
  * modules built on the docs engine (Code Block, Demo, Types Table, Search
@@ -124,9 +126,11 @@ const config = [
       parser: tsParser,
       parserOptions: { sourceType: 'module' },
     },
-    plugins: { '@typescript-eslint': tsPlugin },
+    plugins: { '@typescript-eslint': tsPlugin, design: { rules: { 'no-baked-text': noBakedText } } },
     rules: {
       '@typescript-eslint/no-explicit-any': ['error'],
+      // Words belong to the app: a component takes every one as a prop.
+      'design/no-baked-text': ['error'],
       'no-restricted-imports': [
         'error',
         {
@@ -136,6 +140,16 @@ const config = [
       ],
       'no-restricted-syntax': ['error', dynamicDocsPeer, dynamicNext, ...inlineStyleRules],
     },
+  },
+  // Data whose strings only look like words: font and script names, CSS property parts.
+  {
+    files: [
+      'src/data/map/mapStyle.ts',
+      'src/foundations/outline-morph/morphEngine.ts',
+      'src/utils/direction.ts',
+      'src/utils/email/fonts.ts',
+    ],
+    rules: { 'design/no-baked-text': 'off' },
   },
   /*
    * The email modules: email clients read no stylesheet a module could ship

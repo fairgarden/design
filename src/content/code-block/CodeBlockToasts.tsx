@@ -4,6 +4,8 @@ import * as React from 'react'
 import type { UseCopierOpts } from '@fairgarden/docs/useCopier'
 
 import { useToastManager, type ToastOptions } from '../../feedback/toast'
+import { say } from '../../utils/words'
+import { useCodeBlockWords, type CodeBlockCopy, type CodeBlockWords } from './CodeBlockWords'
 
 /*
  * Internal to Code Block and Demo: copy feedback as toasts (§10.17), never
@@ -21,9 +23,7 @@ import { useToastManager, type ToastOptions } from '../../feedback/toast'
  * index.
  */
 
-type CopyKind = 'source' | 'markdown' | 'link'
-
-type CopyRequest = { kind: CopyKind; name?: string }
+type CopyRequest = CodeBlockCopy
 
 type CopyFunction = (event: React.MouseEvent<Element>) => Promise<void>
 
@@ -32,19 +32,15 @@ type AddToast = (options: ToastOptions) => void
 /** One id for every copy toast on the page: a new copy replaces the one showing. */
 const COPY_TOAST_ID = 'fgd-code-block-copy'
 
-function copyToast({ kind, name }: CopyRequest, ok: boolean): ToastOptions {
-  if (ok) {
-    const title =
-      kind === 'link' ? 'Link copied' : kind === 'markdown' ? 'Markdown copied' : `${name ?? 'Code'} copied`
-    return { id: COPY_TOAST_ID, status: 'success', title }
-  }
-  const what = kind === 'link' ? 'the link' : kind === 'markdown' ? 'the Markdown' : (name ?? 'the code')
-  return {
-    id: COPY_TOAST_ID,
-    status: 'danger',
-    title: `Couldn't copy ${what}`,
-    description: "The browser didn't allow access to the clipboard.",
-  }
+function copyToast(words: CodeBlockWords, copy: CopyRequest, ok: boolean): ToastOptions {
+  return ok
+    ? { id: COPY_TOAST_ID, status: 'success', title: say(words.copied, copy) }
+    : {
+        id: COPY_TOAST_ID,
+        status: 'danger',
+        title: say(words.copyFailed, copy),
+        description: words.copyFailedReason,
+      }
 }
 
 export type CopyToasts = {
@@ -53,7 +49,7 @@ export type CopyToasts = {
   /** The link's useCopier options. */
   linkOpts: UseCopierOpts
   /** Wraps useCode's `copy` or `copyMarkdown`, so its toast says what was copied. */
-  track: (kind: 'source' | 'markdown', copy: CopyFunction, name?: string) => CopyFunction
+  track: (kind: 'source' | 'markdown', copy: CopyFunction, file?: string) => CopyFunction
   /** The provider's `add`, set by CopyToaster; `null` without a provider. */
   toastRef: React.RefObject<AddToast | null>
 }
@@ -61,6 +57,12 @@ export type CopyToasts = {
 /** The copy toasts for one block: pass `copyOpts` to useCode and the rest to CodeBlockSection. */
 export function useCopyToasts(): CopyToasts {
   const toastRef = React.useRef<AddToast | null>(null)
+  // The latest words, so new ones never rebuild the callbacks useCode holds.
+  const words = useCodeBlockWords()
+  const wordsRef = React.useRef(words)
+  React.useEffect(() => {
+    wordsRef.current = words
+  }, [words])
   // useCode hands its one `copy` option to both copiers, so the source and
   // Markdown copies report through the same callbacks, in the order they were
   // made; each click queues what it copies. A copy with nothing to write
@@ -70,7 +72,7 @@ export function useCopyToasts(): CopyToasts {
 
   return React.useMemo<CopyToasts>(() => {
     const show = (request: CopyRequest | undefined, ok: boolean) => {
-      if (request) toastRef.current?.(copyToast(request, ok))
+      if (request) toastRef.current?.(copyToast(wordsRef.current, request, ok))
     }
     return {
       toastRef,
@@ -82,8 +84,8 @@ export function useCopyToasts(): CopyToasts {
         onCopied: () => show({ kind: 'link' }, true),
         onError: () => show({ kind: 'link' }, false),
       },
-      track: (kind, copy, name) => async (event) => {
-        const request: CopyRequest = { kind, name }
+      track: (kind, copy, file) => async (event) => {
+        const request: CopyRequest = { kind, file }
         queue.current.push(request)
         try {
           await copy(event)

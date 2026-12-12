@@ -14,7 +14,7 @@ export function TabsVariants() {
   return (
     <div className={styles.stack}>
       <Tabs defaultValue="overview">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="overview">Overview</TabsTab>
           <TabsTab value="access">Trails and access</TabsTab>
           <TabsTab value="stewardship">Stewardship</TabsTab>
@@ -31,7 +31,7 @@ export function TabsVariants() {
       </Tabs>
 
       <Tabs defaultValue="easements">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="easements">Easements</TabsTab>
           <TabsTab value="acquisitions">Acquisitions</TabsTab>
           <TabsTab value="restoration">Restoration</TabsTab>
@@ -58,7 +58,7 @@ export function TabsVariants() {
       </Tabs>
 
       <Tabs variant="segmented" filled defaultValue="land">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="land">Protect land</TabsTab>
           <TabsTab value="water">Protect water and wetland habitat</TabsTab>
           <TabsTab value="people">Connect people</TabsTab>
@@ -75,7 +75,7 @@ export function TabsVariants() {
       </Tabs>
 
       <Tabs variant="segmented" defaultValue="day">
-        <TabsList>
+        <TabsList overflowLabel="More tabs">
           <TabsTab value="day">Day</TabsTab>
           <TabsTab value="week">Week</TabsTab>
           <TabsTab value="month">Month</TabsTab>

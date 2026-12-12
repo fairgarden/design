@@ -164,8 +164,11 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
    * renders the page's skip link itself, the bar renders none.
    */
   skipHref?: string
-  /** The skip link's words. Default "Skip to main content". */
-  skipLabel?: string
+  /**
+   * The skip link's words: "Skip to main content". Pass `null` inside the
+   * docs layout, whose own skip link comes first.
+   */
+  skipLabel: React.ReactNode
   /** `true`: the stacked masthead. Default `false`. */
   masthead?: NavigationBarVariants['masthead']
   /** `true`: vertical --border-size-1 rules between items. Default `false`. */
@@ -212,7 +215,7 @@ export function NavigationBar(props: NavigationBarProps) {
     drawer,
     currentPath,
     skipHref = '#main',
-    skipLabel = 'Skip to main content',
+    skipLabel,
     masthead,
     ruled,
     compact,
@@ -375,7 +378,7 @@ export function NavigationBar(props: NavigationBarProps) {
           className={navigationBar({ masthead, ruled, compact: compact || docked, wide, className })}
         >
           <div ref={frameRef} className={styles.frame}>
-            {frameSkipLink ? null : (
+            {frameSkipLink || skipLabel == null ? null : (
               <a className={styles.skipLink} href={skipHref}>
                 {skipLabel}
               </a>
@@ -408,22 +411,22 @@ export type NavigationBarUtilityProps = Omit<React.ComponentProps<'nav'>, 'child
   start?: React.ReactNode
   /** An optional locale link at the end ("English ▾ Change language"); a control never sits here. */
   locale?: React.ReactNode
-  /** The landmark's name. Default "Utility". */
-  label?: string
+  /** The landmark's name: "Utility". */
+  label: string
   /** The row's `NavigationBarUtilityLink`s: text links only. */
   children?: React.ReactNode
 }
 
 /**
  * The 36 px utility row above the bar (§11.3): secondary destinations as
- * text links in a `nav` labelled "Utility", divided from the bar by a
+ * text links in a `nav` of their own, divided from the bar by a
  * --role-hairline rule, aligned to --fgd-container-content. Shown from
  * --fgd-nav-inline-n-above (below it, repeat its links in the drawer
  * footer); the compact docked header drops it [D183]. Put it in the bar's
  * `utility` slot.
  */
 export function NavigationBarUtility(props: NavigationBarUtilityProps) {
-  const { start, locale, label = 'Utility', className, children, ...rest } = props
+  const { start, locale, label, className, children, ...rest } = props
   return (
     <div className={cx(styles.utility, className)}>
       <div className={styles.utilityInner}>

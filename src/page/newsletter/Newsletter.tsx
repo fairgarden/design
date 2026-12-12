@@ -12,7 +12,8 @@ import { Field, FieldError, FieldLabel } from '../../forms/field'
 import { Form, FormRow } from '../../forms/form'
 import { Ground } from '../../foundations/ground'
 import { Input } from '../../forms/input'
-import { StatusGlyph, statusLabels, statusScales } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
+import { VisuallyHidden } from '../../utils/words'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './newsletter.module.css'
@@ -115,6 +116,23 @@ export type NewsletterBandField = 'leaf' | 'amber'
 
 type HeadingLevel = 2 | 3 | 4
 
+/** The optional postcode field. */
+export interface NewsletterPostcode {
+  /** The field's visible label: "Postcode". */
+  label: React.ReactNode
+  /** The label's marker: "(optional)". */
+  marker?: React.ReactNode
+}
+
+type NewsletterBusyProps =
+  | {
+      /** While the submission is pending: the form is inert and `aria-busy`. */
+      busy: boolean
+      /** The submit's words while busy, held at the rest width: "Sending…". */
+      busyLabel: React.ReactNode
+    }
+  | { busy?: false; busyLabel?: React.ReactNode }
+
 interface NewsletterCommonProps extends Omit<
   useRender.ComponentProps<'section'>,
   'children' | 'onSubmit'
@@ -133,45 +151,42 @@ interface NewsletterCommonProps extends Omit<
    * underlined at rest.
    */
   legal?: React.ReactNode
-  /** The email field's visible label. Default "Email Address" (title case [D160]). */
-  emailLabel?: string
+  /** The email field's visible label: "Email Address" (title case [D160]). */
+  emailLabel: React.ReactNode
   /** A placeholder: an example only, never the label; end it with "…". */
   emailPlaceholder?: string
-  /** The error shown when the email is missing or malformed. */
-  emailError?: React.ReactNode
   /**
-   * Adds a postcode field (`true` labels it "Postcode"; a string is its
-   * label). It shares Email's row from 480 px of form width.
+   * The error shown when the email is missing or malformed: "Enter an email
+   * address, like name@example.org."
    */
-  postcode?: boolean | string
+  emailError: React.ReactNode
+  /** Adds a postcode field. It shares Email's row from 480 px of form width. */
+  postcode?: NewsletterPostcode
   /** Adds an optional consent Checkbox with this label. */
   consent?: React.ReactNode
   /**
    * The submit's label (and the butted cell's accessible name), title case,
-   * untracked. Default "Subscribe".
+   * untracked: "Subscribe".
    */
-  submitLabel?: string
-  /** The busy label, held at the rest width. Default "Sending…". */
-  busyLabel?: string
-  /** While the submission is pending: the form is inert and `aria-busy`. */
-  busy?: boolean
+  submitLabel: React.ReactNode
   /**
-   * The result: `success` replaces the form with the ● glyph, "Subscribed"
+   * The result: `success` replaces the form with the ● glyph, `successTitle`
    * and `statusMessage`, and moves focus there; `warning` (a server
    * failure) shows the ▲ glyph and `statusMessage` above the submit.
    */
   status?: NewsletterStatusKind
-  /** The one sentence that goes with the status. */
+  /** The one sentence that goes with the status: what happened, and what to do about a failure. */
   statusMessage?: React.ReactNode
-  /** The status word for success. Default "Subscribed". */
+  /** The status word for success, before `statusMessage`: "Subscribed". */
   successTitle?: React.ReactNode
+  /** What the ▲ says to assistive technology, before a failure's `statusMessage`: "Warning:". */
+  warningLabel?: React.ReactNode
   /** Called with the values once the form validates. */
   onSubscribe?: (values: NewsletterValues, details: BaseForm.SubmitEventDetails) => void
-  /**
-   * The short URL printed in place of the form: "Subscribe at
-   * example.org/newsletter" (no protocol).
-   */
+  /** The short URL printed in place of the form, after `printLabel`: "example.org/newsletter" (no protocol). */
   printUrl: string
+  /** What the print says before `printUrl`: "Subscribe at". */
+  printLabel: React.ReactNode
   /** Primary Radix scale: text, field edges and focus rings. Never defaulted [D133]. */
   primary?: NewsletterVariants['primary']
   /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
@@ -233,15 +248,20 @@ interface NewsletterRuledProps extends NewsletterCommonProps {
  * the heading and copy, the fields, the submission state, the print URL and
  * the color axes.
  */
-export type NewsletterProps =
-  NewsletterInlineProps | NewsletterStraddleProps | NewsletterBandProps | NewsletterRuledProps
+export type NewsletterProps = (
+  | NewsletterInlineProps
+  | NewsletterStraddleProps
+  | NewsletterBandProps
+  | NewsletterRuledProps
+) &
+  NewsletterBusyProps
 
 const headingTags = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 
 /**
  * The newsletter signup. At most one per page besides the footer block;
  * when a page carries one, the footer shows only a link. In print it
- * becomes one 0.75 pt box: the heading and "Subscribe at <printUrl>".
+ * becomes one 0.75 pt box: the heading, `printLabel` and `printUrl`.
  */
 export function Newsletter(props: NewsletterProps) {
   const {
@@ -254,19 +274,21 @@ export function Newsletter(props: NewsletterProps) {
     headingLevel = 2,
     pitch,
     legal,
-    emailLabel = 'Email Address',
+    emailLabel,
     emailPlaceholder,
-    emailError = 'Enter an email address, like name@example.org.',
+    emailError,
     postcode,
     consent,
-    submitLabel = 'Subscribe',
-    busyLabel = 'Sending…',
+    submitLabel,
+    busyLabel,
     busy = false,
     status,
     statusMessage,
-    successTitle = 'Subscribed',
+    successTitle,
+    warningLabel,
     onSubscribe,
     printUrl,
+    printLabel,
     primary,
     secondary,
     render,
@@ -288,8 +310,6 @@ export function Newsletter(props: NewsletterProps) {
     if (status === 'success') statusRef.current?.focus()
   }, [status])
 
-
-  const postcodeLabel = postcode === true ? 'Postcode' : postcode || null
   const plate = isStraddle && grained === true
   const inlineCell = resolvedKind === 'inline'
 
@@ -306,13 +326,15 @@ export function Newsletter(props: NewsletterProps) {
         <p className={styles.statusText}>
           {status === 'success' ? (
             <>
-              <strong className={styles.statusTitle}>{successTitle}</strong>
-              {statusMessage != null ? <> {statusMessage}</> : null}
+              {successTitle != null ? (
+                <strong className={styles.statusTitle}>{successTitle}</strong>
+              ) : null}
+              {successTitle != null && statusMessage != null ? ' ' : null}
+              {statusMessage}
             </>
           ) : (
             <>
-              <span className={styles.visuallyHidden}>{statusLabels.warning}: </span>
-              {statusMessage}
+              <VisuallyHidden>{warningLabel}</VisuallyHidden> {statusMessage}
             </>
           )}
         </p>
@@ -329,7 +351,7 @@ export function Newsletter(props: NewsletterProps) {
           autoComplete="email"
           placeholder={emailPlaceholder}
           butted="end"
-          action={{ label: submitLabel, busy, busyLabel }}
+          action={busy ? { label: submitLabel, busy, busyLabel } : { label: submitLabel }}
         />
       ) : (
         <Input
@@ -345,9 +367,9 @@ export function Newsletter(props: NewsletterProps) {
   )
 
   const postcodeField =
-    postcodeLabel != null ? (
+    postcode != null ? (
       <Field name="postcode" className={styles.postcodeField}>
-        <FieldLabel optional>{postcodeLabel}</FieldLabel>
+        <FieldLabel marker={postcode.marker}>{postcode.label}</FieldLabel>
         <Input autoComplete="postal-code" plate={plate} className={styles.postcode} />
       </Field>
     ) : null
@@ -429,7 +451,7 @@ export function Newsletter(props: NewsletterProps) {
         </div>
       </div>
       <p className={styles.printLine}>
-        Subscribe at <span className={styles.printUrl}>{printUrl}</span>
+        {printLabel} <span className={styles.printUrl}>{printUrl}</span>
       </p>
     </div>
   )

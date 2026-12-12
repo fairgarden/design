@@ -21,13 +21,20 @@ export function FooterColumn() {
             heading="Get the Latest Conservation News"
             pitch="Stories from the land, once a month."
             printUrl="example.org/newsletter"
+            emailLabel="Email Address"
+            emailError="Enter an email address, like name@example.org."
+            submitLabel="Subscribe"
+            printLabel="Subscribe at"
           />
         }
         newsletterUrl="example.org/newsletter"
+        newsletterUrlLabel="Newsletter"
         legal={[{ label: 'Privacy', href: '/privacy' }]}
         copyright="© 2026 FairGarden"
         signoff
         wordmark="FairGarden"
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
       <Footer
         kind="ruled"
@@ -37,6 +44,7 @@ export function FooterColumn() {
           { label: 'Phone', value: '202 555 0100', href: 'tel:+12025550100' },
         ]}
         copyright="© 2026 FairGarden"
+        sitemapLabel="Site"
       />
       <Footer
         kind="minimal"
@@ -49,6 +57,8 @@ export function FooterColumn() {
         ]}
         copyright="© 2026 FairGarden"
         colophon="Version 0.1.0."
+        sitemapLabel="Site"
+        legalLabel="Legal"
       />
     </div>
   )

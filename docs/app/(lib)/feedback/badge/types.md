@@ -19,17 +19,17 @@ accent fills. Fills drop in print; edges and words print black.
 | primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the outline, sticker and count inks. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                                                                                                                                                                |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the solid pill's fill (the accent or taxonomy&#xA;scale). With `status`, the status scale replaces it unless passed.                                                                                                                                                                                                                                                                                                                                                                                           |
 | status      | `BadgeStatus`                                                                                                                                                                                                                                                                                                                                      | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| statusLabel | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The status glyph's accessible name; defaults to the English status word.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| statusLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the status glyph says to assistive technology, for a badge whose&#xA;own words don't name the status. Default: nothing, since the word&#xA;beside the glyph does.                                                                                                                                                                                                                                                                                                                                                                |
 | variant     | `'solid' \| 'static' \| 'sticker'`                                                                                                                                                                                                                                                                                                                 | -       | Omitted: the outline badge (`--border-size-1-5` `--primary12` edge and&#xA;label). `solid`: the pill badge, a step-9 fill of the secondary with&#xA;its edge and a contrast-ink label; on a scale with no step-9 text ink&#xA;(pink, red, crimson, gold, ruby, tomato) it takes the static fill.&#xA;`static`: the static fill, a `--secondary4` fill with a&#xA;`--secondary11` edge and a `--primary12` label (§10.11). `sticker`: a&#xA;nested paper face with a ring and bold caps, the same on every&#xA;ground; one per module. |
 
 ### StatusGlyph
 
 **StatusGlyph Props:**
 
-| Prop   | Type             | Default | Description                                                                                                                                                                     |
-| :----- | :--------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label  | `string \| null` | -       | Accessible name, normally the status word. Omit it, or pass `null`, when&#xA;an adjacent word already names the status: the glyph is then hidden from&#xA;assistive technology. |
-| status | `Status`         | -       | -                                                                                                                                                                               |
+| Prop   | Type             | Default | Description                                                                                                                                                                                                                                                                   |
+| :----- | :--------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| label  | `string \| null` | -       | Accessible name, normally the status word. Omit it, or pass `null`, when&#xA;adjacent words already name the status: the glyph is then hidden from&#xA;assistive technology. A component that takes the word as a node sets it&#xA;beside the glyph instead, visually hidden. |
+| status | `Status`         | -       | -                                                                                                                                                                                                                                                                             |
 
 ## Additional Types
 
@@ -102,7 +102,7 @@ type BadgeProps =
           | 'teal'
           | 'yellow'
           | null;
-        statusLabel?: string;
+        statusLabel?: React.ReactNode;
       })
   | (React.ClassAttributes<HTMLSpanElement> &
       React.HTMLAttributes<HTMLSpanElement> &
@@ -161,7 +161,7 @@ type BadgeProps =
           | 'teal'
           | 'yellow'
           | null;
-        statusLabel?: string;
+        statusLabel?: React.ReactNode;
       })
   | (React.ClassAttributes<HTMLSpanElement> &
       React.HTMLAttributes<HTMLSpanElement> &
@@ -220,7 +220,7 @@ type BadgeProps =
           | 'teal'
           | 'yellow'
           | null;
-        statusLabel?: string;
+        statusLabel?: React.ReactNode;
       });
 ```
 
@@ -242,14 +242,6 @@ type StatusGlyphProps = any;
 type statusScales = { info: 'indigo'; success: 'green'; warning: 'amber'; danger: 'red' };
 ```
 
-### statusWords
-
-The glyph's accessible name: the status in words, so it is never shape or color alone.
-
-```typescript
-type statusWords = Record<Status, string>;
-```
-
 ## External Types
 
 ### Status
@@ -260,5 +252,5 @@ type Status = 'info' | 'success' | 'warning' | 'danger';
 
 ## Export Groups
 
-- `Badge`: `Badge`, `StatusGlyph`, `statusScales`, `StatusGlyphProps`, `badge`, `BadgeStatus`, `statusWords`, `BadgeProps`
-- `StatusGlyph`: `Badge`, `StatusGlyph`, `statusScales`, `StatusGlyphProps`, `badge`, `BadgeStatus`, `statusWords`, `BadgeProps`
+- `Badge`: `Badge`, `StatusGlyph`, `statusScales`, `StatusGlyphProps`, `badge`, `BadgeStatus`, `BadgeProps`
+- `StatusGlyph`: `Badge`, `StatusGlyph`, `statusScales`, `StatusGlyphProps`, `badge`, `BadgeStatus`, `BadgeProps`

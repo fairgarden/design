@@ -6,7 +6,7 @@ A brief confirmation ("3 items removed — Undo") or a non-blocking notice, dock
 import { ToastProvider, useToastManager } from '@fairgarden/design/feedback/toast'
 ```
 
-`ToastProvider` wraps the app and renders the bar: full width at the bottom viewport edge, a `white` scope that follows the page mode, with a `--border-size-2` `--primary12` rule on its top edge and content aligned to the page container. It never floats or stacks, and the page reserves no space for it. One toast shows at a time; while more wait, a count reads "1 of 3". It enters and leaves with a clip reveal from the bottom edge, never a fade, and is hidden in print.
+`ToastProvider` wraps the app and renders the bar: full width at the bottom viewport edge, a `white` scope that follows the page mode, with a `--border-size-2` `--primary12` rule on its top edge and content aligned to the page container. It never floats or stacks, and the page reserves no space for it. One toast shows at a time; while more wait, `queueText` counts them ("1 of 3"). It takes the words every toast shares: the region's `label`, the close button's `closeLabel` and what each status is called, `statusLabels`. It enters and leaves with a clip reveal from the bottom edge, never a fade, and is hidden in print.
 
 Mount it once, in the app shell: an app has one toast bar, so a feature or a demo never wraps its own provider, which would dock a second bar over the first. This site mounts it in its layout; the demo below and every [Code Block](../../content/code-block/page.mdx) copy confirmation use that one bar.
 

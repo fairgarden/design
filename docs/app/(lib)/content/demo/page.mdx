@@ -23,6 +23,8 @@ export const DemoBasic = createDemo(import.meta.url, JoinCrew, { name: 'Basic', 
 
 `DemoFrame` also holds the engine's focus target, a hidden button before the preview: a content's `useDemo().resetFocus()` sends the focus there, so the next Tab enters the preview. A variant with no component gets no preview surface. The `#slug` targets sit at the top of the demo; in a frame of your own they sit at the top of the code.
 
+A demo takes its words from the same `CodeBlockWordsProvider` as a [Code Block](../code-block/page.mdx#words).
+
 ## Basic
 
 import { DemoDemoBasic } from './demos/basic'

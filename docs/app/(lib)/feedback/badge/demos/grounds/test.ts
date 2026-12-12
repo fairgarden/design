@@ -51,10 +51,8 @@ test('grounds shows the same badges on the paper face and the forest field', asy
     for (const label of labels) {
       await expect(ground.getByText(label, { exact: true })).toBeVisible()
     }
-    // Each status glyph names its status.
-    await expect(ground.getByRole('img')).toHaveCount(2)
-    await expect(ground.getByRole('img', { name: 'Success', exact: true })).toHaveCount(1)
-    await expect(ground.getByRole('img', { name: 'Error', exact: true })).toHaveCount(1)
+    // The word beside a status glyph names the status, so the glyph is hidden.
+    await expect(ground.getByRole('img')).toHaveCount(0)
 
     // Badges write the scope they sit in.
     for (const label of ['Members', 'New', 'Open', 'Closed', '4']) {

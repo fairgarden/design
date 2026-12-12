@@ -13,7 +13,7 @@ const places = [
 
 export function ColumnsStacking() {
   return (
-    <Email preview="Columns">
+    <Email preview="Columns" lang="en">
       <Section>
         <Columns>
           {places.map(([place, work]) => (

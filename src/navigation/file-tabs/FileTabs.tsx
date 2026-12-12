@@ -301,8 +301,8 @@ export function FileTabs(props: FileTabsProps) {
 
 /** Props for FileTabsList: Base UI Tabs List props; the tabs, controls and status come from the Root. */
 export type FileTabsListProps = Omit<BaseTabs.List.Props, 'children'> & {
-  /** The tablist's accessible name. Default `"Documents"` (Code Block passes `"Files"`). */
-  'aria-label'?: string
+  /** The tablist's accessible name: "Documents", "Files". */
+  'aria-label': string
 }
 
 const staticListState: BaseTabs.List.State = { orientation: 'horizontal', tabActivationDirection: 'none' }
@@ -323,7 +323,7 @@ const staticListState: BaseTabs.List.State = { orientation: 'horizontal', tabAct
  * or to the one document's label.
  */
 export function FileTabsList(props: FileTabsListProps) {
-  const { 'aria-label': ariaLabel = 'Documents', className, style, ...rest } = props
+  const { 'aria-label': ariaLabel, className, style, ...rest } = props
   const { tabs, disabled, mono, frame, controls, status } = useFileTabsContext('FileTabsList')
 
   const hasControls = controls != null && typeof controls !== 'boolean'

@@ -7,7 +7,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function ButtonVariants() {
   return (
-    <Email preview="Buttons in email">
+    <Email preview="Buttons in email" lang="en">
       <Section gap={5}>
         <Text type="h2">Variants</Text>
         <Inline stack>

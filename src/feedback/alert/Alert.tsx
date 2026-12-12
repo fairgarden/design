@@ -7,7 +7,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
-import { StatusGlyph, statusLabels, statusScales, type Status } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './alert.module.css'
 
 /*
@@ -48,8 +49,11 @@ export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
     title?: React.ReactNode
     /** An optional action, normally a Retry Button (`variant="outline"`, `size="md"`). */
     action?: React.ReactNode
-    /** The glyph's accessible name; defaults to the English status word. */
-    statusLabel?: string
+    /**
+     * What the glyph says, for assistive technology: the status word
+     * ("Error"). Pass `null` only when the words beside it already say it.
+     */
+    statusLabel: React.ReactNode
   }
 
 /**
@@ -87,11 +91,8 @@ export function Alert(props: AlertProps) {
 
   const content = status ? (
     <>
-      <StatusGlyph
-        status={status}
-        label={statusLabel ?? statusLabels[status]}
-        className={styles.glyph}
-      />
+      <StatusGlyph status={status} className={styles.glyph} />
+      <VisuallyHidden>{statusLabel}</VisuallyHidden>{' '}
       <div className={styles.message}>
         {hasTitle ? <strong className={styles.lead}>{title}</strong> : null}
         {hasTitle && hasMessage ? ' ' : null}

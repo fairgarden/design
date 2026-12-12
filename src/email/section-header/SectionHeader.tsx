@@ -17,8 +17,8 @@ export type SectionHeaderKind = 'editorial' | 'trailed' | 'scene' | 'technical'
 export interface SectionHeaderSeeAll {
   /** The destination. */
   href: string
-  /** Authored in sentence case; the style sets the caps. Default "See all". */
-  label?: React.ReactNode
+  /** The link's words, "See all", authored in sentence case; the style sets the caps. */
+  label: React.ReactNode
 }
 
 interface SectionHeaderCommonProps {
@@ -248,7 +248,7 @@ export function SectionHeader(props: SectionHeaderProps) {
       narrow: { marginTop: px(above.narrow) },
       print: { fontSize: typePrint('label').fontSize, lineHeight: printLine },
     })
-    const url = linkPrintUrl(seeAll.href, seeAll.label ?? 'See all')
+    const url = linkPrintUrl(seeAll.href, seeAll.label)
     // The row's own line is the link's, so it is the link's 44 px and no taller.
     const { fontFamily, fontSize, fontWeight } = ink(light)
     seeAllNode = (
@@ -282,7 +282,7 @@ export function SectionHeader(props: SectionHeaderProps) {
               textDecorationSkipInk: 'none',
             }}
           >
-            {seeAll.label ?? 'See all'}
+            {seeAll.label}
           </span>
           {/* The arrow doesn't print; the URL does, "(URL)" in type-url. */}
           <Glyph

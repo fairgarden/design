@@ -40,7 +40,7 @@ export function DialogCover() {
           <DialogTopBar>
             <DialogEyebrow>Field Guide</DialogEyebrow>
             <DialogTitle>Ridge Loop, Stop by Stop</DialogTitle>
-            <DialogClose />
+            <DialogClose label="Close" />
           </DialogTopBar>
           <DialogBody>
             <DialogDescription>

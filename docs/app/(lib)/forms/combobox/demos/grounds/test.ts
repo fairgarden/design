@@ -30,7 +30,7 @@ const faceOf = (demo: Locator, preset: string) =>
 
 // The box is the input's nearest ancestor holding its chevron, so it spans the chips and buttons.
 const boxOf = (input: Locator) =>
-  input.locator('xpath=ancestor::*[.//button[@aria-label="Show options"]][1]')
+  input.locator('xpath=ancestor::*[.//button[contains(., "Show options")]][1]')
 
 test('grounds puts one combobox on each ground', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
@@ -75,7 +75,7 @@ test('grounds opens a white popup from the forest field', async ({ page }) => {
   const box = boxOf(input)
 
   // Pointer: the chevron opens the list.
-  await box.locator('button[aria-label="Show options"]').click()
+  await box.locator('button:has-text("Show options")').click()
   const listbox = page.getByRole('listbox')
   await expect(listbox).toBeVisible()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -92,11 +92,11 @@ test('grounds opens a white popup from the forest field', async ({ page }) => {
 
   await listbox.getByRole('option', { name: 'Glacier' }).click()
   // The multiple popup stays open and aria-hides the rest of the page, so count chips by label.
-  await expect(box.locator('button[aria-label^="Remove "]')).toHaveCount(2)
+  await expect(box.locator('button:has-text("Remove ")')).toHaveCount(2)
   await expect(box.getByRole('button', { name: 'Remove Glacier' })).toBeVisible()
 
   // The paper field is untouched.
-  await expect(faceOf(demo, 'paper').locator('button[aria-label^="Remove "]')).toHaveCount(1)
+  await expect(faceOf(demo, 'paper').locator('button:has-text("Remove ")')).toHaveCount(1)
 
   // Keyboard: Escape dismisses and focus stays in the input.
   await input.focus()

@@ -55,8 +55,8 @@ test('variants renders five fixed sizes with photos and initials', async ({ page
 test('variants names status in words beside the avatar', async ({ page }) => {
   const { demo, pageErrors } = await openDemo(page)
 
-  await expect(demo.getByRole('img', { name: 'Online' })).toBeVisible()
-  await expect(demo.getByRole('img', { name: 'Away' })).toBeVisible()
+  await expect(demo.getByText('Online', { exact: true })).toBeVisible()
+  await expect(demo.getByText('Away', { exact: true })).toBeVisible()
   await expect(demo.getByText('Ana Díaz · Online', { exact: true })).toBeVisible()
   await expect(demo.getByText('Ben Okafor · Away', { exact: true })).toBeVisible()
   // The photo beside a visible name has empty alt, so it is not announced.
@@ -84,9 +84,8 @@ for (const [width, visible, hidden, shown] of [
       await expect(group.getByText('FL', { exact: true })).toHaveCount(0)
 
       // Three avatars at base, five from 1024 px, and the "+N" count follows.
-      await expect(group.getByRole('img', { name: visible })).toBeVisible()
-      await expect(group.getByRole('img', { name: hidden })).toHaveCount(0)
-      await expect(group.locator(`[aria-label="${hidden}"]`)).toBeHidden()
+      await expect(group.getByText(visible, { exact: true })).toBeVisible()
+      await expect(group.getByText(hidden, { exact: true })).toBeHidden()
       const lastShown = ['AD', 'BO', 'CP', 'DR', 'EM'][shown - 1]
       await expect(group.getByText(lastShown, { exact: true })).toBeVisible()
       if (shown === 3) await expect(group.getByText('DR', { exact: true })).toBeHidden()

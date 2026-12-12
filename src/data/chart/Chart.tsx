@@ -31,6 +31,7 @@ import {
   TableRow,
 } from '../table'
 import { cx } from '../../utils/className'
+import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import {
@@ -210,8 +211,8 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   data: readonly Row[]
   /** The row field naming each category (bar label, column or time tick). */
   categoryKey: FieldKey<Row>
-  /** Head of the category column in the data table. Default "Category". */
-  categoryLabel?: string
+  /** Head of the category column in the data table: "Trail". */
+  categoryLabel: string
   /**
    * The series, in the semantic order: at most 4 (6 at the hard limit;
    * beyond that, small multiples). Extra series are not drawn.
@@ -227,7 +228,7 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   valueLabel?: string
   /**
    * Formats every value: labels, ticks, tooltip and table. Default: grouped
-   * digits (`toLocaleString('en-US')`).
+   * digits in the provider's locale.
    */
   formatValue?: (value: number) => string
   /** Stacks bar and column series into one bar per category. Area series always stack. */
@@ -278,9 +279,9 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    * 3:1 on the ground (§2 pairing matrix) [D128]. Never defaulted.
    */
   secondary?: ChartVariants['secondary']
-  /** The data-table trigger label. Default "Show Data Table". */
-  tableLabel?: React.ReactNode
-  /** The trigger label while the table is open. Default "Hide Data Table". */
+  /** The data-table trigger label: "Show Data Table". */
+  tableLabel: React.ReactNode
+  /** The trigger label while the table is open: "Hide Data Table". Omitted, `tableLabel` stays. */
   tableOpenLabel?: React.ReactNode
   /**
    * Opts the chart into its entry animation: bars and columns grow and
@@ -301,8 +302,6 @@ interface ResolvedSeries {
 type DataRow = Record<string, unknown>
 
 type PlotVariant = 'bars' | 'columns' | 'line' | 'area'
-
-const defaultFormat = (value: number): string => value.toLocaleString('en-US')
 
 function valueOf(row: DataRow | undefined, key: string): number | null {
   const value = row?.[key]
@@ -1114,7 +1113,7 @@ function forwardArrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
  * --secondary11, even in --primary12, slot 1 solid, slot 6 outline, every
  * shape edged in --border-size-1 --primary12 [D125]. Values are labelled
  * directly; the tooltip and the keyboard accessibility layer repeat them;
- * the "Show Data Table" Collapsible holds them all. The chart follows its
+ * the data table's Collapsible holds them all. The chart follows its
  * container's width on screen and prints at a fixed 174 mm, animation off.
  */
 export function Chart<Row extends object = Record<string, unknown>>(props: ChartProps<Row>) {
@@ -1122,7 +1121,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
     kind,
     data,
     categoryKey,
-    categoryLabel = 'Category',
+    categoryLabel,
     series,
     caption,
     figureLabel,
@@ -1139,8 +1138,8 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
     oneInk,
     primary,
     secondary,
-    tableLabel = 'Show Data Table',
-    tableOpenLabel = 'Hide Data Table',
+    tableLabel,
+    tableOpenLabel,
     animate = false,
     className,
     ...rest
@@ -1153,7 +1152,9 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
   const id = safeId(React.useId(), 'chart')
   const resolvedKind: ChartKind = kind ?? 'bar'
   const ink = oneInk === true
-  const format = formatValue ?? defaultFormat
+  const { locale } = useLocale()
+  const grouped = React.useMemo(() => new Intl.NumberFormat(locale), [locale])
+  const format = formatValue ?? ((value: number) => grouped.format(value))
   const rows = data as unknown as DataRow[]
   const isBar = resolvedKind === 'bar' || resolvedKind === 'column'
   const stepEncoding = isBar && steps ? { key: steps.key, name: steps.name } : undefined

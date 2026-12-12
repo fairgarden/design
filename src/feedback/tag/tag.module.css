@@ -41,7 +41,6 @@
 
   /* The bare-text hover underline's color, weight and offset (§10.1) [D181]. */
   .label {
-    font-weight: var(--font-weight-7);
     color: var(--primary12);
     text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-2);
@@ -77,6 +76,13 @@
       transition-duration: var(--fgd-duration-quick);
       transition-timing-function: var(--ease-out-3);
     }
+  }
+}
+
+@layer variants {
+  /* The label's weight, in this layer, above the composed role's own, so it never depends on load order. */
+  .label {
+    font-weight: var(--font-weight-7);
   }
 }
 

@@ -55,7 +55,11 @@ export function PricingTiers() {
         <RadioGroup aria-label="Membership level" defaultValue="steward">
           <PricingTierList>
             {tiers.map((tier) => (
-              <PricingTier key={tier.value} recommended={tier.recommended}>
+              <PricingTier
+                key={tier.value}
+                recommended={tier.recommended}
+                badge={tier.recommended ? 'Recommended' : null}
+              >
                 <PricingTierName>{tier.name}</PricingTierName>
                 <PricingPrice value={tier.amount}>
                   <PricingCurrency>$</PricingCurrency>

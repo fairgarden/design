@@ -6,7 +6,7 @@ import { CTABlock } from '@fairgarden/design/email/cta-block'
 
 export function CTABlockKinds() {
   return (
-    <Email preview="Keep the river wild: every gift this month is matched">
+    <Email preview="Keep the river wild: every gift this month is matched" lang="en">
       <Section>
         <CTABlock
           kicker="Spring appeal"

@@ -43,9 +43,9 @@ test('color computes the secondary from the status and lets explicit scales win'
   await expect(slateAlert).toContainText('The text ink comes from slate.')
 
   // The glyph names the status in words, so status is never shape or color alone.
-  await expect(defaultAlert.getByRole('img', { name: 'Information' })).toBeVisible()
-  await expect(irisAlert.getByRole('img', { name: 'Information' })).toBeVisible()
-  await expect(slateAlert.getByRole('img', { name: 'Success' })).toBeVisible()
+  await expect(defaultAlert.getByText('Information', { exact: true })).toBeVisible()
+  await expect(irisAlert.getByText('Information', { exact: true })).toBeVisible()
+  await expect(slateAlert.getByText('Success', { exact: true })).toBeVisible()
 
   // Status computes the secondary scale; an explicit secondary overrides it; primary adds ink.
   await expect(defaultAlert).toHaveClass(/secondaryIndigo/)

@@ -18,7 +18,7 @@ function Receipt() {
 
 export function SpecListReceipt() {
   return (
-    <Email preview="Your receipt from Riverside Food Bank">
+    <Email preview="Your receipt from Riverside Food Bank" lang="en">
       <Section gap={5}>
         <Text type="h2">Thank You, Maya</Text>
         <Text>Your gift to the winter food drive is on its way to the pantry shelves. Keep this receipt for your records.</Text>

@@ -53,7 +53,30 @@ One file shows its name in the header and its actions as a row of quiet icon-onl
 
 A fence without a file name has no header at all, so a one-line snippet stays one line tall. Where copying is its only action, as for the import line at the top of this page, a copy button hangs just outside the frame's top-end corner: one click copies the code and a toast says "Code copied". It sits where the ⋮ would, the same size, and outlines at once when you point at it or focus it. With more actions (view source, variants, the TS | JS switch) the ⋮ menu hangs there instead, and if an action arrives after the page loads, the button turns into the ⋮ in place: only the glyph changes.
 
-Every copy (the source, the link, or all files as Markdown) confirms with a [Toast](../../feedback/toast/page.mdx) in the page's toast bar: "VolunteerShift.tsx copied", "Link copied" or "Markdown copied", or a danger toast if the browser refuses the clipboard. The header and the buttons never change to say so. The toasts need the design system's `ToastProvider` in the app shell, as this site mounts it; without one, copying still works, silently.
+Every copy (the source, the link, or all files as Markdown) confirms with a [Toast](../../feedback/toast/page.mdx) in the page's toast bar: "VolunteerShift.tsx copied", "Link copied" or "Markdown copied", or a danger toast if the browser refuses the clipboard, in the words of the provider below. The header and the buttons never change to say so. The toasts need the design system's `ToastProvider` in the app shell, as this site mounts it; without one, copying still works, silently.
+
+## Words
+
+Code Block and Demo hold no words, and the docs engine renders them where a page can't pass any. Wrap the site in `CodeBlockWordsProvider` once, with every word they show or announce; without it they throw. Words that say a file's name, a count or what was copied may be functions of it, so a site passes them from a client module. Import the provider from its own path, as here, so the layout doesn't load Code Block itself. See [Localization](../../overview/localization/page.mdx).
+
+```tsx filename=DocsWords.tsx
+'use client'
+
+import {
+  CodeBlockWordsProvider,
+  type CodeBlockWords,
+} from '@fairgarden/design/content/code-block/CodeBlockWords'
+
+const words: CodeBlockWords = {
+  copy: (file) => (file ? `Copy ${file} source` : 'Copy code'),
+  showAll: (lines) => `Show all ${lines} lines`,
+  // …
+}
+
+export function DocsWords({ children }: { children: React.ReactNode }) {
+  return <CodeBlockWordsProvider words={words}>{children}</CodeBlockWordsProvider>
+}
+```
 
 <DemoCodeBlockBasic />
 
@@ -187,6 +210,10 @@ import { TypesCodeBlock, TypesCodeBlockAdditional } from './types'
 ### CodeBlockLoading
 
 <TypesCodeBlock.CodeBlockLoading />
+
+### CodeBlockWordsProvider
+
+<TypesCodeBlock.CodeBlockWordsProvider />
 
 ### Additional types
 

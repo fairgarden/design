@@ -19,7 +19,7 @@ const sections = [
 
 function Items() {
   return (
-    <NavigationMenu>
+    <NavigationMenu label="Main">
       {sections.map((section) => (
         <NavigationMenuItem key={section.href}>
           <NavigationMenuLink href={section.href}>{section.label}</NavigationMenuLink>
@@ -39,13 +39,33 @@ const action = (
 export function NavigationBarVariants() {
   return (
     <div className={styles.stack}>
-      <NavigationBar ruled logo={<Lockup />} logoLabel="FairGarden home" currentPath="/get-involved" action={action}>
+      <NavigationBar
+        ruled
+        logo={<Lockup />}
+        logoLabel="FairGarden home"
+        currentPath="/get-involved"
+        action={action}
+        skipLabel="Skip to main content"
+      >
         <Items />
       </NavigationBar>
-      <NavigationBar masthead logo={<Lockup />} logoLabel="FairGarden home" currentPath="/programs/gardens" action={action}>
+      <NavigationBar
+        masthead
+        logo={<Lockup />}
+        logoLabel="FairGarden home"
+        currentPath="/programs/gardens"
+        action={action}
+        skipLabel="Skip to main content"
+      >
         <Items />
       </NavigationBar>
-      <NavigationBar compact logo={<Lockup />} logoLabel="FairGarden home" action={action}>
+      <NavigationBar
+        compact
+        logo={<Lockup />}
+        logoLabel="FairGarden home"
+        action={action}
+        skipLabel="Skip to main content"
+      >
         <Items />
       </NavigationBar>
     </div>

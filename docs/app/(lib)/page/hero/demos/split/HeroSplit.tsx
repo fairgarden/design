@@ -16,7 +16,14 @@ export function HeroSplit() {
         kind="split"
         preset="night"
         next="paper"
-        wayfinding={<Breadcrumb items={[{ label: 'Programs', href: '#split' }]} current="Farmland" />}
+        wayfinding={
+          <Breadcrumb
+            items={[{ label: 'Programs', href: '#split' }]}
+            current="Farmland"
+            aria-label="Breadcrumb"
+            overflowLabel="More levels"
+          />
+        }
         title="Keeping farms in farming"
         lede="Easements that let a family keep working the land, and keep it open for good."
         actions={

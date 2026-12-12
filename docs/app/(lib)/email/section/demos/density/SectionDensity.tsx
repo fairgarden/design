@@ -6,7 +6,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function SectionDensity() {
   return (
-    <Email preview="Sections">
+    <Email preview="Sections" lang="en">
       <Section align="center">
         <Text type="display">Default</Text>
         <Text>56 px above and below, centred.</Text>

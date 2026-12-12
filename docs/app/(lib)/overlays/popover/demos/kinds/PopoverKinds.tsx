@@ -19,7 +19,7 @@ export function PopoverKinds() {
         <PopoverTrigger variant="outline">Trail Details</PopoverTrigger>
         <PopoverPopup>
           <PopoverArrow />
-          <PopoverClose />
+          <PopoverClose label="Close" />
           <PopoverTitle>Ridge Loop</PopoverTitle>
           <PopoverDescription>
             6.4 km with 310 m of climbing. Open dawn to dusk; dogs stay on a leash.

@@ -56,6 +56,17 @@ export function MapDrawn() {
       caption="The loop trail links every garden; the orchard is still planned."
       url="fg.example/parkside"
       markers={markers}
+      messages={{
+        zoomIn: 'Zoom in',
+        zoomOut: 'Zoom out',
+        reset: 'Reset map view',
+        toolbar: 'Map controls',
+        instructions:
+          'Drag or use the arrow keys to pan; press plus or minus to zoom. The index lists every place.',
+        zoomStatus: (level, levels) => `Zoom ${level} of ${levels}`,
+        index: 'Index',
+        roleDescription: 'map',
+      }}
       labels={[
         { id: 'lake', text: 'Lake', x: 150, y: 150 },
         { id: 'orchard', text: 'Planned orchard', x: 690, y: 290 },

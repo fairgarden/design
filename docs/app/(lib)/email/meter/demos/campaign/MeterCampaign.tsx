@@ -8,7 +8,7 @@ const dollars: Intl.NumberFormatOptions = { style: 'currency', currency: 'USD', 
 
 export function MeterCampaign() {
   return (
-    <Email preview="We're at $32,400 of $50,000">
+    <Email preview="We're at $32,400 of $50,000" lang="en">
       <Section gap={5}>
         <Text type="h2">Spring appeal</Text>
         <Text>

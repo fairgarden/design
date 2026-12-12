@@ -6,7 +6,8 @@ import { Button as BaseButton } from '@base-ui/react/button'
 import { cva } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
-import { StatusGlyph, statusLabels, statusScales, type Status } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import { cx } from '../../utils/className'
 import {
   OverlayScope,
@@ -193,8 +194,14 @@ export interface ToastProviderProps {
   primary?: PrimaryScale
   /** Secondary Radix scale inside the bar. Omitted, the white preset's default. */
   secondary?: RadixScale
-  /** The bar region's accessible name. Default "Notifications". */
-  label?: string
+  /** The bar region's accessible name: "Notifications". */
+  label: string
+  /** The close X's accessible name: "Close". */
+  closeLabel: React.ReactNode
+  /** What each status's glyph says to assistive technology: "Information", "Success", "Warning", "Error". */
+  statusLabels: Readonly<Record<ToastStatus, React.ReactNode>>
+  /** The queue count while more toasts wait: "1 of 3". Default: the figures alone, "1/3". */
+  queueText?: Words<[position: number, total: number]>
   /** The element the bar's portal renders into. Default: `document.body`. */
   container?: BaseToast.Portal.Props['container']
 }
@@ -204,10 +211,10 @@ export interface ToastProviderProps {
  * at the bottom viewport edge on --layer-5, a `white` scope with a
  * --border-size-2 --primary12 top rule, content aligned to
  * --fgd-container-content. One toast shows at a time; a queue count
- * ("1 of 3") shows while more wait. The page reserves no space for it.
+ * (`queueText`) shows while more wait. The page reserves no space for it.
  */
 export function ToastProvider(props: ToastProviderProps) {
-  const { children, timeout, toastManager, primary, secondary, label, container } = props
+  const { children, timeout, toastManager, ...viewport } = props
   return (
     <BaseToast.Provider
       timeout={clampTimeout(timeout) ?? TOAST_DURATION}
@@ -215,15 +222,13 @@ export function ToastProvider(props: ToastProviderProps) {
       toastManager={toastManager}
     >
       {children}
-      <ToastViewport primary={primary} secondary={secondary} label={label} container={container} />
+      <ToastViewport {...viewport} />
     </BaseToast.Provider>
   )
 }
 
-function ToastViewport(
-  props: Pick<ToastProviderProps, 'primary' | 'secondary' | 'label' | 'container'>
-) {
-  const { primary, secondary, label, container } = props
+function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 'toastManager'>) {
+  const { primary, secondary, label, closeLabel, statusLabels, queueText, container } = props
   const { toasts } = BaseToast.useToastManager<ToastData>()
   const scales = overlayScales(primary, secondary)
   const hasToasts = toasts.length > 0
@@ -250,7 +255,7 @@ function ToastViewport(
     <BaseToast.Portal container={container}>
       <BaseToast.Viewport
         {...overlayAttributes}
-        aria-label={label ?? 'Notifications'}
+        aria-label={label}
         className={cx(
           styles.viewport,
           primaryScaleVariants[scales.primary],
@@ -265,6 +270,9 @@ function ToastViewport(
               toast={item}
               position={queued.indexOf(item) + 1}
               total={queued.length}
+              closeLabel={closeLabel}
+              statusLabels={statusLabels}
+              queueText={queueText}
             />
           ))}
         </OverlayScope>
@@ -273,8 +281,20 @@ function ToastViewport(
   )
 }
 
-function ToastItem(props: { toast: BaseToastObject; position: number; total: number }) {
-  const { toast: item, position, total } = props
+function ToastItem(
+  props: { toast: BaseToastObject; position: number; total: number } & Pick<
+    ToastProviderProps,
+    'closeLabel' | 'statusLabels' | 'queueText'
+  >
+) {
+  const {
+    toast: item,
+    position,
+    total,
+    closeLabel,
+    statusLabels,
+    queueText = `${position}/${total}`,
+  } = props
   const status = toStatus(item.type)
   const actions = item.data?.actions ?? []
 
@@ -284,18 +304,16 @@ function ToastItem(props: { toast: BaseToastObject; position: number; total: num
         <StatusGlyph
           {...overlayAttributes}
           status={status}
-          label={statusLabels[status]}
           className={cx(styles.glyph, secondaryScaleVariants[statusScales[status]])}
         />
       ) : null}
       <div className={styles.message}>
+        {status ? <VisuallyHidden>{statusLabels[status]}</VisuallyHidden> : null}{' '}
         <BaseToast.Title className={styles.title} />
         <BaseToast.Description className={styles.description} />
       </div>
       {total > 1 && position > 0 ? (
-        <span className={styles.queue}>
-          {position} of {total}
-        </span>
+        <span className={styles.queue}>{say(queueText, position, total)}</span>
       ) : null}
       {actions.length > 0 ? (
         <div className={styles.actions}>
@@ -308,7 +326,7 @@ function ToastItem(props: { toast: BaseToastObject; position: number; total: num
         className={styles.close}
         render={
           <Button variant="outline" iconOnly icon="close">
-            Close
+            {closeLabel}
           </Button>
         }
       />

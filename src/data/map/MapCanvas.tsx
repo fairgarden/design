@@ -14,6 +14,7 @@ import {
   type PatternImage,
   type StyleInput,
 } from './mapStyle'
+import { useLocale } from '../../utils/ClientProvider'
 import type { MapPmtiles, MapRoute } from './types'
 import styles from './map.module.css'
 
@@ -186,6 +187,16 @@ export interface MapCanvasProps {
   onSnapshotChange: (ready: boolean) => void
 }
 
+/**
+ * The Protomaps `lang` code of a locale: its language, but for Chinese, which
+ * it names by script, and Norwegian, which it names as one.
+ */
+function labelLanguage(locale: string): string {
+  const { language, script } = new Intl.Locale(locale).maximize()
+  if (language === 'zh') return `zh-${script}`
+  return language === 'nb' || language === 'nn' ? 'no' : language
+}
+
 /** The MapLibre canvas of a PMTiles map, plus its print snapshot. */
 export function MapCanvas(props: MapCanvasProps) {
   const {
@@ -206,7 +217,8 @@ export function MapCanvas(props: MapCanvasProps) {
   } = props
   const { url, workerUrl } = source
   const glyphs = source.glyphs ?? DEFAULT_GLYPHS
-  const lang = source.lang ?? 'en'
+  const { locale } = useLocale()
+  const lang = source.lang ?? labelLanguage(locale)
   const [lon, lat] = center
   const [resetLon, resetLat] = resetCenter
   const hasSize = width > 0 && height > 0

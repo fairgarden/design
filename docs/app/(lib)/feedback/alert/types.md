@@ -19,12 +19,12 @@ Renders nothing when `status` is missing, or when there is neither a
 
 **Alert Props:**
 
-| Prop        | Type              | Default | Description                                                                                                                |
-| :---------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------- |
-| action      | `React.ReactNode` | -       | An optional action, normally a Retry Button (`variant="outline"`, `size="md"`).                                            |
-| status      | `AlertStatus`     | -       | Required by §10.20 (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders. |
-| statusLabel | `string`          | -       | The glyph's accessible name; defaults to the English status word.                                                          |
-| title       | `React.ReactNode` | -       | The `type-runin` word lead, e.g. "Couldn't load." It runs into the message.                                                |
+| Prop        | Type              | Default | Description                                                                                                                             |
+| :---------- | :---------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| action      | `React.ReactNode` | -       | An optional action, normally a Retry Button (`variant="outline"`, `size="md"`).                                                         |
+| status      | `AlertStatus`     | -       | Required by §10.20 (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders.              |
+| statusLabel | `React.ReactNode` | -       | What the glyph says, for assistive technology: the status word&#xA;("Error"). Pass `null` only when the words beside it already say it. |
+| title       | `React.ReactNode` | -       | The `type-runin` word lead, e.g. "Couldn't load." It runs into the message.                                                             |
 
 ## Additional Types
 
@@ -38,7 +38,7 @@ type AlertProps = Omit<useRender.ComponentProps<'div', {}, HTMLProps>, 'title'> 
     status?: AlertStatus;
     title?: React.ReactNode;
     action?: React.ReactNode;
-    statusLabel?: string;
+    statusLabel: React.ReactNode;
   };
 ```
 

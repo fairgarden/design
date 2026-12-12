@@ -11,7 +11,7 @@ import {
 } from '@fairgarden/design/forms/field'
 ```
 
-Labels are authored in title case up to about four words and sentence case beyond; helper text is sentence case. Put "(optional)" in the label with `optional`, never an asterisk alone. While Base UI reports the field invalid, the Field passes the danger scale to its error and, through context, to its text-entry or select control; value controls keep their own secondary. For a Select or Combobox, label the trigger with `<FieldLabel nativeLabel={false}>`.
+Labels are authored in title case up to about four words and sentence case beyond; helper text is sentence case. Put "(optional)" in the label with `marker`, never an asterisk alone. Give `FieldError` its own words: without them it shows the browser's message, in the browser's language rather than the page's. While Base UI reports the field invalid, the Field passes the danger scale to its error and, through context, to its text-entry or select control; value controls keep their own secondary. For a Select or Combobox, label the trigger with `<FieldLabel nativeLabel={false}>`.
 
 Base UI validates on submit and then re-validates a failed field as it changes. To show a server error, pass `invalid` to the Field and `match` to its `FieldError`.
 

@@ -34,7 +34,7 @@ export interface MeterProps {
   label?: React.ReactNode
   /** Formats the value as Base UI's Meter does: `Intl.NumberFormat` options for `value` (a currency, say). Default: the percent of the range. */
   format?: Intl.NumberFormatOptions
-  /** The locale `format` formats in. Default: the runtime's. */
+  /** The locale `format` formats in. Default: the email's `lang`. */
   locale?: Intl.LocalesArgument
   /** Formats the visible value (`type-data`): "62%", "$32,400 of $50,000". Default: the formatted value. */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
@@ -199,7 +199,7 @@ export function Meter(props: MeterProps) {
   }
 
   // The readout: the value (type-data) and the status, --size-px-2 apart; the ordinal scale's value is its active label.
-  const formattedValue = formatted(value, min, max, format, locale)
+  const formattedValue = formatted(value, min, max, format, locale ?? scope.lang)
   const valueText = formatValue ? formatValue(formattedValue, value) : formattedValue
   // The status part is its own scope element, in its status scale [D129].
   const statusPart = status ? (

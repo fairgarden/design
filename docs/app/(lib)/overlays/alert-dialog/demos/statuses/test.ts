@@ -53,7 +53,7 @@ test('statuses danger alert focuses Cancel, ignores an outside press and closes 
 
   const alert = page.getByRole('alertdialog', { name: 'Delete 3 photos?' })
   await expect(alert).toBeVisible()
-  await expect(alert.getByRole('img', { name: 'Error' })).toBeVisible()
+  await expect(alert.getByText('Error', { exact: true })).toBeVisible()
   await expect(alert).toContainText('They leave the trail report for everyone and can’t be restored.')
   await expect(alert.getByRole('button', { name: 'Delete 3 Photos' })).toBeVisible()
   // No close X: the least destructive action takes focus on open.
@@ -110,7 +110,7 @@ test('statuses warning alert opens and cancels by keyboard, then discards by poi
 
   const alert = page.getByRole('alertdialog', { name: 'Discard your edits to Ridge Loop?' })
   await expect(alert).toBeVisible()
-  await expect(alert.getByRole('img', { name: 'Warning' })).toBeVisible()
+  await expect(alert.getByText('Warning', { exact: true })).toBeVisible()
   await expect(alert).toContainText('Changes made since you opened the trail are lost.')
 
   // Cancel has focus, so Enter keeps editing and focus returns to the trigger.

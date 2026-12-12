@@ -59,7 +59,13 @@ export function ComboboxStates() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel nativeLabel={false}>Species</FieldLabel>
-        <Combobox items={species} placeholder="Start typing a name…" />
+        <Combobox
+          items={species}
+          placeholder="Start typing a name…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
       <Field>
         <FieldLabel nativeLabel={false}>Birds Seen</FieldLabel>
@@ -68,14 +74,25 @@ export function ComboboxStates() {
           items={species}
           defaultValue={[species[0], species[1]]}
           placeholder="Add a bird…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+          removeLabel={(label) => `Remove ${label}`}
         />
       </Field>
       <Field>
         <FieldLabel nativeLabel={false}>Habitat</FieldLabel>
-        <Combobox items={habitats} icon="search" placeholder="Search habitats…" />
+        <Combobox
+          items={habitats}
+          icon="search"
+          placeholder="Search habitats…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
       <Field>
-        <FieldLabel nativeLabel={false} optional>
+        <FieldLabel nativeLabel={false} marker="(optional)">
           Tags
         </FieldLabel>
         <Combobox
@@ -89,16 +106,33 @@ export function ComboboxStates() {
             setChosenTags((current) => [...current, option])
           }}
           placeholder="Add a tag…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+          removeLabel={(label) => `Remove ${label}`}
+          createText={(query) => `Add '${query}'`}
         />
       </Field>
       <Field invalid>
         <FieldLabel nativeLabel={false}>Leader</FieldLabel>
-        <Combobox items={species} placeholder="Choose a leader…" />
+        <Combobox
+          items={species}
+          placeholder="Choose a leader…"
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
         <FieldError match>Choose a leader from the list.</FieldError>
       </Field>
       <Field disabled>
         <FieldLabel nativeLabel={false}>Reviewer</FieldLabel>
-        <Combobox items={species} defaultValue={species[10]} />
+        <Combobox
+          items={species}
+          defaultValue={species[10]}
+          clearLabel="Clear"
+          triggerLabel="Show options"
+          emptyText={(query) => `No matches for '${query}'`}
+        />
       </Field>
     </div>
   )

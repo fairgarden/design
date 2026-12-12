@@ -51,7 +51,7 @@ export function FormStates() {
       </Field>
       <FormRow>
         <Field name="city">
-          <FieldLabel optional>City</FieldLabel>
+          <FieldLabel marker="(optional)">City</FieldLabel>
           <Input id="form-demo-city" />
         </Field>
         <Field name="postcode">

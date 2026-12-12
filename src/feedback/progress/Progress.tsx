@@ -5,6 +5,7 @@ import { Progress as BaseProgress } from '@base-ui/react/progress'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { resolveClassName } from '../../utils/className'
+import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
@@ -24,8 +25,8 @@ import styles from './progress.module.css'
  * - Defaults: kind bar; color axes none [D133].
  * - Color fallback: inherits the scope. The `status` part takes the status
  *   scale of its `status` as its secondary.
- * - States: Root `data-progressing` → rest; `data-complete` → "Done" with
- *   the success `status` part; `data-indeterminate` → the track in
+ * - States: Root `data-progressing` → rest; `data-complete` →
+ *   `completeLabel` with the success `status` part; `data-indeterminate` → the track in
  *   `line-dashed`, no indicator, the dashes advancing only under
  *   --motionOK. No hover state.
  * - Parts: base, label, value, readout, track, indicator, dashes, cell
@@ -77,7 +78,7 @@ export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
   /**
    * `bar` (default): an outlined 8 px track with a solid indicator; label
    * left, value right. `steps`: one outlined 12 px cell per step
-   * (`max` − `min` cells), "2 of 4". `ring`: a 2 px arc beside its value.
+   * (`max` − `min` cells), "2/4". `ring`: a 2 px arc beside its value.
    * `rail`: the 2 px carousel position rail.
    */
   kind?: ProgressVariants['kind']
@@ -92,29 +93,30 @@ export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
   label?: React.ReactNode
   /**
    * Formats the visible value (`type-data`): "62%", "3 of 5", "4.2 of 10
-   * GB". Default: the Base UI formatted value (a percentage), or "n of N"
-   * for `steps`.
+   * GB". Default: the formatted value (a percentage) in the provider's
+   * locale, or the figures "n/N" for `steps`. Pass `getAriaValueText` with
+   * it to say the same words to assistive technology.
    */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /**
    * The status part beside the value. Complete progress shows `success`
-   * with `completeLabel` unless you pass another status. A threshold is
+   * with `completeLabel`, where you pass one, unless you pass another status. A threshold is
    * always a glyph plus a word, never an indicator color swap.
    */
   status?: ProgressStatus
   /** The status word: "Upload failed. Retry", "Near limit". A Retry button goes beside it. */
   statusText?: React.ReactNode
-  /** The word shown at completion. Default "Done". */
+  /** The word shown at completion, beside the success glyph: "Done". Omitted, the full value says it alone. */
   completeLabel?: React.ReactNode
-  /** The words beside an indeterminate track (`value={null}`). Default "Loading…". */
+  /** The words beside an indeterminate track (`value={null}`): "Loading…". Omitted, the track shows none. */
   indeterminateLabel?: React.ReactNode
 }
 
 /**
  * A Base UI Progress drawn in ink only: every part is `--primary12` on the
  * ground, and the value is always shown in text, because the fill vanishes
- * in print. `value={null}` is indeterminate: a dashed track with "Loading…";
- * show it only after 1 s. Progress is hidden in print, except `steps`,
+ * in print. `value={null}` is indeterminate: a dashed track with
+ * `indeterminateLabel`; show it only after 1 s. Progress is hidden in print, except `steps`,
  * which prints its text.
  */
 export function Progress(props: ProgressProps) {
@@ -126,9 +128,10 @@ export function Progress(props: ProgressProps) {
     formatValue,
     status,
     statusText,
-    completeLabel = 'Done',
-    indeterminateLabel = 'Loading…',
+    completeLabel,
+    indeterminateLabel,
     getAriaValueText,
+    locale: localeProp,
     className,
     value,
     min = 0,
@@ -137,11 +140,12 @@ export function Progress(props: ProgressProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const statusId = React.useId()
   const resolvedKind = kind ?? 'bar'
   const indeterminate = value == null || !Number.isFinite(value)
   const complete = !indeterminate && value >= max
-  const resolvedStatus: ProgressStatus | undefined = status ?? (complete ? 'success' : undefined)
+  const resolvedStatus: ProgressStatus | undefined = status ?? (complete && completeLabel != null ? 'success' : undefined)
   const resolvedStatusText = status ? statusText : complete ? completeLabel : undefined
   const fraction = indeterminate ? 0 : clamp((value - min) / (max - min || 1))
 
@@ -150,12 +154,15 @@ export function Progress(props: ProgressProps) {
     progress({ ...variants, className: extra })
   )
 
-  const stepsText = (current: number | null) => `${current ?? 0} of ${max - min}`
+  const stepsText = (current: number | null) => `${current ?? 0}/${max - min}`
+  // An indeterminate value says nothing here: ARIA reads it from the missing
+  // `aria-valuenow`, and Base UI would say it in English.
   const ariaValueText =
     getAriaValueText ??
-    (resolvedKind === 'steps'
-      ? (_formatted: string, current: number | null) => stepsText(current)
-      : undefined)
+    ((formatted: string, current: number | null) => {
+      if (current != null) return resolvedKind === 'steps' ? stepsText(current) : formatted
+      return (typeof indeterminateLabel === 'string' ? indeterminateLabel : undefined) as string
+    })
 
   let track: React.ReactNode
   if (resolvedKind === 'ring') {
@@ -206,6 +213,7 @@ export function Progress(props: ProgressProps) {
       value={value}
       min={min}
       max={max}
+      locale={localeProp ?? locale}
       getAriaValueText={ariaValueText}
       aria-describedby={resolvedStatus ? statusId : rest['aria-describedby']}
       className={resolvedClassName}

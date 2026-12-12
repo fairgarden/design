@@ -10,6 +10,7 @@ import { cx } from '../../utils/className'
 import { isCurrentPath } from '../../utils/navigation'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './sidebar-nav.module.css'
 
 /*
@@ -69,8 +70,26 @@ export interface SidebarNavItem {
   defaultOpen?: boolean
 }
 
+type SidebarNavCollapsibleProps =
+  | {
+      /**
+       * Groups become independent Collapsibles, each heading with the D109
+       * glyph; the group holding the current page opens by default. Default
+       * `false`: every group open, no toggles.
+       */
+      collapsible: boolean
+      /**
+       * The accessible name of a linked group's toggle: "Guides pages", from
+       * a function given the group's title.
+       */
+      toggleLabel: Words<[title: string]>
+    }
+  | { collapsible?: false; toggleLabel?: undefined }
+
 /** Props for SidebarNav: `nav` props, the page tree, the current path and the color axes. */
-export type SidebarNavProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
+export type SidebarNavProps = SidebarNavOwnProps & SidebarNavCollapsibleProps
+
+type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
     /**
      * The page tree: groups (a caps heading over its pages) and, rarely,
      * top-level pages. Plain data, so the desktop column and the drawer
@@ -79,16 +98,8 @@ export type SidebarNavProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children
     items: readonly SidebarNavItem[]
     /** The current page's URL path; its link takes `aria-current="page"`. */
     currentPath?: string
-    /** The landmark's name. Default "Documentation". */
-    label?: string
-    /**
-     * Groups become independent Collapsibles, each heading with the D109
-     * glyph; the group holding the current page opens by default. Default
-     * `false`: every group open, no toggles.
-     */
-    collapsible?: boolean
-    /** The toggle's accessible name for a group. Default: "{title} pages". */
-    toggleLabel?: (title: string) => string
+    /** The landmark's name: "Documentation". */
+    label: string
     /**
      * Builds each anchor, e.g. `(href) => <NextLink href={href} />`.
      * Default: a plain `<a href>`.
@@ -103,13 +114,12 @@ export type SidebarNavProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children
 interface SidebarNavContextValue {
   currentPath?: string
   collapsible: boolean
-  toggleLabel: (title: string) => string
+  toggleLabel?: Words<[title: string]>
   renderLink?: (href: string) => React.ReactElement
 }
 
 const SidebarNavContext = React.createContext<SidebarNavContextValue>({
   collapsible: false,
-  toggleLabel: (title) => `${title} pages`,
 })
 
 function isCurrent(item: SidebarNavItem, currentPath: string | undefined) {
@@ -152,9 +162,9 @@ export function SidebarNav(props: SidebarNavProps) {
   const {
     items,
     currentPath,
-    label = 'Documentation',
+    label,
     collapsible = false,
-    toggleLabel = (title: string) => `${title} pages`,
+    toggleLabel,
     renderLink,
     primary,
     secondary,
@@ -265,10 +275,8 @@ function SidebarNavGroup({ item }: { item: SidebarNavItem }) {
       {item.href != null ? (
         <div className={styles.headingRow}>
           <SidebarNavHeading item={item} id={headingId} />
-          <BaseCollapsible.Trigger
-            aria-label={toggleLabel(item.title)}
-            className={cx(styles.toggle, disclosureGlyphHost)}
-          >
+          <BaseCollapsible.Trigger className={cx(styles.toggle, disclosureGlyphHost)}>
+            <VisuallyHidden>{say(toggleLabel, item.title)}</VisuallyHidden>
             <DisclosureGlyph size="chrome" className={styles.glyph} />
           </BaseCollapsible.Trigger>
         </div>

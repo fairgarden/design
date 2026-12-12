@@ -9,6 +9,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon, iconHost } from '../../foundations/icon'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './chip.module.css'
 
 /*
@@ -62,20 +63,22 @@ export const chipParts = {
   edgeLine: styles.edgeLine,
 } as const
 
+type ChipRemoveProps =
+  | {
+      /**
+       * Called when the × is pressed. Omitted, the chip renders without its ×
+       * (a read-only value).
+       */
+      onRemove: (event: React.MouseEvent<HTMLButtonElement>) => void
+      /** The ×'s accessible name, with the value in it: "Remove Oak Savanna". */
+      removeLabel: React.ReactNode
+    }
+  | { onRemove?: undefined; removeLabel?: undefined }
+
 /** Props for Chip: `span` props, `render`, the remove handler and label, and the color axes. */
-export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & {
+export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & ChipRemoveProps & {
   /** The chosen value, e.g. "Oak Savanna". Never truncated in print. */
   children: React.ReactNode
-  /**
-   * Called when the × is pressed. Omitted, the chip renders without its ×
-   * (a read-only value).
-   */
-  onRemove?: (event: React.MouseEvent<HTMLButtonElement>) => void
-  /**
-   * The ×'s accessible name. Default "Remove [label]" when `children` is a
-   * string, otherwise "Remove".
-   */
-  removeLabel?: string
   /**
    * Replaces the × element, e.g. `<Combobox.ChipRemove />`, which then
    * receives the module's class, the glyph and the accessible name.
@@ -113,18 +116,20 @@ export function Chip(props: ChipProps) {
   } = props
 
   const scope = useScopeAttributes()
-  const accessibleName =
-    removeLabel ?? (typeof children === 'string' ? `Remove ${children}` : 'Remove')
 
   const remove = useRender({
     enabled: onRemove != null,
     render: removeRender ?? <BaseButton />,
     props: {
       className: `${styles.remove} ${iconHost}`,
-      'aria-label': accessibleName,
       disabled,
       onClick: onRemove,
-      children: <Icon name="close" weight="interactive" />,
+      children: (
+        <>
+          <Icon name="close" weight="interactive" />
+          <VisuallyHidden>{removeLabel}</VisuallyHidden>
+        </>
+      ),
     },
   })
 

@@ -25,7 +25,7 @@ export function TableOfContentsBar() {
     <div className={styles.frame}>
       <div ref={pageRef} className={styles.page} tabIndex={0} aria-label="Seed-saving guide">
         <div className={styles.bar}>
-          <TableOfContents kind="bar" items={items} activeId={activeId} />
+          <TableOfContents kind="bar" items={items} activeId={activeId} label="On this page" />
         </div>
         {guide.map((section) => {
           const Heading = section.level === 2 ? 'h2' : 'h3'

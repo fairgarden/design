@@ -6,7 +6,7 @@ import { Section } from '@fairgarden/design/email/section'
 
 export function InlineActions() {
   return (
-    <Email preview="A row of actions">
+    <Email preview="A row of actions" lang="en">
       <Section gap={5}>
         <Inline>
           <Button href="https://example.org/monthly" variant="solid">

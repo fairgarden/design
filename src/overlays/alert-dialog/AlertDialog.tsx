@@ -22,7 +22,8 @@ import { useOutlineMorphRoot } from '../../foundations/outline-morph/useOutlineM
 import { cx, resolveClassName } from '../../utils/className'
 import { overlayAttributes } from '../../utils/overlay'
 import { secondaryScaleVariants } from '../../utils/scales'
-import { StatusGlyph, statusLabels, statusScales } from '../../utils/StatusGlyph'
+import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './alert-dialog.module.css'
 
 /*
@@ -120,8 +121,11 @@ export type AlertDialogPopupProps = Omit<DialogPopupProps, 'wide'> & {
    * `destructive`) [D192].
    */
   status: AlertDialogStatus
-  /** The glyph's accessible name; defaults to the English status word. */
-  statusLabel?: string
+  /**
+   * What the glyph says to assistive technology: the status word
+   * ("Warning"). Pass `null` only when the alert's words already say it.
+   */
+  statusLabel: React.ReactNode
 }
 
 /**
@@ -147,9 +151,9 @@ export function AlertDialogPopup(props: AlertDialogPopupProps) {
       <StatusGlyph
         {...overlayAttributes}
         status={status}
-        label={statusLabel ?? statusLabels[status]}
         className={cx(styles.glyph, secondaryScaleVariants[statusScales[status]])}
       />
+      <VisuallyHidden>{statusLabel}</VisuallyHidden>
       <CancelContext.Provider value={cancelRef}>{children}</CancelContext.Provider>
     </DialogPopup>
   )

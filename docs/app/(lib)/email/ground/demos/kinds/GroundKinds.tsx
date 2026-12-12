@@ -7,7 +7,7 @@ import { Button } from '@fairgarden/design/email/button'
 
 export function GroundKinds() {
   return (
-    <Email preview="Grounds in email">
+    <Email preview="Grounds in email" lang="en">
       <Section gap={5}>
         <Text type="h2">On paper</Text>
         <Ground kind="field" preset="forest">

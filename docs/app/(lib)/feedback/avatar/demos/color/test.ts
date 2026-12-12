@@ -41,7 +41,7 @@ test('color shows photos, initials and a worded status', async ({ page }) => {
   const initials = demo.getByText('BO', { exact: true })
   await expect(initials).toHaveCount(1)
   await expect(initials).toBeVisible()
-  await expect(demo.getByRole('img', { name: 'In a meeting' })).toBeVisible()
+  await expect(demo.getByText('In a meeting', { exact: true })).toBeVisible()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -66,7 +66,7 @@ test('color drives the ring from primary while the initials face stays a light f
   await expect(initials).not.toHaveClass(/primaryBronze/)
 
   // The status disc is its own white face too.
-  const disc = demo.getByRole('img', { name: 'In a meeting' }).locator('xpath=..')
+  const disc = demo.getByText('In a meeting', { exact: true }).locator('xpath=..')
   await expect(disc).toHaveAttribute('data-ground', 'white')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

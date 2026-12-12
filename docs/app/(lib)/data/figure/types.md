@@ -28,13 +28,10 @@ Number figures only where the text refers to them.
 
 **FigureCaption Props:**
 
-| Prop      | Type                   | Default | Description                                                                                              |
-| :-------- | :--------------------- | :------ | :------------------------------------------------------------------------------------------------------- |
-| label     | `React.ReactNode`      | -       | Replaces the generated label entirely.                                                                   |
-| credit    | `React.ReactNode`      | -       | The credit, in the same run: "Photo: Name / Program" (`type-small`).                                     |
-| detail    | `boolean`              | -       | Adds "(DETAIL)" to the label, for a crop.                                                                |
-| number    | `number \| string`     | -       | The figure number; renders "Fig. 3" (or "Figure 003" with `numbering="catalog"`).                        |
-| numbering | `'short' \| 'catalog'` | -       | `short` (default): "Fig. 3", "Fig. 3.2". `catalog`: "Figure 001" (menus, specimen sets, product sheets). |
+| Prop   | Type              | Default | Description                                                                                                                                 |
+| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| label  | `React.ReactNode` | -       | The label, before the caption: "Fig. 3", or "Figure 001" in menus,&#xA;specimen sets and product sheets; for a crop, "Figure 001 (DETAIL)". |
+| credit | `React.ReactNode` | -       | The credit, in the same run: "Photo: Name / Program" (`type-small`).                                                                        |
 
 ### FigureMedia
 
@@ -53,17 +50,11 @@ type figure = figure;
 
 ### FigureCaptionProps
 
-Props for FigureCaption: `figcaption` props plus the numbering and the credit.
+Props for FigureCaption: `figcaption` props plus the label and the credit.
 
 ```typescript
 type FigureCaptionProps = React.ClassAttributes<HTMLElement> &
-  React.HTMLAttributes<HTMLElement> & {
-    number?: number | string;
-    numbering?: 'short' | 'catalog';
-    label?: React.ReactNode;
-    detail?: boolean;
-    credit?: React.ReactNode;
-  };
+  React.HTMLAttributes<HTMLElement> & { label?: React.ReactNode; credit?: React.ReactNode };
 ```
 
 ### FigureMediaProps

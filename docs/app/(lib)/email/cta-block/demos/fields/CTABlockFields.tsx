@@ -5,7 +5,7 @@ import { CTABlock } from '@fairgarden/design/email/cta-block'
 
 export function CTABlockFields() {
   return (
-    <Email preview="Double your gift today, or become a monthly steward">
+    <Email preview="Double your gift today, or become a monthly steward" lang="en">
       <Section gap={7}>
         <CTABlock
           kind="saturated"

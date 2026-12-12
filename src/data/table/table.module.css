@@ -140,12 +140,6 @@
     vertical-align: baseline;
   }
 
-  .rowHeader {
-    --type-weight: var(--font-weight-6);
-
-    font-weight: var(--type-weight);
-  }
-
   /* Numbers: right-aligned lining tabular figures that never wrap. */
   .numeric {
     text-align: end;
@@ -342,6 +336,13 @@
 }
 
 @layer variants {
+  /* A row header's weight, in this layer, above the composed role's own, so it never depends on load order. */
+  .rowHeader {
+    --type-weight: var(--font-weight-6);
+
+    font-weight: var(--type-weight);
+  }
+
   /* Density [D83]: compact padding --size-px-2 × --size-px-2-5, rows ≥ 32 px, --role-rule row rules. */
   .compact {
     --table-pad-block: var(--size-px-2);

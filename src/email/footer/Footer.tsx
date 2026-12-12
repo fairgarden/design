@@ -42,6 +42,30 @@ export interface FooterLegalLink {
 
 type HeadingLevel = 2 | 3
 
+type FooterSitemapProps =
+  | {
+      /**
+       * The sitemap: the shared navigation data (utils/navigation), one group
+       * per section, headed by its label and linked to its `href` [D187]. Keep
+       * it short in an email.
+       */
+      sitemap: readonly SitemapSection[]
+      /** The sitemap's accessible name: "Site". */
+      sitemapLabel: string
+      /** What the external links' mark says to assistive technology: Link's `externalLabel`, "(external site)". */
+      externalLabel?: string
+    }
+  | { sitemap?: undefined; sitemapLabel?: undefined; externalLabel?: undefined }
+
+type FooterLegalProps =
+  | {
+      /** The legal links (manage preferences, unsubscribe, privacy), above the ©. */
+      legal: readonly FooterLegalLink[]
+      /** The legal links' accessible name: "Legal". */
+      legalLabel: string
+    }
+  | { legal?: undefined; legalLabel?: undefined }
+
 interface FooterCommonProps {
   /**
    * The footer's band: `night` (default for `guide`, slate × green, amber
@@ -56,16 +80,6 @@ interface FooterCommonProps {
   /** The action blocks: `FooterBlock`s (icon → heading → body → action), stacked. */
   blocks?: React.ReactNode
   /**
-   * The sitemap: the shared navigation data (utils/navigation), one group
-   * per section, headed by its label and linked to its `href` [D187]. Keep
-   * it short in an email.
-   */
-  sitemap?: readonly SitemapSection[]
-  /** The sitemap's accessible name. Default "Site". */
-  sitemapLabel?: string
-  /** The accessible name of the sitemap's external marks, in the email's language: Link's `externalLabel`. */
-  externalLabel?: string
-  /**
    * The postal address an email must carry (CAN-SPAM): mixed case, unlabeled
    * lines, one string per line. Shown in both kinds: the guide's brand
    * column, under the minimal kind's brand; and in the printed imprint.
@@ -75,10 +89,6 @@ interface FooterCommonProps {
   contact?: readonly FooterContactItem[]
   /** Social links, as text. */
   social?: readonly FooterSocialLink[]
-  /** The legal links (manage preferences, unsubscribe, privacy), above the ©. */
-  legal?: readonly FooterLegalLink[]
-  /** The legal links' accessible name. Default "Legal", as on the web. */
-  legalLabel?: string
   /** The © line, e.g. "© 2026 Riverbend Land Trust". */
   copyright?: React.ReactNode
   /** The colophon, `type-small`: why the reader got this email. */
@@ -92,7 +102,7 @@ interface FooterCommonProps {
 }
 
 /** Props for Footer: the kind, the parts' content and the color axes. */
-export type FooterProps = FooterCommonProps & {
+export type FooterProps = FooterCommonProps & FooterSitemapProps & FooterLegalProps & {
   /**
    * `guide` (default): the field-guide footer on the night band: action
    * blocks → brand, address, contact and social → sitemap → legal →
@@ -186,13 +196,13 @@ export function Footer(props: FooterProps) {
     organization,
     blocks,
     sitemap = [],
-    sitemapLabel = 'Site',
+    sitemapLabel,
     externalLabel,
     address,
     contact = [],
     social = [],
     legal = [],
-    legalLabel = 'Legal',
+    legalLabel,
     copyright,
     colophon,
     headingLevel = 2,

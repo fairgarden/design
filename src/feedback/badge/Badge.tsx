@@ -14,11 +14,11 @@ import {
 import { useScopeAttributes, type PageGroundPreset } from '../../utils/scope'
 import {
   StatusGlyph,
-  statusLabels,
   statusScales,
   type Status,
   type StatusGlyphProps,
 } from '../../utils/StatusGlyph'
+import { VisuallyHidden } from '../../utils/words'
 import styles from './badge.module.css'
 
 // The shared status glyph (src/utils), re-exported here for existing imports.
@@ -78,9 +78,6 @@ export const badge = cva(styles.base, {
 type BadgeVariants = VariantProps<typeof badge>
 
 export type BadgeStatus = Status
-
-/** The glyph's accessible name: the status in words, so it is never shape or color alone. */
-export const statusWords: Record<BadgeStatus, string> = statusLabels
 
 /**
  * Scales with no step-9 text ink in a light scope (§1.4.7): a solid pill on
@@ -144,8 +141,12 @@ export type BadgeProps = useRender.ComponentProps<'span'> &
      * scale). With `status`, the status scale replaces it unless passed.
      */
     secondary?: BadgeVariants['secondary']
-    /** The status glyph's accessible name; defaults to the English status word. */
-    statusLabel?: string
+    /**
+     * What the status glyph says to assistive technology, for a badge whose
+     * own words don't name the status. Default: nothing, since the word
+     * beside the glyph does.
+     */
+    statusLabel?: React.ReactNode
   }
 
 /**
@@ -173,11 +174,8 @@ export function Badge(props: BadgeProps) {
 
   const content = status ? (
     <>
-      <StatusGlyph
-        status={status}
-        label={statusLabel ?? statusWords[status]}
-        className={styles.glyph}
-      />
+      <StatusGlyph status={status} className={styles.glyph} />
+      <VisuallyHidden>{statusLabel}</VisuallyHidden>
       <span className={styles.label}>{children}</span>
     </>
   ) : numeric ? (

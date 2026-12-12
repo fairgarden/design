@@ -56,7 +56,7 @@ test('basic opens with focus in the input and the default results', async ({ pag
 
   await expect(input).toHaveAttribute('placeholder', label)
   await expect(input).toHaveValue('')
-  await expect(dialog.getByRole('button', { name: 'Close search the docs' })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Close search' })).toBeVisible()
 
   // Before typing, the list shows the engine's default results: the site's first ten pages.
   const options = dialog.getByRole('option')
@@ -99,7 +99,7 @@ test('basic closes by Escape, the close button and a press outside, returning fo
 
   await trigger.click()
   await expect(dialog).toBeVisible()
-  await dialog.getByRole('button', { name: 'Close search the docs' }).click()
+  await dialog.getByRole('button', { name: 'Close search' }).click()
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
 

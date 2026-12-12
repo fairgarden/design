@@ -398,6 +398,13 @@ type CreateMdxComponentsOptions = {
     | 'use'
     | 'view'
   >;
+  /**
+   * What the mark on links to other sites says to assistive technology:
+   * Link's `externalLabel`, "(external site)". The map is made once for
+   * every page, so pass an element that finds the page's language as it
+   * renders. Omitted, only the eye sees the mark.
+   */
+  externalLabel?: React.ReactNode;
   /** Fenced blocks' CodeHighlighter `Content`. Default: `CodeBlockLazy`. */
   Content?: React.ComponentType<ContentProps<{}>>;
   /** Fenced blocks' CodeHighlighter `ContentLoading`. Default: `CodeBlockLoading`. */

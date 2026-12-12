@@ -26,7 +26,13 @@ export function AutocompleteGrounds() {
           <p className={styles.name}>{preset}</p>
           <Field>
             <FieldLabel>River</FieldLabel>
-            <Autocomplete items={rivers} icon="search" placeholder="River name…" />
+            <Autocomplete
+              items={rivers}
+              icon="search"
+              placeholder="River name…"
+              clearLabel="Clear"
+              emptyText={(query) => `No matches for '${query}'`}
+            />
           </Field>
         </PresetGround>
       ))}

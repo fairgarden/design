@@ -20,7 +20,7 @@ const headings: TableOfContentsItem[] = [
 export function TableOfContentsBasic() {
   return (
     <div className={styles.column}>
-      <TableOfContents items={headings} activeId="compost-the-three-bays" />
+      <TableOfContents items={headings} activeId="compost-the-three-bays" label="On this page" />
     </div>
   )
 }

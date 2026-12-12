@@ -20,9 +20,7 @@ declare const styles: {
   readonly "printLine": string;
   readonly "status": string;
   readonly "statusCount": string;
-  readonly "statusWord": string;
   readonly "step": string;
-  readonly "visuallyHidden": string;
   readonly "word": string;
 };
 export = styles;

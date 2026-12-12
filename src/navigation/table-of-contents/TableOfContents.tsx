@@ -116,8 +116,8 @@ export type TableOfContentsProps = Omit<React.ComponentPropsWithRef<'nav'>, 'chi
      * Omitted, no entry is marked and the bar names the first section.
      */
     activeId?: string
-    /** The visible heading (the bar's label) and the landmark's name. Default "On this page". */
-    label?: string
+    /** The visible heading (the bar's label) and the landmark's name: "On this page". */
+    label: string
     /**
      * `list` (default): the full list. `bar`: one line naming the section in
      * view, which opens the list in an anchored panel. Omitted, a host's
@@ -240,7 +240,7 @@ function ContentsList(props: ContentsListProps) {
  * start-edge bar and weight 700; every entry reserves that weight's box, so
  * marking a section never moves the list.
  *
- * `kind="bar"`: one field-box line, "On this page" and the section in view
+ * `kind="bar"`: one field-box line, the label and the section in view
  * (the first before scrollspy runs), truncated, with a chevron. It opens
  * the same list in an anchored panel about a third of the viewport tall,
  * scrolled inside so the section in view sits centered and marked, with
@@ -257,7 +257,7 @@ export function TableOfContents(props: TableOfContentsProps) {
   const {
     items,
     activeId,
-    label = 'On this page',
+    label,
     kind: kindProp,
     morph = true,
     renderLink,

@@ -44,7 +44,7 @@ test('grounds shows the same photo, initials, status and group on paper and fore
   for (const ground of [paper, forest]) {
     // The single photo avatar and the group's first avatar show the loaded photo.
     await expect(ground.getByRole('img', { name: 'Ana Díaz', exact: true })).toHaveCount(2)
-    await expect(ground.getByRole('img', { name: 'Online' })).toBeVisible()
+    await expect(ground.getByText('Online', { exact: true })).toBeVisible()
 
     const group = ground.getByRole('group', { name: 'Volunteers' })
     await expect(group).toBeVisible()
@@ -52,7 +52,7 @@ test('grounds shows the same photo, initials, status and group on paper and fore
       await expect(group.getByText(initials, { exact: true })).toHaveCount(1)
     }
     // Four avatars: three shown at base plus "+1", all four from 1024 px (no "+N" then).
-    await expect(group.locator('[aria-label="1 more"]')).toHaveCount(1)
+    await expect(group.getByText('1 more', { exact: true })).toHaveCount(1)
   }
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
@@ -71,7 +71,7 @@ test('grounds keeps the initials face and status disc as light islands on forest
     await expect(initials.nth(i)).toHaveAttribute('data-ground', 'white')
     await expect(initials.nth(i)).toHaveAttribute('data-theme', 'light')
   }
-  const disc = forest.getByRole('img', { name: 'Online' }).locator('xpath=..')
+  const disc = forest.getByText('Online', { exact: true }).locator('xpath=..')
   await expect(disc).toHaveAttribute('data-ground', 'white')
   await expect(disc).toHaveAttribute('data-theme', 'light')
 

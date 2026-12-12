@@ -8,7 +8,7 @@ const logo = { src: 'https://images.unsplash.com/photo-1500382017468-9049fed747e
 
 export function LockupGrounds() {
   return (
-    <Email preview="Lockups">
+    <Email preview="Lockups" lang="en">
       <Section gap={5}>
         <Lockup name="Riverbend Land Trust" logo={logo} />
         <Lockup name="Riverbend Land Trust" />

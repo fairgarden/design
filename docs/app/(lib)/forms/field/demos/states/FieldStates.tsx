@@ -20,7 +20,7 @@ export function FieldStates() {
         <FieldDescription>We send one trail report a month.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel optional>Phone Number</FieldLabel>
+        <FieldLabel marker="(optional)">Phone Number</FieldLabel>
         <Input type="tel" />
       </Field>
       <Field invalid>

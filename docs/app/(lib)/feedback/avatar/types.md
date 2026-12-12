@@ -37,7 +37,7 @@ Overlapping avatars (−25%) separated by a `--size-px-1` ring in
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                        |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------- |
-| moreLabel | `((count: number) => string)`                                                                                                                                                                                                                                                                                                                      | -       | Accessible name for the "+N" avatar; receives N. Default "N more".                                                 |
+| moreLabel | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | What the "+N" avatar says to assistive technology, given N: "4 more". Omitted, it reads as drawn.                  |
 | primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the group's avatars. Never defaulted.                                                      |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                                          |
 | size      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| null`                                                                                                                                                                                                                                                                                                     | -       | Size of every avatar in the group. Default `md`.                                                                   |
@@ -55,10 +55,10 @@ scale.
 
 **AvatarStatus Props:**
 
-| Prop   | Type     | Default | Description                                                                                                                                 |
-| :----- | :------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| label  | `string` | -       | The state in words, e.g. "Away": the glyph's accessible name. Show the&#xA;word beside the avatar too; presence is never a color dot alone. |
-| status | `Status` | -       | The presence or state: info, success, warning or danger (§1.5.4).                                                                           |
+| Prop   | Type              | Default | Description                                                                                                                                                                                                   |
+| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| label  | `React.ReactNode` | -       | The state in words, e.g. "Away": what the glyph says to assistive&#xA;technology. Show the word beside the avatar too; presence is never a&#xA;color dot alone. `null` when that word is already in the text. |
+| status | `Status`          | -       | The presence or state: info, success, warning or danger (§1.5.4).                                                                                                                                             |
 
 ## Additional Types
 
@@ -148,7 +148,7 @@ type AvatarGroupProps = React.ClassAttributes<HTMLDivElement> &
       | 'teal'
       | 'yellow'
       | null;
-    moreLabel?: (count: number) => string;
+    moreLabel?: Words<[number]>;
   };
 ```
 
@@ -247,10 +247,11 @@ type AvatarStatusProps = {
   /** The presence or state: info, success, warning or danger (§1.5.4). */
   status: Status;
   /**
-   * The state in words, e.g. "Away": the glyph's accessible name. Show the
-   * word beside the avatar too; presence is never a color dot alone.
+   * The state in words, e.g. "Away": what the glyph says to assistive
+   * technology. Show the word beside the avatar too; presence is never a
+   * color dot alone. `null` when that word is already in the text.
    */
-  label?: string;
+  label: React.ReactNode;
 };
 ```
 

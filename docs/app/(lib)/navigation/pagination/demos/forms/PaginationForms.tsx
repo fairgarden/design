@@ -41,6 +41,12 @@ export function PaginationForms() {
             last: Math.min(numbered.page * 10, 118),
             total: 118,
           }}
+          aria-label="Pagination"
+          previousLabel="Previous"
+          nextLabel="Next"
+          pageLabel={(page) => `Page ${page}`}
+          statusText={(page, count) => `Page ${page} of ${count}`}
+          itemsText={({ first, last, total }) => `Items ${first}–${last} of ${total}.`}
         />
       </div>
       <p className={styles.name}>compact</p>
@@ -51,11 +57,25 @@ export function PaginationForms() {
           count={60}
           getHref={href}
           onClick={compact.onClick}
+          aria-label="Pagination"
+          previousLabel="Previous"
+          nextLabel="Next"
+          pageLabel={(page) => `Page ${page}`}
+          statusText={(page, count) => `Page ${page} of ${count}`}
         />
       </div>
       <p className={styles.name}>step</p>
       <div className={styles.frame}>
-        <Pagination kind="step" page={step} count={12} onPageChange={setStep} />
+        <Pagination
+          kind="step"
+          page={step}
+          count={12}
+          onPageChange={setStep}
+          aria-label="Pagination"
+          previousLabel="Previous"
+          nextLabel="Next"
+          statusText={(page, count) => `${page} of ${count}`}
+        />
       </div>
       <p className={styles.name}>dots</p>
       <div className={styles.frame}>
@@ -66,6 +86,8 @@ export function PaginationForms() {
           onPageChange={setDots}
           previousLabel="Previous photo"
           nextLabel="Next photo"
+          aria-label="Pagination"
+          statusText={(page, count) => `${page} of ${count}`}
         />
       </div>
       <p className={styles.name}>more</p>
@@ -77,6 +99,10 @@ export function PaginationForms() {
           getHref={href}
           onClick={more.onClick}
           items={{ first: 1, last: Math.min(more.page * 20, 54), total: 54 }}
+          aria-label="Pagination"
+          statusText={(shown, total) => `Showing ${shown} of ${total}`}
+          moreLabel="Show More"
+          itemsText={({ first, last, total }) => `Items ${first}–${last} of ${total}.`}
         />
       </div>
     </div>

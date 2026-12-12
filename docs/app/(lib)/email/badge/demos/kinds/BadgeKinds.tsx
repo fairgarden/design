@@ -6,7 +6,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function BadgeKinds() {
   return (
-    <Email preview="This week on the trails">
+    <Email preview="This week on the trails" lang="en">
       <Section gap={4}>
         <Text type="h2">This week on the trails</Text>
         <Text type="bodyUi">

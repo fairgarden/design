@@ -22,7 +22,7 @@ export interface MapPmtiles {
   maxZoom?: number
   /** The frame's aspect ratio (width ÷ height). Default 3 / 2. */
   ratio?: number
-  /** The label language, a Protomaps `lang` code. Default `"en"`. */
+  /** The label language, a Protomaps `lang` code. Default: the provider's locale's. */
   lang?: string
   /**
    * Glyphs URL template (`{fontstack}`, `{range}`) for the characters the

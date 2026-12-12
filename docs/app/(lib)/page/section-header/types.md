@@ -194,8 +194,8 @@ The "See all" link: a standalone link in `type-label` caps with a trailing arrow
 type SectionHeaderSeeAll = {
   /** The destination; a short absolute URL also prints after the label (§7.6). */
   href: string;
-  /** Authored in sentence case; the CSS sets the caps. Default "See all". */
-  label?: React.ReactNode;
+  /** The link's words, "See all", authored in sentence case; the CSS sets the caps. */
+  label: React.ReactNode;
   /** Base UI `render`, e.g. `<NextLink href="/trails" />`. */
   render?: ReactElement;
 };

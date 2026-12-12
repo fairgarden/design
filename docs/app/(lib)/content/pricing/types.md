@@ -112,14 +112,14 @@ The saving as a word, "Save $300", in `--primary12`: the word carries the sale, 
 ### PricingStruck
 
 The original price of a sale, struck through at `--border-size-1-5` in
-`--role-muted` (never a status color), with a hidden "Was" for assistive
+`--role-muted` (never a status color), with a hidden `label` for assistive
 technology. Put a `PricingPrice` inside.
 
 **PricingStruck Props:**
 
-| Prop  | Type              | Default | Description                                                                       |
-| :---- | :---------------- | :------ | :-------------------------------------------------------------------------------- |
-| label | `React.ReactNode` | -       | Words for assistive technology only, read before the struck price. Default "Was". |
+| Prop    | Type              | Default | Description                                                               |
+| :------ | :---------------- | :------ | :------------------------------------------------------------------------ |
+| label\* | `React.ReactNode` | -       | Words for assistive technology only, read before the struck price: "Was". |
 
 ### PricingSummary
 
@@ -135,11 +135,11 @@ states follow the Radio's `data-checked` and `data-disabled`.
 
 **PricingTier Props:**
 
-| Prop        | Type                                                                   | Default | Description                                                                                                                             |
-| :---------- | :--------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| badge       | `React.ReactNode`                                                      | -       | The badge word straddling the top edge. Defaults to "Recommended" on&#xA;the recommended tier; pass your own words, or `null` for none. |
-| frameProps  | `Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'>` | -       | Props for the tier's frame, the faced Card (an `article`), such as `aria-labelledby`.                                                   |
-| recommended | `boolean`                                                              | -       | Marks the recommended plan: a `--border-size-2-25` `--primary12` frame and&#xA;the badge. Default `false`. Never fill-only.             |
+| Prop        | Type                                                                   | Default | Description                                                                                                                 |
+| :---------- | :--------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------- |
+| badge       | `React.ReactNode`                                                      | -       | The badge word straddling the top edge: "Recommended". `null` for none.                                                     |
+| frameProps  | `Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'>` | -       | Props for the tier's frame, the faced Card (an `article`), such as `aria-labelledby`.                                       |
+| recommended | `boolean \| false`                                                     | -       | Marks the recommended plan: a `--border-size-2-25` `--primary12` frame and&#xA;the badge. Default `false`. Never fill-only. |
 
 ### PricingTierList
 
@@ -320,7 +320,7 @@ Props for PricingStruck: `s` props, `render` and the hidden label.
 ```typescript
 type PricingStruckProps = React.ClassAttributes<HTMLElement> &
   React.HTMLAttributes<HTMLElement> &
-  __type & { label?: React.ReactNode };
+  __type & { label: React.ReactNode };
 ```
 
 ### PricingSummaryProps
@@ -360,14 +360,21 @@ type PricingTierNameProps = useRender.ComponentProps<'h3'>;
 Props for PricingTier: list-item props, `render`, `recommended` and the badge word.
 
 ```typescript
-type PricingTierProps = React.ClassAttributes<HTMLLIElement> &
-  React.LiHTMLAttributes<HTMLLIElement> &
-  __type &
-  VariantProps<__type> & {
-    recommended?: boolean;
-    badge?: React.ReactNode;
-    frameProps?: Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'>;
-  };
+type PricingTierProps =
+  | (React.ClassAttributes<HTMLLIElement> &
+      React.LiHTMLAttributes<HTMLLIElement> &
+      __type &
+      Omit<VariantProps<__type>, 'recommended'> & {
+        recommended: boolean;
+        badge: React.ReactNode;
+      } & { frameProps?: Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'> })
+  | (React.ClassAttributes<HTMLLIElement> &
+      React.LiHTMLAttributes<HTMLLIElement> &
+      __type &
+      Omit<VariantProps<__type>, 'recommended'> & {
+        recommended?: false;
+        badge?: React.ReactNode;
+      } & { frameProps?: Omit<useRender.ComponentProps<'article', {}, HTMLProps>, 'children'> });
 ```
 
 ## Export Groups

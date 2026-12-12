@@ -53,7 +53,7 @@ A self-contained, linked item among peers, composed from semantic HTML with opti
   - CardMeta
   - CardTitle
   - CardTitleLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
 - Types: CardBodyProps, CardChoiceProps, CardFooterProps, CardKickerProps, CardMediaProps, CardMetaProps, CardProps, CardTitleLinkProps, CardTitleProps
 
 </details>
@@ -86,7 +86,7 @@ A grid of 3–24 peer cards to browse, with an optional header, filter bar, resu
   - CardGridCount
   - CardGridFooter
   - CardGridFooterLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
   - CardGridHeader
   - CardGridItem
   - CardGridList
@@ -127,7 +127,7 @@ Two to six parallel benefits or ways to take part, each a sentence or two, led b
   - FeatureGridHeading
   - FeatureGridIcon
   - FeatureGridLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
   - FeatureGridList
 - Types: FeatureGridBodyProps, FeatureGridCellProps, FeatureGridDrawingProps, FeatureGridHeaderProps, FeatureGridHeadingProps, FeatureGridIconProps, FeatureGridKind, FeatureGridLinkProps, FeatureGridListProps, FeatureGridProps, featureGrid
 
@@ -137,7 +137,7 @@ Two to six parallel benefits or ways to take part, each a sentence or two, led b
 
 ## Carousel
 
-Secondary items in short horizontal space: similar species, related products, photo sets, at least four. Base UI has no carousel, so it is composed from a Scroll Area in its `rail` kind (the track, whose native scrollbar is the position rail), a list of slides each labelled "n of N", Previous and Next buttons and a polite count. It never autoplays or loops, and it has no dots.
+Secondary items in short horizontal space: similar species, related products, photo sets, at least four. Base UI has no carousel, so it is composed from a Scroll Area in its `rail` kind (the track, whose native scrollbar is the position rail), a list of slides, Previous and Next buttons and a polite count. It never autoplays or loops, and it has no dots.
 
 ![Carousel: photo carousel](../../../public/content/carousel/demos/photos.png)
 
@@ -156,7 +156,7 @@ Secondary items in short horizontal space: similar species, related products, ph
     - Additional types
 - Exports:
   - Carousel
-    - Props: children, controlLabels, header, kind, label, post, primary, printUrl, secondary
+    - Props: children, controlLabels, countText, header, kind, label, post, primary, printMoreText, printUrl, secondary, trackLabel
   - CarouselPhoto
     - Props: alt, caption, credit, imgProps, ratio, src
   - CarouselSlide
@@ -239,7 +239,7 @@ Ruled listing rows for many same-kind items: articles, events, reports, ranked t
   - IndexRowsList
   - IndexRowTitle
   - IndexRowTitleLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
 - Types: IndexRowCountProps, IndexRowDekProps, IndexRowDisclosureProps, IndexRowMetaProps, IndexRowProps, IndexRowTitleLinkProps, IndexRowTitleProps, IndexRowsFooterProps, IndexRowsHeaderProps, IndexRowsKind, IndexRowsListProps, IndexRowsProps, indexRows
 
 </details>
@@ -276,7 +276,7 @@ People and organizations: bylines, author blocks, bio rows and team grids, with 
   - ProfileMember
   - ProfileName
   - ProfileNameLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
   - ProfilePortrait
     - Props: primary, secondary, size
   - ProfileRole
@@ -385,7 +385,7 @@ Ordered milestones on a dashed spine, a dated agenda of sessions, or a date-bloc
   - TimelineText
   - TimelineTitle
   - TimelineTitleLink
-    - Props: className, external, index, list, muted, primary, secondary
+    - Props: className, external, externalLabel, index, list, muted, primary, secondary
 - Types: TimelineCaptionProps, TimelineDateHeadProps, TimelineDateStackProps, TimelineDayProps, TimelineDescriptionProps, TimelineEntryProps, TimelineKind, TimelineListProps, TimelineMarker, TimelineMetaProps, TimelineProps, TimelineScopeProps, TimelineSessionProps, TimelineSessionTitleProps, TimelineStage, TimelineTextProps, TimelineTitleLinkProps, TimelineTitleProps, timeline, timelineEntry
 
 </details>
@@ -438,6 +438,7 @@ Highlighted source in a frame: the file tabs, the actions, the selected file's c
 - Sections:
   - Setup
   - One file
+  - Words
   - Files
   - Variants and TS | JS
   - Highlighted on the server
@@ -449,6 +450,7 @@ Highlighted source in a frame: the file tabs, the actions, the selected file's c
   - API Reference
     - CodeBlock
     - CodeBlockLoading
+    - CodeBlockWordsProvider
     - Additional types
 - Exports:
   - CodeBlock
@@ -457,7 +459,9 @@ Highlighted source in a frame: the file tabs, the actions, the selected file's c
     - Props: className, collapse, primary, secondary
   - CodeBlockLoading
     - Props: className, collapse, primary, secondary
-- Types: CodeBlockLoadingProps, CodeBlockOptions, CodeBlockProps, codeBlock
+  - CodeBlockWordsProvider
+    - Props: children, words
+- Types: CodeBlockCopy, CodeBlockLoadingProps, CodeBlockOptions, CodeBlockProps, CodeBlockWords, CodeBlockWordsProviderProps, codeBlock
 
 </details>
 
@@ -511,16 +515,20 @@ The API reference for an export, as `@fairgarden/docs` extracts it from TypeScri
 
 - Sections:
   - Anatomy
+  - Words
   - Print
   - API Reference
     - TypesTable
     - TypePre
+    - TypesTableWordsProvider
     - Additional types
 - Exports:
   - TypePre
   - TypesTable
     - Props: className, primary, secondary
-- Types: TypePreProps, TypesTableProps, typesTable
+  - TypesTableWordsProvider
+    - Props: children, words
+- Types: TypePreProps, TypesTableProps, TypesTableWords, TypesTableWordsProviderProps, typesTable
 
 </details>
 

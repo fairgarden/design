@@ -7,7 +7,7 @@ import { Text } from '@fairgarden/design/email/text'
 
 export function ListKinds() {
   return (
-    <Email preview="Lists">
+    <Email preview="Lists" lang="en">
       <Section gap={3}>
         <Text type="subhead">What to bring</Text>
         <List type="bodyUi">

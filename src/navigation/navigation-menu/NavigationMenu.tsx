@@ -203,14 +203,14 @@ export type NavigationMenuProps = Omit<
    * Bar it defaults to the bar's `currentPath`.
    */
   currentPath?: string
-  /** The landmark's name. Default "Main". */
-  label?: string
+  /** The landmark's name: "Main". */
+  label: string
   /** `NavigationMenuItem`s, in bar order. */
   children?: React.ReactNode
 }
 
 /**
- * The desktop site navigation [D182]: a `nav` labelled "Main" holding the
+ * The desktop site navigation [D182]: a `nav` holding the
  * bar's items. Triggers are buttons that open their panel on click, Enter,
  * Space or ArrowDown, and on hover intent under a mouse
  * (--fgd-delay-nav-open, closing --fgd-delay-nav-close after the pointer
@@ -224,7 +224,7 @@ export function NavigationMenu(props: NavigationMenuProps) {
     primary,
     secondary,
     currentPath: currentPathProp,
-    label = 'Main',
+    label,
     value: valueProp,
     defaultValue,
     onValueChange,
