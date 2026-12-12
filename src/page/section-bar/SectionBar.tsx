@@ -25,7 +25,6 @@ import {
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import {
   isPageGroundPreset,
-  isPastelPreset,
   useScope,
   type PageGroundPreset,
 } from '../../utils/scope'
@@ -48,8 +47,7 @@ import styles from './section-bar.module.css'
  * - Compound variants: none.
  * - Defaults: kind section, capped false, docked false; color axes: none.
  * - Color fallback: inherits the covered band's page ground through its
- *   Ground. On a pastel the `topRule` takes the scales module's
- *   `secondaryGreen`, the brand green.
+ *   Ground, the `topRule` with it, as the brand strip does [D213].
  * - States: Collapsible `data-panel-open` on `glyph` → the disclosure glyph
  *   turns inward in --primary12; :hover on `glyph` → the glyph at the next
  *   tier's weight. :hover on `jumpTrigger` → the label takes
@@ -161,7 +159,7 @@ type SectionBarSectionsProps =
   | { sections?: undefined; jumpLabel?: React.ReactNode }
 
 type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
-  /** The optional top rule: `--border-size-2` in the brand green, decorative like the strip. Default `false`. */
+  /** The optional top rule: `--border-size-2` in the brand strip's color, the ground's own, and decorative like it. Default `false`. */
   capped?: boolean
   /**
    * The docked position: sticky at the top edge on `--layer-2`. The page
@@ -437,7 +435,6 @@ export function SectionBar(props: SectionBarProps) {
   }
 
   const hasStair = items.length > 0
-  const pastel = isPastelPreset(preset)
   // The guide bar ends on Jump to and the tools, so its breadcrumb centres on the bar.
   const guide = resolvedKind === 'guide'
 
@@ -630,7 +627,7 @@ export function SectionBar(props: SectionBarProps) {
       >
         {capped ? (
           <span
-            className={cx(styles.topRule, pastel && secondaryScaleVariants.green)}
+            className={styles.topRule}
             aria-hidden="true"
           />
         ) : null}

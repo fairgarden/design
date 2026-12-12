@@ -1,0 +1,83 @@
+import path from 'node:path'
+import { test, expect } from '@playwright/test'
+import { expectOpenGraph } from '../../../../og'
+
+// The standalone demo route, derived from this file's location under `app`.
+// Route groups such as `(lib)` are not part of the URL.
+const route = path
+  .dirname(import.meta.filename)
+  .split('/app')
+  .pop()!
+  .replace(/\/\([^)]+\)/g, '')
+
+test('work-days renders a page of an app', async ({ page }) => {
+  const pageErrors: Error[] = []
+  page.on('pageerror', (error) => pageErrors.push(error))
+
+  await page.goto(route)
+  const demo = page.locator('.demo').first()
+  // The demo's code loads after the page, and replaces the loading
+  // fallback. The tabs are disabled until then, so wait for them before interacting.
+  await expect(
+    demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+  ).toHaveCount(0, { timeout: 30000 })
+  // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+
+  // Scope to the preview surface: the code panel carries the same strings.
+  const preview = demo.locator('[class*="_preview"]').first()
+
+  // The main landmark carries the skip target id, the page's single h1 and its sections.
+  const main = preview.getByRole('main')
+  await expect(main).toBeVisible()
+  await expect(main).toHaveAttribute('id', 'app-main')
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Work days')
+
+  // What the page is for is in a list on the ground, and one Button is its next step.
+  await expect(main.getByRole('listitem')).toHaveCount(3)
+  await expect(main.getByRole('button')).toHaveText(['Offer a Morning'])
+
+  // The bar says where you are and who you are; the sidebar, which page.
+  await expect(preview.getByRole('link', { name: 'Community Garden home' })).toHaveAttribute('href', '/plot')
+  await expect(preview.getByRole('button', { name: 'Account' })).toBeVisible()
+  const pages = preview.getByRole('navigation', { name: 'Your plot' })
+  await expect(pages.locator('[aria-current="page"]')).toHaveCount(1)
+  await expect(pages.locator('[aria-current="page"]')).toHaveText('Work days')
+
+  // A working demo mounts and renders its content without throwing.
+  expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
+})
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const width of [390, 1280]) {
+    test.describe(`at ${width}px in ${colorScheme} mode`, () => {
+      test.use({ viewport: { width, height: 1400 }, colorScheme, reducedMotion: 'reduce' })
+
+      test('work-days matches its screenshot', { tag: '@screenshot' }, async ({ page }) => {
+        await page.goto(route)
+        const demo = page.locator('.demo').first()
+        // The demo's code loads after the page, and replaces the loading
+        // fallback. The tabs are disabled until then, so wait for them before interacting.
+        await expect(
+          demo.locator('[role="tab"][aria-disabled="true"], [role="tab"][disabled]'),
+        ).toHaveCount(0, { timeout: 30000 })
+        // A single-file demo has no tabs: its source buttons stay disabled until the content lands.
+        await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+        // The Demo's preview surface, the container the rendered demo sits in, without its
+        // code (a CSS Module class, whose local name is stable across builds).
+        const preview = demo.locator('[class*="_preview"]').first()
+        await page.evaluate(() => document.fonts.ready)
+
+        // A whole page: its frame and first screen are what
+        // the layout decides, so the capture stops at the bottom of the window.
+        const box = (await preview.boundingBox())!
+        const clip = { x: box.x, y: box.y, width: box.width, height: 1400 - box.y }
+        await expect(page).toHaveScreenshot(`work-days-${width}-${colorScheme}.png`, { clip })
+      })
+    })
+  }
+}
+
+test('work-days makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
+  await expectOpenGraph(page)
+})
