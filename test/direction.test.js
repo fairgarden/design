@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import postcss from 'postcss'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup as render } from 'react-dom/server'
+import { Column, Row } from 'react-email'
 
 import { Link as WebLink } from '../src/actions/link/index.ts'
 import { Chart } from '../src/data/chart/index.ts'
@@ -153,6 +154,23 @@ test('a passage in another direction is aligned to its own start, and stays cent
   assert.equal(style(within('ar', 'start', 'ltr')), 'direction:ltr;text-align:left')
   assert.equal(style(within('en', 'start', 'rtl')), 'direction:rtl;text-align:right')
   assert.equal(style(within('ar', 'center', 'ltr')), 'direction:ltr')
+  // The attribute aligns text too, in a cell and a block; a table's places the table.
+  const part = { 'data-part': true, dir: 'ltr' }
+  const cell = (props, ...content) => h(Row, null, h(Column, props, ...content))
+  const inside = (node) => style(email({ lang: 'ar' }, node))
+  for (const around of [
+    (node) => cell({ align: 'center' }, node),
+    (node) => h('div', { align: 'center' }, node),
+    (node) => h('center', null, node),
+  ]) {
+    assert.equal(inside(around(h('div', part, '…'))), 'direction:ltr')
+  }
+  assert.equal(inside(cell({ align: 'right' }, h('div', part, '…'))), 'direction:ltr;text-align:right')
+  assert.equal(inside(h(Row, { align: 'center' }, h(Column, null, h('div', part, '…')))), 'direction:ltr;text-align:left')
+  // An element's own alignment stands where it turns.
+  const own = email({ lang: 'ar' }, cell({ align: 'center', dir: 'ltr', id: 'own' }, '…')).match(/<td[^>]*id="own"[^>]*>/)[0]
+  assert.match(own, /align="center"/)
+  assert.doesNotMatch(own, /text-align/)
   // In a line of text there is nothing to align.
   assert.match(email({ lang: 'ar' }, h('p', null, 'نص ', h('span', { dir: 'ltr' }, 'AB-12'))), /<span dir="ltr">AB-12/)
 })

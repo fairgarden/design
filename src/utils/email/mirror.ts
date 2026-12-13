@@ -16,9 +16,10 @@
  * (glyph.tsx).
  */
 import * as React from 'react'
-import { Button, Img, Link } from 'react-email'
+import { Button, Column, Heading, Img, Link, Text } from 'react-email'
 
 import type { Direction } from '../direction'
+import { Paragraph } from './paragraph'
 
 type Style = Record<string, unknown>
 
@@ -75,6 +76,17 @@ const inline = new Set<unknown>([
   Button, Img, Link,
 ])
 
+/** Elements whose `align` aligns the text in them. A table's, or an image's, places the thing itself. */
+const alignsText = new Set<unknown>([
+  'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr',
+  Column, Heading, Paragraph, Text,
+])
+
+/** The text alignment an element sets, as it is written: its style's, or its `align`. */
+function alignment({ type, props }: React.ReactElement<AnyProps>): unknown {
+  return props.style?.textAlign ?? (type === 'center' ? type : alignsText.has(type) ? props.align : undefined)
+}
+
 /**
  * What an element says where it turns the direction of the text around it:
  * its direction, for the clients that drop `dir`, and the alignment it
@@ -97,15 +109,16 @@ export function mirrorTree(node: React.ReactNode, dir: Direction, inherited?: un
     const own = child.props.dir === 'ltr' || child.props.dir === 'rtl' ? child.props.dir : dir
     const turns = own !== dir && !inline.has(child.type)
     const style = own === 'rtl' ? mirrorStyle(written) : written
+    const set = alignment(child)
     return React.cloneElement(
       child,
       {
-        ...(turns ? { style: { ...turned(own, inherited), ...style } } : style !== written ? { style } : null),
+        ...(turns ? { style: { ...turned(own, set == null ? inherited : undefined), ...style } } : style !== written ? { style } : null),
         ...(own === 'rtl' && (align === 'left' || align === 'right') ? { align: swapSide(align) } : null),
       } as Partial<AnyProps>,
       ...(children == null || typeof children === 'string' || typeof children === 'number'
         ? []
-        : [mirrorTree(children, own, written?.textAlign ?? inherited)])
+        : [mirrorTree(children, own, set ?? inherited)])
     )
   })
   return mirrored == null ? null : mirrored.length === 1 ? mirrored[0] : mirrored
