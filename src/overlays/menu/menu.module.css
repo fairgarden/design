@@ -143,6 +143,7 @@
     margin-inline-start: auto;
     padding-inline-start: var(--size-px-3);
     color: var(--role-muted);
+    unicode-bidi: plaintext; /* "⌘K", never "K⌘", in a right-to-left menu */
   }
 
   .submenuChevron {

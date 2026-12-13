@@ -48,6 +48,7 @@
   /* Custom arrow-open external mark (§1.5.12, §6.10 exception) in the text ink. */
   .arrow {
     color: var(--primary12);
+    scale: var(--fgd-mirror);
     fill: none;
     stroke: currentColor;
     stroke-width: var(--border-size-1-25);

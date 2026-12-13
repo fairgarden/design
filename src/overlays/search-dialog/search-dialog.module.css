@@ -141,7 +141,7 @@
     white-space: nowrap;
   }
 
-  /* The shortcut hint: a mono key cap on the field rule, from --lg-n-above; it rides the right edge. */
+  /* The shortcut hint: a mono key cap on the field rule, from --lg-n-above; it rides the end edge. */
   /*
    * The hint: mono, so 6ch holds "Ctrl K" exactly; "⌘K" centers in the
    * same box. The box is painted before the label is known, so the trigger
@@ -157,6 +157,7 @@
     border: var(--border-size-1) solid var(--role-rule);
     border-radius: var(--radius-1);
     white-space: nowrap;
+    unicode-bidi: plaintext; /* "⌘K", never "K⌘", on a right-to-left page */
   }
 
   @media (--lg-n-above) {
@@ -181,8 +182,8 @@
 
   /*
    * The popup's frame of reference. At base, the whole screen less the page
-   * margin on every side, plus the safe areas; from --md-n-above,
-   * top-aligned.
+   * margin on every side, plus the safe areas, which are physical; from
+   * --md-n-above, top-aligned.
    */
   .viewport {
     position: fixed;
@@ -268,7 +269,7 @@
     opacity: 1;
   }
 
-  /* "esc": a key cap that closes, from --lg-n-above with the shortcut; it rides the right edge. */
+  /* "esc": a key cap that closes, from --lg-n-above with the shortcut; it rides the end edge. */
   .esc {
     display: none;
     position: relative;
@@ -303,7 +304,7 @@
     }
   }
 
-  /* "Close search": an icon-only Button (its hit area reaches --fgd-size-hit); it rides the right edge. */
+  /* "Close search": an icon-only Button (its hit area reaches --fgd-size-hit); it rides the end edge. */
   .closeIcon {
     flex: none;
   }
@@ -422,7 +423,7 @@
 
 @layer variants {
   /*
-   * One visible close at every width, riding the right edge: the "Close
+   * One visible close at every width, riding the end edge: the "Close
    * search" button (the sheet, the panel below --lg-n-above, and the panel
    * without the shortcut), or from --lg-n-above with the shortcut the esc
    * key cap in its place.
@@ -448,8 +449,8 @@
   /*
    * While the expanding box opens, the input row's ring waits and appears
    * in place as the box lands [D196, D205]. The row is the box's main
-   * piece, whose image keeps its proportions and hugs the left edge, so
-   * while the box is narrower the image runs past its right edge: a ring
+   * piece, whose image keeps its proportions and hugs the start edge, so
+   * while the box is narrower the image runs past its end edge: a ring
    * drawn on it would travel in from the side, outside the frame.
    */
   :global(:root[data-fgd-expanding]) .inputRow:has(.input:focus) {

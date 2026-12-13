@@ -63,24 +63,24 @@
     display: none;
   }
 
-  /* Content and main keep their proportions and hug the left edge. */
+  /* Content and main keep their proportions and hug the start edge (the page's: these pseudo-elements are the root's). */
   ::view-transition-new(*.fgd-xb-content),
   ::view-transition-new(*.fgd-xb-main) {
     block-size: 100%;
     inline-size: fit-content;
-    object-position: left;
+    object-position: var(--fgd-inline-start);
   }
 
-  /* The end piece keeps its size and rides the right edge. */
+  /* The end piece keeps its size and rides the end edge. */
   ::view-transition-new(*.fgd-xb-end) {
     inline-size: fit-content;
-    object-position: right;
+    object-position: var(--fgd-inline-end);
   }
 
   /* The extra grows from the main piece's foot. */
   ::view-transition-new(*.fgd-xb-extra) {
     block-size: 100%;
-    object-position: left;
+    object-position: var(--fgd-inline-start);
   }
 
   /*

@@ -16,6 +16,6 @@
   font-family: var(--fgd-font-display);
   font-size: var(--fgd-font-size-h2);
   font-weight: var(--font-weight-7);
-  line-height: var(--fgd-leading-display);
+  line-height: var(--fgd-leading-heading-xl);
   color: var(--primary12);
 }

@@ -57,6 +57,20 @@
     hanging-punctuation: first allow-end last;
   }
 
+  /*
+   * Arabic and Hebrew are never italic: in right-to-left text a face without
+   * one of its own stays upright, where the browser would slant it. A Latin
+   * name keeps its webfont's italic, and a left-to-right part (code, whose
+   * mono face ships no italic) its slant.
+   */
+  :where([dir='rtl']) {
+    font-synthesis-style: none;
+  }
+
+  :where([dir='ltr']) {
+    font-synthesis-style: auto;
+  }
+
   @media (--motionOK) {
     :where(html) {
       scroll-behavior: smooth;
@@ -137,6 +151,16 @@
   :where(::placeholder) {
     color: var(--role-muted);
     opacity: 1;
+  }
+
+  /*
+   * An email address, a URL or a phone number sets in its own direction, so
+   * its dots and slashes keep their places as it is typed on a right-to-left
+   * page; it still starts at the page's start edge, under its label.
+   */
+  :where(input:is([type='email'], [type='url'], [type='tel'])) {
+    unicode-bidi: plaintext;
+    text-align: var(--fgd-inline-start);
   }
 
   /* The ring: 2 px --primary12 at a 2 px offset; never removed (§1.5.14). */

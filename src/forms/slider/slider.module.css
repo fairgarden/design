@@ -113,8 +113,8 @@
   .thumb::after {
     content: '';
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
+    top: 50%;
+    left: 50%;
     inline-size: var(--fgd-size-hit);
     block-size: var(--fgd-size-hit);
     translate: -50% -50%;
@@ -125,7 +125,7 @@
     display: none;
     position: absolute;
     inset-block-end: calc(100% + var(--size-px-2));
-    inset-inline-start: 50%;
+    left: 50%;
     translate: -50% 0;
     padding-block: var(--size-px-1);
     padding-inline: var(--size-px-2);

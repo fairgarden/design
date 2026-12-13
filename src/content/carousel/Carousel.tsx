@@ -402,9 +402,12 @@ export function Carousel(props: CarouselProps) {
       </ScrollArea>
       <div className={styles.controls}>
         <p className={styles.count} aria-live="polite">
-          {countText == null
-            ? `${state.current}${THIN}/${THIN}${total}`
-            : say(countText, state.current, total)}
+          {countText == null ? (
+            // The thin spaces would turn the figures round in right-to-left text.
+            <bdi dir="ltr">{`${state.current}${THIN}/${THIN}${total}`}</bdi>
+          ) : (
+            say(countText, state.current, total)
+          )}
         </p>
         <div className={styles.pager}>
           <Button
@@ -429,7 +432,7 @@ export function Carousel(props: CarouselProps) {
       </div>
       {summarized ? (
         <p className={styles.printSummary}>
-          {printMoreText == null ? `+${total - 1}` : say(printMoreText, total - 1)}
+          {printMoreText == null ? <bdi dir="ltr">{`+${total - 1}`}</bdi> : say(printMoreText, total - 1)}
           {printUrl ? (
             <>
               {' '}

@@ -7,6 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Icon, iconHost } from '../../foundations/icon'
 import { cx } from '../../utils/className'
+import { phoneNumber } from '../../utils/phoneNumber'
 import { cleanUrl, printUrl } from '../../utils/printUrl'
 import { renderHref } from '../../utils/renderHref'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
@@ -171,9 +172,9 @@ export function Link(props: LinkProps) {
   const scope = useScopeAttributes()
   const resolvedKind: LinkKind = kind ?? 'inline'
 
-  const shortUrl = PRINT_URL_KINDS.has(resolvedKind)
-    ? printedUrl(elementProps.href ?? renderHref(render), children)
-    : null
+  const href = elementProps.href ?? renderHref(render)
+  const shortUrl = PRINT_URL_KINDS.has(resolvedKind) ? printedUrl(href, children) : null
+  const label = typeof href === 'string' && href.startsWith('tel:') ? phoneNumber(children) : children
 
   const trailing = (
     <>
@@ -200,7 +201,7 @@ export function Link(props: LinkProps) {
     resolvedKind === 'standalone' ? (
       <>
         <span className={styles.text}>
-          {children}
+          {label}
           {trailing}
         </span>
         {/* Hover and press swap the › to the next tier's weight (§10.1) [D181]. */}
@@ -213,7 +214,7 @@ export function Link(props: LinkProps) {
       </>
     ) : (
       <>
-        {children}
+        {label}
         {trailing}
         {visitedMark}
       </>

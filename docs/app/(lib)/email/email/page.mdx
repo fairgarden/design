@@ -27,6 +27,12 @@ The email lays out as the web does at a 600 px viewport, the email's column, and
 
 [See Demo](./demos/complete/)
 
+## Right to left
+
+An email whose `lang` is written right to left mirrors: text aligns right, columns, bars and chevrons turn round, and the head's rules with them. Email clients don't read logical properties, so the components are written left to right and `Email` exchanges every left and right at the end. Your own `style` in it turns too, so write `left` for the start.
+
+A passage in another language says both its `lang` and its `dir`, on any element around it: `<div lang="en" dir="ltr">` in an Arabic email, `<div lang="ar" dir="rtl">` in an English one. The components in it are then laid out, set and numbered as in an email of that language. Put a phone number in a sentence in `<span dir="ltr">`, since Gmail and Outlook drop `<bdi>`; a `tel:` [Link](../link/page.mdx) sees to its own.
+
 ## Previews
 
 `preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so the preview doesn't run on into the email, and it opens the plain-text version React Email renders (`render(email, { plainText: true, htmlToTextOptions: plainTextOptions })`: `plainTextOptions`, from this package, keeps headings in the case they were written in, where html-to-text sets them in capitals), which a multipart email sends first and from which clients such as Thunderbird take their preview. A client that reads the body's text without its styles reads the preview first too.

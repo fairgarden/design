@@ -8,6 +8,7 @@ import { Ground, type BandPreset } from '../../foundations/ground'
 import { Icon, type IconName } from '../../foundations/icon'
 import { Link } from '../../actions/link'
 import type { SitemapLink, SitemapSection } from '../../utils/navigation'
+import { phoneNumber } from '../../utils/phoneNumber'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useLocale } from '../../utils/ClientProvider'
 import { say, type Words } from '../../utils/words'
@@ -395,10 +396,10 @@ export function Footer(props: FooterProps) {
             {index > 0 ? ' · ' : null}
             {item.href ? (
               <a href={item.href} className={styles.contactLink}>
-                {item.value}
+                {phoneNumber(item.value)}
               </a>
             ) : (
-              item.value
+              phoneNumber(item.value)
             )}
           </React.Fragment>
         ))}
@@ -469,7 +470,14 @@ export function Footer(props: FooterProps) {
       {organization != null ? <p className={styles.imprintName}>{organization}</p> : null}
       {address != null ? <div className={styles.imprintLine}>{address}</div> : null}
       {contact.length > 0 ? (
-        <p className={styles.imprintLine}>{contact.map((item) => item.value).join(' · ')}</p>
+        <p className={styles.imprintLine}>
+          {contact.map((item, index) => (
+            <React.Fragment key={item.value}>
+              {index > 0 ? ' · ' : null}
+              {phoneNumber(item.value)}
+            </React.Fragment>
+          ))}
+        </p>
       ) : null}
       {withColumn && newsletterUrl ? (
         <p className={styles.imprintLine}>
@@ -549,10 +557,10 @@ export function Footer(props: FooterProps) {
                   <dd className={styles.contactValue}>
                     {item.href ? (
                       <a href={item.href} className={styles.contactLink}>
-                        {item.value}
+                        {phoneNumber(item.value)}
                       </a>
                     ) : (
-                      item.value
+                      phoneNumber(item.value)
                     )}
                   </dd>
                 </div>

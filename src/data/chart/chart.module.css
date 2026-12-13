@@ -3,9 +3,9 @@
  * module wrapper, the container `chart`), `body` (the FigureMedia: legend
  * and chart area), `legend` (+ `legendList`, `legendItem`, `legendLabel`,
  * `swatch`, `stepLegend`, `stepBar`, `stepLabel`, `defs`), `chartArea`,
- * `axisTitle`, `plot` (+ `plotBars`, `plotColumns`: the screen copies),
- * `print` (the fixed print copy; `printChart` its Recharts wrapper),
- * `tooltip` (+ parts), the Recharts SVG parts
+ * `axisTitle` (+ `axisTitleAcross`), `plot` (+ `plotBars`, `plotColumns`:
+ * the screen copies), `print` (the fixed print copy; `printChart` its
+ * Recharts wrapper), `tooltip` (+ parts), the Recharts SVG parts
  * (`gridLine`, `zeroLine`, `cursorBand`, `cursorLine`, ticks,
  * labels, `stepFill`, `stepPattern`, pattern parts) and `dataTable`, the
  * Collapsible holding the §8.2 Table. The Figure owns the caption (§8.5).
@@ -111,6 +111,11 @@
   .axisTitle {
     margin: 0;
     color: var(--primary12);
+  }
+
+  /* The plot runs the other way than the text (`plotDirection`): its axis, and this title over it, are at the text's end. */
+  .axisTitleAcross {
+    text-align: end;
   }
 
   .plot {
@@ -241,6 +246,26 @@
   .valueLabel,
   .endLabel {
     fill: var(--primary12);
+  }
+
+  /* The name, then its value, in the plot's direction, whatever letters the name is in. */
+  .endName,
+  .endValue {
+    unicode-bidi: isolate;
+  }
+
+  /*
+   * Recharts anchors its labels for left-to-right text, where `start` is the
+   * left; SVG reads an anchor in the text's own direction, where it is the
+   * right of right-to-left text. The end and area labels are the module's
+   * own, and already anchor in the plot's direction.
+   */
+  :is(.plot, .print)[dir='rtl'] :is(.categoryTick, .valueTick, .valueLabel, .labelOnFill)[text-anchor='start'] {
+    text-anchor: end;
+  }
+
+  :is(.plot, .print)[dir='rtl'] :is(.categoryTick, .valueTick, .valueLabel, .labelOnFill)[text-anchor='end'] {
+    text-anchor: start;
   }
 
   /* Labels on data fills sit on a --role-halo knockout, 2 px beyond the glyphs [D125, D150]. */

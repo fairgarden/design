@@ -62,7 +62,7 @@ export const expandingBoxParts = {
    */
   host: styles.host,
   /**
-   * On one element inside `ExpandingBoxMain` that rides the right edge (the
+   * On one element inside `ExpandingBoxMain` that rides the end edge (the
    * shortcut hint, the esc or close button). At most one displayed per box.
    */
   end: styles.end,
@@ -121,7 +121,7 @@ type NameVars = React.CSSProperties & Record<`--xb-${string}`, string>
  * row carries the scope attributes and the scale classes. While `active`,
  * its pieces carry View Transition names, so the owner's
  * `startExpandingTransition` morphs this box into the pair's other box:
- * corners translate, edges stretch, main rides the left edge, `end` the
+ * corners translate, edges stretch, main rides the start edge, `end` the
  * right, and the extra grows.
  */
 export function ExpandingBox(props: ExpandingBoxProps): React.JSX.Element {
@@ -230,7 +230,7 @@ export function ExpandingBox(props: ExpandingBoxProps): React.JSX.Element {
 
 /**
  * The main piece (trigger: icon, label and shortcut hint; dialog: the input
- * row). Rides the left edge. Renders the box's `as`.
+ * row). Rides the start edge. Renders the box's `as`.
  */
 export function ExpandingBoxMain(props: ExpandingBoxPartProps): React.JSX.Element {
   const { className, ...rest } = props

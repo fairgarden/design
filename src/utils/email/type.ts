@@ -116,6 +116,25 @@ export const typeRoles: Record<TypeRole, TypeSpec> = {
 }
 
 /**
+ * The headings, set solid for Latin capitals. Arabic letters reach further
+ * above and below the line, so in their script the lines would cross: they
+ * take an open leading (tokens.css does the same by `:lang()`).
+ */
+const headings = new Set<TypeRole>(['displayXl', 'display', 'h2', 'itemhead', 'kicker'])
+
+/** The scripts with no italic: the face drawn for them would be slanted by the client. */
+// eslint-disable-next-line design/no-baked-text -- script codes (ISO 15924)
+const uprightScripts = new Set(['Arab', 'Hebr'])
+
+/** What a role follows besides its spec: a scope's reader (scope.ts) says the script its language is written in. */
+type Written = { script?: string }
+
+/** The role's leading in what the email is written in. */
+export function typeLeading(role: TypeRole, written: Written): number {
+  return written.script === 'Arab' && headings.has(role) ? leading[2] : typeRoles[role].leading
+}
+
+/**
  * A line height in px, floored to the browser's layout unit (1/64 px) as the
  * web's unitless leadings compute; a px value rounded up instead would make
  * a stack of rows (a statement, a record) drift from the web by fractions
@@ -126,8 +145,9 @@ export function lineHeightPx(value: number): string {
 }
 
 /** The role's size and line height at one width, in px. */
-function metrics(spec: TypeSpec, width: keyof Responsive<number>): React.CSSProperties {
-  return { fontSize: px(spec.size[width]), lineHeight: lineHeightPx(spec.size[width] * spec.leading) }
+function metrics(role: TypeRole, width: keyof Responsive<number>, written: Written): React.CSSProperties {
+  const size = typeRoles[role].size[width]
+  return { fontSize: px(size), lineHeight: lineHeightPx(size * typeLeading(role, written)) }
 }
 
 /**
@@ -163,17 +183,11 @@ const printPt: Record<TypeRole, number> = {
 }
 
 /** A type role's size and line height in print, in pt. */
-export function typePrint(role: TypeRole): React.CSSProperties {
-  const spec = typeRoles[role]
-  const leading_ = spec.leading === leading.reading ? leading.compact : spec.leading
+export function typePrint(role: TypeRole, written: Written = {}): React.CSSProperties {
+  const screen = typeLeading(role, written)
+  const leading_ = screen === leading.reading ? leading.compact : screen
   const pt = (value: number) => `${Math.round(value * 1000) / 1000}pt`
   return { fontSize: pt(printPt[role]), lineHeight: pt(printPt[role] * leading_) }
-}
-
-/** The role's line height at one width, in px (unfloored, for geometry that follows it). */
-export function typeLineHeight(role: TypeRole, width: keyof Responsive<number> = 'wide'): number {
-  const spec = typeRoles[role]
-  return spec.size[width] * spec.leading
 }
 
 /**
@@ -183,27 +197,27 @@ export function typeLineHeight(role: TypeRole, width: keyof Responsive<number> =
  * sizes in pt when `read` is the print cascade's), tracking, case and
  * features. `typeNarrow` gives the narrow size.
  */
-export function typeStyle(role: TypeRole, read: ((property: string) => string) & { mode?: string }, muted = false): React.CSSProperties {
+export function typeStyle(role: TypeRole, read: ((property: string) => string) & { mode?: string } & Written, muted = false): React.CSSProperties {
   const spec = typeRoles[role]
   const step = muted ? Number(read('--fgd-muted-weight-step')) : 0
   return {
     fontFamily: read(spec.family),
     fontWeight: Math.max(spec.floor, spec.weight - step),
     // Read through the print cascade, the role takes its print sizes.
-    ...(read.mode === 'print' ? typePrint(role) : metrics(spec, 'wide')),
+    ...(read.mode === 'print' ? typePrint(role, read) : metrics(role, 'wide', read)),
     letterSpacing: spec.tracking ? `${spec.tracking}em` : '0',
     ...(spec.uppercase ? { textTransform: 'uppercase' } : null),
-    ...(spec.italic ? { fontStyle: 'italic' } : null),
+    ...(spec.italic && !uprightScripts.has(read.script ?? '') ? { fontStyle: 'italic' } : null),
     ...(spec.displaySettings ? { fontVariationSettings: "'SOFT' 0, 'WONK' 0" } : null),
     ...(spec.numerals === 'prose' ? { fontVariantNumeric: 'oldstyle-nums proportional-nums' } : null),
     ...(spec.numerals === 'data' ? { fontVariantNumeric: 'lining-nums tabular-nums' } : null),
   }
 }
 
-/** A type role's size and line height below the email's width, or none where they don't change. */
-export function typeNarrow(role: TypeRole): React.CSSProperties | undefined {
-  const spec = typeRoles[role]
-  return spec.size.wide === spec.size.narrow ? undefined : metrics(spec, 'narrow')
+/** A type role's size and line height below the email's width, read in the same scope, or none where they don't change. */
+export function typeNarrow(role: TypeRole, read: Written): React.CSSProperties | undefined {
+  const { size } = typeRoles[role]
+  return size.wide === size.narrow ? undefined : metrics(role, 'narrow', read)
 }
 
 /** The role's size at the wide width, in px (for geometry that follows it). */

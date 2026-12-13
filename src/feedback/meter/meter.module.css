@@ -373,7 +373,7 @@
     .stopLabel {
       justify-self: center;
       writing-mode: sideways-lr;
-      text-align: end;
+      text-align: right; /* the line's right is the top, by the tick, whichever way the text runs */
       overflow-wrap: normal;
     }
   }

@@ -11,7 +11,7 @@ children of the host (give that element `expandingBoxParts.host`). Each
 row carries the scope attributes and the scale classes. While `active`,
 its pieces carry View Transition names, so the owner's
 `startExpandingTransition` morphs this box into the pair's other box:
-corners translate, edges stretch, main rides the left edge, `end` the
+corners translate, edges stretch, main rides the start edge, `end` the
 right, and the extra grows.
 
 **ExpandingBox Props:**
@@ -36,7 +36,7 @@ empty one, so the trigger's empty extra grows into the dialog's.
 ### ExpandingBoxMain
 
 The main piece (trigger: icon, label and shortcut hint; dialog: the input
-row). Rides the left edge. Renders the box's `as`.
+row). Rides the start edge. Renders the box's `as`.
 
 ### startExpandingTransition
 
@@ -106,7 +106,7 @@ type expandingBoxParts = {
    */
   host: string;
   /**
-   * On one element inside `ExpandingBoxMain` that rides the right edge (the
+   * On one element inside `ExpandingBoxMain` that rides the end edge (the
    * shortcut hint, the esc or close button). At most one displayed per box.
    */
   end: string;

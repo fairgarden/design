@@ -245,7 +245,7 @@
    * --fgd-space-section; a page whose band pads otherwise sets it) plus the
    * seam's depth in the card: the field's --border-size-1 edge, the card's
    * --size-px-4 padding, one line of the `type-itemhead` heading
-   * (--fgd-font-size-itemhead at --font-lineheight-0) and half the
+   * (--fgd-font-size-itemhead at --fgd-leading-heading) and half the
    * --size-px-7 heading-to-field gap. Exact for a one-line heading with no
    * pitch; a wrapped heading's seam falls a line higher, so it overlaps a
    * little less (user direction, 2026-09-27).
@@ -253,7 +253,7 @@
   .straddle {
     --newsletter-seam-depth: calc(
       var(--border-size-1) + var(--size-px-4) +
-        var(--fgd-font-size-itemhead) * var(--font-lineheight-0) + var(--size-px-7) / 2
+        var(--fgd-font-size-itemhead) * var(--fgd-leading-heading) + var(--size-px-7) / 2
     );
 
     position: relative;

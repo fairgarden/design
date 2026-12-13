@@ -5,6 +5,7 @@ import type { IconName } from '../../icons/paths'
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
 import { Paragraph as Text } from '../../utils/email/paragraph'
+import { phoneNumber } from '../../utils/email/phoneNumber'
 import { printOnly } from '../../utils/email/print'
 import { groundEmailScope, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
@@ -129,7 +130,7 @@ function textStyle(scope: EmailScope, readers: Readers, role: TypeRole | null, i
       light: paint(readers.light),
       dark: paint(readers.dark),
       print: paint(readers.print),
-      narrow: role ? typeNarrow(role) : undefined,
+      narrow: role ? typeNarrow(role, readers.light) : undefined,
     }),
     style: paint(readers.light),
   }
@@ -239,7 +240,7 @@ export function Footer(props: FooterProps) {
                 <Link href={item.href}>{item.value}</Link>
               </span>
             ) : (
-              item.value
+              phoneNumber(item.value, scope)
             )}
           </React.Fragment>
         ))}
@@ -417,7 +418,9 @@ export function Footer(props: FooterProps) {
           : address}
       </div>
     ) : null,
-    contact.length > 0 ? <div>{contact.map((item) => item.value).join(' · ')}</div> : null,
+    contact.length > 0 ? (
+      <div>{contact.map((item, index) => [index > 0 ? ' · ' : null, <React.Fragment key={item.value}>{phoneNumber(item.value, scope)}</React.Fragment>])}</div>
+    ) : null,
     copyright != null ? <div>{copyright}</div> : null,
     colophon != null ? <div>{colophon}</div> : null,
   ].filter((line) => line != null)

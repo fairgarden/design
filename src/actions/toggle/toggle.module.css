@@ -59,8 +59,8 @@
   .base::after {
     content: '';
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
+    top: 50%;
+    left: 50%;
     inline-size: var(--fgd-size-hit);
     block-size: var(--fgd-size-hit);
     min-inline-size: 100%;

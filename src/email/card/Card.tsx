@@ -35,8 +35,8 @@ function roleStyle(role: TypeRole, read: Read, muted = false): React.CSSProperti
 }
 
 /** A type role's narrow size, its line height on the layout unit (type.ts). */
-function roleNarrow(role: TypeRole): React.CSSProperties | undefined {
-  return typeNarrow(role)
+function roleNarrow(role: TypeRole, read: Read): React.CSSProperties | undefined {
+  return typeNarrow(role, read)
 }
 
 /** reset.css: headings balance their lines, paragraphs avoid a lone last word; long words break. */
@@ -48,8 +48,8 @@ interface CardState {
   disabled: boolean
 }
 
-/** The card each part sits in, by the scope the Card hands its parts. */
-const cards = new WeakMap<EmailScope, CardState>()
+/** The card each part sits in, by the chain of the scope the Card hands its parts. */
+const cards = new WeakMap<EmailScope['chain'], CardState>()
 
 type CardKindProps =
   | {
@@ -241,7 +241,7 @@ export function Card(props: CardProps) {
   // editorial face is a paper light island (block and entry stay white) [D179, D185].
   const facePreset = kind === 'editorial' && !isPageGroundPreset(scope.value.ground) ? 'paper' : 'white'
   const face = hasFace ? groundEmailScope(article, { preset: facePreset, kind: 'face', primary, secondary }).scope : article
-  cards.set(face, { kind, disabled })
+  cards.set(face.chain, { kind, disabled })
   const { light, dark, print } = resolve(face)
 
   // The face: the Ground's fill and its edge, in --role-edge (faced), --primary12 (block, entry) [D178, D210],
@@ -422,7 +422,7 @@ export function CardKicker(props: CardKickerProps) {
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...roleStyle('label', read), color: read('--primary12') })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('label'), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('label', light), print: paint(print) })
   return (
     <EmailText className={className} style={{ ...paint(light), ...pretty, margin: 0 }}>
       {props.children}
@@ -445,13 +445,13 @@ export interface CardTitleProps {
 export function CardTitle(props: CardTitleProps) {
   const { as, render, children } = props
   const scope = emailScope(props)
-  const muted = cards.get(scope)?.disabled === true
+  const muted = cards.get(scope.chain)?.disabled === true
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({
     ...roleStyle('itemhead', read),
     color: read(muted ? '--role-muted' : '--primary12'),
   })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('itemhead'), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('itemhead', light), print: paint(print) })
   const tag = as ?? (typeof render?.type === 'string' ? render.type : 'h3')
   const style = { ...paint(light), margin: 0 }
   if (tag === 'p') {
@@ -531,7 +531,7 @@ export function CardMeta(props: CardMetaProps) {
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...roleStyle('caption', read, true), color: read('--role-muted') })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('caption'), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('caption', light), print: paint(print) })
   return (
     <EmailText className={className} style={{ ...paint(light), ...pretty, margin: 0 }}>
       {props.children}
@@ -547,10 +547,10 @@ export interface CardBodyProps {
 /** Two to four lines of `type-body-ui` in `--primary12` (`--role-muted` on a disabled card). */
 export function CardBody(props: CardBodyProps) {
   const scope = emailScope(props)
-  const muted = cards.get(scope)?.disabled === true
+  const muted = cards.get(scope.chain)?.disabled === true
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...roleStyle('bodyUi', read), color: read(muted ? '--role-muted' : '--primary12') })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('bodyUi'), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: roleNarrow('bodyUi', light), print: paint(print) })
   return (
     <div className={className} style={{ ...paint(light), margin: 0 }}>
       {props.children}
@@ -572,8 +572,8 @@ export interface CardFooterProps {
  */
 export function CardFooter(props: CardFooterProps) {
   const scope = emailScope(props)
-  if (cards.get(scope)?.disabled === true) return null
-  const centered = cards.get(scope)?.kind === 'block'
+  if (cards.get(scope.chain)?.disabled === true) return null
+  const centered = cards.get(scope.chain)?.kind === 'block'
   const items = expandItems(props.children, scope)
   const gap = sizePx[2]
   // Stacked, an editorial row fills the card; a block card's stays as wide as its widest action, centred.

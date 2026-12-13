@@ -76,6 +76,8 @@
 
   .markerTerminal {
     --marker-size: var(--fgd-arrow-head);
+
+    scale: var(--fgd-mirror); /* its travel starts at the inline end; down reads the same */
   }
 
   .markerCurrent {
@@ -127,6 +129,7 @@
   .ornamentTrail {
     display: block;
     flex: none;
+    scale: var(--fgd-mirror); /* trails mirror with the page [A8] */
     overflow: visible;
     color: var(--role-accent);
     fill: none;

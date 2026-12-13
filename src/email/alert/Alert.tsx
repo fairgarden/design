@@ -78,7 +78,7 @@ export function Alert(props: AlertProps) {
     stroke: read('--role-status-fill'),
   })
 
-  const narrow = typeNarrow('bodyUi')
+  const narrow = typeNarrow('bodyUi', light)
   const rootClass = scope.styles.add({ light: rootPaint(light), dark: rootPaint(dark), print: rootPaint(print) })
   const messageClass = scope.styles.add({ light: message(light), dark: message(dark), narrow, print: message(print) })
   const leadClass = scope.styles.add({ light: lead(light), dark: lead(dark), print: lead(print) })

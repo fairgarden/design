@@ -60,3 +60,12 @@ export function getDirection(locale: string): Direction {
     return RTL_LANGUAGES.has(language) ? 'rtl' : 'ltr'
   }
 }
+
+/** The script a locale is written in, as ISO 15924 names it: `Arab` for Arabic, Persian and Urdu, `Hebr` for Hebrew, `Latn`. */
+export function scriptOf(locale: string): string | undefined {
+  try {
+    return new Intl.Locale(locale.replaceAll('_', '-')).maximize().script
+  } catch {
+    return undefined
+  }
+}

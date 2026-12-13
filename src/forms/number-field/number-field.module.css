@@ -297,8 +297,8 @@
   .readout .increment::after {
     content: '';
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
+    top: 50%;
+    left: 50%;
     inline-size: var(--fgd-size-hit);
     block-size: var(--fgd-size-hit);
     translate: -50% -50%;

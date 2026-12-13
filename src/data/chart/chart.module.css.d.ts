@@ -1,6 +1,7 @@
 declare const styles: {
   readonly "areaLabel": string;
   readonly "axisTitle": string;
+  readonly "axisTitleAcross": string;
   readonly "base": string;
   readonly "body": string;
   readonly "categoryTick": string;

@@ -216,8 +216,8 @@
     --card-edge-end: var(--border-size-3-5);
     border-style: solid;
     border-color: var(--primary12);
-    border-width: var(--card-edge-start) var(--card-edge-end) var(--card-edge-end)
-      var(--card-edge-start);
+    border-block-width: var(--card-edge-start) var(--card-edge-end);
+    border-inline-width: var(--card-edge-start) var(--card-edge-end);
     border-radius: inherit;
     padding: var(--card-inset);
     gap: var(--size-px-3);

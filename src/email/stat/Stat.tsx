@@ -3,7 +3,15 @@ import { Column, Row, Section, markAsElement } from 'react-email'
 
 import { emailScope, expandEmail } from '../../utils/email/expand'
 import { Paragraph as Text } from '../../utils/email/paragraph'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import {
+  collectingScope,
+  componentNode,
+  ownAttributes,
+  resolve,
+  writtenElsewhere,
+  type EmailScope,
+  type Read,
+} from '../../utils/email/scope'
 import type { PartStyle } from '../../utils/email/styles'
 import { borderPx, px, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeSize } from '../../utils/email/type'
@@ -99,19 +107,22 @@ function figureLength(value: React.ReactNode): number {
   return 0
 }
 
-/** The scopes StatBlock reads its Stats in: there a Stat hands its props up instead of rendering. */
-const collecting = new WeakSet<EmailScope>()
+/** The chains of the scopes StatBlock reads its Stats in: there a Stat hands its props up instead of rendering. */
+const collecting = new WeakSet<EmailScope['chain']>()
+
+/** A Stat as its StatBlock reads it, with the scope it was written in. */
+type ReadStat = StatProps & { written: EmailScope }
 
 /** A Stat read by its StatBlock. Never rendered: a Stat outside a StatBlock renders as a block of one. */
-function StatPart(_props: { stat: StatProps }): React.ReactNode {
+function StatPart(_props: { stat: ReadStat }): React.ReactNode {
   throw new Error('@fairgarden/design email: a Stat renders only inside an <Email>.')
 }
 markAsElement(StatPart)
 
 /** Flattens the expanded children into the Stats they hold. */
-function readStats(node: React.ReactNode, stats: StatProps[] = []): StatProps[] {
+function readStats(node: React.ReactNode, stats: ReadStat[] = []): ReadStat[] {
   React.Children.forEach(node, (child) => {
-    if (!React.isValidElement<{ children?: React.ReactNode; stat?: StatProps }>(child)) return
+    if (!React.isValidElement<{ children?: React.ReactNode; stat?: ReadStat }>(child)) return
     if (child.type === StatPart) stats.push(child.props.stat!)
     else readStats(child.props.children, stats)
   })
@@ -238,7 +249,7 @@ function figure(stat: StatProps, ctx: Resolved, options: { onMount?: boolean; ma
   const role: TypeRole = compact && !options.onMount ? 'statCompact' : 'stat'
   const unitRole: TypeRole = compact ? 'subhead' : 'lead'
   const color = (read: Read) => read(options.onMount ? '--role-solid-label' : '--primary12')
-  const numeral = part(scope, (read) => ({ ...typeStyle(role, read), color: color(read) }), ctx, typeNarrow(role))
+  const numeral = part(scope, (read) => ({ ...typeStyle(role, read), color: color(read) }), ctx, typeNarrow(role, ctx.light))
   // The unit's line-height is `inherit`: the figure's leading, 1, times the unit's own size.
   const unitSize = typeSize(unitRole)
   const unit = part(
@@ -249,7 +260,7 @@ function figure(stat: StatProps, ctx: Resolved, options: { onMount?: boolean; ma
       return { ...type, lineHeight: read.mode === 'print' ? type.fontSize : leading(unitSize.wide), color: color(read) }
     },
     ctx,
-    { ...typeNarrow(unitRole), lineHeight: leading(unitSize.narrow) }
+    { ...typeNarrow(unitRole, ctx.light), lineHeight: leading(unitSize.narrow) }
   )
   return (
     <Text
@@ -315,25 +326,31 @@ function cell(stat: StatProps, ctx: Resolved) {
 export function StatBlock(props: StatBlockProps) {
   const { kind = 'row', compact, primary, secondary, id, children } = props
   const scope = emailScope(props)
-  const reading: EmailScope = { ...scope }
-  collecting.add(reading)
+  const reading = collectingScope(scope)
+  collecting.add(reading.chain)
   const stats = readStats(expandEmail(children, reading))
   const count = stats.length
   const readers = resolve(scope, componentNode(scope, { primary, secondary }))
   const { light, dark, print } = readers
   const ctx: Resolved = { scope, ...readers, compact: compact ?? count >= 4 }
+  /** What a stat's own texts are painted in: the block's scope, or the stat's where it was written in another. */
+  const within = (stat: ReadStat): Resolved =>
+    writtenElsewhere(stat.written, scope)
+      ? { ...ctx, ...resolve(stat.written, componentNode(stat.written, { primary, secondary })), scope: stat.written }
+      : ctx
 
   if (kind === 'inline') {
     const stat = stats[0]
     if (!stat) return null
-    const base = part(scope, (read) => ({ color: read('--primary12') }), readers)
+    const at = within(stat)
+    const base = part(at.scope, (read) => ({ color: read('--primary12') }), at)
     // The qualifier is type-caption at the running text's size and leading.
-    const qualifier = part(scope, (read) => {
+    const qualifier = part(at.scope, (read) => {
       const { fontSize: _size, lineHeight: _leading, ...caption } = typeStyle('caption', read)
       return { ...caption, color: read('--primary12') }
-    }, readers)
+    }, at)
     return (
-      <span id={id} className={base.className} style={base.style}>
+      <span id={id} {...ownAttributes(stat.written, scope)} className={base.className} style={base.style}>
         <span style={{ fontWeight: 700, fontVariantNumeric: 'lining-nums tabular-nums' }}>
           {stat.value}
           {stat.unit == null ? null : '\u00A0'}
@@ -358,11 +375,11 @@ export function StatBlock(props: StatBlockProps) {
     const disc = part(scope, (read) => ({ backgroundColor: read('--secondary9') }), readers)
     const under = part(scope, (read) => ({ backgroundColor: read('--secondary7') }), readers)
     const caption = [
-      label(stat, ctx, 'center'),
-      ...lines(stat, ctx, captionGap, 'center'),
+      label(stat, within(stat), 'center'),
+      ...lines(stat, within(stat), captionGap, 'center'),
     ].filter(Boolean) as React.ReactElement<{ style: React.CSSProperties }>[]
     return (
-      <Section id={id} style={{ width: '100%', textAlign: 'center' }}>
+      <Section id={id} {...ownAttributes(stat.written, scope)} style={{ width: '100%', textAlign: 'center' }}>
         <Row align="center" width={mountWidth} style={{ width: px(mountWidth), margin: '0 auto' }}>
           <Column
             align="center"
@@ -377,7 +394,7 @@ export function StatBlock(props: StatBlockProps) {
                 className={disc.className}
                 style={{ ...disc.style, width: px(discWidth), height: px(discHeight), padding: 0, borderRadius: '50%', verticalAlign: 'middle', textAlign: 'center' }}
               >
-                {figure(stat, ctx, { onMount: true, align: 'center' })}
+                {figure(stat, within(stat), { onMount: true, align: 'center' })}
               </Column>
             </Row>
           </Column>
@@ -396,9 +413,9 @@ export function StatBlock(props: StatBlockProps) {
   // Row: cells span the stat-row container's 12 tracks (see the JSDoc).
   const long = stats.some((stat) => figureLength(stat.value) > 5)
   const perRow = (count === 2 || count >= 4) && !long ? 2 : 1
-  const rows: (StatProps | null)[][] = []
+  const rows: (ReadStat | null)[][] = []
   for (let index = 0; index < count; index += perRow) {
-    const slice: (StatProps | null)[] = stats.slice(index, index + perRow)
+    const slice: (ReadStat | null)[] = stats.slice(index, index + perRow)
     while (slice.length < perRow) slice.push(null)
     rows.push(slice)
   }
@@ -450,6 +467,7 @@ export function StatBlock(props: StatBlockProps) {
               stat ? (
                 <Column
                   key={index}
+                  {...ownAttributes(stat.written, scope)}
                   role="listitem"
                   className={index > 0 ? next : first}
                   valign="top"
@@ -462,7 +480,7 @@ export function StatBlock(props: StatBlockProps) {
                     verticalAlign: 'top',
                   }}
                 >
-                  {cell(stat, ctx)}
+                  {cell(stat, within(stat))}
                 </Column>
               ) : (
                 <Column key={index} className={hidden} style={{ padding: 0 }} />
@@ -486,7 +504,8 @@ export function StatBlock(props: StatBlockProps) {
  * source. On its own it renders as a block of one.
  */
 export function Stat(props: StatProps) {
-  if (collecting.has(emailScope(props))) return <StatPart stat={props} />
+  const scope = emailScope(props)
+  if (collecting.has(scope.chain)) return <StatPart stat={{ ...props, written: scope }} />
   return (
     <StatBlock>
       <Stat {...props} />

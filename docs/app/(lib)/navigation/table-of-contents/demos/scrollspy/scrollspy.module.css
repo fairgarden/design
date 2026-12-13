@@ -45,7 +45,7 @@
   font-variation-settings: var(--fgd-font-display-settings);
   font-weight: var(--font-weight-7);
   font-size: var(--fgd-font-size-kicker);
-  line-height: var(--font-lineheight-0);
+  line-height: var(--fgd-leading-heading);
   color: var(--role-heading);
 }
 

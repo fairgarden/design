@@ -31,7 +31,7 @@ import {
   TableRow,
 } from '../table'
 import { cx } from '../../utils/className'
-import { useLocale } from '../../utils/ClientProvider'
+import { useLocale, type Direction } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import {
@@ -200,7 +200,7 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   'children'
 > & {
   /**
-   * `bar` (default): horizontal bars, labels left, values at the bar ends,
+   * `bar` (default): horizontal bars, labels at the start, values at the bar ends,
    * the form preferred on mobile. `column`: horizontal bars below 1024 px of
    * the container and in print, columns from 1024 px. `line`: lines told
    * apart by point markers (● ○ ■ □ ▲), never by dashes. `area`: stacked
@@ -290,6 +290,15 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    * [D167]. The tooltip never slides, whatever this is.
    */
   animate?: boolean
+  /**
+   * The direction the plot is drawn in. Default: the text's, from the locale
+   * (`ClientProvider`) or the chart's own `dir`. Right to left, the plot
+   * mirrors like the rest of the page: categories, time included, run from
+   * the right, and bars grow from it. `ltr` keeps one plot left to right
+   * there, its axis and arrow keys with it; the caption, the legend, the
+   * tooltip and the data table still read right to left.
+   */
+  plotDirection?: Direction
 }
 
 interface ResolvedSeries {
@@ -451,15 +460,20 @@ interface EndLabelProps {
   last: number
   name: string
   format: (value: number) => string
+  rtl: boolean
 }
 
-/** A line's direct label at its end point: the series name and the last value. */
-function EndLabel({ viewBox, index, value, last, name, format }: EndLabelProps) {
+/**
+ * A line's direct label past its end point: the series name and the last
+ * value. `start` is the text's own start edge, its right in a mirrored plot.
+ */
+function EndLabel({ viewBox, index, value, last, name, format, rtl }: EndLabelProps) {
   const box = viewBox as { x?: number; y?: number } | undefined
   if (index !== last || box?.x == null || box.y == null) return null
+  const forward = rtl ? -1 : 1
   return (
     <text
-      x={box.x + MARKER_RADIUS + 6}
+      x={box.x + forward * (MARKER_RADIUS + 6)}
       y={box.y}
       dy="0.35em"
       textAnchor="start"
@@ -468,7 +482,7 @@ function EndLabel({ viewBox, index, value, last, name, format }: EndLabelProps) 
     >
       <tspan className={styles.endName}>{name}</tspan>
       {typeof value === 'number' ? (
-        <tspan className={styles.endValue} dx="6">
+        <tspan className={styles.endValue} dx={forward * 6}>
           {format(value)}
         </tspan>
       ) : null}
@@ -483,10 +497,11 @@ interface AreaLabelProps {
   low: number
   high: number
   name: string
+  rtl: boolean
 }
 
 /** An area's direct label: its name inside its band at the last point, on a --role-halo knockout. */
-function AreaLabel({ viewBox, index, last, low, high, name }: AreaLabelProps) {
+function AreaLabel({ viewBox, index, last, low, high, name, rtl }: AreaLabelProps) {
   const yScale = useYAxisScale()
   const box = viewBox as { x?: number } | undefined
   if (index !== last || !yScale || box?.x == null) return null
@@ -495,7 +510,7 @@ function AreaLabel({ viewBox, index, last, low, high, name }: AreaLabelProps) {
   if (top == null || bottom == null || Math.abs(bottom - top) < MIN_LABEL_BAND) return null
   return (
     <text
-      x={box.x - 8}
+      x={rtl ? box.x + 8 : box.x - 8}
       y={(top + bottom) / 2}
       dy="0.35em"
       textAnchor="end"
@@ -551,6 +566,8 @@ interface ChartTooltipProps {
   oneInk: boolean
   line: boolean
   format: (value: number) => string
+  /** The text's direction, which the plot it is drawn over may not share. */
+  direction: Direction
 }
 
 /**
@@ -569,11 +586,12 @@ function ChartTooltip({
   oneInk,
   line,
   format,
+  direction,
 }: ChartTooltipProps) {
   const row = payload?.[0]?.payload as DataRow | undefined
   if (!active || !row) return null
   return (
-    <div className={styles.tooltip}>
+    <div className={styles.tooltip} dir={direction}>
       <p className={styles.tooltipLabel}>{textOf(row[categoryKey])}</p>
       <ul className={styles.tooltipList}>
         {series.map((entry) => {
@@ -619,6 +637,10 @@ interface PlotProps {
   format: (value: number) => string
   /** The id of the caption, which names the plot. */
   captionId: string
+  /** Mirrors the plot: its categories and values start at the right. */
+  rtl: boolean
+  /** The direction of the text around the plot, which the tooltip's is. */
+  direction: Direction
 }
 
 function Plot(props: PlotProps) {
@@ -638,9 +660,14 @@ function Plot(props: PlotProps) {
     animate,
     format,
     captionId,
+    rtl,
+    direction,
   } = props
 
   const last = rows.length - 1
+  // Recharts lays out in x: a mirrored plot runs its x axis backwards, has its y axis on the right and swaps its margins.
+  const yAxisSide = rtl ? 'right' : 'left'
+  const inline = (start: number, end: number) => (rtl ? { left: end, right: start } : { left: start, right: end })
   const labelFormatter = (value: unknown) => (typeof value === 'number' ? format(value) : textOf(value))
   const longestValue = Math.max(
     1,
@@ -694,6 +721,7 @@ function Plot(props: PlotProps) {
             oneInk={oneInk}
             line={variant === 'line'}
             format={format}
+            direction={direction}
           />
         }
         cursor={
@@ -701,6 +729,7 @@ function Plot(props: PlotProps) {
             ? { className: styles.cursorBand, fill: 'none', stroke: INK_PRIMARY, strokeWidth: STROKE_1 }
             : { className: styles.cursorLine, stroke: INK_PRIMARY }
         }
+        reverseDirection={{ x: rtl }}
         // The tooltip follows the active category at once: a sliding box
         // would be a transform on hover [D181].
         isAnimationActive={false}
@@ -731,8 +760,8 @@ function Plot(props: PlotProps) {
         barCategoryGap={horizontal ? CATEGORY_GAP : '30%'}
         margin={
           horizontal
-            ? { top: 4, right: endSpace, bottom: 4, left: 0 }
-            : { top: labels && !onFill ? 24 : 12, right: 8, bottom: 0, left: 0 }
+            ? { top: 4, bottom: 4, ...inline(0, endSpace) }
+            : { top: labels && !onFill ? 24 : 12, bottom: 0, ...inline(0, 8) }
         }
       >
         {defs}
@@ -744,6 +773,7 @@ function Plot(props: PlotProps) {
           <>
             <XAxis
               type="number"
+              reversed={rtl}
               hide={labels}
               axisLine={false}
               tickLine={false}
@@ -753,6 +783,7 @@ function Plot(props: PlotProps) {
             />
             <YAxis
               type="category"
+              orientation={yAxisSide}
               dataKey={categoryKey}
               width="auto"
               axisLine={false}
@@ -773,6 +804,7 @@ function Plot(props: PlotProps) {
           <>
             <XAxis
               type="category"
+              reversed={rtl}
               dataKey={categoryKey}
               axisLine={false}
               tickLine={false}
@@ -781,6 +813,7 @@ function Plot(props: PlotProps) {
             />
             <YAxis
               type="number"
+              orientation={yAxisSide}
               width="auto"
               axisLine={false}
               tickLine={false}
@@ -835,6 +868,7 @@ function Plot(props: PlotProps) {
   const categoryAxis = (
     <XAxis
       type="category"
+      reversed={rtl}
       dataKey={categoryKey}
       axisLine={false}
       tickLine={false}
@@ -845,6 +879,7 @@ function Plot(props: PlotProps) {
   const valueAxis = (
     <YAxis
       type="number"
+      orientation={yAxisSide}
       width="auto"
       axisLine={false}
       tickLine={false}
@@ -868,7 +903,7 @@ function Plot(props: PlotProps) {
       ? Math.ceil(longestName * TEXT_CHAR + longestValue * DATA_CHAR) + MARKER_RADIUS + 20
       : 12
     return (
-      <LineChart {...shared} margin={{ top: 12, right: endSpace, bottom: 0, left: 0 }}>
+      <LineChart {...shared} margin={{ top: 12, bottom: 0, ...inline(0, endSpace) }}>
         {defs}
         <CartesianGrid horizontal={gridLine} vertical={false} />
         {categoryAxis}
@@ -890,7 +925,7 @@ function Plot(props: PlotProps) {
           >
             {labels ? (
               <LabelList
-                content={<EndLabel last={last} name={entry.name} format={format} />}
+                content={<EndLabel last={last} name={entry.name} format={format} rtl={rtl} />}
               />
             ) : null}
           </Line>
@@ -909,7 +944,7 @@ function Plot(props: PlotProps) {
   })
 
   return (
-    <AreaChart {...shared} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
+    <AreaChart {...shared} margin={{ top: 12, bottom: 0, ...inline(0, 12) }}>
       {defs}
       <CartesianGrid horizontal={gridLine} vertical={false} />
       {categoryAxis}
@@ -940,6 +975,7 @@ function Plot(props: PlotProps) {
                   low={bands[index].low}
                   high={bands[index].high}
                   name={entry.name}
+                  rtl={rtl}
                 />
               }
             />
@@ -962,6 +998,7 @@ interface LegendProps {
   line: boolean
   showSeries: boolean
   steps?: ChartSteps
+  rtl: boolean
 }
 
 /**
@@ -970,7 +1007,7 @@ interface LegendProps {
  * framed stepped bar with end labels. Its patterns are defined in its own
  * defs, so it never depends on a chart copy that is hidden.
  */
-function Legend({ series, prefix, oneInk, line, showSeries, steps }: LegendProps) {
+function Legend({ series, prefix, oneInk, line, showSeries, steps, rtl }: LegendProps) {
   return (
     <div className={styles.legend}>
       <svg className={styles.defs} aria-hidden="true" focusable="false">
@@ -997,7 +1034,8 @@ function Legend({ series, prefix, oneInk, line, showSeries, steps }: LegendProps
           {steps.labels ? <span className={styles.stepLabel}>{steps.labels[0]}</span> : null}
           <svg className={styles.stepBar} viewBox="0 0 81 17" aria-hidden="true" focusable="false">
             {([1, 2, 3, 4, 5] as const).map((step) => {
-              const cell = { x: (step - 1) * 16 + 0.5, y: 0.5, width: 16, height: 16 }
+              // The first step sits by its label, at the start.
+              const cell = { x: (rtl ? 5 - step : step - 1) * 16 + 0.5, y: 0.5, width: 16, height: 16 }
               return (
                 <g key={step}>
                   <rect
@@ -1100,7 +1138,9 @@ function DataTable({
  * chart: in horizontal bars (a top-to-bottom chart) ArrowRight would step
  * back up the categories. Swapping the two keys in the capture phase, before
  * Recharts reads the key, makes ArrowRight step to the next category and
- * ArrowLeft back, in every kind.
+ * ArrowLeft back, in every kind. A right-to-left chart needs no swap:
+ * forward is ArrowLeft there, which is what Recharts does in bars, and in
+ * the other kinds from their reversed axis.
  */
 function forwardArrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
   const swapped =
@@ -1142,6 +1182,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
     tableLabel,
     tableOpenLabel,
     animate = false,
+    plotDirection,
     className,
     ...rest
   } = props
@@ -1153,7 +1194,9 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
   const id = safeId(React.useId(), 'chart')
   const resolvedKind: ChartKind = kind ?? 'bar'
   const ink = oneInk === true
-  const { locale } = useLocale()
+  const { locale, direction: localeDirection } = useLocale()
+  const direction = rest.dir === 'ltr' || rest.dir === 'rtl' ? rest.dir : localeDirection
+  const plotted = plotDirection ?? direction
   const grouped = React.useMemo(() => new Intl.NumberFormat(locale), [locale])
   const format = formatValue ?? ((value: number) => grouped.format(value))
   const rows = data as unknown as DataRow[]
@@ -1198,6 +1241,8 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
     oneInk: ink,
     format,
     captionId: `${id}-caption`,
+    rtl: plotted === 'rtl',
+    direction,
   }
 
   const screenVariant: PlotVariant = isBar ? 'bars' : resolvedKind
@@ -1229,12 +1274,14 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
               line={resolvedKind === 'line'}
               showSeries={showSeriesLegend}
               steps={stepEncoding ? steps : undefined}
+              rtl={direction === 'rtl'}
             />
           ) : null}
           <div className={styles.chartArea}>
-            {valueLabel ? <p className={styles.axisTitle}>{valueLabel}</p> : null}
-            <div className={styles.plot}>
-              <div className={styles.plotBars} onKeyDownCapture={isBar ? forwardArrowKeys : undefined}>
+            {valueLabel ? <p className={cx(styles.axisTitle, plotted !== direction && styles.axisTitleAcross)}>{valueLabel}</p> : null}
+            {/* The plot names its own direction: its text anchors are the axes', whatever the page around it says. */}
+            <div className={styles.plot} dir={plotted}>
+              <div className={styles.plotBars} onKeyDownCapture={isBar && plotted === 'ltr' ? forwardArrowKeys : undefined}>
                 <ResponsiveContainer width="100%" height={isBar ? barsHeight : screenHeight}>
                   <Plot
                     {...plotProps}
@@ -1261,7 +1308,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
                 </div>
               ) : null}
             </div>
-            <div className={styles.print} aria-hidden="true" inert>
+            <div className={styles.print} dir={plotted} aria-hidden="true" inert>
               <Plot
                 {...plotProps}
                 variant={printVariant}

@@ -3,6 +3,7 @@ import { Link as EmailLink } from 'react-email'
 
 import { emailScope } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
+import { phoneNumber } from '../../utils/email/phoneNumber'
 import { linkPrintUrl, printOnly, urlType } from '../../utils/email/print'
 import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
@@ -43,8 +44,9 @@ export interface LinkProps {
 /** Word joiner: keeps a trailing mark on the last word's line without an underlined gap. */
 const JOIN = '⁠'
 
-/** The external mark (link.module.css `.arrow`): a long shaft with an arrow-open head, stroked in the text ink. */
-function ArrowOpenMark({ className, color, label }: { className?: string; color: string; label?: string }) {
+/** The external mark (link.module.css `.arrow`): a long shaft with an arrow-open head, stroked in the text ink, pointing back in right-to-left text. */
+function ArrowOpenMark(props: { className?: string; color: string; label?: string }) {
+  const { className, color, label } = props
   return (
     <svg
       width={16}
@@ -57,6 +59,7 @@ function ArrowOpenMark({ className, color, label }: { className?: string; color:
     >
       <path
         d="M3.5 12.5 12.5 3.5M6.7 5.05 12.5 3.5 10.95 9.3"
+        transform={emailScope(props).dir === 'rtl' ? 'matrix(-1 0 0 1 16 0)' : undefined}
         fill="none"
         stroke="currentColor"
         strokeWidth={borderPx['1-25']}
@@ -120,7 +123,7 @@ export function Link(props: LinkProps) {
     },
     hover: hover(light),
     darkHover: hover(dark),
-    narrow: kind === 'standalone' ? typeNarrow('label') : undefined,
+    narrow: kind === 'standalone' ? typeNarrow('label', light) : undefined,
   })
 
   const arrowInk = (read: Read) => ({ color: read('--primary12') })
@@ -128,6 +131,7 @@ export function Link(props: LinkProps) {
   const url = kind === 'nav' ? null : linkPrintUrl(href, children)
   const printedUrl =
     url === null ? null : printOnly(scope, { display: 'inline-block', style: { ...urlType(light), marginLeft: '0.25em' }, children: `(${url})` })
+  const text = href.startsWith('tel:') ? phoneNumber(children, scope) : children
   const trailing = (
     <>
       {external ? (
@@ -178,7 +182,7 @@ export function Link(props: LinkProps) {
             print: { textDecorationColor: ink(print).textDecorationColor },
           })}
         >
-          {children}
+          {text}
           {trailing}
         </span>
         <Glyph
@@ -204,7 +208,7 @@ export function Link(props: LinkProps) {
       className={className}
       style={kind === 'nav' ? { ...base, display: 'inline-block', lineHeight: '44px' } : base}
     >
-      {children}
+      {text}
       {trailing}
     </EmailLink>
   )

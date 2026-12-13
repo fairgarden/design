@@ -528,7 +528,7 @@
       font-variation-settings: var(--fgd-font-display-settings);
       font-size: var(--fgd-font-size-itemhead);
       font-weight: var(--font-weight-7);
-      line-height: var(--font-lineheight-0);
+      line-height: var(--fgd-leading-heading);
     }
 
     .stack .cell {
@@ -634,7 +634,7 @@
         font-variation-settings: var(--fgd-font-display-settings);
         font-size: var(--fgd-font-size-itemhead);
         font-weight: var(--font-weight-7);
-        line-height: var(--font-lineheight-0);
+        line-height: var(--fgd-leading-heading);
       }
 
       .stack .cell {

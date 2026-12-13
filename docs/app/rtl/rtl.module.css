@@ -1,0 +1,6 @@
+/* A section under the heroes, with the room every page gives one. */
+.section {
+  display: grid;
+  gap: var(--size-px-7);
+  padding: var(--fgd-space-section) var(--fgd-space-margin);
+}

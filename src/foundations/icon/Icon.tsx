@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { directionalIcons } from '../../icons/directional'
 import {
   iconPathsByWeight,
   iconTierWeights,
@@ -46,13 +47,6 @@ export const icon = cva(styles.base, {
  *   is hovered or pressed.
  */
 export type IconWeightState = 'rest' | 'emphasis' | 'interactive'
-
-/** Glyphs that point along the inline axis, mirrored in right-to-left layouts (§6.10). */
-const directionalIcons: ReadonlySet<IconName> = new Set<IconName>([
-  'arrow_forward',
-  'chevron_left',
-  'chevron_right',
-])
 
 /** Props for Icon: SVG props (without `children`, `color`, `fill` and `size`), the size tier, the name and the weight state. */
 export type IconProps = Omit<

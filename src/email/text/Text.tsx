@@ -74,7 +74,7 @@ export function Text(props: TextProps) {
     ...typeStyle(type, read, muted),
     color: read(ink === 'heading' ? '--role-heading' : muted ? '--role-muted' : '--primary12'),
   })
-  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type), print: paint(print) })
+  const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type, light), print: paint(print) })
   const element = as ?? defaultElement(type)
   // type-runin: the UI face at --font-weight-7, in the paragraph's size and ink.
   const lead = runIn != null ? <span style={{ fontFamily: light('--fgd-font-ui'), fontWeight: 700 }}>{runIn} </span> : null

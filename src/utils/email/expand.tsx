@@ -4,7 +4,8 @@
  * Tailwind component does. Each function component is called directly with
  * a fresh props object, which is registered with the scope it sits in, and
  * its output is expanded in turn; a Ground marks the subtree that takes its
- * nested scope with ScopeChildren. Elements React Email marks as its own
+ * nested scope with ScopeChildren, and an element with a `dir` or a `lang`
+ * of its own turns the scope of what it holds. Elements React Email marks as its own
  * (Section, Text, Button …) and host elements keep their type and have
  * their children expanded.
  *
@@ -13,7 +14,7 @@
  */
 import * as React from 'react'
 
-import { rootEmailScope, groundEmailScope, type EmailScope } from './scope'
+import { groundEmailScope, rootEmailScope, turnedScope, type EmailScope } from './scope'
 
 const scopes = new WeakMap<object, EmailScope>()
 
@@ -39,7 +40,7 @@ export function ScopeChildren(props: ScopeChildrenProps): React.ReactNode {
   return props.children
 }
 
-type AnyProps = Record<string, unknown> & { children?: React.ReactNode }
+type AnyProps = Record<string, unknown> & { children?: React.ReactNode; dir?: unknown; lang?: unknown }
 
 /**
  * Whether `error` is what a hook throws when called outside React's render:
@@ -100,7 +101,7 @@ function expandElement(child: React.ReactNode, scope: EmailScope): React.ReactNo
   // Host elements, fragments and React Email's own components: expand the children.
   const children = props.children
   if (children == null || typeof children === 'string' || typeof children === 'number') return child
-  return React.cloneElement(child, undefined, expandEmail(children, scope))
+  return React.cloneElement(child, undefined, expandEmail(children, turnedScope(scope, props)))
 }
 
 /** Expands `node` in `scope`: every component below is called with its scope registered. */

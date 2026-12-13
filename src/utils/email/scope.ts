@@ -10,6 +10,7 @@
  * environment, a Next.js route handler for one, there is none), so Email
  * hands each one its scope as it expands the tree (expand.tsx).
  */
+import { localeTag, scriptOf, type Direction } from '../direction'
 import type { PrimaryScale, RadixScale } from '../scales'
 import {
   presetDefaults,
@@ -51,20 +52,66 @@ export interface EmailScope {
   appearance: Appearance
   /** The column's width, in px. */
   width: number
-  /** The email's `lang`, which its numbers are written in. */
+  /** The language of the nearest `lang`, the email's or an element's: its numbers are written in it, and its script sets the type (type.ts). */
   lang?: string
+  /** The direction of the nearest `dir`, the email's or an element's. Styles are written left to right whatever it is (mirror.ts); only a drawing reads it. */
+  dir: Direction
 }
 
 /** The html element's scope, before the page ground: the `paper` root (§1.4.3). */
-export function rootEmailScope(options: { appearance?: Appearance; width?: number; print?: PrintMode; lang?: string } = {}): EmailScope {
+export function rootEmailScope(
+  options: { appearance?: Appearance; width?: number; print?: PrintMode; lang?: string; dir?: Direction } = {}
+): EmailScope {
+  const dir = options.dir ?? 'ltr'
   return {
     chain: [{ root: true }],
     value: rootScope,
-    styles: new StyleRegistry(options.print),
+    styles: new StyleRegistry(options.print, dir === 'rtl'),
     appearance: options.appearance ?? 'auto',
     width: options.width ?? EMAIL_WIDTH,
     lang: options.lang,
+    dir,
   }
+}
+
+/**
+ * `scope` inside an element with a `dir` or a `lang` of its own: styles and
+ * drawings run that way, and type and numbers are that language's. The chain
+ * is the same one, which is what a component's parts find it by (Card,
+ * IndexRows, Profile, Quote, and the items SpecGrid, SpecList and StatBlock
+ * collect).
+ */
+export function turnedScope(scope: EmailScope, element: { dir?: unknown; lang?: unknown }): EmailScope {
+  const dir = element.dir === 'ltr' || element.dir === 'rtl' ? element.dir : scope.dir
+  const lang = typeof element.lang === 'string' && element.lang !== '' ? localeTag(element.lang) : scope.lang
+  if (dir === scope.dir && lang === scope.lang) return scope
+  return { ...scope, dir, lang, styles: scope.styles.turned(dir === 'rtl') }
+}
+
+/**
+ * The scope a component collects its items in: its own, on a chain of its
+ * own, so an item can tell it is being collected (by the chain, which a
+ * change of direction keeps) and what is outside the component can't.
+ */
+export function collectingScope(scope: EmailScope): EmailScope {
+  return { ...scope, chain: [...scope.chain] }
+}
+
+/**
+ * The `dir` and `lang` an item says for itself where its component lays it
+ * out: those of the scope it was `written` in that aren't the component's,
+ * since the element that said them is left behind when it is collected.
+ */
+export function ownAttributes(written: EmailScope, scope: EmailScope): { dir?: Direction; lang?: string } {
+  return {
+    ...(written.dir === scope.dir ? null : { dir: written.dir }),
+    ...(written.lang === scope.lang ? null : { lang: written.lang }),
+  }
+}
+
+/** Whether an item was written in another direction or language than its component's (`ownAttributes`). */
+export function writtenElsewhere(written: EmailScope, scope: EmailScope): boolean {
+  return written.dir !== scope.dir || written.lang !== scope.lang
 }
 
 export interface GroundScopeOptions {
@@ -132,9 +179,10 @@ export function componentNode(
 /**
  * Reads one custom property, resolved; throws if it doesn't resolve, which
  * is a bug in the component. `mode` says which cascade it reads, so a type
- * role can take its print sizes.
+ * role can take its print sizes, and `script` what the scope's language is
+ * written in, which a role's leading and slant follow (type.ts).
  */
-export type Read = ((property: string) => string) & { mode: 'light' | 'dark' | 'print' }
+export type Read = ((property: string) => string) & { mode: 'light' | 'dark' | 'print'; script?: string }
 
 /**
  * The resolved custom properties at `node` (or at the scope's own element),
@@ -146,6 +194,7 @@ export type Read = ((property: string) => string) & { mode: 'light' | 'dark' | '
  */
 export function resolve(scope: EmailScope, node?: CascadeNode): { light: Read; dark: Read; print: Read } {
   const chain = node ? [...scope.chain, node] : scope.chain
+  const script = scope.lang != null ? scriptOf(scope.lang) : undefined
   const reader = (mode: 'light' | 'dark' | 'print'): Read => {
     const cascade = createCascade(chain, mode)
     const read = (property: string) => {
@@ -153,7 +202,7 @@ export function resolve(scope: EmailScope, node?: CascadeNode): { light: Read; d
       if (value === undefined) throw new Error(`@fairgarden/design email: ${property} does not resolve in this scope`)
       return value
     }
-    return Object.assign(read, { mode })
+    return Object.assign(read, { mode, script })
   }
   const light = reader('light')
   return { light, dark: scope.appearance === 'light' ? light : reader('dark'), print: reader('print') }

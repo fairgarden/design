@@ -141,7 +141,7 @@ export function Button(props: ButtonProps) {
   })
 
   const type = (read: Read) => typeStyle(role, read)
-  const narrow = typeNarrow(role)
+  const narrow = typeNarrow(role, light)
   const rootClass = scope.styles.add({
     light: { ...type(light), ...paint(light) },
     dark: { ...type(dark), ...paint(dark) },
