@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.7
+
 ## 0.1.0-alpha.6
 
 - Right-to-left pages are supported throughout, and tested: every demo and every email is compared with its mirror image. Set `dir` on `<html>` with `getDirection(locale)` from `@fairgarden/design/utils/direction`; the Localization page shows how ([#22](https://github.com/fairgarden/design/pull/22))
