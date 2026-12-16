@@ -32,13 +32,13 @@
 }
 
 @layer variants {
-  /* Tiers (§6.10): inline 16, tag 20, block 36. */
+  /* Tiers (§6.10): inline 16, tag 20, block 36 px at the default text size; in rem, so icons grow with the text beside them. */
   .inline {
-    --icon-size: var(--size-px-3);
+    --icon-size: var(--fgd-size-icon-inline);
   }
 
   .tag {
-    --icon-size: var(--size-px-4);
+    --icon-size: var(--fgd-size-icon-tag);
   }
 
   .block {

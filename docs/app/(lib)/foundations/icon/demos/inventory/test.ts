@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { expectOpenGraph } from '../../../../og'
+import { iconNames } from '@fairgarden/design/icons/paths'
 import { test, expect, type Page } from '@playwright/test'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -25,39 +26,8 @@ async function openDemo(page: Page) {
   return demo.locator('[class*="_preview"]').first()
 }
 
-const inventory = [
-  'search',
-  'arrow_forward',
-  'arrow_upward',
-  'expand_more',
-  'close',
-  'remove',
-  'add',
-  'check',
-  'circle',
-  'chevron_right',
-  'chevron_left',
-  'menu',
-  'more_horiz',
-  'more_vert',
-  'play_arrow',
-  'pause',
-  'download',
-  'zoom_in',
-  'zoom_out',
-  'recenter',
-  'help',
-  'mail',
-  'content_copy',
-  'link',
-  'open_in_new',
-  'restart_alt',
-  'description',
-  'widgets',
-  'deployed_code',
-  'format_h2',
-  'format_h3',
-]
+// Every icon the build generates: the inventory shows them all.
+const inventory = iconNames
 
 test('inventory lists every icon with its name', async ({ page }) => {
   const pageErrors: Error[] = []

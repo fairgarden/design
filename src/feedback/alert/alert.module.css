@@ -21,7 +21,11 @@
 
 @layer base {
   /* The start bar (part `bar`) is the root's inline-start border, so it spans the block and prints as a rule. */
+  /* A query container takes no width from its words, so the alert fills its line wherever a parent would size it to its content. */
   .base {
+    container-type: inline-size;
+    box-sizing: border-box;
+    inline-size: 100%;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -43,8 +47,8 @@
     grid-column: 1;
     grid-row: 1;
     display: block;
-    inline-size: var(--size-px-4);
-    block-size: var(--size-px-4);
+    inline-size: var(--fgd-size-icon-tag);
+    block-size: var(--fgd-size-icon-tag);
     block-size: 1lh;
     overflow: visible;
     color: var(--role-status);
@@ -72,6 +76,33 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--size-px-2);
+  }
+
+  /*
+   * Large text on a phone [D246]: below 16em of alert (256 px at the
+   * default size) the glyph keeps its place by the first line, and the
+   * message and action run the alert's whole width under it, the first
+   * line indented past the glyph, rather than in a column beside it.
+   */
+  @container (width < 16em) {
+    .message {
+      grid-row: 1;
+      grid-column: 1 / -1;
+      text-indent: calc(var(--fgd-size-icon-tag) + var(--size-px-2));
+    }
+
+    /* Only the message's first line: not a Badge's or a later paragraph's. */
+    .message :where(*) {
+      text-indent: 0;
+    }
+
+    .message > :where(p:first-child) {
+      text-indent: inherit;
+    }
+
+    .action {
+      grid-column: 1 / -1;
+    }
   }
 
   /* Forced colors: keep the shape and its knockout mark legible. */

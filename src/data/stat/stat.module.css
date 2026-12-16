@@ -71,8 +71,8 @@
 
   .deltaGlyph {
     flex: none;
-    inline-size: var(--size-px-3);
-    block-size: var(--size-px-3);
+    inline-size: var(--fgd-size-icon-inline);
+    block-size: var(--fgd-size-icon-inline);
     fill: currentColor;
   }
 

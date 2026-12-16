@@ -42,7 +42,7 @@
     justify-content: center;
     gap: var(--size-px-2);
     box-sizing: border-box;
-    block-size: var(--toggle-height);
+    min-block-size: var(--toggle-height);
     min-inline-size: var(--fgd-size-hit);
     margin: 0;
     padding-block: 0;
@@ -53,6 +53,18 @@
     color: var(--primary12);
     white-space: nowrap;
     appearance: none;
+  }
+
+  /*
+   * On a phone (below --md-n-above), a label that runs out of room (large
+   * text) wraps, balanced, rather than running off the screen; wider, it
+   * keeps one line [D246].
+   */
+  @media (--md-n-below) {
+    .base {
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 
   /* Every target reaches --fgd-size-hit; a smaller toggle extends it invisibly [D43]. */
@@ -151,10 +163,11 @@
   }
 
   /* The icon toggle: a circle, width = height, glyph centered; the label is the accessible name. */
+  /* At least its height, round its icon by the margin the icon has at the default text size, so it grows with the icon. */
   .iconOnly {
-    inline-size: var(--toggle-height);
-    min-inline-size: 0;
-    padding-inline: 0;
+    inline-size: auto;
+    min-inline-size: var(--toggle-height);
+    padding: calc((var(--toggle-height) - var(--size-px-3)) / 2 - var(--toggle-edge));
   }
 
   .iconOnly .label {

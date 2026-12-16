@@ -30,7 +30,7 @@
     align-items: center;
     box-sizing: border-box;
     max-inline-size: 100%;
-    block-size: var(--chip-height);
+    min-block-size: var(--chip-height);
     padding-inline: var(--size-px-3);
     border: var(--border-size-1-5) solid var(--role-rule);
     border-radius: var(--radius-round);
@@ -48,6 +48,18 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  /*
+   * On a phone (below --md-n-above), a label that runs out of room (large
+   * text) wraps, balanced, rather than running off the screen; wider, it
+   * keeps one line [D246].
+   */
+  @media (--md-n-below) {
+    .label {
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 
   /* The × in its own cell, full chip height, with a --fgd-size-hit target. */
@@ -147,6 +159,7 @@
   @media print {
     /* Removable chips print as words (§10.11). */
     .base {
+      min-block-size: 0;
       block-size: auto;
       padding: 0;
       border: 0;

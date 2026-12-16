@@ -45,7 +45,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     min-inline-size: 0;
-    block-size: var(--size-px-8);
+    min-block-size: var(--size-px-8);
     margin: 0;
     padding-block: 0;
     padding-inline: calc(var(--size-px-2-5) + var(--border-size-1) - var(--select-edge));

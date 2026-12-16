@@ -84,8 +84,8 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--size-px-3);
-    block-size: var(--size-px-3);
+    inline-size: var(--fgd-size-icon-inline);
+    block-size: var(--fgd-size-icon-inline);
     margin-inline-end: var(--size-px-2);
     color: var(--primary12);
   }

@@ -79,8 +79,8 @@
   .glyph {
     grid-area: glyph;
     display: block;
-    inline-size: var(--size-px-4);
-    block-size: var(--size-px-4);
+    inline-size: var(--fgd-size-icon-tag);
+    block-size: var(--fgd-size-icon-tag);
     overflow: visible;
     color: var(--role-status);
     fill: var(--role-status-fill);

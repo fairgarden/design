@@ -59,21 +59,46 @@
    * `fit-content` keeps the outline on the cells where a parent would
    * stretch it (a grid cell, a column flex): never an empty run of frame.
    */
+  /*
+   * Equal joined cells in one row. Where the row has less than a word's room
+   * a cell (3rem past its padding: large text on a phone), every cell
+   * takes a row of its own and the dividers lie between them, rather than
+   * the words squeezing [D246]. The basis passes the whole row below that
+   * width and is 0 above it; rem, so the cells and the dividers agree.
+   */
   .segmented {
+    --segmented-cells: 2;
+    --segmented-stack: calc(var(--segmented-cells) * (2 * var(--size-px-3) + 3rem));
+    --segmented-basis: calc((var(--segmented-stack) - 100%) * 999);
     container-type: normal;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: stretch;
     gap: 0;
     border: var(--border-size-2) solid var(--primary12);
     border-radius: var(--radius-1);
   }
 
-  .segmented > :not(.divider) {
-    flex: 1 1 0;
+  .segmented:has(> :nth-child(5)) {
+    --segmented-cells: 3;
+  }
+
+  .segmented:has(> :nth-child(7)) {
+    --segmented-cells: 4;
+  }
+
+  .segmented > * {
+    flex: 1 1 var(--segmented-basis);
+  }
+
+  /* A divider draws both ways: down between cells in a row, across between stacked ones. */
+  .segmented > .divider {
+    flex-grow: 0;
+    border-block-start: var(--border-size-1) solid var(--role-rule);
   }
 
   @media (--md-n-above) {
     .segmented {
+      --segmented-basis: auto;
       display: inline-flex;
       vertical-align: top;
       inline-size: fit-content;
@@ -81,30 +106,35 @@
     }
 
     .segmented > :not(.divider) {
-      flex: 0 0 auto;
+      flex-grow: 0;
+      flex-shrink: 0;
     }
   }
 
   @container (width < 768px) {
     .segmented {
+      --segmented-basis: calc((var(--segmented-stack) - 100%) * 999);
       display: flex;
       inline-size: auto;
     }
 
     .segmented > :not(.divider) {
-      flex: 1 1 0;
+      flex-grow: 1;
+      flex-shrink: 1;
     }
   }
 
   @container (width >= 768px) {
     .segmented {
+      --segmented-basis: auto;
       display: inline-flex;
       inline-size: fit-content;
       max-inline-size: 100%;
     }
 
     .segmented > :not(.divider) {
-      flex: 0 0 auto;
+      flex-grow: 0;
+      flex-shrink: 0;
     }
   }
 }

@@ -27,8 +27,8 @@
   .icon {
     display: inline-flex;
     flex: none;
-    inline-size: var(--size-px-4);
-    block-size: var(--size-px-4);
+    inline-size: var(--fgd-size-icon-tag);
+    block-size: var(--fgd-size-icon-tag);
     color: var(--role-accent);
     fill: currentColor;
   }

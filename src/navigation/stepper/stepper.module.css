@@ -89,8 +89,9 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    inline-size: var(--size-px-7);
-    block-size: var(--size-px-7);
+    /* At least --size-px-7, and as large as its figure in large text. */
+    inline-size: max(var(--size-px-7), 1.5lh);
+    block-size: max(var(--size-px-7), 1.5lh);
     border: var(--border-size-1) solid var(--role-rule);
     border-radius: var(--radius-round);
     color: var(--role-muted);
