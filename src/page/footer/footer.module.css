@@ -192,8 +192,8 @@
   .socialIcon,
   .socialIcon > :where(svg) {
     display: block;
-    inline-size: var(--size-px-4);
-    block-size: var(--size-px-4);
+    inline-size: var(--fgd-size-icon-tag);
+    block-size: var(--fgd-size-icon-tag);
   }
 
   /* The sitemap: the container `footer-sitemap` its groups query. */

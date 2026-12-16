@@ -59,9 +59,14 @@
    * `fit-content` keeps the outline on the cells where a parent would
    * stretch it (a grid cell, a column flex): never an empty run of frame.
    */
+  /*
+   * Equal joined cells in one row; where their words don't fit (large text
+   * on a phone) the cells wrap onto another row inside the frame rather than
+   * squeezing their labels over each other [D246].
+   */
   .segmented {
     container-type: normal;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: stretch;
     gap: 0;
     border: var(--border-size-2) solid var(--primary12);
@@ -70,6 +75,7 @@
 
   .segmented > :not(.divider) {
     flex: 1 1 0;
+    min-inline-size: max(var(--fgd-size-hit), min-content);
   }
 
   @media (--md-n-above) {

@@ -34,8 +34,10 @@
     display: flex;
   }
 
+  /* The stage's name, its count after it; in large text the count drops under the name rather than breaking it. */
   .stageHead {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--size-px-2);

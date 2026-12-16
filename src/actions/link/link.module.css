@@ -34,8 +34,8 @@
   .glyph {
     display: inline-block;
     flex: none;
-    inline-size: var(--size-px-3);
-    block-size: var(--size-px-3);
+    inline-size: var(--fgd-size-icon-inline);
+    block-size: var(--fgd-size-icon-inline);
     vertical-align: -0.125em;
   }
 

@@ -207,8 +207,9 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    inline-size: var(--size-px-5);
-    block-size: var(--size-px-5);
+    /* At least --size-px-5, and as large as its figure in large text. */
+    inline-size: max(var(--size-px-5), 1.5lh);
+    block-size: max(var(--size-px-5), 1.5lh);
     margin: 0;
     padding: 0;
     border: 0;

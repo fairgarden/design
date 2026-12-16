@@ -28,8 +28,9 @@
     box-sizing: border-box;
     inline-size: 100%;
     max-inline-size: var(--size-px-14);
+    /* The card's shape, until large text needs more room: with nothing clipped, it grows to hold its words. */
     aspect-ratio: 85.6 / 54;
-    overflow: hidden;
+    container-type: inline-size;
     border: var(--border-size-2) solid var(--primary12);
     border-radius: var(--radius-3);
     background-color: var(--primary1);
@@ -37,7 +38,10 @@
   }
 
   /* The organization's band: the secondary's step 9 under its rule, its words in the text-safe ink [D208]. */
+  /* The band rounds its own top corners inside the edge, so the card clips nothing. */
   .top {
+    border-start-start-radius: calc(var(--radius-3) - var(--border-size-2));
+    border-start-end-radius: calc(var(--radius-3) - var(--border-size-2));
     display: flex;
     align-items: center;
     gap: var(--size-px-2);
@@ -160,14 +164,51 @@
   }
 
   /* A two-sided card: the faces side by side at their full width, a face to a line where both don't fit. */
+  /* Full width: its faces are containers, which take no width from their content, so a shrink-wrapping parent would fold them away. */
   .sides {
     display: flex;
     flex-wrap: wrap;
     gap: var(--size-px-4);
+    inline-size: 100%;
   }
 
   .sides > .base {
     flex: 0 1 var(--size-px-14);
+  }
+}
+
+/*
+ * Large text [D246]: below 18em of card (never at its 320 px in the default
+ * text size; at 300% text always) the body stacks, the photo, the name, the
+ * facts and the code each on its own row, so no word is squeezed between
+ * the photo and the code.
+ */
+@layer variants {
+  @container (width < 18em) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'photo'
+        'name'
+        'facts'
+        'code';
+      justify-items: start;
+    }
+
+    .photo,
+    .code {
+      margin: 0;
+    }
+
+    .back .body {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .back .body > * {
+      flex: none;
+      max-inline-size: 100%;
+    }
   }
 }
 

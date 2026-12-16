@@ -30,7 +30,7 @@
     align-items: center;
     box-sizing: border-box;
     max-inline-size: 100%;
-    block-size: var(--chip-height);
+    min-block-size: var(--chip-height);
     padding-inline: var(--size-px-3);
     border: var(--border-size-1-5) solid var(--role-rule);
     border-radius: var(--radius-round);
@@ -46,7 +46,8 @@
   .label {
     min-inline-size: 0;
     overflow: hidden;
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
     text-overflow: ellipsis;
   }
 
@@ -147,6 +148,7 @@
   @media print {
     /* Removable chips print as words (§10.11). */
     .base {
+      min-block-size: 0;
       block-size: auto;
       padding: 0;
       border: 0;

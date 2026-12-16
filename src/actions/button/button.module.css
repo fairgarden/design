@@ -26,14 +26,17 @@
     justify-content: center;
     gap: var(--size-px-3);
     box-sizing: border-box;
-    block-size: var(--button-height);
+    /* A minimum: a label in large text grows the button rather than spilling out of it. */
+    min-block-size: var(--button-height);
     margin: 0;
     padding-block: 0;
     padding-inline: var(--button-padding-inline);
     border: var(--button-edge) solid;
     border-radius: var(--radius-round);
     background: none;
-    white-space: nowrap;
+    /* A label wraps where it runs out of room (large text on a phone), balanced, rather than running off the screen. */
+    white-space: normal;
+    text-wrap: balance;
     text-decoration-line: none;
     appearance: none;
   }
@@ -201,6 +204,8 @@
     --button-padding-inline: 0px;
     --button-edge: 0px;
 
+    /* As tall as its words, with no minimum: no container to fill. */
+    min-block-size: 0;
     block-size: auto;
     border-style: none;
     color: var(--primary12);
@@ -211,11 +216,25 @@
   }
 
   /* Circle (width = height) with a centered glyph; the label is the accessible name, visually hidden. */
+  /*
+   * At least its height, round its icon by the margin the icon has at the
+   * default text size, so as the icon grows with the reader's text the
+   * circle grows round it.
+   */
   .iconOnly {
     --button-padding-inline: 0px;
+    --button-icon-rest: var(--size-px-3);
 
-    inline-size: var(--button-height);
-    block-size: var(--button-height);
+    inline-size: auto;
+    block-size: auto;
+    min-inline-size: var(--button-height);
+    min-block-size: var(--button-height);
+    padding: calc((var(--button-height) - var(--button-icon-rest)) / 2 - var(--button-edge));
+  }
+
+  /* A large icon-only Button's icon is the tag tier. */
+  .iconOnly.lg {
+    --button-icon-rest: var(--size-px-4);
   }
 
   /* Visually hidden at 1 px (as Toggle's), so a long name never widens the page's scrollable area. */

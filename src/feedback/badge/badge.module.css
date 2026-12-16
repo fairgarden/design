@@ -28,7 +28,7 @@
     justify-content: center;
     gap: var(--size-px-1);
     box-sizing: border-box;
-    block-size: var(--size-px-5);
+    min-block-size: var(--size-px-5);
     max-inline-size: 100%;
     padding-block: 0;
     padding-inline: var(--size-px-2-5);
@@ -36,7 +36,8 @@
     border-color: var(--primary12);
     border-radius: var(--radius-round);
     color: var(--primary12);
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
     vertical-align: middle;
   }
 
@@ -53,8 +54,8 @@
   .glyph {
     flex: none;
     display: block;
-    inline-size: var(--size-px-3);
-    block-size: var(--size-px-3);
+    inline-size: var(--fgd-size-icon-inline);
+    block-size: var(--fgd-size-icon-inline);
     overflow: visible;
     color: var(--role-status);
     fill: var(--role-status-fill);

@@ -78,6 +78,8 @@
   }
 
   :where(body) {
+    /* Inherited: any text, in any element, breaks a word too long for its line rather than running off the page [D246]. */
+    overflow-wrap: break-word;
     min-block-size: 100%;
   }
 
@@ -91,8 +93,16 @@
     text-wrap: pretty;
   }
 
+  /*
+   * A word too long for its line breaks rather than running off the page.
+   * In a flex row the text keeps whole words as its minimum, so the row
+   * wraps first, but never more than the row's width (`max-inline-size`),
+   * so a word longer than the line itself (large text on a phone) breaks
+   * instead of scrolling the page sideways (WCAG 1.4.10) [D246].
+   */
   :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, blockquote) {
     overflow-wrap: break-word;
+    max-inline-size: 100%;
   }
 
   :where(ul, ol)[role='list'] {

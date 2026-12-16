@@ -128,17 +128,25 @@
     --fgd-font-accent-settings: 'SOFT' 100, 'WONK' 1;
 
     /* Type sizes (§1.5.6): rem, fluid from 360 px to 1024 px. */
-    --fgd-font-size-display-xl: clamp(2.5625rem, calc(2.5625rem + 1.125 * (100vw - 22.5rem) / 41.5), 3.6875rem); /* 41 → 59 px */
-    --fgd-font-size-display: clamp(2.125rem, calc(2.125rem + 0.9375 * (100vw - 22.5rem) / 41.5), 3.0625rem); /* 34 → 49 px */
-    --fgd-font-size-h2: clamp(1.75rem, calc(1.75rem + 0.375 * (100vw - 22.5rem) / 41.5), 2.125rem); /* 28 → 34 px */
-    --fgd-font-size-itemhead: clamp(1.375rem, calc(1.375rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-4)); /* 22 → 24 px */
-    --fgd-font-size-kicker: clamp(1.125rem, calc(1.125rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-3)); /* 18 → 20 px */
-    --fgd-font-size-subhead: clamp(1.125rem, calc(1.125rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.1875rem); /* 18 → 19 px */
-    --fgd-font-size-lead: clamp(var(--font-size-3), calc(1.25rem + 0.125 * (100vw - 22.5rem) / 41.5), 1.375rem); /* 20 → 22 px */
-    --fgd-font-size-quote: clamp(var(--font-size-4), calc(1.5rem + 0.5 * (100vw - 22.5rem) / 41.5), var(--font-size-5)); /* 24 → 32 px */
+    /*
+     * The cap on the large roles below: 12% of the viewport's width, or the
+     * body's size where that is larger. At the default text size it is
+     * never reached (12vw is 43 px on a 360 px phone, above every role
+     * there); with the reader's text at 300% on a phone, titles stop at the
+     * body's size, so a heading's word still fits its line [D246].
+     */
+    --fgd-font-size-cap: max(12vw, 1rem);
+    --fgd-font-size-display-xl: min(clamp(2.5625rem, calc(2.5625rem + 1.125 * (100vw - 22.5rem) / 41.5), 3.6875rem), var(--fgd-font-size-cap)); /* 41 → 59 px */
+    --fgd-font-size-display: min(clamp(2.125rem, calc(2.125rem + 0.9375 * (100vw - 22.5rem) / 41.5), 3.0625rem), var(--fgd-font-size-cap)); /* 34 → 49 px */
+    --fgd-font-size-h2: min(clamp(1.75rem, calc(1.75rem + 0.375 * (100vw - 22.5rem) / 41.5), 2.125rem), var(--fgd-font-size-cap)); /* 28 → 34 px */
+    --fgd-font-size-itemhead: min(clamp(1.375rem, calc(1.375rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-4)), var(--fgd-font-size-cap)); /* 22 → 24 px */
+    --fgd-font-size-kicker: min(clamp(1.125rem, calc(1.125rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-3)), var(--fgd-font-size-cap)); /* 18 → 20 px */
+    --fgd-font-size-subhead: min(clamp(1.125rem, calc(1.125rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.1875rem), var(--fgd-font-size-cap)); /* 18 → 19 px */
+    --fgd-font-size-lead: min(clamp(var(--font-size-3), calc(1.25rem + 0.125 * (100vw - 22.5rem) / 41.5), 1.375rem), var(--fgd-font-size-cap)); /* 20 → 22 px */
+    --fgd-font-size-quote: min(clamp(var(--font-size-4), calc(1.5rem + 0.5 * (100vw - 22.5rem) / 41.5), var(--font-size-5)), var(--fgd-font-size-cap)); /* 24 → 32 px */
     --fgd-font-size-body: clamp(1.0625rem, calc(1.0625rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.125rem); /* 17 → 18 px */
     --fgd-font-size-body-ui: clamp(var(--font-size-1), calc(1rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.0625rem); /* 16 → 17 px */
-    --fgd-font-size-marquee: clamp(1.375rem, calc(1.375rem + 0.25 * (100vw - 22.5rem) / 41.5), 1.625rem); /* 22 → 26 px */
+    --fgd-font-size-marquee: min(clamp(1.375rem, calc(1.375rem + 0.25 * (100vw - 22.5rem) / 41.5), 1.625rem), var(--fgd-font-size-cap)); /* 22 → 26 px */
     --fgd-font-size-button-lg: 1.0625rem; /* 17 px */
     --fgd-font-size-button: clamp(0.875rem, calc(0.875rem + 0.0625 * (100vw - 22.5rem) / 41.5), 0.9375rem); /* 14 → 15 px */
     --fgd-font-size-footnote: 0.9375rem; /* 15 px */
@@ -166,7 +174,10 @@
     --fgd-size-hit: 44px;
     /* The room a hanging File Tabs control (the code block's ⋮) needs past its host's edge: its 20 px ear and clearance; hosts leave it free and unclipped (§9.13). */
     --fgd-size-file-tabs-control: var(--size-px-5);
-    --fgd-size-icon-block: 36px;
+    /* The icon tiers (§6.10) in rem: 16, 20 and 36 px at the default text size, growing with the reader's text size [D246]. */
+    --fgd-size-icon-inline: 1rem;
+    --fgd-size-icon-tag: 1.25rem;
+    --fgd-size-icon-block: 2.25rem;
     /* The logo mark in a lockup, a prominent mark sized to the header bar: 40 px, 48 px from --lg-n-above, 32 px below --xs-n-below (§1.5.12). */
     --fgd-size-logo: var(--fgd-size-control-md);
     --fgd-size-bar-utility: 36px;

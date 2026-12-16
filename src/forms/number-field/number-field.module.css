@@ -71,7 +71,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     min-inline-size: var(--size-px-12);
-    block-size: var(--size-px-8);
+    min-block-size: var(--size-px-8);
     border: var(--number-field-edge) solid var(--role-rule);
     border-radius: var(--number-field-radius);
     overflow: clip;

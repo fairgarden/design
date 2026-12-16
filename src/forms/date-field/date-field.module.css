@@ -38,7 +38,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     min-inline-size: 0;
-    block-size: var(--size-px-8);
+    min-block-size: var(--size-px-8);
     margin: 0;
     padding-inline: var(--size-px-2-5);
     border: var(--border-size-1) solid var(--role-rule);

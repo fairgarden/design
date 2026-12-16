@@ -50,7 +50,8 @@
     background-color: var(--primary1);
     color: var(--primary12);
     font-family: var(--fgd-font-ui);
-    font-size: var(--avatar-initials);
+    /* Fixed to the disc: the initials never outgrow it, whatever the text size. */
+    font-size: min(var(--avatar-initials), calc(var(--avatar-size) * 0.4));
     font-weight: var(--font-weight-7);
     line-height: var(--fgd-leading-display);
     letter-spacing: 0;

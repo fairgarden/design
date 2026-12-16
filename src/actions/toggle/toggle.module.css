@@ -42,7 +42,7 @@
     justify-content: center;
     gap: var(--size-px-2);
     box-sizing: border-box;
-    block-size: var(--toggle-height);
+    min-block-size: var(--toggle-height);
     min-inline-size: var(--fgd-size-hit);
     margin: 0;
     padding-block: 0;
@@ -51,7 +51,8 @@
     border-radius: var(--radius-round);
     background: none;
     color: var(--primary12);
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
     appearance: none;
   }
 
@@ -151,10 +152,11 @@
   }
 
   /* The icon toggle: a circle, width = height, glyph centered; the label is the accessible name. */
+  /* At least its height, round its icon by the margin the icon has at the default text size, so it grows with the icon. */
   .iconOnly {
-    inline-size: var(--toggle-height);
-    min-inline-size: 0;
-    padding-inline: 0;
+    inline-size: auto;
+    min-inline-size: var(--toggle-height);
+    padding: calc((var(--toggle-height) - var(--size-px-3)) / 2 - var(--toggle-edge));
   }
 
   .iconOnly .label {

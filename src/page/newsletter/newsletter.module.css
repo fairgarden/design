@@ -173,8 +173,8 @@
 
   .statusGlyph {
     display: block;
-    inline-size: var(--size-px-4);
-    block-size: var(--size-px-4);
+    inline-size: var(--fgd-size-icon-tag);
+    block-size: var(--fgd-size-icon-tag);
     block-size: 1lh;
     overflow: visible;
     color: var(--role-status);

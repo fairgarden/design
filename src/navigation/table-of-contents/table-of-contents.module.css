@@ -145,7 +145,7 @@
     box-sizing: border-box;
     inline-size: 100%;
     min-inline-size: 0;
-    block-size: var(--fgd-size-control-md);
+    min-block-size: var(--fgd-size-control-md);
     margin: 0;
     padding-block: 0;
     padding-inline: var(--size-px-2-5) var(--size-px-2);
@@ -165,11 +165,12 @@
     inset-block: calc((var(--fgd-size-control-md) - var(--fgd-size-hit)) / 2);
   }
 
+  /* Its words wrap in large text, rather than pushing the title out of the bar [D246]. */
   .barLabel {
     flex: none;
+    max-inline-size: 50%;
     padding-inline-end: var(--size-px-2);
     border-inline-end: var(--border-size-1) solid var(--role-hairline);
-    white-space: nowrap;
   }
 
   .barTitle {
