@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.8
+
 ## 0.1.0-alpha.7
 
 - `TextDiff`, at `@fairgarden/design/content/text-diff`: two versions of a text as a redline or side by side, long unchanged stretches folded, for amendments and policy reviews. `diffText` gives the changes as data ([#24](https://github.com/fairgarden/design/pull/24))
