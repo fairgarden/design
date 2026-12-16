@@ -73,6 +73,16 @@ export function useActiveHeading(
       return line.trim().endsWith('%') ? (height * value) / 100 : value
     }
 
+    // The URL's hash as an id: decoded, or as it is where it can't be (a lone "%", "#50%-off"), which would otherwise throw on every update.
+    const decodedHash = () => {
+      const raw = window.location.hash.slice(1)
+      try {
+        return decodeURIComponent(raw)
+      } catch {
+        return raw
+      }
+    }
+
     // The last heading whose top has passed the line; positions are read fresh.
     const update = () => {
       const top = rootElement ? rootElement.getBoundingClientRect().top : 0
@@ -91,7 +101,7 @@ export function useActiveHeading(
       // while its heading sits in the band above the line, or anywhere in
       // view at the end of the page, even when a short section lets the
       // next heading pass the line too.
-      const hash = decodeURIComponent(window.location.hash.slice(1))
+      const hash = decodedHash()
       const target = hash ? headings.find((heading) => heading.id === hash) : undefined
       if (target != null) {
         const at = target.getBoundingClientRect().top

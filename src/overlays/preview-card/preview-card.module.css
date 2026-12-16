@@ -32,7 +32,8 @@
 
 @layer base {
   .positioner {
-    z-index: var(--layer-3);
+    /* With the modals: the popup opened last is on top, so one opened in a dialog shows over it [D245]. */
+    z-index: var(--layer-4);
   }
 
   .base {
@@ -120,14 +121,15 @@
     rotate: -90deg;
   }
 
+  /* A logical side points toward the trigger in either direction: its turn takes the direction's sign. */
   .arrow[data-side='inline-start'] {
     inset-inline-end: calc(-1 * (var(--preview-card-tail-inline) + var(--preview-card-tail-block)) / 2);
-    rotate: 90deg;
+    rotate: calc(90deg * var(--fgd-inline-sign));
   }
 
   .arrow[data-side='inline-end'] {
     inset-inline-start: calc(-1 * (var(--preview-card-tail-inline) + var(--preview-card-tail-block)) / 2);
-    rotate: -90deg;
+    rotate: calc(-90deg * var(--fgd-inline-sign));
   }
 }
 

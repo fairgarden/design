@@ -100,7 +100,7 @@ test('cards brings each slide to rest on the snap line with Next and Previous', 
 })
 
 test('cards moves by keyboard: Enter and Space on the buttons, arrows, Home and End on the track', async ({ page }) => {
-  const { pageErrors, track, settlesOn, count, previous, next } = await openDemo(page)
+  const { pageErrors, carousel, track, settlesOn, count, previous, next } = await openDemo(page)
 
   await next.focus()
   await page.keyboard.press('Enter')
@@ -135,6 +135,18 @@ test('cards moves by keyboard: Enter and Space on the buttons, arrows, Home and 
   await settlesOn(1)
   await expect(previous).toBeHidden()
   await expect(next).toBeVisible()
+
+  // Next pressed to the end hides itself: the focus moves to Previous, never to the page's top.
+  // (The last slides can't reach the snap line, so each press waits for the count to move; it jumps to 6 at the end.)
+  await next.focus()
+  for (let press = 0; press < 6 && (await next.isVisible()); press += 1) {
+    const before = await carousel.getByText(/^\d\s*of\s*6$/).textContent()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => carousel.getByText(/^\d\s*of\s*6$/).textContent()).not.toBe(before)
+  }
+  await expect(count(6)).toBeVisible()
+  await expect(next).toBeHidden()
+  await expect(previous).toBeFocused()
 
   expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
 })

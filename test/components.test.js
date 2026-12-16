@@ -10,6 +10,13 @@ import { Meter } from '../src/feedback/meter/index.ts'
 import { Skeleton, SkeletonGroup, SkeletonText } from '../src/feedback/skeleton/index.ts'
 import { Slider } from '../src/forms/slider/index.ts'
 import { ClientProvider, useLocale } from '../src/utils/ClientProvider.tsx'
+import { EditableTable } from '../src/data/editable-table/index.ts'
+import { Avatar, AvatarFallback, AvatarGroup } from '../src/feedback/avatar/index.ts'
+import { Progress } from '../src/feedback/progress/index.ts'
+import { Checkbox } from '../src/forms/checkbox/index.ts'
+import { Input } from '../src/forms/input/index.ts'
+import { Switch } from '../src/forms/switch/index.ts'
+import { highlightMatch } from '../src/utils/highlightMatch.tsx'
 
 /** An element as a server component can hand it to the server's render: a lazy wrapper, its props out of reach. */
 const lazily = (element) => ({
@@ -91,4 +98,79 @@ test('what is in a SkeletonGroup is out of reach, and its words wait to be said'
   assert.match(html, /^<div class="[^"]*"><div [^>]*aria-busy="true"[^>]*inert=""[^>]*><a .*<\/a><\/div><span role="status"/)
   assert.match(html, /<span role="status"[^>]*><\/span>/)
   assert.doesNotMatch(html, /Loading your trips/)
+})
+
+const inLocale = (locale, node) => render(h(ClientProvider, { locale }, node))
+const marked = (parts) => render(h('span', null, parts)).match(/<mark[^>]*>([^<]*)<\/mark>/g)?.map((mark) => mark.replace(/<[^>]+>/g, ''))
+
+test('a match is marked on the label’s own letters, its case folded in the page’s language', () => {
+  // "İ" folds to two code units: the match after it stays on "stan".
+  assert.deepEqual(marked(highlightMatch('İstanbul', 'stan', 'm', 'en')), ['stan'])
+  // Turkish folds I to ı, so "ı" finds the capital.
+  assert.deepEqual(marked(highlightMatch('IRMAK', 'ırm', 'm', 'tr')), ['IRM'])
+  assert.deepEqual(marked(highlightMatch('Seed swap, seed order', 'seed', 'm', 'en')), ['Seed', 'seed'])
+})
+
+test('a steps progress counts from min, in the locale’s digits', () => {
+  const html = inLocale('en-US', h(Progress, { kind: 'steps', min: 1, max: 4, value: 2, label: 'Steps' }))
+  assert.match(html, /aria-valuetext="1\/3"/)
+  assert.match(inLocale('ar-EG', h(Progress, { kind: 'steps', max: 4, value: 2, label: 'Steps' })), /٢\/٤/)
+})
+
+test('an avatar group’s overflow is signed in the locale’s digits', () => {
+  const people = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((name) => h(Avatar, { key: name }, h(AvatarFallback, null, name)))
+  assert.match(inLocale('ar-EG', h(AvatarGroup, null, ...people)), /\+٢/)
+})
+
+test('help text describes its checkbox or switch, stays readable, and is not part of its name', () => {
+  for (const html of [
+    inLocale('en', h(Checkbox, { description: 'One a month' }, 'Email me receipts')),
+    inLocale('en', h(Switch, { description: 'One a month', stateLabels: { on: 'On', off: 'Off' } }, 'Email me receipts')),
+  ]) {
+    const labelId = html.match(/<span id="([^"]+)"[^>]*>Email me receipts/)?.[1]
+    const descriptionId = html.match(/<span id="([^"]+)"[^>]*>One a month/)?.[1]
+    assert.ok(labelId && descriptionId, html)
+    assert.match(html, new RegExp(`aria-labelledby="${labelId}"`))
+    assert.match(html, new RegExp(`aria-describedby="${descriptionId}"`))
+    // Readable in the page, not only as a description.
+    assert.doesNotMatch(html, /aria-hidden="true"[^>]*>One a month/)
+  }
+  // Without help text the label names the control as before.
+  assert.doesNotMatch(inLocale('en', h(Checkbox, null, 'Email me receipts')), /aria-labelledby/)
+})
+
+test('a textarea’s count is its description, in the locale’s digits', () => {
+  const html = inLocale('ar-EG', h(Input, { multiline: true, limit: 200, defaultValue: 'abc', 'aria-label': 'Note' }))
+  const id = html.match(/<span id="([^"]+)"[^>]*>.*?٣\/٢٠٠/s)?.[1]
+  assert.ok(id, html)
+  assert.match(html, new RegExp(`aria-describedby="${id}"`))
+})
+
+test('an editable table shows numbers as their editor writes them: the locale’s marks, ungrouped, every decimal', () => {
+  const html = inLocale(
+    'de-DE',
+    h(EditableTable, {
+      caption: 'Members',
+      rows: [{ id: '1', name: 'Maya', dues: 12.5, joined: 2026, rate: 0.12345 }],
+      getRowKey: (row) => row.id,
+      rowHeader: 'name',
+      columns: [
+        { key: 'name', header: 'Name' },
+        { key: 'dues', header: 'Dues', editor: 'number', numeric: true },
+        // No editor: a year isn't grouped, a rate isn't rounded.
+        { key: 'joined', header: 'Joined', numeric: true },
+        { key: 'rate', header: 'Rate', editor: 'number', numeric: true },
+      ],
+      onRowChange: () => {},
+      emptyText: 'None',
+      editCellLabel: (column, row) => `Edit ${column}, ${row}`,
+      editLabel: (row) => `Edit ${row}`,
+      saveLabel: 'Save',
+      cancelLabel: 'Cancel',
+      closeLabel: 'Close',
+    })
+  )
+  assert.match(html, />12,5</)
+  assert.match(html, />2026</)
+  assert.match(html, />0,12345</)
 })

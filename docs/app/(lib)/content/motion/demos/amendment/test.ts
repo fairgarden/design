@@ -39,6 +39,8 @@ test('an amendment shows its status, tally and text, and the ballot records a vo
   await next.getByRole('radio', { name: 'Yes' }).click()
   await next.getByRole('button', { name: 'Cast Vote' }).click()
   await expect(next.getByRole('status').filter({ hasText: 'You voted: Yes' })).toBeVisible()
+  // The Cast Vote button goes with the vote: the focus moves to the status that says it.
+  await expect(next.getByRole('status')).toBeFocused()
   await expect(preview.getByRole('button', { name: 'Cast Vote' })).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

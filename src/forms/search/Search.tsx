@@ -14,6 +14,7 @@ import {
 } from '../../foundations/outline-morph/useOutlineMorphRoot'
 import { input, inputParts } from '../input'
 import { Link } from '../../actions/link'
+import { useLocale } from '../../utils/ClientProvider'
 import { highlightMatch } from '../../utils/highlightMatch'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
@@ -262,6 +263,7 @@ export function Search(props: SearchProps) {
 }
 
 function SearchField(props: SearchFieldProps) {
+  const { locale } = useLocale()
   const {
     kind,
     label,
@@ -330,7 +332,7 @@ function SearchField(props: SearchFieldProps) {
     >
       {suggestion.icon ? <Icon name={suggestion.icon} className={styles.itemIcon} /> : null}
       <span className={styles.itemText}>
-        <span>{highlightMatch(suggestion.label ?? suggestion.value, query, styles.match)}</span>
+        <span>{highlightMatch(suggestion.label ?? suggestion.value, query, styles.match, locale)}</span>
         {suggestion.secondaryName ? (
           <span className={styles.secondaryName}>{suggestion.secondaryName}</span>
         ) : null}

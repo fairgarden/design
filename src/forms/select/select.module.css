@@ -2,7 +2,7 @@
  * Select (§10.5). CVA function `select`. Parts: `base` (the trigger),
  * `value`, `icon` (the chevron), `swatch` (with `swatchRing`), `popup`,
  * `list`, `item`, `itemText`, `itemIndicator`, `group`, `groupLabel`,
- * `separator`; `positioner` places the popup on --layer-3, and `edge` /
+ * `separator`; `positioner` places the popup on --layer-4 (with the modals), and `edge` /
  * `edgeLine` draw the disabled `line-dotted-fine` edge as true dots
  * [D36, D68]. Colors are role variables only; local custom properties carry
  * dimensions only. The popup is a portaled `white` page scope framed by
@@ -108,9 +108,10 @@
     rx: calc(var(--select-radius) - var(--fgd-dot-fine) / 2);
   }
 
-  /* The popup sits --size-px-2 below its trigger on --layer-3. */
+  /* The popup sits --size-px-2 below its trigger. */
   .positioner {
-    z-index: var(--layer-3);
+    /* With the modals: the popup opened last is on top, so one opened in a dialog shows over it [D245]. */
+    z-index: var(--layer-4);
     outline: 0;
   }
 

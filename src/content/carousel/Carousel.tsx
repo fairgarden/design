@@ -6,6 +6,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Button } from '../../actions/button'
 import { Figure, FigureCaption, FigureMedia } from '../../data/figure'
 import { ScrollArea } from '../../data/scroll-area'
+import { useLocale } from '../../utils/ClientProvider'
+import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
+import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScope, useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
@@ -216,6 +219,10 @@ export function Carousel(props: CarouselProps) {
 
   const scope = useScope()
   const scopeAttributes = useScopeAttributes()
+  const { locale } = useLocale()
+  const prevRef = React.useRef<HTMLButtonElement | null>(null)
+  const nextRef = React.useRef<HTMLButtonElement | null>(null)
+
   const slides = React.Children.toArray(children).filter(React.isValidElement)
   const total = slides.length
   const summarized = kind === 'photos' && total > 6
@@ -229,6 +236,12 @@ export function Carousel(props: CarouselProps) {
     isStatic: false,
     current: 1,
   })
+  // A pager button hides at its end of the track: if it has the focus then, the focus moves to the other one, not to the
+  // page's top. Before the browser restyles: once the hidden button has dropped the focus, it's too late to tell.
+  useIsoLayoutEffect(() => {
+    if (state.atEnd && document.activeElement === nextRef.current) prevRef.current?.focus()
+    if (state.atStart && document.activeElement === prevRef.current) nextRef.current?.focus()
+  }, [state.atStart, state.atEnd])
   const [bleed, setBleed] = React.useState(0)
   // The slide snap last settled on, from `scrollsnapchange` where the browser
   // reports it; null means measure the snapport instead.
@@ -404,7 +417,7 @@ export function Carousel(props: CarouselProps) {
         <p className={styles.count} aria-live="polite">
           {countText == null ? (
             // The thin spaces would turn the figures round in right-to-left text.
-            <bdi dir="ltr">{`${state.current}${THIN}/${THIN}${total}`}</bdi>
+            <bdi dir="ltr">{`${formatInteger(state.current, locale)}${THIN}/${THIN}${formatInteger(total, locale)}`}</bdi>
           ) : (
             say(countText, state.current, total)
           )}
@@ -414,6 +427,7 @@ export function Carousel(props: CarouselProps) {
             variant="outline"
             iconOnly
             icon="chevron_left"
+            ref={prevRef}
             className={styles.prev}
             onClick={() => step(-1)}
           >
@@ -423,6 +437,7 @@ export function Carousel(props: CarouselProps) {
             variant="outline"
             iconOnly
             icon="chevron_right"
+            ref={nextRef}
             className={styles.next}
             onClick={() => step(1)}
           >
@@ -432,7 +447,11 @@ export function Carousel(props: CarouselProps) {
       </div>
       {summarized ? (
         <p className={styles.printSummary}>
-          {printMoreText == null ? <bdi dir="ltr">{`+${total - 1}`}</bdi> : say(printMoreText, total - 1)}
+          {printMoreText == null ? (
+            <bdi dir="ltr">{new Intl.NumberFormat(locale, { signDisplay: 'always', useGrouping: false }).format(total - 1)}</bdi>
+          ) : (
+            say(printMoreText, total - 1)
+          )}
           {printUrl ? (
             <>
               {' '}

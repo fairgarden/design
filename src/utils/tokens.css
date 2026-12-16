@@ -334,21 +334,25 @@
 
   /*
    * The writing direction, for what CSS has no logical form of [A8]: a
-   * drawing to flip (`scale: var(--fgd-mirror)`), and a physical keyword
-   * (`object-position`). Set by the nearest `dir`, so a left-to-right part
-   * of a right-to-left page reads its own. Never `:dir()`: build tools write
-   * it out as a list of languages for browsers without it, which then
-   * mirrors by the page's `lang` instead of its direction.
+   * drawing to flip (`scale: var(--fgd-mirror)`), a turn toward the inline
+   * end (`rotate: calc(90deg * var(--fgd-inline-sign))`, as a popup's tail
+   * points), and a physical keyword (`object-position`). Set by the nearest
+   * `dir`, so a left-to-right part of a right-to-left page reads its own.
+   * Never `:dir()`: build tools write it out as a list of languages for
+   * browsers without it, which then mirrors by the page's `lang` instead of
+   * its direction.
    */
   :root,
   [dir='ltr'] {
     --fgd-mirror: none;
+    --fgd-inline-sign: 1;
     --fgd-inline-start: left;
     --fgd-inline-end: right;
   }
 
   [dir='rtl'] {
     --fgd-mirror: -1 1;
+    --fgd-inline-sign: -1;
     --fgd-inline-start: right;
     --fgd-inline-end: left;
   }

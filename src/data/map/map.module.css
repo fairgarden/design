@@ -432,9 +432,17 @@
     cursor: grabbing;
   }
 
-  /* Marker hover: the edge up one stroke tier. */
-  .marker:hover::before {
-    border-width: var(--border-size-2);
+  /* Marker hover: a fill and never the edge's weight [D181]: --primary3 under the number; the selected marker keeps its inverse pair. */
+  .marker:not([aria-pressed='true']):hover::before {
+    background-color: var(--primary3);
+  }
+
+  /* Forced colors flatten the fill, so the hover adds a --border-size-2 outline round the marker's shape [D181]. */
+  @media (--forcedColors) {
+    .marker:hover:not(:focus-visible)::before {
+      outline: var(--border-size-2) solid CanvasText;
+      outline-offset: var(--border-size-1);
+    }
   }
 
   /* Selected: the inverse pair; its index entry is open, the second cue. */

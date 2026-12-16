@@ -9,6 +9,7 @@ import { Icon } from '../../foundations/icon'
 import { link } from '../../actions/link'
 import { ScrollArea } from '../../data/scroll-area'
 import { Separator } from '../../foundations/separator'
+import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { assignRef } from '../../utils/assignRef'
 import { cx, resolveClassName } from '../../utils/className'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
@@ -141,8 +142,6 @@ const ItemContext = React.createContext<{ value: unknown } | null>(null)
 /** Where a link sits: in the bar, or in a panel (and which list). */
 const PlacementContext = React.createContext<'bar' | 'panel'>('bar')
 
-const useIsoLayoutEffect = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect
-
 function record(registry: React.RefObject<Map<unknown, ItemRecord>>, value: unknown): ItemRecord {
   const map = registry.current
   let entry = map.get(value)
@@ -269,9 +268,11 @@ export function NavigationMenu(props: NavigationMenuProps) {
         return
       }
     }
-    if (next != null && isKeyboardOpen(details)) focusOnOpen.current = true
     onValueChange?.(next, details)
     if (details.isCanceled) return
+    // Only an open from the keyboard moves focus into the panel; every other change clears the mark, so one a
+    // controlled parent never applied can't move focus on a later pointer open.
+    focusOnOpen.current = next != null && isKeyboardOpen(details)
     if (!controlled) setInnerValue(next)
   }
 

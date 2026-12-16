@@ -4,7 +4,7 @@
  * rule-bounded field, with `rulesEdge` / `rulesEdgeLine` for its dotted
  * disabled rules), `popup`, `list`, `group`, `groupLabel`, `item`,
  * `itemIcon`, `itemText`, `match`, `secondaryName`, `seeAll`, `status`,
- * `bar` (docked); `positioner` places the popup on --layer-3. The boxed
+ * `bar` (docked); `positioner` places the popup on --layer-4 (with the modals). The boxed
  * field is the Input's box (§10.1), the submit a `solid` Button butted to
  * it, and the clear and header trigger icon-only Buttons: their parts are
  * left to their own modules (§1.11.1). Colors are role variables only.
@@ -89,7 +89,8 @@
   }
 
   .positioner {
-    z-index: var(--layer-3);
+    /* With the modals: the popup opened last is on top, so one opened in a dialog shows over it [D245]. */
+    z-index: var(--layer-4);
     outline: 0;
   }
 
