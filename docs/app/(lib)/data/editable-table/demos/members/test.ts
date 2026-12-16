@@ -56,7 +56,6 @@ test('members edits a cell in place, cancels, refuses a wrong value and filters'
   await volunteer.click()
   await expect(volunteer).toHaveAttribute('aria-checked', 'true')
 
-  // The filter matches any column's words.
   // A wheel over the table scrolls the page: the table's scroll area only holds the sideways scroll.
   await page.setViewportSize({ width: 1280, height: 500 })
   const scrolled = await page.evaluate(() => window.scrollY)
@@ -64,6 +63,7 @@ test('members edits a cell in place, cancels, refuses a wrong value and filters'
   await page.mouse.wheel(0, 300)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrolled)
 
+  // The filter matches any column's words.
   const filter = preview.getByRole('searchbox', { name: 'Find a member' })
   await filter.fill('kofi')
   await expect(preview.locator('tbody tr')).toHaveCount(1)

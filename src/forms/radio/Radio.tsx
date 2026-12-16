@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
-import { useLabelParts } from '../../utils/describedBy'
+import { useLabelParts } from '../../utils/labelParts'
 import { overlayScope, useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
 

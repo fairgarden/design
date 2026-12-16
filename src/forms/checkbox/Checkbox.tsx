@@ -8,7 +8,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
-import { useLabelParts } from '../../utils/describedBy'
+import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
 
 import styles from './checkbox.module.css'

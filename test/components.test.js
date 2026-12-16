@@ -146,17 +146,20 @@ test('a textarea’s count is its description, in the locale’s digits', () => 
   assert.match(html, new RegExp(`aria-describedby="${id}"`))
 })
 
-test('an editable table shows numbers in the locale’s marks', () => {
+test('an editable table shows numbers as their editor writes them: the locale’s marks, ungrouped, every decimal', () => {
   const html = inLocale(
     'de-DE',
     h(EditableTable, {
       caption: 'Members',
-      rows: [{ id: '1', name: 'Maya', dues: 12.5 }],
+      rows: [{ id: '1', name: 'Maya', dues: 12.5, joined: 2026, rate: 0.12345 }],
       getRowKey: (row) => row.id,
       rowHeader: 'name',
       columns: [
         { key: 'name', header: 'Name' },
         { key: 'dues', header: 'Dues', editor: 'number', numeric: true },
+        // No editor: a year isn't grouped, a rate isn't rounded.
+        { key: 'joined', header: 'Joined', numeric: true },
+        { key: 'rate', header: 'Rate', editor: 'number', numeric: true },
       ],
       onRowChange: () => {},
       emptyText: 'None',
@@ -168,4 +171,6 @@ test('an editable table shows numbers in the locale’s marks', () => {
     })
   )
   assert.match(html, />12,5</)
+  assert.match(html, />2026</)
+  assert.match(html, />0,12345</)
 })
