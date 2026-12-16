@@ -13,6 +13,7 @@ import { cx } from '../../utils/className'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import type { Status } from '../../utils/StatusGlyph'
 import { say, type Words } from '../../utils/words'
 import styles from './motion.module.css'
@@ -222,17 +223,21 @@ export function Ballot(props: BallotProps) {
   const [busy, setBusy] = React.useState(false)
   const cast = vote != null ? choices.find((option) => option.value === vote) : undefined
   // Once the vote is recorded the submit Button goes: focus that was in the ballot moves to the status saying the vote.
+  // Only focus the Button's going dropped: a vote that arrives later another way never pulls focus from elsewhere.
+  const formRef = React.useRef<HTMLFormElement | null>(null)
   const votedRef = React.useRef<HTMLParagraphElement | null>(null)
   const refocus = React.useRef(false)
-  React.useEffect(() => {
+  useIsoLayoutEffect(() => {
     if (cast == null || !refocus.current) return
     refocus.current = false
-    votedRef.current?.focus()
+    const active = document.activeElement
+    if (active == null || active === document.body || formRef.current?.contains(active)) votedRef.current?.focus()
   }, [cast])
 
   return (
     <form
       {...scope}
+      ref={formRef}
       className={ballot({ primary, secondary, className })}
       onSubmit={async (event) => {
         event.preventDefault()
@@ -241,6 +246,9 @@ export function Ballot(props: BallotProps) {
         setBusy(true)
         try {
           await onVote(choice)
+        } catch (error) {
+          refocus.current = false
+          throw error
         } finally {
           setBusy(false)
         }

@@ -8,7 +8,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
-import { useDescribedBy } from '../../utils/describedBy'
+import { useLabelParts } from '../../utils/describedBy'
 import { useScopeAttributes } from '../../utils/scope'
 
 import styles from './checkbox.module.css'
@@ -149,14 +149,14 @@ export function Checkbox(props: CheckboxProps) {
   const scope = useScopeAttributes()
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
-  const description_ = useDescribedBy(description != null, rest['aria-describedby'])
+  const words = useLabelParts(rest, { label: children != null, value: resolvedKind !== 'standard' && valueLabel != null, description: description != null })
 
   return (
     <label
       {...scope}
       className={checkbox({ kind: resolvedKind, primary, secondary, className })}
     >
-      <BaseCheckbox.Root {...rest} aria-describedby={description_.describedBy} className={styles.box}>
+      <BaseCheckbox.Root {...rest} aria-labelledby={words.labelledBy} aria-describedby={words.describedBy} className={styles.box}>
         <BaseCheckbox.Indicator className={styles.indicator}>
           <svg
             className={styles.mark}
@@ -174,7 +174,7 @@ export function Checkbox(props: CheckboxProps) {
         <span className={styles.thumb}>{thumb}</span>
       ) : null}
       {children == null ? null : (
-        <span className={resolvedKind === 'card' ? styles.title : styles.label}>
+        <span id={words.labelId} className={resolvedKind === 'card' ? styles.title : styles.label}>
           {children}
         </span>
       )}
@@ -184,10 +184,10 @@ export function Checkbox(props: CheckboxProps) {
         </svg>
       ) : null}
       {resolvedKind !== 'standard' && valueLabel != null ? (
-        <span className={styles.value}>{valueLabel}</span>
+        <span id={words.valueId} className={styles.value}>{valueLabel}</span>
       ) : null}
       {description == null ? null : (
-        <span id={description_.id} aria-hidden="true" className={styles.description}>
+        <span id={words.descriptionId} className={styles.description}>
           {description}
         </span>
       )}

@@ -21,6 +21,8 @@
 - A `Popover`'s or `PreviewCard`'s tail points at its trigger on the `inline-start` and `inline-end` sides of a right-to-left page, through the new `--fgd-inline-sign` ([#25](https://github.com/fairgarden/design/pull/25))
 - A `%` in the URL's hash no longer stops `TableOfContents` following the page, a keyboard open that an app cancels no longer moves the focus into the next `NavigationMenu` panel opened by pointer, and `CommentComposer` keeps the words typed while a comment posts ([#25](https://github.com/fairgarden/design/pull/25))
 - A `Map` marker's hover fills its face rather than thickening its edge, with an outline in forced colors, and an ordinal `Meter`'s active stop is always bold ([#25](https://github.com/fairgarden/design/pull/25))
+- A `Select`, `Combobox`, `Autocomplete`, `Menu`, `Popover`, `Tooltip` or `PreviewCard` opened in a `Dialog` shows over it, where it opened underneath: anchored popups stack with the modals, the last opened on top ([#25](https://github.com/fairgarden/design/pull/25))
+- A wheel or swipe across a `Table`, or any sideways `ScrollArea`, scrolls the page again ([#25](https://github.com/fairgarden/design/pull/25))
 
 ## 0.1.0-alpha.6
 

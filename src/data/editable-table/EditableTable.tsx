@@ -131,9 +131,14 @@ function optionLabel(editor: EditableTableEditor | undefined, value: Value): str
   return editor.options.find((option) => option.value === value)?.label ?? null
 }
 
-/** A value as a cell shows it: a select's option label, a number in the locale's digits and marks, or the value as text. */
+/**
+ * A value as a cell shows it: a select's option label, a number as its
+ * editor writes it (the locale's digits and decimal mark, ungrouped, every
+ * decimal kept: a year stays 2026, a rate 0.12345), or the value as text.
+ * A column's `format` is where grouping or rounding belongs.
+ */
 function shownText(editor: EditableTableEditor | undefined, value: Value, locale: string): string {
-  return optionLabel(editor, value) ?? (typeof value === 'number' ? new Intl.NumberFormat(locale).format(value) : text(value))
+  return optionLabel(editor, value) ?? (typeof value === 'number' ? formatNumber(value, locale) : text(value))
 }
 
 /** What a cell shows: the column's format, else its value as `shownText` writes it. */

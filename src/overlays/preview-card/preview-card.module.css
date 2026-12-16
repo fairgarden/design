@@ -32,7 +32,8 @@
 
 @layer base {
   .positioner {
-    z-index: var(--layer-3);
+    /* With the modals: the popup opened last is on top, so one opened in a dialog shows over it [D245]. */
+    z-index: var(--layer-4);
   }
 
   .base {

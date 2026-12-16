@@ -155,7 +155,8 @@ export function Progress(props: ProgressProps) {
   )
 
   // Steps done of the steps there are, counted from `min`, in the locale's digits.
-  const whole = new Intl.NumberFormat(localeProp ?? locale, { useGrouping: false, maximumFractionDigits: 0 })
+  const numberLocale = localeProp ?? locale
+  const whole = React.useMemo(() => new Intl.NumberFormat(numberLocale, { useGrouping: false, maximumFractionDigits: 0 }), [numberLocale])
   const stepsText = (current: number | null) => `${whole.format(Math.max(0, (current ?? min) - min))}/${whole.format(max - min)}`
   // An indeterminate value says nothing here: ARIA reads it from the missing
   // `aria-valuenow`, and Base UI would say it in English.

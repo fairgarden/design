@@ -57,6 +57,13 @@ test('members edits a cell in place, cancels, refuses a wrong value and filters'
   await expect(volunteer).toHaveAttribute('aria-checked', 'true')
 
   // The filter matches any column's words.
+  // A wheel over the table scrolls the page: the table's scroll area only holds the sideways scroll.
+  await page.setViewportSize({ width: 1280, height: 500 })
+  const scrolled = await page.evaluate(() => window.scrollY)
+  await preview.locator('table').hover()
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrolled)
+
   const filter = preview.getByRole('searchbox', { name: 'Find a member' })
   await filter.fill('kofi')
   await expect(preview.locator('tbody tr')).toHaveCount(1)
@@ -77,6 +84,13 @@ test.describe('below 768 px of the table', () => {
     const sheet = page.getByRole('dialog', { name: 'Edit Sam Lee' })
     await expect(sheet).toBeVisible()
     await sheet.getByRole('textbox', { name: 'Dues' }).fill('40')
+    // A select in the sheet opens over it, and takes a choice.
+    const plot = sheet.getByRole('combobox', { name: 'Plot' })
+    await plot.click()
+    const option = page.getByRole('option').last()
+    const choice = (await option.textContent())!.trim()
+    await option.click()
+    await expect(plot).toContainText(choice)
     await sheet.getByRole('button', { name: 'Save' }).click()
     await expect(sheet).toBeHidden()
     await expect(preview.getByText('$40.00').filter({ visible: true })).toBeVisible()

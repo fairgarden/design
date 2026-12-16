@@ -7,6 +7,7 @@ import { Button } from '../../actions/button'
 import { Figure, FigureCaption, FigureMedia } from '../../data/figure'
 import { ScrollArea } from '../../data/scroll-area'
 import { useLocale } from '../../utils/ClientProvider'
+import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScope, useScopeAttributes } from '../../utils/scope'
@@ -235,8 +236,9 @@ export function Carousel(props: CarouselProps) {
     isStatic: false,
     current: 1,
   })
-  // A pager button hides at its end of the track: if it has the focus then, the focus moves to the other one, not to the page's top.
-  React.useEffect(() => {
+  // A pager button hides at its end of the track: if it has the focus then, the focus moves to the other one, not to the
+  // page's top. Before the browser restyles: once the hidden button has dropped the focus, it's too late to tell.
+  useIsoLayoutEffect(() => {
     if (state.atEnd && document.activeElement === nextRef.current) prevRef.current?.focus()
     if (state.atStart && document.activeElement === prevRef.current) nextRef.current?.focus()
   }, [state.atStart, state.atEnd])

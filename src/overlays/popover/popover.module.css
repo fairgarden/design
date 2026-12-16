@@ -44,7 +44,8 @@
     --popover-tail-inline: var(--size-px-2-5);
     --popover-tail-block: calc(var(--size-px-2-5) / 2 + var(--border-size-2));
 
-    z-index: var(--layer-3);
+    /* With the modals: the popup opened last is on top, so one opened in a dialog shows over it [D245]. */
+    z-index: var(--layer-4);
   }
 
   /*

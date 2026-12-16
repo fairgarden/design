@@ -10,8 +10,9 @@
  *   --scroll-area-edge-start  `none` hides the start edge (a pinned table column draws it)
  *   --scroll-area-max-block   the root's cap, written by the `maxBlockSize` prop
  *   --scroll-area-overscroll-x, --scroll-area-overscroll-y
- *                             the viewport's scroll chaining per axis (default
- *                             `contain`); a carousel sets `y` to `auto`
+ *                             the viewport's scroll chaining per axis: `contain`
+ *                             on the axis it scrolls, `auto` on the other, so a
+ *                             wheel or swipe across a table still scrolls the page
  *   --scroll-area-scroll-padding-inline
  *                             the viewport's inline scroll padding (wide, rail),
  *                             which insets the snapport; default --size-px-3,
@@ -80,8 +81,10 @@
     max-block-size: var(--scroll-area-max-block, 50dvh);
   }
 
+  /* The axis that never scrolls passes the wheel on, to the page: contained, it would stop a page scrolled across it. */
   .panel .viewport {
     overflow: hidden auto;
+    overscroll-behavior-x: var(--scroll-area-overscroll-x, auto);
     scrollbar-gutter: stable;
   }
 
@@ -111,6 +114,7 @@
   .wide .viewport,
   .rail .viewport {
     overflow: auto hidden;
+    overscroll-behavior-y: var(--scroll-area-overscroll-y, auto);
     scroll-padding-inline: var(--scroll-area-scroll-padding-inline, var(--size-px-3));
   }
 

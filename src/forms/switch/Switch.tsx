@@ -8,7 +8,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
-import { useDescribedBy } from '../../utils/describedBy'
+import { useLabelParts } from '../../utils/describedBy'
 import { useScopeAttributes } from '../../utils/scope'
 
 import styles from './switch.module.css'
@@ -124,7 +124,7 @@ export function Switch(props: SwitchProps) {
 
   const scope = useScopeAttributes()
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
-  const description_ = useDescribedBy(description != null, rest['aria-describedby'])
+  const words = useLabelParts(rest, { label: children != null, description: description != null })
 
   // The state word needs the value, so the switch is always controlled
   // underneath; an uncontrolled caller keeps `defaultChecked` semantics.
@@ -145,13 +145,18 @@ export function Switch(props: SwitchProps) {
 
   return (
     <label {...scope} className={switchRoot({ kind, primary, secondary, className })}>
-      {children == null ? null : <span className={styles.label}>{children}</span>}
+      {children == null ? null : (
+        <span id={words.labelId} className={styles.label}>
+          {children}
+        </span>
+      )}
       <span className={styles.state} aria-hidden="true">
         {word}
       </span>
       <BaseSwitch.Root
         {...rest}
-        aria-describedby={description_.describedBy}
+        aria-labelledby={words.labelledBy}
+        aria-describedby={words.describedBy}
         checked={checked}
         onCheckedChange={handleCheckedChange}
         readOnly={readOnly || busy}
@@ -163,7 +168,7 @@ export function Switch(props: SwitchProps) {
         </svg>
       </BaseSwitch.Root>
       {description == null ? null : (
-        <span id={description_.id} aria-hidden="true" className={styles.description}>
+        <span id={words.descriptionId} className={styles.description}>
           {description}
         </span>
       )}
