@@ -221,6 +221,14 @@ export function Ballot(props: BallotProps) {
   const [choice, setChoice] = React.useState<string | null>(null)
   const [busy, setBusy] = React.useState(false)
   const cast = vote != null ? choices.find((option) => option.value === vote) : undefined
+  // Once the vote is recorded the submit Button goes: focus that was in the ballot moves to the status saying the vote.
+  const votedRef = React.useRef<HTMLParagraphElement | null>(null)
+  const refocus = React.useRef(false)
+  React.useEffect(() => {
+    if (cast == null || !refocus.current) return
+    refocus.current = false
+    votedRef.current?.focus()
+  }, [cast])
 
   return (
     <form
@@ -229,6 +237,7 @@ export function Ballot(props: BallotProps) {
       onSubmit={async (event) => {
         event.preventDefault()
         if (choice == null || busy) return
+        refocus.current = event.currentTarget.contains(document.activeElement)
         setBusy(true)
         try {
           await onVote(choice)
@@ -248,7 +257,7 @@ export function Ballot(props: BallotProps) {
           ))}
         </RadioGroup>
       </Fieldset>
-      <p className={styles.voted} role="status">
+      <p ref={votedRef} tabIndex={-1} className={styles.voted} role="status">
         {cast != null ? say(votedLabel, cast.label) : null}
       </p>
       {cast == null ? (

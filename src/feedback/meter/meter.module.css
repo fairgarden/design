@@ -170,14 +170,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* The active label is bold and one step larger, so it never depends on the arrow alone. */
-  .stopLabelActive {
-    --type-weight: var(--font-weight-7);
-
-    font-weight: var(--type-weight);
-    font-size: var(--fgd-font-size-caption);
-  }
-
   /* Ring: a --border-size-2 --primary12 arc over a --role-hairline track, always with its value. */
   .ring {
     grid-area: track;
@@ -264,6 +256,14 @@
 }
 
 @layer variants {
+  /* The active label is bold and one step larger, so it never depends on the arrow alone; over its composed type-label (§1.11.3). */
+  .stopLabelActive {
+    --type-weight: var(--font-weight-7);
+
+    font-weight: var(--type-weight);
+    font-size: var(--fgd-font-size-caption);
+  }
+
   .steps .track {
     justify-self: start;
     display: flex;

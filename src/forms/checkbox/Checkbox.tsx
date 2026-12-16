@@ -8,6 +8,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { useDescribedBy } from '../../utils/describedBy'
 import { useScopeAttributes } from '../../utils/scope'
 
 import styles from './checkbox.module.css'
@@ -148,13 +149,14 @@ export function Checkbox(props: CheckboxProps) {
   const scope = useScopeAttributes()
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
+  const description_ = useDescribedBy(description != null, rest['aria-describedby'])
 
   return (
     <label
       {...scope}
       className={checkbox({ kind: resolvedKind, primary, secondary, className })}
     >
-      <BaseCheckbox.Root {...rest} className={styles.box}>
+      <BaseCheckbox.Root {...rest} aria-describedby={description_.describedBy} className={styles.box}>
         <BaseCheckbox.Indicator className={styles.indicator}>
           <svg
             className={styles.mark}
@@ -185,7 +187,9 @@ export function Checkbox(props: CheckboxProps) {
         <span className={styles.value}>{valueLabel}</span>
       ) : null}
       {description == null ? null : (
-        <span className={styles.description}>{description}</span>
+        <span id={description_.id} aria-hidden="true" className={styles.description}>
+          {description}
+        </span>
       )}
       {resolvedKind === 'card' ? <DisabledEdge /> : null}
     </label>

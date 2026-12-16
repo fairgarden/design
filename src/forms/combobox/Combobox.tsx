@@ -13,6 +13,7 @@ import {
   useOutlineMorphRoot,
   useTypingMorphPolicy,
 } from '../../foundations/outline-morph/useOutlineMorphRoot'
+import { useLocale } from '../../utils/ClientProvider'
 import { highlightMatch } from '../../utils/highlightMatch'
 import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
@@ -221,6 +222,7 @@ function isCreate(option: ComboboxOption | null | undefined): boolean {
 export function Combobox<Multiple extends boolean | undefined = false>(
   props: ComboboxProps<Multiple>,
 ) {
+  const { locale } = useLocale()
   const {
     items,
     multiple,
@@ -403,7 +405,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
         <BaseCombobox.ItemIndicator className={styles.itemIndicator}>
           <Icon name="check" />
         </BaseCombobox.ItemIndicator>
-        <span className={styles.itemText}>{highlightMatch(option.label, query, styles.match)}</span>
+        <span className={styles.itemText}>{highlightMatch(option.label, query, styles.match, locale)}</span>
       </BaseCombobox.Item>
     )
 

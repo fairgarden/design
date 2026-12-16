@@ -12,6 +12,7 @@ import {
   useOutlineMorphRoot,
   useTypingMorphPolicy,
 } from '../../foundations/outline-morph/useOutlineMorphRoot'
+import { useLocale } from '../../utils/ClientProvider'
 import { highlightMatch } from '../../utils/highlightMatch'
 import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
@@ -160,6 +161,7 @@ type AutocompleteOwnProps = RootProps & {
  * highlighted until the arrow keys move.
  */
 export function Autocomplete(props: AutocompleteProps) {
+  const { locale } = useLocale()
   const {
     items,
     value,
@@ -251,7 +253,7 @@ export function Autocomplete(props: AutocompleteProps) {
       className={styles.item}
     >
       <span className={styles.itemText}>
-        {highlightMatch(option.label ?? option.value, query, styles.match)}
+        {highlightMatch(option.label ?? option.value, query, styles.match, locale)}
       </span>
     </BaseAutocomplete.Item>
   )

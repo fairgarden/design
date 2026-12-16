@@ -121,6 +121,8 @@ test('bars dismisses the notice by pointer and keyboard and shows it again', asy
   await page.keyboard.press('Enter')
   await expect(notice).toHaveCount(0)
   await expect(bars).toHaveCount(3)
+  // Focus goes on to the page's main landmark, not back to the top of the document.
+  await expect(page.locator('main').first()).toBeFocused()
 
   await reset.focus()
   await page.keyboard.press('Enter')

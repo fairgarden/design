@@ -113,9 +113,11 @@ export function CommentComposer(props: CommentComposerProps) {
         event.preventDefault()
         if (text.trim() === '' || busy) return
         setBusy(true)
+        const sent = text
         try {
-          await onSubmit(text)
-          setText('')
+          await onSubmit(sent)
+          // Cleared only if it still holds what was sent: words typed while it posted stay.
+          setText((current) => (current === sent ? '' : current))
         } finally {
           setBusy(false)
         }

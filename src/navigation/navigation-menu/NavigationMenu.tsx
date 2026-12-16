@@ -269,9 +269,11 @@ export function NavigationMenu(props: NavigationMenuProps) {
         return
       }
     }
-    if (next != null && isKeyboardOpen(details)) focusOnOpen.current = true
     onValueChange?.(next, details)
     if (details.isCanceled) return
+    // Only an open from the keyboard moves focus into the panel; every other change clears the mark, so one a
+    // controlled parent never applied can't move focus on a later pointer open.
+    focusOnOpen.current = next != null && isKeyboardOpen(details)
     if (!controlled) setInnerValue(next)
   }
 

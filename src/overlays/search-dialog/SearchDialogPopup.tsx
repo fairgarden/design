@@ -18,6 +18,7 @@ import {
   expandingBoxParts,
 } from '../../foundations/expanding-box'
 import { Icon } from '../../foundations/icon'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
 import { highlightMatch } from '../../utils/highlightMatch'
 import {
@@ -244,6 +245,7 @@ type SearchDialogItemProps = {
 
 /** One row: a link with the type icon, the title, and for pages the section and description. */
 function SearchDialogItem(props: SearchDialogItemProps) {
+  const { locale } = useLocale()
   const { result, href, query, showScores, onClick } = props
   const icon = searchDialogTypeIcons[result.type]
   const page = result.type === 'page'
@@ -258,7 +260,7 @@ function SearchDialogItem(props: SearchDialogItemProps) {
       <span className={styles.itemHead}>
         {icon ? <Icon name={icon} className={styles.itemIcon} /> : null}
         <span className={styles.itemTitle}>
-          {highlightMatch(result.title || result.slug, query, styles.match)}
+          {highlightMatch(result.title || result.slug, query, styles.match, locale)}
         </span>
         {page && result.sectionTitle ? (
           <span className={styles.sectionTitle}>{result.sectionTitle}</span>

@@ -11,7 +11,9 @@ import { Ground } from '../../foundations/ground'
 import { Icon, type IconName } from '../../foundations/icon'
 import { StatusGlyph } from '../../utils/StatusGlyph'
 import { assignRef } from '../../utils/assignRef'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
+import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './input.module.css'
@@ -346,6 +348,10 @@ export function Input(props: InputProps) {
   }
 
   const over = limit !== undefined && length > limit
+  // The count is the textarea's description, so it is read with it (and with any description the caller names).
+  const countId = React.useId()
+  const counted = multiline && limit !== undefined
+  const describedBy = [controlProps['aria-describedby'], counted ? countId : undefined].filter(Boolean).join(' ') || undefined
 
   const content = (
     <>
@@ -354,6 +360,7 @@ export function Input(props: InputProps) {
       {prefix != null ? <span className={styles.affix}>{prefix}</span> : null}
       <BaseInput
         {...controlProps}
+        aria-describedby={describedBy}
         ref={setControlRef}
         type={multiline ? undefined : resolvedType}
         readOnly={readOnly}
@@ -377,7 +384,7 @@ export function Input(props: InputProps) {
         </Button>
       ) : null}
       {multiline && limit !== undefined ? (
-        <CountPart length={length} limit={limit} over={over} />
+        <CountPart id={countId} length={length} limit={limit} over={over} />
       ) : null}
       {multiline ? (
         <span className={styles.ruled} aria-hidden="true">
@@ -423,16 +430,17 @@ export function Input(props: InputProps) {
 }
 
 /** The count, and over its limit the danger ◆ with the danger scale on the part. */
-function CountPart({ length, limit, over }: { length: number; limit: number; over: boolean }) {
+function CountPart({ id, length, limit, over }: { id: string; length: number; limit: number; over: boolean }) {
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const className = over
     ? [styles.count, styles.countOver, secondaryScaleVariants[dangerScale]].join(' ')
     : styles.count
 
   return (
-    <span className={className} {...(over ? scope : null)}>
+    <span id={id} className={className} {...(over ? scope : null)}>
       <StatusGlyph status="danger" className={styles.countGlyph} />
-      {length}/{limit}
+      {formatInteger(length, locale)}/{formatInteger(limit, locale)}
     </span>
   )
 }

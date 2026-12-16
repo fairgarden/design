@@ -181,14 +181,15 @@
     rotate: -90deg;
   }
 
+  /* A logical side points toward the trigger in either direction: its turn takes the direction's sign. */
   .arrow[data-side='inline-start'] {
     inset-inline-end: calc(-1 * (var(--popover-tail-inline) + var(--popover-tail-block)) / 2);
-    rotate: 90deg;
+    rotate: calc(90deg * var(--fgd-inline-sign));
   }
 
   .arrow[data-side='inline-end'] {
     inset-inline-start: calc(-1 * (var(--popover-tail-inline) + var(--popover-tail-block)) / 2);
-    rotate: -90deg;
+    rotate: calc(-90deg * var(--fgd-inline-sign));
   }
 
 
@@ -197,14 +198,20 @@
     rotate: 180deg;
   }
 
-  .tailCap[data-side='left'],
-  .tailCap[data-side='inline-start'] {
+  .tailCap[data-side='left'] {
     rotate: 90deg;
   }
 
-  .tailCap[data-side='right'],
-  .tailCap[data-side='inline-end'] {
+  .tailCap[data-side='right'] {
     rotate: -90deg;
+  }
+
+  .tailCap[data-side='inline-start'] {
+    rotate: calc(90deg * var(--fgd-inline-sign));
+  }
+
+  .tailCap[data-side='inline-end'] {
+    rotate: calc(-90deg * var(--fgd-inline-sign));
   }
 
 }

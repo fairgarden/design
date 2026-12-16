@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { useDescribedBy } from '../../utils/describedBy'
 import { overlayScope, useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
 
@@ -140,6 +141,7 @@ export function Radio<Value>(props: RadioProps<Value>) {
   const scope = useScopeAttributes()
   const groupKind = React.useContext(RadioKindContext)
   const resolvedKind: RadioKind = kind ?? groupKind ?? 'standard'
+  const description_ = useDescribedBy(description != null, rest['aria-describedby'])
   const isSwatch = resolvedKind === 'swatch'
   const isPill = resolvedKind === 'pill'
 
@@ -148,7 +150,7 @@ export function Radio<Value>(props: RadioProps<Value>) {
       {...scope}
       className={radio({ kind: resolvedKind, primary, secondary, className })}
     >
-      <BaseRadio.Root {...rest} className={styles.circle}>
+      <BaseRadio.Root {...rest} aria-describedby={description_.describedBy} className={styles.circle}>
         {isSwatch ? (
           <span
             className={styles.swatch}
@@ -171,7 +173,9 @@ export function Radio<Value>(props: RadioProps<Value>) {
       </BaseRadio.Root>
       {children == null ? null : <span className={styles.label}>{children}</span>}
       {description == null ? null : (
-        <span className={styles.description}>{description}</span>
+        <span id={description_.id} aria-hidden="true" className={styles.description}>
+          {description}
+        </span>
       )}
       {feedback}
       {isPill ? <DisabledEdge /> : null}

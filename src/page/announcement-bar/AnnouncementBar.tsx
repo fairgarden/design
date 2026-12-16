@@ -299,6 +299,17 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
   )
 }
 
+/** Focuses the page's main landmark, focusable only while it holds the focus. */
+function focusMain() {
+  const main = document.querySelector<HTMLElement>('main, [role="main"]')
+  if (main == null) return
+  if (!main.hasAttribute('tabindex')) {
+    main.setAttribute('tabindex', '-1')
+    main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true })
+  }
+  main.focus({ preventScroll: true })
+}
+
 /**
  * The announcement bar. Never sticky, never rotating, never truncated with
  * an ellipsis; it scrolls away with the page. Hidden in print unless it is
@@ -334,8 +345,11 @@ export function AnnouncementBar(props: AnnouncementBarProps) {
 
   if (dismissed) return null
 
-  const dismiss = () => {
+  const dismiss = (event?: React.MouseEvent<HTMLElement>) => {
     writeDismissed(storageKey)
+    // Focus leaves with the bar: on to the page's main landmark, so the next Tab goes on from the page, not from its top.
+    const bar = event?.currentTarget.closest('aside')
+    if (bar != null && bar.contains(document.activeElement)) focusMain()
     setDismissed(true)
     onDismiss?.()
   }

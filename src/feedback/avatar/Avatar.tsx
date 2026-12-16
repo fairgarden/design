@@ -7,6 +7,7 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes, type PageGroundPreset } from '../../utils/scope'
@@ -234,7 +235,10 @@ export function AvatarGroup(props: AvatarGroupProps) {
     ...rest
   } = props
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const resolvedSize: AvatarSize = size ?? 'md'
+  // The overflow, "+3", signed and in the locale's digits.
+  const plus = new Intl.NumberFormat(locale, { signDisplay: 'always', useGrouping: false })
 
   const avatars = React.Children.toArray(children).filter(React.isValidElement)
   const shown = avatars.slice(0, 5)
@@ -245,7 +249,7 @@ export function AvatarGroup(props: AvatarGroupProps) {
   const more = (n: number, visibility?: string) => (
     <span key={`more-${visibility ?? 'all'}`} className={cx(groupStyles.item, visibility)}>
       <Avatar size={resolvedSize} className={groupStyles.more}>
-        <AvatarFallback aria-hidden={moreLabel == null ? undefined : true}>+{n}</AvatarFallback>
+        <AvatarFallback aria-hidden={moreLabel == null ? undefined : true}>{plus.format(n)}</AvatarFallback>
       </Avatar>
       <VisuallyHidden>{say(moreLabel, n)}</VisuallyHidden>
     </span>

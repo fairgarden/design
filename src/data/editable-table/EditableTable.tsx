@@ -131,16 +131,20 @@ function optionLabel(editor: EditableTableEditor | undefined, value: Value): str
   return editor.options.find((option) => option.value === value)?.label ?? null
 }
 
-/** What a cell shows: the column's format, a select's option label, or the value as text. */
-function display<Row>(column: EditableTableColumn<Row>, row: Row): React.ReactNode {
-  if (column.format) return column.format(row)
-  const value = row[column.key]
-  return optionLabel(column.editor, value) ?? text(value)
+/** A value as a cell shows it: a select's option label, a number in the locale's digits and marks, or the value as text. */
+function shownText(editor: EditableTableEditor | undefined, value: Value, locale: string): string {
+  return optionLabel(editor, value) ?? (typeof value === 'number' ? new Intl.NumberFormat(locale).format(value) : text(value))
 }
 
-/** The text a filter matches: every column's displayed words. */
-function haystack<Row>(columns: readonly EditableTableColumn<Row>[], row: Row): string {
-  return columns.map((column) => optionLabel(column.editor, row[column.key]) ?? text(row[column.key])).join(' ')
+/** What a cell shows: the column's format, else its value as `shownText` writes it. */
+function display<Row>(column: EditableTableColumn<Row>, row: Row, locale: string): React.ReactNode {
+  if (column.format) return column.format(row)
+  return shownText(column.editor, row[column.key], locale)
+}
+
+/** The text a filter matches: every column's value as the cells show it. */
+function haystack<Row>(columns: readonly EditableTableColumn<Row>[], row: Row, locale: string): string {
+  return columns.map((column) => shownText(column.editor, row[column.key], locale)).join(' ')
 }
 
 /** A typed draft as the column's value, or `undefined` when the column can't take it; a number is read in the locale's marks and digits. */
@@ -286,7 +290,7 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
   const [sheet, setSheet] = React.useState<string | null>(null)
 
   const needle = query.trim().toLocaleLowerCase(locale)
-  const shown = needle === '' ? rows : rows.filter((row) => haystack(columns, row).toLocaleLowerCase(locale).includes(needle))
+  const shown = needle === '' ? rows : rows.filter((row) => haystack(columns, row, locale).toLocaleLowerCase(locale).includes(needle))
   const titleOf = (row: Row) => text(row[rowHeader])
 
   const commit = (row: Row, column: EditableTableColumn<Row>, value: Value) => {
@@ -298,7 +302,7 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
 
   const cell = (row: Row, column: EditableTableColumn<Row>) => {
     const editor = column.editor
-    if (editor == null) return display(column, row)
+    if (editor == null) return display(column, row, locale)
     if (editor === 'checkbox') {
       return (
         <span className={styles.inlineControl}>
@@ -333,7 +337,7 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
         required={column.required}
         onCommit={(value) => commit(row, column, value)}
       >
-        {display(column, row)}
+        {display(column, row, locale)}
       </EditableCell>
     )
   }

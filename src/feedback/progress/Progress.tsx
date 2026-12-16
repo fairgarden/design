@@ -154,7 +154,9 @@ export function Progress(props: ProgressProps) {
     progress({ ...variants, className: extra })
   )
 
-  const stepsText = (current: number | null) => `${current ?? 0}/${max - min}`
+  // Steps done of the steps there are, counted from `min`, in the locale's digits.
+  const whole = new Intl.NumberFormat(localeProp ?? locale, { useGrouping: false, maximumFractionDigits: 0 })
+  const stepsText = (current: number | null) => `${whole.format(Math.max(0, (current ?? min) - min))}/${whole.format(max - min)}`
   // An indeterminate value says nothing here: ARIA reads it from the missing
   // `aria-valuenow`, and Base UI would say it in English.
   const ariaValueText =
