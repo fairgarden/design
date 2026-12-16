@@ -144,7 +144,7 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
           ) : (
             <>
               {variants.length > 1 ? (
-                <span className={styles.variantSelect}>
+                <span className={`${styles.variantSelect} ${styles.wideOnly}`}>
                   <Select
                     aria-label={words.variant}
                     className={styles.variantControl}
@@ -154,19 +154,23 @@ export function CodeBlockSectionLoading(props: CodeBlockSectionLoadingProps) {
                   />
                 </span>
               ) : null}
-              <Button variant="text" iconOnly size="sm" icon="content_copy" disabled>
+              <Button variant="text" iconOnly size="sm" icon="content_copy" className={styles.wideOnly} disabled>
                 {say(words.copy, fileName)}
               </Button>
               {fileName ? (
-                <Button variant="text" iconOnly size="sm" icon="link" disabled>
+                <Button variant="text" iconOnly size="sm" icon="link" className={styles.wideOnly} disabled>
                   {say(words.copyLink, fileName)}
                 </Button>
               ) : null}
               {openableUrl(fallback.url) ? (
-                <Button variant="text" iconOnly size="sm" icon="open_in_new" disabled>
+                <Button variant="text" iconOnly size="sm" icon="open_in_new" className={styles.wideOnly} disabled>
                   {say(words.viewSource, fileName)}
                 </Button>
               ) : null}
+              {/* A phone's one ⋮ for the actions, as the loaded block's. */}
+              <Button variant="text" iconOnly size="sm" icon="more_vert" className={styles.phoneOnly} disabled>
+                {words.more}
+              </Button>
             </>
           )
         }

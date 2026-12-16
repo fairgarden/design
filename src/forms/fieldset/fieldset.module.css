@@ -135,14 +135,14 @@
   }
 
   /* Stack guard: viewport fallback first, then the Form container (§5.10.2) [D163]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .outline,
     .ledger {
       --fieldset-padding: var(--size-px-2-5);
     }
   }
 
-  @container form (width < 360px) {
+  @container form (width < 22.5em) {
     .outline,
     .ledger {
       --fieldset-padding: var(--size-px-2-5);

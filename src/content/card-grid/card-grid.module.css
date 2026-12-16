@@ -122,20 +122,20 @@
   }
 
   /* Viewport fallback for the stack guard [D73]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .compact .list {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   /* Compact: 1 below 360 px, 2 below 704, 4 from 704 (§5.10.2). */
-  @container card-grid (width < 360px) {
+  @container card-grid (width < 22.5em) {
     .compact .list {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @container card-grid (360px <= width < 704px) {
+  @container card-grid (22.5em <= width < 704px) {
     .compact .list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

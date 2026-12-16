@@ -151,20 +151,20 @@
     }
   }
 
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .base .cell {
       --stat-span: 12;
     }
   }
 
   /* Container thresholds on stat-row (§5.10.2) refine the baseline. */
-  @container stat-row (width < 360px) {
+  @container stat-row (width < 22.5em) {
     .base .cell {
       --stat-span: 12;
     }
   }
 
-  @container stat-row (360px <= width < 768px) {
+  @container stat-row (22.5em <= width < 768px) {
     .countTwo .cell,
     .countFour .cell {
       --stat-span: 6;

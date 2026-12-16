@@ -12,11 +12,11 @@ indent, items `--size-px-1` apart.
 
 **List Props:**
 
-| Prop     | Type                   | Default | Description                                                                                |
-| :------- | :--------------------- | :------ | :----------------------------------------------------------------------------------------- |
-| kind     | `'bullet' \| 'number'` | -       | `bullet` (default) or `number`.                                                            |
-| type     | `'body' \| 'bodyUi'`   | -       | The items' type role: `body` (default), as the web's prose lists, or `bodyUi`.             |
-| children | `React.ReactNode`      | -       | One child per item: a string, or the content of an item (a Text's inline content, a Link). |
+| Prop     | Type                   | Default | Description                                                                                                                         |
+| :------- | :--------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------- |
+| kind     | `'bullet' \| 'number'` | -       | `bullet` (default) or `number`.                                                                                                     |
+| type     | `'body' \| 'bodyUi'`   | -       | The items' type role: `body` (default), as the web's prose lists, or `bodyUi`.                                                      |
+| children | `React.ReactNode`      | -       | One child per item: a string, or the content of an item (a Text's inline content, a Link); a fragment with words in it is one item. |
 
 ## Additional Types
 
@@ -30,7 +30,7 @@ type ListProps = {
   kind?: 'bullet' | 'number';
   /** The items' type role: `body` (default), as the web's prose lists, or `bodyUi`. */
   type?: 'body' | 'bodyUi';
-  /** One child per item: a string, or the content of an item (a Text's inline content, a Link). */
+  /** One child per item: a string, or the content of an item (a Text's inline content, a Link); a fragment with words in it is one item. */
   children?: React.ReactNode;
 };
 ```

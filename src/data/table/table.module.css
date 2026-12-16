@@ -533,6 +533,7 @@
 
     .stack .cell {
       display: flex;
+      flex-wrap: wrap;
       align-items: last baseline;
       column-gap: var(--size-px-2);
     }
@@ -639,6 +640,7 @@
 
       .stack .cell {
         display: flex;
+        flex-wrap: wrap;
         align-items: last baseline;
         column-gap: var(--size-px-2);
       }

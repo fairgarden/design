@@ -134,7 +134,7 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
   secondary?: NavigationBarVariants['secondary']
   /**
    * The logo: an ink logo in `currentColor` (an `svg` or `img`), 28 px tall, 36 px from --lg-n-above.
-   * On a narrow bar it gives way (clipped in its 44 px target); a lockup drops its wordmark.
+   * On a narrow bar it gives way (clipped in its 44 px target); a lockup drops its wordmark, a text logo ends in an ellipsis.
    */
   logo: React.ReactNode
   /** The home link's accessible name, e.g. "FairGarden home". */

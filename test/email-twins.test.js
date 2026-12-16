@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createElement as h } from 'react'
+import React, { createElement as h } from 'react'
 import { render } from 'react-email'
 
 import { eventTime } from '../src/data/event-calendar/calendar.ts'
 import { AddToCalendar } from '../src/email/add-to-calendar/index.ts'
 import { Email } from '../src/email/email/index.ts'
+import { Link } from '../src/email/link/index.ts'
+import { List } from '../src/email/list/index.ts'
 import {
   MembershipCard,
   MembershipCardBack,
@@ -91,4 +93,17 @@ test('the email card sizes its code by face, and writes the code’s address out
   // The back's code comes first, whatever order its parts came in.
   assert.ok(html.indexOf('Back code') < html.indexOf('Or go to'))
   assert.match(html, />example\.org\/c\/42</)
+})
+
+test('an email list keeps a fragment of words and a link as one item', async () => {
+  const html = await email(
+    'en',
+    h(
+      List,
+      { kind: 'number' },
+      h('span', null, 'Meet at the trailhead.'),
+      h(React.Fragment, null, 'Then a walk with our ', h(Link, { href: 'https://example.org/ecologist' }, 'staff ecologist'), '.')
+    )
+  )
+  assert.equal(html.match(/<li[ >]/g)?.length, 2)
 })

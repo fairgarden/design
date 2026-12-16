@@ -11,6 +11,7 @@ declare const styles: {
   readonly "labelText": string;
   readonly "list": string;
   readonly "overflow": string;
+  readonly "overflowIdle": string;
   readonly "panel": string;
   readonly "printLabel": string;
   readonly "scroller": string;

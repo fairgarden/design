@@ -110,19 +110,28 @@ export function expandEmail(node: React.ReactNode, scope: EmailScope): React.Rea
   return expanded == null ? null : expanded.length === 1 ? expanded[0] : expanded
 }
 
+/** Whether a node's own children include words (a string or number), not only elements. */
+function holdsText(node: React.ReactNode) {
+  return React.Children.toArray(node).some((child) => (typeof child === 'string' && child.trim() !== '') || typeof child === 'number')
+}
+
 /**
  * The items a layout lays out (Stack's rows, Columns' columns): `children`
  * expanded, with fragments flattened and empty children dropped, so a
  * component of your own that returns several elements gives several items,
  * as its elements are several children of a flex or grid box on the web.
+ * With `inline` (a List's items), a fragment that holds words stays one
+ * item, as an `li`'s inline content does.
  */
-export function expandItems(children: React.ReactNode, scope: EmailScope): React.ReactNode[] {
+export function expandItems(children: React.ReactNode, scope: EmailScope, options: { inline?: boolean } = {}): React.ReactNode[] {
   const items: React.ReactNode[] = []
   const collect = (node: React.ReactNode) => {
     React.Children.forEach(node, (child) => {
       if (child == null || typeof child === 'boolean' || child === '') return
       if (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment) {
-        collect(child.props.children)
+        // An inline item (a List's) written as a fragment with words in it is one item: words and a Link make a line, not three.
+        if (options.inline && holdsText(child.props.children)) items.push(child)
+        else collect(child.props.children)
       } else {
         items.push(child)
       }

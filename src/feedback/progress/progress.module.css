@@ -35,7 +35,7 @@
   /* Label and value above a full-width track (§8.9 responsive baseline). */
   .base {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
     grid-template-areas:
       'label readout'
       'track track';
@@ -63,6 +63,13 @@
   .value {
     color: var(--primary12);
     white-space: nowrap;
+  }
+
+  /* On a phone the value wraps in the readout's half of the row, rather than squeeze the label [D246]. */
+  @media (--md-n-below) {
+    .value {
+      white-space: normal;
+    }
   }
 
   /* Linear: a --border-size-1 outlined --primary12 track, 8 px tall, square in data modules. */
@@ -227,7 +234,7 @@
     .bar,
     .steps,
     .rail {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) fit-content(50%);
       grid-template-areas:
         'label readout'
         'track track';
@@ -280,6 +287,23 @@
 
     .steps .track {
       display: none;
+    }
+  }
+}
+
+/* Large text [D246]: below 20em of page (320 px at the default size) the readout drops under its label, before the track. */
+@layer variants {
+  @container fgd-page (width < 20em) {
+    .base:not(.kindRing) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'label'
+        'readout'
+        'track';
+    }
+
+    .base:not(.kindRing) .readout {
+      justify-self: start;
     }
   }
 }

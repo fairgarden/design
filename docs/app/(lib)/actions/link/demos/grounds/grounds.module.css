@@ -1,12 +1,13 @@
 .row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(max(12 * var(--fgd-rem), 192px), 100%), 1fr));
   gap: var(--size-px-3);
   inline-size: 100%;
 }
 
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2-5);
   align-content: start;
   padding: var(--size-px-5);

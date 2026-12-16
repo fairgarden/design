@@ -55,6 +55,26 @@ async function openDemo(page: Page) {
   return demo.locator('[class*="_preview"]').first()
 }
 
+test('basic keeps the page still behind the open dialog', async ({ page }) => {
+  // A short window, so the page under the dialog has room to scroll.
+  await page.setViewportSize({ width: 1280, height: 500 })
+  const demo = await openDemo(page)
+  // The wheel scrolls the page while nothing is open (the body is the page's
+  // query container, so the page scrolls on <html>, where the lock must hold).
+  await page.mouse.move(640, 250)
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await page.evaluate(() => scrollTo(0, 0))
+
+  await demo.getByRole('button', { name: 'Rename Trail' }).click()
+  await expect(page.getByRole('dialog', { name: 'Rename Trail' })).toBeVisible()
+  // Over the backdrop, beside the dialog.
+  await page.mouse.move(40, 470)
+  await page.mouse.wheel(0, 600)
+  await page.waitForTimeout(400)
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
 test('basic traps focus in the dialog and returns it to the trigger', async ({ page }) => {
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))

@@ -366,15 +366,18 @@
     padding-block: var(--size-px-2);
   }
 
+  /* The title keeps at least 4em; past that (large text) what follows it wraps to the next line [D246]. */
   .itemHead {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-2);
     min-inline-size: 0;
   }
 
   .itemTitle {
-    min-inline-size: 0;
+    flex: 1 1 0;
+    min-inline-size: min(100%, 4em);
     color: var(--primary12);
     overflow-wrap: anywhere;
   }

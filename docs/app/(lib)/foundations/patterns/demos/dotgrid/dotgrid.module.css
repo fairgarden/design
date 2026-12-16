@@ -1,17 +1,19 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-5);
   inline-size: 100%;
 }
 
 .row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(max(11 * var(--fgd-rem), 176px), 100%), 1fr));
   gap: var(--size-px-5);
 }
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-3);
   justify-items: start;
   padding: var(--size-px-5);
@@ -36,6 +38,7 @@
 
 .figure {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   justify-items: start;
   min-block-size: var(--size-px-13);

@@ -1,5 +1,6 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-7-5);
   inline-size: 100%;
   max-inline-size: var(--size-sm);

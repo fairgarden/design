@@ -1,6 +1,7 @@
 /* The application's column: the whole preview up to 768 px, so the Stepper (an inline-size container) has a width to lay out in: every step named from 640 px, the current one alone below. */
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-5);
   inline-size: 100%;
   max-inline-size: var(--size-md);
@@ -10,6 +11,7 @@
 /* The current step's questions, under the steps. */
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-3);
   min-block-size: var(--size-px-11);
   align-content: start;

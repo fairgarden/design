@@ -49,11 +49,13 @@
     .base {
       white-space: normal;
       text-wrap: balance;
+      overflow-wrap: anywhere;
     }
   }
 
   .label,
   .count {
+    min-inline-size: 0;
     color: inherit;
   }
 

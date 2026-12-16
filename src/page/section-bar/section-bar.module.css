@@ -173,6 +173,26 @@
     display: none;
   }
 
+  /*
+   * Large text on a phone [D246]: below 20em of page the Jump label has
+   * no room beside the lead (a sliver of its first letter would show), so the
+   * trigger hugs its chevron and the label stays its accessible name, hidden.
+   */
+  @container fgd-page (width < 768px) and (width < 20em) {
+    .jumpTrigger {
+      flex: none;
+    }
+
+    .jumpLabel {
+      position: absolute;
+      inline-size: var(--border-size-1);
+      block-size: var(--border-size-1);
+      margin: calc(-1 * var(--border-size-1));
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
   .chevron {
     color: var(--role-glyph);
   }
@@ -379,7 +399,7 @@
   }
 
   /* Below 360 px the tools move into the staircase panel, keeping one line [D73]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .toolsMovable {
       display: none;
     }

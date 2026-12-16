@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(max(9 * var(--fgd-rem), 144px), 100%), 1fr));
   gap: var(--size-px-2);
   inline-size: 100%;
   margin: 0;
@@ -16,6 +16,8 @@
 }
 
 .name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-family: var(--fgd-font-mono);
   font-size: var(--fgd-font-size-caption);
   color: var(--role-muted);

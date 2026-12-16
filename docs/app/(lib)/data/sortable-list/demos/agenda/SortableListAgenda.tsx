@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { SortableList } from '@fairgarden/design/data/sortable-list'
+import styles from './agenda.module.css'
 
 interface Item {
   id: string
@@ -19,6 +20,7 @@ export function SortableListAgenda() {
   ])
   return (
     <SortableList
+      className={styles.list}
       label="Agenda"
       items={items}
       getKey={(item) => item.id}

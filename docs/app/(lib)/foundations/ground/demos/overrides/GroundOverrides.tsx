@@ -12,12 +12,12 @@ export function GroundOverrides() {
         <Link href="#overrides">olive × green</Link>
       </Ground>
       <Ground preset="paper" secondary="indigo" kind="face" className={styles.face}>
-        <span className={styles.head}>secondary=&quot;indigo&quot;</span>
+        <span className={styles.head}>secondary=<wbr />&quot;indigo&quot;</span>
         <Separator />
         <Link href="#overrides">olive × indigo</Link>
       </Ground>
       <Ground preset="paper" primary="slate" secondary="amber" kind="face" className={styles.face}>
-        <span className={styles.head}>primary=&quot;slate&quot;</span>
+        <span className={styles.head}>primary=<wbr />&quot;slate&quot;</span>
         <Separator />
         <Link href="#overrides">slate × amber</Link>
       </Ground>

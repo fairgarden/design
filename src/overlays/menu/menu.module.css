@@ -81,6 +81,7 @@
   .item {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-2);
     min-block-size: var(--fgd-size-hit);
@@ -117,9 +118,10 @@
     block-size: var(--size-px-5);
   }
 
+  /* The label keeps at least 4em; past that (large text) the shortcut drops to the next line, at its end [D246]. */
   .itemLabel {
     flex: 1 1 auto;
-    min-inline-size: 0;
+    min-inline-size: min(100%, 4em);
   }
 
   .checkGlyph {

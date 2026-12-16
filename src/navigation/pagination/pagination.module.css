@@ -297,7 +297,7 @@
   /* Stack guard: below 360 px the words drop and the chevrons stand alone on
      their --fgd-size-hit targets, still named "Previous" and "Next" [D166].
      The Button's gap closes with the word. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .step {
       column-gap: 0;
     }
@@ -312,7 +312,7 @@
     }
   }
 
-  @container pagination (width < 360px) {
+  @container pagination (width < 22.5em) {
     .step {
       column-gap: 0;
     }

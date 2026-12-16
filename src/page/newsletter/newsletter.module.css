@@ -78,10 +78,16 @@
 
   .intro {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     justify-items: start;
     gap: var(--size-px-2-5);
     min-inline-size: 0;
+  }
+
+  /* Each part hugs its words but never passes the column: a word longer than it breaks there (large text) [D246]. */
+  .intro > * {
+    max-inline-size: 100%;
   }
 
   /* Block-tier icon (36 px) in --role-accent, --size-px-3 above the heading. */

@@ -1,11 +1,13 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-3);
   inline-size: 100%;
 }
 
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   padding: var(--size-px-3) var(--size-px-5) var(--size-px-5);
   border-radius: var(--radius-2-25);

@@ -113,6 +113,7 @@
   }
 
   .blockBody {
+    max-inline-size: 100%;
     margin-block-start: var(--size-px-7);
     color: var(--primary12);
   }
@@ -134,8 +135,14 @@
     min-inline-size: 0;
   }
 
+  /* Each part hugs its content but never passes the column: a lockup there drops its wordmark, a long word breaks (large text) [D246]. */
+  .brand > * {
+    max-inline-size: 100%;
+  }
+
   .brand {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     justify-items: start;
     gap: var(--size-px-3);
@@ -571,6 +578,14 @@
   .contactValue {
     margin: 0;
     color: var(--primary12);
+  }
+
+  /* Large text [D246]: below 20em of page (320 px at the default size) the label sits above its value. */
+  @container fgd-page (width < 20em) {
+    .contactRow {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
   }
 
   /* Minimal: a --border-size-1 top rule; the logo, one link line, the legal row, the colophon. */

@@ -11,7 +11,7 @@ export interface ListProps {
   kind?: 'bullet' | 'number'
   /** The items' type role: `body` (default), as the web's prose lists, or `bodyUi`. */
   type?: 'body' | 'bodyUi'
-  /** One child per item: a string, or the content of an item (a Text's inline content, a Link). */
+  /** One child per item: a string, or the content of an item (a Text's inline content, a Link); a fragment with words in it is one item. */
   children?: React.ReactNode
 }
 
@@ -23,7 +23,7 @@ export interface ListProps {
 export function List(props: ListProps) {
   const { kind = 'bullet', type = 'body', children } = props
   const scope = emailScope(props)
-  const items = expandItems(children, scope)
+  const items = expandItems(children, scope, { inline: true })
   const { light, dark, print } = resolve(scope)
   const paint = (read: Read): React.CSSProperties => ({ ...typeStyle(type, read), color: read('--primary12') })
   const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type, light), print: paint(print) })

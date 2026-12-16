@@ -269,13 +269,15 @@
     display: none;
   }
 
+  /* The key column grows past --size-px-9 with its words in large text, a --size-px-2 gap kept [D246]. */
   .dateBlock .entry {
-    grid-template-columns: var(--size-px-9) minmax(0, 1fr);
+    grid-template-columns: minmax(var(--size-px-9), auto) minmax(0, 1fr);
     grid-template-areas: 'key body';
   }
 
   .dateBlock .dateKey {
     padding-block-end: 0;
+    padding-inline-end: var(--size-px-2);
     text-align: start;
   }
 
@@ -321,6 +323,14 @@
     grid-template-columns: var(--fgd-size-icon-block) minmax(0, 1fr);
     column-gap: var(--size-px-5);
     align-items: start;
+  }
+
+  /* Large text [D246]: below 16em of timeline (256 px at the default size) the marker sits above its session. */
+  @container timeline (width < 16em) {
+    .session {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--size-px-2);
+    }
   }
 
   .sessionMarker {

@@ -14,8 +14,8 @@ async function openDemo(page: Page) {
   await page.goto(route)
   const demo = page.locator('.demo').first()
   // The demo's code loads after the page, and replaces the loading fallback. With one
-  // file there are no tabs; its copy action is disabled until then instead.
-  await expect(demo.getByRole('button', { name: 'Copy TableRecords.tsx source' })).toBeEnabled({
+  // file there are no tabs; its copy action (on a phone, its ⋮) is disabled until then instead.
+  await expect(demo.getByRole('button', { name: /^(Copy TableRecords\.tsx source|More actions)$/ }).first()).toBeEnabled({
     timeout: 30000,
   })
   return demo.locator('[class*="_preview"]').first()
@@ -144,7 +144,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const demo = page.locator('.demo').first()
         // The demo's code loads after the page, and replaces the loading fallback. With one
         // file there are no tabs; its copy action is disabled until then instead.
-        await expect(demo.getByRole('button', { name: 'Copy TableRecords.tsx source' })).toBeEnabled({
+        await expect(demo.getByRole('button', { name: /^(Copy TableRecords\.tsx source|More actions)$/ }).first()).toBeEnabled({
           timeout: 30000,
         })
         // The Demo's preview surface, the container the rendered demo sits in, without its

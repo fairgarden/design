@@ -102,6 +102,7 @@
   /* The figure's media: title, toolbar, map window, attribution, address. */
   .media {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-2);
     min-inline-size: 0;
   }
@@ -112,8 +113,10 @@
   }
 
   /* The in-flow Toolbar above the map, never floating over it [D23]. */
+  /* The zoom level drops under the buttons rather than wrap word by word beside them (large text) [D246]. */
   .toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-1);
     min-block-size: var(--size-px-8);
@@ -247,16 +250,24 @@
     position: relative;
   }
 
-  /* Labels: live text on a nested opaque plate with a --border-size-1 edge (§8.10), at a physical place, as the markers. */
+  /*
+   * Labels: live text on a nested opaque plate with a --border-size-1 edge
+   * (§8.10), at a physical place, as the markers. Centered on its place and
+   * never past the frame: no wider than twice its distance to the nearer
+   * side edge (4em at least), it wraps there (a small map, a label by the
+   * edge); with room, it keeps one line.
+   */
   .label {
     position: absolute;
     top: var(--map-y);
     left: var(--map-x);
+    inline-size: max-content;
+    max-inline-size: max(calc(2 * min(var(--map-x), 100% - var(--map-x))), 4em);
     padding-inline: var(--size-px-1);
     border: var(--border-size-1) solid var(--primary12);
     background-color: var(--role-halo);
     color: var(--primary12);
-    white-space: nowrap;
+    text-align: center;
     translate: -50% -50%;
   }
 
@@ -273,6 +284,7 @@
   /* The index: numbered entries grouped under `type-label` heads; the Accordion draws the rules. */
   .index {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-5);
     align-content: start;
     min-inline-size: 0;
@@ -280,6 +292,7 @@
 
   .indexGroup {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-2);
   }
 

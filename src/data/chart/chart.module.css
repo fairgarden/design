@@ -345,6 +345,16 @@
 }
 
 @layer variants {
+  /*
+   * Large text [D246]: the plot keeps its size, so its SVG text keeps the
+   * 14 px its room is measured for (the axis and the end and value labels'
+   * room: DATA_CHAR, TEXT_CHAR) and never clips; a reader's larger text
+   * reaches the heading, legend and data table, which carry every value.
+   */
+  :is(.categoryTick, .valueTick, .valueLabel, .labelOnFill, .endName, .endValue, .areaLabel) {
+    font-size: min(var(--fgd-font-size-caption), 14px);
+  }
+
   /* Forced one ink: sequential cells show their patterns on screen (§8.7). */
   .oneInk .stepFill {
     display: none;

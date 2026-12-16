@@ -44,6 +44,13 @@
    */
   :where(html) {
     -webkit-tap-highlight-color: transparent;
+    /*
+     * The page scrolls on <html>, by its own overflow: the body is the page's
+     * query container, and containment keeps a body's overflow from reaching
+     * the viewport, so a scroll lock (Base UI's, behind a modal overlay) has
+     * to hold <html>, which it does when <html> has an overflow of its own.
+     */
+    overflow-y: auto;
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
@@ -55,6 +62,21 @@
     line-height: var(--font-lineheight-3);
     tab-size: 2;
     hanging-punctuation: first allow-end last;
+  }
+
+  /*
+   * Apple platforms: the root takes the system's body text style, so rem
+   * follows the reader's text size (Dynamic Type on iOS, which Safari passes
+   * on to a page no other way). --fgd-rem (tokens.css) corrects it back to
+   * 16 px at the default size, and the body below takes that size, so no
+   * text inherits the system's own 17 px (iOS) or 13 px (macOS) [D247].
+   */
+  @supports (font: -apple-system-body) {
+    :where(html) {
+      font: -apple-system-body;
+      font-family: var(--fgd-font-ui);
+      line-height: var(--font-lineheight-3);
+    }
   }
 
   /*
@@ -78,6 +100,15 @@
   }
 
   :where(body) {
+    /* The system's 16 px, on --fgd-rem: on Apple platforms the root is the system's text size, not 16 px [D247]. */
+    font-size: var(--fgd-rem);
+    /*
+     * The page's query container: the large-text thresholds are container
+     * queries on it, whose em is the body's --fgd-rem, so they follow the
+     * reader's text size on iOS too, where a media query's em stays 16 px
+     * [D246, D247]. Its width is the viewport's, less a classic scrollbar.
+     */
+    container: fgd-page / inline-size;
     /* Inherited: any text, in any element, breaks a word too long for its line rather than running off the page [D246]. */
     overflow-wrap: break-word;
     min-block-size: 100%;

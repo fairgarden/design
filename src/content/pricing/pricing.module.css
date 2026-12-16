@@ -73,6 +73,17 @@
     white-space: nowrap;
   }
 
+  /* On a phone a price inside a sentence wraps between its words, the amount kept whole (large text) [D246]. */
+  @media (--md-n-below) {
+    .price {
+      white-space: normal;
+    }
+
+    .amount {
+      white-space: nowrap;
+    }
+  }
+
   .qualifier,
   .currency,
   .period,
@@ -167,10 +178,20 @@
     pointer-events: none;
   }
 
+  /* Large text [D246]: below 20em of page the badge's word may need two lines, so it sits above the frame, in the flow, rather than straddle the edge over the tier's name. */
+  @container fgd-page (width < 20em) {
+    .badge {
+      position: static;
+      translate: none;
+      margin-block-end: var(--size-px-2);
+    }
+  }
+
   .badgeHalo {
     position: relative;
     isolation: isolate;
     display: inline-flex;
+    max-inline-size: 100%;
     pointer-events: auto;
   }
 
@@ -194,6 +215,7 @@
 
   .features {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-2);
     margin: var(--size-px-2) 0 0;
     padding: 0;
@@ -205,6 +227,11 @@
     display: flex;
     align-items: flex-start;
     gap: var(--size-px-2);
+  }
+
+  /* The words beside the mark may shrink to the card, so a long word breaks there (large text) [D246]. */
+  .feature > :not(svg) {
+    min-inline-size: 0;
   }
 
   /* The inline-tier check, centered on the feature's first line. */
@@ -364,7 +391,7 @@
   }
 
   /* Matrix: columns kept down to 360 px, then one block per row (viewport fallback first). */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .matrix,
     .matrix tbody,
     .matrix tfoot,
@@ -388,8 +415,9 @@
       text-align: start;
     }
 
+    /* An inline block: the value can wrap after it, whole, rather than splitting at its currency sign (large text). */
     .cellLabel {
-      display: inline;
+      display: inline-block;
       margin-inline-end: var(--size-px-2);
       font-weight: var(--font-weight-6);
     }
@@ -404,7 +432,7 @@
     }
   }
 
-  @container pricing (width < 360px) {
+  @container pricing (width < 22.5em) {
     .matrix,
     .matrix tbody,
     .matrix tfoot,
@@ -428,8 +456,9 @@
       text-align: start;
     }
 
+    /* An inline block: the value can wrap after it, whole, rather than splitting at its currency sign (large text). */
     .cellLabel {
-      display: inline;
+      display: inline-block;
       margin-inline-end: var(--size-px-2);
       font-weight: var(--font-weight-6);
     }

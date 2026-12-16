@@ -16,6 +16,11 @@
     list-style: none;
   }
 
+  /* It narrows with its column, never held wide by its deepest row's words [D246]. */
+  .base {
+    min-inline-size: 0;
+  }
+
   /* A folder's children hang on the Sidebar Nav's hairline guide (§9.15). */
   .group {
     margin-inline-start: calc(var(--size-px-3) / 2 + var(--size-px-2));
@@ -36,6 +41,7 @@
   .row {
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-1);
     box-sizing: border-box;
@@ -69,14 +75,17 @@
     color: var(--role-muted);
   }
 
+  /* The name keeps at least 4em; past that a count or Badge drops to the next line, at its end [D246]. */
   .label {
-    min-inline-size: 0;
+    flex: 1 1 0;
+    min-inline-size: min(100%, 4em);
     overflow-wrap: anywhere;
   }
 
   /* What follows the name: a count, a Badge, at the row's end. */
   .end {
     flex: none;
+    max-inline-size: 100%;
     margin-inline-start: auto;
     color: var(--role-muted);
   }

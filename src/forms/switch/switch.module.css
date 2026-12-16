@@ -164,6 +164,17 @@
     margin-inline: var(--size-px-2-5) var(--size-px-2);
   }
 
+  /* Large text [D246]: below 20em of page (320 px at the default size) the state word and switch drop under the label, at its end. */
+  @container fgd-page (width < 20em) {
+    .row {
+      grid-template-rows: auto auto auto;
+      grid-template-areas:
+        'label label label'
+        'description description description'
+        '. state track';
+    }
+  }
+
   /* Inline: switch, state word (--size-px-2 from the track), then label. */
   .inline {
     grid-template-columns: auto auto minmax(0, 1fr);
@@ -175,6 +186,17 @@
 
   .inline .state {
     margin-inline: var(--size-px-2) var(--size-px-2-5);
+  }
+
+  /* Large text [D246]: below 20em of page the label and description take whole rows under the switch and its state word, rather than a sliver beside them. */
+  @container fgd-page (width < 20em) {
+    .inline {
+      grid-template-rows: auto auto auto;
+      grid-template-areas:
+        'track state .'
+        'label label label'
+        'description description description';
+    }
   }
 }
 

@@ -4,6 +4,7 @@ declare const styles: {
   readonly "code-block-grow": string;
   readonly "code-block-shrink": string;
   readonly "embedded": string;
+  readonly "phoneOnly": string;
   readonly "pre": string;
   readonly "showAll": string;
   readonly "showFewer": string;
@@ -16,6 +17,7 @@ declare const styles: {
   readonly "transformToggle": string;
   readonly "variantControl": string;
   readonly "variantSelect": string;
+  readonly "wideOnly": string;
 };
 export = styles;
 

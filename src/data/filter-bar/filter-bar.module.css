@@ -25,6 +25,14 @@
     min-inline-size: 12ch;
   }
 
+  /* Large text [D246]: below 20em of page 12ch can pass the row, so the view takes no more than the row. */
+  @container fgd-page (width < 20em) {
+    .views {
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+  }
+
   .filters {
     display: flex;
     flex: 1 1 auto;

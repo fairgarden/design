@@ -53,11 +53,13 @@
   }
 
   /* Line 1: the icon, --size-px-1, the label; its line equals a value line, so label → value = the value pitch. */
+  /* A caps word longer than the column breaks rather than running past it (large text) [D246]. */
   .label {
     display: flex;
     align-items: center;
     gap: var(--size-px-1);
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .icon {
@@ -74,20 +76,20 @@
   }
 
   /* Stack guard, viewport fallback (§1.11.11 rule 5). */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   /* Container thresholds on spec-grid (§8.3, the owner). */
-  @container spec-grid (width < 360px) {
+  @container spec-grid (width < 22.5em) {
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @container spec-grid (360px <= width < 768px) {
+  @container spec-grid (22.5em <= width < 768px) {
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

@@ -8,10 +8,10 @@
  * the inverse pair); count --primary12; the rail is the native scrollbar in
  * the scope's thumb and track (reset.css). Colors are role variables only;
  * local custom properties carry dimensions only (--carousel-slide,
- * --carousel-bleed, --carousel-ratio, a unitless ratio). The component
- * writes only custom properties inline (--carousel-bleed on the root,
- * --carousel-ratio on a slide); these rules map them to real properties
- * [D205].
+ * --carousel-ratio, a unitless ratio). The component writes only custom
+ * properties inline (--carousel-ratio on a slide); these rules map them to
+ * real properties [D205]. Nothing here waits on a script: the track, its
+ * slides and its scrolling are laid out from the server's HTML.
  */
 
 /* Composition sits in top-level rules, outside the layers: Lightning CSS
@@ -51,14 +51,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  /* The trailing space: the last slide ends at the container edge at the end of the scroll. */
-  .list::after {
-    content: '';
-    flex: none;
-    inline-size: var(--carousel-bleed, 0px);
-    margin-inline-start: calc(-1 * var(--size-px-2-5));
   }
 
   /*
@@ -110,23 +102,25 @@
 @layer variants {
   /*
    * The Scroll Area (its root, restyled in this layer so it wins over the
-   * Scroll Area's own cap): the first slide at the container's start edge,
-   * the end bleeding to the viewport edge (or the field's edge) by
-   * --carousel-bleed, which the component measures [D186].
+   * Scroll Area's own cap): the track runs from the container's start edge
+   * to its end edge and no further, so the slide peeking at the end is cut
+   * at the container's edge, inside the page's margin, never at the screen's
+   * [D186]. The snapport is the track itself, so snap measures every slide
+   * against the line it rests on [D207].
    */
   .viewport {
     /* A vertical wheel passes to the page: the track never holds vertical scroll chaining [D186]. */
     --scroll-area-overscroll-y: auto;
     /*
-     * The snapport is the container's content box, not the bled viewport:
-     * the end's scroll padding is the bleed, so snap measures every slide
-     * against the line it rests on (user report, 2026-09-27: scroll snapping
-     * seemed "a little bit off") [D207].
+     * The snap line is one slide gap inside each edge rule: a slide snapped
+     * past the first rests clear of the start rule, and the slide before it
+     * ends exactly at the rule, no sliver showing. At either end of the
+     * track the scroll's own limit wins, so the first and last slides rest
+     * on the content line [D207].
      */
-    --scroll-area-scroll-padding-inline: 0 var(--carousel-bleed, 0px);
+    --scroll-area-scroll-padding-inline: var(--size-px-2-5);
 
     max-inline-size: none;
-    margin-inline-end: calc(-1 * var(--carousel-bleed, 0px));
   }
 
   /*
@@ -145,13 +139,13 @@
     --carousel-slide: 85%;
   }
 
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .cards .list {
       --carousel-slide: 85%;
     }
   }
 
-  @container carousel (width < 360px) {
+  @container carousel (width < 22.5em) {
     .cards .list {
       --carousel-slide: 85cqi;
     }
@@ -161,7 +155,7 @@
     }
   }
 
-  @container carousel (width >= 360px) {
+  @container carousel (width >= 22.5em) {
     .cards .list {
       --carousel-slide: calc((88cqi - var(--size-px-2-5)) / 2);
     }
@@ -224,12 +218,9 @@
   }
 
   /* Every slide fits: a static row, no controls (no overflow, no scrollbar). */
+  /* Every slide fits: the controls go, their row kept, so the page never moves when the component reads it. */
   .static .controls {
-    display: none;
-  }
-
-  .static .list::after {
-    display: none;
+    visibility: hidden;
   }
 }
 

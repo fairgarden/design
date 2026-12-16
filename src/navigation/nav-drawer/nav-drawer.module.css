@@ -89,7 +89,7 @@
   }
 
   /* Stack guard: below 360 px the label may drop; it stays the accessible name [D73]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .menuLabel {
       position: absolute;
       min-inline-size: 0;

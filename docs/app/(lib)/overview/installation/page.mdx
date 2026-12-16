@@ -1,6 +1,6 @@
 # Installation
 
-Add the package, import the global stylesheet and the fonts once, and wrap the app in `ClientProvider`.
+Add the package, import the global stylesheet and the fonts once, put `DocumentHead` in `<head>` and export its `viewport`, and wrap the app in `ClientProvider`.
 
 ## Install
 
@@ -42,16 +42,36 @@ In Next, put `data-scroll-behavior="smooth"` on `<html>`. The reset scrolls smoo
 
 ```tsx filename=layout.tsx
 import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'
+import { DocumentHead } from '@fairgarden/design/utils/document'
+
+export { viewport } from '@fairgarden/design/utils/document'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <head>
+        <DocumentHead />
+      </head>
       <body>
         <ClientProvider locale="en-US">{children}</ClientProvider>
       </body>
     </html>
   )
 }
+```
+
+## Document head and viewport
+
+`DocumentHead` renders the page's own head tags inside `<head>`: today the `text-scale` meta, so text follows the reader's text size wherever the browser passes it on. Apple devices follow theirs through the reset, from 16 px. Put it in the root layout's `<head>`, not in the framework's metadata, which can stream into `<body>` after the page is first laid out.
+
+The viewport is the framework's to write: Next always writes its own tag, so a component can't. Export `viewport` from the root layout instead: as wide as the device, at `initial-scale=1`, so a page that runs wider than the screen (an overflow in large text, say) scrolls sideways instead of zooming out, which would undo the reader's text size.
+
+To color the browser's own chrome (Safari's toolbar, the address bar of Chrome on Android), build the viewport with `documentViewport({ theme })` and one of the bright fields: `leaf`, `amber`, `clay`, `pink`, `royal` or `brick`. Each field keeps its color in light and dark mode, so the chrome does too. `themeColor(field)` gives the color alone.
+
+```tsx filename=layout.tsx
+import { documentViewport } from '@fairgarden/design/utils/document'
+
+export const viewport = documentViewport({ theme: 'leaf' })
 ```
 
 The page root is a `paper` band. Wrap regions in a [Ground](../../foundations/ground/page.mdx) to change it.

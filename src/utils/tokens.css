@@ -135,24 +135,47 @@
      * there); with the reader's text at 300% on a phone, titles stop at the
      * body's size, so a heading's word still fits its line [D246].
      */
-    --fgd-font-size-cap: max(12vw, 1rem);
-    --fgd-font-size-display-xl: min(clamp(2.5625rem, calc(2.5625rem + 1.125 * (100vw - 22.5rem) / 41.5), 3.6875rem), var(--fgd-font-size-cap)); /* 41 → 59 px */
-    --fgd-font-size-display: min(clamp(2.125rem, calc(2.125rem + 0.9375 * (100vw - 22.5rem) / 41.5), 3.0625rem), var(--fgd-font-size-cap)); /* 34 → 49 px */
-    --fgd-font-size-h2: min(clamp(1.75rem, calc(1.75rem + 0.375 * (100vw - 22.5rem) / 41.5), 2.125rem), var(--fgd-font-size-cap)); /* 28 → 34 px */
-    --fgd-font-size-itemhead: min(clamp(1.375rem, calc(1.375rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-4)), var(--fgd-font-size-cap)); /* 22 → 24 px */
-    --fgd-font-size-kicker: min(clamp(1.125rem, calc(1.125rem + 0.125 * (100vw - 22.5rem) / 41.5), var(--font-size-3)), var(--fgd-font-size-cap)); /* 18 → 20 px */
-    --fgd-font-size-subhead: min(clamp(1.125rem, calc(1.125rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.1875rem), var(--fgd-font-size-cap)); /* 18 → 19 px */
-    --fgd-font-size-lead: min(clamp(var(--font-size-3), calc(1.25rem + 0.125 * (100vw - 22.5rem) / 41.5), 1.375rem), var(--fgd-font-size-cap)); /* 20 → 22 px */
-    --fgd-font-size-quote: min(clamp(var(--font-size-4), calc(1.5rem + 0.5 * (100vw - 22.5rem) / 41.5), var(--font-size-5)), var(--fgd-font-size-cap)); /* 24 → 32 px */
-    --fgd-font-size-body: clamp(1.0625rem, calc(1.0625rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.125rem); /* 17 → 18 px */
-    --fgd-font-size-body-ui: clamp(var(--font-size-1), calc(1rem + 0.0625 * (100vw - 22.5rem) / 41.5), 1.0625rem); /* 16 → 17 px */
-    --fgd-font-size-marquee: min(clamp(1.375rem, calc(1.375rem + 0.25 * (100vw - 22.5rem) / 41.5), 1.625rem), var(--fgd-font-size-cap)); /* 22 → 26 px */
-    --fgd-font-size-button-lg: 1.0625rem; /* 17 px */
-    --fgd-font-size-button: clamp(0.875rem, calc(0.875rem + 0.0625 * (100vw - 22.5rem) / 41.5), 0.9375rem); /* 14 → 15 px */
-    --fgd-font-size-footnote: 0.9375rem; /* 15 px */
-    --fgd-font-size-caption: 0.875rem; /* 14 px */
-    --fgd-font-size-eyebrow: clamp(0.8125rem, calc(0.8125rem + 0.0625 * (100vw - 22.5rem) / 41.5), 0.875rem); /* 13 → 14 px */
-    --fgd-font-size-label: 0.8125rem; /* 13 px */
+    /*
+     * The rem the system sets its text and icons in [D247]: 1rem, except on
+     * Apple platforms, whose root takes the system's body text style
+     * (reset.css) so that rem follows the reader's text size (Dynamic Type
+     * on iOS, which Safari passes on no other way); this corrects it to 16 px
+     * at the default size: iOS's body is 17 px (× 16/17), macOS's 13 px
+     * (+ 3 px). Every rem below is a multiple of it.
+     */
+    --fgd-rem: 1rem;
+    /* The least size of type-body-ui, the fields' role: 16 px on iOS, which zooms into a field set smaller. */
+    --fgd-font-size-field-floor: 0px;
+    /* Open Props' rem font sizes, on --fgd-rem as well. */
+    --font-size-00: calc(0.5 * var(--fgd-rem));
+    --font-size-0: calc(0.75 * var(--fgd-rem));
+    --font-size-1: var(--fgd-rem);
+    --font-size-2: calc(1.1 * var(--fgd-rem));
+    --font-size-3: calc(1.25 * var(--fgd-rem));
+    --font-size-4: calc(1.5 * var(--fgd-rem));
+    --font-size-5: calc(2 * var(--fgd-rem));
+    --font-size-6: calc(2.5 * var(--fgd-rem));
+    --font-size-7: calc(3 * var(--fgd-rem));
+    --font-size-8: calc(3.5 * var(--fgd-rem));
+
+    --fgd-font-size-cap: max(12vw, var(--fgd-rem));
+    --fgd-font-size-display-xl: min(clamp(2.5625 * var(--fgd-rem), calc(2.5625 * var(--fgd-rem) + 1.125 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 3.6875 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 41 → 59 px */
+    --fgd-font-size-display: min(clamp(2.125 * var(--fgd-rem), calc(2.125 * var(--fgd-rem) + 0.9375 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 3.0625 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 34 → 49 px */
+    --fgd-font-size-h2: min(clamp(1.75 * var(--fgd-rem), calc(1.75 * var(--fgd-rem) + 0.375 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 2.125 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 28 → 34 px */
+    --fgd-font-size-itemhead: min(clamp(1.375 * var(--fgd-rem), calc(1.375 * var(--fgd-rem) + 0.125 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), var(--font-size-4)), var(--fgd-font-size-cap)); /* 22 → 24 px */
+    --fgd-font-size-kicker: min(clamp(1.125 * var(--fgd-rem), calc(1.125 * var(--fgd-rem) + 0.125 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), var(--font-size-3)), var(--fgd-font-size-cap)); /* 18 → 20 px */
+    --fgd-font-size-subhead: min(clamp(1.125 * var(--fgd-rem), calc(1.125 * var(--fgd-rem) + 0.0625 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 1.1875 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 18 → 19 px */
+    --fgd-font-size-lead: min(clamp(var(--font-size-3), calc(1.25 * var(--fgd-rem) + 0.125 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 1.375 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 20 → 22 px */
+    --fgd-font-size-quote: min(clamp(var(--font-size-4), calc(1.5 * var(--fgd-rem) + 0.5 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), var(--font-size-5)), var(--fgd-font-size-cap)); /* 24 → 32 px */
+    --fgd-font-size-body: clamp(1.0625 * var(--fgd-rem), calc(1.0625 * var(--fgd-rem) + 0.0625 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 1.125 * var(--fgd-rem)); /* 17 → 18 px */
+    --fgd-font-size-body-ui: max(var(--fgd-font-size-field-floor), clamp(var(--font-size-1), calc(var(--fgd-rem) + 0.0625 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 1.0625 * var(--fgd-rem))); /* 16 → 17 px */
+    --fgd-font-size-marquee: min(clamp(1.375 * var(--fgd-rem), calc(1.375 * var(--fgd-rem) + 0.25 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 1.625 * var(--fgd-rem)), var(--fgd-font-size-cap)); /* 22 → 26 px */
+    --fgd-font-size-button-lg: calc(1.0625 * var(--fgd-rem)); /* 17 px */
+    --fgd-font-size-button: clamp(0.875 * var(--fgd-rem), calc(0.875 * var(--fgd-rem) + 0.0625 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 0.9375 * var(--fgd-rem)); /* 14 → 15 px */
+    --fgd-font-size-footnote: calc(0.9375 * var(--fgd-rem)); /* 15 px */
+    --fgd-font-size-caption: calc(0.875 * var(--fgd-rem)); /* 14 px */
+    --fgd-font-size-eyebrow: clamp(0.8125 * var(--fgd-rem), calc(0.8125 * var(--fgd-rem) + 0.0625 * (100vw - 22.5 * var(--fgd-rem)) / 41.5), 0.875 * var(--fgd-rem)); /* 13 → 14 px */
+    --fgd-font-size-label: calc(0.8125 * var(--fgd-rem)); /* 13 px */
     --fgd-font-size-url: 8pt; /* print only */
     /* type-stat: display-xl on screen, 24 pt in print (§1.5.6, §8.8), where display-xl prints 26 pt (print.css). */
     --fgd-font-size-stat: var(--fgd-font-size-display-xl);
@@ -175,9 +198,9 @@
     /* The room a hanging File Tabs control (the code block's ⋮) needs past its host's edge: its 20 px ear and clearance; hosts leave it free and unclipped (§9.13). */
     --fgd-size-file-tabs-control: var(--size-px-5);
     /* The icon tiers (§6.10) in rem: 16, 20 and 36 px at the default text size, growing with the reader's text size [D246]. */
-    --fgd-size-icon-inline: 1rem;
-    --fgd-size-icon-tag: 1.25rem;
-    --fgd-size-icon-block: 2.25rem;
+    --fgd-size-icon-inline: var(--fgd-rem);
+    --fgd-size-icon-tag: calc(1.25 * var(--fgd-rem));
+    --fgd-size-icon-block: calc(2.25 * var(--fgd-rem));
     /* The logo mark in a lockup, a prominent mark sized to the header bar: 40 px, 48 px from --lg-n-above, 32 px below --xs-n-below (§1.5.12). */
     --fgd-size-logo: var(--fgd-size-control-md);
     --fgd-size-bar-utility: 36px;
@@ -316,8 +339,13 @@
     }
   }
 
-  @media (--xs-n-below) {
-    :root {
+  /*
+   * Below 22.5em of page (360 px at the default size) the logo is 32 px: a
+   * container query on the page, so it follows the reader's text size on iOS
+   * too [D247], set on the body's children, since the root sits outside it.
+   */
+  @container fgd-page (width < 22.5em) {
+    :where(body > *) {
       --fgd-size-logo: var(--size-px-7);
     }
   }
@@ -471,5 +499,22 @@
      */
     --fgd-series-fill: inline;
     --fgd-series-pattern: none;
+  }
+}
+
+@layer tokens {
+  /* iOS: the system body is 17 px at the default text size; fields never go under 16 px [D247]. */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+    :root {
+      --fgd-rem: calc(1rem * 16 / 17);
+      --fgd-font-size-field-floor: 16px;
+    }
+  }
+
+  /* macOS: the system body is 13 px; 3 px more makes the default 16 px [D247]. */
+  @supports (font: -apple-system-body) and (not (-webkit-touch-callout: none)) {
+    :root {
+      --fgd-rem: calc(1rem + 3px);
+    }
   }
 }

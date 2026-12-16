@@ -105,10 +105,13 @@
     align-items: center;
     gap: var(--size-px-2-5);
     min-block-size: var(--fgd-size-hit);
+    max-inline-size: 100%;
     vertical-align: middle;
   }
 
+  /* The label wraps, and breaks a word only where it and the › can't share the row (large text) [D246]. */
   .standalone .text {
+    min-inline-size: 0;
     text-decoration-line: underline;
     text-decoration-color: var(--role-accent);
   }
@@ -123,6 +126,14 @@
     display: inline-flex;
     align-items: center;
     min-block-size: var(--fgd-size-hit);
+    max-inline-size: 100%;
+  }
+
+  /* On a phone a nav link's word longer than its column breaks there rather than run past it (large text) [D246]. */
+  @media (--md-n-below) {
+    .nav {
+      overflow-wrap: anywhere;
+    }
   }
 
   /* Title: no rest underline; the hit area stretches over the item [D157].

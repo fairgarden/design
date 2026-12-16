@@ -40,7 +40,10 @@
   }
 
   /* The bare-text hover underline's color, weight and offset (§10.1) [D181]. */
+  /* Never wider than the tag, even where the tag hugs its words: a word longer than its row breaks there [D246]. */
   .label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     color: var(--primary12);
     text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-2);

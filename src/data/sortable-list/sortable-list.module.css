@@ -20,10 +20,11 @@
   }
 
   /* A row: the handle, the content, the move buttons; hairlines between. */
+  /* Handle, content, moves in a row; in large text the moves drop to the next line, at its end, rather than squeeze the content [D246]. */
   .item {
     position: relative;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-2) var(--size-px-3);
     min-block-size: var(--fgd-size-hit);
@@ -33,6 +34,7 @@
   }
 
   .handle {
+    flex: none;
     display: inline-flex;
     color: var(--role-muted);
     cursor: grab;
@@ -40,10 +42,13 @@
   }
 
   .content {
-    min-inline-size: 0;
+    flex: 1 1 0;
+    min-inline-size: min(100%, 4em);
   }
 
   .moves {
+    flex: none;
+    margin-inline-start: auto;
     display: flex;
     gap: var(--size-px-1);
   }

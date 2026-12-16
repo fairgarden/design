@@ -7,6 +7,7 @@
 
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--size-px-2-5);
   padding: var(--size-px-5);

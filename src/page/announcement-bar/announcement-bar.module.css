@@ -43,8 +43,10 @@
    * countdown after it, the dismiss at the end; --size-px-2 vertical
    * padding; 36 px tall for text alone, 44 px with a link or the dismiss.
    */
+  /* Where the row doesn't fit (a small phone, large text) the countdown and dismiss wrap under the message [D246]. */
   .container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: var(--size-px-2) var(--size-px-3);
@@ -55,8 +57,8 @@
   }
 
   .message {
-    flex: 1 1 auto;
-    min-inline-size: 0;
+    flex: 1 1 0;
+    min-inline-size: min(100%, 8em);
     margin: 0;
     color: var(--primary12);
     text-align: center;
@@ -67,16 +69,26 @@
     white-space: nowrap;
   }
 
+  /* On a phone the link's words wrap where they run out of room (large text), as a control's label does [D246]. */
+  @media (--md-n-below) {
+    .link {
+      white-space: normal;
+    }
+  }
+
   /* Countdown: boxed tabular digits, never flipping; each cell ≥ 2.5ch. */
   .countdown {
     display: inline-flex;
     flex: none;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
     align-items: center;
     color: var(--primary12);
   }
 
   .cells {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-2);
   }
@@ -178,6 +190,7 @@
   .fieldBar {
     display: flex;
     flex: 1 1 auto;
+    min-inline-size: 0;
     align-items: center;
     justify-content: center;
     gap: var(--size-px-2) var(--size-px-3);

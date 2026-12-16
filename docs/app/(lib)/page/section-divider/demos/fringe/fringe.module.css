@@ -1,5 +1,6 @@
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
 }
 
@@ -9,6 +10,7 @@
 
 .container {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-3);
   inline-size: min(100% - 2 * var(--fgd-space-margin), var(--fgd-container-content));
   margin-inline: auto;
