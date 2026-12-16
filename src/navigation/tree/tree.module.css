@@ -1,0 +1,137 @@
+/*
+ * Tree (§9.18) [D224]. Parts: base (role tree), group (a folder's children,
+ * on the hairline guide), item (role treeitem), row, toggle (the D109 glyph's
+ * cell), icon, label, link, end (what follows the name). Colors are role variables only.
+ */
+
+.row {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base,
+  .group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A folder's children hang on the Sidebar Nav's hairline guide (§9.15). */
+  .group {
+    margin-inline-start: calc(var(--size-px-3) / 2 + var(--size-px-2));
+    border-inline-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .item {
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+
+  .item:focus-visible {
+    outline: none;
+  }
+
+  /* A row: a 44 px target, the glyph's cell, the icon, the name. */
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-1);
+    box-sizing: border-box;
+    min-block-size: var(--fgd-size-hit);
+    padding-inline: var(--size-px-1) var(--size-px-2);
+    border-radius: var(--radius-1);
+    color: var(--primary12);
+    cursor: pointer;
+  }
+
+  /* The picked row's bar, over the guide: a border, so it survives forced colors. */
+  .row::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--border-size-1));
+    border-inline-start: 0 solid var(--primary12);
+    pointer-events: none;
+  }
+
+  .toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--size-px-3);
+  }
+
+  .icon {
+    flex: none;
+    color: var(--role-muted);
+  }
+
+  .label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* What follows the name: a count, a Badge, at the row's end. */
+  .end {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--role-muted);
+  }
+
+  .link {
+    color: inherit;
+    text-decoration-line: none;
+  }
+}
+
+@layer states {
+  /*
+   * Hover [D181]: as the Sidebar Nav's rows, an ink and never a fill, so it
+   * reads on every ground: the name takes --role-link-hover, underlined
+   * where that ink is --primary12 (--fgd-link-hover-line, the tinted and
+   * solid grounds). A fill would be the scope's --primary3, a band of
+   * another hue on a tinted page ground.
+   */
+  .row:hover .label {
+    color: var(--role-link-hover);
+    text-decoration-line: var(--fgd-link-hover-line);
+    text-decoration-color: var(--role-accent);
+    text-decoration-thickness: var(--border-size-1-5);
+  }
+
+  .item:focus-visible > .row {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: calc(-1 * var(--border-size-2));
+  }
+
+  .item[aria-selected='true'] > .row {
+    font-weight: var(--font-weight-7);
+  }
+
+  .item[aria-selected='true'] > .row::before {
+    border-inline-start-width: var(--border-size-2-25);
+  }
+
+  .item[aria-expanded='true'] > .row .icon {
+    color: var(--primary12);
+  }
+
+  /* Under forced colors the hover is the underline [D181]. */
+  @media (--forcedColors) {
+    .row:hover .label {
+      text-decoration-line: underline;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* An outline prints as it is open, without the glyphs. */
+    .toggle {
+      display: none;
+    }
+  }
+}

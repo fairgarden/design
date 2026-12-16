@@ -1,0 +1,54 @@
+# Record Header
+
+The top of an app’s record page, such as a member, a donor, an event or a document: where it sits, what it is, its key facts, what to do with it, and its sections.
+
+```tsx
+import { RecordHeader, RecordHeaderFact } from '@fairgarden/design/page/record-header'
+```
+
+It holds the page’s one `h1`. Its slots take the system’s own parts: a [Breadcrumb](../../navigation/breadcrumb/page.mdx), an [Avatar](../../feedback/avatar/page.mdx), a [Badge](../../feedback/badge/page.mdx) for the status, `RecordHeaderFact`s, [Buttons](../../actions/button/page.mdx) with a [Menu](../../overlays/menu/page.mdx) for more, and a [Tabs](../../navigation/tabs/page.mdx) list. Public pages open with a [Section Header](../section-header/page.mdx) instead.
+
+## A member
+
+import { DemoRecordHeaderMember } from './demos/member'
+
+<DemoRecordHeaderMember.Title />
+
+Below 768 px of the header the actions drop under the title; from 768 px they sit at the title row’s end. In print the actions and tabs stay on screen and the record’s name, status and facts print.
+
+<DemoRecordHeaderMember phone />
+
+[See Demo](./demos/member/)
+
+## API Reference
+
+import { TypesRecordHeader, TypesRecordHeaderAdditional } from './types'
+
+### RecordHeader
+
+<TypesRecordHeader.RecordHeader />
+
+### RecordHeaderFact
+
+<TypesRecordHeader.RecordHeaderFact />
+
+### Additional types
+
+<TypesRecordHeaderAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.18 (record header).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/page/record-header/demos/member.png */
+          url: '/page/record-header/demos/member.png',
+          alt: 'Record Header: a member',
+        },
+      ],
+    },
+  });

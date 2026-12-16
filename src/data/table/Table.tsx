@@ -30,7 +30,8 @@ import styles from './table.module.css'
  *   except a selection Checkbox, which follows §10.
  * - States: `expanded` (prioritize: the optional columns shown; a CVA
  *   state class, the root is not Base UI-managed); TableRow `selected` or
- *   a descendant `data-checked`, and `:target` → `rowBar`; `:target` also
+ *   a `data-checked` selection Checkbox in its lead cell, and `:target` →
+ *   `rowBar` (a checkbox in another cell is data); `:target` also
  *   sets the row header in weight 700; TableRow `inactive` → --role-muted;
  *   the sort Button `:hover` (not disabled) → the bare-text underline on the
  *   label (--role-accent, --border-size-2, offset --size-px-1) [D181], `:active` →

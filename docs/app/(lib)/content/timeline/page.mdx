@@ -22,7 +22,7 @@ import { DemoTimelineTrail } from './demos/trail'
 
 `trail` is the default. The first entry draws the origin, the last the terminal, and the others waypoints; `stage="current"` draws the "now" dot and sets `aria-current="step"`. `ongoing` keeps the last entry a waypoint and puts the terminal past it. Pass `marker` to override a shape. Dates sit above titles below 768 px of container, in a key column left of the spine from 768, and at 3 / gutter / 7 from 1024. `date-block` sets a `TimelineDateStack` (month, day, weekday) in a fixed key column with no spine. A `TimelineTitleLink` links a whole entry.
 
-<DemoTimelineTrail />
+<DemoTimelineTrail phone />
 
 [See Demo](./demos/trail/)
 
@@ -34,7 +34,7 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 `agenda` groups sessions under `TimelineDay`s: a date head in the heading ink, a scope caption that states the time zone once, then sessions led by the » marker in the accent. `TimelineSessionTitle` joins its `meta` with the serif's pipe and a no-break space, so a pipe never starts a line. Say "Happening now" or "Past" in `TimelineMeta`.
 
-<DemoTimelineAgenda />
+<DemoTimelineAgenda phone />
 
 [See Demo](./demos/agenda/)
 

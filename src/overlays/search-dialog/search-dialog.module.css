@@ -4,8 +4,7 @@
  * triggerBox, triggerMain, magnifier, triggerLabel, kbd, backdrop,
  * viewport, popup, box, inputRow, input, esc, escKey, closeIcon, results,
  * scroll, list, group, groupLabel, item, itemHead, itemIcon, itemTitle,
- * match, sectionTitle, score, description, empty, stats, statsText,
- * visuallyHidden.
+ * match, sectionTitle, score, description, empty, stats, statsText.
  *
  * The frame is the expanding box's: one radius (--xb-radius) and one
  * --border-size-2 edge in both states, --role-rule on the trigger and
@@ -402,18 +401,6 @@
     border-block-start: var(--border-size-1) solid var(--role-rule);
   }
 
-  .visuallyHidden {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
   @media (--motionOK) {
     .esc {
       transition: border-color var(--fgd-duration-quick) var(--ease-out-3);
@@ -459,6 +446,14 @@
 
   .esc:hover:not(:focus-visible) {
     border-color: var(--primary12);
+  }
+
+  /* Forced colors flatten the edge's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
+  @media (--forcedColors) {
+    .esc:hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: var(--border-size-2);
+    }
   }
 
   .esc:focus-visible {

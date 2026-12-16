@@ -7,8 +7,9 @@ import type { ContentFrameProps } from '@fairgarden/docs/CodeHighlighter/types'
 import { useScrollAnchor } from '@fairgarden/docs/useScrollAnchor'
 
 import type { CodeBlockOptions } from '../code-block/CodeBlock'
-import { SWAP_ANCHOR_MS, variantItems } from '../code-block/CodeBlockFrame'
+import { isOn, SWAP_ANCHOR_MS, variantItems } from '../code-block/CodeBlockFrame'
 import { useCodeBlockWords } from '../code-block/CodeBlockWords'
+import { Toggle } from '../../actions/toggle'
 import { Select } from '../../forms/select'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -37,9 +38,12 @@ import styles from './demo.module.css'
  *   --fgd-duration-swap (instant under --motionNotOK). The error (the
  *   engine's, reported through a `CodeControllerContext`) is `role="alert"`
  *   in the danger roles, no shadow. A variant with no component has no
- *   stage: the code follows the variant bar.
+ *   stage: the code follows the variant bar. A `phone` demo's Toggle,
+ *   pressed, sets `data-phone` on the stage: the surface narrows to 360 px
+ *   (from --md-n-above; the Toggle shows only there).
  * - Parts: base (the root), frame (the one edge), bar (the variant bar),
- *   variantSelect (its Select trigger, in the top-start corner), stage
+ *   variantSelect (its Select trigger, in the top-start corner),
+ *   phoneToggle (a `phone` demo's width Toggle, at the bar's end), stage
  *   (holds the error, the focus target and the surface), error,
  *   focusTarget (a hidden button before the surface, which the engine's
  *   `useDemo().resetFocus()` focuses), preview (the surface). The code
@@ -55,7 +59,18 @@ import styles from './demo.module.css'
  */
 
 /** Demo's own content props: JSON, so a demo's props (`<DemoX collapse />`) can carry them. */
-export type DemoOptions = CodeBlockOptions
+export type DemoOptions = CodeBlockOptions & {
+  /**
+   * Offers the preview at a phone's width, for a demo whose layout changes
+   * there (`<DemoX phone />`): a "Phone Width" toggle (the words' `phone`)
+   * at the bar's end, from --md-n-above of viewport, narrows the surface
+   * to 360 px with the phone page's --size-px-3 margin, so a component that
+   * lays out by its own width shows its phone layout, and a framed preview
+   * (an email, a page) its narrow one. A fence flag arrives as `'true'`.
+   * Default `false`.
+   */
+  phone?: boolean | 'true'
+}
 
 /** Demo's CVA function. */
 export const demo = cva(styles.base, {
@@ -96,6 +111,7 @@ export type DemoFrameProps = ContentFrameProps<object> & {
  */
 export function DemoFrame(props: DemoFrameProps) {
   const { component, children, renderPreview, primary, secondary, className } = props
+  const offered = isOn((props as DemoOptions).phone)
   const scope = useScopeAttributes()
   const words = useCodeBlockWords()
   const { variants, selectedVariant, selectVariant, hasComponent, error, focusRef } =
@@ -106,6 +122,9 @@ export function DemoFrame(props: DemoFrameProps) {
   const { containerRef, anchorScroll } = useScrollAnchor<HTMLDivElement>()
   const barRef = React.useRef<HTMLDivElement | null>(null)
   const items = React.useMemo(() => variantItems(variants), [variants])
+  // The phone-width toggle, where the demo asks for it, the site gives its words and there is a preview to narrow.
+  const phoneToggle = offered && words.phone != null && (hasComponent || renderPreview != null)
+  const [phone, setPhone] = React.useState(false)
 
   const changeVariant = (value: string) => {
     if (barRef.current) anchorScroll(barRef.current, SWAP_ANCHOR_MS)
@@ -115,8 +134,9 @@ export function DemoFrame(props: DemoFrameProps) {
   return (
     <div {...scope} className={demo({ primary, secondary, className })}>
       <div ref={containerRef} className={styles.frame}>
-        {items.length > 1 ? (
+        {items.length > 1 || phoneToggle ? (
           <div ref={barRef} className={styles.bar}>
+            {items.length > 1 ? (
             <Select
               aria-label={words.variant}
               items={items}
@@ -130,11 +150,17 @@ export function DemoFrame(props: DemoFrameProps) {
               secondary={secondary}
               className={styles.variantSelect}
             />
+            ) : null}
+            {phoneToggle ? (
+              <Toggle size="sm" icon="mobile" pressed={phone} onPressedChange={setPhone} className={styles.phoneToggle}>
+                {words.phone}
+              </Toggle>
+            ) : null}
           </div>
         ) : null}
         {/* A variant with no component has no preview to show, unless one is rendered for it. */}
         {hasComponent || renderPreview ? (
-          <div className={styles.stage}>
+          <div className={styles.stage} data-phone={phoneToggle && phone ? '' : undefined}>
             {error ? (
               <div role="alert" className={styles.error}>
                 {error}

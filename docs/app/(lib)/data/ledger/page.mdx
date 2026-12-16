@@ -1,0 +1,62 @@
+# Ledger
+
+A budget’s lines and an account’s transactions.
+
+```tsx
+import { BudgetLine, BudgetLines, Transaction, TransactionList } from '@fairgarden/design/data/ledger'
+```
+
+A budget line sets what was spent against what was budgeted: an outlined bar, the amounts in the locale’s currency, and what is left or how far over, in words. Over budget, the bar is full and hatched with the danger glyph, never a color alone.
+
+## A budget
+
+import { DemoLedgerBudget } from './demos/budget'
+
+<DemoLedgerBudget.Title />
+
+A `TransactionList` holds `Transaction`s, each with any content for what it was (a link to its record), a category and an optional `end` (a receipt). It sets each entry’s date in the locale’s medium style, what it was, its category, and its amount signed in the locale’s format, so in and out read in print and under forced colors.
+
+<DemoLedgerBudget />
+
+[See Demo](./demos/budget/)
+
+## API Reference
+
+import { TypesLedger, TypesLedgerAdditional } from './types'
+
+### BudgetLines
+
+<TypesLedger.BudgetLines />
+
+### BudgetLine
+
+<TypesLedger.BudgetLine />
+
+### TransactionList
+
+<TypesLedger.TransactionList />
+
+### Transaction
+
+<TypesLedger.Transaction />
+
+### Additional types
+
+<TypesLedgerAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.18 (ledger).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/data/ledger/demos/budget.png */
+          url: '/data/ledger/demos/budget.png',
+          alt: 'Ledger: a budget',
+        },
+      ],
+    },
+  });

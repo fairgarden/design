@@ -91,7 +91,7 @@ function RuleDot() {
 /**
  * A separator announced to assistive technology (Base UI). Use it where the
  * grouping would otherwise be unclear; typographic separators (· • | ›) are
- * text, composed from this module's `glyph` / `glyphInk` parts by the host.
+ * text, styled by the component that sets them.
  * `ruleDot` is horizontal only.
  */
 export function Separator(props: SeparatorProps) {

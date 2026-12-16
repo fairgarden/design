@@ -2,6 +2,19 @@
 
 ## 0.1.0-alpha.7
 
+- `TextDiff`, at `@fairgarden/design/content/text-diff`: two versions of a text as a redline or side by side, long unchanged stretches folded, for amendments and policy reviews. `diffText` gives the changes as data ([#24](https://github.com/fairgarden/design/pull/24))
+- Components for the organization's apps: `AccountMenu` and `NotificationMenu` for the Navigation Bar, `EditableTable`, `DateField`, `DateRangeField`, `TimeField` and `Calendar`, `CurrencyField` and `AmountPicker`, `AddressField`, `FileUpload`, `RecordHeader`, `FilterBar` and `SelectionBar`, `Tree`, `Stepper`, `ActivityFeed`, `CommentThread`, `Motion` and `Ballot`, `SortableList`, `EventCalendar` and `AddToCalendar`, `BudgetLines` and `TransactionList`, `MembershipCard`, `Pipeline` and `Connections`. Each composes from parts and takes every word as a prop ([#24](https://github.com/fairgarden/design/pull/24))
+- `MembershipCard` can be two-sided: `MembershipCardSides` holds the front and a `MembershipCardBack` with a larger code and its address written out, side by side on screen and joined at a dashed fold line in print ([#24](https://github.com/fairgarden/design/pull/24))
+- `SidebarNav` pages take an icon, a count and a status, and `rail` closes the column to 64 px of icons, its state kept by the app. Counts that load late never move the rows ([#24](https://github.com/fairgarden/design/pull/24))
+- Email builds of `TextDiff`, `Motion`, `TransactionList`, `AddToCalendar` and `MembershipCard`, at `@fairgarden/design/email/…`, checked against the web by the parity tests ([#24](https://github.com/fairgarden/design/pull/24))
+- `parseNumber` and `formatNumber`, at `@fairgarden/design/utils/numerals`: numbers read and written in the locale's digits and marks. `CurrencyField` and `EditableTable` use them, so "12.50" in German is a mistake, not 1,250 ([#24](https://github.com/fairgarden/design/pull/24))
+- A demo with `phone` shows a "Phone Width" toggle, from 768 px of window, that narrows its preview to 360 px. Sites give it the words' `phone` ([#24](https://github.com/fairgarden/design/pull/24))
+- Counts, pages and indexes in `AnnouncementBar`, `Pagination` and `Map` use the locale's digits, and labels' colons and list commas follow the language ([#24](https://github.com/fairgarden/design/pull/24))
+- A `Button` of `size="sm"` sets its glyph 8 px from its label, not 16 ([#24](https://github.com/fairgarden/design/pull/24))
+- Links in a `Menu` aren't underlined, the Search Dialog says nothing was found only once its index is built, and the Table's selection bar shows only for the row's own checkbox ([#24](https://github.com/fairgarden/design/pull/24))
+- Hovering the Search Dialog's Esc key, an `Avatar` link and a `FileTabs` control shows an outline in forced colors ([#24](https://github.com/fairgarden/design/pull/24))
+- Breaking: `Button`'s deprecated `onPress` and `PressCallback` are removed; use `onClick`. `Separator`'s unused `glyph` and `glyphInk` classes are removed ([#24](https://github.com/fairgarden/design/pull/24))
+
 ## 0.1.0-alpha.6
 
 - Right-to-left pages are supported throughout, and tested: every demo and every email is compared with its mirror image. Set `dir` on `<html>` with `getDirection(locale)` from `@fairgarden/design/utils/direction`; the Localization page shows how ([#22](https://github.com/fairgarden/design/pull/22))

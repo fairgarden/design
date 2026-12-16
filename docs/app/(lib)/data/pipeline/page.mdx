@@ -1,0 +1,54 @@
+# Pipeline
+
+People or work moving through stages, such as prospects to members or applications to decisions.
+
+```tsx
+import { Pipeline, PipelineStage } from '@fairgarden/design/data/pipeline'
+```
+
+Composed of `PipelineStage`s, each a section: its heading, count and an optional `end` (an Add button), over and count over its cards. From 768 px of it the stages stand side by side, scrolling sideways past four; below, a segmented [Toggle Group](../../actions/toggle/page.mdx) shows one stage at a time, since columns are unusable on a phone.
+
+## Recruiting
+
+import { DemoPipelineRecruiting } from './demos/recruiting'
+
+<DemoPipelineRecruiting.Title />
+
+Cards are yours: [Index Rows](../../content/index-rows/page.mdx) or [Cards](../../content/card/page.mdx). Moving one is the app’s too, with a [Menu](../../overlays/menu/page.mdx) or [Select](../../forms/select/page.mdx) on the card, which works from the keyboard and on a phone where dragging between columns wouldn’t.
+
+<DemoPipelineRecruiting phone />
+
+[See Demo](./demos/recruiting/)
+
+## API Reference
+
+import { TypesPipeline, TypesPipelineAdditional } from './types'
+
+### Pipeline
+
+<TypesPipeline.Pipeline />
+
+### PipelineStage
+
+<TypesPipeline.PipelineStage />
+
+### Additional types
+
+<TypesPipelineAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.19 (pipeline).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/data/pipeline/demos/recruiting.png */
+          url: '/data/pipeline/demos/recruiting.png',
+          alt: 'Pipeline: recruiting',
+        },
+      ],
+    },
+  });

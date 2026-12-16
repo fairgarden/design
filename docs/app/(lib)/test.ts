@@ -216,7 +216,8 @@ test.describe('the drawer on a phone', () => {
 
     await open()
     const tab = context.waitForEvent('page')
-    await drawer.getByRole('link', { name: 'Table', exact: true }).click({ modifiers: ['ControlOrMeta'] })
+    // Data's Table: the Email section has a Table too.
+    await drawer.getByRole('list', { name: 'Data' }).getByRole('link', { name: 'Table', exact: true }).click({ modifiers: ['ControlOrMeta'] })
     await (await tab).close()
     await expect(drawer).toBeVisible()
     await expect(page).toHaveURL('/data/chart')
@@ -321,4 +322,30 @@ test.describe('search', () => {
     await expect(dialog).toBeHidden()
     await expect(page).toHaveURL('/forms/select')
   })
+})
+
+// Each email demo's frame shows the email its own route renders (createEmailDemo:
+// app/preview/<docs path>/demos/<name>/route.tsx); a demo without one frames a 404.
+const emailDemos = fs
+  .readdirSync(path.join(directory, 'email'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(directory, 'email', entry.name, 'demos')))
+  .flatMap((entry) =>
+    fs
+      .readdirSync(path.join(directory, 'email', entry.name, 'demos'), { withFileTypes: true })
+      .filter((demo) => demo.isDirectory())
+      .map((demo) => `/preview/email/${entry.name}/demos/${demo.name}`)
+  )
+
+test.describe('every email demo', () => {
+  test('is found', () => {
+    expect(emailDemos.length).toBeGreaterThan(20)
+  })
+
+  for (const route of emailDemos) {
+    test(`${route} serves its email`, async ({ request }) => {
+      const response = await request.get(route)
+      expect(response.status()).toBe(200)
+      expect(await response.text()).toContain('<html')
+    })
+  }
 })

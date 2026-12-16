@@ -1,0 +1,154 @@
+/*
+ * Ledger (§8.18) [D233]. Parts: budget, line (`over`), lineHead, lineName,
+ * lineAmounts, track, bar (--budget-ratio), overBar (the bar hatched, §4), lineNote;
+ * transactions, entry, entryDate, entryMain, entryName, entryCategory,
+ * entryAmount, entryEnd. Colors are role variables only.
+ */
+
+.overBar {
+  composes: patternHatch from '../../utils/pattern.module.css';
+}
+
+.lineName,
+.entryName {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.lineAmounts,
+.entryAmount {
+  composes: typeData from '../../utils/type.module.css';
+}
+
+.lineNote,
+.entryDate,
+.entryCategory {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  .budget,
+  .transactions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--primary12);
+  }
+
+  /* A budget line: also a title link's positioned ancestor, for a label that links to the line's entries [D157]. */
+  .line {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    padding-block: var(--size-px-3);
+    border-block-end: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .lineHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--size-px-1) var(--size-px-3);
+  }
+
+  .lineAmounts,
+  .entryAmount {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* An outlined track and its solid bar: a line and a fill [D12]. */
+  .track {
+    display: block;
+    block-size: var(--size-px-2);
+    border: var(--border-size-1) solid var(--primary12);
+  }
+
+  .bar {
+    display: block;
+    inline-size: calc(var(--budget-ratio, 0) * 100%);
+    block-size: 100%;
+    background-color: var(--role-pill);
+  }
+
+  .lineNote {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-1);
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+
+  /*
+   * A transaction: its date, what it was over its category, its amount at
+   * the end. The row is a title link's positioned ancestor [D157], so a
+   * link to its record (Link kind="title") takes the row and no more.
+   */
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      'date amount end'
+      'main amount end';
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 var(--size-px-3);
+    padding-block: var(--size-px-2);
+    border-block-end: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .entryDate {
+    grid-area: date;
+    color: var(--role-muted);
+  }
+
+  .entryMain {
+    grid-area: main;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--size-px-2);
+    min-inline-size: 0;
+  }
+
+  .entryName {
+    color: var(--primary12);
+    overflow-wrap: anywhere;
+  }
+
+  .entryCategory {
+    color: var(--role-muted);
+  }
+
+  .entryAmount {
+    grid-area: amount;
+    align-self: center;
+  }
+
+  /* Positioned after the title link, so a receipt link or a Menu here stays over its stretched area. */
+  .entryEnd {
+    position: relative;
+    grid-area: end;
+    align-self: center;
+  }
+}
+
+@layer variants {
+  /* Over budget: the bar full and hatched (`overBar`), the note in the danger ink beside its glyph. */
+  .over .lineNote {
+    color: var(--role-danger-text);
+  }
+}
+
+@layer print {
+  @media print {
+    .bar {
+      print-color-adjust: exact;
+    }
+
+    .line,
+    .entry {
+      break-inside: avoid;
+    }
+  }
+}

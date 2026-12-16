@@ -465,7 +465,7 @@ type CreateTypes = ReturnType;
 The engine's demo factory options (`createDemoFactory` from `@fairgarden/docs/abstractCreateDemo`).
 
 ```typescript
-type DemoFactoryOptions<T extends {} = CodeBlockOptions> = AbstractCreateDemoOptions<T>;
+type DemoFactoryOptions<T extends {} = DemoOptions> = AbstractCreateDemoOptions<T>;
 ```
 
 ### DemoTitleProps

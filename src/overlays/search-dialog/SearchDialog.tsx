@@ -54,7 +54,7 @@ import type { SearchDialogVariants } from './variants'
  *   backdrop, viewport, popup, box, inputRow, input, esc, escKey,
  *   closeIcon, results, scroll, list, group, groupLabel, item, itemHead,
  *   itemIcon, itemTitle, match, sectionTitle, score, description, empty,
- *   stats, statsText, visuallyHidden.
+ *   stats, statsText.
  * - Scope: the trigger spreads the page scope; the popup renders in its
  *   Base UI Portal as a nested `white` scope, face --primary1.
  * - Container: none; the dialog is page frame: below --md-n-above the
@@ -141,7 +141,10 @@ type SearchDialogOwnProps = {
   label: string
   /** The close control's accessible name: "Close search". */
   closeLabel: React.ReactNode
-  /** The empty row: "No results for 'hemlok'", from a function given the query, or words without it. */
+  /**
+   * The empty row: "No results for 'hemlok'", from a function given the query,
+   * or words without it. Shown once the index is built, never while it loads.
+   */
   emptyText: Words<[query: string]>
   /**
    * The status under the results, announced politely: "Found 12 in 3ms", from
@@ -460,6 +463,7 @@ export function SearchDialog(props: SearchDialogProps): React.JSX.Element {
         label={label}
         closeLabel={closeLabel}
         emptyText={emptyText}
+        ready={isReady}
         statusText={statusText}
         escapeLabel={keyboardShortcut ? keyLabels?.escape : undefined}
         results={current}

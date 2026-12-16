@@ -1,0 +1,31 @@
+/*
+ * Status Mark: a §1.5.4 status glyph standing alone in a row, beside its
+ * word (a connection's state, an over-budget note, a file's error, a
+ * sidebar row's status). It is its own scope in its status scale [D129], so
+ * its shape and inner mark take --role-status (the scale's step 11) and its
+ * knockouts and the outline disc --role-status-fill, as the Badge's glyph.
+ */
+@layer base {
+  .mark {
+    flex: none;
+    display: block;
+    inline-size: var(--size-px-3);
+    block-size: var(--size-px-3);
+    overflow: visible;
+    color: var(--role-status);
+    fill: var(--role-status-fill);
+    stroke: var(--role-status-fill);
+    stroke-width: var(--border-size-1-5);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (--forcedColors) {
+    .mark {
+      forced-color-adjust: none;
+      color: CanvasText;
+      fill: Canvas;
+      stroke: Canvas;
+    }
+  }
+}

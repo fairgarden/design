@@ -71,9 +71,6 @@ export const button = cva(styles.base, {
 
 type ButtonVariants = VariantProps<typeof button>
 
-/** Handler type of the deprecated `onPress` alias, kept for existing callers. */
-export type PressCallback = (event: React.MouseEvent<HTMLButtonElement>) => void
-
 type ClickEvent = Parameters<NonNullable<BaseButton.Props['onClick']>>[0]
 type PointerDownEvent = Parameters<NonNullable<BaseButton.Props['onPointerDown']>>[0]
 type KeyUpEvent = Parameters<NonNullable<BaseButton.Props['onKeyUp']>>[0]
@@ -110,11 +107,6 @@ type ButtonCommonProps = Omit<BaseButton.Props, 'children'> & {
     secondary?: ButtonVariants['secondary']
     /** Which side of the label the glyph sits on (a `text` Button's chevron trails). */
     iconPosition?: 'start' | 'end'
-    /**
-     * Called on click, after `onClick`.
-     * @deprecated Use `onClick`. Kept as an alias from the react-aria Button.
-     */
-    onPress?: PressCallback
   }
 
 type LabelledButtonProps = {
@@ -176,7 +168,6 @@ export function Button(props: ButtonProps) {
     secondary,
     icon,
     iconPosition = 'start',
-    onPress,
     onClick,
     className,
     children,
@@ -238,7 +229,6 @@ export function Button(props: ButtonProps) {
     }
     restWidth.current = event.currentTarget.getBoundingClientRect().width
     onClick?.(event)
-    onPress?.(event)
   }
 
   const variants = {

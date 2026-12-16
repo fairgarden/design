@@ -85,6 +85,14 @@ import { DemoDemoFramed } from './demos/framed'
 
 [See Demo](./demos/framed/)
 
+## Phone width
+
+Pass `phone` to a demo whose layout changes at a phone's width, and its bar gets a "Phone Width" toggle (the words' `phone`) at its end. Pressed, the preview narrows to 360 px inside dashed edges, with the phone page's 16 px margin, so a component that lays out by its own width shows its phone layout, and a framed preview (an email, a page frame) its narrow one, since its viewport is that wide. The toggle shows from 768 px of viewport: on a phone the preview is already about that narrow. On this site every demo of a component with container rules takes `phone`, and so does every email demo. A site that gives no `phone` word shows no toggle.
+
+```mdx
+<DemoStepperSignup phone />
+```
+
 ## Print
 
 The preview prints as rendered, never split across pages; components inside it carry their own print fallbacks. The variant bar prints the selected variant's name, a runtime error prints in flow above the preview, and the code prints in full with the window open, black on white.

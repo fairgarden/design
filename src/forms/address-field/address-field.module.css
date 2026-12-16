@@ -1,0 +1,52 @@
+/*
+ * Address Field (§10.26) [D235]. Parts: base (the Fieldset, the container),
+ * row, and a class per part (line1, line2, city, region, postal) for its
+ * share of a row. Colors are role variables only.
+ */
+
+@layer base {
+  /* Full width: a container can't take its width from its content. */
+  .base {
+    container-type: inline-size;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+  }
+
+  /* Baseline: every field on its own line. */
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+  }
+
+  .line1,
+  .line2,
+  .city,
+  .region,
+  .postal {
+    min-inline-size: 0;
+  }
+
+  /* From 480 px of the fieldset, city, region and postal code share a line. */
+  @container (width >= 480px) {
+    .row {
+      flex-direction: row;
+    }
+
+    .city,
+    .region {
+      flex: 2 1 0;
+    }
+
+    .postal {
+      flex: 1 1 0;
+    }
+
+    .line1,
+    .line2 {
+      flex: 1 1 auto;
+    }
+  }
+}

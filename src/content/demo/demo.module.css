@@ -1,7 +1,8 @@
 /*
  * Demo. Parts: `base` (the root, holding the frame), `frame` (the one edge
  * around preview and code), `bar` (the variant bar), `variantSelect` (its
- * Select trigger, in the top-start corner), `stage` (holds the error and
+ * Select trigger, in the top-start corner), `phoneToggle` (a `phone` demo's
+ * width toggle, at the bar's end), `stage` (holds the error and
  * the surface), `error`, `focusTarget` (a hidden button the focus can be
  * sent back to), `preview` (the surface), `target` (a hidden `#slug`
  * scroll target, rendered with the code and placed at the root's top),
@@ -136,6 +137,39 @@
    * doubles as its top and start edges, its outer corner follows the
    * frame's, and its inner corner rounds so it reads as its own chip.
    */
+  /*
+   * A `phone` demo's toggle, at the bar's end (with or without the variant
+   * Select): from --md-n-above only, since on a phone or a small tablet the
+   * preview is already about that narrow.
+   */
+  .bar > .phoneToggle {
+    display: none;
+    align-self: center;
+    margin-block: var(--size-px-1);
+    margin-inline: auto var(--size-px-2);
+  }
+
+  @media (--md-n-above) {
+    .bar > .phoneToggle {
+      display: inline-flex;
+    }
+
+    /*
+     * Phone width: the surface 360 px wide inside its dashed edges
+     * (--size-xs, the phone viewport the system lays out for) with the
+     * phone page's --size-px-3 margin, centred, so a component sees a
+     * phone's width and a framed preview a phone's viewport.
+     */
+    .stage[data-phone] > .preview {
+      --demo-inset: var(--size-px-3);
+
+      box-sizing: border-box;
+      inline-size: calc(var(--size-xs) + 2 * var(--border-size-1));
+      margin-inline: auto;
+      border-inline: var(--border-size-1) dashed var(--role-rule);
+    }
+  }
+
   .bar > .variantSelect {
     inline-size: auto;
     min-inline-size: var(--size-px-11);
@@ -167,6 +201,11 @@
     /* The preview never splits across pages; the code block keeps its own rule. */
     .stage {
       break-inside: avoid;
+    }
+
+    /* The phone-width toggle is the screen's: it doesn't print. */
+    .bar > .phoneToggle {
+      display: none;
     }
 
     /* The variant bar prints the selected variant's name as text. */

@@ -22,6 +22,7 @@ import { ToastProvider } from '@fairgarden/design/feedback/toast'
 const codeBlockWords: CodeBlockWords = {
   files: 'Files',
   variant: 'Variant',
+  phone: 'Phone Width',
   transform: 'Transpile to JavaScript',
   switching: (target) => `Switching to ${target}…`,
   more: 'More actions',

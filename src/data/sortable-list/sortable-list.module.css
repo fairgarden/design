@@ -1,0 +1,100 @@
+/*
+ * Sortable List (§8.16) [D230]. Parts: base, list, item (`data-dragging`,
+ * `data-drop` before | after), handle, content, moves, announcer. Colors are
+ * role variables only.
+ */
+
+.content {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    color: var(--primary12);
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A row: the handle, the content, the move buttons; hairlines between. */
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--size-px-2) var(--size-px-3);
+    min-block-size: var(--fgd-size-hit);
+    padding-block: var(--size-px-2);
+    border: var(--border-size-1) solid transparent;
+    border-block-end-color: var(--role-hairline);
+  }
+
+  .handle {
+    display: inline-flex;
+    color: var(--role-muted);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .content {
+    min-inline-size: 0;
+  }
+
+  .moves {
+    display: flex;
+    gap: var(--size-px-1);
+  }
+
+  /* The drop line, drawn as a border on a pseudo-element so nothing moves. */
+  .item::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    display: none;
+    border-block-start: var(--border-size-2-25) solid var(--primary12);
+    pointer-events: none;
+  }
+
+  .announcer {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@layer states {
+  .item[data-dragging] {
+    border-style: dotted;
+    border-color: var(--role-rule);
+    color: var(--role-muted);
+  }
+
+  .item[data-drop='before']::before {
+    display: block;
+    inset-block-start: calc(-1 * var(--border-size-2));
+  }
+
+  .item[data-drop='after']::before {
+    display: block;
+    inset-block-end: calc(-1 * var(--border-size-2));
+  }
+
+  .handle:active {
+    cursor: grabbing;
+  }
+}
+
+@layer print {
+  @media print {
+    .handle,
+    .moves {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# Event Calendar
+
+A month of events and meetings, and a way to add one to the reader’s own calendar.
+
+```tsx
+import { AddToCalendar, EventCalendar, calendarFile } from '@fairgarden/design/data/event-calendar'
+```
+
+From 768 px of it, a month grid, each day listing its events as links; below, the days that have events as a list, since seven columns are unreadable on a phone. Weekdays, the week’s first day, names and digits come from the locale, as in the [Date Field](../../forms/date-field/page.mdx).
+
+## A month
+
+import { DemoEventCalendarMonth } from './demos/month'
+
+<DemoEventCalendarMonth.Title />
+
+`renderEvent` draws an event’s content inside its link, a status or a tag beside its title. `AddToCalendar` is a [Menu](../../overlays/menu/page.mdx) offering Google Calendar, Outlook and an iCalendar file made in the browser (`calendarFile`), with every word, the services’ names too, passed in.
+
+<DemoEventCalendarMonth phone />
+
+[See Demo](./demos/month/)
+
+## API Reference
+
+import { TypesEventCalendar, TypesEventCalendarAdditional } from './types'
+
+### EventCalendar
+
+<TypesEventCalendar.EventCalendar />
+
+### AddToCalendar
+
+<TypesEventCalendar.AddToCalendar />
+
+### Additional types
+
+<TypesEventCalendarAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.20 (event calendar).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/data/event-calendar/demos/month.png */
+          url: '/data/event-calendar/demos/month.png',
+          alt: 'Event Calendar: a month',
+        },
+      ],
+    },
+  });

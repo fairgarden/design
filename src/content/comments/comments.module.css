@@ -1,0 +1,114 @@
+/*
+ * Comments (§12.25) [D228]. Parts: base (the thread), comment, avatar, main,
+ * head, author, time, body, actions, replies (one level in, on the hairline
+ * guide), composer, composerActions. Colors are role variables only.
+ */
+
+.head {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.body {
+  composes: typeBody from '../../utils/type.module.css';
+}
+
+.time {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base,
+  .replies {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--primary12);
+  }
+
+  .comment {
+    display: grid;
+    grid-template-columns: var(--size-px-7) minmax(0, 1fr);
+    gap: var(--size-px-3);
+    padding: 0;
+  }
+
+  .avatar {
+    display: grid;
+    justify-items: center;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--size-px-1) var(--size-px-2);
+    margin: 0;
+  }
+
+  .author {
+    font-weight: var(--font-weight-7);
+  }
+
+  .time {
+    color: var(--role-muted);
+  }
+
+  .body {
+    overflow-wrap: break-word;
+  }
+
+  .body > * {
+    margin-block: 0;
+  }
+
+  .body > * + * {
+    margin-block-start: var(--size-px-2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-2);
+  }
+
+  /* Replies: one level in, on a hairline guide. */
+  .replies {
+    margin-block-start: var(--size-px-3);
+    padding-inline-start: var(--size-px-3);
+    border-inline-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+  }
+
+  .composerActions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@layer print {
+  @media print {
+    .actions,
+    .composer {
+      display: none;
+    }
+
+    .comment {
+      break-inside: avoid;
+    }
+  }
+}

@@ -6,4 +6,6 @@ export const directionalIcons: ReadonlySet<IconName> = new Set<IconName>([
   'chevron_left',
   'chevron_right',
   'open_in_new',
+  'left_panel_close',
+  'left_panel_open',
 ])

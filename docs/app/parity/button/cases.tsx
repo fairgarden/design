@@ -57,3 +57,22 @@ for (const { id, ground, field } of grounds) {
     }
   }
 }
+
+// A leading glyph, --size-px-3 from the label, --size-px-2 on a small button.
+for (const size of ['sm', 'md'] as const) {
+  for (const variant of ['text', 'outline'] as const) {
+    cases[`${variant}-${size}-icon`] = {
+      web: () => (
+        <Button variant={variant} size={size} icon="add" render={<a href={href} />} nativeButton={false}>
+          Add Filter
+        </Button>
+      ),
+      email: () => (
+        <EmailButton href="https://example.org" variant={variant} size={size} icon="add">
+          Add Filter
+        </EmailButton>
+      ),
+      targets: [{ web: { role: 'link', name: 'Add Filter' }, email: { role: 'link', name: 'Add Filter' }, checks: ['paint', 'type', 'box', 'text'] }],
+    }
+  }
+}

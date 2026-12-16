@@ -2,6 +2,8 @@
 
 import * as React from 'react'
 
+import { useLocale } from './ClientProvider'
+import { formatInteger } from './numerals'
 import { secondaryScaleVariants, type RadixScale } from './scales'
 import { toScopeAttributes, useScope, type Tone } from './scope'
 import { MARKER_PX } from './tokens'
@@ -124,9 +126,10 @@ export type MarkerIndexProps = Omit<React.ComponentPropsWithRef<'span'>, 'childr
  */
 export function MarkerIndex(props: MarkerIndexProps) {
   const { value, digits = 2, className, ...rest } = props
+  const { locale } = useLocale()
   return (
     <span {...rest} className={className ? `${styles.markerIndex} ${className}` : styles.markerIndex}>
-      {String(value).padStart(digits, '0')}
+      {formatInteger(value, locale, digits)}
     </span>
   )
 }

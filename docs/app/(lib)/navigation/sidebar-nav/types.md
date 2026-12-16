@@ -19,16 +19,23 @@ nothing moves around it. Hidden in print.
 
 **SidebarNav Props:**
 
-| Prop        | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                           |
-| :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label\*     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Documentation".                                                                                                                                                 |
-| collapsible | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | Groups become independent Collapsibles, each heading with the D109&#xA;glyph; the group holding the current page opens by default. Default&#xA;`false`: every group open, no toggles. |
-| currentPath | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path; its link takes `aria-current="page"`.                                                                                                                    |
-| items\*     | `SidebarNavItem[]`                                                                                                                                                                                                                                                                                                                                 | -       | The page tree: groups (a caps heading over its pages) and, rarely,&#xA;top-level pages. Plain data, so the desktop column and the drawer&#xA;render the same object.                  |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted \[D133].                                                                                                                                |
-| renderLink  | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`.&#xA;Default: a plain `<a href>`.                                                                                       |
-| secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                      |
-| toggleLabel | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The accessible name of a linked group's toggle: "Guides pages", from&#xA;a function given the group's title.                                                                          |
+| Prop              | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                           |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| label\*           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Documentation".                                                                                                                                                 |
+| collapseLabel     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The button's name while open: "Close the sidebar".                                                                                                                                    |
+| collapsed         | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | In the rail. Keep it in a preference the first render reads, so the&#xA;page never paints the column and then the rail \[D219]. Uncontrolled&#xA;without it.                          |
+| collapsible       | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | Groups become independent Collapsibles, each heading with the D109&#xA;glyph; the group holding the current page opens by default. Default&#xA;`false`: every group open, no toggles. |
+| countLabel        | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | A page's count as words, read instead of the digits: "3 new", from a function given the count. Default: the digits.                                                                   |
+| currentPath       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path; its link takes `aria-current="page"`.                                                                                                                    |
+| defaultCollapsed  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The rail's initial state, uncontrolled. Default `false`.                                                                                                                              |
+| expandLabel       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The button's name in the rail: "Open the sidebar".                                                                                                                                    |
+| items\*           | `SidebarNavItem[]`                                                                                                                                                                                                                                                                                                                                 | -       | The page tree: groups (a caps heading over its pages) and, rarely,&#xA;top-level pages. Plain data, so the desktop column and the drawer&#xA;render the same object.                  |
+| onCollapsedChange | `((collapsed: boolean) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called with the next state when the rail button is pressed.                                                                                                                           |
+| primary           | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted \[D133].                                                                                                                                |
+| rail              | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The column can close to a rail of icons, by a button at its top:&#xA;wide screens only, so pass it to the column's SidebarNav, never the&#xA;drawer's. Default `false`.               |
+| renderLink        | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`.&#xA;Default: a plain `<a href>`.                                                                                       |
+| secondary         | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                      |
+| toggleLabel       | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The accessible name of a linked group's toggle: "Guides pages", from&#xA;a function given the group's title.                                                                          |
 
 ## Additional Types
 
@@ -60,17 +67,97 @@ type SidebarNavItem = {
    * current page.
    */
   defaultOpen?: boolean;
+  /** A leading icon, as an app's navigation has; the rail shows it alone (without one, the title's first letter). */
+  icon?:
+    | 'link'
+    | 'menu'
+    | 'search'
+    | 'circle'
+    | 'arrow_forward'
+    | 'arrow_upward'
+    | 'expand_more'
+    | 'close'
+    | 'remove'
+    | 'add'
+    | 'check'
+    | 'chevron_right'
+    | 'chevron_left'
+    | 'more_horiz'
+    | 'more_vert'
+    | 'play_arrow'
+    | 'pause'
+    | 'download'
+    | 'zoom_in'
+    | 'zoom_out'
+    | 'recenter'
+    | 'help'
+    | 'mail'
+    | 'content_copy'
+    | 'open_in_new'
+    | 'restart_alt'
+    | 'description'
+    | 'widgets'
+    | 'deployed_code'
+    | 'format_h2'
+    | 'format_h3'
+    | 'person'
+    | 'notifications'
+    | 'edit'
+    | 'filter_list'
+    | 'left_panel_close'
+    | 'left_panel_open'
+    | 'calendar_today'
+    | 'event'
+    | 'upload'
+    | 'attach_file'
+    | 'folder'
+    | 'folder_open'
+    | 'drag_indicator'
+    | 'arrow_downward'
+    | 'mobile';
+  /** A count at the row's end: new applications, unread messages. `0` shows none. */
+  count?: number;
+  /** A status glyph at the row's end: a page that needs attention. */
+  status?: Status;
+  /** The status as words, read with the glyph: "Needs review". */
+  statusLabel?: string;
 };
 ```
 
 ### SidebarNavProps
 
-Props for SidebarNav: `nav` props, the page tree, the current path and the color axes.
+Props for SidebarNav: `nav` props, the page tree, the current path, the rail and the color axes.
 
 ```typescript
 type SidebarNavProps = (
-  | { collapsible: boolean | undefined; toggleLabel: Words<[string]> }
-  | { collapsible?: false; toggleLabel?: Words<[string]> }
+  | {
+      collapsible: boolean | undefined;
+      toggleLabel: Words<[string]>;
+      rail: boolean | undefined;
+      collapseLabel: React.ReactNode;
+      expandLabel: React.ReactNode;
+    }
+  | {
+      collapsible: boolean | undefined;
+      toggleLabel: Words<[string]>;
+      rail?: false;
+      collapseLabel?: React.ReactNode;
+      expandLabel?: React.ReactNode;
+    }
+  | {
+      collapsible?: false;
+      toggleLabel?: Words<[string]>;
+      rail: boolean | undefined;
+      collapseLabel: React.ReactNode;
+      expandLabel: React.ReactNode;
+    }
+  | {
+      collapsible?: false;
+      toggleLabel?: Words<[string]>;
+      rail?: false;
+      collapseLabel?: React.ReactNode;
+      expandLabel?: React.ReactNode;
+    }
 ) & {
   /**
    * The page tree: groups (a caps heading over its pages) and, rarely,
@@ -87,6 +174,18 @@ type SidebarNavProps = (
    * Default: a plain `<a href>`.
    */
   renderLink?: (href: string) => ReactElement;
+  /**
+   * In the rail. Keep it in a preference the first render reads, so the
+   * page never paints the column and then the rail [D219]. Uncontrolled
+   * without it.
+   */
+  collapsed?: boolean;
+  /** The rail's initial state, uncontrolled. Default `false`. */
+  defaultCollapsed?: boolean;
+  /** Called with the next state when the rail button is pressed. */
+  onCollapsedChange?: (collapsed: boolean) => void;
+  /** A page's count as words, read instead of the digits: "3 new", from a function given the count. Default: the digits. */
+  countLabel?: Words<[number]>;
   /** Override the scope's primary. Never defaulted [D133]. */
   primary?:
     | 'ruby'
@@ -144,6 +243,14 @@ type SidebarNavProps = (
     | 'yellow'
     | null;
 };
+```
+
+## External Types
+
+### Status
+
+```typescript
+type Status = 'info' | 'success' | 'warning' | 'danger';
 ```
 
 ## Export Groups

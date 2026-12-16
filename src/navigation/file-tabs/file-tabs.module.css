@@ -760,6 +760,17 @@
     background-color: var(--role-soft-hover);
   }
 
+  /*
+   * Forced colors flatten the fill, so a hover adds a --border-size-2
+   * outline, as on a Button [D181]: inset, where the focus ring sits.
+   */
+  @media (--forcedColors) {
+    .control:not(:disabled, [data-disabled]):hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: calc(-1 * var(--border-size-2));
+    }
+  }
+
   .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible))::before {
     box-shadow: 0 0 0 var(--file-tabs-host-radius) var(--role-soft-hover);
   }

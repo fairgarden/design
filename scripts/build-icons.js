@@ -62,6 +62,29 @@ const inventory = {
   deployed_code: 'deployed_code',
   format_h2: 'format_h2',
   format_h3: 'format_h3',
+  // The Navigation Bar's account and notification menus (§11.16, §11.17): the
+  // signed-in person without a photo, and the notifications bell.
+  person: 'person',
+  notifications: 'notifications',
+  // The editable table's row edit and its filter (§8.15).
+  edit: 'edit',
+  filter_list: 'filter_list',
+  // The Sidebar Nav's rail toggle (§9.15): the column closing to icons and opening again.
+  left_panel_close: 'left_panel_close',
+  left_panel_open: 'left_panel_open',
+  // Date fields and the event calendar (§10.23, §8.20).
+  calendar_today: 'calendar_today',
+  event: 'event',
+  // File upload and attachments, and the document tree (§10.24, §9.18).
+  upload: 'upload',
+  attach_file: 'attach_file',
+  folder: 'folder',
+  folder_open: 'folder_open',
+  // The sortable list's drag handle and its move buttons (§8.16).
+  drag_indicator: 'drag_indicator',
+  arrow_downward: 'arrow_downward',
+  // Demo's phone-width toggle (§12.12).
+  mobile: 'mobile',
 }
 
 // Tier → size (px) and target strokes (px): rest = the tier's stroke,

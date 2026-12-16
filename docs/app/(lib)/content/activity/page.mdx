@@ -1,0 +1,54 @@
+# Activity Feed
+
+Who did what to a record, and when: a member’s history, a document’s versions, an amendment’s path.
+
+```tsx
+import { ActivityFeed, ActivityItem } from '@fairgarden/design/content/activity'
+```
+
+An ordered list, newest first, each entry’s [Avatar](../../feedback/avatar/page.mdx) on the [Timeline](../timeline/page.mdx)’s dashed spine. An entry without an avatar takes a ringed dot. `detail` links what changed: a [Text Diff](../text-diff/page.mdx), a document.
+
+## History
+
+import { DemoActivityFeedHistory } from './demos/history'
+
+<DemoActivityFeedHistory.Title />
+
+Word each entry as a sentence after the actor’s name, and pass the time as a `<time>` element worded by the app.
+
+<DemoActivityFeedHistory />
+
+[See Demo](./demos/history/)
+
+## API Reference
+
+import { TypesActivityFeed, TypesActivityFeedAdditional } from './types'
+
+### ActivityFeed
+
+<TypesActivityFeed.ActivityFeed />
+
+### ActivityItem
+
+<TypesActivityFeed.ActivityItem />
+
+### Additional types
+
+<TypesActivityFeedAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.24 (activity feed).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/activity/demos/history.png */
+          url: '/content/activity/demos/history.png',
+          alt: 'Activity Feed: history',
+        },
+      ],
+    },
+  });

@@ -52,6 +52,11 @@ export type SearchDialogPopupProps = {
   label: string
   closeLabel: React.ReactNode
   emptyText: Words<[query: string]>
+  /**
+   * Whether the index is built. Until it is, no query has run, so an empty
+   * list says nothing: the empty words would be a false "no results".
+   */
+  ready: boolean
   statusText: Words<[count: number, elapsed: string]>
   /** The Escape key's words: the keyboard shortcut is on. */
   escapeLabel: string | undefined
@@ -120,6 +125,7 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
     label,
     closeLabel,
     emptyText,
+    ready,
     statusText,
     escapeLabel,
     results,
@@ -184,7 +190,7 @@ function SearchDialogPanel(props: SearchDialogPopupProps) {
         <ExpandingBoxExtra className={styles.results}>
           <ScrollArea kind="panel" maxBlockSize="none" className={styles.scroll}>
             <BaseAutocomplete.Empty className={styles.empty}>
-              {trimmed ? say(emptyText, trimmed) : null}
+              {ready && trimmed ? say(emptyText, trimmed) : null}
             </BaseAutocomplete.Empty>
             <BaseAutocomplete.List className={styles.list}>
               {(group: SearchResults[number]) => (

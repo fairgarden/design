@@ -23,7 +23,7 @@ import { DemoCardGridKinds } from './demos/kinds'
 
 `kind` is required. `editorial` and `block` grids run 1 column below 608 px of container, 2 from 608 and 3 from 944; `compact` grids 1 below 360, 2 below 704 and 4 from 704. `lead` puts one lead card across the grid, with Index Rows after it. The footer's "See all" is the standalone Link. Faced cards pad by the same container. `header` renders the §11.8 section header in the header slot: pass SectionHeader props (the grid is then labelled by its heading) or any node, such as a `SectionHeader` element. `CardGridHeader` still takes children for a hand-built header.
 
-<DemoCardGridKinds />
+<DemoCardGridKinds phone />
 
 [See Demo](./demos/kinds/)
 
@@ -35,7 +35,7 @@ import { DemoCardGridFiltered } from './demos/filtered'
 
 `CardGridToolbar` holds filter chips and sort; it is hidden in print. `CardGridCount` is a polite live region, so keep it mounted and change its text. When a filter leaves nothing, render an `EmptyState` with `filtered` in place of the list, name the filter and offer "Clear Filters".
 
-<DemoCardGridFiltered />
+<DemoCardGridFiltered phone />
 
 [See Demo](./demos/filtered/)
 

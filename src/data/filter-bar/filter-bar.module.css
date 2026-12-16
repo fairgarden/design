@@ -1,0 +1,111 @@
+/*
+ * Filter Bar and Selection Bar (§8.17) [D222]. Parts: base (the filter bar),
+ * views, filters, add, summary; selection (the docked bar), count,
+ * selectionActions, announcer (the count's live region while nothing is
+ * picked). Colors are role variables only.
+ */
+
+.summary,
+.count {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* One wrapping row: the view, the filters with Add and Clear, then the count at the end. */
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2) var(--size-px-3);
+    color: var(--primary12);
+  }
+
+  .views {
+    flex: none;
+    min-inline-size: 12ch;
+  }
+
+  .filters {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2);
+    min-inline-size: 0;
+  }
+
+  .add {
+    display: contents;
+  }
+
+  .summary {
+    flex: none;
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--role-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * The selection bar: the page's one bottom bar, transient [D89, D23, D75]:
+   * full width, opaque on the scope's ground, ≥ 44 px, a --border-size-2
+   * rule on its content side; it docks at the viewport's foot while its list
+   * is in view.
+   */
+  .selection {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--layer-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-2) var(--size-px-3);
+    box-sizing: border-box;
+    min-block-size: var(--fgd-size-hit);
+    padding-block: var(--size-px-2);
+    padding-inline: var(--fgd-space-margin);
+    border-block-start: var(--border-size-2) solid var(--primary12);
+    background-color: var(--role-ground);
+    color: var(--primary12);
+  }
+
+  .count {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .selectionActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2);
+  }
+
+  /* While nothing is picked, the count's live region stays, empty and unseen. */
+  .announcer {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .count {
+    font-weight: var(--font-weight-6);
+  }
+}
+
+@layer print {
+  @media print {
+    /* What acts on a list stays on screen; the count of a filtered list prints with it. */
+    .views,
+    .add,
+    .selection {
+      display: none;
+    }
+  }
+}

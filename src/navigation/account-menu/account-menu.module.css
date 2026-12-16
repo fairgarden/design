@@ -1,0 +1,142 @@
+/*
+ * Account Menu (§11.16) [D217]. Parts: trigger (a `text` Button whose content
+ * is the avatar), avatar, panel (the Popover popup), who, name, detail, links,
+ * item, link, action, preferences, preference, preferenceLabel. Colors are
+ * role variables only.
+ */
+
+.name {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.detail {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* The avatar is the button: its ring is the button's edge (below), and the focus ring goes around it. */
+  .trigger {
+    --fgd-focus-offset: var(--border-size-2);
+    flex: none;
+    padding-inline: 0;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+  }
+
+  .name,
+  .detail {
+    margin: 0;
+    color: var(--primary12);
+  }
+
+  /* An address can be any length, and has nowhere to break. */
+  .detail {
+    overflow-wrap: anywhere;
+    color: var(--role-muted);
+  }
+
+  .links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    padding: 0;
+  }
+
+  /* A row, pressed anywhere along it. */
+  .link {
+    display: flex;
+  }
+
+  /* A button among links: the same words, the same size, the row's start. */
+  .action {
+    justify-content: flex-start;
+    inline-size: 100%;
+    min-block-size: var(--fgd-size-hit);
+    padding-inline: 0;
+  }
+
+  .preferences {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+  }
+
+  /* Its name, and the choice at the end of its line, or under it where there is no room. */
+  .preference {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-2) var(--size-px-3);
+  }
+
+  .preferenceLabel {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+@layer variants {
+  /* A button among links: the links' words, not a button's (over the Button's size type role). */
+  .action {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+/*
+ * The avatar's ring is the trigger's own edge: a --border-size-1 --role-rule
+ * border on the button (over the text Button's none), so the outline morph
+ * [D204] grows out of the ring and lands back on it, as from a boxed
+ * button. Without an edge of its own the morph would start from the focus
+ * ring's box, 4 px outside the avatar. The avatar inside drops its ring
+ * and takes the 30 px within it, so the trigger stays a 32 px circle.
+ */
+@layer compounds {
+  .trigger {
+    border: var(--border-size-1) solid var(--role-rule);
+  }
+
+  .avatar {
+    --avatar-size: calc(var(--size-px-7) - 2 * var(--border-size-1));
+    --avatar-ring: 0px;
+  }
+}
+
+@layer states {
+  /* Hover and open step the ring to --primary12 (D140's step), as on a linked Avatar. */
+  .trigger:not([data-disabled]):hover,
+  .trigger[data-popup-open] {
+    border-color: var(--primary12);
+  }
+
+  /* Forced colors flatten the ring's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
+  @media (--forcedColors) {
+    .trigger:not([data-disabled]):hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: var(--border-size-2);
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* Chrome, not content. */
+    .trigger {
+      display: none;
+    }
+  }
+}

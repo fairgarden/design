@@ -1,0 +1,32 @@
+/*
+ * Currency Field and Amount Picker (§10.25) [D232]. Parts: field, symbol
+ * (the Input's affix), picker (the Fieldset), amounts (the Toggle Group),
+ * other. Colors are role variables only.
+ */
+
+@layer base {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .symbol {
+    color: var(--role-muted);
+  }
+
+  .picker {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+  }
+
+  .amounts {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .other {
+    max-inline-size: 24ch;
+  }
+}

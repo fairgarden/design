@@ -2,11 +2,19 @@
 
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { DisclosureGlyph, disclosureGlyphHost } from '../../disclosure/collapsible'
+import { Button } from '../../actions/button'
 import { Link } from '../../actions/link'
+import { Icon, type IconName } from '../../foundations/icon'
+import { Tooltip, TooltipPopup } from '../../overlays/tooltip'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
+import { formatInteger } from '../../utils/numerals'
+import type { Status } from '../../utils/StatusGlyph'
+import { StatusMark } from '../../utils/StatusMark'
 import { isCurrentPath } from '../../utils/navigation'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
@@ -14,12 +22,15 @@ import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './sidebar-nav.module.css'
 
 /*
- * Sidebar Navigation (§9.15) [D202]: the docs layout's page tree, one
- * component in the desktop column and inside the mobile drawer.
+ * Sidebar Navigation (§9.15) [D202, D219]: the docs layout's page tree, one
+ * component in the desktop column and inside the mobile drawer; an app's
+ * navigation too, its pages with icons, counts and statuses, and the column
+ * able to close to a rail of icons.
  *
  * Implementation (CSS Modules + CVA)
  * - Module: sidebar-nav.module.css; CVA function `sidebarNav`.
- * - Axes: `primary`, `secondary` → scales module classes.
+ * - Axes: `collapsed` (the rail) → `collapsed`; `primary`, `secondary` →
+ *   scales module classes.
  * - Compound variants: none. Defaults: none; color axes none.
  * - Color fallback: inherits the scope.
  * - States: group headings are Link `kind="nav"` (bare text): `:hover` →
@@ -33,8 +44,15 @@ import styles from './sidebar-nav.module.css'
  *   `data-panel-open` → the D109 glyph turns inward in --primary12; Panel
  *   `data-starting-style` / `data-ending-style` → the clip reveal, instant
  *   under --motionNotOK. `:focus-visible` → the ring, inset inside rows.
- * - Parts: base (the nav), groups, group, headingRow, heading, toggle,
- *   glyph, panel, list, item, link, label, labelText.
+ * - Parts: base (the nav), railToggle, groups, group, headingRow, heading,
+ *   toggle, glyph, panel, list, item, link, icon, initial, label, labelText,
+ *   marks (the count and status's slot), count, status.
+ * - Rail [D219, D241]: `collapsed` hides the headings, the labels (still
+ *   each link's name) and the subpages, and stacks each page's icon over a
+ *   slot for its count and status, held even when empty, so a count that
+ *   loads after the first render never resizes a row; a tooltip names the
+ *   page. The app keeps `collapsed`, in a
+ *   preference read before the first render; groups never persist.
  * - Scope: none. Container: none; its host (the docs layout's column or
  *   the drawer's Scroll Area) sets its width.
  * - Data: `items` is plain data ({ title, href, items }), so it can come
@@ -42,6 +60,9 @@ import styles from './sidebar-nav.module.css'
  */
 export const sidebarNav = cva(styles.base, {
   variants: {
+    collapsed: {
+      true: styles.collapsed,
+    },
     // Color axes: never defaulted, so an omitted prop inherits the scope [D133].
     primary: primaryScaleVariants,
     secondary: secondaryScaleVariants,
@@ -68,6 +89,14 @@ export interface SidebarNavItem {
    * current page.
    */
   defaultOpen?: boolean
+  /** A leading icon, as an app's navigation has; the rail shows it alone (without one, the title's first letter). */
+  icon?: IconName
+  /** A count at the row's end: new applications, unread messages. `0` shows none. */
+  count?: number
+  /** A status glyph at the row's end: a page that needs attention. */
+  status?: Status
+  /** The status as words, read with the glyph: "Needs review". */
+  statusLabel?: string
 }
 
 type SidebarNavCollapsibleProps =
@@ -86,8 +115,23 @@ type SidebarNavCollapsibleProps =
     }
   | { collapsible?: false; toggleLabel?: Words<[title: string]> }
 
-/** Props for SidebarNav: `nav` props, the page tree, the current path and the color axes. */
-export type SidebarNavProps = SidebarNavOwnProps & SidebarNavCollapsibleProps
+type SidebarNavRailProps =
+  | {
+      /**
+       * The column can close to a rail of icons, by a button at its top:
+       * wide screens only, so pass it to the column's SidebarNav, never the
+       * drawer's. Default `false`.
+       */
+      rail: boolean | undefined
+      /** The button's name while open: "Close the sidebar". */
+      collapseLabel: React.ReactNode
+      /** The button's name in the rail: "Open the sidebar". */
+      expandLabel: React.ReactNode
+    }
+  | { rail?: false; collapseLabel?: React.ReactNode; expandLabel?: React.ReactNode }
+
+/** Props for SidebarNav: `nav` props, the page tree, the current path, the rail and the color axes. */
+export type SidebarNavProps = SidebarNavOwnProps & SidebarNavCollapsibleProps & SidebarNavRailProps
 
 type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
     /**
@@ -105,6 +149,18 @@ type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
      * Default: a plain `<a href>`.
      */
     renderLink?: (href: string) => React.ReactElement
+    /**
+     * In the rail. Keep it in a preference the first render reads, so the
+     * page never paints the column and then the rail [D219]. Uncontrolled
+     * without it.
+     */
+    collapsed?: boolean
+    /** The rail's initial state, uncontrolled. Default `false`. */
+    defaultCollapsed?: boolean
+    /** Called with the next state when the rail button is pressed. */
+    onCollapsedChange?: (collapsed: boolean) => void
+    /** A page's count as words, read instead of the digits: "3 new", from a function given the count. Default: the digits. */
+    countLabel?: Words<[count: number]>
     /** Override the scope's primary. Never defaulted [D133]. */
     primary?: SidebarNavVariants['primary']
     /** Override the scope's secondary. Never defaulted. */
@@ -116,6 +172,9 @@ interface SidebarNavContextValue {
   collapsible: boolean
   toggleLabel?: Words<[title: string]>
   renderLink?: (href: string) => React.ReactElement
+  collapsed?: boolean
+  countLabel?: Words<[count: number]>
+  locale?: string
 }
 
 const SidebarNavContext = React.createContext<SidebarNavContextValue>({
@@ -166,6 +225,13 @@ export function SidebarNav(props: SidebarNavProps) {
     collapsible = false,
     toggleLabel,
     renderLink,
+    rail = false,
+    collapseLabel,
+    expandLabel,
+    collapsed: collapsedProp,
+    defaultCollapsed = false,
+    onCollapsedChange,
+    countLabel,
     primary,
     secondary,
     className,
@@ -174,6 +240,14 @@ export function SidebarNav(props: SidebarNavProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
+  const [uncontrolled, setUncontrolled] = React.useState(defaultCollapsed)
+  const collapsed = rail ? (collapsedProp ?? uncontrolled) : false
+  const groupsId = React.useId()
+  const setCollapsed = (next: boolean) => {
+    if (collapsedProp === undefined) setUncontrolled(next)
+    onCollapsedChange?.(next)
+  }
   const navRef = React.useRef<HTMLElement | null>(null)
 
   const setRef = React.useCallback(
@@ -202,7 +276,16 @@ export function SidebarNav(props: SidebarNavProps) {
   }, [currentPath])
 
   // Rebuilt on every render: the functions are usually inline, and the tree re-renders with it anyway.
-  const context: SidebarNavContextValue = { currentPath, collapsible, toggleLabel, renderLink }
+  const context: SidebarNavContextValue = {
+    currentPath,
+    // The rail shows every group's pages: no toggles.
+    collapsible: collapsible && !collapsed,
+    toggleLabel,
+    renderLink,
+    collapsed,
+    countLabel,
+    locale,
+  }
 
   return (
     <SidebarNavContext.Provider value={context}>
@@ -211,9 +294,23 @@ export function SidebarNav(props: SidebarNavProps) {
         {...scope}
         ref={setRef}
         aria-label={label}
-        className={sidebarNav({ primary, secondary, className })}
+        className={sidebarNav({ collapsed, primary, secondary, className })}
       >
-        <ul className={styles.groups}>
+        {rail ? (
+          <div className={styles.railToggle}>
+            <Button
+              iconOnly
+              size="sm"
+              icon={collapsed ? 'left_panel_open' : 'left_panel_close'}
+              aria-expanded={!collapsed}
+              aria-controls={groupsId}
+              onClick={() => setCollapsed(!collapsed)}
+            >
+              {collapsed ? expandLabel : collapseLabel}
+            </Button>
+          </div>
+        ) : null}
+        <ul id={groupsId} className={styles.groups}>
           {items.map((item) => (
             <li key={item.href ?? item.title} className={styles.group}>
               {item.items != null && item.items.length > 0 ? (
@@ -231,7 +328,9 @@ export function SidebarNav(props: SidebarNavProps) {
 
 /** A group heading: a caps link to the group's index page, or plain caps text. */
 function SidebarNavHeading({ item, id }: { item: SidebarNavItem; id?: string }) {
-  const { currentPath, renderLink } = React.useContext(SidebarNavContext)
+  const { currentPath, renderLink, collapsed } = React.useContext(SidebarNavContext)
+  // A top-level page with an icon, or any in the rail, is a row like the pages under a group.
+  const asRow = item.icon != null || collapsed === true
   if (item.href == null) {
     return (
       <span id={id} className={styles.heading}>
@@ -240,6 +339,23 @@ function SidebarNavHeading({ item, id }: { item: SidebarNavItem; id?: string }) 
     )
   }
   const current = isCurrent(item, currentPath)
+  if (asRow) {
+    return (
+      <RailTip title={item.title} on={collapsed === true}>
+        <Link
+          id={id}
+          kind="nav"
+          list
+          href={item.href}
+          render={renderLink?.(item.href)}
+          aria-current={current ? 'page' : undefined}
+          className={cx(styles.link, styles.topLink)}
+        >
+          <Row item={item} />
+        </Link>
+      </RailTip>
+    )
+  }
   return (
     <Link
       id={id}
@@ -257,7 +373,9 @@ function SidebarNavHeading({ item, id }: { item: SidebarNavItem; id?: string }) 
 /** A group: its heading over its pages, open (default) or a Collapsible. */
 function SidebarNavGroup({ item }: { item: SidebarNavItem }) {
   const { currentPath, collapsible, toggleLabel } = React.useContext(SidebarNavContext)
+  const { collapsed } = React.useContext(SidebarNavContext)
   const headingId = React.useId()
+  if (collapsed) return <SidebarNavList items={item.items ?? []} label={item.title} />
   const list = <SidebarNavList items={item.items ?? []} labelledBy={headingId} />
 
   if (!collapsible) {
@@ -295,31 +413,35 @@ function SidebarNavGroup({ item }: { item: SidebarNavItem }) {
 function SidebarNavList({
   items,
   labelledBy,
+  label,
 }: {
   items: readonly SidebarNavItem[]
   labelledBy?: string
+  label?: string
 }) {
-  const { currentPath, renderLink } = React.useContext(SidebarNavContext)
+  const { currentPath, renderLink, collapsed } = React.useContext(SidebarNavContext)
   return (
-    <ul className={styles.list} aria-labelledby={labelledBy}>
+    <ul className={styles.list} aria-labelledby={labelledBy} aria-label={label}>
       {items.map((item) => {
         const current = isCurrent(item, currentPath)
         return (
           <li key={item.href ?? item.title} className={styles.item}>
             {item.href != null ? (
-              <Link
-                kind="nav"
-                list
-                href={item.href}
-                render={renderLink?.(item.href)}
-                aria-current={current ? 'page' : undefined}
-                className={styles.link}
-              >
-                <Label text={item.title} />
-              </Link>
+              <RailTip title={item.title} on={collapsed === true}>
+                <Link
+                  kind="nav"
+                  list
+                  href={item.href}
+                  render={renderLink?.(item.href)}
+                  aria-current={current ? 'page' : undefined}
+                  className={styles.link}
+                >
+                  <Row item={item} />
+                </Link>
+              </RailTip>
             ) : (
               <span className={cx(styles.link, styles.plain)}>
-                <Label text={item.title} />
+                <Row item={item} />
               </span>
             )}
             {item.items != null && item.items.length > 0 ? <SidebarNavList items={item.items} /> : null}
@@ -327,6 +449,54 @@ function SidebarNavList({
         )
       })}
     </ul>
+  )
+}
+
+/** In the rail, the page's title in a tooltip beside its icon; elsewhere the link alone. */
+function RailTip({ title, on, children }: { title: string; on: boolean; children: React.ReactElement }) {
+  if (!on) return children
+  return (
+    <Tooltip>
+      <BaseTooltip.Trigger render={children} />
+      <TooltipPopup side="inline-end">{title}</TooltipPopup>
+    </Tooltip>
+  )
+}
+
+/** A page's row: its icon (or, in the rail, its first letter), its title, then its count and status in one slot. */
+function Row({ item }: { item: SidebarNavItem }) {
+  const { collapsed, countLabel, locale } = React.useContext(SidebarNavContext)
+  const count = item.count != null && item.count > 0 ? item.count : 0
+  const digits = count > 0 ? formatInteger(count, locale ?? 'en-US') : null
+  return (
+    <>
+      {item.icon != null ? (
+        <Icon name={item.icon} size="tag" className={styles.icon} />
+      ) : collapsed ? (
+        <span className={styles.initial} aria-hidden="true">
+          {Array.from(item.title)[0]}
+        </span>
+      ) : null}
+      <Label text={item.title} />
+      {/* The count and status share one slot; the rail holds it even empty, so one arriving later never resizes the row. */}
+      {collapsed || digits != null || item.status != null ? (
+        <span className={styles.marks}>
+          {digits != null && countLabel != null ? (
+            <>
+              <span className={styles.count} aria-hidden="true">
+                {digits}
+              </span>
+              <VisuallyHidden>{say(countLabel, count)}</VisuallyHidden>
+            </>
+          ) : digits != null ? (
+            <span className={styles.count}>{digits}</span>
+          ) : null}
+          {item.status != null ? (
+            <StatusMark status={item.status} label={item.statusLabel ?? null} />
+          ) : null}
+        </span>
+      ) : null}
+    </>
   )
 }
 

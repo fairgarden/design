@@ -1,0 +1,70 @@
+# Motion
+
+A motion as the minutes record it, with what was moved, by whom, its status and its tally, and the ballot a member votes on.
+
+```tsx
+import { Ballot, Motion, MotionFact, MotionFacts, MotionTally, MotionTallyRow } from '@fairgarden/design/content/motion'
+```
+
+The `Motion` holds its head: reference, what was moved and its status. What follows is composed in any order: `MotionFacts`, a `MotionTally` of `MotionTallyRow`s, and the text. The status is a [Badge](../../feedback/badge/page.mdx) with its word: adopted success, failed danger, the rest info. The tally is a bar per choice, labelled and counted, so the result never rests on a bar’s length. An amendment’s text goes in as a [Text Diff](../text-diff/page.mdx).
+
+## An amendment
+
+import { DemoMotionAmendment } from './demos/amendment'
+
+<DemoMotionAmendment.Title />
+
+Each motion is its own `Motion` under its number, between hairlines. The `Ballot` goes inside the motion it votes on: a [Fieldset](../../forms/fieldset/page.mdx) of [Radios](../../forms/radio/page.mdx) and a [Button](../../actions/button/page.mdx). Once the vote is cast, it says so as a status instead of asking again.
+
+<DemoMotionAmendment />
+
+[See Demo](./demos/amendment/)
+
+## API Reference
+
+import { TypesMotion, TypesMotionAdditional } from './types'
+
+### Motion
+
+<TypesMotion.Motion />
+
+### MotionFacts
+
+<TypesMotion.MotionFacts />
+
+### MotionFact
+
+<TypesMotion.MotionFact />
+
+### MotionTally
+
+<TypesMotion.MotionTally />
+
+### MotionTallyRow
+
+<TypesMotion.MotionTallyRow />
+
+### Ballot
+
+<TypesMotion.Ballot />
+
+### Additional types
+
+<TypesMotionAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.26 (motion and ballot).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/motion/demos/amendment.png */
+          url: '/content/motion/demos/amendment.png',
+          alt: 'Motion: an amendment',
+        },
+      ],
+    },
+  });

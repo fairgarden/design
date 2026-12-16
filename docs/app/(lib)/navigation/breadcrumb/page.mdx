@@ -16,7 +16,7 @@ import { DemoBreadcrumbKinds } from './demos/kinds'
 
 `inline` (the default) is the in-page breadcrumb, and it reflows on its own width: below 768 px it is the parent link alone; from 768 px it is one line, collapsing the middle into a "…" menu past four levels; from 1024 px it shows up to six. It is an inline-size container, so give it a width in shrink-to-fit layouts. `staircase` is the section-bar form: below a 768 px viewport the toggle and truncated title open one indented row per level, and from there it is one line (four levels, six from 1024 px) whose crumbs truncate and whose current crumb, in bold, acts as the title. The section bar renders that line with `withStaircase={false}` and opens the staircase in its own panel. `parent` is always the parent link. Drag the frame's corner to watch the reflow.
 
-<DemoBreadcrumbKinds />
+<DemoBreadcrumbKinds phone />
 
 [See Demo](./demos/kinds/)
 
@@ -28,7 +28,7 @@ import { DemoBreadcrumbGrounds } from './demos/grounds'
 
 On a page ground the ancestors and chevrons are muted and the current page takes the text ink. On a deep field the crumbs take the dark scale's paper-colored ink, and where the muted role resolves to the text ink itself (some deep fields and every saturated one), weight and last position tell the current page apart.
 
-<DemoBreadcrumbGrounds />
+<DemoBreadcrumbGrounds phone />
 
 [See Demo](./demos/grounds/)
 

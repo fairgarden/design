@@ -1,0 +1,58 @@
+# Comments
+
+A discussion on a record: a document under review, an amendment before its vote, an application.
+
+```tsx
+import { Comment, CommentComposer, CommentThread } from '@fairgarden/design/content/comments'
+```
+
+A thread of comments, oldest first, each with its author’s [Avatar](../../feedback/avatar/page.mdx), the time, its words and its actions; replies nest one level in on a hairline guide. The composer is a labelled multiline [Input](../../forms/input/page.mdx) and its [Button](../../actions/button/page.mdx), which is busy while the app posts and clears the box once it has.
+
+## A discussion
+
+import { DemoCommentsDiscussion } from './demos/discussion'
+
+<DemoCommentsDiscussion.Title />
+
+Comments print without their actions or the composer, so a printed review keeps the discussion.
+
+<DemoCommentsDiscussion />
+
+[See Demo](./demos/discussion/)
+
+## API Reference
+
+import { TypesComments, TypesCommentsAdditional } from './types'
+
+### CommentThread
+
+<TypesComments.CommentThread />
+
+### Comment
+
+<TypesComments.Comment />
+
+### CommentComposer
+
+<TypesComments.CommentComposer />
+
+### Additional types
+
+<TypesCommentsAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.25 (comments).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/comments/demos/discussion.png */
+          url: '/content/comments/demos/discussion.png',
+          alt: 'Comments: a discussion',
+        },
+      ],
+    },
+  });

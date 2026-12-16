@@ -5,7 +5,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
 import { Link } from '../../actions/link'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
+import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { VisuallyHidden } from '../../utils/words'
@@ -246,9 +248,10 @@ function PageNumber({
   page: number
   label: ((page: number) => React.ReactNode) | undefined
 }) {
+  const { locale } = useLocale()
   return (
     <>
-      <span aria-hidden="true">{page}</span>
+      <span aria-hidden="true">{formatInteger(page, locale)}</span>
       <VisuallyHidden>{label?.(page)}</VisuallyHidden>
     </>
   )
@@ -335,6 +338,7 @@ export function Pagination(props: PaginationProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const { locale } = useLocale()
   const requestedKind: PaginationKind = kind ?? 'numbered'
   const total = Math.max(0, Math.floor(count))
   const page = Math.min(Math.max(1, Math.floor(pageProp)), Math.max(1, total))
@@ -402,7 +406,7 @@ export function Pagination(props: PaginationProps) {
         ) : null}
         <p className={styles.status} aria-live="polite" aria-atomic="true">
           <span className={styles.statusCount}>
-            {statusText == null ? `${page}/${total}` : statusText(page, total)}
+            {statusText == null ? `${formatInteger(page, locale)}/${formatInteger(total, locale)}` : statusText(page, total)}
           </span>
         </p>
         {page < total ? (

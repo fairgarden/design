@@ -1,0 +1,62 @@
+# Date Field
+
+A date, a range of dates or a time, picked in the page’s locale: a renewal date, an event’s days, a meeting’s start.
+
+```tsx
+import { Calendar, DateField, DateRangeField, TimeField } from '@fairgarden/design/forms/date-field'
+```
+
+A date field is a [field box](../input/page.mdx) showing the date in the locale’s medium style. It opens a [Popover](../../overlays/popover/page.mdx) holding the `Calendar`, which picks and closes; the value is a plain ISO date (`2027-03-14`), the same day on the server and in every browser, posted by a hidden input under `name`.
+
+## Dates
+
+import { DemoDateFieldDates } from './demos/dates'
+
+<DemoDateFieldDates.Title />
+
+In the calendar the arrows move a day (mirrored right to left) or a week, Page Up and Down a month, Home and End the week’s ends, and Enter picks. Weekdays, month names, digits and the week’s first day come from the locale. A range field picks its first day, then its last. The time field is the browser’s own time input in the same box, so a phone opens its system picker; its value is `HH:MM`.
+
+<DemoDateFieldDates />
+
+[See Demo](./demos/dates/)
+
+## API Reference
+
+import { TypesDateField, TypesDateFieldAdditional } from './types'
+
+### DateField
+
+<TypesDateField.DateField />
+
+### DateRangeField
+
+<TypesDateField.DateRangeField />
+
+### TimeField
+
+<TypesDateField.TimeField />
+
+### Calendar
+
+<TypesDateField.Calendar />
+
+### Additional types
+
+<TypesDateFieldAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.23 (date fields).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/forms/date-field/demos/dates.png */
+          url: '/forms/date-field/demos/dates.png',
+          alt: 'Date Field: dates',
+        },
+      ],
+    },
+  });

@@ -1,0 +1,176 @@
+/*
+ * Stepper (§9.19) [D226]. Parts: base (the container), position, list, step
+ * (`data-state` done | current | next), marker, name, back (a done step's
+ * button, or the step's row), description. Colors are role variables only.
+ */
+
+.position {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.name {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.description {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+.marker {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+    inline-size: 100%;
+    color: var(--primary12);
+  }
+
+  .position {
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+  .list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each step takes an equal share; the path runs from its marker to the next. */
+  .step {
+    position: relative;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(var(--size-px-7) / 2);
+    inset-inline: calc(var(--size-px-7) + var(--size-px-1)) var(--size-px-1);
+    border-block-start: var(--border-size-1) dashed var(--role-rule);
+  }
+
+  .step[data-state='done']:not(:last-child)::after {
+    border-block-start: var(--border-size-2) solid var(--primary12);
+  }
+
+  .back {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--size-px-1);
+    box-sizing: border-box;
+    min-block-size: var(--fgd-size-hit);
+    margin: 0;
+    padding: 0;
+    padding-inline-end: var(--size-px-2);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    appearance: none;
+  }
+
+  button.back {
+    cursor: pointer;
+  }
+
+  /* The marker: a 32 px circle, its number or a check. */
+  .marker {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--size-px-7);
+    block-size: var(--size-px-7);
+    border: var(--border-size-1) solid var(--role-rule);
+    border-radius: var(--radius-round);
+    color: var(--role-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .name {
+    color: var(--role-muted);
+    overflow-wrap: break-word;
+  }
+
+  .description {
+    display: block;
+    color: var(--role-muted);
+  }
+
+  .step[data-state='current'] .marker {
+    border: var(--border-size-2-25) solid var(--primary12);
+    color: var(--primary12);
+  }
+
+  .step[data-state='current'] .name {
+    color: var(--primary12);
+  }
+
+  /* Done: the selection fill, its mark, its edge [§1.11.4]. */
+  .step[data-state='done'] .marker {
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select);
+    color: var(--role-select-mark);
+  }
+
+  .step[data-state='done'] .name {
+    color: var(--primary12);
+  }
+
+  /* Below 640 px of the stepper, only the current step keeps its name. */
+  @container (width < 640px) {
+    .step:not([data-state='current']) .name {
+      position: absolute;
+      inline-size: var(--border-size-1);
+      block-size: var(--border-size-1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+@layer states {
+  button.back:hover .name {
+    text-decoration-line: underline;
+    text-decoration-color: var(--role-accent);
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
+  }
+
+  button.back:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: var(--border-size-1);
+  }
+
+  @media (--forcedColors) {
+    .step[data-state='done'] .marker {
+      border-width: var(--border-size-2);
+    }
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .step[data-state='current'] .name {
+    font-weight: var(--font-weight-7);
+  }
+}
+
+@layer print {
+  @media print {
+    .step:not(:last-child)::after {
+      border-color: currentColor;
+    }
+  }
+}

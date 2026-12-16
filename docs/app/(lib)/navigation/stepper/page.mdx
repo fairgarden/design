@@ -1,0 +1,54 @@
+# Stepper
+
+Where a multi-step form stands: a membership application, an onboarding, a donation.
+
+```tsx
+import { Stepper, StepperStep } from '@fairgarden/design/navigation/stepper'
+```
+
+Composed of `StepperStep`s in order, each with its name and an optional line under it; a step’s state follows the stepper’s `current`, or its own `state`. The list shows done steps done (the selection fill with a check, a button back to it), current (its number ringed) and to come. The path between them is solid where walked and dashed ahead, the system’s line for a path. Below 640 px of it only the current step keeps its name, under “Step 2 of 4”.
+
+## A membership application
+
+import { DemoStepperSignup } from './demos/signup'
+
+<DemoStepperSignup.Title />
+
+Put it above a [Form](../../forms/form/page.mdx) with Back and Next [Buttons](../../actions/button/page.mdx). Saving a draft to come back to is the app’s: a “Save and finish later” link beside them, and the step to return to in the saved draft.
+
+<DemoStepperSignup phone />
+
+[See Demo](./demos/signup/)
+
+## API Reference
+
+import { TypesStepper, TypesStepperAdditional } from './types'
+
+### Stepper
+
+<TypesStepper.Stepper />
+
+### StepperStep
+
+<TypesStepper.StepperStep />
+
+### Additional types
+
+<TypesStepperAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §9.19 (stepper).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/navigation/stepper/demos/signup.png */
+          url: '/navigation/stepper/demos/signup.png',
+          alt: 'Stepper: a membership application',
+        },
+      ],
+    },
+  });

@@ -22,7 +22,7 @@ import { DemoCardKinds } from './demos/kinds'
 
 Editorial cards are bare by default; `faced` adds a face and an edge. `kind="block"` is the featured block-edge card, one family per page; its 3 px and 8 px edge is drawn in `--primary12` on every ground. `kind="entry"` is the hero's compact entry card: a white face with a 2 px `--primary12` edge, the square `CardMedia` image flush to its start edge and as tall as the card, then a `CardKicker` category in caps and the title link. It stays horizontal at every width, and goes compact (a 72 px image, a smaller title) when it is narrower than 288 px, so its title keeps whole words; the Hero lays up to three of them across its bottom edge.
 
-<DemoCardKinds />
+<DemoCardKinds phone />
 
 [See Demo](./demos/kinds/)
 
@@ -34,7 +34,7 @@ import { DemoCardLead } from './demos/lead'
 
 `lead` makes the one lead card of a grid horizontal once its `card-grid` container reaches 944 px: the media takes 5 of 12 columns and the text the other 7, and a faced card's photo runs flush down its start edge. Below that it stacks like any card. Cards in a grid row share one height, and `CardFooter` is pinned to the bottom, so a row's actions line up. `disabled` marks an unavailable card (a sold-out product, a past event): a dotted edge, muted title and body, and no action. Say why in words, with a Badge. `CardChoice` holds an option card's Checkbox or Radio; when it's checked the edge steps to 2 px in the selection edge color.
 
-<DemoCardLead />
+<DemoCardLead phone />
 
 [See Demo](./demos/lead/)
 
@@ -46,7 +46,7 @@ import { DemoCardColor } from './demos/color'
 
 `primary` and `secondary` pass through to the card's face scope, so rules, text and the title's accent re-resolve together.
 
-<DemoCardColor />
+<DemoCardColor phone />
 
 [See Demo](./demos/color/)
 
@@ -58,7 +58,7 @@ import { DemoCardGrounds } from './demos/grounds'
 
 A faced card nests its own Ground: `white` on a page ground, and a `paper` light island inside a field (forest, leaf) or the night band. Its edge is that face's own edge color, so it stays visible on every ground.
 
-<DemoCardGrounds />
+<DemoCardGrounds phone />
 
 [See Demo](./demos/grounds/)
 

@@ -1,0 +1,33 @@
+# Add to Calendar
+
+Offers an event to the reader’s calendar from an email: Google Calendar, Outlook, or the calendar file.
+
+```tsx
+import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
+```
+
+The web’s menu becomes a row of small buttons, which stack below 480 px: Google Calendar and Outlook open their new-event forms, and the calendar file opens in every other app. The file has to be served: an app’s route that returns `calendarFile(event)` as `text/calendar`, or an attachment linked by `cid:`. Mail clients block a `data:` address, so `fileHref` refuses one.
+
+Put the event’s date, time and place above it in a Spec List. `eventTime` writes the range in the locale and in the event’s own time zone, since a server that writes the email has no reader’s zone to go by. The row doesn’t print: a page can’t add to a calendar, and the facts above it carry the event.
+
+## An invitation
+
+import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
+
+<DemoEmailAddToCalendarInvitation.Title />
+
+What, when and where, then the calendar row.
+
+<DemoEmailAddToCalendarInvitation />
+
+[See Demo](./demos/invitation/)
+
+## API Reference
+
+import { TypesEmailAddToCalendar } from './types'
+
+<TypesEmailAddToCalendar />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.20 (event calendar); the web Add to Calendar is [Data › Event Calendar](../../data/event-calendar/page.mdx).

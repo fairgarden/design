@@ -32,6 +32,18 @@ With `collapsible`, each group is an independent Collapsible, so several may be 
 
 [See Demo](./demos/collapsible/)
 
+## In an app
+
+import { DemoSidebarNavApp } from './demos/workspace'
+
+<DemoSidebarNavApp.Title />
+
+An app's pages take an `icon`, a `count` (in the locale's digits, said by `countLabel` when given) and a `status` with its `statusLabel`. With `rail`, a button at the top closes the column to a rail of icons, each over its count, its title in a tooltip and still the link's name; a page without an icon shows its first letter. Keep `collapsed` in a preference the first render reads, an indicators preference in FairGarden's apps, so the page never paints the column and then the rail. Groups open and close for the session only.
+
+<DemoSidebarNavApp />
+
+[See Demo](./demos/workspace/)
+
 ## API Reference
 
 import { TypesSidebarNav, TypesSidebarNavAdditional } from './types'

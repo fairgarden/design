@@ -11,9 +11,9 @@
  * Errors for developers, class names, types, key names and identifiers pass.
  */
 
-/** Attributes and props whose strings people read or hear. */
+/** Attributes and props whose strings people read or hear: a saved file's name too. */
 const SPOKEN =
-  /^(aria-(label|description|placeholder|roledescription|valuetext)|alt|label|placeholder|title|words|.*(Label|Labels|Placeholder|Text|Title|Words))$/
+  /^(aria-(label|description|placeholder|roledescription|valuetext)|alt|download|fileName|label|placeholder|title|words|.*(Label|Labels|Placeholder|Text|Title|Words))$/
 
 /** Key names (KeyboardEvent.key), which are compared, never shown. */
 const KEYS = /^(Arrow(Down|Left|Right|Up)|Backspace|End|Enter|Escape|Home|(Control|Meta)\+K)$/

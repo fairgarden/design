@@ -22,7 +22,7 @@ import { DemoIndexRowsKinds } from './demos/kinds'
 
 `kind` is required. `ranked` puts a muted rank numeral (no period) in a narrow column and expects a count or a stated ranking basis; it renders an ordered list. `related` puts a 72 px thumbnail beside each title. `article` sets serif titles over a caps meta line and an optional dek; from 1024 px of container the meta moves to a right-aligned column. Mark the current row with `aria-current` on its link, which adds the 3 px bar. `index` on the link adds the visited ✓ for long indexes.
 
-<DemoIndexRowsKinds />
+<DemoIndexRowsKinds phone />
 
 [See Demo](./demos/kinds/)
 
@@ -34,7 +34,7 @@ import { DemoIndexRowsEvent } from './demos/event'
 
 Event rows carry a mono date key, `--role-rule` rules and, from 768 px of container, a column rule between the date and the title. `IndexRowDisclosure` makes the title the trigger of a Collapsible: collapsed titles are muted, open ones grow and take the full ink, and the disclosure glyph turns inward. Past events say "Past" in words; they are never dimmed. Rows print expanded with the date column at the left.
 
-<DemoIndexRowsEvent />
+<DemoIndexRowsEvent phone />
 
 [See Demo](./demos/event/)
 

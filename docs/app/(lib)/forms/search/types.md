@@ -168,7 +168,22 @@ type SearchSuggestion = {
     | 'widgets'
     | 'deployed_code'
     | 'format_h2'
-    | 'format_h3';
+    | 'format_h3'
+    | 'person'
+    | 'notifications'
+    | 'edit'
+    | 'filter_list'
+    | 'left_panel_close'
+    | 'left_panel_open'
+    | 'calendar_today'
+    | 'event'
+    | 'upload'
+    | 'attach_file'
+    | 'folder'
+    | 'folder_open'
+    | 'drag_indicator'
+    | 'arrow_downward'
+    | 'mobile';
   /** Makes the row a link to this page. */
   href?: string;
   disabled?: boolean;
