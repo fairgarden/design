@@ -46,9 +46,20 @@
   .label {
     min-inline-size: 0;
     overflow: hidden;
-    white-space: normal;
-    text-wrap: balance;
+    white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  /*
+   * On a phone (below --md-n-above), a label that runs out of room (large
+   * text) wraps, balanced, rather than running off the screen; wider, it
+   * keeps one line [D246].
+   */
+  @media (--md-n-below) {
+    .label {
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 
   /* The × in its own cell, full chip height, with a --fgd-size-hit target. */

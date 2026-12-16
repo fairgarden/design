@@ -36,9 +36,20 @@
     border-color: var(--primary12);
     border-radius: var(--radius-round);
     color: var(--primary12);
-    white-space: normal;
-    text-wrap: balance;
+    white-space: nowrap;
     vertical-align: middle;
+  }
+
+  /*
+   * On a phone (below --md-n-above), a label that runs out of room (large
+   * text) wraps, balanced, rather than running off the screen; wider, it
+   * keeps one line [D246].
+   */
+  @media (--md-n-below) {
+    .base {
+      white-space: normal;
+      text-wrap: balance;
+    }
   }
 
   .label,
