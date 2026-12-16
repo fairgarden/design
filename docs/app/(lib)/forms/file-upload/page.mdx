@@ -1,0 +1,58 @@
+# File Upload
+
+Files added to a record, such as a member’s documents, a receipt or the minutes, and the list of what is attached.
+
+```tsx
+import { FileList, FileListItem, FileUpload, formatFileSize } from '@fairgarden/design/forms/file-upload'
+```
+
+The drop zone is a dashed frame, the system’s line for what is provisional, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. Files dropped on it go to the same native input, so a plain form posts them; `onFiles` gets them either way.
+
+## Attachments
+
+import { DemoFileUploadAttachments } from './demos/attachments'
+
+<DemoFileUploadAttachments.Title />
+
+The list shows each file’s name (a link once uploaded), its size in the locale’s units, an upload’s [Progress](../../feedback/progress/page.mdx), an error with the danger glyph and its words, and a remove button.
+
+<DemoFileUploadAttachments />
+
+[See Demo](./demos/attachments/)
+
+## API Reference
+
+import { TypesFileUpload, TypesFileUploadAdditional } from './types'
+
+### FileUpload
+
+<TypesFileUpload.FileUpload />
+
+### FileList
+
+<TypesFileUpload.FileList />
+
+### FileListItem
+
+<TypesFileUpload.FileListItem />
+
+### Additional types
+
+<TypesFileUploadAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.24 (file upload).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/forms/file-upload/demos/attachments.png */
+          url: '/forms/file-upload/demos/attachments.png',
+          alt: 'File Upload: attachments',
+        },
+      ],
+    },
+  });

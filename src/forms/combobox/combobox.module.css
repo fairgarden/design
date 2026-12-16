@@ -511,7 +511,7 @@
     }
 
     .chip:not(:last-of-type)::after {
-      content: ',';
+      content: var(--fgd-list-comma);
     }
 
     .input::placeholder {

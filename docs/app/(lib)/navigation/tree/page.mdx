@@ -1,0 +1,54 @@
+# Tree
+
+Nested folders and documents, a bylaws outline of articles over sections, anything that opens level by level.
+
+```tsx
+import { Tree, TreeItem } from '@fairgarden/design/navigation/tree'
+```
+
+An ARIA tree composed of `TreeItem`s, nested as JSX: an item holding items is a folder. Each row can end with a count or a [Badge](../../feedback/badge/page.mdx) (`end`), and its name can be a router link (`render`). Rows hang on the [Sidebar Nav](../sidebar-nav/page.mdx)’s hairline guide, a folder shows the disclosure glyph every expanding thing in the system takes, and the picked row takes the start-edge bar and weight 700. Folders holding the picked node open by default.
+
+## Documents
+
+import { DemoTreeDocuments } from './demos/documents'
+
+<DemoTreeDocuments.Title />
+
+Up and Down move through what is shown, Right opens a folder or enters it, Left closes it or goes to its parent (both mirrored right to left), Home and End go to the ends, and Enter picks a node, following its link when it has one.
+
+<DemoTreeDocuments />
+
+[See Demo](./demos/documents/)
+
+## API Reference
+
+import { TypesTree, TypesTreeAdditional } from './types'
+
+### Tree
+
+<TypesTree.Tree />
+
+### TreeItem
+
+<TypesTree.TreeItem />
+
+### Additional types
+
+<TypesTreeAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §9.18 (tree).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/navigation/tree/demos/documents.png */
+          url: '/navigation/tree/demos/documents.png',
+          alt: 'Tree: documents',
+        },
+      ],
+    },
+  });

@@ -144,8 +144,11 @@
 
 @layer variants {
   /* Size: height and type role; padding is --size-px-5 at every size. */
+  /* Small: 32 px tall, its glyph (and a printed URL) --size-px-2 from the label, not the larger sizes' --size-px-3. */
   .sm {
     --button-height: var(--size-px-7);
+
+    gap: var(--size-px-2);
   }
 
   .md {

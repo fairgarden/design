@@ -1,0 +1,50 @@
+# Address Field
+
+A postal address, in the order its country writes it.
+
+```tsx
+import { AddressField, addressAutocomplete, addressOrder, type Address } from '@fairgarden/design/forms/address-field'
+```
+
+A [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx), its names from Intl in the page’s language, and the address’s fields in that country’s order: the postal code before the city in most of Europe, largest to smallest in Japan, Korea and China, no region in the United Kingdom.
+
+## A mailing address
+
+import { DemoAddressFieldMailing } from './demos/mailing'
+
+<DemoAddressFieldMailing.Title />
+
+Each field takes its `autocomplete` token, so browsers fill it. To lay out an address form of your own, `addressOrder(country)` gives the parts in rows and `addressAutocomplete` their tokens. The region’s and postal code’s names can follow the country, from a function given its code: “State” and “ZIP code”, “Province” and “Postal code”.
+
+<DemoAddressFieldMailing phone />
+
+[See Demo](./demos/mailing/)
+
+## API Reference
+
+import { TypesAddressField, TypesAddressFieldAdditional } from './types'
+
+### AddressField
+
+<TypesAddressField.AddressField />
+
+### Additional types
+
+<TypesAddressFieldAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.26 (address field).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/forms/address-field/demos/mailing.png */
+          url: '/forms/address-field/demos/mailing.png',
+          alt: 'Address Field: a mailing address',
+        },
+      ],
+    },
+  });

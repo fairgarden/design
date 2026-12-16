@@ -1,0 +1,66 @@
+# Editable Table
+
+A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a filter above it: a member list, a budget's lines, an event's volunteers. Light by design: one cell at a time, no formulas, no ranges.
+
+```tsx
+import { EditableCell, EditableTable, type EditableTableColumn } from '@fairgarden/design/data/editable-table'
+```
+
+Give it the rows, the columns and `onRowChange`, which receives each row as edited. A column's `editor` says how its cells edit: `text`, `number`, a `select` among options, or a `checkbox`; without one it reads only.
+
+## Members
+
+import { DemoEditableTableMembers } from './demos/members'
+
+<DemoEditableTableMembers.Title />
+
+On a wide screen a text or number cell is a button showing its value: press it to edit, Enter or leaving the cell saves, Escape cancels, and a value the column can't take stays open, marked invalid. Selects and checkboxes are their controls. Below 768 px of the table the rows stack as records, and each record's Edit button opens the whole row in a sheet, since a cell is too small a target to edit on a phone. `filterLabel` adds a filter that matches any column's text.
+
+<DemoEditableTableMembers phone />
+
+[See Demo](./demos/members/)
+
+## Your own table
+
+`EditableTable` is a convenience over parts you can compose yourself. `EditableCell` is the in-place cell on its own: put it in any [Table](../table/page.mdx)'s `TableCell`, give it the value, its formatted text, its name and `onCommit`, and it edits in place on a wide screen and reads as text in stacked records. Pair it with a [Select](../../forms/select/page.mdx) or [Checkbox](../../forms/checkbox/page.mdx) in other cells, and a [Dialog](../../overlays/dialog/page.mdx) for the row on a phone.
+
+```tsx
+<TableCell numeric>
+  <EditableCell value={member.dues} type="number" label={`Edit dues, ${member.name}`} onCommit={(dues) => save({ ...member, dues })}>
+    {money.format(member.dues)}
+  </EditableCell>
+</TableCell>
+```
+
+## API Reference
+
+import { TypesEditableTable, TypesEditableTableAdditional } from './types'
+
+### EditableTable
+
+<TypesEditableTable.EditableTable />
+
+### EditableCell
+
+<TypesEditableTable.EditableCell />
+
+### Additional types
+
+<TypesEditableTableAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.15 (editable table).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/data/editable-table/demos/members.png */
+          url: '/data/editable-table/demos/members.png',
+          alt: 'Editable Table: a member list edited in place',
+        },
+      ],
+    },
+  });

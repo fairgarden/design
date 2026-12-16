@@ -1,0 +1,63 @@
+# Notification Menu
+
+What needs the person's attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), the unread count beside it, opening the list.
+
+```tsx
+import {
+  NotificationEmpty,
+  NotificationItem,
+  NotificationList,
+  NotificationMenu,
+} from '@fairgarden/design/navigation/notification-menu'
+```
+
+The count sits beside the bell, never over it, in the locale's digits; `countLabel` says it in words with the button's name. The list opens in a [Popover](../../overlays/popover/page.mdx) anchored to the bell, never as a toast or a card floating over the page. `NotificationList` is the same list on a page of its own, which a phone reaches from the panel's `footer`.
+
+## Inbox
+
+import { DemoNotificationMenuInbox } from './demos/inbox'
+
+<DemoNotificationMenuInbox.Title />
+
+Each `NotificationItem` is a row its title links from. Unread is a heavier title, a solid dot and `unreadLabel`, read before the title; never a color alone. `footer` holds what acts on the whole list.
+
+<DemoNotificationMenuInbox />
+
+[See Demo](./demos/inbox/)
+
+## API Reference
+
+import { TypesNotificationMenu, TypesNotificationMenuAdditional } from './types'
+
+### NotificationMenu
+
+<TypesNotificationMenu.NotificationMenu />
+
+### NotificationList, NotificationItem and NotificationEmpty
+
+<TypesNotificationMenu.NotificationList />
+
+<TypesNotificationMenu.NotificationItem />
+
+<TypesNotificationMenu.NotificationEmpty />
+
+### Additional types
+
+<TypesNotificationMenuAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.17 (notification menu).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/navigation/notification-menu/demos/inbox.png */
+          url: '/navigation/notification-menu/demos/inbox.png',
+          alt: 'Notification Menu: a bell with two unread',
+        },
+      ],
+    },
+  });

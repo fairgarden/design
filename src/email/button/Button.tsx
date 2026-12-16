@@ -90,6 +90,8 @@ export function Button(props: ButtonProps) {
   const fontSize = typeSize(role)
   const contained = variant !== 'text'
   const edge = contained ? borderPx[2] : 0
+  // button.module.css: the glyph and the printed URL --size-px-3 from the label, --size-px-2 on a small button.
+  const gap = size === 'sm' ? sizePx[2] : sizePx[3]
   const glyph = icon ? glyphPx.inline : 0
   // The line box: the label's (line-height 1), centred in the container as flex centres it.
   const line = (width: 'wide' | 'narrow') =>
@@ -188,7 +190,7 @@ export function Button(props: ButtonProps) {
         marginTop: px((label('wide') - glyph) / 2),
         marginBottom: px((label('wide') - glyph) / 2),
         ...(variant === 'text' ? glyphInk(light) : null),
-        ...(iconPosition === 'end' ? { marginLeft: px(sizePx[3]) } : { marginRight: px(sizePx[3]) }),
+        ...(iconPosition === 'end' ? { marginLeft: px(gap) } : { marginRight: px(gap) }),
       }}
     />
   ) : null
@@ -204,7 +206,7 @@ export function Button(props: ButtonProps) {
         ? null
         : printOnly(scope, {
             display: 'inline-block',
-            style: { marginLeft: px(sizePx[3]), whiteSpace: 'normal', overflowWrap: 'anywhere' },
+            style: { marginLeft: px(gap), whiteSpace: 'normal', overflowWrap: 'anywhere' },
             children: `(${buttonPrintUrl(href)})`,
           })}
     </>

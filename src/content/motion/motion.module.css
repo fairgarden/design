@@ -1,0 +1,170 @@
+/*
+ * Motion and Ballot (§12.26) [D229]. Parts: base (the motion), head, number,
+ * title, status, facts, fact, factLabel, factValue, tally, tallyRow,
+ * tallyLabel, tallyCount, tallyTrack, tallyBar (its length is
+ * --tally-ratio), threshold; ballot, ballotNote, ballotActions, voted.
+ * Colors are role variables only.
+ */
+
+.number,
+.factLabel,
+.tallyLabel {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.title {
+  composes: typeItemhead from '../../utils/type.module.css';
+}
+
+.factValue,
+.voted {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.tallyCount {
+  composes: typeData from '../../utils/type.module.css';
+}
+
+.threshold,
+.ballotNote {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+    padding-block: var(--size-px-3);
+    border-block: var(--border-size-1) solid var(--role-rule);
+    color: var(--primary12);
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--size-px-1) var(--size-px-3);
+    align-items: start;
+  }
+
+  .number {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+  .title {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .status {
+    flex: none;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-2) var(--size-px-5);
+    margin: 0;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+  }
+
+  .factLabel {
+    color: var(--role-muted);
+  }
+
+  .factValue {
+    margin: 0;
+  }
+
+  /* The tally: per choice its words, its count, then its bar. */
+  .tally {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--size-px-2) var(--size-px-3);
+  }
+
+  .tallyRow {
+    display: contents;
+  }
+
+  .tallyCount {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A bar on an outlined track: a line and a fill, never a fill alone [D12]. */
+  .tallyTrack {
+    display: block;
+    block-size: var(--size-px-2);
+    border: var(--border-size-1) solid var(--primary12);
+  }
+
+  .tallyBar {
+    display: block;
+    inline-size: calc(var(--tally-ratio, 0) * 100%);
+    block-size: 100%;
+    background-color: var(--role-pill);
+  }
+
+  .threshold {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+  .ballot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+    color: var(--primary12);
+  }
+
+  .ballotNote {
+    margin: 0 0 var(--size-px-2);
+    color: var(--role-muted);
+  }
+
+  .voted {
+    margin: 0;
+  }
+
+  .voted:empty {
+    display: none;
+  }
+
+  .ballotActions {
+    display: flex;
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .voted {
+    font-weight: var(--font-weight-7);
+  }
+}
+
+@layer print {
+  @media print {
+    .base {
+      break-inside: avoid;
+    }
+
+    /* The bars print solid: semantic marks [§1.11.6]. */
+    .tallyBar {
+      print-color-adjust: exact;
+    }
+
+    .ballotActions {
+      display: none;
+    }
+  }
+}

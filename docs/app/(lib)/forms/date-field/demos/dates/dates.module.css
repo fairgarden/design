@@ -1,0 +1,5 @@
+.stack {
+  display: grid;
+  gap: var(--size-px-5);
+  max-inline-size: 40ch;
+}

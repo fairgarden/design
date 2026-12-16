@@ -1,0 +1,98 @@
+/*
+ * Pipeline (§8.19) [D236]. Parts: base (the container), switcher (the phone's
+ * Toggle Group), stages, stage (`data-shown`), stageHead, stageName,
+ * stageCount, stageEnd (after the heading), cards. Colors are role variables only.
+ */
+
+.stageName {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.stageCount {
+  composes: typeData from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+    inline-size: 100%;
+    color: var(--primary12);
+  }
+
+  /* Baseline (a phone): one stage at a time, picked above. */
+  .stage {
+    display: none;
+    flex-direction: column;
+    gap: var(--size-px-2);
+    min-inline-size: 0;
+  }
+
+  .stage[data-shown] {
+    display: flex;
+  }
+
+  .stageHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--size-px-2);
+    padding-block-end: var(--size-px-1);
+    border-block-end: var(--border-size-2) solid var(--primary12);
+  }
+
+  .stageName {
+    flex: 1 1 auto;
+    margin: 0;
+  }
+
+  .stageEnd {
+    flex: none;
+  }
+
+  .stageCount {
+    color: var(--role-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+  }
+
+  /* From 768 px: the stages side by side, each at least a quarter, scrolling sideways past four. */
+  @container (width >= 768px) {
+    .switcher {
+      display: none;
+    }
+
+    .stages {
+      display: grid;
+      grid-auto-columns: minmax(max(var(--size-px-13), calc((100% - 3 * var(--size-px-3)) / 4)), 1fr);
+      grid-auto-flow: column;
+      gap: var(--size-px-3);
+      overflow-x: auto;
+    }
+
+    .stage {
+      display: flex;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* Every stage prints, one after another. */
+    .switcher {
+      display: none;
+    }
+
+    .stage {
+      display: flex;
+      break-inside: avoid;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# Sortable List
+
+A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
+
+```tsx
+import { SortableList } from '@fairgarden/design/data/sortable-list'
+```
+
+Each row moves by its Move up and Move down [Buttons](../../actions/button/page.mdx), from the keyboard and on a phone, or by its drag handle under a pointer. Each move is said once, politely, and focus stays with the row moved.
+
+## An agenda
+
+import { DemoSortableListAgenda } from './demos/agenda'
+
+<DemoSortableListAgenda.Title />
+
+A row’s content is yours: an agenda item’s title and its minutes, say. A row being dragged takes a dotted edge, and a line marks where it will land.
+
+<DemoSortableListAgenda />
+
+[See Demo](./demos/agenda/)
+
+## API Reference
+
+import { TypesSortableList, TypesSortableListAdditional } from './types'
+
+### SortableList
+
+<TypesSortableList.SortableList />
+
+### Additional types
+
+<TypesSortableListAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §8.16 (sortable list).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/data/sortable-list/demos/agenda.png */
+          url: '/data/sortable-list/demos/agenda.png',
+          alt: 'Sortable List: an agenda',
+        },
+      ],
+    },
+  });

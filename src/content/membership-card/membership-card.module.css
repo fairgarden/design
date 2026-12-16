@@ -1,0 +1,230 @@
+/*
+ * Membership Card (§12.27) [D234, D239]. Parts: base (a face), top (the
+ * organization's band), logo, organization, body, photo, name, facts, fact,
+ * factLabel, factValue, code; back (the back face), link, linkLabel,
+ * linkUrl; sides (a two-sided card's pair). Colors are role variables only.
+ */
+
+.organization,
+.factLabel,
+.linkLabel {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.name {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.factValue,
+.linkUrl {
+  composes: typeData from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* The ID-1 card's ratio (85.6 × 54 mm), at most --size-px-14 (320 px, about its true width) wide: an opaque face, an ink edge. */
+  .base {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--size-px-14);
+    aspect-ratio: 85.6 / 54;
+    overflow: hidden;
+    border: var(--border-size-2) solid var(--primary12);
+    border-radius: var(--radius-3);
+    background-color: var(--primary1);
+    color: var(--primary12);
+  }
+
+  /* The organization's band: the secondary's step 9 under its rule, its words in the text-safe ink [D208]. */
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-2);
+    padding: var(--size-px-2) var(--size-px-3);
+    border-block-end: var(--border-size-2) solid var(--primary12);
+    background-color: var(--role-pill);
+    color: var(--role-solid-label);
+  }
+
+  .logo {
+    display: inline-flex;
+    block-size: var(--size-px-5);
+  }
+
+  .organization,
+  .name {
+    margin: 0;
+  }
+
+  /* The body places its parts by area, in whatever order they come: photo, name over facts, code. */
+  .body {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'photo name code'
+      'photo facts code';
+    align-content: center;
+    align-items: center;
+    row-gap: var(--size-px-1);
+    padding: var(--size-px-3);
+    min-block-size: 0;
+  }
+
+  .photo {
+    grid-area: photo;
+    display: inline-flex;
+    margin-inline-end: var(--size-px-3);
+  }
+
+  .code {
+    grid-area: code;
+    display: inline-flex;
+    margin-inline-start: var(--size-px-3);
+  }
+
+  .code {
+    inline-size: var(--size-px-9);
+    block-size: var(--size-px-9);
+  }
+
+  .code > * {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .name {
+    grid-area: name;
+    align-self: end;
+    overflow-wrap: anywhere;
+  }
+
+  .facts {
+    grid-area: facts;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-1) var(--size-px-3);
+    margin: 0;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .factLabel {
+    color: var(--role-muted);
+  }
+
+  .factValue {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The back: the code at its start (whatever order the parts come in), larger, its words beside it. */
+  .back .body {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-3);
+  }
+
+  .back .body > * {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .back .code {
+    order: -1;
+    flex: none;
+    inline-size: var(--size-px-11);
+    block-size: var(--size-px-11);
+    margin: 0;
+  }
+
+  .link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    margin: 0;
+  }
+
+  .linkLabel {
+    color: var(--role-muted);
+  }
+
+  /* An address breaks anywhere: it has no spaces to break at. */
+  .linkUrl {
+    overflow-wrap: anywhere;
+  }
+
+  /* A two-sided card: the faces side by side at their full width, a face to a line where both don't fit. */
+  .sides {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-4);
+  }
+
+  .sides > .base {
+    flex: 0 1 var(--size-px-14);
+  }
+}
+
+/* The name a step heavier than the UI type it composes (§1.11.3). */
+@layer variants {
+  .name {
+    font-weight: var(--font-weight-7);
+  }
+}
+
+@layer print {
+  @media print {
+    /* Wallet size, ready to cut out; the band and the code print as they are. */
+    .base {
+      inline-size: 85.6mm;
+      max-inline-size: none;
+      block-size: 54mm;
+      border-width: 0.75pt;
+      break-inside: avoid;
+    }
+
+    .top,
+    .code {
+      print-color-adjust: exact;
+    }
+
+    /*
+     * The band prints solid, the remap's black; its words, whose step-9 ink
+     * the remap also turns black for fills that drop, are knocked out in
+     * the paper's white (--role-ground), so they read on it.
+     */
+    .top {
+      color: var(--role-ground);
+    }
+
+    /* The pair joined at the fold: cut around the two, fold on the dashed line, and the back reads turned like a page. */
+    .sides {
+      flex-wrap: nowrap;
+      gap: 0;
+      inline-size: max-content;
+      break-inside: avoid;
+    }
+
+    .sides > .base {
+      flex: none;
+    }
+
+    .sides > .base:first-child {
+      border-inline-end-style: dashed;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    .sides > .base:last-child {
+      border-inline-start: none;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+}

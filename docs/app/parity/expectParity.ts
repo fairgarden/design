@@ -142,6 +142,13 @@ function printed(paint: Measure['paint']) {
   return rest
 }
 
+/** A target as a failure names it: its role and name, its text or its test id. */
+function named(target: Target) {
+  if ('role' in target) return `${target.role} "${target.name}"`
+  if ('testId' in target) return `test id "${target.testId}"`
+  return `"${target.text}"`
+}
+
 /** Defines the parity tests of the component whose `test.ts` is `file`, over its `cases`. */
 export function describeParity(file: string, cases: ParityCases) {
   for (const viewport of viewports) {
@@ -150,7 +157,7 @@ export function describeParity(file: string, cases: ParityCases) {
       const { web, email, close } = await openParity(browser, baseURL, file, viewport)
       for (const [id, parity] of Object.entries(cases)) {
         for (const target of parity.targets) {
-          compare(await measure(email, id, target.email), await measure(web, id, target.web), target.checks, id)
+          compare(await measure(email, id, target.email), await measure(web, id, target.web), target.checks, `${id} ${named(target.web)}`)
           if (target.checks.includes('hover')) {
             await (await locate(web, id, target.web)).hover()
             await (await locate(email, id, target.email)).hover()
@@ -174,7 +181,7 @@ export function describeParity(file: string, cases: ParityCases) {
       const printedTargets: { id: string; email: Target; element: Locator }[] = []
       for (const [id, parity] of Object.entries(cases)) {
         for (const target of parity.targets) {
-          const label = `${id} in print`
+          const label = `${id} ${named(target.web)} in print`
           const [onWeb, onEmail] = [await locate(web, id, target.web, true), await locate(email, id, target.email, true)]
           await expect(onWeb, `${label}: on the web`).toBeAttached()
           const visible = await onWeb.isVisible()

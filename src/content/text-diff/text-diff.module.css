@@ -1,0 +1,176 @@
+/*
+ * Text Diff (§12.23) [D215]. Parts: base (the container), head and heading
+ * (the split kind's column labels, from 768 px of container), row and cell
+ * (a split paragraph and its two versions), cellLabel (a version's name,
+ * shown while the versions stack and read out beside them), cellEmpty (the
+ * side that lacks a paragraph), paragraph, deleted (`del`; `replaced` when
+ * its insertion follows at once), inserted (`ins`),
+ * fold (a Collapsible, §10.13) and foldPanel. A change is a line on its words
+ * (struck or double-underlined), never a fill: it reads in one ink, in print
+ * and under forced colors [D15]. Colors are role variables only.
+ */
+
+/* Composition sits in top-level rules, outside the layers: Lightning CSS
+ * (Next.js with Turbopack) rejects `composes` inside @layer or any nesting.
+ * The composed classes keep their own layers. */
+.paragraph {
+  composes: typeBody from '../../utils/type.module.css';
+}
+
+.heading,
+.cellLabel {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* The inline-size container its rows query: full width, since a container cannot take its width from its content. */
+  .base {
+    container-type: inline-size;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    color: var(--primary12);
+  }
+
+  /* Line breaks inside a paragraph stay; runs of spaces collapse. */
+  .paragraph {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+  }
+
+  /* Deleted: struck through in --role-danger-text over the muted ink. */
+  .deleted {
+    color: var(--role-muted);
+    text-decoration-line: line-through;
+    text-decoration-thickness: var(--border-size-1-5);
+    text-decoration-color: var(--role-danger-text);
+  }
+
+  /* A deletion its replacement follows at once keeps a gap before it. */
+  .replaced {
+    margin-inline-end: var(--size-px-1);
+  }
+
+  /* Inserted: a double underline in --role-accent; a link's is single. */
+  .inserted {
+    color: var(--primary12);
+    text-decoration-line: underline;
+    text-decoration-style: double;
+    text-decoration-thickness: var(--border-size-1);
+    text-decoration-color: var(--role-accent);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.15em;
+  }
+
+  /* Baseline: a split row's versions one above the other, each named. */
+  .row {
+    display: grid;
+    gap: var(--size-px-2-5);
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .cellLabel {
+    color: var(--role-muted);
+  }
+
+  .cellEmpty,
+  .head {
+    display: none;
+  }
+
+  /* A fold sits between hairlines; open, its paragraphs follow its trigger. */
+  .fold {
+    border-block: var(--border-size-1) solid var(--role-rule);
+  }
+
+  .foldPanel > * {
+    display: flex;
+    flex-direction: column;
+    padding-block-end: var(--size-px-3);
+  }
+}
+
+@layer variants {
+  /* Inline: paragraphs at the reading gap. */
+  .inline,
+  .inline .foldPanel > * {
+    gap: var(--size-px-3);
+  }
+
+  /* Split: rows under hairlines, the gap inside each. */
+  .split .row {
+    padding-block: var(--size-px-3);
+  }
+
+  .split .row + .row {
+    border-block-start: var(--border-size-1) solid var(--role-rule);
+  }
+
+  .split .foldPanel > * {
+    gap: 0;
+    padding-block-end: 0;
+  }
+
+  /* From 768 px of container: the versions side by side under their labels. */
+  @container (width >= 768px) {
+    .split .head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding-block-end: var(--size-px-2);
+      border-block-end: var(--border-size-1) solid var(--role-rule);
+      color: var(--role-muted);
+    }
+
+    .split .row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .split .head > :first-child,
+    .split .row > :first-child {
+      padding-inline-end: var(--size-px-5);
+    }
+
+    .split .head > :last-child,
+    .split .row > :last-child {
+      padding-inline-start: var(--size-px-5);
+      border-inline-start: var(--border-size-1) solid var(--role-rule);
+    }
+
+    .split .cellEmpty {
+      display: block;
+    }
+
+    /* The head names the columns on screen; each cell still names itself to a screen reader. */
+    .split .cellLabel {
+      position: absolute;
+      inline-size: var(--border-size-1);
+      block-size: var(--border-size-1);
+      margin: calc(var(--border-size-1) * -1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* Folds print open (the Collapsible's own print rules), without their hairlines. */
+    .fold {
+      border-block: none;
+    }
+
+    /* A split row keeps its two versions together. */
+    .split .row {
+      break-inside: avoid;
+    }
+  }
+}

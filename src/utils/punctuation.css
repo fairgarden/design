@@ -1,0 +1,33 @@
+/*
+ * Punctuation the stylesheets write (§1.9) [D216]: the colon after a printed
+ * label ("Volume: 40") and the comma between printed values, in the page's
+ * language. CSS `content` can't take a prop, so the marks follow `lang`: the
+ * default on every element that sets one, so a nested passage in another
+ * language resets, then each language that writes them differently.
+ */
+@layer tokens {
+  :root,
+  [lang] {
+    --fgd-colon: ':';
+    --fgd-list-comma: ',';
+  }
+
+  /* French sets a narrow no-break space before the colon. */
+  :lang(fr) {
+    --fgd-colon: '\202F:';
+  }
+
+  /* Chinese and Japanese take the full-width colon and the enumeration comma. */
+  :lang(zh),
+  :lang(ja) {
+    --fgd-colon: '\FF1A';
+    --fgd-list-comma: '\3001';
+  }
+
+  /* Arabic, Persian and Urdu take the Arabic comma. */
+  :lang(ar),
+  :lang(fa),
+  :lang(ur) {
+    --fgd-list-comma: '\060C';
+  }
+}

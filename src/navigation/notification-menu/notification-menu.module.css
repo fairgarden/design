@@ -1,0 +1,156 @@
+/*
+ * Notification Menu (§11.17) [D218]. Parts: trigger (a `text` Button with
+ * the bell), count (the unread pill beside the bell), panel (the Popover
+ * popup), heading, list, item (`unread` when not yet seen), mark (the dot),
+ * body, title, link, time, text, empty, footer. Unread is a weight, a dot and
+ * a word, never a color alone [D15]. Colors are role variables only.
+ */
+
+.count {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.heading {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.title {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.time,
+.text,
+.empty {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  .trigger {
+    flex: none;
+    padding-inline: var(--size-px-1);
+  }
+
+  /* The unread count: a solid pill beside the bell, never over it, with its edge [D12]. */
+  .count {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--size-px-5);
+    block-size: var(--size-px-5);
+    padding-inline: var(--size-px-1);
+    border: var(--border-size-1) solid var(--role-pill-edge);
+    border-radius: var(--radius-round);
+    background-color: var(--role-pill);
+    color: var(--role-pill-label);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+  }
+
+  .heading {
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+  /* The list scrolls within the panel past about eight rows. */
+  .list {
+    max-block-size: min(60vh, 480px);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  /* A row: the dot's column, then what happened, when, and more. */
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--size-px-3) minmax(0, 1fr);
+    gap: var(--size-px-2);
+    padding-block: var(--size-px-2);
+    padding-inline: 0;
+  }
+
+  .item + .item {
+    border-block-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .mark {
+    display: flex;
+    padding-block-start: var(--size-px-1);
+    color: var(--role-accent);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .title,
+  .time,
+  .text,
+  .empty {
+    margin: 0;
+  }
+
+  .title {
+    color: var(--primary12);
+    overflow-wrap: break-word;
+  }
+
+  .time,
+  .empty {
+    color: var(--role-muted);
+  }
+
+  .text {
+    color: var(--primary12);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-2);
+  }
+}
+
+@layer variants {
+  /* Unread: the title a step heavier. */
+  .unread .title {
+    font-weight: var(--font-weight-7);
+  }
+}
+
+@layer states {
+  /* The title link covers its row (Link's `title` kind [D157]), so the ring goes around the row, as on a Card. */
+  .item .link:focus-visible {
+    outline: none;
+  }
+
+  .item:has(.link:focus-visible) {
+    outline: var(--fgd-focus-width) solid var(--primary12);
+    outline-offset: calc(-1 * var(--fgd-focus-width));
+  }
+}
+
+@layer print {
+  @media print {
+    .trigger {
+      display: none;
+    }
+
+    /* A printed inbox keeps every row. */
+    .list {
+      max-block-size: none;
+      overflow: visible;
+    }
+  }
+}

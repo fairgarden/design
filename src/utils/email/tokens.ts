@@ -57,13 +57,14 @@ export const borderPx = {
   '3-5': 8,
 } as const
 
-/** Radii, in px: Open Props --radius-1 and --radius-2, and the system's steps. `round` is --radius-round. */
+/** Radii, in px: Open Props --radius-1, --radius-2 and --radius-3, and the system's steps. `round` is --radius-round. */
 export const radiusPx = {
   0: 0,
   1: 2,
   2: 5,
   '2-25': 8,
   '2-75': 12,
+  3: 16,
   '3-25': 20,
   round: 9999,
 } as const

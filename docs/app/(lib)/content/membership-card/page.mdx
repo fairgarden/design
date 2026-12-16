@@ -1,0 +1,104 @@
+# Membership Card
+
+A member’s card, on screen and printed at wallet size.
+
+```tsx
+import {
+  MembershipCard,
+  MembershipCardBack,
+  MembershipCardCode,
+  MembershipCardFact,
+  MembershipCardFacts,
+  MembershipCardLink,
+  MembershipCardName,
+  MembershipCardPhoto,
+  MembershipCardSides,
+} from '@fairgarden/design/content/membership-card'
+```
+
+The card is the organization’s band over a body composed of parts, placed by area in any order: `MembershipCardPhoto`, `MembershipCardName`, `MembershipCardFacts` (a fact can take a `date`, shown in the locale’s style) and `MembershipCardCode`. An opaque face with an ink edge at the bank card’s proportions, at most about its true size on screen and exactly 85.6 × 54 mm in print, ready to cut out. It holds the organization, the member, their number and level, the date it runs to in the locale’s style, a photo, and a code for check-in.
+
+## A card
+
+import { DemoMembershipCardCard } from './demos/card'
+
+<DemoMembershipCardCard.Title />
+
+The code is the app’s: render a QR code with any library and put it in `MembershipCardCode`, 64 px square. The band takes the secondary’s step 9 with its text-safe ink.
+
+<DemoMembershipCardCard />
+
+[See Demo](./demos/card/)
+
+## Two-sided
+
+import { DemoMembershipCardTwoSided } from './demos/two-sided'
+
+<DemoMembershipCardTwoSided.Title />
+
+`MembershipCardSides` holds a front and a `MembershipCardBack`. The back puts the code at its start, 120 px square, and `MembershipCardLink` beside it: the address the code holds, written out for whoever can’t scan it, a link on screen. Its `label` says what it is, and it shows the address without its protocol unless given its own words. The faces sit side by side, and one above the other where both don’t fit. In print they join at a dashed fold line: cut around the pair, fold it on the line, and the back reads when the card is turned over like a page.
+
+<DemoMembershipCardTwoSided />
+
+[See Demo](./demos/two-sided/)
+
+## API Reference
+
+import { TypesMembershipCard, TypesMembershipCardAdditional } from './types'
+
+### MembershipCard
+
+<TypesMembershipCard.MembershipCard />
+
+### MembershipCardPhoto
+
+<TypesMembershipCard.MembershipCardPhoto />
+
+### MembershipCardName
+
+<TypesMembershipCard.MembershipCardName />
+
+### MembershipCardFacts
+
+<TypesMembershipCard.MembershipCardFacts />
+
+### MembershipCardFact
+
+<TypesMembershipCard.MembershipCardFact />
+
+### MembershipCardCode
+
+<TypesMembershipCard.MembershipCardCode />
+
+### MembershipCardSides
+
+<TypesMembershipCard.MembershipCardSides />
+
+### MembershipCardBack
+
+<TypesMembershipCard.MembershipCardBack />
+
+### MembershipCardLink
+
+<TypesMembershipCard.MembershipCardLink />
+
+### Additional types
+
+<TypesMembershipCardAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.27 (membership card).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/membership-card/demos/card.png */
+          url: '/content/membership-card/demos/card.png',
+          alt: 'Membership Card: a card',
+        },
+      ],
+    },
+  });

@@ -16,7 +16,7 @@ import { DemoStatRow } from './demos/row'
 
 A `StatBlock` row sets each stat in a rule-topped cell. With four or more stats, every figure uses the compact size at every width, so figures never resize as the row wraps. The row reflows on its own width: 1-up below 360 px; four stats 2 × 2 until 4-up from 1024 px; three stats 3-up from 1024 px (from 768 px when every figure has four characters or fewer); two stats 2-up, or 1-up below 768 px when a figure runs past five characters. It never auto-fits, which would orphan a stat.
 
-<DemoStatRow />
+<DemoStatRow phone />
 
 [See Demo](./demos/row/)
 
@@ -28,7 +28,7 @@ import { DemoStatHero } from './demos/hero'
 
 `kind="hero"` centers one numeral on the blob mount, in the secondary's step 9 over a step 7 under-disc, with the caption below. Use it once per page, and only on light grounds and night, never on forest or saturated grounds. Keep the numeral short (up to about three characters) so it fits the disc. `kind="inline"` sets one numeral in running text with its qualifier; pass a `TooltipTrigger kind="term"` as the qualifier for a defined term.
 
-<DemoStatHero />
+<DemoStatHero phone />
 
 [See Demo](./demos/hero/)
 

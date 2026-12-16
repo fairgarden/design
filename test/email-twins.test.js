@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { createElement as h } from 'react'
+import { render } from 'react-email'
+
+import { eventTime } from '../src/data/event-calendar/calendar.ts'
+import { AddToCalendar } from '../src/email/add-to-calendar/index.ts'
+import { Email } from '../src/email/email/index.ts'
+import {
+  MembershipCard,
+  MembershipCardBack,
+  MembershipCardCode,
+  MembershipCardLink,
+  MembershipCardName,
+  MembershipCardSides,
+} from '../src/email/membership-card/index.ts'
+import { Motion, MotionTally, MotionTallyRow } from '../src/email/motion/index.ts'
+import { TextDiff } from '../src/email/text-diff/index.ts'
+import { Transaction, TransactionList } from '../src/email/transaction-list/index.ts'
+
+const email = (lang, ...children) => render(h(Email, { preview: 'Test', lang }, ...children))
+
+test('an email redline keys its marks, and a left-out stretch prints its paragraphs', async () => {
+  const unchanged = ['Alpha.', 'Beta.', 'Gamma.', 'Delta.']
+  const html = await email(
+    'en',
+    h(TextDiff, {
+      before: [...unchanged, 'The quorum is ten.'].join('\n\n'),
+      after: [...unchanged, 'The quorum is twelve.'].join('\n\n'),
+      context: 1,
+      deletedLabel: 'Deleted',
+      insertedLabel: 'Inserted',
+      unchangedLabel: (count) => `${count} unchanged`,
+    })
+  )
+  assert.match(html, /data-diff-key[^>]*>.*<del[^>]*>Deleted<\/del>.*<ins[^>]*>Inserted<\/ins>/s)
+  assert.match(html, />3 unchanged</)
+  // The folded paragraphs are there for print only, and out of the plain-text version.
+  assert.match(html, /data-skip-in-text="true"[^>]*>.*Alpha\..*Gamma\./s)
+  assert.match(html, /<del[^>]*>ten<\/del>.*<ins[^>]*>twelve<\/ins>/s)
+})
+
+test('an email transaction list writes its dates and signed amounts in the locale', async () => {
+  const html = await email(
+    'de-DE',
+    h(TransactionList, { label: 'März', currency: 'EUR' }, h(Transaction, { date: '2027-03-02', amount: -84 }, 'Saatgut'), h(Transaction, { date: '2027-03-05', amount: 250 }, 'Spende'))
+  )
+  assert.match(html, /02\.03\.2027/)
+  assert.match(html, /-84,00\s€/)
+  assert.match(html, /\+250,00\s€/)
+})
+
+test('an email tally lines its rows up in one table, each bar its share', async () => {
+  const html = await email(
+    'en',
+    h(Motion, { title: 'To adopt', status: 'adopted', statusLabel: 'Adopted' }, h(MotionTally, null, h(MotionTallyRow, { label: 'For', count: 3 }), h(MotionTallyRow, { label: 'Against', count: 1 })))
+  )
+  assert.equal(html.match(/<tr><td[^>]*>For<\/td>|<tr><td[^>]*>Against<\/td>/g)?.length, 2)
+  assert.match(html, /width:75%/)
+  assert.match(html, /width:25%/)
+})
+
+test('add to calendar refuses a data: file and links both calendars', async () => {
+  const event = { title: 'Work day', start: '2027-04-10T09:00:00-04:00', end: '2027-04-10T12:00:00-04:00' }
+  const words = { googleLabel: 'Google', outlookLabel: 'Outlook', fileLabel: 'File' }
+  await assert.rejects(email('en', h(AddToCalendar, { event, ...words, fileHref: 'data:text/calendar,x' })), /data: links/)
+  const html = await email('en', h(AddToCalendar, { event, ...words, fileHref: 'https://example.org/e.ics' }))
+  assert.match(html, /calendar\.google\.com\/calendar\/render\?action=TEMPLATE/)
+  assert.match(html, /outlook\.live\.com/)
+  assert.match(html, /href="https:\/\/example\.org\/e\.ics"/)
+})
+
+test('an event time is written in its own zone, whatever the server’s', () => {
+  const event = { start: '2027-04-10T09:00:00-04:00', end: '2027-04-10T12:00:00-04:00' }
+  assert.match(eventTime(event, { locale: 'en-US', timeZone: 'America/New_York' }), /April 10, 2027.*9:00.*12:00/)
+  assert.match(eventTime(event, { locale: 'en-US', timeZone: 'Europe/Paris' }), /3:00.*6:00/)
+})
+
+test('the email card sizes its code by face, and writes the code’s address out', async () => {
+  const html = await email(
+    'en',
+    h(
+      MembershipCardSides,
+      null,
+      h(MembershipCard, { organization: 'Garden' }, h(MembershipCardName, null, 'Maya'), h(MembershipCardCode, { src: 'https://example.org/front.png', alt: 'Front code' })),
+      h(MembershipCardBack, null, h(MembershipCardLink, { href: 'https://www.example.org/c/42/', label: 'Or go to' }), h(MembershipCardCode, { src: 'https://example.org/back.png', alt: 'Back code' }))
+    )
+  )
+  assert.match(html, /alt="Front code"[^>]*width="64"|width="64"[^>]*alt="Front code"/)
+  assert.match(html, /alt="Back code"[^>]*width="120"|width="120"[^>]*alt="Back code"/)
+  // The back's code comes first, whatever order its parts came in.
+  assert.ok(html.indexOf('Back code') < html.indexOf('Or go to'))
+  assert.match(html, />example\.org\/c\/42</)
+})

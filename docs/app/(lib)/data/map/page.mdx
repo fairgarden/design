@@ -16,7 +16,7 @@ import { DemoMapDrawn } from './demos/drawing'
 
 `drawing.render` receives a kit with the §8.10 encodings, each unique to this map: `fill.water` (hatch 45°), `fill.green` (dot screen in the odd slot ink), `fill.planned` (hatch 135°, always labeled), and line classes for boundaries, dotted subdivisions, ranked roads, buildings, patterned-area edges and the dashed route in `--role-accent`. Text goes in `labels`, so it stays at screen size on a halo plate. Markers are 24 px numbered circles, squares or diamonds, told apart by shape and index group, never by color. Selecting an index entry pans its marker into view and opens its details; selecting a marker opens its entry. The index is the complete non-visual route to every place, so markers are not tab stops.
 
-<DemoMapDrawn />
+<DemoMapDrawn phone />
 
 [See Demo](./demos/drawing/)
 
@@ -38,7 +38,7 @@ Pass `pmtiles={{ url, center, zoom }}` (plus `minZoom`, `maxZoom`, `ratio`, `lan
 
 **Demo tiles.** The demo reads Protomaps' public OpenStreetMap build on Source Cooperative (`data.source.coop/protomaps/openstreetmap/v4.pmtiles`, no key), fetching only the byte ranges it needs. Set `NEXT_PUBLIC_MAP_PMTILES_URL` to use another archive. Production maps host their own extract (`pmtiles extract`), since Protomaps discourages hotlinking its builds.
 
-<DemoMapLocation />
+<DemoMapLocation phone />
 
 [See Demo](./demos/pmtiles/)
 

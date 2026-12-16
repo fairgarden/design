@@ -1,0 +1,236 @@
+/*
+ * Editable Table (§8.15) [D220]. Parts: base (the wrapper: filter, table,
+ * empty), filter, empty, cellButton (a text or number cell's edit button),
+ * numeric (a numeric column's button), cell (a cell's box), held (the value
+ * held unseen while editing), cellValue, cellText (the same value as text,
+ * in stacked records), inlineControl (a checkbox cell), editor (a cell's
+ * field while editing, laid over the cell), numericEditor, select (a select
+ * cell's field), hiddenLabel, rowTitle (the
+ * row header's value and its Edit button), rowEdit (a stacked record's Edit
+ * button), sheetFields. The Table draws the rules, the type and the stacked
+ * records; this module draws only the editing. Colors are role variables
+ * only.
+ */
+
+.empty {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .filter {
+    max-inline-size: 40ch;
+  }
+
+  .empty {
+    margin: 0;
+    color: var(--role-muted);
+  }
+
+  /*
+   * A text or number cell: a button the size of the cell, showing its value.
+   * It reads as the value, not as a control, until pointed at or focused.
+   */
+  .cellButton {
+    display: flex;
+    align-items: center;
+    justify-content: inherit;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--fgd-size-hit);
+    margin: 0;
+    padding: 0 var(--size-px-1);
+    border: 0;
+    border-radius: var(--radius-1);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: text;
+    appearance: none;
+  }
+
+  /* A numeric column's value sits at the cell's end, under its heading. */
+  .numeric {
+    justify-content: flex-end;
+  }
+
+  /* A checkbox sits on its record's leader line, not under it. */
+  .inlineControl {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .cellValue {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Stacked records show the value as text: a phone edits the row in its sheet. */
+  .cellText {
+    display: none;
+  }
+
+  /* A select cell keeps a usable width. */
+  .select {
+    min-inline-size: 8ch;
+  }
+
+  /* A cell's box: the editor lies over it. */
+  .cell {
+    position: relative;
+    display: block;
+  }
+
+  /* While editing, the value holds the cell's place unseen, so the column never changes width. */
+  .held {
+    visibility: hidden;
+  }
+
+  /*
+   * The editor lies over the cell, out of the table's layout: at least the
+   * cell's width, and 12ch for a narrow column, reaching past it toward the
+   * row's end (a numeric column's toward its start, under its heading).
+   */
+  .editor {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 1;
+    justify-content: center;
+    inline-size: max(100%, 12ch);
+  }
+
+  .numericEditor {
+    inset-inline: auto 0;
+  }
+
+  .hiddenLabel {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    margin: calc(var(--border-size-1) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rowTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-2);
+  }
+
+  /* The Edit button belongs to stacked records only. */
+  .rowEdit {
+    display: none;
+  }
+
+  .sheetFields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-5);
+  }
+
+  /*
+   * Stacked records (the Table's `stack`, below 768 px of it): values as
+   * text, each record's Edit button shown. Baseline: the viewport, as the
+   * Table's own; the container query follows where it is supported.
+   */
+  @media screen and (--md-n-below) {
+    .cellButton {
+      display: none;
+    }
+
+    .cellText {
+      display: inline;
+    }
+
+    .rowEdit {
+      display: inline-flex;
+    }
+  }
+
+  @container (width < 768px) {
+    .cellButton {
+      display: none;
+    }
+
+    .cellText {
+      display: inline;
+    }
+
+    .rowEdit {
+      display: inline-flex;
+    }
+  }
+
+  @container (width >= 768px) {
+    .cellButton {
+      display: flex;
+    }
+
+    .cellText,
+    .rowEdit {
+      display: none;
+    }
+  }
+}
+
+@layer states {
+  /*
+   * Pointed at: the outline Button's soft hover, the value unchanged [D181]:
+   * a --primary3 fill, and where soft fills drop (tinted and solid grounds)
+   * the ground with the value underlined instead.
+   */
+  .cellButton:hover {
+    background-color: var(--role-soft-hover);
+  }
+
+  .cellButton:hover .cellText {
+    text-decoration-line: var(--fgd-soft-hover-line);
+    text-decoration-color: var(--role-accent);
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
+  }
+
+  .cellButton:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: calc(-1 * var(--border-size-2));
+  }
+
+  /* Forced colors flatten the fill, so a hover adds an outline, as on a Button [D181]. */
+  @media (--forcedColors) {
+    .cellButton:hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: calc(-1 * var(--border-size-2));
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* The page prints the values, never the controls. */
+    .filter,
+    .rowEdit {
+      display: none;
+    }
+
+    .cellButton {
+      display: none;
+    }
+
+    .cellText {
+      display: inline;
+    }
+  }
+}

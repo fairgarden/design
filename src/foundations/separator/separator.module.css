@@ -1,9 +1,10 @@
 /*
  * Separator (§9.12; geometry and meaning §4). CVA function `separator` in
  * Separator.tsx. Parts: base (the line), dots (the SVG dot run of `dotted`),
- * segment and dot (the rule–dot–rule ornament), glyph / glyphInk (typographic
- * separators, composed by host modules). Every separator is --border-size-1;
- * solid = boundary, dotted = relation, double = total; never dashed [D35, D66].
+ * segment and dot (the rule–dot–rule ornament). Typographic separators
+ * (· • | ›) are text, styled by the component that sets them. Every
+ * separator is --border-size-1; solid = boundary, dotted = relation,
+ * double = total; never dashed [D35, D66].
  *
  * Variant classes compose one line style and publish local dimensions; the
  * data-orientation rules (states layer) consume them for the edge and axis.
@@ -58,15 +59,6 @@
     block-size: var(--fgd-ornament-dot);
     margin-inline: var(--fgd-ornament-dot-gap);
     fill: currentColor;
-  }
-
-  /* Typographic separators (· › and • |), composed by host modules. */
-  .glyph {
-    color: var(--role-muted);
-  }
-
-  .glyphInk {
-    color: var(--primary12);
   }
 }
 

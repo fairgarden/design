@@ -1,0 +1,148 @@
+/*
+ * Record Header (§11.18) [D225]. Parts: base (the container), breadcrumb,
+ * main, avatar, titles, eyebrow, titleRow, title, status, facts, fact,
+ * factLabel, factValue, actions, tabs. Colors are role variables only.
+ */
+
+.eyebrow {
+  composes: typeEyebrow from '../../utils/type.module.css';
+}
+
+.title {
+  composes: typeDisplay from '../../utils/type.module.css';
+}
+
+.factLabel {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.factValue {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  .base {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-3);
+    inline-size: 100%;
+    color: var(--primary12);
+  }
+
+  .breadcrumb {
+    min-inline-size: 0;
+  }
+
+  /* The status Badge keeps its size beside a wrapping title. */
+  .status {
+    flex: none;
+  }
+
+  /* Baseline: everything stacked, the actions under the title. */
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--size-px-3);
+  }
+
+  .main:has(> .avatar) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .main:has(> .avatar) > .actions {
+    grid-column: 1 / -1;
+  }
+
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+    min-inline-size: 0;
+  }
+
+  .eyebrow,
+  .title {
+    margin: 0;
+  }
+
+  .eyebrow {
+    color: var(--role-muted);
+  }
+
+  .titleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2) var(--size-px-3);
+  }
+
+  .title {
+    overflow-wrap: break-word;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-2) var(--size-px-5);
+    margin: 0;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .factLabel {
+    color: var(--role-muted);
+  }
+
+  .factValue {
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2);
+  }
+
+  /* The tabs under a rule, flush with the header's foot. */
+  .tabs {
+    border-block-start: var(--border-size-1) solid var(--role-rule);
+  }
+
+  /* From 768 px of the header: the actions at the title row's end. */
+  @container (width >= 768px) {
+    .main,
+    .main:has(> .avatar) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+
+    .main:has(> .avatar) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .main:has(> .avatar) > .actions {
+      grid-column: auto;
+    }
+
+    .actions {
+      justify-content: flex-end;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* The record prints its name, status and facts; what acts on it stays on screen. */
+    .actions,
+    .tabs {
+      display: none;
+    }
+  }
+}

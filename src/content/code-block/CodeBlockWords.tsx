@@ -24,6 +24,8 @@ export interface CodeBlockWords {
   files: string
   /** The variant Select's accessible name: "Variant". */
   variant: string
+  /** A `phone` demo's toggle that narrows its preview to a phone's width: "Phone Width". Without it, no toggle shows. */
+  phone?: React.ReactNode
   /** The TS | JS switch's accessible name, and its item in the menu: "Transpile to JavaScript". */
   transform: string
   /** The busy status while the code switches: "Switching to JS…", from a function given the language. */

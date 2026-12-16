@@ -1,0 +1,160 @@
+/*
+ * File Upload and File List (§10.24) [D223]. Parts: base (the drop zone),
+ * glyph, label, description, browse, input; list, item, itemIcon, itemBody,
+ * itemName, itemMeta, itemError, itemRemove. Colors are role variables only.
+ */
+
+.label {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.description,
+.itemMeta {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+.itemName,
+.itemError {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* The drop zone: a dashed frame (provisional, §4 [D35]), its words centred. */
+  .base {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--size-px-2);
+    box-sizing: border-box;
+    padding: var(--size-px-5);
+    border: var(--border-size-2) dashed var(--role-rule);
+    border-radius: var(--radius-2);
+    color: var(--primary12);
+    text-align: center;
+  }
+
+  .glyph {
+    color: var(--role-accent);
+  }
+
+  .label,
+  .description {
+    margin: 0;
+  }
+
+  .description {
+    color: var(--role-muted);
+  }
+
+  .browse {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-px-2);
+  }
+
+  /* The native input: reached by the button, never shown. */
+  .input {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--size-px-2) var(--size-px-3);
+    padding-block: var(--size-px-2);
+  }
+
+  .item + .item {
+    border-block-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .itemIcon {
+    margin-block-start: var(--size-px-1);
+    color: var(--role-muted);
+  }
+
+  .itemBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .itemName,
+  .itemMeta,
+  .itemError {
+    margin: 0;
+  }
+
+  .itemName {
+    overflow-wrap: anywhere;
+  }
+
+  .itemMeta {
+    color: var(--role-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .itemError {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-1);
+    color: var(--role-danger-text);
+  }
+
+  .itemRemove {
+    flex: none;
+  }
+
+
+}
+
+@layer states {
+  /* Dragged over: the edge turns solid --primary12 over the soft fill. */
+  .base[data-dragging] {
+    border-style: solid;
+    border-color: var(--primary12);
+    background-color: var(--role-soft-hover);
+  }
+
+  .base[data-disabled] {
+    border-style: dotted;
+    color: var(--role-muted);
+  }
+
+  @media (--forcedColors) {
+    .base[data-dragging] {
+      outline: var(--border-size-2) solid currentColor;
+    }
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .label {
+    font-weight: var(--font-weight-6);
+  }
+}
+
+@layer print {
+  @media print {
+    /* Picking files is screen work; the list of what is attached prints. */
+    .base,
+    .itemRemove {
+      display: none;
+    }
+  }
+}

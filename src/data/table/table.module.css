@@ -718,9 +718,13 @@
     }
   }
 
-  /* Selected (a checked row Checkbox or `selected`) and current (`:target`): the row bar. */
+  /*
+   * Selected (a checked selection Checkbox in the row's lead cell, or
+   * `selected`) and current (`:target`): the row bar. A checkbox elsewhere
+   * in the row is data (an Editable Table's yes or no column), not selection.
+   */
   .selected .rowBar,
-  .row:has([data-checked]) .rowBar,
+  .row:has(> .lead [data-checked]) .rowBar,
   .row:target .rowBar {
     display: block;
   }

@@ -1,0 +1,54 @@
+# Currency Field
+
+Money typed and money chosen: a dues payment, a donation, a budget line.
+
+```tsx
+import { AmountPicker, CurrencyField, parseAmount } from '@fairgarden/design/forms/currency-field'
+```
+
+The currency field is the [Input](../input/page.mdx) with the currency’s symbol on the side the locale puts it. It reads the locale’s decimal and group marks, shows the amount in them once the field is left, refuses what isn’t a number, and posts a plain decimal.
+
+## A gift
+
+import { DemoCurrencyFieldGift } from './demos/gift'
+
+<DemoCurrencyFieldGift.Title />
+
+The amount picker offers preset amounts as a [Toggle Group](../../actions/toggle/page.mdx), whole amounts without their cents, and “Other”, which opens a currency field; a recurring [Switch](../switch/page.mdx) can follow.
+
+<DemoCurrencyFieldGift />
+
+[See Demo](./demos/gift/)
+
+## API Reference
+
+import { TypesCurrencyField, TypesCurrencyFieldAdditional } from './types'
+
+### CurrencyField
+
+<TypesCurrencyField.CurrencyField />
+
+### AmountPicker
+
+<TypesCurrencyField.AmountPicker />
+
+### Additional types
+
+<TypesCurrencyFieldAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §10.25 (currency field).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/forms/currency-field/demos/gift.png */
+          url: '/forms/currency-field/demos/gift.png',
+          alt: 'Currency Field: a gift',
+        },
+      ],
+    },
+  });

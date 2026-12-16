@@ -289,7 +289,7 @@
 
   /* Technical: the label takes its colon. */
   .technical .eyebrow::after {
-    content: ':';
+    content: var(--fgd-colon);
   }
 }
 

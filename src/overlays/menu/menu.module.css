@@ -86,6 +86,8 @@
     padding-inline: var(--size-px-2-5);
     border-radius: var(--menu-item-radius);
     color: var(--primary12);
+    /* An item rendered as a link (`render={<a />}`) drops the global link underline: the highlight bar marks it. */
+    text-decoration-line: none;
     cursor: default;
     user-select: none;
     /* The highlight is the indicator inside the popup, not a ring (§9.7). */

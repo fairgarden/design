@@ -39,6 +39,9 @@ tester.run('no-baked-text', rule, {
     bad('<nav aria-label="breadcrumb" />'),
     bad("<b>{open ? 'less' : 'more'}</b>", 2),
     bad("function Close({ label = 'close' }) { return label }"),
+    // A saved file's name is read too.
+    bad("function Save({ fileName = 'event.ics' }) { return fileName }"),
+    bad("const Save = () => <a download=\"event.ics\" />"),
     bad("const words = { closeLabel: 'close' }"),
     bad("const status = 'Saved.'"),
     bad('const text = `Show all ${n} lines`'),

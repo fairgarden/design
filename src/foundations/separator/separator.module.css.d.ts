@@ -4,8 +4,6 @@ declare const styles: {
   readonly "dots": string;
   readonly "dotted": string;
   readonly "doubleHair": string;
-  readonly "glyph": string;
-  readonly "glyphInk": string;
   readonly "hairline": string;
   readonly "rule": string;
   readonly "ruleDot": string;

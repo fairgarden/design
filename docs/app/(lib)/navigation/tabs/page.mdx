@@ -23,7 +23,7 @@ import { DemoTabsVariants } from './demos/variants'
 
 `underline` is the default: tabs on a full-width baseline. Up to three tabs share the row as equal cells with wrapping labels; four to six hug their labels and scroll sideways in a Scroll Area, with its native scrollbar and a › button; from 768 px of container width every row hugs its labels. `segmented` is a full-bleed bar of equal cells, and `filled` gives its current cell the selection fill. A disabled tab draws a dotted underline, but prefer removing it.
 
-<DemoTabsVariants />
+<DemoTabsVariants phone />
 
 [See Demo](./demos/variants/)
 
@@ -35,7 +35,7 @@ import { DemoTabsColor } from './demos/color'
 
 `primary` recolors labels, bar and baseline. `secondary` drives only the filled segmented cell; keep it equal to the brand strip's scale so strip and cell join. The cell's label takes the secondary's own contrast ink where it carries text on step 9 (indigo's step 1 here, 5.12:1), and `--primary12` otherwise (green, blue, orange), so every label reaches 4.5:1. Crimson, gold, pink, red, ruby and tomato carry no words on step 9, so don't fill a cell with them.
 
-<DemoTabsColor />
+<DemoTabsColor phone />
 
 [See Demo](./demos/color/)
 
@@ -47,7 +47,7 @@ import { DemoTabsGrounds } from './demos/grounds'
 
 Pass `filled` on paper and white only: deep and saturated grounds take no cell fill, and the bar and weight carry the current tab.
 
-<DemoTabsGrounds />
+<DemoTabsGrounds phone />
 
 [See Demo](./demos/grounds/)
 

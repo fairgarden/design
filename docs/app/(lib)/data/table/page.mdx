@@ -25,7 +25,7 @@ import { DemoTableRecords } from './demos/records'
 
 `strategy="stack"` is the default for records: below 768 px of the table's width, each row becomes a block, with its row header over a dotted leader list of header → value. A header with `sort` and `onSort` becomes a sort button that keeps the caps, shows ▲ or ▼ after the label and carries `aria-sort`. In a `numeric` column the glyph leads the label, so the label ends on its figures' edge. `TableFoot` opens with the double hairline total rule.
 
-<DemoTableRecords />
+<DemoTableRecords phone />
 
 [See Demo](./demos/records/)
 
@@ -37,7 +37,7 @@ import { DemoTableCadence } from './demos/cadence'
 
 A body of more than 10 rows swaps the hairlines for dotted rules, with a solid rule after every fifth row, so the eye tracks in fives and the rhythm prints in black. `selected` (or a checked row Checkbox, or the row that is a link's `:target`) draws the 3 px row bar. `inactive` mutes a row, so pair it with a word. `strategy="fit"` keeps a table of up to four short columns as a table at every width.
 
-<DemoTableCadence />
+<DemoTableCadence phone />
 
 [See Demo](./demos/cadence/)
 
@@ -49,7 +49,7 @@ import { DemoTableMatrix } from './demos/matrix'
 
 `grid` draws the full matrix grid in the rule color, for matrices only: marks in cells, centered headers and a legend in the notes. `strategy="scroll"` pins the first column; once columns scroll under it, it takes the 2 px overflow edge, and `scrollCue` shows only while the table overflows. `strategy="prioritize"` hides cells marked `optional` behind a button named by `showAllLabel` and `showFewerLabel`; they always print. `density="compact"` tightens the padding and uses stronger row rules. Without the prop, a table follows the density of the Ground around it, so `density="compact"` on a Ground compacts every table inside.
 
-<DemoTableMatrix />
+<DemoTableMatrix phone />
 
 [See Demo](./demos/matrix/)
 

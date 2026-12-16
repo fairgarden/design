@@ -1,0 +1,71 @@
+# Account Menu
+
+Who is signed in, from every page: the avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx), opening a panel with their name, their links, the way out and how this browser shows the site.
+
+```tsx
+import {
+  AccountMenu,
+  AccountMenuAction,
+  AccountMenuLink,
+  AccountMenuLinks,
+  AccountMenuPreference,
+  AccountMenuPreferences,
+} from '@fairgarden/design/navigation/account-menu'
+```
+
+Put it in the Navigation Bar's `search` slot, the icon buttons at the bar's end. The avatar is the button, its ring stepping to the ink on hover and while open; `avatar` takes an `AvatarImage` and its initials, and without one the person glyph stands in. It opens a [Popover](../../overlays/popover/page.mdx), not a [Menu](../../overlays/menu/page.mdx): it holds links and choices, and a menu is for actions alone.
+
+## Signed in
+
+import { DemoAccountMenuSignedIn } from './demos/signed-in'
+
+<DemoAccountMenuSignedIn.Title />
+
+`AccountMenuLinks` holds the person's links as rows, then `AccountMenuAction`: given `action`, a form that posts there, so signing out works without JavaScript. `AccountMenuPreferences` follows under a rule, each `AccountMenuPreference` naming its control: the app keeps the choices themselves, a language in a cookie, a theme that never reloads the page.
+
+<DemoAccountMenuSignedIn />
+
+[See Demo](./demos/signed-in/)
+
+## API Reference
+
+import { TypesAccountMenu, TypesAccountMenuAdditional } from './types'
+
+### AccountMenu
+
+<TypesAccountMenu.AccountMenu />
+
+### AccountMenuLinks, AccountMenuLink and AccountMenuAction
+
+<TypesAccountMenu.AccountMenuLinks />
+
+<TypesAccountMenu.AccountMenuLink />
+
+<TypesAccountMenu.AccountMenuAction />
+
+### AccountMenuPreferences and AccountMenuPreference
+
+<TypesAccountMenu.AccountMenuPreferences />
+
+<TypesAccountMenu.AccountMenuPreference />
+
+### Additional types
+
+<TypesAccountMenuAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.16 (account menu).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/navigation/account-menu/demos/signed-in.png */
+          url: '/navigation/account-menu/demos/signed-in.png',
+          alt: 'Account Menu: the avatar button of a signed-in member',
+        },
+      ],
+    },
+  });

@@ -49,23 +49,28 @@
     --fgd-double-gap: 4px;
     --fgd-double-hair-gap: 3px;
 
-    /* Pattern geometry (§1.5.9). */
+    /*
+     * Pattern geometry (§1.5.9). A tile's own marks are drawn into its SVG in
+     * pattern.module.css, which reads no custom property: the tokens marked
+     * "drawn" record that geometry, so changing one means redrawing its tile.
+     * The pitches and tile sizes are read as they are.
+     */
     --fgd-speckle-grid: 16px;
-    --fgd-speckle-dot: 2px;
-    --fgd-sunburst-dot: 2.5px;
+    --fgd-speckle-dot: 2px; /* drawn */
+    --fgd-sunburst-dot: 2.5px; /* drawn */
     --fgd-sunburst-radius: 290px;
-    --fgd-sunburst-pitch: 6.5px;
+    --fgd-sunburst-pitch: 6.5px; /* drawn */
     --fgd-awning-stripe: 24px;
-    --fgd-dotgrid-dot: 1.5px;
+    --fgd-dotgrid-dot: 1.5px; /* drawn */
     --fgd-dotgrid-pitch: 16px;
-    --fgd-dotgrid-fine-dot: 1px;
+    --fgd-dotgrid-fine-dot: 1px; /* drawn */
     --fgd-dotgrid-fine-pitch: 8px;
-    --fgd-graph-pitch: 16px;
+    --fgd-graph-pitch: 16px; /* reserved: pattern-graph is not built yet */
     --fgd-ruled-pitch: 27px;
     --fgd-hatch-pitch: 6px;
     --fgd-hatch-tile: 8px;
-    --fgd-dotscreen-dot: 1.25px;
-    --fgd-dotscreen-dot-heavy: 2px;
+    --fgd-dotscreen-dot: 1.25px; /* drawn */
+    --fgd-dotscreen-dot-heavy: 2px; /* drawn */
     --fgd-dotscreen-pitch-1: 6px;
     --fgd-dotscreen-pitch-2: 5px;
     --fgd-dotscreen-pitch-3: 4px;
@@ -74,10 +79,11 @@
     --fgd-ornament-dot: 5px;
     --fgd-ornament-dot-gap: 10px;
     --fgd-ornament-star: 9px;
+    /* Reserved: the zig-zag rule under a campaign lockup is not built yet [D143]. */
     --fgd-zigzag-amplitude: 6px;
     --fgd-zigzag-period: 12px;
     --fgd-fringe-tick: 6px;
-    --fgd-fringe-pitch: 4px;
+    --fgd-fringe-pitch: 4px; /* drawn */
     /*
      * The hill [D189]: amplitude 4.6% of the band's width, clamped between
      * these (the max is reached at about 1391 px); crest at 0.667 × width,
@@ -86,7 +92,7 @@
     --fgd-edge-hill-min: 12px;
     --fgd-edge-hill-max: var(--size-px-9); /* 64 px */
     --fgd-arrow-head: 6px;
-    --fgd-arrow-tick: 8px;
+    --fgd-arrow-tick: 8px; /* reserved: the dimension line's end tick is not built yet */
     --fgd-mark-arm: 12px;
     --fgd-mark-overhang: 6px;
     --fgd-marker-trail: 5px;
@@ -166,7 +172,7 @@
     --fgd-size-bar-utility: 36px;
     --fgd-size-art-s: 152px;
     --fgd-size-art-l: 312px;
-    --fgd-size-art-plate-wide: 640px;
+    --fgd-size-art-plate-wide: 640px; /* reserved: the wide technical plate is not built yet */
     --fgd-size-thumb: 72px;
     --fgd-size-avatar-xl: 128px;
     --fgd-size-tick-minor: 6px; /* slider minor tick */

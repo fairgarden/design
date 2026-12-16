@@ -1,0 +1,217 @@
+/*
+ * Date fields and Calendar (§10.23) [D221]. Parts: field (the Field root),
+ * trigger (the field box that opens the panel), triggerValue, placeholder,
+ * panelFoot (the panel's Clear), calendar, calendarHead, calendarTitle, grid,
+ * weekday, day. The box takes the Input's tokens (§10.3); a day's states
+ * follow §1.11.4. Colors are role variables only.
+ */
+
+.trigger {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.calendarTitle {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.weekday {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+.day {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+@layer base {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  /* The Input's box (§10.3): a --border-size-1 --role-rule edge, --radius-1, --size-px-8 tall. */
+  .trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--size-px-8);
+    margin: 0;
+    padding-inline: var(--size-px-2-5);
+    border: var(--border-size-1) solid var(--role-rule);
+    border-radius: var(--radius-1);
+    background: none;
+    color: var(--primary12);
+    text-align: start;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .triggerValue,
+  .placeholder {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .placeholder {
+    color: var(--role-muted);
+  }
+
+  .panelFoot {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: var(--size-px-2);
+    border-block-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  /* The calendar: the month's name between its arrows, then the grid. */
+  .calendar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-2);
+    color: var(--primary12);
+  }
+
+  .calendarHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-2);
+  }
+
+  .calendarTitle {
+    margin: 0;
+  }
+
+  .grid {
+    border-collapse: collapse;
+    margin-inline: auto;
+  }
+
+  .grid td,
+  .grid th {
+    padding: 0;
+  }
+
+  .weekday {
+    padding-block-end: var(--size-px-1);
+    color: var(--role-muted);
+    text-align: center;
+  }
+
+  .weekday abbr {
+    text-decoration: none;
+  }
+
+  /* A day: a 44 px target (narrower only below 360 px of viewport), its number centred. */
+  .day {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: min(var(--fgd-size-hit), calc((100vw - 2 * var(--fgd-space-margin) - 2 * var(--size-px-3)) / 7));
+    block-size: var(--fgd-size-hit);
+    margin: 0;
+    padding: 0;
+    border: var(--border-size-1) solid transparent;
+    border-radius: var(--radius-1);
+    background: none;
+    color: var(--primary12);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    appearance: none;
+  }
+}
+
+@layer states {
+  .trigger:not(:disabled):hover,
+  .trigger[data-popup-open] {
+    border-color: var(--primary12);
+  }
+
+  .trigger:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: var(--border-size-2);
+  }
+
+  .trigger:disabled {
+    border-style: dotted;
+    color: var(--role-muted);
+    cursor: default;
+  }
+
+  /* Today: a --border-size-2 line under its number, never a fill. */
+  .day[aria-current='date'] {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
+  }
+
+  /* Inside a range: the --primary3 band between hairlines. */
+  .day[data-in-range] {
+    border-block-color: var(--role-hairline);
+    border-radius: 0;
+    background-color: var(--primary3);
+  }
+
+  .day:not([aria-disabled='true'], [aria-pressed='true']):hover {
+    background-color: var(--role-soft-hover);
+  }
+
+  /* Picked: the selection fill, its mark and its edge [§1.11.4]. */
+  .day[aria-pressed='true'] {
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select);
+    color: var(--role-select-mark);
+    font-weight: var(--font-weight-7);
+  }
+
+  .day:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: calc(-1 * var(--border-size-2));
+  }
+
+  .day[aria-disabled='true'] {
+    color: var(--role-muted);
+    text-decoration-line: line-through;
+    cursor: default;
+  }
+
+  /* Forced colors flatten fills: a hover adds an outline; the picked day keeps its edge [D181]. */
+  @media (--forcedColors) {
+    .trigger:not(:disabled):hover,
+    .day:not([aria-disabled='true']):hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: calc(-1 * var(--border-size-2));
+    }
+
+    .day[aria-pressed='true'] {
+      border-width: var(--border-size-2);
+    }
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .weekday {
+    font-weight: var(--font-weight-4);
+  }
+}
+
+@layer print {
+  @media print {
+    /* The box prints its value; the glyph is screen chrome. */
+    .trigger {
+      border-color: currentColor;
+    }
+
+    .trigger > :first-child {
+      display: none;
+    }
+  }
+}

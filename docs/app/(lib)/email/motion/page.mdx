@@ -1,0 +1,55 @@
+# Motion
+
+A motion’s result in email: its number, title and status, its facts, and the tally.
+
+```tsx
+import { Motion, MotionFact, MotionFacts, MotionTally, MotionTallyRow } from '@fairgarden/design/email/motion'
+```
+
+The same parts as the web Motion, between hairlines and 16 px apart: `MotionFacts` of `MotionFact`s wrap in a row, and `MotionTally` sets each `MotionTallyRow`’s words, count and bar in one table, so the columns line up. A bar is an outlined track filled to the count’s share of the total, and prints solid. The status badge’s glyph is SVG, which Gmail and Outlook drop: its word carries the status.
+
+There is no Ballot in email, since an email can’t hold a form: link the vote with a Button.
+
+## Meeting results
+
+import { DemoEmailMotionResults } from './demos/results'
+
+<DemoEmailMotionResults.Title />
+
+Each motion carries its own threshold as words under its tally, so a reader sees why 30 to 24 failed.
+
+<DemoEmailMotionResults />
+
+[See Demo](./demos/results/)
+
+## API Reference
+
+import { TypesEmailMotion, TypesEmailMotionAdditional } from './types'
+
+### Motion
+
+<TypesEmailMotion.Motion />
+
+### MotionFacts
+
+<TypesEmailMotion.MotionFacts />
+
+### MotionFact
+
+<TypesEmailMotion.MotionFact />
+
+### MotionTally
+
+<TypesEmailMotion.MotionTally />
+
+### MotionTallyRow
+
+<TypesEmailMotion.MotionTallyRow />
+
+### Additional types
+
+<TypesEmailMotionAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.26 (motion and ballot); the web Motion is [Content › Motion](../../content/motion/page.mdx).

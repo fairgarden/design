@@ -31,7 +31,6 @@ declare const styles: {
   readonly "triggerLabel": string;
   readonly "triggerMain": string;
   readonly "viewport": string;
-  readonly "visuallyHidden": string;
 };
 export = styles;
 

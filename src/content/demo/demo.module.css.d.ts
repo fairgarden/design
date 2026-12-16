@@ -5,6 +5,7 @@ declare const styles: {
   readonly "error": string;
   readonly "focusTarget": string;
   readonly "frame": string;
+  readonly "phoneToggle": string;
   readonly "preview": string;
   readonly "stage": string;
   readonly "target": string;

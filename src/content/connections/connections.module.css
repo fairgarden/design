@@ -1,0 +1,109 @@
+/*
+ * Connections (§12.28) [D237]. Parts: base (the list), item (`data-status`),
+ * logo, main, name, state, detail, actions. Colors are role variables only.
+ */
+
+.name {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.state {
+  composes: typeLabel from '../../utils/type.module.css';
+}
+
+.detail {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+@layer base {
+  /* The list is the container its rows query. */
+  .base {
+    container-type: inline-size;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--primary12);
+  }
+
+  /* A row: the mark, the name over its state, the actions; under the actions below 480 px. */
+  .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--size-px-2) var(--size-px-3);
+    padding-block: var(--size-px-3);
+    border-block-end: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .item:not(:has(> .logo)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .logo {
+    display: inline-flex;
+    inline-size: var(--size-px-7);
+    block-size: var(--size-px-7);
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-px-1);
+    min-inline-size: 0;
+  }
+
+  .name,
+  .state,
+  .detail {
+    margin: 0;
+  }
+
+  .state {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-1);
+  }
+
+  .detail {
+    color: var(--role-muted);
+  }
+
+
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-px-2);
+    grid-column: 1 / -1;
+  }
+
+  @container (width >= 480px) {
+    .item {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .item:not(:has(> .logo)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .actions {
+      grid-column: auto;
+    }
+  }
+}
+
+/* A part that composes a type role sets its own weight here, over the role (§1.11.3). */
+@layer variants {
+  .name {
+    font-weight: var(--font-weight-7);
+  }
+}
+
+@layer print {
+  @media print {
+    .actions {
+      display: none;
+    }
+  }
+}

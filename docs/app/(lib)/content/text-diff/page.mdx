@@ -1,0 +1,82 @@
+# Text Diff
+
+Two versions of a text compared paragraph by paragraph and word by word: a proposed amendment against the bylaws in force, a policy's revision, a motion as moved and as amended.
+
+```tsx
+import { TextDiff, diffText } from '@fairgarden/design/content/text-diff'
+```
+
+Deletions are struck through and insertions double-underlined, the redline convention, so a change reads in one ink, on paper and under forced colors, and an insertion never passes for a link. Paragraphs are separated by a blank line. Paragraphs are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn't touch. Chinese and Japanese, written without spaces, are compared character by character.
+
+## Redline
+
+import { DemoTextDiffRedline } from './demos/redline'
+
+<DemoTextDiffRedline.Title />
+
+The default `inline` kind reads as one text, each deletion just before its insertion. A paragraph added or removed whole is one insertion or deletion. `deletedLabel` and `insertedLabel` are read out before each change and hidden on screen, since screen readers don't announce `del` and `ins` reliably.
+
+<DemoTextDiffRedline phone />
+
+[See Demo](./demos/redline/)
+
+## Side by side
+
+import { DemoTextDiffSplit } from './demos/split'
+
+<DemoTextDiffSplit.Title />
+
+`kind="split"` sets the two versions side by side, a paragraph to a row, so a reader can follow either one. Below 768 px of container they stack, each named by `beforeLabel` or `afterLabel`, which also head the columns when there's room.
+
+<DemoTextDiffSplit phone />
+
+[See Demo](./demos/split/)
+
+## Folded sections
+
+import { DemoTextDiffFolds } from './demos/folds'
+
+<DemoTextDiffFolds.Title />
+
+`context` keeps that many unchanged paragraphs on each side of a change and folds longer unchanged stretches behind a [Collapsible](../../disclosure/collapsible/page.mdx). Folded text stays in the page, so find in page opens its fold, and folds print open. `unchangedLabel` names a fold, from a function given the count; `unchangedOpenLabel` names it while open.
+
+<DemoTextDiffFolds phone />
+
+[See Demo](./demos/folds/)
+
+## The changes as data
+
+`diffText(before, after)` returns the comparison the component shows: rows that are `equal`, `deleted`, `inserted` or `changed`, a changed row holding its segments. Use it to count the changes in a summary, or to compare on the server.
+
+## API Reference
+
+import { TypesTextDiff, TypesTextDiffAdditional } from './types'
+
+### TextDiff
+
+<TypesTextDiff.TextDiff />
+
+### diffText
+
+<TypesTextDiff.diffText />
+
+### Additional types
+
+<TypesTextDiffAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §12.23 (text diff).
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/content/text-diff/demos/redline.png */
+          url: '/content/text-diff/demos/redline.png',
+          alt: 'Text Diff: a redline of a bylaws amendment',
+        },
+      ],
+    },
+  });

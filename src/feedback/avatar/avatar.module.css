@@ -158,6 +158,15 @@
     border-color: var(--primary12);
   }
 
+  /* Forced colors flatten the ring's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
+  @media (--forcedColors) {
+    :is(a, button):not(:disabled, [data-disabled]):hover:not(:focus-visible) > .base,
+    .base:is(a, button):not(:disabled, [data-disabled]):hover:not(:focus-visible) {
+      outline: var(--border-size-2) solid currentColor;
+      outline-offset: var(--border-size-2);
+    }
+  }
+
   /* Focus: the ring outside the frame, keyboard only [D45]. */
   :is(a, button):focus-visible > .base,
   .base:is(a, button):focus-visible {

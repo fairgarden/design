@@ -16,7 +16,7 @@ import { DemoCarouselCards } from './demos/cards'
 
 `kind="cards"` holds `CarouselSlide`s. Counts come from the carousel's own width and only rise with it: image and portrait cards run 2 + peek (1 + peek below 360 px); with `post`, editorial post cards run 1 at about 85% at base, 2 + peek from 768 px and 3 + peek from 1024 px. Without container queries the slide widths are percentages of the track, so the peek still holds.
 
-<DemoCarouselCards />
+<DemoCarouselCards phone />
 
 [See Demo](./demos/cards/)
 
@@ -28,7 +28,7 @@ import { DemoCarouselPhotos } from './demos/photos'
 
 `kind="photos"` holds `CarouselPhoto`s: a photo figure whose caption stays visible, right-flush. Below 1024 px of container each slide is about 88% of the track, and its photo stops at 480 px tall: a portrait photo narrows to its own ratio at that height, uncropped, with its caption under it. From 1024 px the carousel becomes a fixed strip: a 480 px track height, each slide as wide as its photo at that height (from `ratio`), so nothing is cropped, with 12 px gaps.
 
-<DemoCarouselPhotos />
+<DemoCarouselPhotos phone />
 
 [See Demo](./demos/photos/)
 

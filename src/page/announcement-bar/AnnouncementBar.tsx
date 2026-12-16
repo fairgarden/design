@@ -8,6 +8,7 @@ import { Ground, type PageGroundPreset } from '../../foundations/ground'
 import { Icon, iconHost } from '../../foundations/icon'
 import { Link } from '../../actions/link'
 import { useLocale } from '../../utils/ClientProvider'
+import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
@@ -227,7 +228,6 @@ function toDate(value: Date | string): Date {
   return value instanceof Date ? value : new Date(value)
 }
 
-const pad = (value: number) => String(value).padStart(2, '0')
 
 /** Remaining whole days, hours and minutes to `end`, or null once it has passed. */
 function remaining(end: Date, now: number): AnnouncementRemaining | null {
@@ -276,7 +276,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
     left == null
       ? null
       : remainingText == null
-        ? `${left.days} ${units[0]}, ${left.hours} ${units[1]}, ${left.minutes} ${units[2]}`
+        ? `${formatInteger(left.days, locale)} ${units[0]}, ${formatInteger(left.hours, locale)} ${units[1]}, ${formatInteger(left.minutes, locale)} ${units[2]}`
         : say(remainingText, left)
 
   return (
@@ -284,7 +284,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
       <span className={styles.cells} aria-hidden="true">
         {cells.map(([value, unit]) => (
           <span key={unit} className={styles.cellGroup}>
-            <span className={styles.cell}>{value == null ? '––' : pad(value)}</span>
+            <span className={styles.cell}>{value == null ? '––' : formatInteger(value, locale, 2)}</span>
             <span className={styles.unit}>{unit}</span>
           </span>
         ))}

@@ -1,0 +1,12 @@
+/* A column whose first child, the calendar, takes the full width: a container has none of its own. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-px-5);
+  inline-size: 100%;
+}
+
+.stack > :first-child {
+  align-self: stretch;
+}

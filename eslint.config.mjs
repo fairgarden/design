@@ -145,6 +145,8 @@ const config = [
   {
     files: [
       'src/data/map/mapStyle.ts',
+      // Generated icon path data, keyed by icon names such as `download`.
+      'src/icons/paths.ts',
       'src/foundations/outline-morph/morphEngine.ts',
       'src/utils/direction.ts',
       'src/utils/email/fonts.ts',

@@ -3,7 +3,10 @@
  *
  * Parts: base (the nav), groups, group, collapsible, headingRow,
  * headingTrigger, heading, toggle, glyph (the Collapsible module's D109
- * glyph), panel, list, item, link, plain, label, labelText.
+ * glyph), panel, list, item, link, topLink (a top-level page drawn as a
+ * row), plain, icon, initial, label, labelText, marks (the slot of the
+ * count and the status, a Status Mark), count, railToggle;
+ * `collapsed` is the rail [D219].
  *
  * Line-based [D202]: groups split by --role-hairline rules; pages hang on a
  * --border-size-1 --role-hairline guide at the list's start edge; the
@@ -21,6 +24,15 @@
 
 .link {
   composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.marks,
+.count {
+  composes: typeCaption from '../../utils/type.module.css';
+}
+
+.initial {
+  composes: typeLabel from '../../utils/type.module.css';
 }
 
 @layer base {
@@ -152,6 +164,46 @@
     color: var(--role-muted);
   }
 
+  /* An app's row: its icon, its title, then its count or status at the end. */
+  .link {
+    gap: var(--size-px-2);
+  }
+
+  .icon {
+    flex: none;
+  }
+
+  /* The count and status at the row's end, --size-px-1 apart. */
+  .marks {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-1);
+    margin-inline-start: auto;
+  }
+
+  .count {
+    color: var(--role-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The title's first letter stands for a page with no icon, in the rail only. */
+  .initial {
+    display: none;
+  }
+
+  /* A top-level page drawn as a row hangs on no guide. */
+  .topLink {
+    padding-inline-start: 0;
+  }
+
+  /* The rail button: at the column's end while open. */
+  .railToggle {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-end: var(--size-px-2);
+  }
+
   /* The current bar, over the guide: a border, so it survives forced colors. */
   .link::before {
     content: '';
@@ -195,10 +247,71 @@
   }
 }
 
+@layer variants {
+  /* The rail [D219]: 64 px of icons, each over its count; the titles stay the links' names. */
+  .collapsed {
+    inline-size: var(--size-px-9);
+  }
+
+  .collapsed .railToggle {
+    justify-content: center;
+  }
+
+  .collapsed .list {
+    border-inline-start: none;
+  }
+
+  /* Subpages wait for the open column. */
+  .collapsed .list .list {
+    display: none;
+  }
+
+  .collapsed .label {
+    position: absolute;
+    inline-size: var(--border-size-1);
+    block-size: var(--border-size-1);
+    margin: calc(var(--border-size-1) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /*
+   * Every rail row is the same height [D241]: the icon (or the initial, at
+   * the icon's 20 px) over the slot of its count and status, one caption
+   * line held even when empty, so a count or status that loads after the
+   * first render never resizes the row or moves the rows below it.
+   */
+  .collapsed .marks {
+    justify-content: center;
+    min-block-size: max(1lh, var(--size-px-3));
+    margin-inline-start: 0;
+  }
+
+  .collapsed .initial {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--size-px-4);
+    block-size: var(--size-px-4);
+    border: var(--border-size-1-5) solid currentColor;
+    border-radius: var(--radius-1);
+  }
+}
+
 @layer compounds {
   /* Page links fill their row: a block flex box, over Link's inline `nav` row. */
   .link {
     display: flex;
+  }
+
+  /* In the rail, a page's icon stands over its count, centred in the column. */
+  .collapsed .link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding-block: var(--size-px-1);
+    padding-inline: 0;
   }
 
   /* Headings: a flex row over Link's inline `nav` row, the text's own 44 px. */

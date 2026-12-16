@@ -370,3 +370,20 @@ fs.mkdirSync(path.join(outputDir, 'email'), { recursive: true })
 fs.writeFileSync(path.join(outputDir, 'email/colors.ts'), emailColorsTs)
 
 if (process.env.DEBUG_CONTRAST) console.log(report.join('\n'))
+
+/*
+ * In dark mode the contrast ink is the label on a step-9 fill (a solid
+ * Button or Badge, §1.4.7), so text sits on it: name every scale whose best
+ * ink stays below 4.5:1 [D13]. The light page grounds carry their own mark
+ * instead (lightMark above), so light mode has nothing to report here.
+ */
+const shortInks = scaleNames
+  .map((name) => ({ name, ratio: contrastInk(name, 'dark').ratio }))
+  .filter(({ ratio }) => ratio < 4.5)
+if (shortInks.length > 0) {
+  console.warn(
+    `build-colors: in dark mode no ink reaches 4.5:1 on step 9 of ${shortInks
+      .map(({ name, ratio }) => `${name} (${ratio.toFixed(2)}:1)`)
+      .join(', ')}; a solid fill in that scale can't carry words there.`
+  )
+}

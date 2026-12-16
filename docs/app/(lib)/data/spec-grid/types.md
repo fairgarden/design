@@ -25,11 +25,11 @@ no-break space, metric in parentheses: "28–34 cm (11–13 in)".
 
 **SpecGridItem Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Default | Description                                                                                                                 |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------- |
-| label\*   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                        | -       | The caps label (`type-label`); author it in sentence case.                                                                  |
-| estimated | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                | -       | An estimated value: dotted top rule and a leading "≈". Don't write the "≈" yourself.                                        |
-| icon      | `'link' \| 'menu' \| 'search' \| 'circle' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3'` | -       | A decorative data icon before the label (Material Symbols Rounded,&#xA;inline tier, FILL 0). The label carries the meaning. |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                 |
+| :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------- |
+| label\*   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | -       | The caps label (`type-label`); author it in sentence case.                                                                  |
+| estimated | `boolean`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | -       | An estimated value: dotted top rule and a leading "≈". Don't write the "≈" yourself.                                        |
+| icon      | `'link' \| 'menu' \| 'search' \| 'circle' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3' \| 'person' \| 'notifications' \| 'edit' \| 'filter_list' \| 'left_panel_close' \| 'left_panel_open' \| 'calendar_today' \| 'event' \| 'upload' \| 'attach_file' \| 'folder' \| 'folder_open' \| 'drag_indicator' \| 'arrow_downward' \| 'mobile'` | -       | A decorative data icon before the label (Material Symbols Rounded,&#xA;inline tier, FILL 0). The label carries the meaning. |
 
 ## Additional Types
 
@@ -86,7 +86,22 @@ type SpecGridItemProps = React.ClassAttributes<HTMLDivElement> &
       | 'widgets'
       | 'deployed_code'
       | 'format_h2'
-      | 'format_h3';
+      | 'format_h3'
+      | 'person'
+      | 'notifications'
+      | 'edit'
+      | 'filter_list'
+      | 'left_panel_close'
+      | 'left_panel_open'
+      | 'calendar_today'
+      | 'event'
+      | 'upload'
+      | 'attach_file'
+      | 'folder'
+      | 'folder_open'
+      | 'drag_indicator'
+      | 'arrow_downward'
+      | 'mobile';
     estimated?: boolean;
   };
 ```

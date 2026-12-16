@@ -267,7 +267,7 @@
     }
 
     .label::after {
-      content: ':';
+      content: var(--fgd-colon);
     }
 
     .state {

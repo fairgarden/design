@@ -49,7 +49,7 @@ export function DemoFrame(props: ContentFrameProps<SiteDemoOptions>) {
   )
 }
 
-/** The email demos' frame (createEmailDemo): DemoFrame with the email preview, always. */
+/** The email demos' frame (createEmailDemo): DemoFrame with the email preview, and the phone-width toggle, always: every email has a narrow layout below 480 px. */
 export function EmailDemoFrame(props: ContentFrameProps<SiteDemoOptions>) {
-  return <DemoFrame {...props} email />
+  return <DemoFrame {...props} email phone />
 }

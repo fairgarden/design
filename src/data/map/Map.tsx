@@ -10,7 +10,9 @@ import { Button } from '../../actions/button'
 import { Figure, FigureCaption, FigureMedia } from '../figure'
 import type { IconName } from '../../foundations/icon'
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from '../../overlays/tooltip'
+import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
+import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
@@ -328,10 +330,6 @@ function vToLat(v: number): number {
   return (Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180) / Math.PI
 }
 
-function pad(value: number, digits: number): string {
-  return String(value).padStart(digits, '0')
-}
-
 /** Keeps the view inside the base: a half-window from each edge, or centered when it fits. */
 function clampView(view: View, mode: Mode, size: Size, tileSize: number): View {
   const scale = 2 ** view.zoom
@@ -436,6 +434,7 @@ export function Map(props: MapProps) {
     style,
     ...rest
   } = props
+  const { locale } = useLocale()
 
   const scope = useScopeAttributes()
   const id = safeId(React.useId(), 'map')
@@ -725,7 +724,7 @@ export function Map(props: MapProps) {
   const digits = Math.max(2, String(markers.length).length)
   const numbered = markers.map((marker, index) => ({
     marker,
-    number: pad(index + 1, digits),
+    number: formatInteger(index + 1, locale, digits),
     entryId: `${id}-entry-${index + 1}`,
   }))
 
