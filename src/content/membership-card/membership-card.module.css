@@ -23,18 +23,37 @@
 @layer base {
   /* The ID-1 card's ratio (85.6 × 54 mm), at most --size-px-14 (320 px, about its true width) wide: an opaque face, an ink edge. */
   .base {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     box-sizing: border-box;
     inline-size: 100%;
     max-inline-size: var(--size-px-14);
-    /* The card's shape, until large text needs more room: with nothing clipped, it grows to hold its words. */
-    aspect-ratio: 85.6 / 54;
+    /* A query container takes no width from its words: where a parent sizes to its content, the card is its full width. */
     container-type: inline-size;
+    contain-intrinsic-inline-size: var(--size-px-14);
     border: var(--border-size-2) solid var(--primary12);
     border-radius: var(--radius-3);
     background-color: var(--primary1);
     color: var(--primary12);
+  }
+
+  /*
+   * The card's shape as a floor, not a size: an empty item across the band
+   * and the body, in the card's ratio, that large text stretches past. An
+   * aspect-ratio on the card would hold its height in a flex or grid parent
+   * and spill its words.
+   */
+  .base::before {
+    content: '';
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    aspect-ratio: 85.6 / 54;
+    pointer-events: none;
+  }
+
+  .top {
+    grid-area: 1 / 1;
   }
 
   /* The organization's band: the secondary's step 9 under its rule, its words in the text-safe ink [D208]. */
@@ -64,7 +83,7 @@
   /* The body places its parts by area, in whatever order they come: photo, name over facts, code. */
   .body {
     display: grid;
-    flex: 1 1 auto;
+    grid-area: 2 / 1;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       'photo name code'
@@ -73,7 +92,6 @@
     align-items: center;
     row-gap: var(--size-px-1);
     padding: var(--size-px-3);
-    min-block-size: 0;
   }
 
   .photo {
@@ -178,13 +196,14 @@
 }
 
 /*
- * Large text [D246]: below 18em of card (never at its 320 px in the default
- * text size; at 300% text always) the body stacks, the photo, the name, the
- * facts and the code each on its own row, so no word is squeezed between
- * the photo and the code.
+ * Large text and narrow columns [D246]: below 16.5em of card (264 px at the
+ * default text size, where the words between the photo and the code no
+ * longer fit the card's shape; from 125% text always) the body stacks, the
+ * photo, the name, the facts and the code each on its own row, so no word
+ * is squeezed between the photo and the code.
  */
 @layer variants {
-  @container (width < 18em) {
+  @container (width < 16.5em) {
     .body {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:

@@ -207,9 +207,10 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    /* At least --size-px-5, and as large as its figure in large text. */
+    /* At least --size-px-5, and as large as its figure in large text: a solid line, so 1.5lh is 1.5 of the type. */
     inline-size: max(var(--size-px-5), 1.5lh);
     block-size: max(var(--size-px-5), 1.5lh);
+    line-height: 1;
     margin: 0;
     padding: 0;
     border: 0;

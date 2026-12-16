@@ -21,8 +21,11 @@
 
 @layer base {
   /* The start bar (part `bar`) is the root's inline-start border, so it spans the block and prints as a rule. */
+  /* A query container takes no width from its words, so the alert fills its line wherever a parent would size it to its content. */
   .base {
     container-type: inline-size;
+    box-sizing: border-box;
+    inline-size: 100%;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -86,6 +89,15 @@
       grid-row: 1;
       grid-column: 1 / -1;
       text-indent: calc(var(--fgd-size-icon-tag) + var(--size-px-2));
+    }
+
+    /* Only the message's first line: not a Badge's or a later paragraph's. */
+    .message :where(*) {
+      text-indent: 0;
+    }
+
+    .message > :where(p:first-child) {
+      text-indent: inherit;
     }
 
     .action {
