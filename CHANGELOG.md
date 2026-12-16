@@ -14,6 +14,13 @@
 - Links in a `Menu` aren't underlined, the Search Dialog says nothing was found only once its index is built, and the Table's selection bar shows only for the row's own checkbox ([#24](https://github.com/fairgarden/design/pull/24))
 - Hovering the Search Dialog's Esc key, an `Avatar` link and a `FileTabs` control shows an outline in forced colors ([#24](https://github.com/fairgarden/design/pull/24))
 - Breaking: `Button`'s deprecated `onPress` and `PressCallback` are removed; use `onClick`. `Separator`'s unused `glyph` and `glyphInk` classes are removed ([#24](https://github.com/fairgarden/design/pull/24))
+- Dismissing an `AnnouncementBar` moves the focus to the page's main landmark, a `Carousel`'s Next or Previous hands the focus to the other when it hides at an end, and a `Ballot` focuses the status saying the vote once it's cast. Each dropped the focus to the top of the page ([#25](https://github.com/fairgarden/design/pull/25))
+- `Checkbox`, `Radio` and `Switch` read their `description` as the control's description, and a `multiline` `Input` its count, where they were read as part of its name or not at all ([#25](https://github.com/fairgarden/design/pull/25))
+- `Progress` steps count from `min` ("1/3" for the second of four from 1, not "2/3"), and its count, an `AvatarGroup`'s "+N", a `Carousel`'s count and a textarea's count are in the locale's digits. `EditableTable` shows numbers in the locale's marks, as it edits them ([#25](https://github.com/fairgarden/design/pull/25))
+- Search highlighting in `Autocomplete`, `Combobox`, `Search` and the Search Dialog folds case in the page's language and marks the letters that matched, where a letter such as "İ" shifted it ([#25](https://github.com/fairgarden/design/pull/25))
+- A `Popover`'s or `PreviewCard`'s tail points at its trigger on the `inline-start` and `inline-end` sides of a right-to-left page, through the new `--fgd-inline-sign` ([#25](https://github.com/fairgarden/design/pull/25))
+- A `%` in the URL's hash no longer stops `TableOfContents` following the page, a keyboard open that an app cancels no longer moves the focus into the next `NavigationMenu` panel opened by pointer, and `CommentComposer` keeps the words typed while a comment posts ([#25](https://github.com/fairgarden/design/pull/25))
+- A `Map` marker's hover fills its face rather than thickening its edge, with an outline in forced colors, and an ordinal `Meter`'s active stop is always bold ([#25](https://github.com/fairgarden/design/pull/25))
 
 ## 0.1.0-alpha.6
 
