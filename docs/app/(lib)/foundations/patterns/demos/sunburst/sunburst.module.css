@@ -1,6 +1,7 @@
 /* The band's bottom edge is the burst's origin: 40 px below the action. */
 .band {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-7);
   justify-items: center;
   inline-size: 100%;

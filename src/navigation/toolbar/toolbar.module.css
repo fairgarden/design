@@ -56,15 +56,18 @@
   }
 
   /* "Items (54)": mono, --primary12. */
-  /* On a phone it may wrap and shrink in large text, rather than push the actions off the bar [D246]. */
   .count {
     flex: 0 1 auto;
-    min-inline-size: 0;
     color: var(--primary12);
     white-space: nowrap;
   }
 
+  /* On a phone, where its items don't fit one row (large text), the bar wraps onto another and the count's words wrap, never squeezed [D246]. */
   @media (--md-n-below) {
+    .base {
+      flex-wrap: wrap;
+    }
+
     .count {
       white-space: normal;
     }

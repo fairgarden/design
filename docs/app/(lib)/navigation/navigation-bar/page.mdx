@@ -34,7 +34,7 @@ import { DemoNavigationBarVariants } from './demos/variants'
 
 The header is static by default (`dock="none"`). `dock="pinned"` docks it after 50vh of scroll, and it stays until its own place scrolls back into view. `dock="swap"` works with the sticky section bar: pass a zero-height `sentinelRef` at the bar's in-flow position. Once it passes the viewport top, upward scroll brings the header back in place of the bar, and downward scroll restores the bar. Hide the bar while `onDockChange` reports `true`, so the two never stack. While docked, the header turns compact and takes the top edge on `--layer-2`, swapped in by a `--fgd-duration-quick` clip cut that is instant under reduced motion.
 
-<DemoNavigationBarVariants />
+<DemoNavigationBarVariants frame />
 
 [See Demo](./demos/variants/)
 

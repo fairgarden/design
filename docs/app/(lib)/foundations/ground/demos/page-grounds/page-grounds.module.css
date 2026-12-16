@@ -1,11 +1,13 @@
 .modes {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-5);
   inline-size: 100%;
 }
 
 .mode {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2);
 }
 
@@ -18,13 +20,14 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(max(8 * var(--fgd-rem), 128px), 100%), 1fr));
   gap: var(--size-px-3);
 }
 
 /* A face on a page ground draws --role-edge: --primary10 [D179]. */
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2-5);
   padding: var(--size-px-3);
   border: var(--border-size-1) solid var(--role-edge);

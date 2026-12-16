@@ -64,9 +64,11 @@
   }
 
   /* The value: type-body-ui (never below 1rem, so iOS does not zoom) in the box's ink. */
+  /* Full width rather than its `size` or `cols`, which in large text would widen everything round it [D246]. */
   .control {
     flex: 1 1 auto;
     align-self: stretch;
+    inline-size: 100%;
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -207,8 +209,9 @@
   }
 
   /* Label-inside: the --fgd-size-control-xl box; the value sits --size-px-2 from the bottom, larger than the label. */
+  /* In large text the box grows to hold the label's line over the value's, never one drawn over the other (55 px at the default size, inside the 56) [D246]. */
   .labelInside {
-    --input-height: var(--fgd-size-control-xl);
+    --input-height: max(var(--fgd-size-control-xl), calc(2 * var(--size-px-2) + 1.25 * (var(--fgd-font-size-button) + var(--fgd-font-size-body-ui))));
   }
 
   .labelInside .control {
@@ -288,7 +291,7 @@
     }
   }
 
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .actionSlot .actionIcon {
       display: inline-flex;
     }
@@ -298,7 +301,7 @@
     }
   }
 
-  @container form (width < 360px) {
+  @container form (width < 22.5em) {
     .actionSlot .actionIcon {
       display: inline-flex;
     }

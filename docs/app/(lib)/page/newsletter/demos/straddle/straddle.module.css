@@ -1,5 +1,6 @@
 .frame {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-3);
   inline-size: 100%;
 }

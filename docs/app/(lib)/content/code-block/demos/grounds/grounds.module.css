@@ -1,5 +1,6 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1 1 100%;
   gap: var(--size-px-3);
   min-inline-size: 0;
@@ -7,6 +8,7 @@
 
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2-5);
   min-inline-size: 0;
   padding: var(--size-px-5);

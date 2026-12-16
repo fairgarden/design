@@ -8,6 +8,7 @@
 
 .item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--size-px-2);
   margin: 0;

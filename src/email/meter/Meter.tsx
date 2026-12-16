@@ -374,7 +374,7 @@ export function Meter(props: MeterProps) {
       {ordinalStops ? (
         <Row>
           <Column style={{ padding: 0, paddingTop: px(sizePx[1]) }}>
-            <OrdinalStops stops={ordinalStops} active={Math.round(value)} typed={typed} />
+            <OrdinalStops stops={ordinalStops} active={Math.round(value)} typed={typed} narrow={{ label: scope.styles.add({ light: {}, narrow: { letterSpacing: '0' } }), gap: scope.styles.add({ light: {}, narrow: { display: 'none' } }) }} />
           </Column>
         </Row>
       ) : null}
@@ -477,9 +477,14 @@ function OrdinalTrack(props: { count: number; active: number; inked: Inked }) {
   )
 }
 
-/** The stop labels under their stops, in caps, --size-px-1 apart; the active one bold and one step larger. */
-function OrdinalStops(props: { stops: readonly string[]; active: number; typed: Typed }) {
-  const { stops, active, typed } = props
+/**
+ * The stop labels under their stops, in caps, --size-px-1 apart; the active
+ * one bold and one step larger. Below 480 px (`narrow`) they drop the caps
+ * tracking and the gaps between them, whose width the fixed row shares out,
+ * so four stops' words (MODERATE) keep whole on a 320 px phone.
+ */
+function OrdinalStops(props: { stops: readonly string[]; active: number; typed: Typed; narrow: { label?: string; gap?: string } }) {
+  const { stops, active, typed, narrow } = props
   const caption = typeSize('caption').wide
   // The active stop takes --fgd-font-size-caption: 8.5 pt in print.
   const captionPrint = parseFloat(String(typePrint('caption').fontSize))
@@ -495,12 +500,12 @@ function OrdinalStops(props: { stops: readonly string[]; active: number; typed: 
               )
             : typed('label')
         return [
-          index > 0 ? <Column key={`gap-${index}`} width={sizePx[1]} style={{ ...bareCell, width: px(sizePx[1]) }} /> : null,
+          index > 0 ? <Column key={`gap-${index}`} width={sizePx[1]} className={narrow.gap} style={{ ...bareCell, width: px(sizePx[1]) }} /> : null,
           <Column
             key={index}
             align="center"
             valign="top"
-            className={type.className}
+            className={[type.className, narrow.label].filter(Boolean).join(' ')}
             style={{ ...type.style, padding: 0, verticalAlign: 'top', textAlign: 'center', overflowWrap: 'anywhere' }}
           >
             {stop}

@@ -1,5 +1,6 @@
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2-5);
   min-inline-size: 0;
 }
@@ -15,7 +16,8 @@
 .frame {
   box-sizing: border-box;
   inline-size: 100%;
-  min-inline-size: 280px;
+  /* Never past a phone's preview (the viewport less the page's and the demo's 16 px margins), in vw, so it holds where the stack hugs its content. */
+  min-inline-size: min(max(17.5 * var(--fgd-rem), 280px), 100vw - 4 * var(--size-px-3));
   max-inline-size: 100%;
   padding-inline: var(--size-px-2);
   border: var(--border-size-1) solid var(--role-hairline);
@@ -29,4 +31,11 @@
   font-family: var(--fgd-font-ui);
   font-size: var(--fgd-font-size-caption);
   color: var(--role-muted);
+}
+
+/* A small phone, or large text: the frame's minimum would pass the preview, so it takes the column. */
+@container fgd-page (width < 22.5em) {
+  .frame {
+    min-inline-size: 0;
+  }
 }

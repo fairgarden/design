@@ -1,0 +1,4 @@
+/* The agenda takes the preview's width, up to a reading measure. */
+.list {
+  inline-size: min(100%, var(--fgd-measure-reading));
+}

@@ -10,7 +10,7 @@ import { useLocale } from '../../utils/ClientProvider'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
-import { useScope, useScopeAttributes } from '../../utils/scope'
+import { useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
 import styles from './carousel.module.css'
 
@@ -44,7 +44,8 @@ import styles from './carousel.module.css'
  *   → the ring; `:active` → the inverse pair [D84]. The Scroll Area's
  *   overflow edges live in its module. `atStart`
  *   / `atEnd` → that button is omitted with its space kept; `static` →
- *   controls hidden (the rail hides itself without overflow).
+ *   controls hidden, their space kept, so hydrating never moves the page
+ *   (the rail hides itself without overflow).
  * - Parts: base, header, viewport (the Scroll Area root, with its
  *   Viewport), track (its Content, at the viewport's width through
  *   `fitContent={false}`), list, slide, controls, count, pager,
@@ -217,7 +218,6 @@ export function Carousel(props: CarouselProps) {
     ...rest
   } = props
 
-  const scope = useScope()
   const scopeAttributes = useScopeAttributes()
   const { locale } = useLocale()
   const prevRef = React.useRef<HTMLButtonElement | null>(null)
@@ -242,7 +242,6 @@ export function Carousel(props: CarouselProps) {
     if (state.atEnd && document.activeElement === nextRef.current) prevRef.current?.focus()
     if (state.atStart && document.activeElement === prevRef.current) nextRef.current?.focus()
   }, [state.atStart, state.atEnd])
-  const [bleed, setBleed] = React.useState(0)
   // The slide snap last settled on, from `scrollsnapchange` where the browser
   // reports it; null means measure the snapport instead.
   const snappedRef = React.useRef<number | null>(null)
@@ -256,7 +255,8 @@ export function Carousel(props: CarouselProps) {
     const atStart = offset <= 1
     const atEnd = isStatic || offset >= max - 1
     const first = snappedRef.current ?? firstInView(viewport, listRef.current)
-    const current = atEnd && !isStatic ? total : first + 1
+    // At either end the scroll's limit holds the slide, not the snap line: the first slide rests one gap before it.
+    const current = atStart ? 1 : atEnd ? total : first + 1
     setState((previous) =>
       previous.atStart === atStart &&
       previous.atEnd === atEnd &&
@@ -267,34 +267,6 @@ export function Carousel(props: CarouselProps) {
     )
   }, [total])
 
-  // The end bleeds to the viewport edge on a band, to the field's inner
-  // edge inside a field, and not at all inside a face [D186].
-  const measureBleed = React.useCallback(() => {
-    const root = rootRef.current
-    if (!root) return
-    const rect = root.getBoundingClientRect()
-    const rtl = getComputedStyle(root).direction === 'rtl'
-    let edge: number | null = null
-    if (scope.kind === 'band') {
-      edge = rtl ? 0 : document.documentElement.clientWidth
-    } else if (scope.kind === 'field') {
-      const field = root.parentElement?.closest<HTMLElement>('[data-theme]')
-      if (field) {
-        const box = field.getBoundingClientRect()
-        const start = box.left + field.clientLeft
-        edge = rtl ? start : start + field.clientWidth
-      }
-    }
-    // Kept to the hundredth, not the whole pixel: the bleed is the snapport's
-    // end padding and the trailing space, so a rounded value would leave the
-    // last slide a fraction off the container's edge at the end (RTL: 0.7–1 px).
-    const next =
-      edge == null
-        ? 0
-        : Math.max(0, Math.round((rtl ? rect.left - edge : edge - rect.right) * 100) / 100)
-    setBleed((previous) => (previous === next ? previous : next))
-  }, [scope.kind])
-
   React.useEffect(() => {
     const viewport = viewportRef.current
     const root = rootRef.current
@@ -303,10 +275,7 @@ export function Carousel(props: CarouselProps) {
     let frame = 0
     const schedule = () => {
       cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        measureBleed()
-        read()
-      })
+      frame = requestAnimationFrame(read)
     }
     // Snap reports the slide it settled on where the browser supports it;
     // elsewhere `read` measures the snapport with the same maths.
@@ -331,7 +300,7 @@ export function Carousel(props: CarouselProps) {
       window.removeEventListener('resize', schedule)
       observer.disconnect()
     }
-  }, [read, measureBleed])
+  }, [read])
 
   // Scrolls straight to the target's snap position (its start on the
   // snapport's start, clamped at the end by the browser), so mandatory snap
@@ -375,14 +344,12 @@ export function Carousel(props: CarouselProps) {
     event.preventDefault()
   }
 
-  const bleedStyle = { ...style, '--carousel-bleed': `${bleed}px` } as React.CSSProperties
-
   return (
     <section
       {...rest}
       {...scopeAttributes}
       ref={rootRef}
-      style={bleedStyle}
+      style={style}
       aria-label={label}
       className={carousel({
         kind,

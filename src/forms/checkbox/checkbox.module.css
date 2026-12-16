@@ -225,8 +225,12 @@
     text-align: end;
   }
 
-  /* Below 360 px the value drops under the title: viewport fallback, then the group container (§5.10.2). */
-  @media (--xs-n-below) {
+  /*
+   * Below 360 px the value drops under the title: viewport fallback, then the
+   * group container (§5.10.2). In em, so it is 360 px at the default text
+   * size and grows with the reader's [D246].
+   */
+  @container fgd-page (width < 22.5em) {
     .card {
       grid-template-columns: auto auto minmax(0, 1fr);
       grid-template-areas:
@@ -242,7 +246,7 @@
     }
   }
 
-  @container checkbox-group (width < 360px) {
+  @container checkbox-group (width < 22.5em) {
     .card {
       grid-template-columns: auto auto minmax(0, 1fr);
       grid-template-areas:

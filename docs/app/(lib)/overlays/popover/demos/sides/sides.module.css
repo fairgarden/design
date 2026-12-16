@@ -27,3 +27,15 @@
 .start {
   grid-area: start;
 }
+
+/* Too narrow for the cross (a small phone, large text): the four triggers stack, in reading order. */
+@container fgd-page (width < 22.5em) {
+  .cross {
+    grid-template-columns: max-content;
+    grid-template-areas:
+      'top'
+      'start'
+      'end'
+      'bottom';
+  }
+}

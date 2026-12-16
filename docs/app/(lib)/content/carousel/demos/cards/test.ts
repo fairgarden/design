@@ -39,9 +39,11 @@ async function openDemo(page: Page) {
       return element.getBoundingClientRect().left - line
     })
   const count = (n: number) => carousel.getByText(new RegExp(`^${n}\\s*of\\s*6$`))
-  // Slide n is at rest on the snap line and the polite count names it.
+  // Slide n is at rest on the snap line and the polite count names it. The first slide
+  // rests where the scroll starts instead, one gap before the snap line.
   const settlesOn = async (n: number) => {
-    await expect.poll(fromSnapLine(n)).toBeCloseTo(0, 0)
+    if (n === 1) await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeLessThanOrEqual(1)
+    else await expect.poll(fromSnapLine(n)).toBeCloseTo(0, 0)
     await expect(count(n)).toBeVisible()
   }
   return {
@@ -80,12 +82,26 @@ test('cards labels both carousels, their slides and the count', async ({ page })
 })
 
 test('cards brings each slide to rest on the snap line with Next and Previous', async ({ page }) => {
-  const { pageErrors, track, settlesOn, previous, next } = await openDemo(page)
+  const { pageErrors, track, slide, settlesOn, previous, next } = await openDemo(page)
 
   await next.click()
   await settlesOn(2)
   expect(await track.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
   await expect(previous).toBeVisible()
+  // The snap line is one slide gap inside the start edge rule: slide 2 rests clear of the
+  // rule and slide 1 ends exactly at it, no sliver showing.
+  const clearance = await slide(1).evaluate((element) => {
+    const scroller = element.closest<HTMLElement>('[role="region"]')!
+    const start = scroller.getBoundingClientRect().left + scroller.clientLeft
+    return {
+      padding: parseFloat(getComputedStyle(scroller).scrollPaddingInlineStart),
+      gap: parseFloat(getComputedStyle(element.parentElement!).columnGap),
+      previousEnd: element.getBoundingClientRect().right - start,
+    }
+  })
+  expect(clearance.padding).toBeGreaterThan(0)
+  expect(clearance.padding).toBe(clearance.gap)
+  expect(clearance.previousEnd).toBeCloseTo(0, 0)
 
   await next.click()
   await settlesOn(3)

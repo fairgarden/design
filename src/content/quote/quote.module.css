@@ -130,7 +130,11 @@
 
   /* Framed: a --border-size-2 --primary12 outline, square corners, --size-px-7
      padding; the glyph at the top start, the words indented one glyph width. */
+  /* A query container, so it fills its line: one sized to its content would take no width from its words. */
   .framed {
+    container-type: inline-size;
+    box-sizing: border-box;
+    inline-size: 100%;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--size-px-2);
@@ -148,7 +152,7 @@
   }
 
   /* Stack guard (§5.10.2) [D73]: below 360 px the glyph sits above the words, which take the full frame. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .framed {
       grid-template-columns: minmax(0, 1fr);
       padding: var(--size-px-5);
@@ -160,6 +164,18 @@
 
     .framed > :not(.mark) {
       grid-column: 1;
+    }
+  }
+
+  /* Large text [D246]: below 20em of frame (320 px at the default size) the glyph sits above the words, as in the stack guard. */
+  @container (width < 20em) {
+    .framed > .mark {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .framed > :not(.mark) {
+      grid-column: 1 / -1;
     }
   }
 

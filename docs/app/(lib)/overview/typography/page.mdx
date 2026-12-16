@@ -42,7 +42,7 @@ A component part takes a role by composing it from the shared module, never by s
 
 The module holds more roles for single jobs, among them `typeDisplayXl`, `typeKicker`, `typeQuote`, `typeStat`, `typeFootnote`, `typeSmall`, `typeFieldLabel` and `typeUrl`.
 
-Sizes are `rem` clamps, fluid from 360 px to 1024 px; print remaps them to `pt`. `typeMuted` colors text `--role-muted` and, on dark scopes, steps its weight down by `--fgd-muted-weight-step`, so components stay mode-blind.
+Sizes are clamps on `--fgd-rem`, fluid from 360 px to 1024 px; print remaps them to `pt`. `--fgd-rem` is `1rem`, so text follows the reader's text size, except on Apple devices: there the page's root takes the system's body text (so iOS's Dynamic Type reaches it), and `--fgd-rem` corrects it to 16 px at the default size, as 16/17 of iOS's 17 px and macOS's 13 px plus 3 px. On iOS, fields never go below 16 px, so focusing one never zooms the page. `typeMuted` colors text `--role-muted` and, on dark scopes, steps its weight down by `--fgd-muted-weight-step`, so components stay mode-blind.
 
 ## Rules
 

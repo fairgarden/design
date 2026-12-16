@@ -59,7 +59,7 @@ import styles from './hero.module.css'
  * - Container: the technical info cells (`cells`) are the inline-size
  *   container `hero-cells` (baseline flex-wrap at a 120 px minimum; viewport
  *   fallback 1 column at --xs-n-below, one row at --lg-n-above; container
- *   2-up from 360, 4-up from 480) [D163]. The rest is page frame on
+ *   2-up from 360, 4-up from 36em) [D163]. The rest is page frame on
  *   viewport media.
  */
 export const hero = cva(styles.base, {

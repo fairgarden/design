@@ -6,7 +6,7 @@ Secondary items in short horizontal space: similar species, related products, ph
 import { Carousel, CarouselPhoto, CarouselSlide } from '@fairgarden/design/content/carousel'
 ```
 
-The first slide aligns to the container's start edge and the end bleeds to the viewport edge (to the field's edge inside a `forest` or `royal` field), with the next slide peeking. Snapping is the browser's own: swipe and trackpad come to rest on a slide's start, and the buttons and the arrow, Home and End keys on the focused track scroll straight to where snap would put the slide, in one movement (at once under reduced motion). A vertical wheel never moves the track and scrolls the page. At either end that button is hidden with its space kept, and the count states the position. When every slide fits, the controls go and the slides sit as a static row.
+The track runs from the container's start edge to its end edge, and the next slide peeks at the end, cut at the container's edge, inside the page's margin. Snapping is the browser's own: swipe and trackpad come to rest on a slide's start, and the buttons and the arrow, Home and End keys on the focused track scroll straight to where snap would put the slide, in one movement (at once under reduced motion). A vertical wheel never moves the track and scrolls the page. At either end that button is hidden with its space kept, and the count states the position. When every slide fits, the controls are hidden, their row kept, and the slides sit as a static row. The track, its slides and their scrolling need no script; the buttons, keys and count are the script's, and nothing moves when it loads.
 
 ## Card carousels
 

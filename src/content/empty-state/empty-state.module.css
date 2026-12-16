@@ -111,14 +111,14 @@
   }
 
   /* Stack guard [D73, D78]: tighter padding and the spot-size drawing, viewport first. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .base {
       --empty-state-pad: var(--size-px-5);
       --empty-state-art: var(--size-px-9);
     }
   }
 
-  @container (width < 360px) {
+  @container (width < 22.5em) {
     .frame {
       --empty-state-pad: var(--size-px-5);
       --empty-state-art: var(--size-px-9);

@@ -147,14 +147,14 @@
   }
 
   /* Stack guard (§1.11.11 rule 5): viewport fallback, then the card container. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .action {
       flex-direction: column;
       align-items: stretch;
     }
   }
 
-  @container card (width < 360px) {
+  @container card (width < 22.5em) {
     .action {
       flex-direction: column;
       align-items: stretch;

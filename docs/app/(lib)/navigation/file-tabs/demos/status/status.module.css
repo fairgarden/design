@@ -19,6 +19,7 @@
 /* A document's page: short prose in the reading type, inset like the header's labels. */
 .doc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2);
   align-content: start;
   padding: var(--size-px-3) var(--size-px-2-5);

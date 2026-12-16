@@ -39,7 +39,7 @@
 @layer base {
   .base {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
     grid-template-areas:
       'label value'
       'control control';
@@ -213,7 +213,7 @@
     display: block;
   }
 
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .tickMid .tickLabel {
       display: none;
     }
@@ -365,6 +365,31 @@
     }
 
     .value {
+      justify-self: start;
+    }
+  }
+}
+
+/* Large text [D246]: below 20em of page (320 px at the default size) the value drops under its label, before the control. */
+@layer variants {
+  @container fgd-page (width < 20em) {
+    .base {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'label'
+        'value'
+        'control';
+    }
+
+    .stepped {
+      grid-template-areas:
+        'label'
+        'value'
+        'control'
+        'ticks';
+    }
+
+    .base .value {
       justify-self: start;
     }
   }

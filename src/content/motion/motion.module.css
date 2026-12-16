@@ -40,20 +40,23 @@
     color: var(--primary12);
   }
 
+  /* The status sits beside the title, and drops under it where the title would have less than 6em [D246]. */
   .head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--size-px-1) var(--size-px-3);
     align-items: start;
   }
 
   .number {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
     margin: 0;
     color: var(--role-muted);
   }
 
   .title {
+    flex: 1 1 0;
+    min-inline-size: min(100%, 6em);
     margin: 0;
     overflow-wrap: break-word;
   }

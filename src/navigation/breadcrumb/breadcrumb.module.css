@@ -112,12 +112,18 @@
     min-block-size: var(--fgd-size-hit);
   }
 
-  /* The cap is the container width less the glyph and the Button's gap; the
-     vw line is the fallback without container units. */
+  /* The label may shrink to the link's room, so the parent's name truncates there in any parent, container or not. */
+  .parentLink > :has(> .parentText) {
+    min-inline-size: 0;
+  }
+
+  /* The cap is the container width less the glyph (inline tier, so it grows
+     with the text) and the Button's gap; the vw line is the fallback without
+     container units. */
   .parentText {
     display: block;
-    max-inline-size: calc(100vw - 2 * var(--fgd-space-margin) - 2 * var(--size-px-3));
-    max-inline-size: calc(100cqi - 2 * var(--size-px-3));
+    max-inline-size: calc(100vw - 2 * var(--fgd-space-margin) - var(--fgd-size-icon-inline) - var(--size-px-3));
+    max-inline-size: calc(100cqi - var(--fgd-size-icon-inline) - var(--size-px-3));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

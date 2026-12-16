@@ -222,18 +222,17 @@ export function TabsList(props: TabsListProps) {
           <BaseTabs.Indicator className={styles.indicator} renderBeforeHydration />
         </BaseTabs.List>
       </ScrollArea>
-      {canScroll ? (
-        <Button
-          iconOnly
-          size="sm"
-          icon="chevron_right"
-          className={styles.overflow}
-          onClick={scrollOn}
-          tabIndex={-1}
-        >
-          {overflowLabel}
-        </Button>
-      ) : null}
+      {/* Rendered from the first paint, its place kept (4–6 tabs), and shown once the row can scroll on, so it never moves the row [D249]. */}
+      <Button
+        iconOnly
+        size="sm"
+        icon="chevron_right"
+        className={cx(styles.overflow, !canScroll && styles.overflowIdle)}
+        onClick={scrollOn}
+        tabIndex={-1}
+      >
+        {overflowLabel}
+      </Button>
     </div>
   )
 }

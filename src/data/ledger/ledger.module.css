@@ -58,6 +58,13 @@
     white-space: nowrap;
   }
 
+  /* On a phone "$320.00 of $500.00" wraps between its words in large text, rather than run off the row [D246]. */
+  @media (--md-n-below) {
+    .lineAmounts {
+      white-space: normal;
+    }
+  }
+
   /* An outlined track and its solid bar: a line and a fill [D12]. */
   .track {
     display: block;
@@ -96,6 +103,21 @@
     gap: 0 var(--size-px-3);
     padding-block: var(--size-px-2);
     border-block-end: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  /* Large text [D246]: below 20em of page (320 px at the default size) the amount drops under the entry's words, at its end. */
+  @container fgd-page (width < 20em) {
+    .entry {
+      grid-template-areas:
+        'date end'
+        'main end'
+        'amount end';
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .entryAmount {
+      justify-self: end;
+    }
   }
 
   .entryDate {

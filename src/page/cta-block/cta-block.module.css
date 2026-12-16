@@ -54,6 +54,7 @@
 
   .layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     row-gap: var(--size-px-7);
     min-inline-size: 0;
@@ -62,14 +63,17 @@
 
   .text {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     min-inline-size: 0;
     inline-size: 100%;
   }
 
   /* The kicker starts ≈ 15% of the column in while the headline centers. */
+  /* The trail mark and the words wrap rather than run past the block (large text) [D246]. */
   .kicker {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--size-px-2-5);
     justify-self: start;
@@ -95,7 +99,7 @@
 
   /* The headline: type-h2, centered, ≤ 45ch (--size-content-2). */
   .headline {
-    max-inline-size: var(--size-content-2);
+    max-inline-size: min(var(--size-content-2), 100%);
     margin: 0;
     color: var(--role-heading);
     text-wrap: balance;

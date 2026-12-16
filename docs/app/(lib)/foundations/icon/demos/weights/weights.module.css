@@ -34,6 +34,18 @@
   }
 }
 
+/* Large text: each tier's name (and the Tier head) takes its own line, over the rest and emphasis samples side by side. */
+@container fgd-page (width < 20em) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .head:first-child,
+  .row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 .sample {
   display: inline-flex;
   flex-wrap: wrap;

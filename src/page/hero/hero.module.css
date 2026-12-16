@@ -227,6 +227,7 @@
   .cell {
     box-sizing: border-box;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-1);
     flex: 1 1 var(--size-px-11);
     min-inline-size: 0;
@@ -308,34 +309,42 @@
   }
 
   /* Below 360 px the action pair stacks, each hugging its label, primary first [D106]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .actions {
       flex-direction: column;
       align-items: flex-start;
     }
   }
 
-  /* From --md-n-above the rail label is rotated in the bottom end corner, flush with the viewport edge. */
+  /*
+   * From --md-n-above, with the rest of the Hero's wide layout, the rail
+   * label is rotated in the bottom end corner, flush with the viewport edge;
+   * in large text, below 46em of page (736 px at the default size, so a
+   * classic scrollbar never parts it from the layout), its rotated label
+   * would outgrow the gutter, so it stays the inline link [D246].
+   */
   @media (--md-n-above) {
-    .rail {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-end: var(--size-px-3);
-      z-index: var(--layer-1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--size-px-2);
-      inline-size: var(--hero-rail);
-      margin: 0;
-    }
+    @container fgd-page (width >= 46em) {
+      .rail {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-end: var(--size-px-3);
+        z-index: var(--layer-1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--size-px-2);
+        inline-size: var(--hero-rail);
+        margin: 0;
+      }
 
-    .railArrow {
-      display: none;
-    }
+      .railArrow {
+        display: none;
+      }
 
-    .compass {
-      display: flex;
+      .compass {
+        display: flex;
+      }
     }
   }
 
@@ -377,8 +386,15 @@
     }
   }
 
+  /* The trail runs only from a rotated rail: not while large text keeps the rail inline [D246]. */
+  @container fgd-page (width < 46em) {
+    .trail {
+      display: none;
+    }
+  }
+
   /* Info cells, viewport fallback: 1 column at --xs-n-below, one row at --lg-n-above… */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .cell {
       flex-basis: 100%;
     }
@@ -390,20 +406,20 @@
     }
   }
 
-  /* …then the cell row's own width: 1 below 360, 2-up from 360, 4-up from 480. */
-  @container hero-cells (width < 360px) {
+  /* …then the cell row's own width: 1 below 360, 2-up from 360, 4-up from 36em (576 px at the default size), where four cells hold a long caps label. */
+  @container hero-cells (width < 22.5em) {
     .cell {
       flex: 1 1 100%;
     }
   }
 
-  @container hero-cells (width >= 360px) {
+  @container hero-cells (width >= 22.5em) {
     .cell {
       flex: 1 1 34%;
     }
   }
 
-  @container hero-cells (width >= 480px) {
+  @container hero-cells (width >= 36em) {
     .cell {
       flex: 1 1 0;
     }
@@ -413,33 +429,38 @@
 @layer variants {
   /*
    * An illustrated field hero renders the rail twice: the inline copy in the
-   * field below --md-n-above, the rotated corner copy on the band from it,
-   * so the corner label takes the band's inks, not the field's.
+   * field below --md-n-above (and in large text, as the rotation), the rotated corner copy
+   * on the band from it, so the corner label takes the band's inks, not the
+   * field's.
    */
   .railCorner {
     display: none;
   }
 
   @media (--md-n-above) {
-    .railInline {
-      display: none;
-    }
+    @container fgd-page (width >= 46em) {
+      .railInline {
+        display: none;
+      }
 
-    .railCorner {
-      display: flex;
+      .railCorner {
+        display: flex;
+      }
     }
   }
 
   /* The rotated rail label (a §9.3 nav Link): type-kicker, reading bottom to top. */
   @media (--md-n-above) {
-    .rail .railLabel {
-      writing-mode: vertical-rl;
-      rotate: 180deg;
-      font-family: var(--fgd-font-display);
-      font-variation-settings: var(--fgd-font-display-settings);
-      font-size: var(--fgd-font-size-kicker);
-      font-weight: var(--font-weight-7);
-      line-height: var(--fgd-leading-heading);
+    @container fgd-page (width >= 46em) {
+      .rail .railLabel {
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        font-family: var(--fgd-font-display);
+        font-variation-settings: var(--fgd-font-display-settings);
+        font-size: var(--fgd-font-size-kicker);
+        font-weight: var(--font-weight-7);
+        line-height: var(--fgd-leading-heading);
+      }
     }
   }
 

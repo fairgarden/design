@@ -68,7 +68,7 @@ test.describe('at a narrow width', () => {
 
     await page.goto(route)
     const demo = page.locator('.demo').first()
-    await expect(demo.getByRole('button', { name: 'Copy TableMatrix.tsx source' })).toBeEnabled({
+    await expect(demo.getByRole('button', { name: /^(Copy TableMatrix\.tsx source|More actions)$/ }).first()).toBeEnabled({
       timeout: 30000,
     })
 

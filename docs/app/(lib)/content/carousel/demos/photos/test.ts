@@ -115,7 +115,7 @@ test('photos steps through the slides with Previous and Next', async ({ page }) 
 })
 
 test('photos steps with Enter and Space on the Next and Previous buttons', async ({ page }) => {
-  const { pageErrors, previous, next, count, fromSnapLine } = await open(page)
+  const { pageErrors, track, previous, next, count, fromSnapLine } = await open(page)
 
   await next.focus()
   await page.keyboard.press('Enter')
@@ -130,7 +130,8 @@ test('photos steps with Enter and Space on the Next and Previous buttons', async
   await expect(count(2)).toBeVisible()
   await page.keyboard.press('Enter')
   await expect(count(1)).toBeVisible()
-  await expect.poll(fromSnapLine(1)).toBeCloseTo(0, 0)
+  // The first slide rests where the scroll starts, one gap before the snap line.
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeLessThanOrEqual(1)
   await expect(previous).toBeHidden()
 
   expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
@@ -147,7 +148,8 @@ test('photos moves with the arrow, Home and End keys on the focused track', asyn
   await expect.poll(fromSnapLine(2)).toBeCloseTo(0, 0)
   await page.keyboard.press('ArrowLeft')
   await expect(count(1)).toBeVisible()
-  await expect.poll(fromSnapLine(1)).toBeCloseTo(0, 0)
+  // The first slide rests where the scroll starts, one gap before the snap line.
+  await expect.poll(() => track.evaluate((element) => element.scrollLeft)).toBeLessThanOrEqual(1)
 
   // End reaches the last slide: the count says so and Next is hidden with its space kept.
   await page.keyboard.press('End')

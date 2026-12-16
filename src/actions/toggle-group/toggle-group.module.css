@@ -61,14 +61,14 @@
    */
   /*
    * Equal joined cells in one row. Where the row has less than a word's room
-   * a cell (3rem past its padding: large text on a phone), every cell
+   * a cell (3 × --fgd-rem past its padding: large text on a phone), every cell
    * takes a row of its own and the dividers lie between them, rather than
    * the words squeezing [D246]. The basis passes the whole row below that
-   * width and is 0 above it; rem, so the cells and the dividers agree.
+   * width and is 0 above it; in --fgd-rem, so the cells and the dividers agree.
    */
   .segmented {
     --segmented-cells: 2;
-    --segmented-stack: calc(var(--segmented-cells) * (2 * var(--size-px-3) + 3rem));
+    --segmented-stack: calc(var(--segmented-cells) * (2 * var(--size-px-3) + 3 * var(--fgd-rem)));
     --segmented-basis: calc((var(--segmented-stack) - 100%) * 999);
     container-type: normal;
     flex-wrap: wrap;

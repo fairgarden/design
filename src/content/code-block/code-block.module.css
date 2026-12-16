@@ -591,6 +591,26 @@
     color: var(--primary12);
   }
 
+  /*
+   * A one-file header on a phone: its actions (Reset, the TS | JS switch,
+   * the variant Select, the icon Buttons) give way to one ⋮ Button that
+   * opens them as a menu, as several files' ⋮ does, so the file's name
+   * keeps its room (the row held them all only from a 280 px block) [D246].
+   */
+  .phoneOnly {
+    display: none;
+  }
+
+  @media (--md-n-below) {
+    .wideOnly {
+      display: none;
+    }
+
+    .phoneOnly {
+      display: inline-flex;
+    }
+  }
+
   .transformSwitch .transformToggle[data-pressed]:not([data-disabled], :active):hover,
   .transformSwitch .transformToggle:not([data-disabled], [data-pressed]):hover {
     background: none;

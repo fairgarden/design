@@ -34,7 +34,7 @@ export function ButtonVariants() {
             Extra Large
           </Button>
         </Inline>
-        <Inline>
+        <Inline stack>
           <Button href="https://example.org/map.pdf" icon="download">
             Download Map
           </Button>

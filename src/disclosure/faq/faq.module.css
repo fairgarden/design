@@ -47,6 +47,7 @@
   /* Chapter stack (§3.5 Recipe A): H2, then --fgd-space-stack to the first rule. */
   .header {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-5);
     margin-block-end: var(--fgd-space-stack);
   }

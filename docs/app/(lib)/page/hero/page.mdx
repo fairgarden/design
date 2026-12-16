@@ -18,7 +18,7 @@ import { DemoHeroEditorial } from './demos/editorial'
 
 A is type only: wayfinding, the display title (about 20ch, 2–3 lines), the lede and the actions, in the reading span. `landing` allows the larger display size from 1024 px. With a `photo` it becomes the centred media hero on the night band, with the captioned photo below the text. From 1024 px a photo hero may carry up to three `entries`: compact cards with a square image, a caps category and one link (each a `Card kind="entry"`), each 4 of 12 columns, straddling the bottom edge. Below 1024 px they stack under the hero. `edge="hill"` ends the night hero on the hill in light mode.
 
-<DemoHeroEditorial phone />
+<DemoHeroEditorial frame phone />
 
 [See Demo](./demos/editorial/)
 
@@ -30,7 +30,7 @@ import { DemoHeroSplit } from './demos/split'
 
 C sets a flat text band beside the photo from 1024 px: text in 5 columns, the photo in 7, top-aligned, reaching the container edge. Below 1024 px the photo follows the text, inset 24 px. The caption sits right-flush below it: the description, then the credit. `photoAction` puts an icon-only media Button on the photo's corner, and `plate` an opaque plate over its lower edge. `rail` pins "Explore the garden" to the hero's bottom corner from 768 px, reading upward, flush with the viewport edge. Its dashed trail crosses into the next band from 1024 px. Below 768 px the rail is an inline link under the lede.
 
-<DemoHeroSplit phone />
+<DemoHeroSplit frame phone />
 
 [See Demo](./demos/split/)
 
@@ -42,7 +42,7 @@ import { DemoHeroStacked } from './demos/stacked'
 
 For editorial and reference pages, `stacked` keeps the reading axis centred. From 1024 px the text band sits in the reading span, then the photo in the same span crosses the night band's edge at its middle. The hill passes behind it, and the caption sits right-flush below it on the page ground. On a dark page the hill drops for the straight seam and the photo still straddles it.
 
-<DemoHeroStacked phone />
+<DemoHeroStacked frame phone />
 
 [See Demo](./demos/stacked/)
 
@@ -54,7 +54,7 @@ import { DemoHeroIllustrated } from './demos/illustrated'
 
 B pairs the text with a sticker drawing and its halo. At base the drawing sits on the headline, centred, at 152 px. From 1024 px the text takes 7 columns and the drawing, at 312 px, takes 5. It is the only hero that may carry a Display Lockup: pass `<HeroLockup caps="…" accent="…" />` as the title. `field` sets the lockup and drawing in the page's one `leaf` or `amber` campaign field.
 
-<DemoHeroIllustrated phone />
+<DemoHeroIllustrated frame phone />
 
 [See Demo](./demos/illustrated/)
 
@@ -64,9 +64,9 @@ import { DemoHeroTechnical } from './demos/technical'
 
 <DemoHeroTechnical.Title />
 
-D frames the title, a rule, a mono subtitle and the actions in a double rule. From 1024 px an `aside` column sits behind a vertical rule. The `cells` row reflows on its own width: one column below 360 px, 2-up from 360 px, 4-up from 480 px. Any dot grid or graph pattern stays outside the frame.
+D frames the title, a rule, a mono subtitle and the actions in a double rule. From 1024 px an `aside` column sits behind a vertical rule. The `cells` row reflows on its own width: one column below 360 px, 2-up from 360 px, 4-up from 576 px, where four cells hold a long caps label such as DEPENDENCIES. Any dot grid or graph pattern stays outside the frame.
 
-<DemoHeroTechnical phone />
+<DemoHeroTechnical frame phone />
 
 [See Demo](./demos/technical/)
 

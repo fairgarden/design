@@ -163,6 +163,20 @@
   }
 
   /*
+   * Its place is kept from the first paint with 4–6 tabs, the rows that can
+   * scroll, and it shows only while the row can scroll on: so neither the
+   * script finding the overflow nor scrolling to the end moves the row
+   * [D249]. Up to 3 tabs share the row as wrapping cells and never scroll.
+   */
+  .overflowIdle {
+    visibility: hidden;
+  }
+
+  .bar:not(:has(.tab:nth-child(4))) .overflow {
+    display: none;
+  }
+
+  /*
    * The panel sits 20 px (--size-px-4) below the tab row, or below its
    * native scrollbar when the row overflows; that scrollbar is laid out in
    * the first paint, so the panel never moves [D201, D207].
@@ -209,9 +223,10 @@
     inset-block-end: calc(-1 * var(--border-size-1));
   }
 
-  /* Baseline: up to 3 equal cells with wrapping labels… */
+  /* Baseline: up to 3 equal cells with wrapping labels, none narrower than its longest word… */
   .underline .tab {
     flex: 1 1 0;
+    min-inline-size: auto;
   }
 
   /* …4–6 tabs hug their labels on one scrolling line, the last one clipped. */

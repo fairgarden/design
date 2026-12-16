@@ -111,20 +111,20 @@
     margin-block-end: var(--size-px-1);
   }
 
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .teamList {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   /* Container (§5.10.2): 1-up below 360 px, 2-up from 360, 4-up from 768, up to 5 from 1024. */
-  @container profile (width < 360px) {
+  @container profile (width < 22.5em) {
     .teamList {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @container profile (360px <= width < 768px) {
+  @container profile (22.5em <= width < 768px) {
     .teamList {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -202,7 +202,7 @@
     }
   }
 
-  @container profile (width < 360px) {
+  @container profile (width < 22.5em) {
     .kindBio .details {
       flex-basis: 100%;
     }

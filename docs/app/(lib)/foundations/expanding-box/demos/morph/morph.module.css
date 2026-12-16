@@ -2,6 +2,7 @@
    stage keeps room for the open panel, so the page below never jumps. */
 .stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1 1 var(--size-px-13);
   align-items: start;
   justify-items: start;
@@ -66,6 +67,7 @@
 
 .panelBody {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-2);
   padding-block-start: var(--size-px-2);
   padding-inline-end: var(--size-px-2);

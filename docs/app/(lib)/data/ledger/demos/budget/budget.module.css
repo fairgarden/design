@@ -1,4 +1,7 @@
+/* The ledger takes the preview's width, up to a reading measure. */
 .stack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-7);
+  inline-size: min(100%, var(--fgd-measure-reading));
 }

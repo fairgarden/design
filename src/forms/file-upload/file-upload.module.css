@@ -108,15 +108,32 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* The glyph sits by the first line, centered on it, when the words wrap. */
   .itemError {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--size-px-1);
     color: var(--role-danger-text);
   }
 
+  .itemError > :first-child {
+    margin-block-start: calc((1lh - var(--fgd-size-icon-inline)) / 2);
+  }
+
   .itemRemove {
     flex: none;
+  }
+
+  /* Large text [D246]: below 20em of page the icon and the remove button share the first row and the name, size, progress and error take the whole row under them. */
+  @container fgd-page (width < 20em) {
+    .item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .itemBody {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
   }
 
 

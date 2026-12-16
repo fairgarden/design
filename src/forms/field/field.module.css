@@ -44,9 +44,11 @@
     color: inherit;
   }
 
+  /* An address or link longer than the field breaks rather than widening it. */
   .description {
     margin: 0;
     margin-block-start: var(--size-px-1);
+    overflow-wrap: anywhere;
   }
 
   /* The message: type-caption at --font-weight-6 in --primary12, led by the danger glyph. */
@@ -56,6 +58,7 @@
     gap: var(--size-px-2);
     margin-block-start: var(--size-px-1);
     color: var(--primary12);
+    overflow-wrap: anywhere;
   }
 
   /*

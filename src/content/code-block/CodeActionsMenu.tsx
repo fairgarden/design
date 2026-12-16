@@ -85,11 +85,13 @@ function IconAction({
   label,
   onClick,
   href,
+  className,
 }: {
   icon: IconName
   label: React.ReactNode
   onClick?: (event: React.MouseEvent<Element>) => void
   href?: string
+  className?: string
 }) {
   const button = href ? (
     <Button
@@ -97,13 +99,14 @@ function IconAction({
       iconOnly
       size="sm"
       icon={icon}
+      className={className}
       nativeButton={false}
       render={<a href={href} target="_blank" rel="noreferrer noopener" />}
     >
       {label}
     </Button>
   ) : (
-    <Button variant="text" iconOnly size="sm" icon={icon} onClick={onClick}>
+    <Button variant="text" iconOnly size="sm" icon={icon} className={className} onClick={onClick}>
       {label}
     </Button>
   )
@@ -134,6 +137,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
   const switchRef = React.useRef<HTMLSpanElement | null>(null)
   const selectRef = React.useRef<HTMLSpanElement | null>(null)
   const triggerRef = React.useRef<HTMLButtonElement | null>(null)
+  const phoneTriggerRef = React.useRef<HTMLButtonElement | null>(null)
 
   // A `file://` URL means the build-time rewrite was skipped; it wouldn't open from the browser.
   const sourceUrl = openableUrl(fileUrl)
@@ -141,6 +145,68 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
   const copyLabel = say(words.copy, fileName)
   const linkLabel = say(words.copyLink, fileName)
   const sourceLabel = say(words.viewSource, fileName)
+
+  // The actions as menu items: the ⋮ menu's (several files, a nameless one) and, on a phone, a one-file header's.
+  const menuItems = (anchor: React.RefObject<HTMLButtonElement | null>) => (
+    <>
+      {onCopy ? (
+        <MenuItem icon="content_copy" onClick={onCopy}>
+          {copyLabel}
+        </MenuItem>
+      ) : null}
+      {onCopyLink ? (
+        <MenuItem icon="link" onClick={onCopyLink}>
+          {linkLabel}
+        </MenuItem>
+      ) : null}
+      {sourceUrl ? (
+        <MenuItem
+          icon="open_in_new"
+          closeOnClick
+          render={<a href={sourceUrl} target="_blank" rel="noreferrer noopener" />}
+        >
+          {sourceLabel}
+        </MenuItem>
+      ) : null}
+      {onCopyMarkdown ? (
+        <MenuItem icon="content_copy" onClick={onCopyMarkdown}>
+          {words.copyMarkdown}
+        </MenuItem>
+      ) : null}
+      {jsTransform ? (
+        <>
+          <MenuSeparator />
+          <MenuCheckboxItem
+            checked={jsTransform.enabled}
+            closeOnClick={false}
+            onCheckedChange={(enabled) => jsTransform.onToggle(enabled, anchor.current)}
+          >
+            {words.transform}
+          </MenuCheckboxItem>
+        </>
+      ) : null}
+      {variants ? (
+        <>
+          <MenuSeparator />
+          <MenuRadioGroup
+            value={variants.selected}
+            onValueChange={(value) => variants.onChange(String(value), anchor.current)}
+          >
+            {variants.items.map((item) => (
+              <MenuRadioItem key={item.value} value={item.value} closeOnClick>
+                {item.label}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
+        </>
+      ) : null}
+      {onReset ? (
+        <MenuItem icon="restart_alt" onClick={onReset}>
+          {words.reset}
+        </MenuItem>
+      ) : null}
+    </>
+  )
 
   if (inline) {
     // End-aligned, and late controls first: Reset (a code controller's) and
@@ -150,9 +216,9 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
     // places.
     return (
       <TooltipProvider>
-        {onReset ? <IconAction icon="restart_alt" label={words.reset} onClick={onReset} /> : null}
+        {onReset ? <IconAction icon="restart_alt" label={words.reset} onClick={onReset} className={styles.wideOnly} /> : null}
         {jsTransform ? (
-          <span ref={switchRef} className={styles.transformSwitch}>
+          <span ref={switchRef} className={`${styles.transformSwitch} ${styles.wideOnly}`}>
             <ToggleGroup
               variant="segmented"
               className={styles.transformGroup}
@@ -175,7 +241,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
           </span>
         ) : null}
         {variants ? (
-          <span ref={selectRef} className={styles.variantSelect}>
+          <span ref={selectRef} className={`${styles.variantSelect} ${styles.wideOnly}`}>
             <Select
               aria-label={words.variant}
               className={styles.variantControl}
@@ -187,12 +253,31 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
             />
           </span>
         ) : null}
-        {onCopy ? <IconAction icon="content_copy" label={copyLabel} onClick={onCopy} /> : null}
-        {onCopyLink ? <IconAction icon="link" label={linkLabel} onClick={onCopyLink} /> : null}
-        {sourceUrl ? <IconAction icon="open_in_new" label={sourceLabel} href={sourceUrl} /> : null}
+        {onCopy ? <IconAction icon="content_copy" label={copyLabel} onClick={onCopy} className={styles.wideOnly} /> : null}
+        {onCopyLink ? <IconAction icon="link" label={linkLabel} onClick={onCopyLink} className={styles.wideOnly} /> : null}
+        {sourceUrl ? <IconAction icon="open_in_new" label={sourceLabel} href={sourceUrl} className={styles.wideOnly} /> : null}
         {onCopyMarkdown ? (
-          <IconAction icon="content_copy" label={words.copyMarkdown} onClick={onCopyMarkdown} />
+          <IconAction icon="content_copy" label={words.copyMarkdown} onClick={onCopyMarkdown} className={styles.wideOnly} />
         ) : null}
+        {/* On a phone the actions above give way to one ⋮ Button opening them as a menu, so the file's name keeps its room [D246]. */}
+        <Menu>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <MenuMorphTrigger
+                  ref={phoneTriggerRef}
+                  render={
+                    <Button variant="text" iconOnly size="sm" icon="more_vert" className={styles.phoneOnly}>
+                      {words.more}
+                    </Button>
+                  }
+                />
+              }
+            />
+            <TooltipPopup>{words.more}</TooltipPopup>
+          </Tooltip>
+          <MenuPopup align="end">{menuItems(phoneTriggerRef)}</MenuPopup>
+        </Menu>
       </TooltipProvider>
     )
   }
@@ -240,64 +325,7 @@ export function CodeActionsMenu(props: CodeActionsMenuProps) {
         />
         <TooltipPopup>{words.more}</TooltipPopup>
       </Tooltip>
-      <MenuPopup align="end">
-        {onCopy ? (
-          <MenuItem icon="content_copy" onClick={onCopy}>
-            {copyLabel}
-          </MenuItem>
-        ) : null}
-        {onCopyLink ? (
-          <MenuItem icon="link" onClick={onCopyLink}>
-            {linkLabel}
-          </MenuItem>
-        ) : null}
-        {sourceUrl ? (
-          <MenuItem
-            icon="open_in_new"
-            closeOnClick
-            render={<a href={sourceUrl} target="_blank" rel="noreferrer noopener" />}
-          >
-            {sourceLabel}
-          </MenuItem>
-        ) : null}
-        {onCopyMarkdown ? (
-          <MenuItem icon="content_copy" onClick={onCopyMarkdown}>
-            {words.copyMarkdown}
-          </MenuItem>
-        ) : null}
-        {jsTransform ? (
-          <>
-            <MenuSeparator />
-            <MenuCheckboxItem
-              checked={jsTransform.enabled}
-              closeOnClick={false}
-              onCheckedChange={(enabled) => jsTransform.onToggle(enabled, triggerRef.current)}
-            >
-              {words.transform}
-            </MenuCheckboxItem>
-          </>
-        ) : null}
-        {variants ? (
-          <>
-            <MenuSeparator />
-            <MenuRadioGroup
-              value={variants.selected}
-              onValueChange={(value) => variants.onChange(String(value), triggerRef.current)}
-            >
-              {variants.items.map((item) => (
-                <MenuRadioItem key={item.value} value={item.value} closeOnClick>
-                  {item.label}
-                </MenuRadioItem>
-              ))}
-            </MenuRadioGroup>
-          </>
-        ) : null}
-        {onReset ? (
-          <MenuItem icon="restart_alt" onClick={onReset}>
-            {words.reset}
-          </MenuItem>
-        ) : null}
-      </MenuPopup>
+      <MenuPopup align="end">{menuItems(triggerRef)}</MenuPopup>
     </Menu>
   )
 }

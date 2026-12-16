@@ -192,11 +192,15 @@
     overflow-x: clip;
   }
 
+  /* A text logo that runs out of room ends in an ellipsis rather than mid-letter. */
   .logoMark > * {
     display: block;
     inline-size: auto;
     min-inline-size: 0;
     block-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* A fine-line drawing in the logo's ink (--border-size-0-75). */
@@ -236,6 +240,14 @@
     display: flex;
     align-items: center;
     gap: var(--size-px-1);
+  }
+
+  /* Stack guard [D73]: below 22.5em (360 px at the default size; large text on a phone) the bar's gaps tighten to --size-px-2, so its controls stay inside it. */
+  @container fgd-page (width < 22.5em) {
+    .inner,
+    .tools {
+      gap: var(--size-px-2);
+    }
   }
 
   .action,

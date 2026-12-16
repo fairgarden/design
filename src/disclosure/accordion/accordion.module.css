@@ -118,7 +118,7 @@
   }
 
   /* Stack guard: leading icons drop so the title keeps its width [D73]. */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .icon {
       display: none;
     }

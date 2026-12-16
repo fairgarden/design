@@ -348,7 +348,7 @@
   }
 
   /* Stack guard: chips keep their × and truncate their label [D73] (`.chips` outranks the chip's own cap). */
-  @media (--xs-n-below) {
+  @container fgd-page (width < 22.5em) {
     .chips .chip {
       max-inline-size: calc(100% - var(--fgd-size-hit));
     }

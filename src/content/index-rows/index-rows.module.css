@@ -98,6 +98,7 @@
   .rule {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--size-px-1);
     min-inline-size: 0;
@@ -114,7 +115,9 @@
     color: var(--primary12);
   }
 
+  /* An inline block, so the count can take the next line in large text: the markup puts no space before it. */
   .count {
+    display: inline-block;
     margin-inline-start: var(--size-px-1);
   }
 

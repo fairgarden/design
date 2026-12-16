@@ -1,5 +1,6 @@
 .face {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--size-px-3);
   padding: var(--size-px-5);
