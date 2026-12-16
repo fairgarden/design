@@ -23,6 +23,11 @@
 - A `Map` marker's hover fills its face rather than thickening its edge, with an outline in forced colors, and an ordinal `Meter`'s active stop is always bold ([#25](https://github.com/fairgarden/design/pull/25))
 - A `Select`, `Combobox`, `Autocomplete`, `Menu`, `Popover`, `Tooltip` or `PreviewCard` opened in a `Dialog` shows over it, where it opened underneath: anchored popups stack with the modals, the last opened on top ([#25](https://github.com/fairgarden/design/pull/25))
 - A wheel or swipe across a `Table`, or any sideways `ScrollArea`, scrolls the page again ([#25](https://github.com/fairgarden/design/pull/25))
+- Every component reflows with the reader's text at 300% on a phone, as the apps' `text-scale` meta passes it on, and nothing changes at the default size: control heights are minimums, so `Button`, `Toggle`, `Chip`, `Badge`, `Input` and the pickers grow with their text, and their labels wrap, balanced, where they run out of room ([#26](https://github.com/fairgarden/design/pull/26))
+- A segmented `ToggleGroup` wraps its cells onto another row rather than squeezing their labels over each other, and any text breaks a word only when the word alone is longer than its line ([#26](https://github.com/fairgarden/design/pull/26))
+- The large type roles (display to item head, kicker, subhead, lead, quote, marquee) stop at `--fgd-font-size-cap`, `max(12vw, 1rem)`, so on a phone at large text a title is no larger than the body's text ([#26](https://github.com/fairgarden/design/pull/26))
+- Icons grow with the text beside them: the tiers are `--fgd-size-icon-inline`, `-tag` and `-block` in rem (16, 20 and 36 px at the default size), and icon-only `Button`s and `Toggle`s grow round them ([#26](https://github.com/fairgarden/design/pull/26))
+- In large text the `Pipeline` stacks its stage switcher and drops a stage's count under its name, an `Alert` runs its message under its glyph, and a `MembershipCard` stacks its body and grows past its card shape ([#26](https://github.com/fairgarden/design/pull/26))
 
 ## 0.1.0-alpha.6
 
