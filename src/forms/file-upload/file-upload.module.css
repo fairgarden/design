@@ -166,6 +166,29 @@
   }
 }
 
+/*
+ * Without scripting neither the button nor the drop zone can hand over a
+ * file, so the browser's own input, which posts with its form, is shown
+ * instead of them.
+ */
+@layer states {
+  @media (scripting: none) {
+    .browse {
+      display: none;
+    }
+
+    .input {
+      position: static;
+      inline-size: auto;
+      max-inline-size: 100%;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      font: inherit;
+    }
+  }
+}
+
 @layer print {
   @media print {
     /* Picking files is screen work; the list of what is attached prints. */

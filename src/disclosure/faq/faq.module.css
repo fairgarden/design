@@ -141,7 +141,9 @@
   }
 
   /* Answers: text serif within the reading measure; --size-px-2-5 below the question, --size-px-5 below. */
+  /* It holds its own floats and margins, so the rows below stay put when the panel stops clipping. */
   .answer {
+    display: flow-root;
     max-inline-size: var(--fgd-measure-reading);
     padding-block: 0 var(--size-px-5);
     padding-inline-start: var(--faq-bar-inset);
@@ -241,6 +243,60 @@
   .panel[data-starting-style],
   .panel[data-ending-style] {
     block-size: 0;
+  }
+
+  /*
+   * Open and at rest the panel clips nothing, so the focus ring of a control
+   * at its edge is whole [D45]. While it opens the clip holds until the
+   * reveal ends; a browser that cannot hold it keeps the clip.
+   */
+  @media (--motionNotOK) {
+    .panel[data-open] {
+      overflow: visible;
+    }
+  }
+
+  @media (--motionOK) {
+    @supports (transition-behavior: allow-discrete) {
+      .panel[data-open]:not([data-starting-style]) {
+        overflow: visible;
+        transition-property: block-size, overflow;
+        transition-delay: 0s, var(--fgd-duration-disclosure);
+        transition-duration: var(--fgd-duration-disclosure), 0s;
+        transition-behavior: normal, allow-discrete;
+      }
+    }
+  }
+}
+
+/*
+ * Without scripting (as in print, §12.5): the server sends a closed panel as
+ * `hidden`, and nothing could ever open it, so every panel shows and the rows
+ * are plain headings: no glyph, no hover, no press. The reset hides [hidden]
+ * with an `!important` in the first layer, which only a rule of that same
+ * layer outranks.
+ */
+@layer reset {
+  @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+}
+
+@layer states {
+  @media (scripting: none) {
+    .panel[hidden] {
+      block-size: auto;
+    }
+
+    .glyph {
+      display: none;
+    }
+
+    .trigger {
+      pointer-events: none;
+    }
   }
 }
 

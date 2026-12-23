@@ -8,7 +8,8 @@
 
 A removable chip: `--size-px-7` tall, a `--border-size-1-5` `--role-rule`
 edge, the label in `type-body-ui` and the × (`close`, inline tier) in a
-`--fgd-size-hit` target with its own focus ring. It prints as the word.
+`--fgd-size-hit` target with its own focus ring. In a list, focus goes on to
+the next chip's × when a focused one leaves. It prints as the word.
 
 **Chip Props:**
 

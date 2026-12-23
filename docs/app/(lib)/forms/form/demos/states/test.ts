@@ -112,6 +112,8 @@ test('states submits from the keyboard and shows the busy form', async ({ page }
   await expect(form).not.toHaveAttribute('inert', /.*/)
   await expect(submit).not.toHaveAttribute('aria-busy', /.*/)
   await expect(email).toHaveValue('name@example.com')
+  // Focus is back where the form was submitted from.
+  await expect(postcode).toBeFocused()
 
   // Clear resets the values.
   await form.getByRole('button', { name: 'Clear' }).click()

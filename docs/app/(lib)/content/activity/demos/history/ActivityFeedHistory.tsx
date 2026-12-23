@@ -14,6 +14,7 @@ export function ActivityFeedHistory() {
       >
         revised the amendment to Article IV
       </ActivityItem>
+      <ActivityItem time={<time dateTime="2027-03-10">March 10</time>}>Comments closed</ActivityItem>
       <ActivityItem actor="The board" time={<time dateTime="2027-03-08">March 8</time>}>
         sent the amendment to the members for comment
       </ActivityItem>

@@ -92,6 +92,25 @@ test('kinds swatches echo the chosen color name in the legend', async ({ page })
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('only the chosen swatch looks chosen', async ({ page }) => {
+    await page.goto(route)
+    const demo = page.locator('[class*="_preview"]').first()
+    const swatches = demo.locator('label[class*="kindSwatch"]')
+    // The demo gives its radios no name, which makes them no group to a browser: give them one.
+    await swatches.locator('input').evaluateAll((inputs) => inputs.forEach((input) => input.setAttribute('name', 'color')))
+    await swatches.nth(1).click()
+    await expect(swatches.nth(1).locator('input')).toBeChecked()
+    const rings = await swatches
+      .locator('[class*="__circle"] > [class*="__swatch"]')
+      .evaluateAll((discs) => discs.map((disc) => getComputedStyle(disc).outlineStyle !== 'none'))
+    expect(rings).toEqual([false, true, false, false, false])
+    for (const dot of await swatches.locator('[class*="__indicator"]').all()) await expect(dot).toBeHidden()
+  })
+})
+
 test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page, { width: 560 })
 })

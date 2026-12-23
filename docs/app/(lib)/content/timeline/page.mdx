@@ -20,7 +20,9 @@ import { DemoTimelineTrail } from './demos/trail'
 
 <DemoTimelineTrail.Title />
 
-`trail` is the default. The first entry draws the origin, the last the terminal, and the others waypoints; `stage="current"` draws the "now" dot and sets `aria-current="step"`. `ongoing` keeps the last entry a waypoint and puts the terminal past it. Pass `marker` to override a shape. Dates sit above titles below 768 px of container, in a key column left of the spine from 768, and at 3 / gutter / 7 from 1024. `date-block` sets a `TimelineDateStack` (month, day, weekday) in a fixed key column with no spine. A `TimelineTitleLink` links a whole entry.
+`trail` is the default. The first entry draws the origin, the last the terminal, and the others waypoints; `stage="current"` draws the "now" dot and sets `aria-current="step"`. `ongoing` keeps the last entry a waypoint and puts the terminal past it. Pass `marker` to override a shape. Dates sit above titles below 768 px of container, in a key column left of the spine from 768, and at 3 / gutter / 7 from 1024. `date-block` sets a `TimelineDateStack` (month, day, weekday) in a fixed key column with no spine. A `TimelineTitleLink` links a whole entry; anything else to press in it, a link in its text or a Collapsible, is pressed by itself.
+
+An entry is as tall as its words, so a list of short stages stays short. For the stages of a process, which have no dates, say in `date` where each stands (“Done”, “Now”, “To come”): the X of a stage that is past and of one still ahead is the same.
 
 <DemoTimelineTrail phone />
 

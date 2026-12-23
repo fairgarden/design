@@ -129,6 +129,8 @@
 
   /* The map window: land is the ground; its frame comes from `kind`. */
   .frame {
+    /* The drawing's patterns take their pitch from its width (see .drawing). */
+    container-type: inline-size;
     position: relative;
     box-sizing: border-box;
     inline-size: 100%;
@@ -183,6 +185,29 @@
     inline-size: 100%;
     block-size: 100%;
     direction: ltr; /* map coordinates don't mirror, so neither do the drawing's text anchors */
+  }
+
+  /*
+   * Pattern pitches keep their screen size at every zoom step (§8.10, [I7]).
+   * A pattern's units are the drawing's, so it is scaled by how many of them
+   * (--map-drawing-width, the units in view) fall on a pixel of the frame.
+   * CSS measures the frame, so the first paint already has the final pitch
+   * and nothing is redrawn when script runs; tan(atan2()) divides one length
+   * by another. Where a pattern takes no CSS transform, its patternTransform
+   * attribute, measured by script, still stands.
+   */
+  .drawing pattern {
+    --map-pattern-scale: scale(tan(atan2(var(--map-drawing-width), 100cqi)));
+
+    transform: var(--map-pattern-scale);
+  }
+
+  .drawing pattern[id$='-water'] {
+    transform: var(--map-pattern-scale) rotate(45deg);
+  }
+
+  .drawing pattern[id$='-planned'] {
+    transform: var(--map-pattern-scale) rotate(-45deg);
   }
 
   /* Strokes keep their screen weight at every zoom step [I7]. */

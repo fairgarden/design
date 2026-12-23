@@ -1,7 +1,8 @@
 /*
  * Accordion (§10.13). Parts: `base` (the Base UI Root), `item` (its top rule;
  * the last item also closes with one), `header` (the heading), `trigger`
- * (the row), `icon` (optional leading subject symbol), `title`, `glyph`
+ * (the row), `icon` (optional leading subject symbol), `words` (the `title`
+ * and the optional `description` under it), `glyph`
  * (the disclosure glyph, whose direction and color the Collapsible
  * module draws, or the plus/minus `circle`), `panel` and its padded inner
  * `content`. Pure type and line: no fill in any state. Colors are role
@@ -14,6 +15,10 @@
  * type role so the glyph can align to the first line (1lh). */
 .trigger {
   composes: typeSubhead from '../../utils/type.module.css';
+}
+
+.description {
+  composes: typeCaption typeMuted from '../../utils/type.module.css';
 }
 
 .content {
@@ -70,13 +75,23 @@
     color: var(--primary12);
   }
 
-  /* The bare-text hover underline's color, weight and offset (§10.1) [D181]. */
-  .title {
+  .words {
     flex: 1 1 auto;
     min-inline-size: 0;
+  }
+
+  /* The bare-text hover underline's color, weight and offset (§10.1) [D181]. */
+  .title {
+    display: block;
     text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-2);
     text-underline-offset: var(--size-px-1);
+  }
+
+  /* One line that says what is inside, a caption like a field's helper text (§10.2). */
+  .description {
+    display: block;
+    margin-block-start: var(--size-px-1);
   }
 
   /* Both glyph forms sit at the row's end. */
@@ -91,7 +106,9 @@
     overflow: clip;
   }
 
+  /* It holds its own floats and margins, so the rows below stay put when the panel stops clipping. */
   .content {
+    display: flow-root;
     padding-block-end: var(--size-px-5);
     color: var(--primary12);
   }
@@ -215,6 +232,60 @@
   .panel[data-starting-style],
   .panel[data-ending-style] {
     block-size: 0;
+  }
+
+  /*
+   * Open and at rest the panel clips nothing, so the focus ring of a control
+   * at its edge is whole [D45]. While it opens the clip holds until the
+   * reveal ends; a browser that cannot hold it keeps the clip.
+   */
+  @media (--motionNotOK) {
+    .panel[data-open] {
+      overflow: visible;
+    }
+  }
+
+  @media (--motionOK) {
+    @supports (transition-behavior: allow-discrete) {
+      .panel[data-open]:not([data-starting-style]) {
+        overflow: visible;
+        transition-property: block-size, overflow;
+        transition-delay: 0s, var(--fgd-duration-disclosure);
+        transition-duration: var(--fgd-duration-disclosure), 0s;
+        transition-behavior: normal, allow-discrete;
+      }
+    }
+  }
+}
+
+/*
+ * Without scripting (§7.7, as in print): the server sends a closed panel as
+ * `hidden`, and nothing could ever open it, so every panel shows and the rows
+ * are plain headings: no glyph, no hover, no press. The reset hides [hidden]
+ * with an `!important` in the first layer, which only a rule of that same
+ * layer outranks.
+ */
+@layer reset {
+  @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+}
+
+@layer states {
+  @media (scripting: none) {
+    .panel[hidden] {
+      block-size: auto;
+    }
+
+    .glyph {
+      display: none;
+    }
+
+    .trigger {
+      pointer-events: none;
+    }
   }
 }
 

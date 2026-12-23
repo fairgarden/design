@@ -2,12 +2,14 @@
 
 import * as React from 'react'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './collapsible.module.css'
+import { openOnInvalid } from './openPanels'
 
 /*
  * Collapsible (§10.13): one in-place disclosure, "Show 12 more" / "Show less".
@@ -122,15 +124,22 @@ export type CollapsibleProps = BaseCollapsible.Root.Props & {
  * One in-place disclosure (§10.13): a `CollapsibleTrigger` (the disclosure
  * glyph at the inline tier plus a label) and a `CollapsiblePanel`. Use it for
  * "Show more" on truncated lists and optional detail; never hide content a
- * task depends on. Every panel prints expanded and the trigger is hidden.
+ * task depends on. Every panel prints expanded and the trigger is hidden, and
+ * so it is where scripting is off.
+ *
+ * `defaultOpen` counts once, when the Collapsible first renders: "open while
+ * there is something in it" may be computed from data that changes later. Pass
+ * `open` with `onOpenChange` to follow the data.
  */
 export function Collapsible(props: CollapsibleProps) {
-  const { primary, secondary, className, ...rest } = props
+  const { defaultOpen, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
+  const [initiallyOpen] = React.useState(defaultOpen)
   return (
     <BaseCollapsible.Root
       {...rest}
       {...scope}
+      defaultOpen={initiallyOpen}
       className={resolveClassName(className, (extra) =>
         collapsible({ primary, secondary, className: extra })
       )}
@@ -177,13 +186,13 @@ export type CollapsiblePanelProps = BaseCollapsible.Panel.Props
  * The panel. It stays in the DOM while closed (`hiddenUntilFound`, default
  * `true`), so find-in-page reaches it and print shows it expanded. It opens
  * with a clip reveal at `--fgd-duration-disclosure`, instant under reduced
- * motion.
+ * motion, and by itself when a field inside it fails validation.
  */
 export function CollapsiblePanel(props: CollapsiblePanelProps) {
   const { className, children, hiddenUntilFound = true, ...rest } = props
   return (
     <BaseCollapsible.Panel
-      {...rest}
+      {...mergeProps<'div'>({ onInvalidCapture: (event) => openOnInvalid(event) }, rest as React.ComponentPropsWithRef<'div'>)}
       hiddenUntilFound={hiddenUntilFound}
       className={resolveClassName(className, (extra) => cx(styles.panel, extra))}
     >

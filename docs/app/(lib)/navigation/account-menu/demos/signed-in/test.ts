@@ -46,9 +46,22 @@ test('signed-in opens the person, their links, the way out and a preference', as
   await expect(panel).toBeHidden()
   await expect(trigger).toBeFocused()
 
+  // Following a link closes it: a client-side router would leave it open over the next page.
+  await trigger.click()
+  await panel.getByRole('link', { name: 'Your account' }).click()
+  await expect(panel).toBeHidden()
+
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+// The panel is the demo, so the image shows it open: portaled to <body>, it is drawn over the
+// frame, positioned against the avatar.
 test('signed-in makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
-  await expectOpenGraph(page)
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('button', { name: 'Account' }).click()
+      await expect(page.getByRole('dialog', { name: 'Account' })).toBeVisible()
+    },
+  })
 })

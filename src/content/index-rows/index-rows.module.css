@@ -83,10 +83,25 @@
   /* The row: key column (optional) and text column; the item is the stretched link's anchor. */
   .row {
     position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     column-gap: var(--index-rows-gap);
     min-inline-size: 0;
+  }
+
+  /*
+   * Anything else to press in a linked row sits above the title link's hit
+   * area and stays a stop of its own (§12.1). It adds no specificity, so a
+   * control that places itself keeps its place.
+   */
+  :where(.row:has(.titleLink)) :where(a, button, summary, label, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .titleLink {
+    position: static; /* its hit area is the row's, never its own */
   }
 
   .key {
@@ -94,9 +109,12 @@
     padding-block: var(--index-rows-pad);
   }
 
-  /* The text column carries the row rule; rules never run under the key column. */
+  /*
+   * The text column carries the row rule; rules never run under the key
+   * column. Unpositioned, so the title link's hit area is the whole row, its
+   * thumbnail, rank or date included (§12.1).
+   */
   .rule {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -381,10 +399,13 @@
 
   /* Current: a --border-size-2-25 --primary12 bar at the start edge of the text column
      (titles already sit at --font-weight-6 or heavier). */
-  .rule:has(.titleLink[aria-current]:not([aria-current='false']))::before {
+  /* Drawn by the row, in the grid area of its last column: a positioned text column would take the
+     title link's hit area to itself, and leave the row's thumbnail, rank or date dead. */
+  .row:has(.titleLink[aria-current]:not([aria-current='false']))::before {
     content: '';
+    grid-column: -2 / -1;
     position: absolute;
-    inset-block: 0;
+    inset-block: 0 var(--border-size-1);
     inset-inline-start: calc(-1 * (var(--size-px-2) + var(--border-size-2-25)));
     border-inline-start: var(--border-size-2-25) solid var(--primary12);
   }
@@ -418,6 +439,18 @@
   .trigger[data-panel-open] {
     color: var(--primary12);
     font-size: var(--fgd-font-size-h2);
+  }
+
+  /* Without scripting every event shows its details (§10.13), so its title is a plain heading: nothing to press. */
+  @media (scripting: none) {
+    .trigger {
+      color: var(--primary12);
+      pointer-events: none;
+    }
+
+    .glyph {
+      display: none;
+    }
   }
 }
 

@@ -230,6 +230,30 @@ test('removable keeps the locked chip when every other filter is removed', async
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('removable keeps focus in the list when a chip is removed by keyboard', async ({ page }) => {
+  const { paper } = await openDemo(page)
+
+  await remove(paper, 'Wetland').press('Enter')
+  await expect(remove(paper, 'Tallgrass Prairie')).toBeFocused()
+  await remove(paper, 'Riparian Forest').press('Enter')
+  // The locked chip after it cannot take focus, so the one before does.
+  await expect(remove(paper, 'Tallgrass Prairie')).toBeFocused()
+})
+
+test('removable hands focus past a chip that leaves with the focused one', async ({ page }) => {
+  const { paper } = await openDemo(page)
+
+  // Both go in one update, as when one filter takes another with it.
+  await remove(paper, 'Wetland').focus()
+  await remove(paper, 'Wetland').evaluate((wetland: HTMLElement) => {
+    const next = wetland.closest('li')!.nextElementSibling!.querySelector('button')!
+    next.click()
+    wetland.click()
+  })
+  await expect(chips(paper)).toHaveText(['Oak Savanna', 'Riparian Forest', locked])
+  await expect(remove(paper, 'Riparian Forest')).toBeFocused()
+})
+
 test('removable makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

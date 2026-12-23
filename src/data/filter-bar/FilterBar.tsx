@@ -75,10 +75,36 @@ export function FilterBar(props: FilterBarProps) {
   const { label, views, children, add, summary, onClear, clearLabel, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
   const hasFilters = React.Children.count(children) > 0
+  const filters = React.useRef<HTMLDivElement | null>(null)
+  const focused = React.useRef<Element | null>(null)
+  // The Clear button goes with the filters it clears, and so does the last Chip with its ×: a
+  // keyboard that pressed either would start again from the top of the page (WCAG 2.4.3). Focus
+  // goes to what is left of the bar, a Chip or the button that adds one. A Chip that leaves
+  // others behind hands focus to its neighbor first, and an app may move it elsewhere.
+  React.useEffect(() => {
+    const gone = focused.current
+    if (gone == null || gone.isConnected) return
+    focused.current = null
+    queueMicrotask(() => {
+      const bar = filters.current?.parentElement
+      if (!bar || bar.ownerDocument.activeElement !== bar.ownerDocument.body) return
+      const left = 'button:not(:disabled), a[href], input:not(:disabled), [tabindex="0"]'
+      ;(filters.current?.querySelector<HTMLElement>(left) ?? bar.querySelector<HTMLElement>(left))?.focus()
+    })
+  })
   return (
     <div {...rest} {...scope} role="group" aria-label={label} className={filterBar({ primary, secondary, className })}>
       {views != null ? <div className={styles.views}>{views}</div> : null}
-      <div className={styles.filters}>
+      <div
+        ref={filters}
+        className={styles.filters}
+        onFocus={(event) => {
+          focused.current = event.target
+        }}
+        onBlur={() => {
+          focused.current = null
+        }}
+      >
         {children}
         {add != null ? <div className={styles.add}>{add}</div> : null}
         {onClear != null && hasFilters ? (

@@ -8,6 +8,8 @@ interface Attached {
   name: string
   size: number
   progress?: number
+  /** Just chosen: it can be removed once it is uploaded. */
+  added?: boolean
   error?: string
 }
 
@@ -18,6 +20,14 @@ export function FileUploadAttachments() {
     { name: 'soil-delivery.jpg', size: 2_400_000, progress: 60 },
     { name: 'tools.heic', size: 3_100_000, error: 'This kind of file can’t be attached. Use PDF, JPEG or PNG.' },
   ])
+  // Stands in for the upload.
+  const add = (chosen: File[]) => {
+    const names = chosen.map((file) => file.name)
+    setFiles((was) => [...was, ...chosen.map((file) => ({ name: file.name, size: file.size, progress: 40, added: true }))])
+    setTimeout(() => {
+      setFiles((was) => was.map((file) => (names.includes(file.name) ? { name: file.name, size: file.size } : file)))
+    }, 800)
+  }
   return (
     <div className={styles.stack}>
       <FileUpload
@@ -27,7 +37,7 @@ export function FileUploadAttachments() {
         dropLabel="or drop them here"
         accept=".pdf,image/jpeg,image/png"
         multiple
-        onFiles={(added) => setFiles((was) => [...was, ...added.map((file) => ({ name: file.name, size: file.size }))])}
+        onFiles={add}
       />
       <FileList aria-label="Receipts">
         {files.map((file) => (
@@ -40,7 +50,7 @@ export function FileUploadAttachments() {
             progressLabel="Uploading"
             error={file.error}
             errorLabel="Error"
-            onRemove={() => setFiles((was) => was.filter((other) => other.name !== file.name))}
+            onRemove={file.added ? undefined : () => setFiles((was) => was.filter((other) => other.name !== file.name))}
             removeLabel={`Remove ${file.name}`}
           />
         ))}

@@ -618,6 +618,8 @@ export function Map(props: MapProps) {
   }, [panBy, zoomBy])
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // With a modifier the keys are the browser's: Ctrl + zooms the page, Alt ← goes back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     switch (event.key) {
       case 'ArrowLeft':
         panBy(PAN_STEP, 0)
@@ -754,7 +756,11 @@ export function Map(props: MapProps) {
 
   const instructionsId = `${id}-instructions`
   const levels = maxZoom - minZoom + 1
-  const frameStyle = { '--map-ratio': ratio } as React.CSSProperties
+  const frameStyle = {
+    '--map-ratio': ratio,
+    // The drawing's units in view, as a length, which the pattern pitches are divided by.
+    '--map-drawing-width': drawing ? `${drawingWidth / scale}px` : undefined,
+  } as React.CSSProperties
 
   return (
     <div

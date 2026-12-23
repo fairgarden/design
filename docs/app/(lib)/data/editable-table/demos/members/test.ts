@@ -97,6 +97,26 @@ test.describe('below 768 px of the table', () => {
   })
 })
 
+test('members saves a cell that is left, and leaves focus where it went', async ({ page }) => {
+  const preview = await openPreview(page)
+  const edit = (name: string) => preview.getByRole('button', { name })
+
+  // Tab goes on to the row's next field, not back to the cell it left.
+  await edit('Edit name, Sam Lee').click()
+  await preview.getByRole('textbox', { name: 'Edit name, Sam Lee' }).fill('Samuel Lee')
+  await page.keyboard.press('Tab')
+  await expect(edit('Edit name, Samuel Lee')).toBeVisible()
+  await expect(preview.getByRole('combobox', { name: 'Edit plot, Samuel Lee' })).toBeFocused()
+
+  // A press on another field is that field's.
+  await edit('Edit dues, Samuel Lee').click()
+  await preview.getByRole('textbox', { name: 'Edit dues, Samuel Lee' }).fill('35')
+  const filter = preview.getByRole('searchbox')
+  await filter.click()
+  await expect(edit('Edit dues, Samuel Lee $35.00')).toBeVisible()
+  await expect(filter).toBeFocused()
+})
+
 test('members makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

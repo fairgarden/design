@@ -36,6 +36,7 @@
     --profile-gap: var(--fgd-space-margin);
 
     position: relative; /* a stretched name link covers the whole profile */
+    isolation: isolate;
     container: profile / inline-size;
     /* Size containment leaves no intrinsic width: fill the box, never collapse as a flex or shrink-to-fit item. */
     inline-size: 100%;
@@ -55,6 +56,20 @@
   .date {
     color: var(--primary12);
     white-space: nowrap;
+  }
+
+  /*
+   * Anything else to press in a linked profile sits above the name link's hit
+   * area and stays a stop of its own (§12.1). It adds no specificity, so a
+   * control that places itself keeps its place.
+   */
+  :where(.base:has(.nameLink)) :where(a, button, summary, label, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .nameLink {
+    position: static; /* its hit area is the profile's, never its own */
   }
 
   /* Social and contact links sit above a stretched name link, as their own tab stops. */

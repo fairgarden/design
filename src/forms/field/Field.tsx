@@ -48,7 +48,8 @@ const fieldError = cva(styles.error, {
 /** The §1.5.4 danger scale, passed as `secondary` while a field is invalid [D129]. */
 export const dangerScale = statusScales.danger
 
-const FieldInvalidContext = React.createContext(false)
+/** Whether the nearest Field is invalid; `null` outside a Field. */
+const FieldInvalidContext = React.createContext<boolean | null>(null)
 FieldInvalidContext.displayName = 'FieldInvalidContext'
 
 /**
@@ -56,7 +57,12 @@ FieldInvalidContext.displayName = 'FieldInvalidContext'
  * read it to take the danger scale as their `secondary` (§10.1) [D129].
  */
 export function useFieldInvalid(): boolean {
-  return React.useContext(FieldInvalidContext)
+  return React.useContext(FieldInvalidContext) === true
+}
+
+/** True inside a Field: a Radio there is an item of its own, or it would take the Field's one control id. */
+export function useInField(): boolean {
+  return React.useContext(FieldInvalidContext) !== null
 }
 
 type FieldVariants = VariantProps<typeof field>

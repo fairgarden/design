@@ -44,6 +44,29 @@ test('inbox counts the unread beside the bell and clears them', async ({ page })
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('inbox closes when a notification is followed', async ({ page }) => {
+  const preview = await openPreview(page)
+  await preview.getByRole('button', { name: /^Notifications/ }).click()
+  const panel = page.getByRole('dialog', { name: 'Notifications' })
+  const paid = panel.getByRole('link', { name: 'Your dues for spring are paid' })
+
+  // To a new tab, the page and its panel stay as they are.
+  await paid.click({ modifiers: ['ControlOrMeta'] })
+  await expect(panel).toBeVisible()
+
+  await paid.click()
+  await expect(panel).toBeHidden()
+  await expect(page).toHaveURL(/#c$/)
+})
+
+// The list is the demo, so the image shows it open: portaled to <body>, it is drawn over the
+// frame, positioned against the bell.
 test('inbox makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
-  await expectOpenGraph(page)
+  await expectOpenGraph(page, {
+    portals: true,
+    prepare: async ({ page, preview }) => {
+      await preview.getByRole('button', { name: /^Notifications/ }).click()
+      await expect(page.getByRole('dialog', { name: 'Notifications' })).toBeVisible()
+    },
+  })
 })

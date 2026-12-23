@@ -53,7 +53,7 @@ export function CommentThread(props: CommentThreadProps) {
 
 /** Props for Comment: who wrote it, when, the words, what to do, and the replies. */
 export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> & {
-  /** The author's Avatar. */
+  /** The author's Avatar. Hidden from assistive technology, since the name is beside it (§10.12), so it holds nothing to press. */
   avatar?: React.ReactNode
   /** The author's name. */
   author: React.ReactNode
@@ -72,7 +72,9 @@ export function Comment(props: CommentProps) {
   const { avatar, author, time, children, actions, replies, className, ...rest } = props
   return (
     <li {...rest} className={cx(styles.comment, className)}>
-      <span className={styles.avatar}>{avatar}</span>
+      <span className={styles.avatar} aria-hidden="true">
+        {avatar}
+      </span>
       <div className={styles.main}>
         <p className={styles.head}>
           <span className={styles.author}>{author}</span>
@@ -128,7 +130,15 @@ export function CommentComposer(props: CommentComposerProps) {
         <Input multiline rows={rows} value={text} onChange={(event) => setText(event.currentTarget.value)} />
       </Field>
       <div className={styles.composerActions}>
-        <Button type="submit" variant="solid" size="sm" aria-busy={busy || undefined} disabled={text.trim() === ''}>
+        {/* Focusable while disabled: the box clears as a comment is posted, and the button that posted it keeps focus. */}
+        <Button
+          type="submit"
+          variant="solid"
+          size="sm"
+          aria-busy={busy || undefined}
+          disabled={text.trim() === ''}
+          focusableWhenDisabled
+        >
           {busy && busyLabel != null ? busyLabel : submitLabel}
         </Button>
       </div>

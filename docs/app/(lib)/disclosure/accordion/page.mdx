@@ -6,7 +6,7 @@ A Base UI Accordion for long reference content scanned by heading: ruled rows, e
 import { Accordion, AccordionItem } from '@fairgarden/design/disclosure/accordion'
 ```
 
-The glyph is the disclosure glyph: two thin arrows that point outward while collapsed and inward while expanded, muted then in the text ink. It swaps direction and never rotates; chevrons are kept for popups. Several items may be open at once. Panels open with a clip reveal, instantly under reduced motion, and stay in the DOM so find-in-page reaches them and print shows every panel expanded. Never hide content a task depends on, and never convert an accordion into tabs.
+The glyph is the disclosure glyph: two thin arrows that point outward while collapsed and inward while expanded, muted then in the text ink. It swaps direction and never rotates; chevrons are kept for popups. Several items may be open at once. Panels open with a clip reveal, instantly under reduced motion, and stay in the DOM so find-in-page reaches them and print shows every panel expanded. Where scripting is off nothing could open a panel, so every panel shows and the glyphs are hidden. `defaultValue` counts once, when the accordion first renders. Never hide content a task depends on, and never convert an accordion into tabs.
 
 ## Glyphs and the strong top
 
@@ -19,6 +19,30 @@ import { DemoAccordionVariants } from './demos/variants'
 <DemoAccordionVariants />
 
 [See Demo](./demos/variants/)
+
+## Rows that hold fields
+
+import { DemoAccordionForm } from './demos/form'
+
+<DemoAccordionForm.Title />
+
+`description` is one line under a row's title that says what is inside, so that nobody has to open the row to know. It is read after the title in the row's button; the panel is named by the title alone. A closed row opens by itself when a field inside it fails, in a `Form` and in a plain `<form>` alike, so the failing field takes focus. It opens on the browser’s `invalid` event, which `form.checkValidity()` fires as well: to ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
+
+<DemoAccordionForm />
+
+[See Demo](./demos/form/)
+
+## One row at a time
+
+import { DemoAccordionSingle } from './demos/single'
+
+<DemoAccordionSingle.Title />
+
+With `multiple={false}`, opening a row closes the others. When several fields fail, the row of the first one opens, and each link of a `FormSummary` opens the row of its own field.
+
+<DemoAccordionSingle />
+
+[See Demo](./demos/single/)
 
 ## Primary scale
 

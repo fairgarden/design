@@ -48,11 +48,18 @@ export function ActivityFeed(props: ActivityFeedProps) {
 
 /** Props for ActivityItem: who, what, when, and what changed. */
 export type ActivityItemProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> & {
-  /** Who: their Avatar. */
+  /**
+   * Who: their Avatar. Beside an `actor` it is hidden from assistive technology,
+   * which reads the name (§10.12), so it holds nothing to press. Without one the entry
+   * keeps its place on the spine with a ringed dot (§12.24).
+   */
   avatar?: React.ReactNode
-  /** Who, by name: "Maya Ortiz". */
-  actor: React.ReactNode
-  /** What they did, after their name: "proposed an amendment to Article IV". */
+  /** Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took. */
+  actor?: React.ReactNode
+  /**
+   * What they did, after their name: "proposed an amendment to Article IV".
+   * With no `actor` it is the whole sentence: "Comments closed".
+   */
   children: React.ReactNode
   /** When, as the app words it: a `<time>` element. */
   time?: React.ReactNode
@@ -65,10 +72,17 @@ export function ActivityItem(props: ActivityItemProps) {
   const { avatar, actor, children, time, detail, className, ...rest } = props
   return (
     <li {...rest} className={cx(styles.item, className)}>
-      <span className={styles.avatar}>{avatar}</span>
+      <span className={styles.avatar} aria-hidden={actor != null || undefined}>
+        {avatar}
+      </span>
       <div className={styles.body}>
         <p className={styles.text}>
-          <span className={styles.actor}>{actor}</span> {children}
+          {actor != null ? (
+            <>
+              <span className={styles.actor}>{actor}</span>{' '}
+            </>
+          ) : null}
+          {children}
         </p>
         {time != null ? <p className={styles.time}>{time}</p> : null}
         {detail != null ? <div className={styles.detail}>{detail}</div> : null}

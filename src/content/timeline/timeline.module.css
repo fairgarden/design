@@ -92,12 +92,27 @@
   .entry,
   .end {
     position: relative; /* a stretched title link covers the entry */
+    isolation: isolate;
     display: grid;
     grid-template-columns: var(--timeline-rail) minmax(0, 1fr);
     grid-template-areas:
       'rail key'
       'rail body';
     column-gap: var(--timeline-gap);
+  }
+
+  /*
+   * Anything else to press in a linked entry sits above the title link's hit
+   * area and stays a stop of its own (§12.1). It adds no specificity, so a
+   * control that places itself keeps its place.
+   */
+  :where(.entry:has(.titleLink)) :where(a, button, summary, label, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .titleLink {
+    position: static; /* its hit area is the entry's, never its own */
   }
 
   .dateKey {
@@ -134,10 +149,12 @@
   }
 
   /* The spine segment: it stops --size-px-1 before and after each marker, and its
-     dash phase restarts past it (§4.7.2). Straight; never scaled. */
+     dash phase restarts past it (§4.7.2). Straight; never scaled. It takes the
+     height the entry leaves it, from none: an `svg` is 150 px tall by itself,
+     which would hold every short entry open. */
   .spineBox {
     display: block;
-    flex: 1 1 auto;
+    flex: 1 1 0;
     inline-size: var(--border-size-2);
     min-block-size: var(--size-px-3);
     margin-block: var(--size-px-1);

@@ -9,7 +9,12 @@
 One in-place disclosure (§10.13): a `CollapsibleTrigger` (the disclosure
 glyph at the inline tier plus a label) and a `CollapsiblePanel`. Use it for
 "Show more" on truncated lists and optional detail; never hide content a
-task depends on. Every panel prints expanded and the trigger is hidden.
+task depends on. Every panel prints expanded and the trigger is hidden, and
+so it is where scripting is off.
+
+`defaultOpen` counts once, when the Collapsible first renders: "open while
+there is something in it" may be computed from data that changes later. Pass
+`open` with `onOpenChange` to follow the data.
 
 **Collapsible Props:**
 
@@ -23,7 +28,7 @@ task depends on. Every panel prints expanded and the trigger is hidden.
 The panel. It stays in the DOM while closed (`hiddenUntilFound`, default
 `true`), so find-in-page reaches it and print shows it expanded. It opens
 with a clip reveal at `--fgd-duration-disclosure`, instant under reduced
-motion.
+motion, and by itself when a field inside it fails validation.
 
 ### CollapsibleTrigger
 

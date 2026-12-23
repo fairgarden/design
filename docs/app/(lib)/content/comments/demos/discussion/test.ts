@@ -38,6 +38,19 @@ test('a discussion nests replies and posts a new comment', async ({ page }) => {
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('posting from the keyboard keeps focus on the button that posted', async ({ page }) => {
+  const preview = await openPreview(page)
+  const box = preview.getByRole('textbox', { name: 'Add a comment' })
+  await box.fill('I support it.')
+  const post = preview.getByRole('button', { name: 'Post Comment' })
+  await post.focus()
+  await page.keyboard.press('Enter')
+  await expect(box).toHaveValue('')
+  // The empty box disables it, which must not send the keyboard to the top of the page.
+  await expect(post).toBeDisabled()
+  await expect(post).toBeFocused()
+})
+
 test('discussion makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

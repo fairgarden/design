@@ -277,6 +277,39 @@
   }
 }
 
+/*
+ * Without scripting a press still changes the browser's own checkbox, which Base
+ * UI hides beside the drawn switch, and the drawn one would never follow. So the
+ * browser's is shown in its place, for a pointer to use and to see change.
+ * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
+ * `tabindex="-1"` and `aria-hidden`. `!important` only outranks the inline
+ * styles that hide it.
+ */
+@layer states {
+  @media (scripting: none) {
+    .track,
+    .state {
+      display: none;
+    }
+
+    .base > input {
+      align-self: center;
+      grid-area: track;
+      position: static !important;
+      inline-size: var(--size-px-4) !important;
+      block-size: var(--size-px-4) !important;
+      margin-block: 0 !important;
+      margin-inline: 0 !important;
+      clip-path: none !important;
+      accent-color: var(--primary12);
+    }
+
+    .inline > input {
+      margin-inline-end: var(--size-px-2-5) !important;
+    }
+  }
+}
+
 @layer print {
   @media print {
     /* The graphic is hidden; the row prints as "Label: On" (§10.9). */

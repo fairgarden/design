@@ -139,6 +139,23 @@ test('trail date block stacks month, day and weekday', async ({ page }) => {
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('trail entries are as tall as their words, with the spine from marker to marker', async ({ page }) => {
+  const preview = await open(page)
+  const entries = preview.getByRole('list').first().getByRole('listitem')
+  const heights = await entries.evaluateAll((items) =>
+    items.map((item) => ({
+      entry: item.getBoundingClientRect().height,
+      body: item.lastElementChild!.getBoundingClientRect().height,
+      spine: item.querySelector('line')!.getBoundingClientRect().height,
+    })),
+  )
+  for (const { entry, body, spine } of heights) {
+    // The spine fills what the words leave it, and never holds a short entry open.
+    expect(entry).toBeCloseTo(body, 0)
+    expect(spine).toBeGreaterThan(entry / 2)
+  }
+})
+
 test('trail makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

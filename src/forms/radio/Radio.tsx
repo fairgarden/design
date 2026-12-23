@@ -1,9 +1,11 @@
 'use client'
 
 import * as React from 'react'
+import { Field as BaseField } from '@base-ui/react/field'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { useInField } from '../field'
 import { Ground } from '../../foundations/ground'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useLabelParts } from '../../utils/labelParts'
@@ -145,7 +147,9 @@ export function Radio<Value>(props: RadioProps<Value>) {
   const isSwatch = resolvedKind === 'swatch'
   const isPill = resolvedKind === 'pill'
 
-  return (
+  const inField = useInField()
+
+  const row = (
     <label
       {...scope}
       className={radio({ kind: resolvedKind, primary, secondary, className })}
@@ -185,6 +189,10 @@ export function Radio<Value>(props: RadioProps<Value>) {
       {isPill ? <DisabledEdge /> : null}
     </label>
   )
+
+  // An item of its own: directly in a Field every radio would take the Field's one control id, and
+  // so the first radio's name.
+  return inField ? <BaseField.Item render={row} /> : row
 }
 
 /** Quiz feedback status (§10.8). */

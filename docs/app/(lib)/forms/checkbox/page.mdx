@@ -9,6 +9,8 @@ import { CheckboxGroup } from '@fairgarden/design/forms/checkbox-group'
 
 The whole row is the hit target, at least 44 px tall. Checked is a `--role-select` fill, a ✓ in `--role-select-mark` and a 3 px `--role-select-edge`, so the fill is never the only signal; indeterminate swaps the ✓ for a bar. Phrase labels positively and author short ones in title case. A setting that applies at once is a Switch.
 
+Where JavaScript is off the browser’s own checkbox takes the drawn one’s place. A pointer can use it, sees it change, and the form posts it. A keyboard and a screen reader cannot reach it yet, and a box of a group that starts unticked posts an empty value, so a form that must work there needs another way to answer.
+
 ## States
 
 import { DemoCheckboxStates } from './demos/states'

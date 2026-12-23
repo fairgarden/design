@@ -42,6 +42,19 @@ test('an application shows where the person is and lets them go back', async ({ 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('a step gone back to keeps the focus that pressed it', async ({ page }) => {
+  const preview = await openPreview(page)
+  const steps = preview.getByRole('navigation', { name: 'Application steps' })
+  await steps.getByRole('button', { name: 'Done: About you' }).focus()
+  await page.keyboard.press('Enter')
+  const current = steps.locator('[aria-current="step"]')
+  await expect(current).toContainText('About you')
+  // It is a button no longer, so the focus is on the step itself, and Tab goes on from there.
+  await expect(current.locator(':focus')).toHaveCount(1)
+  await page.keyboard.press('Tab')
+  await expect(preview.getByRole('textbox', { name: 'Full name' })).toBeFocused()
+})
+
 /** The demo on its docs page, where the page gives it `phone`; the standalone route renders it without. */
 async function openOnPage(page: Page) {
   await page.goto(route.replace(/\/demos\/[^/]+$/, ''))

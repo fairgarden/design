@@ -210,11 +210,13 @@ export function Select<Value = string>(props: SelectProps<Value>) {
     ? (value: Value | null) => {
         const option = options.find((candidate) => Object.is(candidate.value, value))
         if (!option) return placeholder ?? null
-        return (
-          <>
-            {option.swatch ? <Swatch color={option.swatch} /> : null}
-            {option.label}
-          </>
+        return option.swatch ? (
+          <span className={styles.swatched}>
+            <Swatch color={option.swatch} />
+            <span className={styles.swatchLabel}>{option.label}</span>
+          </span>
+        ) : (
+          option.label
         )
       }
     : undefined
@@ -357,9 +359,9 @@ export function SelectItem(props: SelectItemProps) {
       </BaseSelect.ItemIndicator>
       <BaseSelect.ItemText className={styles.itemText}>
         {swatch ? (
-          <span className={styles.value}>
+          <span className={styles.swatched}>
             <Swatch color={swatch} />
-            {children}
+            <span className={styles.swatchLabel}>{children}</span>
           </span>
         ) : (
           children

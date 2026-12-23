@@ -57,9 +57,9 @@ Prefer removing a tab to disabling it.
 
 **TabsTab Props:**
 
-| Prop | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                         |
-| :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------- |
-| icon | `'link' \| 'menu' \| 'search' \| 'circle' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3' \| 'person' \| 'notifications' \| 'edit' \| 'filter_list' \| 'left_panel_close' \| 'left_panel_open' \| 'calendar_today' \| 'event' \| 'upload' \| 'attach_file' \| 'folder' \| 'folder_open' \| 'drag_indicator' \| 'arrow_downward' \| 'mobile'` | -       | An optional leading icon, Material Symbols Rounded at the inline tier,&#xA;FILL 0. Never icon-only. |
+| Prop | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Default | Description                                                                                         |
+| :--- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------- |
+| icon | `'link' \| 'menu' \| 'search' \| 'circle' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3' \| 'person' \| 'notifications' \| 'edit' \| 'filter_list' \| 'left_panel_close' \| 'left_panel_open' \| 'calendar_today' \| 'event' \| 'upload' \| 'attach_file' \| 'folder' \| 'folder_open' \| 'drag_indicator' \| 'arrow_downward' \| 'mobile' \| 'print' \| 'delete' \| 'send' \| 'undo' \| 'history' \| 'visibility' \| 'difference' \| 'smart_toy'` | -       | An optional leading icon, Material Symbols Rounded at the inline tier,&#xA;FILL 0. Never icon-only. |
 
 ## Additional Types
 
@@ -212,7 +212,15 @@ type TabsTabProps = TabsTabProps & {
     | 'folder_open'
     | 'drag_indicator'
     | 'arrow_downward'
-    | 'mobile';
+    | 'mobile'
+    | 'print'
+    | 'delete'
+    | 'send'
+    | 'undo'
+    | 'history'
+    | 'visibility'
+    | 'difference'
+    | 'smart_toy';
 };
 ```
 

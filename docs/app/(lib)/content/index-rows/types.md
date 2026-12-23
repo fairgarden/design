@@ -25,7 +25,12 @@ The ranked label's count, "(29)": `type-body-ui` in `--role-muted`, after the ti
 
 ### IndexRowDek
 
-An optional one- or two-line dek under an article title: `type-body-ui` in `--primary12`.
+An optional one- or two-line dek under an article title: `type-body-ui`
+in `--primary12`. A paragraph, so it holds words and what sits among them
+(links, `bdi`, `time`). For anything that is a block of its own (a list, a
+`<details>`, a Collapsible, another paragraph) pass `render={<div />}`: a
+browser closes a paragraph at the first block inside it, and the page no
+longer matches what the server sent.
 
 ### IndexRowDisclosure
 
@@ -90,7 +95,9 @@ ranked lists.
 ### IndexRowTitleLink
 
 The row's one link, inside `IndexRowTitle`: a §9.3 title Link whose hit
-area stretches over the row. Pass `aria-current="page"` (or `"true"` for
+area stretches over the row, its key column included. Anything else to
+press in the row (a link in the meta, a Button, a Collapsible) sits above
+that area and stays a stop of its own (§12.1). Pass `aria-current="page"` (or `"true"` for
 the active filter row) to mark the current row. `index` adds the visited ✓
 for long indexes.
 

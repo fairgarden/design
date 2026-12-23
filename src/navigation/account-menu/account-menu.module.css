@@ -64,7 +64,6 @@
   .action {
     justify-content: flex-start;
     inline-size: 100%;
-    min-block-size: var(--fgd-size-hit);
     padding-inline: 0;
   }
 
@@ -108,6 +107,11 @@
 @layer compounds {
   .trigger {
     border: var(--border-size-1) solid var(--role-rule);
+  }
+
+  /* As tall as the links it sits among (§9.1): over the text Button's own height, which is set in `variants`. */
+  .action {
+    min-block-size: var(--fgd-size-hit);
   }
 
   .avatar {

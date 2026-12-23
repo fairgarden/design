@@ -340,6 +340,34 @@
   }
 }
 
+/*
+ * Without scripting nothing could ever change the tab, so every panel shows,
+ * in the order of the list above it, which stays as the names of what follows
+ * and takes no press. (In print each panel has its own label, §7.7; those are
+ * gathered by script, so there are none to show here.) The reset hides
+ * [hidden] with an `!important` in the first layer, which only a rule of that
+ * same layer outranks.
+ */
+@layer reset {
+  @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+}
+
+@layer states {
+  @media (scripting: none) {
+    .bar {
+      pointer-events: none;
+    }
+
+    .panel + .panel {
+      margin-block-start: var(--size-px-5);
+    }
+  }
+}
+
 @layer print {
   @media print {
     /* The list hides; every panel prints in order under its label over a --border-size-1 rule (§7.7). */

@@ -9,7 +9,8 @@
 One cell edited in place (§8.15), inside a TableCell: a button showing its
 value, and while editing an Input laid over the cell, the value held unseen
 under it so the column keeps its width. Enter or leaving saves, Escape cancels, a
-value it can't take stays open and invalid; focus returns to the button.
+value it can't take stays open and invalid; focus returns to the button, unless it has
+left for another field.
 In stacked records (below 768 px of the table) it shows the value as text.
 
 **EditableCell Props:**

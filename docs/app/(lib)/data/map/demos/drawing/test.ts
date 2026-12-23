@@ -245,6 +245,50 @@ test('drawing links markers and index entries both ways', async ({ page }) => {
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('drawing leaves the browser its own shortcuts', async ({ page }) => {
+  const demo = await openDemo(page)
+  const frame = demo.getByRole('region', { name: 'Parkside Community Garden', exact: true })
+  // Whether the map takes a key for itself: with a modifier, zooming the page and going back are the browser's.
+  const takes = (init: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }) =>
+    frame.evaluate(
+      (element, init) => !element.dispatchEvent(new KeyboardEvent('keydown', { ...init, bubbles: true, cancelable: true })),
+      init,
+    )
+  expect(await takes({ key: '+' })).toBe(true)
+  expect(await takes({ key: '+', ctrlKey: true })).toBe(false)
+  expect(await takes({ key: '-', metaKey: true })).toBe(false)
+  expect(await takes({ key: 'ArrowLeft', altKey: true })).toBe(false)
+})
+
+test('drawing patterns keep one pitch, from the server HTML on', async ({ page, browser }) => {
+  // How large each area pattern is drawn, against the drawing it fills. The pitch is a screen
+  // size (§8.10), so it depends on the frame's width: CSS measures that, not script, or the
+  // hatch would be redrawn at another density as the page hydrates.
+  const pitches = (scope: Page) =>
+    scope
+      .locator('.demo .demo pattern')
+      .evaluateAll((patterns) => patterns.map((pattern) => getComputedStyle(pattern).transform))
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const demo = await openDemo(page)
+  const frame = demo.getByRole('region', { name: 'Parkside Community Garden', exact: true })
+  const hydrated = await pitches(page)
+  expect(hydrated.length).toBeGreaterThan(0)
+
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+  const still = await context.newPage()
+  await still.goto(new URL(route, page.url()).href)
+  expect(await pitches(still)).toEqual(hydrated)
+  await context.close()
+
+  // The 800-unit drawing in a frame of its width: a 6-unit pitch lands on 6 px.
+  const width = await frame.evaluate((element) => element.clientWidth)
+  const scale = await demo
+    .locator('pattern[id$="-green"]')
+    .evaluate((pattern) => new DOMMatrix(getComputedStyle(pattern).transform).a)
+  expect(scale).toBeCloseTo(800 / width, 2)
+})
+
 test('drawing makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

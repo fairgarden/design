@@ -130,6 +130,8 @@ export function Tree(props: TreeProps) {
 
   // The keys walk the rows as rendered: a closed folder renders no children.
   const onKeyDown = (event: React.KeyboardEvent) => {
+    // With a modifier the keys are the browser's: Alt ← goes back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     const item = (event.target as Element).closest<HTMLElement>('[role="treeitem"]')
     if (!item || !root.current) return
     const rows = [...root.current.querySelectorAll<HTMLElement>('[role="treeitem"]')]

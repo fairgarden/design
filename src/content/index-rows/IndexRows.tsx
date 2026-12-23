@@ -26,7 +26,8 @@ import styles from './index-rows.module.css'
  * - Compound variants: none.
  * - Defaults: none (`kind` is required); color axes: none.
  * - Color fallback: inherits the scope.
- * - States: the title Link (§9.3) owns hover and press;
+ * - States: the title Link (§9.3) owns hover and press, over the whole row
+ *   but for the row's other controls, which sit above its hit area (§12.1);
  *   `row:has(titleLink:focus-visible)` → the ring inside the rules;
  *   `aria-current` on the row's link → `currentBar` (titles already sit at
  *   --font-weight-6 or heavier, so the bar carries the change); on
@@ -224,7 +225,9 @@ export type IndexRowTitleLinkProps = Omit<LinkProps, 'kind'>
 
 /**
  * The row's one link, inside `IndexRowTitle`: a §9.3 title Link whose hit
- * area stretches over the row. Pass `aria-current="page"` (or `"true"` for
+ * area stretches over the row, its key column included. Anything else to
+ * press in the row (a link in the meta, a Button, a Collapsible) sits above
+ * that area and stays a stop of its own (§12.1). Pass `aria-current="page"` (or `"true"` for
  * the active filter row) to mark the current row. `index` adds the visited ✓
  * for long indexes.
  */
@@ -272,7 +275,14 @@ export function IndexRowMeta(props: IndexRowMetaProps) {
 /** Props for IndexRowDek: paragraph props and `render`. */
 export type IndexRowDekProps = useRender.ComponentProps<'p'>
 
-/** An optional one- or two-line dek under an article title: `type-body-ui` in `--primary12`. */
+/**
+ * An optional one- or two-line dek under an article title: `type-body-ui`
+ * in `--primary12`. A paragraph, so it holds words and what sits among them
+ * (links, `bdi`, `time`). For anything that is a block of its own (a list, a
+ * `<details>`, a Collapsible, another paragraph) pass `render={<div />}`: a
+ * browser closes a paragraph at the first block inside it, and the page no
+ * longer matches what the server sent.
+ */
 export function IndexRowDek(props: IndexRowDekProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

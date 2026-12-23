@@ -18,6 +18,7 @@ import { holdsCurrent, isCurrentPath, listItems, type SitemapSection } from '../
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { isBandPreset, useScope, type BandPreset } from '../../utils/scope'
+import { followsLink } from './followsLink'
 import styles from './nav-drawer.module.css'
 
 /*
@@ -175,18 +176,6 @@ type NavDrawerOwnProps = {
   className?: string
   /** Class names for the menu Button, added after its own. */
   triggerClassName?: string
-}
-
-/**
- * Whether a click takes this tab to another page, or another part of it: on a
- * link, and not asking for a new tab, a new window or a download.
- */
-function followsLink(event: React.MouseEvent): boolean {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false
-  const link = event.target instanceof Element ? event.target.closest('a[href]') : null
-  if (link === null || link.hasAttribute('download')) return false
-  const target = link.getAttribute('target')
-  return target === null || target === '' || target === '_self'
 }
 
 /**

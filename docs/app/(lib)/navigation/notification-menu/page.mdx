@@ -19,7 +19,7 @@ import { DemoNotificationMenuInbox } from './demos/inbox'
 
 <DemoNotificationMenuInbox.Title />
 
-Each `NotificationItem` is a row its title links from. Unread is a heavier title, a solid dot and `unreadLabel`, read before the title; never a color alone. `footer` holds what acts on the whole list.
+Each `NotificationItem` is a row its title links from. Unread is a heavier title, a solid dot and `unreadLabel`, read before the title; never a color alone. `footer` holds what acts on the whole list. Following a notification closes the panel, so a client-side router never leaves it open over the next page. A Button or a link among a notification’s children is pressed by itself; the rest of the row leads where its title does.
 
 <DemoNotificationMenuInbox />
 
