@@ -122,7 +122,8 @@ test.describe('without JavaScript', () => {
   test('every answer shows, and no glyph promises a toggle', async ({ page }) => {
     await page.goto(route)
     const demo = page.locator('[class*="_preview"]').first()
-    const answers = demo.locator('[class*="faq"][class*="__panel"]')
+    // A build and a development server name a class differently: both end it in `_panel`.
+    const answers = demo.locator('[class$="_panel"], [class*="_panel "]')
     await expect(answers).toHaveCount(ruledQuestions.length + barredQuestions.length)
     for (const answer of await answers.all()) {
       await expect(answer).toBeVisible()

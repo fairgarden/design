@@ -103,11 +103,15 @@ test.describe('without JavaScript', () => {
     await swatches.locator('input').evaluateAll((inputs) => inputs.forEach((input) => input.setAttribute('name', 'color')))
     await swatches.nth(1).click()
     await expect(swatches.nth(1).locator('input')).toBeChecked()
+    // A build and a development server name a class differently: both end it in an underscore and its name.
+    const part = (name: string) => `:is([class$="_${name}"], [class*="_${name} "])`
     const rings = await swatches
-      .locator('[class*="__circle"] > [class*="__swatch"]')
+      .locator(`${part('circle')} > ${part('swatch')}`)
       .evaluateAll((discs) => discs.map((disc) => getComputedStyle(disc).outlineStyle !== 'none'))
     expect(rings).toEqual([false, true, false, false, false])
-    for (const dot of await swatches.locator('[class*="__indicator"]').all()) await expect(dot).toBeHidden()
+    const dots = swatches.locator(part('indicator'))
+    await expect(dots).not.toHaveCount(0)
+    for (const dot of await dots.all()) await expect(dot).toBeHidden()
   })
 })
 

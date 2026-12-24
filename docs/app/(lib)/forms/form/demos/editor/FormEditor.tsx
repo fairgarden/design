@@ -84,13 +84,14 @@ async function edit(was: Answer, answers: FormData): Promise<Answer> {
 export function FormEditor() {
   const [answer, send, busy] = React.useActionState(edit, { at: 0, plot: start, notes: '' })
   const [plot, setPlot] = React.useState(start)
-  const [open, setOpen] = React.useState<string[]>([])
+  // The rows opened since the last save: a save closes them all.
+  const [open, setOpen] = React.useState<{ at: number; rows: string[] }>({ at: 0, rows: [] })
+  const rows = open.at === answer.at ? open.rows : []
   const form = React.useRef<HTMLFormElement>(null)
 
   React.useEffect(() => {
     if (answer.at === 0 || answer.missing) return undefined
     form.current?.reset()
-    setOpen([])
     const later = setTimeout(() => setPlot(answer.plot))
     return () => clearTimeout(later)
   }, [answer])
@@ -157,7 +158,7 @@ export function FormEditor() {
       <Switch name="open" defaultChecked={plot.open} stateLabels={{ on: 'On', off: 'Off' }}>
         Open to visitors
       </Switch>
-      <Accordion value={open} onValueChange={(rows) => setOpen(rows as string[])}>
+      <Accordion value={rows} onValueChange={(next) => setOpen({ at: answer.at, rows: next as string[] })}>
         <AccordionItem value="notes" title="Notes" description={answer.notes || 'None yet'}>
           <Input aria-label="Notes" name="notes" />
         </AccordionItem>

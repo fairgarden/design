@@ -51,9 +51,11 @@ for (const slow of [false, true]) {
   test(`focus stays on a control the reset draws anew, save after save${slow ? ', on a slow page' : ''}`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
-    // Base UI says so in development when a default changes under a control.
+    // Base UI says so in development when a default changes under a control. The browser's
+    // own note about a stylesheet that was fetched early is not about the form.
     page.on('console', (message) => {
-      if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text())
+      if (message.type() !== 'error' && message.type() !== 'warning') return
+      if (!/was preloaded using link preload/.test(message.text())) errors.push(message.text())
     })
     if (slow) await slowDown(page)
     const demo = await openDemo(page)

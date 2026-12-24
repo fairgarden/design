@@ -101,7 +101,8 @@ test.describe('without JavaScript', () => {
   test('every panel shows, and no trigger promises to open it', async ({ page }) => {
     await page.goto(route)
     const demo = page.locator('[class*="_preview"]').first()
-    const panels = demo.locator('[class*="collapsible"][class*="__panel"]')
+    // A build and a development server name a class differently: both end it in `_panel`.
+    const panels = demo.locator('[class$="_panel"], [class*="_panel "]')
     await expect(panels).not.toHaveCount(0)
     for (const panel of await panels.all()) {
       await expect(panel).toBeVisible()
