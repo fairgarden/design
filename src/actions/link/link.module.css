@@ -202,9 +202,11 @@
    * Press keeps the [D84] line change: the underline thickens and turns
    * --primary12.
    */
-  .inline:hover {
-    color: var(--role-link-hover);
-    text-decoration-thickness: var(--border-size-2);
+  @media (--fgd-hover) {
+    .inline:hover {
+      color: var(--role-link-hover);
+      text-decoration-thickness: var(--border-size-2);
+    }
   }
 
   .inline:active {
@@ -212,8 +214,10 @@
     text-decoration-thickness: var(--border-size-2);
   }
 
-  .standalone:hover .text {
-    color: var(--role-link-hover);
+  @media (--fgd-hover) {
+    .standalone:hover .text {
+      color: var(--role-link-hover);
+    }
   }
 
   .standalone:active .text {
@@ -221,11 +225,13 @@
     text-decoration-thickness: var(--border-size-2);
   }
 
-  .nav:not([aria-current='page'], [data-active]):hover {
-    text-decoration-line: underline;
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-2);
-    text-underline-offset: var(--size-px-1);
+  @media (--fgd-hover) {
+    .nav:not([aria-current='page'], [data-active], :active):hover {
+      text-decoration-line: underline;
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-2);
+      text-underline-offset: var(--size-px-1);
+    }
   }
 
   .nav:active {
@@ -243,30 +249,40 @@
     font-weight: var(--font-weight-7);
   }
 
-  .title:hover {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
+  @media (--fgd-hover) {
+    .title:hover {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+      text-decoration-color: var(--role-accent);
+    }
+
+    /*
+     * List link (nav-panel, footer, drawer and breadcrumb lists) and the muted
+     * ancestor ink (breadcrumb ancestors): --role-link-hover only, plus a
+     * --border-size-1-5 --role-accent underline where that ink is --primary12
+     * (--fgd-link-hover-line). On `nav` it replaces the bar item's bare-text
+     * underline (§9.3, §9.8) [D181].
+     */
+    .list:hover,
+    .muted:hover {
+      color: var(--role-link-hover);
+    }
+
+    .nav.list:not([aria-current='page'], [data-active], :active):hover,
+    .nav.muted:not([aria-current='page'], [data-active], :active):hover {
+      text-decoration-line: var(--fgd-link-hover-line);
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-1-5);
+      text-underline-offset: 0.15em;
+    }
   }
 
-  /*
-   * List link (nav-panel, footer, drawer and breadcrumb lists) and the muted
-   * ancestor ink (breadcrumb ancestors): --role-link-hover only, plus a
-   * --border-size-1-5 --role-accent underline where that ink is --primary12
-   * (--fgd-link-hover-line). On `nav` it replaces the bar item's bare-text
-   * underline (§9.3, §9.8) [D181].
-   */
-  .list:hover,
-  .muted:hover {
-    color: var(--role-link-hover);
-  }
-
-  .nav.list:not([aria-current='page'], [data-active]):hover,
-  .nav.muted:not([aria-current='page'], [data-active]):hover {
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-1-5);
-    text-underline-offset: 0.15em;
+  /* Pressed: the line, as on every link, at the words' own offset. */
+  .list:active,
+  .muted:active {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
+    text-decoration-thickness: var(--border-size-2);
   }
 
   .title:focus-visible {
@@ -280,9 +296,14 @@
     text-decoration-thickness: var(--border-size-2);
   }
 
-  .noteref:hover,
+  @media (--fgd-hover) {
+    .noteref:hover,
+    .backref:hover {
+      font-weight: var(--font-weight-7);
+    }
+  }
+
   .noteref:active,
-  .backref:hover,
   .backref:active {
     font-weight: var(--font-weight-7);
   }
@@ -291,7 +312,7 @@
    * Forced colors flatten inks, so every color-only hover adds an underline
    * [D181]; the list selectors match the rule above, so they win it.
    */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .inline:hover,
     .standalone:hover .text,
     .title:hover,

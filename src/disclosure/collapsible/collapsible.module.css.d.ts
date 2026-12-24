@@ -1,12 +1,12 @@
 declare const styles: {
+  readonly "arrow": string;
+  readonly "arrowBelow": string;
   readonly "base": string;
   readonly "closedLabel": string;
   readonly "content": string;
   readonly "glyph": string;
   readonly "glyphChrome": string;
   readonly "glyphHost": string;
-  readonly "glyphIn": string;
-  readonly "glyphOut": string;
   readonly "glyphRow": string;
   readonly "label": string;
   readonly "openLabel": string;

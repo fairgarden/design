@@ -29,7 +29,8 @@ import styles from './menubar.module.css'
  * - States: data-orientation → the bar's direction and rule edge;
  *   trigger data-popup-open → the --border-size-2-25 bar in --primary12;
  *   trigger :hover (not disabled) → the §9.2 `text` Button hover: label
- *   --role-link-hover, underlined only where that is --primary12 [D181];
+ *   --role-link-hover, underlined only where that is --primary12 [D181]; :active → the
+ *   open bar already [D271];
  *   :focus-visible → the ring; data-disabled → --role-muted.
  * - Parts: base (the bar and its rule), trigger.
  * - Scope: none on the bar (it writes its host's scope attributes); the

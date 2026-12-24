@@ -37,6 +37,9 @@ Button classes (§9.2, §1.11.10). `primary` and `secondary` are never
 defaulted \[D133]: the `solid` class falls back to the scope's action scale
 for `secondary`, and an explicit `secondary` wins from the scales layer.
 `destructive` swaps in the danger roles per variant (compounds) \[D192].
+`:active` → the inverse pair (text: a heavier line) \[D84]; on a button that
+opens something (`aria-haspopup`) `:active` and `aria-expanded` are one
+look instead, the hover's fill or ink with the label underlined \[D271].
 
 ```typescript
 type button = button;

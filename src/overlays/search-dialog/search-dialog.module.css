@@ -447,12 +447,18 @@
     outline-style: none;
   }
 
-  .esc:hover:not(:focus-visible) {
+  @media (--fgd-hover) {
+    .esc:hover:not(:focus-visible) {
+      border-color: var(--primary12);
+    }
+  }
+
+  .esc:active {
     border-color: var(--primary12);
   }
 
   /* Forced colors flatten the edge's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .esc:hover:not(:focus-visible) {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: var(--border-size-2);

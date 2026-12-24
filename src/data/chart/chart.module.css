@@ -141,12 +141,6 @@
     aspect-ratio: var(--chart-print-ratio);
   }
 
-  /* Recharts' surface takes the ring when the accessibility layer focuses it. */
-  .plot svg:focus-visible {
-    outline: var(--border-size-2) solid var(--primary12);
-    outline-offset: var(--border-size-2);
-  }
-
   /* Legend: 16 px swatches edged in --border-size-1 --primary12, above the chart. */
   .legend {
     display: grid;
@@ -383,6 +377,14 @@
       flex-direction: column;
       flex-wrap: nowrap;
     }
+  }
+}
+
+@layer states {
+  /* Recharts' surface takes the ring when the accessibility layer focuses it. */
+  .plot svg:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: var(--border-size-2);
   }
 }
 

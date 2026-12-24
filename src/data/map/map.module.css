@@ -473,16 +473,40 @@
   }
 
   /* Marker hover: a fill and never the edge's weight [D181]: --primary3 under the number; the selected marker keeps its inverse pair. */
-  .marker:not([aria-pressed='true']):hover::before {
-    background-color: var(--primary3);
+  @media (--fgd-hover) {
+    .marker:not([aria-pressed='true']):hover::before {
+      background-color: var(--primary3);
+    }
   }
 
   /* Forced colors flatten the fill, so the hover adds a --border-size-2 outline round the marker's shape [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .marker:hover:not(:focus-visible)::before {
       outline: var(--border-size-2) solid CanvasText;
       outline-offset: var(--border-size-1);
     }
+  }
+
+  /*
+   * Pressed: the look the press brings [D271]: the inverse pair, which has no
+   * hover step to land on, and from selected the hover's fill. Over once it is
+   * marked `data-released` (useReleaseMark), since a touch browser holds
+   * `:active` on past the new state.
+   */
+  .marker:not([aria-pressed='true'], [data-released]):active {
+    color: var(--role-inverse);
+  }
+
+  .marker:not([aria-pressed='true'], [data-released]):active::before {
+    background-color: var(--primary12);
+  }
+
+  .marker[aria-pressed='true']:not([data-released]):active {
+    color: var(--primary12);
+  }
+
+  .marker[aria-pressed='true']:not([data-released]):active::before {
+    background-color: var(--primary3);
   }
 
   /* Selected: the inverse pair; its index entry is open, the second cue. */

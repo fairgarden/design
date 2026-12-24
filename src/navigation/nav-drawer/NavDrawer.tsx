@@ -41,7 +41,9 @@ import styles from './nav-drawer.module.css'
  *   else it opens and closes at once [D205, D206]; Collapsible Panel → the
  *   clip reveal from its top, instant under --motionNotOK; menu Button
  *   `data-popup-open` → × plus "Close"; Collapsible Trigger
- *   `data-panel-open` → the D109 glyph turns inward in --primary12;
+ *   `data-panel-open` → the D109 glyph turns inward in --primary12, with the
+ *   press already [D271]; menu Button `:active` → its open look, the
+ *   hover's ink with a line in it; close `:active` → the inverse pair;
  *   `aria-current` → the --border-size-2-25 start-edge bar (weight 700 on
  *   links); `:hover` [D181] → group rows and direct links take the
  *   bare-text underline; child (panel) and footer links are §9.3 list
@@ -423,7 +425,7 @@ export type NavDrawerGroupProps = Omit<BaseCollapsible.Root.Props, 'children'> &
 /**
  * One top-level group: an independent Collapsible whose trigger row shows
  * the expand/collapse glyph [D109] (outward in --role-muted, inward in
- * --primary12 when open; it swaps, never rotates), over its child links on
+ * --primary12 when open; its arrows turn on the spot), over its child links on
  * an indent guide. A group holding the current page opens by default and
  * its row takes the start-edge bar (`aria-current="true"`).
  */

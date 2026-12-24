@@ -75,6 +75,15 @@ export type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Pr
    * Select). `chip`: filter chips that wrap and never scroll.
    */
   variant?: ToggleGroupVariants['variant']
+  /**
+   * Whether a press on the selected item of a single group clears it, leaving
+   * none. It is only how that press looks: by default the selected item stays
+   * as it is while it's pressed, as in a group where one is always on; with
+   * `clearable` it shows itself turning off. What the press does is yours, in
+   * `onValueChange`, or Base UI's, which clears it. With `multiple` every item
+   * turns off by itself. Default `false`.
+   */
+  clearable?: boolean
   /** Primary Radix scale for the group and its toggles. Never defaulted [D133]. */
   primary?: ToggleGroupVariants['primary']
   /** Secondary Radix scale: the selected chips' --role-select. Never defaulted. */
@@ -105,6 +114,7 @@ export function ToggleGroup<Value extends string>(props: ToggleGroupProps<Value>
     className,
     children,
     multiple = false,
+    clearable = false,
     ...rest
   } = props
 
@@ -113,8 +123,8 @@ export function ToggleGroup<Value extends string>(props: ToggleGroupProps<Value>
 
   const resolvedVariant = variant ?? 'outline'
   const item = React.useMemo(
-    () => ({ variant: itemVariants[resolvedVariant], multiple }),
-    [resolvedVariant, multiple]
+    () => ({ variant: itemVariants[resolvedVariant], multiple, clearable }),
+    [resolvedVariant, multiple, clearable]
   )
 
   const variants = { variant: resolvedVariant, primary, secondary }

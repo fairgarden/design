@@ -334,10 +334,20 @@
   }
 
   /* Hover: the field edge step at the same weight [D140]; the ring suppresses it. */
-  .host:hover:not(:focus-visible) > .collapsed > .corner,
-  .host:hover:not(:focus-visible) > .collapsed > .edge,
-  .host:hover:not(:focus-visible) > .collapsed > .left,
-  .host:hover:not(:focus-visible) > .collapsed > .right {
+  @media (--fgd-hover) {
+    .host:hover:not(:focus-visible) > .collapsed > .corner,
+    .host:hover:not(:focus-visible) > .collapsed > .edge,
+    .host:hover:not(:focus-visible) > .collapsed > .left,
+    .host:hover:not(:focus-visible) > .collapsed > .right {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed: the hover's edge at once, on touch too, which is the edge the box then expands with [D271]. */
+  .host:active:not(:focus-visible) > .collapsed > .corner,
+  .host:active:not(:focus-visible) > .collapsed > .edge,
+  .host:active:not(:focus-visible) > .collapsed > .left,
+  .host:active:not(:focus-visible) > .collapsed > .right {
     border-color: var(--primary12);
   }
 

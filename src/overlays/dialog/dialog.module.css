@@ -47,7 +47,9 @@
     inline-size: 100%;
     block-size: 100%;
     margin: 0;
-    padding: 0;
+    /* The sheet reaches every edge of the screen, so its bars keep their own padding inside the safe areas [D272]; the bottom one as it is, since the page can't scroll under a modal. */
+    padding-block: var(--fgd-safe-block-start) env(safe-area-inset-bottom, 0px);
+    padding-inline: var(--fgd-safe-inline-start) var(--fgd-safe-inline-end);
     border: 0 solid var(--primary12);
     border-radius: var(--radius-0);
     background-color: var(--primary1);
@@ -61,6 +63,7 @@
       block-size: fit-content;
       max-block-size: calc(100% - 2 * var(--size-px-7-5));
       margin: auto;
+      padding: 0;
       border-width: var(--border-size-2-25);
       border-radius: var(--radius-2-25);
     }

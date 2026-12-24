@@ -481,7 +481,7 @@
     color: var(--role-glyph);
   }
 
-  /* Hover transitions [D181]: color only, --fgd-duration-quick; nothing moves. */
+  /* Hover transitions [D181]: color only, --fgd-duration-quick; nothing moves on hover. */
   @media (--motionOK) {
     .label,
     .featured,
@@ -491,6 +491,11 @@
       transition-property: color, text-decoration-color;
       transition-duration: var(--fgd-duration-quick);
       transition-timing-function: var(--ease-out-3);
+    }
+
+    /* The chevron turns as the panel opens, as a Select's [D205]. */
+    .chevron {
+      transition: rotate var(--fgd-duration-quick) var(--ease-out-3);
     }
   }
 }
@@ -522,17 +527,11 @@
   /* ── Bar items ─────────────────────────────────────────────────────── */
 
   /* Hover (not disabled) [D181]: the bare-text underline, --role-accent at --border-size-2, offset --size-px-1. */
-  .trigger:not([data-disabled]):hover .label,
-  .barLink:hover .label {
-    text-decoration-line: underline;
-  }
-
-  /* Pressed: a --border-size-2-25 underline in --primary12 under the label (derived; flagged). */
-  .trigger:not([data-disabled]):active .label,
-  .barLink:active .label {
-    text-decoration-line: underline;
-    text-decoration-color: var(--primary12);
-    text-decoration-thickness: var(--border-size-2-25);
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover .label,
+    .barLink:hover .label {
+      text-decoration-line: underline;
+    }
   }
 
   /* Parent of current (aria-current="true", path prefix): the bar at --border-size-2. */
@@ -550,7 +549,13 @@
     font-weight: var(--font-weight-7);
   }
 
-  /* Open (data-popup-open): the --border-size-2-25 bar flush with the bar's rule; the chevron flips. */
+  /*
+   * Open (data-popup-open): the --border-size-2-25 bar flush with the bar's
+   * rule; the chevron flips. Pressed is the same bar already: the open one of
+   * a trigger, the current one of a link [D271].
+   */
+  .trigger:not([data-disabled]):active::after,
+  .barLink:active::after,
   .trigger[data-popup-open]::after {
     border-block-end-width: var(--border-size-2-25);
   }
@@ -586,13 +591,15 @@
   /* ── Chevron links: overview link, group headings, featured bar ────── */
 
   /* Hover: label --role-link-hover, › the next tier's weight (Icon weight="interactive"). */
-  .featured:hover .featuredLabel,
-  .heading:hover .headingLabel,
-  .featuredBar:hover .featuredLabel {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-1-5);
+  @media (--fgd-hover) {
+    .featured:hover .featuredLabel,
+    .heading:hover .headingLabel,
+    .featuredBar:hover .featuredLabel {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-1-5);
+    }
   }
 
   /* Press: the underline thickens and turns --primary12 [D84]. */
@@ -623,24 +630,21 @@
 
   /* ── Index categories ──────────────────────────────────────────────── */
 
-  .categoryTrigger:hover .categoryLabel {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-1-5);
+  @media (--fgd-hover) {
+    .categoryTrigger:hover .categoryLabel {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-1-5);
+    }
   }
 
-  .categoryTrigger:active .categoryLabel {
-    text-decoration-line: underline;
-    text-decoration-color: var(--primary12);
-    text-decoration-thickness: var(--border-size-2);
-  }
-
-  /* Selected (data-popup-open): the --border-size-2-25 start-edge bar plus --font-weight-7. */
+  /* Selected (data-popup-open): the --border-size-2-25 start-edge bar plus --font-weight-7. Pressed, the bar already [D271]. */
   .categoryTrigger[data-popup-open] {
     font-weight: var(--font-weight-7);
   }
 
+  .categoryTrigger:active::before,
   .categoryTrigger[data-popup-open]::before {
     border-inline-start-width: var(--border-size-2-25);
   }
@@ -652,7 +656,7 @@
 
   /* ── Forced colors: a color-only hover also underlines [D181] ──────── */
 
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .featured:hover .featuredLabel,
     .heading:hover .headingLabel,
     .featuredBar:hover .featuredLabel,

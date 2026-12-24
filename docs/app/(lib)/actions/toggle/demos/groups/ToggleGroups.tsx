@@ -33,6 +33,7 @@ export function ToggleGroups() {
       <ToggleGroup
         variant="chip"
         label={`Size: ${size[0] ?? 'None'}`}
+        clearable
         value={size}
         onValueChange={setSize}
       >

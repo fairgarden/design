@@ -44,8 +44,8 @@ import styles from './file-tabs.module.css'
  *   the state, not color alone), its neighbours tucked under it; `:active`
  *   on it → the radii grow (motion OK only); `:hover` on the others → the
  *   bare-text underline (--role-accent at --border-size-2, offset
- *   --size-px-1) [D181]; `:active` on the others → a --border-size-2
- *   --primary12 line under the label; `:focus-visible` → the ring inside
+ *   --size-px-1) [D181]; `:active` on the others → already the
+ *   selected tab's face, ink and weight, its shape following [D271]; `:focus-visible` → the ring inside
  *   the hit area; `data-disabled` → --role-muted label and a
  *   `line-dotted-fine` underline, the selected tab keeping its face and
  *   shape [D16, D85]. The header: one fixed 56 px row that never wraps (a

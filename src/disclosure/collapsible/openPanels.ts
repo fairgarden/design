@@ -1,14 +1,34 @@
 import type * as React from 'react'
 import { flushSync } from 'react-dom'
 
+import { focusable } from '../../forms/form/focusable'
+
 /** A control that Form's own check has failed: marked by Base UI, in a field it has marked too. */
 export const FAILED = '[data-invalid] [aria-invalid="true"]:not([aria-hidden="true"])'
 
 /** The `detail` of an `invalid` event that stands for someone asking to see this very control. */
 const ASKED = 'asked'
 
-/** How long a refusal may take to show: Base UI decides in a task, and hides the panel in the frame after it. */
-const REFUSING = 200
+/**
+ * What is closed, or closing: Base UI sets `hidden` on a panel only when its
+ * reveal has ended, and until then `data-closed` alone tells it from an open
+ * one. A Collapsible's root and an Accordion's item have that one too: a field
+ * in them but beside the panel is asked for as well, which opens nothing.
+ */
+const SHUT = '[hidden], [data-closed]'
+
+/** Whether a control is in a panel that is closed, or closing. */
+export const isShutIn = (control: Element) => control.closest(SHUT) != null
+
+/**
+ * How long a refusal may take to show: Base UI decides in a task, and hides
+ * the panel in the frame after it, or as its closing reveal ends. Well past
+ * that reveal, for a page that is busy.
+ */
+const REFUSING = 1000
+
+/** The panels asked to open that have not answered yet: two fields that fail in one of them ask once. */
+const opening = new WeakSet<HTMLElement>()
 
 /*
  * Opens a closed panel the way find-in-page does: Base UI listens for
@@ -22,16 +42,19 @@ const REFUSING = 200
  * one go would each start from the same open rows.
  *
  * Where the app refuses, or takes its time, Base UI hides the panel again, and
- * with it what was focused meanwhile: focus goes back to where it was.
+ * with it what was focused meanwhile: focus goes back to where it was, or, from
+ * a field in a panel that was still closing, to the trigger before it.
  */
 function open(panel: HTMLElement) {
   const { activeElement, body } = panel.ownerDocument
+  const from = panel.contains(activeElement) ? triggerOf(panel) : activeElement
+  opening.add(panel)
   panel.removeAttribute('hidden')
   const refused = new MutationObserver(() => {
     if (!panel.hidden) return
     refused.disconnect()
     if (!panel.contains(panel.ownerDocument.activeElement)) return
-    if (activeElement instanceof HTMLElement && activeElement !== body) activeElement.focus({ preventScroll: true })
+    if (from instanceof HTMLElement && from !== body) from.focus({ preventScroll: true })
   })
   refused.observe(panel, { attributeFilter: ['hidden'] })
   setTimeout(() => refused.disconnect(), REFUSING)
@@ -39,12 +62,22 @@ function open(panel: HTMLElement) {
     flushSync(() => {
       panel.dispatchEvent(new Event('beforematch'))
     })
+    // Still closed where the app refuses, or takes its time: the rest of this check doesn't ask again.
+    if (panel.matches(SHUT)) setTimeout(() => opening.delete(panel))
+    else opening.delete(panel)
   })
+}
+
+/** What can take focus right before a panel, beside it: its trigger. */
+function triggerOf(panel: HTMLElement) {
+  return focusable(panel.parentElement ?? panel)
+    .filter((control) => control.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING)
+    .at(-1)
 }
 
 /** Opens every closed panel around a control that someone has asked for, even where only one may be open. */
 export function openPanelsAround(control: Element) {
-  if (control.closest('[hidden]')) control.dispatchEvent(new CustomEvent('invalid', { detail: ASKED }))
+  if (isShutIn(control)) control.dispatchEvent(new CustomEvent('invalid', { detail: ASKED }))
 }
 
 /*
@@ -63,7 +96,7 @@ export function openPanelsAround(control: Element) {
  */
 export function openOnInvalid(event: React.SyntheticEvent<HTMLElement>, single?: Element | null) {
   const panel = event.currentTarget
-  if (!panel.hidden) return
+  if (!panel.matches(SHUT) || opening.has(panel)) return
   if (single && (event.nativeEvent as CustomEvent).detail !== ASKED) {
     const failing = event.nativeEvent.isTrusted ? ':invalid:not(fieldset)' : FAILED
     const first = single.querySelector(failing)

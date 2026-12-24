@@ -293,8 +293,6 @@
     text-underline-offset: var(--size-px-1);
   }
 
-  /* No transition on the sort button: its press is the inverse pair from none, which steps at once [D205]. */
-
   .sortGlyph {
     flex: none;
     inline-size: var(--size-px-2);
@@ -747,14 +745,20 @@
    * text, so its label takes the bare-text underline, --role-accent at
    * --border-size-2, offset --size-px-1; no fill (§8.2, §10.1) [D181].
    */
-  .sortButton:not([data-disabled]):hover .sortLabel {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .sortButton:not([data-disabled]):hover .sortLabel {
+      text-decoration-line: underline;
+    }
   }
 
-  /* Pressed: the inverse pair [D96]. */
-  .sortButton:not([data-disabled]):active {
-    background-color: var(--primary12);
-    color: var(--role-inverse);
+  /*
+   * Pressed: the hover's line in --primary12 [D271], on the way to the sort
+   * glyph the press brings. Which one that is, is the app's order to say, so
+   * it can't show before the state does; and an inverse pair would only flash.
+   */
+  .sortButton:not([data-disabled]):active .sortLabel {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
   }
 
   /* Focus: the 2 px --primary12 ring at a 2 px offset, keyboard only [D45]. */

@@ -94,27 +94,32 @@ test('a float inside a panel stays inside it once it is open', async ({ page }) 
   expect(next!.y).toBeGreaterThanOrEqual(content!.y + content!.height - 1)
 })
 
-test('focus goes back when a row is refused', async ({ page }) => {
-  const demo = await openDemo(page)
-  // What Base UI does where the app does not take up the opening: it hides the panel again a frame later.
-  await page.evaluate(() => {
-    document.addEventListener(
-      'beforematch',
-      (event) => {
-        event.stopImmediatePropagation()
-        const panel = event.target as HTMLElement
-        // Base UI looks for this to put it back.
-        panel.dataset.asked = String(panel.hasAttribute('data-starting-style'))
-        requestAnimationFrame(() => panel.setAttribute('hidden', 'until-found'))
-      },
-      true,
-    )
+for (const { when, wait } of [
+  { when: 'a frame later', wait: 0 },
+  { when: 'late, on a busy page', wait: 400 },
+]) {
+  test(`focus goes back when a row is refused ${when}`, async ({ page }) => {
+    const demo = await openDemo(page)
+    // What Base UI does where the app does not take up the opening: it hides the panel again a frame later.
+    await page.evaluate((wait) => {
+      document.addEventListener(
+        'beforematch',
+        (event) => {
+          event.stopImmediatePropagation()
+          const panel = event.target as HTMLElement
+          // Base UI looks for this to put it back.
+          panel.dataset.asked = String(panel.hasAttribute('data-starting-style'))
+          setTimeout(() => requestAnimationFrame(() => panel.setAttribute('hidden', 'until-found')), wait)
+        },
+        true,
+      )
+    }, wait)
+    await demo.getByRole('button', { name: 'Save Garden' }).click()
+    await expect(demo.getByRole('region', { name: 'Contact', exact: true, includeHidden: true })).toHaveAttribute('data-asked', 'true')
+    await expect(row(demo, 'Contact')).toHaveAttribute('aria-expanded', 'false')
+    await expect(demo.getByRole('button', { name: 'Save Garden' })).toBeFocused()
   })
-  await demo.getByRole('button', { name: 'Save Garden' }).click()
-  await expect(demo.getByRole('region', { name: 'Contact', exact: true, includeHidden: true })).toHaveAttribute('data-asked', 'true')
-  await expect(row(demo, 'Contact')).toHaveAttribute('aria-expanded', 'false')
-  await expect(demo.getByRole('button', { name: 'Save Garden' })).toBeFocused()
-})
+}
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })

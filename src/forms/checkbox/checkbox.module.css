@@ -316,20 +316,61 @@
    * --role-select-hover, mark and edge unchanged. The label takes the
    * bare-text underline.
    */
-  .base:not(:has([data-disabled], [data-readonly])):hover .box[data-unchecked] {
-    background-color: var(--role-soft-hover);
+  @media (--fgd-hover) {
+    .base:not(:has([data-disabled], [data-readonly])):hover .box[data-unchecked] {
+      background-color: var(--role-soft-hover);
+    }
+
+    .base:not(:has([data-disabled], [data-readonly])):hover .box:is([data-checked], [data-indeterminate]) {
+      background-color: var(--role-select-hover);
+    }
+
+    .base:not(:has([data-disabled], [data-readonly])):hover .label {
+      text-decoration-line: underline;
+    }
+
+    /* The unchecked card edge steps --role-rule → --primary12 at the same weight [D140]. */
+    .card:not(:has([data-disabled], [data-readonly], [data-checked], [data-indeterminate])):hover {
+      border-color: var(--primary12);
+    }
   }
 
-  .base:not(:has([data-disabled], [data-readonly])):hover .box:is([data-checked], [data-indeterminate]) {
+  /*
+   * Pressed: the look it will have under the pointer the moment it is let go
+   * [D271], over once the row is marked `data-released` (useReleaseMark). An
+   * unchecked box takes the checked fill's hover step and edge, its card the
+   * checked edge; the mark comes with the state. A checked one goes back to
+   * the soft fill and the rest edge, its mark gone: --role-select-mark is
+   * made for the select fill, and can't be read off it in dark mode. An
+   * indeterminate box is pressed toward checked, whose fill it has.
+   */
+  .base:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active), [data-released]):active .box:is([data-unchecked], [data-indeterminate]) {
+    --checkbox-edge: var(--border-size-2-25);
+
+    border-color: var(--role-select-edge);
     background-color: var(--role-select-hover);
   }
 
-  .base:not(:has([data-disabled], [data-readonly])):hover .label {
-    text-decoration-line: underline;
+  .base:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active), [data-released]):active .box[data-checked] {
+    --checkbox-edge: var(--border-size-2);
+
+    border-color: var(--primary12);
+    background-color: var(--role-soft-hover);
   }
 
-  /* The unchecked card edge steps --role-rule → --primary12 at the same weight [D140]. */
-  .card:not(:has([data-disabled], [data-readonly], [data-checked], [data-indeterminate])):hover {
+  .base:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active), [data-released]):active .indicator:not([data-indeterminate]) {
+    visibility: hidden;
+  }
+
+  .card:not(:has([data-disabled], [data-readonly], [data-checked], [data-indeterminate], :is(a, button:not([role])):active), [data-released]):active {
+    --checkbox-card-edge: var(--border-size-2);
+
+    border-color: var(--role-select-edge);
+  }
+
+  .card:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active), [data-released]):has(.box[data-checked]):active {
+    --checkbox-card-edge: var(--border-size-1);
+
     border-color: var(--primary12);
   }
 

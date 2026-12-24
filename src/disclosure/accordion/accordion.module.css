@@ -180,7 +180,7 @@
 }
 
 @layer states {
-  /* Expanded: + becomes −; the disclosure glyph's own module flips its arrows. */
+  /* Expanded: + becomes −; the disclosure glyph's own module turns its arrows. */
   .trigger[data-panel-open] .plus {
     display: none;
   }
@@ -189,13 +189,26 @@
     display: inline-block;
   }
 
+  /* Pressed: the sign the press brings [D271], as the disclosure glyph's own module turns its arrows. */
+  .trigger:not([data-panel-open], [data-disabled], [data-released]):active .plus,
+  .trigger[data-panel-open]:not([data-disabled], [data-released]):active .minus {
+    display: none;
+  }
+
+  .trigger:not([data-panel-open], [data-disabled], [data-released]):active .minus,
+  .trigger[data-panel-open]:not([data-disabled], [data-released]):active .plus {
+    display: inline-block;
+  }
+
   /*
    * Hover (not disabled): the title takes the bare-text underline,
    * --role-accent at --border-size-2, offset --size-px-1; the disclosure
    * glyph does not change [D109, D181].
    */
-  .trigger:not([data-disabled]):hover .title {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover .title {
+      text-decoration-line: underline;
+    }
   }
 
   /*
@@ -204,8 +217,14 @@
    * (Icon weight="interactive", hosted by the trigger); the circle, drawn
    * at the sign's tier, steps with it to the next tier's stroke.
    */
-  .trigger:not([data-disabled]):is(:hover, :active) .circle {
+  .trigger:not([data-disabled]):active .circle {
     --accordion-circle-edge: var(--border-size-2);
+  }
+
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover .circle {
+      --accordion-circle-edge: var(--border-size-2);
+    }
   }
 
   /* Focus: the ring surrounds the row, drawn inside the column so it never clips. */
@@ -267,6 +286,13 @@
  */
 @layer reset {
   @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* On paper every panel shows (§7.7), also one the server or Base UI sent as plain `hidden`. */
+  @media print {
     .panel[hidden] {
       display: block !important;
     }

@@ -163,8 +163,15 @@
 }
 
 @layer states {
-  .anchor:hover {
+  @media (--fgd-hover) {
+    .anchor:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .anchor:active {
     text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
   }
 
   .anchor:focus-visible {

@@ -64,7 +64,9 @@
     translate: -50% -50%;
   }
 
+  /* The underline's color is set at rest, so a hover's line arrives in it, never in the ink first. */
   .label {
+    text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-1-5);
     text-underline-offset: 0.15em;
   }
@@ -121,12 +123,14 @@
      * A `solid` press swaps fill and ink as the inverse pair, so the press
      * and its release (marked `data-released` for two frames, since both a
      * release and a hover-in end on :hover) step both at once: no frame shows
-     * the ink over a fill of its own tone. Hover in and out still fade.
+     * the ink over a fill of its own tone. Hover in and out still fade. An
+     * opener (`aria-haspopup`) presses into its open look, a fill alone,
+     * which fades like any other.
      */
-    .solid:active,
-    .solid:active .label,
-    .solid[data-released],
-    .solid[data-released] .label {
+    .solid:not([aria-haspopup]):active,
+    .solid:not([aria-haspopup]):active .label,
+    .solid:not([aria-haspopup])[data-released],
+    .solid:not([aria-haspopup])[data-released] .label {
       transition-property: border-color, text-decoration-color;
     }
 
@@ -347,43 +351,43 @@
    *   --primary12 (--fgd-link-hover-line); the glyph swaps to the next tier's
    *   weight through Icon weight="interactive" (as on icon-only buttons).
    */
-  .solid:not([data-disabled], [aria-busy='true']):hover {
-    background-color: var(--role-action-hover);
+  @media (--fgd-hover) {
+    .solid:not([data-disabled], [aria-busy='true']):hover {
+      background-color: var(--role-action-hover);
+    }
+
+    .outline:not([data-disabled], [aria-busy='true']):hover {
+      background-color: var(--role-soft-hover);
+    }
+
+    .outline:not([data-disabled], [aria-busy='true']):hover .label {
+      text-decoration-line: var(--fgd-soft-hover-line);
+      text-decoration-thickness: var(--border-size-2);
+      text-underline-offset: var(--size-px-1);
+    }
+
+    .text:not([data-disabled], [aria-busy='true']):hover .label {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
+
+    /*
+     * Destructive hover [D192]: the solid fill moves to --role-danger-hover
+     * (light --danger12: the lighter 10 would drop the label to 4.28:1;
+     * dark --danger10); the text label keeps the danger ink and takes the
+     * underline; every destructive underline is drawn in the label's ink.
+     */
+    .solidDestructive:not([data-disabled], [aria-busy='true']):hover {
+      background-color: var(--role-danger-hover);
+    }
+
+    .textDestructive:not([data-disabled], [aria-busy='true']):hover .label {
+      color: var(--role-danger-text);
+      text-decoration-line: underline;
+    }
   }
 
-  .outline:not([data-disabled], [aria-busy='true']):hover {
-    background-color: var(--role-soft-hover);
-  }
-
-  .outline:not([data-disabled], [aria-busy='true']):hover .label {
-    text-decoration-line: var(--fgd-soft-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-2);
-    text-underline-offset: var(--size-px-1);
-  }
-
-  .text:not([data-disabled], [aria-busy='true']):hover .label {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
-  }
-
-  /*
-   * Destructive hover [D192]: the solid fill moves to --role-danger-hover
-   * (light --danger12: the lighter 10 would drop the label to 4.28:1;
-   * dark --danger10); the text label keeps the danger ink and takes the
-   * underline; every destructive underline is drawn in the label's ink.
-   */
-  .solidDestructive:not([data-disabled], [aria-busy='true']):hover {
-    background-color: var(--role-danger-hover);
-  }
-
-  .textDestructive:not([data-disabled], [aria-busy='true']):hover .label {
-    color: var(--role-danger-text);
-    text-decoration-line: underline;
-  }
-
-  .destructive:not([data-disabled], [aria-busy='true']):hover .label {
+  .destructive .label {
     text-decoration-color: currentColor;
   }
 
@@ -392,7 +396,7 @@
    * --border-size-2 outline on a contained or outline button and an
    * underline on a text button, in the system colors [D181].
    */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .solid:not([data-disabled], [aria-busy='true']):hover,
     .outline:not([data-disabled], [aria-busy='true']):hover {
       outline: var(--border-size-2) solid currentColor;
@@ -404,9 +408,13 @@
     }
   }
 
-  /* Pressed: the inverse pair; the edge is unchanged [D84, D96]. */
-  .outline:not([data-disabled], [aria-busy='true']):active,
-  .onMedia:not([data-disabled], [aria-busy='true']):active {
+  /*
+   * Pressed: the inverse pair; the edge is unchanged [D84, D96]. A press that
+   * opens something (`aria-haspopup`) leaves a state on the button, so it
+   * takes that state's look instead, below.
+   */
+  .outline:not([data-disabled], [aria-busy='true'], [aria-haspopup]):active,
+  .onMedia:not([data-disabled], [aria-busy='true'], [aria-haspopup]):active {
     background-color: var(--primary12);
     color: var(--role-inverse);
   }
@@ -416,14 +424,46 @@
    * face with a --primary12 label [D144]. roles.css has no alias for that
    * swap yet; without one this falls back to the inverse pair.
    */
-  .solid:not([data-disabled], [aria-busy='true']):active {
+  .solid:not([data-disabled], [aria-busy='true'], [aria-haspopup]):active {
     background-color: var(--role-action-pressed);
     color: var(--role-action-pressed-label);
   }
 
   .text:not([data-disabled], [aria-busy='true']):active .label {
     text-decoration-line: underline;
+    text-decoration-color: currentColor;
     text-decoration-thickness: var(--border-size-2);
+  }
+
+  /*
+   * An opener, pressed and while what it opened is open [D271]: one look, so
+   * the press, the outline morph and the open state are one change. The
+   * hover's fill or ink, and the line that keeps it from being a fill alone:
+   * the label underlined at --border-size-2 in its own ink (an icon-only one
+   * keeps its glyph's heavier weight, Icon's `iconHost`). A tooltip marks its
+   * trigger `data-popup-open` too, so the state is read from `aria-expanded`.
+   */
+  .solid[aria-haspopup]:not([data-disabled], [aria-busy='true']):is(:active, [aria-expanded='true']) {
+    background-color: var(--role-action-hover);
+  }
+
+  .solidDestructive[aria-haspopup]:not([data-disabled], [aria-busy='true']):is(:active, [aria-expanded='true']) {
+    background-color: var(--role-danger-hover);
+  }
+
+  .outline[aria-haspopup]:not([data-disabled], [aria-busy='true']):is(:active, [aria-expanded='true']) {
+    background-color: var(--role-soft-hover);
+  }
+
+  .base[aria-haspopup]:not([data-disabled], [aria-busy='true']):is(:active, [aria-expanded='true']) .label {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
+  }
+
+  .text[aria-haspopup]:not([data-disabled], [aria-busy='true'], .destructive):is(:active, [aria-expanded='true']) .label {
+    color: var(--role-link-hover);
   }
 
   /*

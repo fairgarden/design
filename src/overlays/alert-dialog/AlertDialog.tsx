@@ -17,7 +17,7 @@ import {
   type DialogPopupProps,
   type DialogTitleProps,
 } from '../dialog'
-import { DialogMorphContext } from '../dialog/morph'
+import { DialogMorphContext, DialogSourceContext, useDialogSource } from '../dialog/morph'
 import { useOutlineMorphRoot } from '../../foundations/outline-morph/useOutlineMorphRoot'
 import { cx, resolveClassName } from '../../utils/className'
 import { overlayAttributes } from '../../utils/overlay'
@@ -60,9 +60,19 @@ export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Pay
   /**
    * The outline morph (§9.17) from the trigger to the panel and back, as
    * Dialog's [D206]. Default `true`; `false` opens and closes at once, as
-   * does an alert opened with no rendered trigger (from a Menu item).
+   * does an alert opened with no rendered trigger and no `source`.
    */
   morph?: boolean
+  /**
+   * The control that opens the alert, where that is not an `AlertDialogTrigger` of its own: a
+   * submit button that asks first, or the button of the Menu whose item asked.
+   * The panel grows out of it and shrinks back onto it, and focus returns to
+   * it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger
+   * sets itself. If it is hidden, disabled or gone by then, the nearest control
+   * to it takes the focus. A press on the alert's own trigger goes before it.
+   * Without it, such an alert opens and closes at once [D274].
+   */
+  source?: React.RefObject<HTMLElement | null>
 }
 
 /**
@@ -71,16 +81,19 @@ export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Pay
  * Dialog, never deeper; the Dialog stays visible, framed and inert.
  */
 export function AlertDialog<Payload = unknown>(props: AlertDialogProps<Payload>) {
-  const { morph = true, open, defaultOpen, onOpenChange, ...rest } = props
-  const root = useOutlineMorphRoot({ open, defaultOpen, onOpenChange, morph, surface: true })
+  const { morph = true, source, open, defaultOpen, onOpenChange, ...rest } = props
+  const from = useDialogSource({ open, onOpenChange, source })
+  const root = useOutlineMorphRoot({ open, defaultOpen, onOpenChange: from.onOpenChange, morph, surface: true, opener: from.opener })
   return (
     <DialogMorphContext.Provider value={root.refs}>
-      <BaseAlertDialog.Root<Payload>
-        {...rest}
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={root.onOpenChange}
-      />
+      <DialogSourceContext.Provider value={from.finalFocus}>
+        <BaseAlertDialog.Root<Payload>
+          {...rest}
+          open={open}
+          defaultOpen={defaultOpen}
+          onOpenChange={root.onOpenChange}
+        />
+      </DialogSourceContext.Provider>
     </DialogMorphContext.Provider>
   )
 }

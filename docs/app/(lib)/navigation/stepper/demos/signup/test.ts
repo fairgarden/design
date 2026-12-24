@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -86,6 +86,61 @@ test.describe('on a phone', () => {
     const demo = await openOnPage(page)
     await expect(demo.getByRole('button', { name: 'Phone Width' })).toBeHidden()
   })
+})
+
+/** The solid way out of each step, by the step: how long it is, of how long it can be, and where it starts and the marker ends. */
+function ways(steps: Locator) {
+  return steps.getByRole('listitem').evaluateAll((items) =>
+    items.slice(0, -1).map((item) => {
+      const way = getComputedStyle(item, '::before')
+      const rtl = getComputedStyle(item).direction === 'rtl'
+      const box = item.getBoundingClientRect()
+      const marker = item.querySelector('[class*="_marker"]')!.getBoundingClientRect()
+      return {
+        length: parseFloat(way.width),
+        room: Math.round(box.width - marker.width - 8),
+        start: Math.round(parseFloat(rtl ? way.right : way.left)),
+        marker: Math.round(rtl ? box.right - marker.left : marker.right - box.left),
+      }
+    })
+  )
+}
+
+for (const direction of ['ltr', 'rtl'] as const) {
+  test(`the way is drawn to the next step and in again, ${direction}`, async ({ page }) => {
+    const preview = await openPreview(page)
+    await page.evaluate((dir) => document.documentElement.setAttribute('dir', dir), direction)
+    await page.addStyleTag({ content: ':root { --fgd-duration-disclosure: 1200ms !important }' })
+    const steps = preview.getByRole('navigation', { name: 'Application steps' })
+    const second = async () => (await ways(steps))[1]!
+    // On the second step: the first way is walked, the second not begun, and nothing moved to say so.
+    const [first] = await ways(steps)
+    expect(Math.round(first!.length)).toBe(first!.room)
+    expect((await second()).length).toBe(0)
+
+    await preview.getByRole('button', { name: 'Next' }).click()
+    await page.waitForTimeout(200)
+    const midway = await second()
+    expect(midway.length).toBeGreaterThan(0)
+    expect(midway.length).toBeLessThan(midway.room - 1)
+    // It starts beside the marker, whichever way the page reads.
+    expect(midway.start).toBe(midway.marker + 4)
+    await expect.poll(async () => Math.round((await second()).length)).toBe(midway.room)
+
+    await preview.getByRole('button', { name: 'Back' }).click()
+    await page.waitForTimeout(200)
+    expect((await second()).length).toBeLessThan(midway.room - 1)
+    await expect.poll(async () => (await second()).length).toBe(0)
+  })
+}
+
+test('the way keeps clear of a marker grown by large text', async ({ page }) => {
+  const preview = await openPreview(page)
+  await page.addStyleTag({ content: ':root { --fgd-rem: 48px !important }' })
+  for (const way of await ways(preview.getByRole('navigation', { name: 'Application steps' }))) {
+    expect(way.marker).toBeGreaterThan(60)
+    expect(way.start).toBe(way.marker + 4)
+  }
 })
 
 test('signup makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {

@@ -89,6 +89,15 @@
     background-color: var(--primary12);
   }
 
+  /* The bar grows to a new value, its length and nothing else [D205, D273]; the ring, the cells and the Carousel's rail step. */
+  @media (--motionOK) {
+    .bar .indicator {
+      transition-property: inline-size;
+      transition-duration: var(--fgd-duration-disclosure);
+      transition-timing-function: var(--ease-out-3);
+    }
+  }
+
   .dashes {
     display: none;
     position: absolute;

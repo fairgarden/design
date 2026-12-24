@@ -336,7 +336,7 @@ function ToastItem(
 
 /** An action cell: holds its rest width while busy and ignores presses then [D84]. */
 function ToastActionCell(props: ToastAction) {
-  const { onClick, onPointerDown, onKeyUp, disabled, destructive, ...rest } = props
+  const { onClick, disabled, destructive, ...rest } = props
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
   const element = React.useRef<HTMLButtonElement | null>(null)
   const restWidth = React.useRef<number | null>(null)
@@ -358,7 +358,7 @@ function ToastActionCell(props: ToastAction) {
 
   // The press swaps fill and ink as the inverse pair; the release mark lets
   // the module step the release too, never fading the ink over the fill [D205].
-  const releaseMark = useReleaseMark(element)
+  useReleaseMark()
 
   return (
     <BaseButton
@@ -367,14 +367,6 @@ function ToastActionCell(props: ToastAction) {
       disabled={disabled}
       className={cx(styles.action, destructive ? styles.actionDestructive : undefined)}
       onClick={busy ? undefined : onClick}
-      onPointerDown={(event) => {
-        releaseMark.onPointerDown()
-        onPointerDown?.(event)
-      }}
-      onKeyUp={(event) => {
-        releaseMark.onKeyUp(event)
-        onKeyUp?.(event)
-      }}
     />
   )
 }

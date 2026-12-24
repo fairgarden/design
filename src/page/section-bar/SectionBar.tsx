@@ -53,7 +53,7 @@ import styles from './section-bar.module.css'
  *   tier's weight. :hover on `jumpTrigger` → the label takes
  *   --role-link-hover, the chevron the next tier's weight, the indicator
  *   keeps --border-size-2; `data-popup-open` → chevron up, indicator at
- *   --border-size-2-25 [D181]. The inline crumbs are the §9.8 Breadcrumb's, which
+ *   --border-size-2-25 [D181], which `:active` already shows [D271]. The inline crumbs are the §9.8 Breadcrumb's, which
  *   owns their states. :hover on a Jump item → --role-link-hover;
  *   on a `tab` → the bare-text underline; on `listen` → the body-link hover
  *   (the Link's own). `aria-current="location"` on `jumpItem` → the

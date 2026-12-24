@@ -35,7 +35,7 @@ import styles from './table.module.css'
  *   sets the row header in weight 700; TableRow `inactive` → --role-muted;
  *   the sort Button `:hover` (not disabled) → the bare-text underline on the
  *   label (--role-accent, --border-size-2, offset --size-px-1) [D181], `:active` →
- *   inverse pair, `:focus-visible` → ring; content hidden at the start
+ *   that line in --primary12 [D271], `:focus-visible` → ring; content hidden at the start
  *   of the Scroll Area (its scroll timeline, or its root's
  *   `data-overflow-x-start` where scroll-driven animations are missing)
  *   → the pinned column's edge; content to scroll → the cue.

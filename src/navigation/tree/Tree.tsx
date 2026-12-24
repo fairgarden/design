@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { DisclosureGlyph } from '../../disclosure/collapsible'
@@ -26,8 +27,11 @@ import styles from './tree.module.css'
  * - Axes: `primary`, `secondary` → scales module classes. Defaults: none.
  * - States: `aria-expanded` → the glyph turns inward; `aria-selected` → the
  *   --border-size-2-25 start-edge bar in --primary12 and --font-weight-7;
- *   the row `:hover` → --role-soft-hover [D181]; `:focus-visible` → the
- *   ring inset on the row.
+ *   the row `:hover` → the name in --role-link-hover, never a fill [D181];
+ *   the row `:active` → the picked row's bar where a press picks it
+ *   (`data-picks`), else the name's line, and a folder's glyph already turned [D271]; `:focus-visible` → the ring inset on the row. A folder's
+ *   group is a Base UI Collapsible Panel: `data-starting-style` and
+ *   `data-ending-style` → the clip reveal, instant under --motionNotOK [D273].
  * - Parts: base, group, item, row, toggle, icon, label, link, end.
  */
 export const tree = cva(styles.base, {
@@ -106,6 +110,8 @@ export function Tree(props: TreeProps) {
   const [own, setOwn] = React.useState<string[]>(() => [...(defaultExpanded ?? ancestors(children, selectedId) ?? [])])
   const open = new Set(expandedProp ?? own)
   const [focusId, setFocusId] = React.useState<string | null>(null)
+  // Whether a press makes its row the picked one: only where the app takes the pick and says which it is.
+  const picks = onSelect != null && 'selectedId' in props
 
   // The tab stop is a rendered row: an item inside a closed folder hands it to its outermost closed folder.
   const shown = (id: string | null | undefined) => {
@@ -134,7 +140,10 @@ export function Tree(props: TreeProps) {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     const item = (event.target as Element).closest<HTMLElement>('[role="treeitem"]')
     if (!item || !root.current) return
-    const rows = [...root.current.querySelectorAll<HTMLElement>('[role="treeitem"]')]
+    // A folder closing keeps its rows on the page until it has closed; they are no longer among those shown.
+    const rows = [...root.current.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter(
+      (row) => row.closest('[role="group"][data-closed]') == null
+    )
     const index = rows.indexOf(item)
     const id = item.dataset.id ?? ''
     const folder = item.getAttribute('aria-expanded') != null
@@ -179,7 +188,7 @@ export function Tree(props: TreeProps) {
 
   return (
     <TreeContext.Provider value={context}>
-      <ul ref={root} {...scope} role="tree" aria-label={label} className={tree({ primary, secondary, className })} onKeyDown={onKeyDown}>
+      <ul ref={root} {...scope} role="tree" aria-label={label} data-picks={picks ? '' : undefined} className={tree({ primary, secondary, className })} onKeyDown={onKeyDown}>
         {children}
       </ul>
     </TreeContext.Provider>
@@ -214,6 +223,14 @@ export function TreeItem(props: TreeItemProps) {
   const open = folder && (tree?.isExpanded(id) ?? false)
   const selected = tree?.selectedId === id
   const tabStop = tree?.tabStopId === id
+  const own = React.useRef<HTMLLIElement | null>(null)
+  // A folder the app closes around the focus takes it, before its rows can no longer hold it.
+  React.useLayoutEffect(() => {
+    const row = own.current
+    // Its own rows only: a control at its row's end, or in a row beside it, keeps the focus.
+    const rows = row?.querySelector(':scope > [role="group"]')
+    if (folder && !open && row && rows?.contains(row.ownerDocument.activeElement)) row.focus({ preventScroll: true })
+  }, [folder, open])
   const name = <span className={styles.label}>{label}</span>
   const link =
     href == null && render == null
@@ -221,6 +238,7 @@ export function TreeItem(props: TreeItemProps) {
       : React.cloneElement(render ?? <a href={href} />, { className: styles.link, tabIndex: -1, children: name })
   return (
     <li
+      ref={own}
       role="treeitem"
       data-id={id}
       aria-level={level}
@@ -232,8 +250,11 @@ export function TreeItem(props: TreeItemProps) {
         if (event.target === event.currentTarget) tree?.setFocusId(id)
       }}
     >
+      {/* `data-panel-open` sets the disclosure glyph's open state, and `data-press` lets a press turn it (the row is no button). */}
       <div
         className={styles.row}
+        data-press={folder ? '' : undefined}
+        data-panel-open={open ? '' : undefined}
         onClick={(event) => {
           if (folder && !(event.target as Element).closest('a')) tree?.setExpanded(id, !open)
           tree?.select(id)
@@ -246,11 +267,14 @@ export function TreeItem(props: TreeItemProps) {
         {link}
         {end != null ? <span className={styles.end}>{end}</span> : null}
       </div>
-      {open ? (
+      {/* Its rows, only while it is open or closing, when nothing in them can be reached; a closed folder renders none. */}
+      {folder ? (
         <LevelContext.Provider value={level + 1}>
-          <ul role="group" className={styles.group}>
-            {children}
-          </ul>
+          <BaseCollapsible.Root open={open} render={(props) => <>{props.children}</>}>
+            <BaseCollapsible.Panel render={<ul role="group" inert={!open} />} className={styles.group}>
+              {children}
+            </BaseCollapsible.Panel>
+          </BaseCollapsible.Root>
         </LevelContext.Provider>
       ) : null}
     </li>

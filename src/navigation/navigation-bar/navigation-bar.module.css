@@ -424,8 +424,16 @@
   }
 
   /* Utility link hover [D181]: the bare-text underline, --role-accent at --border-size-2. */
-  .utilityLink:hover .utilityLabel {
+  @media (--fgd-hover) {
+    .utilityLink:hover .utilityLabel {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* Pressed: the line in --primary12, as every link's. */
+  .utilityLink:active .utilityLabel {
     text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
   }
 
   /* Current (aria-current="page"): the --border-size-2-25 bar under the label [D15]. */

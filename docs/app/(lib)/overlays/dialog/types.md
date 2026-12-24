@@ -11,9 +11,10 @@ page stays visible, inert and scroll-locked, never dimmed \[D24 → D121].
 
 **Dialog Props:**
 
-| Prop  | Type      | Default | Description                                                                                                                                                                                                                                                                                                                                   |
-| :---- | :-------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| morph | `boolean` | -       | The outline morph (§9.17) \[D206]: the trigger's focus ring (or edge)&#xA;grows into the panel as it opens and shrinks back onto the trigger as&#xA;it closes. Default `true`. `false`, like `--fgd-outline-morph: none`&#xA;on an ancestor, opens and closes at once; so does an open with no&#xA;rendered trigger, or with the solid cover. |
+| Prop   | Type                                   | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| :----- | :------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| morph  | `boolean`                              | -       | The outline morph (§9.17) \[D206]: the trigger's focus ring (or edge)&#xA;grows into the panel as it opens and shrinks back onto the trigger as&#xA;it closes. Default `true`. `false`, like `--fgd-outline-morph: none`&#xA;on an ancestor, opens and closes at once; so does an open with no&#xA;rendered trigger and no `source`, or with the solid cover.                                                                                                                                                                                                 |
+| source | `React.RefObject<HTMLElement \| null>` | -       | The control that opens the dialog, where that is not a `DialogTrigger` of its own: a&#xA;submit button that asks first, or the button of the Menu whose item asked.&#xA;The panel grows out of it and shrinks back onto it, and focus returns to&#xA;it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger&#xA;sets itself. If it is hidden, disabled or gone by then, the nearest control&#xA;to it takes the focus. A press on the dialog's own trigger goes before it.&#xA;Without it, such a dialog opens and closes at once \[D274]. |
 
 ### DialogActions
 
@@ -244,7 +245,10 @@ type DialogPopupProps = DialogPopupProps & {
 Props for Dialog: Base UI Dialog.Root props (`open`, `onOpenChange`, `modal` …) plus `morph`.
 
 ```typescript
-type DialogProps<Payload = unknown> = DialogRoot.Props<Payload> & { morph?: boolean };
+type DialogProps<Payload = unknown> = DialogRoot.Props<Payload> & {
+  morph?: boolean;
+  source?: React.RefObject<HTMLElement | null>;
+};
 ```
 
 ### DialogTitleProps

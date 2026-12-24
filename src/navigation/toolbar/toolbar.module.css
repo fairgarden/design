@@ -263,9 +263,9 @@
     border-block-start-width: var(--border-size-1);
   }
 
-  /* Hidden beside a pressed segment (§9.4); its space is kept. */
-  [data-pressed] + .separator,
-  .separator:has(+ [data-pressed]) {
+  /* Hidden beside a selected segment (§9.4), or one pressed toward it [D271]; its space is kept. */
+  :is([data-pressed], [aria-pressed]:active) + .separator,
+  .separator:has(+ :is([data-pressed], [aria-pressed]:active)) {
     visibility: hidden;
   }
 }

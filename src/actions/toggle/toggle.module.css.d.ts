@@ -6,6 +6,7 @@ declare const styles: {
   readonly "glyph": string;
   readonly "icon": string;
   readonly "iconOnly": string;
+  readonly "kept": string;
   readonly "label": string;
   readonly "md": string;
   readonly "outline": string;

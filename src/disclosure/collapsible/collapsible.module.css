@@ -1,7 +1,7 @@
 /*
  * Collapsible (§10.13) and the disclosure glyph [D109]. Parts: `base`
  * (the root), `trigger`, `glyph` (the shared disclosure glyph, drawn as
- * inline SVG: `glyphOut` collapsed, `glyphIn` expanded), `label`, `panel`
+ * inline SVG: a hairline and two `arrow`s, which turn), `label`, `panel`
  * and its padded inner `content`. Pure type and line, so it resolves on any
  * ground; colors are role variables only and local custom properties carry
  * dimensions only.
@@ -42,8 +42,21 @@
     stroke-linejoin: round;
   }
 
-  .glyphIn {
-    display: none;
+  /*
+   * Each arrow turns about its own center (--glyph-turn, set by the states
+   * below), one the mirror image of the other. A turned arrow is mirrored
+   * too, at once and unseen, as it is even: its strokes then run the same way
+   * as at rest, so the browser smooths their edges alike.
+   */
+  .arrow {
+    transform-box: fill-box;
+    transform-origin: center;
+    rotate: var(--glyph-turn, 0deg);
+    scale: var(--glyph-even, 1) 1;
+  }
+
+  .arrowBelow {
+    rotate: calc(-1 * var(--glyph-turn, 0deg));
   }
 
   /* Forced colors: the glyph keeps the text color, so it survives. */
@@ -101,10 +114,15 @@
       transition-timing-function: var(--ease-out-3);
     }
 
-    /* Hover transitions [D181]: --fgd-duration-quick, --ease-out-3; the glyph's weight steps [D205]. */
+    /*
+     * State changes at --fgd-duration-quick on --ease-out-3: the label's
+     * underline and the glyph's ink fade [D181], and its arrows turn, as a
+     * chevron does [D205, D273]. The glyph's weight steps.
+     */
     .label,
-    .glyph {
-      transition-property: text-decoration-color;
+    .glyph,
+    .arrow {
+      transition-property: text-decoration-color, color, rotate;
       transition-duration: var(--fgd-duration-quick);
       transition-timing-function: var(--ease-out-3);
     }
@@ -130,17 +148,38 @@
 }
 
 @layer states {
-  /* Expanded: arrows turn inward, in --primary12; an instant swap, never a rotation [D109]. */
+  /* Expanded: the arrows point inward, in --primary12 [D109]. */
   [data-panel-open] .glyph {
+    --glyph-turn: 180deg;
+    --glyph-even: -1;
+
     color: var(--primary12);
   }
 
-  [data-panel-open] .glyphOut {
-    display: none;
+  /*
+   * Pressed: the row already wears the look the press brings [D271], so the
+   * panel unfolds from a glyph that is turning. Closed, the open glyph in
+   * --primary12; open, the closed one in --role-muted. The words that say
+   * which it is change with the state. A trigger is a button, or a label
+   * (the Code Block's), or a row that says so with `data-press` (the Tree's,
+   * whose link doesn't fold it). A touch browser holds `:active` on past the
+   * new state, so the press is over once it's marked `data-released`
+   * (useReleaseMark).
+   */
+  :is(button, label, [data-press]:not(:has(a:active))):not([data-panel-open], [data-disabled], :disabled, [data-released]):active
+    .glyph {
+    --glyph-turn: 180deg;
+    --glyph-even: -1;
+
+    color: var(--primary12);
   }
 
-  [data-panel-open] .glyphIn {
-    display: inline;
+  :is(button, label, [data-press]:not(:has(a:active)))[data-panel-open]:not([data-disabled], :disabled, [data-released]):active
+    .glyph {
+    --glyph-turn: 0deg;
+    --glyph-even: 1;
+
+    color: var(--role-muted);
   }
 
   [data-panel-open] .closedLabel {
@@ -166,18 +205,22 @@
    * --role-accent at --border-size-2, offset --size-px-1; the disclosure
    * glyph does not change (§10.13) [D109, D181].
    */
-  .trigger:not([data-disabled]):hover .label {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover .label {
+      text-decoration-line: underline;
+    }
   }
 
   /*
    * A glyph host (an icon-only control whose only content is the glyph,
    * such as the staircase and section-bar toggles, §9.8, §11.7) swaps the
-   * glyph to the next tier's weight on hover and press, like Icon's
-   * `iconHost` (§10.1 icon states) [D181]. Trigger rows never host it.
+   * glyph to the next tier's weight on hover, like Icon's `iconHost` (§10.1
+   * icon states) [D181]. Trigger rows never host it.
    */
-  .glyphHost:not([data-disabled], :disabled):is(:hover, :active) .glyph {
-    --glyph-stroke: var(--glyph-stroke-emphasis);
+  @media (--fgd-hover) {
+    .glyphHost:not([data-disabled], :disabled):hover .glyph {
+      --glyph-stroke: var(--glyph-stroke-emphasis);
+    }
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset, keyboard only [D45]. */
@@ -224,6 +267,13 @@
  */
 @layer reset {
   @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* On paper every panel shows (§7.7), also one the server or Base UI sent as plain `hidden`. */
+  @media print {
     .panel[hidden] {
       display: block !important;
     }

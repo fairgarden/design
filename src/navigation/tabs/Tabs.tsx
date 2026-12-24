@@ -7,7 +7,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Button } from '../../actions/button'
 import { Icon, type IconName } from '../../foundations/icon'
 import { ScrollArea } from '../../data/scroll-area'
+import { useMergedRef } from '../../utils/assignRef'
 import { cx, resolveClassName } from '../../utils/className'
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './tabs.module.css'
@@ -33,7 +35,8 @@ import styles from './tabs.module.css'
  *   bare-text underline under the label (--role-accent at --border-size-2,
  *   offset --size-px-1), told from the bar by color and position, and the
  *   `filled` current cell's fill at --role-select-hover [D181]; `:active` →
- *   the bar at --border-size-2; `:focus-visible` → the
+ *   the picked tab's label, ink and weight (`filled`: its cell), the bar
+ *   following with the state [D271], under `data-travel` by travelling there [D273]; `:focus-visible` → the
  *   ring on the hit area; `data-disabled` → --role-muted label and a
  *   `line-dotted-fine` underline.
  * - Parts: base, list, tab, label, icon, indicator, panel, overflow (+ `bar`,
@@ -72,6 +75,8 @@ type TabValue = BaseTabs.Tab.Value
 interface TabsLabels {
   labels: ReadonlyMap<TabValue, React.ReactNode>
   register: (value: TabValue, label: React.ReactNode) => () => void
+  /** The current tab's bar, which `Tabs` lets travel. */
+  bar: React.RefObject<HTMLSpanElement | null>
 }
 
 const TabsLabelsContext = React.createContext<TabsLabels | null>(null)
@@ -116,6 +121,32 @@ export type TabsProps = Omit<BaseTabs.Root.Props, 'orientation'> &
   }
 
 /**
+ * Lets the bar travel to the tab just picked: the root carries `data-travel`
+ * from the pick until the bar is there, so the module moves it then and at no
+ * other time (the first paint, fonts arriving, a resize, a value the app sets).
+ */
+function useTravel(root: React.RefObject<HTMLDivElement | null>, bar: React.RefObject<HTMLElement | null>): () => void {
+  const latest = React.useRef(0)
+  return React.useCallback(() => {
+    const element = root.current
+    if (!element) return
+    latest.current += 1
+    const pick = latest.current
+    element.setAttribute('data-travel', '')
+    // Two frames on, the pick is on the page and the bar on its way.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        // `getAnimations` is missing where nothing is drawn (jsdom): nothing travels there.
+        const running = bar.current?.getAnimations?.() ?? []
+        void Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
+          if (pick === latest.current) element.removeAttribute('data-travel')
+        })
+      })
+    )
+  }, [root, bar])
+}
+
+/**
  * Tabs for 2–6 peer panels on one page (§9.5): `TabsList` holding `TabsTab`s,
  * then one `TabsPanel` per tab. Labels are caps wayfinding (`type-label`),
  * authored in sentence case [D165]. Never use tabs for page-to-page
@@ -124,8 +155,12 @@ export type TabsProps = Omit<BaseTabs.Root.Props, 'orientation'> &
  * give it a width in shrink-to-fit contexts.
  */
 export function Tabs(props: TabsProps) {
-  const { variant, filled, primary, secondary, className, ...rest } = props
+  const { variant, filled, primary, secondary, className, ref, onValueChange, ...rest } = props
   const scope = useScopeAttributes()
+  const root = React.useRef<HTMLDivElement | null>(null)
+  const mergedRef = useMergedRef<HTMLDivElement>(ref, root)
+  const bar = React.useRef<HTMLSpanElement | null>(null)
+  const travel = useTravel(root, bar)
   const [labels, setLabels] = React.useState<ReadonlyMap<TabValue, React.ReactNode>>(
     () => new Map()
   )
@@ -147,13 +182,19 @@ export function Tabs(props: TabsProps) {
     }
   }, [])
 
-  const context = React.useMemo(() => ({ labels, register }), [labels, register])
+  const context = React.useMemo(() => ({ labels, register, bar }), [labels, register])
 
   return (
     <TabsLabelsContext.Provider value={context}>
       <BaseTabs.Root
         {...rest}
         {...scope}
+        ref={mergedRef}
+        onValueChange={(value, details) => {
+          onValueChange?.(value, details)
+          // Base UI also says which tab it starts on, and which it falls back to when one goes: those are no picks.
+          if (!details.isCanceled && details.reason === 'none') travel()
+        }}
         className={resolveClassName(className, (extra) =>
           tabs({ variant, filled: filled ?? false, primary, secondary, className: extra })
         )}
@@ -177,6 +218,7 @@ export type TabsListProps = BaseTabs.List.Props & {
  */
 export function TabsList(props: TabsListProps) {
   const { overflowLabel, className, children, ...rest } = props
+  const registry = React.useContext(TabsLabelsContext)
   const viewportRef = React.useRef<HTMLDivElement | null>(null)
   const [canScroll, setCanScroll] = React.useState(false)
 
@@ -202,7 +244,11 @@ export function TabsList(props: TabsListProps) {
     const viewport = viewportRef.current
     if (!viewport) return
     const direction = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1
-    viewport.scrollBy({ left: direction * viewport.clientWidth * 0.75 })
+    // Paging a strip is the Scroll exception, as the Carousel's: smooth, instant under reduced motion [D205].
+    viewport.scrollBy({
+      left: direction * viewport.clientWidth * 0.75,
+      behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+    })
   }
 
   return (
@@ -219,7 +265,7 @@ export function TabsList(props: TabsListProps) {
           className={resolveClassName(className, (extra) => cx(styles.list, extra))}
         >
           {children}
-          <BaseTabs.Indicator className={styles.indicator} renderBeforeHydration />
+          <BaseTabs.Indicator ref={registry?.bar} className={styles.indicator} renderBeforeHydration />
         </BaseTabs.List>
       </ScrollArea>
       {/* Rendered from the first paint, its place kept (4–6 tabs), and shown once the row can scroll on, so it never moves the row [D249]. */}

@@ -287,8 +287,10 @@
    * unchanged (§10.10; derived, flagged) [D181]. Dragging: the edge steps
    * to --border-size-2-25, an active state, and the face returns to rest.
    */
-  .thumb:not([data-disabled]):hover {
-    background-color: var(--role-soft-hover-face);
+  @media (--fgd-hover) {
+    .thumb:not([data-disabled]):hover {
+      background-color: var(--role-soft-hover-face);
+    }
   }
 
   .thumb[data-dragging]:not([data-disabled]) {
@@ -298,7 +300,7 @@
   }
 
   /* Forced colors flatten the face, so a hover adds a --border-size-2 outline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .thumb:not([data-disabled], [data-dragging]):hover {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: var(--border-size-2);

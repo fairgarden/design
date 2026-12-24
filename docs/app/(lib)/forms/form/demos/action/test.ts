@@ -39,9 +39,11 @@ const lengthen = (page: Page) =>
 test('every control shows and posts what an action saved', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  // Base UI says so in development when a default changes under a control.
+  // Base UI says so in development when a default changes under a control. The browser's
+  // own note about a stylesheet that was fetched early is not about the form.
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text())
+    if (message.type() !== 'error' && message.type() !== 'warning') return
+    if (!/was preloaded using link preload/.test(message.text())) errors.push(message.text())
   })
   const demo = await openDemo(page)
   const save = demo.getByRole('button', { name: 'Save' })

@@ -318,7 +318,14 @@
    * --primary12 at the same weight, the underline variant's rule included,
    * so layout never shifts [D140, D181].
    */
-  .base:hover:has(.control:not([data-disabled], [data-invalid], [readonly])) {
+  @media (--fgd-hover) {
+    .base:hover:has(.control:not([data-disabled], [data-invalid], [readonly])) {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed: the hover's edge at once, on touch too. */
+  .base:active:has(.control:not([data-disabled], [data-invalid], [readonly])) {
     border-color: var(--primary12);
   }
 

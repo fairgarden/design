@@ -26,8 +26,10 @@
     scrollbar-color: var(--role-scrollbar-thumb) var(--role-scrollbar-track);
   }
 
-  :where(:not(:root):hover) {
-    scrollbar-color: var(--role-scrollbar-thumb-hover) var(--role-scrollbar-track);
+  @media (--fgd-hover) {
+    :where(:not(:root):hover) {
+      scrollbar-color: var(--role-scrollbar-thumb-hover) var(--role-scrollbar-track);
+    }
   }
 
   /*

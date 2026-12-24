@@ -300,8 +300,14 @@
     font-weight: var(--font-weight-7);
   }
 
-  /* The bar: the field edge steps to --primary12 on hover and while open [D140]. */
-  .trigger:hover,
+  /* The bar: the field edge steps to --primary12 on hover, on a press and while open [D140, D271]. */
+  @media (--fgd-hover) {
+    .trigger:hover {
+      border-color: var(--primary12);
+    }
+  }
+
+  .trigger:active,
   .trigger[data-popup-open] {
     border-color: var(--primary12);
   }

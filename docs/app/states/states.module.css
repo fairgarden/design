@@ -1,0 +1,6 @@
+/* One case under another, with the room every page gives one; each as wide as the page, since some are containers and have no width of their own. */
+.cases {
+  display: grid;
+  gap: var(--size-px-7);
+  padding: var(--fgd-space-section) var(--fgd-space-margin);
+}

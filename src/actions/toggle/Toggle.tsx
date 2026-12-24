@@ -11,6 +11,7 @@ import {
   secondaryScaleVariants,
 } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './toggle.module.css'
 
@@ -31,7 +32,10 @@ import styles from './toggle.module.css'
  * - Color fallback: inherits the scope.
  * - States: data-pressed → selected: --border-size-2-25 inside edge, ✓ / ● or
  *   the icon swap, --font-weight-7, and the inverse pair (outline, segment)
- *   or --role-select (chip); :active → the momentary inverse pair; :hover
+ *   or --role-select (chip); :active → the look the toggle will have the
+ *   moment it is let go [D271]: off, the selected fill a step lighter; on,
+ *   the soft fill, but the selected item of a group that holds one value
+ *   stays as it is (`data-released`, useReleaseMark, ends it on touch); :hover
  *   (not disabled) [D181] → off outline and segment: a --role-soft-hover
  *   fill (--primary3; the bare-text label underline where soft fills
  *   drop); off chip: edge --role-rule → --primary12 at the same weight
@@ -80,6 +84,8 @@ export interface ToggleItemContextValue {
   variant: ToggleVariant
   /** Whether the group allows several pressed items: ✓ rather than ●. */
   multiple: boolean
+  /** Whether a press on the selected item of a single group clears it. */
+  clearable: boolean
 }
 
 /** Provided by ToggleGroup; a standalone Toggle reads `undefined`. */
@@ -167,6 +173,8 @@ export function Toggle(props: ToggleProps) {
   } = props
 
   const scope = useScopeAttributes()
+  // A press looks toward the state it brings; the mark tells the module it is over [D271].
+  useReleaseMark()
   const item = React.useContext(ToggleItemContext)
   const resolvedVariant: ToggleVariant = variant ?? item?.variant ?? 'outline'
   const resolvedSize = size ?? (resolvedVariant === 'chip' ? 'sm' : 'md')
@@ -178,10 +186,12 @@ export function Toggle(props: ToggleProps) {
     primary,
     secondary,
   }
+  // In a group that holds one value a press leaves the selected item selected, so it doesn't look toward off.
+  const kept = item != null && !item.multiple && !item.clearable
   // An icon toggle hosts its glyph's hover and press weight (§10.1 icon states) [D181].
   const host = iconOnly ? iconHost : undefined
   const resolvedClassName = resolveClassName(className, (extra) =>
-    toggle({ ...variants, className: cx(host, extra) })
+    toggle({ ...variants, className: cx(host, kept ? styles.kept : undefined, extra) })
   )
 
   const glyph: IconName =

@@ -8,5 +8,11 @@
  * drawer. A build-time constant: 1024 px by default (the --lg-n-above
  * value); a site whose bar exceeds its fit budget points its PostCSS
  * global data at its own file that sets 1440 px (the --xl-n-above value).
+ *
+ * --fgd-hover: a pointer that can rest on a thing without pressing it.
+ * Every `:hover` rule sits inside it [D271]: a touch screen keeps `:hover`
+ * on the last thing tapped, so without it a tapped control would stay lit.
+ * On touch `:active` alone answers a press.
  */
 @custom-media --fgd-nav-inline-n-above (min-width: 1024px);
+@custom-media --fgd-hover (hover: hover);

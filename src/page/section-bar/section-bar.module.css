@@ -396,6 +396,10 @@
     .jumpLabel {
       transition: color var(--fgd-duration-quick) var(--ease-out-3);
     }
+
+    .chevron {
+      transition: rotate var(--fgd-duration-quick) var(--ease-out-3);
+    }
   }
 
   /* Below 360 px the tools move into the staircase panel, keeping one line [D73]. */
@@ -534,32 +538,49 @@
 
 @layer states {
   /* Glyph hover: the next tier's weight (§10.1 icon states) [D181]. */
-  .glyph:hover svg {
-    stroke-width: var(--border-size-1-5);
-  }
+  @media (--fgd-hover) {
+    .glyph:hover svg {
+      stroke-width: var(--border-size-1-5);
+    }
 
-  /* Jump trigger hover: the label takes the link hover ink; the indicator keeps its weight [D181]. */
-  .jumpTrigger:hover .jumpLabel {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
+    /* Jump trigger hover: the label takes the link hover ink; the indicator keeps its weight [D181]. */
+    .jumpTrigger:hover .jumpLabel {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
   }
 
   .jumpTrigger[data-popup-open] .chevron {
     rotate: 180deg;
   }
 
-  .jumpTrigger[data-popup-open] .jumpIndicator {
+  /* Pressed and open are one look: the indicator a step heavier [D271]. */
+  .jumpTrigger:is(:active, [data-popup-open]) .jumpIndicator {
     block-size: var(--border-size-2-25);
   }
 
-  /* Jump item hover: --role-link-hover only; underlined where it is --primary12 [D181]. */
-  .jumpItem:hover {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
+  /* Pressed, a jump item and a tab take the line in --primary12, as every link: the section they lead to is current only once the page is there. */
+  .jumpItem:active,
+  .tab:active .tabLabel {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
   }
 
-  .stairLink:hover {
-    color: var(--role-link-hover);
+  /* Jump item hover: --role-link-hover only; underlined where it is --primary12 [D181]. */
+  @media (--fgd-hover) {
+    .jumpItem:hover {
+      color: var(--role-link-hover);
+    }
+
+    .jumpItem:not(:active):hover {
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
+
+    .stairLink:hover {
+      color: var(--role-link-hover);
+    }
   }
 
   /* The staircase's current row: --font-weight-6 (the line's current crumb is the Breadcrumb's, at 7 [D184]). */
@@ -578,11 +599,13 @@
   }
 
   /* Tab hover: the bare-text underline [D181]; current: the bar on the bottom rule plus weight. */
-  .tab:not([aria-current='location']):hover .tabLabel {
-    text-decoration-line: underline;
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-2);
-    text-underline-offset: var(--size-px-1);
+  @media (--fgd-hover) {
+    .tab:not([aria-current='location'], :active):hover .tabLabel {
+      text-decoration-line: underline;
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-2);
+      text-underline-offset: var(--size-px-1);
+    }
   }
 
   .tab[aria-current='location'] {
@@ -628,7 +651,7 @@
   }
 
   /* Forced colors flatten inks, so a color-only hover adds an underline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .jumpTrigger:hover .jumpLabel,
     .jumpItem:hover {
       text-decoration-line: underline;

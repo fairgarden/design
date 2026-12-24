@@ -12,6 +12,7 @@ import { useMergedRef } from '../../utils/assignRef'
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 import styles from './accordion.module.css'
 import { moveAccordionFocus } from './keyboard'
 
@@ -28,11 +29,12 @@ import { moveAccordionFocus } from './keyboard'
  * - Compound variants: none.
  * - Defaults: glyph disclosure, headed false; color axes: none.
  * - Color fallback: inherits the scope.
- * - States: trigger `data-panel-open` → the glyph flips direction and takes
- *   --primary12 (never rotates); `:hover` (not disabled) → the bare-text
+ * - States: trigger `data-panel-open` → the glyph's arrows turn inward, in
+ *   --primary12 [D273]; `:hover` (not disabled) → the bare-text
  *   underline on the title (--role-accent at --border-size-2, offset
  *   --size-px-1), the disclosure glyph unchanged, the plus/minus glyph at
- *   the next tier's weight (§10.1 icon states) [D181]; `:focus-visible`
+ *   the next tier's weight (§10.1 icon states) [D181]; `:active` → the glyph
+ *   the press brings, already turned (`data-released`) [D271]; `:focus-visible`
  *   → ring around the row, inside the column; `data-disabled` → title and
  *   glyph --role-muted. Item `data-open` → no fill change. Panel
  *   `data-starting-style` / `data-ending-style` → the clip reveal, instant
@@ -116,6 +118,8 @@ export function Accordion<Value = unknown>(props: AccordionProps<Value>) {
     ...rest
   } = props
   const scope = useScopeAttributes()
+  // Pressed, a row already shows the sign or the glyph the press brings; the mark tells the module the press is over [D271].
+  useReleaseMark()
   const rootRef = React.useRef<HTMLDivElement | null>(null)
   const mergedRef = useMergedRef(ref, rootRef)
   const [initialValue] = React.useState(defaultValue)

@@ -145,6 +145,23 @@ test('kinds advances to complete and resets by pointer and keyboard', async ({ p
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('the bar grows to a new value, and only the bar', async ({ page }) => {
+  const demo = await openDemo(page)
+  await page.addStyleTag({ content: ':root { --fgd-duration-disclosure: 1200ms !important }' })
+  const upload = demo.getByRole('progressbar', { name: 'Uploading trail map' })
+  const bar = upload.locator('[class*="_indicator"]')
+  const width = () => bar.evaluate((element) => element.getBoundingClientRect().width / element.parentElement!.clientWidth)
+  expect(await width()).toBeCloseTo(0.62, 2)
+  await demo.getByRole('button', { name: 'Upload More' }).click()
+  await page.waitForTimeout(200)
+  const midway = await width()
+  expect(midway).toBeGreaterThan(0.62)
+  expect(midway).toBeLessThan(0.805)
+  // The value is said at once.
+  await expect(upload).toHaveAttribute('aria-valuenow', '81')
+  await expect.poll(width).toBeCloseTo(0.81, 2)
+})
+
 test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

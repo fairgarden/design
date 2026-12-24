@@ -51,9 +51,17 @@
   color: var(--primary12);
 }
 
-.link:hover {
+@media (--fgd-hover) {
+  .link:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--border-size-1-5);
+    text-underline-offset: 0.2em;
+  }
+}
+
+.link:active {
   text-decoration-line: underline;
-  text-decoration-thickness: var(--border-size-1-5);
+  text-decoration-thickness: var(--border-size-2);
   text-underline-offset: 0.2em;
 }
 
