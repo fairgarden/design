@@ -1,12 +1,12 @@
 # Docs Layout
 
-The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. It is the one page frame with a sidebar and a contents column; marketing and reading pages keep the centered measure.
+The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. Use it for a component library's reference, a handbook or a guide read out of order; an app's pages take the App Layout, and marketing and reading pages keep the centered measure.
 
 ```tsx
 import { DocsLayout, DocsLayoutDrawer } from '@fairgarden/design/page/docs-layout'
 ```
 
-Compose it from the system's own parts: a `NavigationBar` with `wide` as the `header`, whose `drawer` is a `DocsLayoutDrawer`; a `SidebarNav` as the `sidebar`; a `TableOfContents` as the optional `toc`; and the page as `children`. The root is a `kind="band"` Ground on the page ground (`paper` by default), so every part takes the page's role variables and follows light and dark mode, the pastel grounds and right-to-left text by itself.
+The [App Layout](../app-layout/page.mdx) has the same columns, thresholds and drawer, between equal margins. Compose this one from the system's own parts: a `NavigationBar` with `wide` as the `header`, whose `drawer` is a `DocsLayoutDrawer`; a `SidebarNav` as the `sidebar`; a `TableOfContents` as the optional `toc`; and the page as `children`. The root is a `kind="band"` Ground on the page ground (`paper` by default), so every part takes the page's role variables and follows light and dark mode, the pastel grounds and right-to-left text by itself.
 
 ```tsx
 function Contents() {
@@ -39,7 +39,7 @@ import { DemoDocsLayoutHandbook } from './demos/handbook'
 
 <DemoDocsLayoutHandbook.Title />
 
-The columns sit inside `--fgd-container-wide`, which the frame reaches at a 1440 px window, with the grid gutter between them. The sidebar is a 240 px column, sticky at the top of the window with its own scroll, and a hairline rule beside it runs the height of the page; it opens scrolled to the current page. The page column keeps an end gutter at every width (24 px, then 44 px from 768 px) for the code blocks' hanging ⋮, and the frame clips sideways so that hit area never makes the page scroll. Prose inside keeps the reading measure. The contents column is 240 px, sticky and scrolling on its own when long. The layout renders the page's one skip link, aimed at its `main`, so the Navigation Bar in its header renders none. In print only the page remains: the skip link, the columns, the drawer and the contents bar are hidden, and the header prints as its masthead logo.
+The columns sit inside `--fgd-container-wide`, which the frame reaches at a 1440 px window, with the grid gutter between them. Their edges are the header's at every width: the logo is over the sidebar, and the search ends where the contents do. The sidebar is a 240 px column, sticky at the top of the window with its own scroll, and a hairline rule beside it runs the height of the page; it opens scrolled to the current page. The page column keeps an end gutter at every width (24 px, then 44 px from 768 px) for the code blocks' hanging ⋮, and the frame clips sideways so that hit area never makes the page scroll. Prose inside keeps the reading measure. The contents column is 240 px, sticky and scrolling on its own when long. The layout renders the page's one skip link, aimed at its `main`, so the Navigation Bar in its header renders none. In print only the page remains: the skip link, the columns, the drawer and the contents bar are hidden, and the header prints as its masthead logo.
 
 The demo runs in a frame that is its own viewport, so at this column's width it shows the drawer and the contents bar: scroll the page and the bar names the section in view; press it and the whole list opens, centered on that section. Open the full page to see the columns.
 

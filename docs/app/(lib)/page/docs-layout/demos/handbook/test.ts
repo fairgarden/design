@@ -59,6 +59,40 @@ test('handbook renders a docs page frame', async ({ page }) => {
   expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
 })
 
+test('the columns keep to the header’s edges at every width', async ({ page }) => {
+  // On its preview route, a page of its own: the frame answers to the window.
+  await page.goto(`/preview${route}`)
+  for (const width of [390, 768, 1024, 1280, 1360, 1400, 1440, 1600, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    const { bar, columns } = await page.getByRole('main').evaluate((main) => {
+      const shown = [...main.parentElement!.children].filter((column) => column.getClientRects().length > 0)
+      const box = document.querySelector('header a[aria-label$=" home"]')!.parentElement!.getBoundingClientRect()
+      return {
+        bar: [box.left, box.right],
+        columns: [shown[0].getBoundingClientRect().left, shown[shown.length - 1].getBoundingClientRect().right],
+      }
+    })
+    expect.soft(columns[0], `${width} px: the start`).toBeCloseTo(bar[0], 0)
+    expect.soft(columns[1], `${width} px: the end`).toBeCloseTo(bar[1], 0)
+  }
+})
+
+test('the columns and the header keep clear of the screen’s sides alike', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto(`/preview${route}`)
+  const session = await page.context().newCDPSession(page)
+  await session.send('Emulation.setSafeAreaInsetsOverride' as never, { insets: { left: 47, right: 20 } } as never)
+  const sides = () =>
+    page.getByRole('main').evaluate((main) => {
+      const body = document.body.getBoundingClientRect()
+      return [document.querySelector('header a[aria-label$=" home"]')!.parentElement!, main].map((element) => {
+        const { left, right } = element.getBoundingClientRect()
+        return [left - body.left, body.right - right]
+      })
+    })
+  await expect.poll(sides).toEqual([[32 + 47, 32 + 20], [32 + 47, 32 + 20]])
+})
+
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [390, 1280]) {
     test.describe(`at ${width}px in ${colorScheme} mode`, () => {

@@ -203,6 +203,8 @@
     --fgd-size-icon-block: calc(2.25 * var(--fgd-rem));
     /* The logo mark in a lockup, a prominent mark sized to the header bar: 40 px, 48 px from --lg-n-above, 32 px below --xs-n-below (§1.5.12). */
     --fgd-size-logo: var(--fgd-size-control-md);
+    /* The header bar, without its brand strip and rule: 56 px, 64 px from --lg-n-above (§1.5.12) [D75]. */
+    --fgd-size-bar-header: var(--fgd-size-control-xl);
     --fgd-size-bar-utility: 36px;
     --fgd-size-art-s: 152px;
     --fgd-size-art-l: 312px;
@@ -235,6 +237,10 @@
     /* Containers (§1.5.13): with --size-sm (480 px) and --size-content-2. */
     --fgd-container-content: 1120px;
     --fgd-container-wide: 1360px;
+    /* An app's page (App Layout), in rem, so it holds as many words in large text: a step alone in the middle, text and forms, an editor with its preview. */
+    --fgd-container-step: calc(30 * var(--fgd-rem));
+    --fgd-container-text: calc(48 * var(--fgd-rem));
+    --fgd-container-editor: calc(76 * var(--fgd-rem));
 
     /* Focus (§1.5.14): 2 px ring at a 2 px offset, color --primary12. */
     --fgd-focus-width: var(--border-size-2);
@@ -353,6 +359,7 @@
   @media (--lg-n-above) {
     :root {
       --fgd-size-logo: var(--size-px-8);
+      --fgd-size-bar-header: var(--size-px-9);
       --fgd-space-margin: var(--size-px-7-5);
       --fgd-space-section: var(--size-px-10);
       --fgd-ruled-pitch: 29px;

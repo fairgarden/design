@@ -1,0 +1,28 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-7);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2-5);
+}
+
+/* In the middle of the bar's logo slot, which ends a name it has no room for in an ellipsis: only in a block, so this is no flex box. */
+.wordmark {
+  align-content: center;
+}
+
+/* The document's frame, which nothing clips: its ⋮ hangs past the end edge. */
+.document {
+  border: var(--border-size-1) solid var(--role-rule);
+  border-radius: var(--radius-2-25);
+  background-color: var(--primary1);
+}
+
+.text {
+  margin: 0;
+  padding: var(--size-px-5) var(--size-px-3);
+}

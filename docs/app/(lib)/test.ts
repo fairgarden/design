@@ -96,6 +96,7 @@ test.describe('the frame', () => {
     '/data/table',
     '/data/scroll-area',
     '/data/chart',
+    '/page/app-layout',
     '/page/docs-layout',
   ]
   // The size-determining state that is easiest to get wrong: code windows,

@@ -1,6 +1,5 @@
 declare const styles: {
   readonly "base": string;
-  readonly "drawerTrigger": string;
   readonly "frame": string;
   readonly "main": string;
   readonly "sidebar": string;

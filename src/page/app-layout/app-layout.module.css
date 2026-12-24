@@ -1,0 +1,402 @@
+/*
+ * App Layout (§11.19). CVA function `appLayout` in AppLayout.tsx; the root
+ * (`base`) is the page's `kind="band"` Ground.
+ *
+ * Parts composing the page frame's of the same name (page-frame.module.css,
+ * shared with the Docs Layout): base, skipLink, frame (the columns),
+ * withSidebar, withToc, sidebar (its sticky column), main, tocBar (the strip
+ * that pins the contents' compact bar), toc (its sticky column).
+ * Its own: page (the page's own column in `main`, as wide as `width` says),
+ * content, leaving, pending and standIn (the next page's stand-in over the
+ * page being left), footer, waiting and bare (the root's, while a page is on
+ * its way and with no header), sheet (the drawer's), menuButton, menuLink,
+ * menuOpen, menuClose, menuLabel and closed (the menu where scripting is
+ * off).
+ *
+ * What a page can read, each a length:
+ * - --fgd-page-safe-margin: the margin at the page's start and at its end,
+ *   the same at every width, never under the 24 px that a control hanging
+ *   there needs. The Navigation Bar, the drawer and File Tabs read it too.
+ * - --fgd-page-header: how tall the header is: a Navigation Bar of one row,
+ *   or nothing. An app with more there says how much more in
+ *   --fgd-page-header-extra, which this adds.
+ * - --fgd-page-pinned: what is pinned at the window's top: the strip of
+ *   contents, or nothing.
+ * - --fgd-page-start: how far down the window a page begins.
+ * - --fgd-page-width: how wide a page can be. `width` sets it, or the app.
+ *
+ * Page frame [D163]: viewport custom media only, no breakpoint of its own.
+ * Nothing is measured, so the server HTML paints the final frame [D201].
+ */
+
+/* Composition sits in top-level rules, outside the layers: Lightning CSS
+ * (Next.js with Turbopack) rejects `composes` inside @layer or any nesting.
+ * The composed classes keep their own layers. */
+.base {
+  composes: base from '../page-frame/page-frame.module.css';
+}
+
+.skipLink {
+  composes: skipLink from '../page-frame/page-frame.module.css';
+}
+
+.frame {
+  composes: frame from '../page-frame/page-frame.module.css';
+}
+
+.withSidebar {
+  composes: withSidebar from '../page-frame/page-frame.module.css';
+}
+
+.withToc {
+  composes: withToc from '../page-frame/page-frame.module.css';
+}
+
+.sidebar {
+  composes: sidebar from '../page-frame/page-frame.module.css';
+}
+
+.main {
+  composes: main from '../page-frame/page-frame.module.css';
+}
+
+.tocBar {
+  composes: tocBar from '../page-frame/page-frame.module.css';
+}
+
+.toc {
+  composes: toc from '../page-frame/page-frame.module.css';
+}
+
+/* The menu Button's own look, hover and press, on a link. */
+.menuLink {
+  composes: menuTrigger from '../../navigation/nav-drawer/nav-drawer.module.css';
+}
+
+.menuLabel {
+  composes: menuLabel from '../../navigation/nav-drawer/nav-drawer.module.css';
+}
+
+@layer base {
+  /*
+   * The page's safe margin: the system's page margin, and never less than
+   * --fgd-size-file-tabs-control (24 px), the room a hanging ⋮ needs. So 24
+   * px on a phone and from --sm-n-above, 32 px from --md-n-above and 40 px
+   * from --lg-n-above. The drawer's sheet is mounted outside the layout and
+   * takes the same, so its bar lies over the header's.
+   */
+  .base,
+  .sheet {
+    --fgd-page-safe-margin: max(var(--fgd-space-margin), var(--fgd-size-file-tabs-control));
+  }
+
+  /*
+   * The header: the Navigation Bar in its brand strip, over its rule, with
+   * its Ground's two seams; what the app says there is besides; and over it
+   * this layout's own seam, and that of the page ground round the layout,
+   * where there is one.
+   */
+  .base {
+    --app-layout-bar: calc(var(--fgd-size-bar-header) + var(--border-size-2-25) + 3 * var(--border-size-1));
+    --fgd-page-header: calc(
+      var(--app-layout-bar) + var(--fgd-page-header-extra, 0px) + var(--border-size-1) + var(--page-frame-seam, 0px)
+    );
+  }
+
+  /* With no header, no bar. */
+  .bare {
+    --app-layout-bar: 0px;
+  }
+
+  /*
+   * The columns, --fgd-container-wide at most between the margins, as the
+   * Navigation Bar's `wide` box is, so the two line up at every width. What
+   * the device draws over a side of the screen is added to that side's
+   * margin [D272]. The columns are as tall as what the window has left, so
+   * the sidebar's rule runs to its foot beside a short page, and a footer
+   * stands there.
+   */
+  .frame {
+    --app-layout-start: calc(var(--fgd-page-safe-margin) + var(--fgd-safe-inline-start));
+    --app-layout-end: calc(var(--fgd-page-safe-margin) + var(--fgd-safe-inline-end));
+    --app-layout-strip-start: var(--app-layout-start);
+
+    flex: 1 0 auto;
+    column-gap: var(--fgd-page-safe-margin);
+    inline-size: 100%;
+    max-inline-size: calc(var(--fgd-container-wide) + var(--app-layout-start) + var(--app-layout-end));
+    padding-inline: var(--app-layout-start) var(--app-layout-end);
+  }
+
+  .main {
+    --fgd-page-pinned: 0px;
+    --fgd-page-start: calc(var(--fgd-page-header) + var(--fgd-page-pinned) + var(--size-px-7-5));
+  }
+
+  @media (--xl-n-below) {
+    .main:has(> .tocBar:not(:empty)) {
+      --fgd-page-pinned: calc(var(--fgd-size-control-xl) + var(--border-size-1));
+    }
+  }
+
+  /* The strip of contents runs over both margins, so what hangs in them scrolls under it. */
+  .tocBar {
+    margin-inline: calc(-1 * var(--app-layout-strip-start)) calc(-1 * var(--app-layout-end));
+    padding-inline: var(--app-layout-strip-start) var(--app-layout-end);
+  }
+
+  @media (--fgd-nav-inline-n-above) {
+    /* Beside the sidebar the page's start margin is the gap from its rule. */
+    .withSidebar {
+      --app-layout-strip-start: var(--fgd-page-safe-margin);
+    }
+  }
+
+  /* As a button's label sits in the width it reserves. */
+  .menuLabel {
+    text-align: center;
+  }
+
+  /* ── The page ──────────────────────────────────────────────────────── */
+
+  /* One cell, which the page and what stands in for the next one share. */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: var(--fgd-page-width);
+  }
+
+  .content,
+  .pending {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+
+  .footer {
+    flex: none;
+  }
+
+  /*
+   * The page being left, while the next is on its way: unseen, and still as
+   * long as it was, so where somebody had got to in it is where Back takes
+   * them. So is the footer, which what stands in may lie over. Hidden by
+   * opacity as well: a part that says `visibility: visible` of itself (a
+   * disabled Button's glyph, a Table's cue, a Scroll Area's edge) shows
+   * through a hidden ancestor, and nothing shows through this one. It is 0
+   * and never on its way there: nothing fades, and nothing is translucent.
+   */
+  .leaving {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /*
+   * What stands in for the next page is held as far down the window as that
+   * page will begin, wherever in the last one they are. It can only be held
+   * within its own box, which would end where the page being left does, and
+   * push a tall one up off the window from there. So the box runs on past
+   * the foot of the layout, which clips it (below), and the stand-in is no
+   * taller than what the window has room for: it always has room to stay.
+   */
+  .pending {
+    margin-block-end: calc(-100 * 100dvh);
+  }
+
+  .standIn {
+    position: sticky;
+    inset-block-start: var(--fgd-page-start);
+    max-block-size: calc(100dvh - var(--fgd-page-start));
+    overflow-y: clip;
+  }
+
+  /* The contents too, the line or the column: under where the header will be, and not where they are pinned once that has scrolled away. */
+  .waiting .tocBar,
+  .waiting .toc {
+    inset-block-start: var(--fgd-page-header);
+  }
+}
+
+@layer variants {
+  /* Over the composed Ground's own display. */
+  .base {
+    display: flex;
+    flex-direction: column;
+    /* All of what it is put in, a flex row too, where it would be only as wide as its page. */
+    inline-size: 100%;
+  }
+
+  /*
+   * While a page is on its way, what runs past the layout's foot (`pending`)
+   * is not to make the page any longer. Nothing here says `overflow-anchor`:
+   * the browser makes up for a line of contents coming over the page being
+   * left, and again for its going, so whoever turns back is where they were.
+   * Told not to for the while between, or for a part of the page, it makes up
+   * for one of the two.
+   */
+  .waiting {
+    overflow-y: clip;
+  }
+
+  .widthStep {
+    --fgd-page-width: var(--fgd-container-step);
+  }
+
+  .widthText {
+    --fgd-page-width: var(--fgd-container-text);
+  }
+
+  .widthWide {
+    --fgd-page-width: var(--fgd-container-editor);
+  }
+
+  /* A step alone in the middle. */
+  .widthStep .page {
+    margin-inline: auto;
+  }
+}
+
+@layer states {
+  /* Focus goes to the page itself while the next is on its way, and to the next by the skip link: a place to go on from, and nothing to press. */
+  .main:focus {
+    outline: none;
+  }
+
+  .menuLink,
+  .closed {
+    display: none;
+  }
+
+  /*
+   * Without scripting the menu Button could open nothing, so a link of the
+   * same words stands in its place and goes to the sidebar, which shows at
+   * the top of the page while it is the address's target. The link that then
+   * takes its place closes it, by going to a target that is fixed to the
+   * window: nothing scrolls, wherever they are.
+   */
+  @media (scripting: none) {
+    .menuButton {
+      display: none;
+    }
+
+    .menuOpen {
+      display: inline-flex;
+    }
+
+    .base:has(.sidebar:target) .menuOpen {
+      display: none;
+    }
+
+    .base:has(.sidebar:target) .menuClose {
+      display: inline-flex;
+    }
+
+    .sidebar:target {
+      display: block;
+      padding-block-start: var(--size-px-7-5);
+      scroll-margin-block-start: var(--fgd-page-header);
+    }
+
+    /* The list is as tall as it is, however short the page under it. */
+    .frame:has(> .sidebar:target) {
+      grid-template-rows: auto 1fr;
+    }
+
+    .closed {
+      position: fixed;
+      display: block;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+    }
+  }
+
+  /* From here on the sidebar has its column. */
+  @media (--fgd-nav-inline-n-above) {
+    .base .menuLink {
+      display: none;
+    }
+
+    .frame:has(> .sidebar:target) {
+      grid-template-rows: none;
+    }
+  }
+
+  /*
+   * Nor could the contents' compact bar open its list: where there is no
+   * column for it, the list itself stands over the page.
+   */
+  @media (scripting: none) and (--xl-n-below) {
+    .main:has(> .tocBar:not(:empty)) {
+      --fgd-page-pinned: 0px;
+    }
+
+    .tocBar {
+      display: none;
+    }
+
+    .withToc,
+    .withToc:has(> .sidebar:target) {
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .withToc .sidebar {
+      grid-row: 1;
+    }
+
+    .toc:not(:empty) {
+      display: block;
+      grid-row: 2;
+      padding-block-start: var(--size-px-7-5);
+    }
+
+    .withToc .main {
+      grid-row: 3;
+    }
+
+    .withToc .main [id] {
+      scroll-margin-block-start: 0;
+    }
+  }
+
+  @media (scripting: none) and (--xl-n-below) and (--fgd-nav-inline-n-above) {
+    .withSidebar.withToc .sidebar,
+    .withSidebar.withToc::before {
+      grid-row: 1 / span 3;
+    }
+
+    .withSidebar.withToc .toc,
+    .withSidebar.withToc .main {
+      grid-column: 2;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* The page prints alone (§7.7), across the sheet; and the page itself, not what stands in for the next. */
+    .base {
+      --fgd-page-safe-margin: 0px;
+
+      display: block;
+      min-block-size: 0;
+    }
+
+    .page {
+      display: block;
+      max-inline-size: none;
+    }
+
+    .waiting {
+      overflow: visible;
+    }
+
+    .leaving {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .pending,
+    .menuLink {
+      display: none;
+    }
+  }
+}

@@ -161,13 +161,14 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
   /** The current page's URL path, shared with the menu, drawer and utility links. */
   currentPath?: string
   /**
-   * The skip link's target. Default "#main". Inside the docs layout, which
-   * renders the page's skip link itself, the bar renders none.
+   * The skip link's target. Default "#main". Inside the docs layout or the
+   * app layout, which render the page's skip link themselves, the bar
+   * renders none.
    */
   skipHref?: string
   /**
    * The skip link's words: "Skip to main content". Pass `null` inside the
-   * docs layout, whose own skip link comes first.
+   * docs layout or the app layout, whose own skip link comes first.
    */
   skipLabel: React.ReactNode
   /** `true`: the stacked masthead. Default `false`. */
@@ -179,7 +180,8 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
   /**
    * `true`: the bar's content box, and the utility row's, run to
    * `--fgd-container-wide` rather than `--fgd-container-content`, aligned
-   * with a wide page frame: the docs layout's columns [D202]. Default `false`.
+   * with a wide page frame: the docs layout's or the app layout's columns
+   * [D202]. Default `false`.
    */
   wide?: NavigationBarVariants['wide']
   /** How the header docks. Default `none`. */

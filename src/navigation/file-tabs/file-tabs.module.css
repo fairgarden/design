@@ -40,6 +40,8 @@
  *   --file-tab-inset           a tab's side padding
  *   --file-tab-pad-start/-end  each tab's side padding, grown by the tuck on a tucked side
  *   --file-tabs-top            the room above the tabs
+ *   --file-tabs-reach          how far a FileTabsControl's hit area reaches in over the header's end, where
+ *                              the tabs stop short of it: 0 but in an App Layout
  *   --file-tabs-block          the header's height with its rule: the room above plus the tabs
  */
 
@@ -93,6 +95,9 @@
    * the first paint never moves what's below.
    */
   .header {
+    /* How far a FileTabsControl's hit area reaches in over the header's end: 0 but where the page's safe margin is narrower than it (App Layout). */
+    --file-tabs-reach: max(0px, var(--fgd-size-hit) - var(--fgd-page-safe-margin, var(--fgd-size-hit)));
+
     position: relative;
     box-sizing: border-box;
     block-size: var(--file-tabs-block);
@@ -374,7 +379,11 @@
    * host's edge line (the source's 20 px), with rounded outer corners. Its
    * drawn shape (`::after`) sits under its glyph; its hit area (`::before`)
    * is --fgd-size-hit wide from the host's outer edge, all of it in the
-   * gutter and none over the tabs.
+   * gutter and none over the tabs. Where the page has a safe margin
+   * narrower than that (App Layout), it fills the margin and takes the rest
+   * inward (`--file-tabs-reach`), at the host's end, so it is as wide and
+   * never past the margin. The tabs stop short of it (below), so each has
+   * the whole of its own.
    */
   .control {
     position: relative;
@@ -407,7 +416,7 @@
     content: '';
     position: absolute;
     inset-block: 0;
-    inset-inline-start: 0;
+    inset-inline-start: calc(-1 * var(--file-tabs-reach));
     inline-size: var(--fgd-size-hit);
   }
 
@@ -481,6 +490,11 @@
     align-items: stretch;
   }
 
+  /* Beside a FileTabsControl whose hit area reaches inward, the tabs, and the row they scroll in, end where it begins. */
+  .header[data-tablist] > .bar:has(> .side > .controls > .control) > .lead {
+    margin-inline-end: calc(var(--file-tabs-reach) - var(--border-size-1));
+  }
+
   /* The strip's native scrollbar lies on the host's --primary1 face, or on the ground with `frameNone` [D207]. */
   .header[data-tablist] > .bar > .lead > .list {
     --role-scrollbar-track: var(--primary1);
@@ -494,6 +508,31 @@
 
   .frameNone[data-tablist] > .bar > .lead > .list {
     --role-scrollbar-track: var(--role-ground);
+  }
+
+  /*
+   * Where the row stops short of the header's end (`--file-tabs-reach`), a
+   * tab cut there takes an edge of its own, for as long as there is more to
+   * scroll to: a line at the end of what can be seen, as tall as the tabs. A
+   * state on the row's own scroll, as a Scroll Area's edges are, so a row
+   * that fits has none; elsewhere the frame's edge is the cut.
+   */
+  @supports (animation-timeline: scroll()) {
+    .header[data-tablist] > .bar > .lead > .list::after {
+      content: '';
+      position: sticky;
+      z-index: var(--layer-2);
+      inset-inline-end: 0;
+      flex: none;
+      box-sizing: border-box;
+      block-size: var(--fgd-size-hit);
+      margin-inline-start: calc(-1 * min(var(--border-size-1), var(--file-tabs-reach)));
+      border-inline-end: min(var(--border-size-1), var(--file-tabs-reach)) solid var(--role-rule);
+      visibility: hidden;
+      pointer-events: none;
+      animation: cutEdgeState linear both;
+      animation-timeline: scroll(nearest inline);
+    }
   }
 
   /*
@@ -591,6 +630,10 @@
    */
   .frameNone > .bar:has(> .side > .controls > .control) > .lead {
     margin-inline-end: 0;
+  }
+
+  .frameNone[data-tablist] > .bar:has(> .side > .controls > .control) > .lead {
+    margin-inline-end: var(--file-tabs-reach);
   }
 
   .frameNone > .bar > .side:has(> .controls > .control) {
@@ -874,6 +917,7 @@
 
     .bar::before,
     .bar::after,
+    .list::after,
     .side {
       display: none;
     }
@@ -919,5 +963,17 @@
     .edge {
       display: none;
     }
+  }
+}
+
+/* The cut tab's edge shows until the row reaches its end, where the last tab has one. */
+@keyframes cutEdgeState {
+  0%,
+  99.9% {
+    visibility: visible;
+  }
+
+  100% {
+    visibility: hidden;
   }
 }

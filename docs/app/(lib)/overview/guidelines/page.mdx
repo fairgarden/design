@@ -67,15 +67,16 @@ Never put a box in a box.
 
 | The page is | Frame |
 | --- | --- |
-| One of an app's, or of a handbook | [Docs Layout](../../page/docs-layout/page.mdx), with a `wide` [Navigation Bar](../../navigation/navigation-bar/page.mdx) and a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) |
-| One step on the way somewhere: signing in, agreeing, confirming | The bar with the logo alone, and a 30-unit column in the middle |
+| One of an app's | [App Layout](../../page/app-layout/page.mdx), with a `wide` [Navigation Bar](../../navigation/navigation-bar/page.mdx) and a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) |
+| One step on the way somewhere: signing in, agreeing, confirming | App Layout with `width="step"`: the bar with the logo alone, and a 30-unit column in the middle |
+| One of a handbook's, or of documentation | [Docs Layout](../../page/docs-layout/page.mdx), with the same bar and sidebar |
 | A site's: a home page, an article | The bar with a [Navigation Menu](../../navigation/navigation-menu/page.mdx), full-width bands, a [Footer](../../page/footer/page.mdx) |
 
 **The bar says where you are and who you are:** the logo, search, the account menu, one action. It is the same on every page of every app on a site, so put nothing in it that belongs to one page.
 
 **The sidebar says which page.** List the app's pages in one or two groups, named as their titles are. Two pages that always go together are one page; a page with five sections that don't is five. Give a page the sidebar only if the sidebar lists it: a step has nothing to wander off to.
 
-Below 1024 px the sidebar is the bar's drawer. Pass both the same `items`, through `DocsLayoutDrawer`.
+Below 1024 px the sidebar is the bar's drawer, through `AppLayoutDrawer`, or `DocsLayoutDrawer` in documentation. It shows the layout's own `sidebar`, so there is one list to keep.
 
 ## Keep one next step
 
@@ -112,7 +113,7 @@ Measure it: hold the requests back in a browser test, note where every part is, 
 
 ## Mind the measure
 
-- A form or a step runs to 30 units, a page beside a sidebar to about 46, running text to `--fgd-measure-reading`. The room left over stays empty. A unit is `--fgd-rem` (16 px at the default text size): write `calc(30 * var(--fgd-rem))`, not `30rem`, since on Apple devices `rem` is the system's text size (17 px on iOS, 13 px on macOS) and `--fgd-rem` corrects it.
+- A form or a step runs to 30 units, a page beside a sidebar to 48, running text to `--fgd-measure-reading`. The App Layout's `width` sets the first two, and 76 for an editor with its preview beside it. The room left over stays empty. A unit is `--fgd-rem` (16 px at the default text size): write `calc(30 * var(--fgd-rem))`, not `30rem`, since on Apple devices `rem` is the system's text size (17 px on iOS, 13 px on macOS) and `--fgd-rem` corrects it.
 - One `h1` to a page, the same words as its entry in the sidebar. Sections are `h2`. Pick the size with a [type role](../typography/page.mdx), not with the heading's level.
 - `--size-px-7` (32 px) between the parts of a page, `--size-px-2-5` (12 px) between a title and what explains it, or an Alert and its Button. Things that belong together are nearer each other than anything else.
 

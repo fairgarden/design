@@ -3,16 +3,10 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { Ground } from '../../foundations/ground'
-import { NavDrawer, type NavDrawerProps } from '../../navigation/nav-drawer'
-import {
-  TableOfContentsContext,
-  type TableOfContentsContextValue,
-} from '../../navigation/table-of-contents'
-import { cx } from '../../utils/className'
-import { SkipLinkContext } from '../../utils/frame'
+import type { NavDrawerProps } from '../../navigation/nav-drawer'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
-import { isPageGroundPreset, useScope, type PageGroundPreset } from '../../utils/scope'
+import type { PageGroundPreset } from '../../utils/scope'
+import { PageFrame, PageFrameContext, PageFrameDrawer, type PageFrameContextValue } from '../page-frame/PageFrame'
 import styles from './docs-layout.module.css'
 
 /*
@@ -21,7 +15,9 @@ import styles from './docs-layout.module.css'
  * the page, and an optional table of contents.
  *
  * Implementation (CSS Modules + CVA)
- * - Module: docs-layout.module.css; CVA function `docsLayout`.
+ * - Module: docs-layout.module.css; CVA function `docsLayout`. The parts
+ *   and their placement are the page frame's, shared with the App Layout
+ *   (../page-frame).
  * - Axes: `primary`, `secondary` → scales module classes, applied through
  *   the root's Ground.
  * - Compound variants: none. Defaults: none; color axes none.
@@ -52,16 +48,11 @@ export const docsLayout = cva(styles.base, {
 
 type DocsLayoutVariants = VariantProps<typeof docsLayout>
 
-interface DocsLayoutContextValue {
-  /** The sidebar navigation, repeated in the drawer below the threshold. */
-  sidebar: React.ReactNode
-  /** The in-flow sidebar column. */
-  sidebarRef: React.RefObject<HTMLDivElement | null>
-}
+/** What the layout tells its drawer: the page frame's, under this layout's name. */
+interface DocsLayoutContextValue extends PageFrameContextValue {}
 
 /** Provided by DocsLayout; read by DocsLayoutDrawer. */
-export const DocsLayoutContext = React.createContext<DocsLayoutContextValue | null>(null)
-DocsLayoutContext.displayName = 'DocsLayoutContext'
+export const DocsLayoutContext: React.Context<DocsLayoutContextValue | null> = PageFrameContext
 
 /** Props for DocsLayout: `div` props, the frame's slots, the page ground and the color axes. */
 export type DocsLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
@@ -115,70 +106,9 @@ export type DocsLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children
  * page alone.
  */
 export function DocsLayout(props: DocsLayoutProps) {
-  const {
-    header,
-    sidebar,
-    toc,
-    children,
-    footer,
-    preset: presetProp,
-    mainId = 'main',
-    skipLabel,
-    primary,
-    secondary,
-    className,
-    ...rest
-  } = props
-
-  const scope = useScope()
-  const preset: PageGroundPreset =
-    presetProp ?? (isPageGroundPreset(scope.ground) ? scope.ground : 'paper')
-  const sidebarRef = React.useRef<HTMLDivElement | null>(null)
-  const context = React.useMemo<DocsLayoutContextValue>(() => ({ sidebar, sidebarRef }), [sidebar])
-  const hasSidebar = sidebar != null && sidebar !== false
-  const hasToc = toc != null && toc !== false
-
-  return (
-    <SkipLinkContext.Provider value>
-      <DocsLayoutContext.Provider value={context}>
-        <Ground
-          {...rest}
-          kind="band"
-          preset={preset}
-          primary={primary ?? undefined}
-          secondary={secondary ?? undefined}
-          render={<div />}
-          className={docsLayout({ className })}
-        >
-          <a className={styles.skipLink} href={`#${mainId}`}>
-            {skipLabel}
-          </a>
-          {header}
-          <div className={cx(styles.frame, hasSidebar && styles.withSidebar, hasToc && styles.withToc)}>
-            {hasSidebar ? (
-              <div ref={sidebarRef} className={styles.sidebar}>
-                {sidebar}
-              </div>
-            ) : null}
-            <main id={mainId} className={styles.main}>
-              {hasToc ? (
-                <div className={styles.tocBar}>
-                  <TableOfContentsContext.Provider value={BAR}>{toc}</TableOfContentsContext.Provider>
-                </div>
-              ) : null}
-              {children}
-            </main>
-            {hasToc ? <div className={styles.toc}>{toc}</div> : null}
-          </div>
-          {footer}
-        </Ground>
-      </DocsLayoutContext.Provider>
-    </SkipLinkContext.Provider>
-  )
+  const { mainId = 'main', className, ...rest } = props
+  return <PageFrame {...rest} parts={styles} mainId={mainId} className={docsLayout({ className })} />
 }
-
-/** Below --xl-n-above the one `toc` draws as the compact bar. */
-const BAR: TableOfContentsContextValue = { kind: 'bar' }
 
 /** Props for DocsLayoutDrawer: NavDrawer's, less the list it builds itself. */
 export type DocsLayoutDrawerProps = Omit<NavDrawerProps, 'nav' | 'sections' | 'children' | 'navLabel'>
@@ -195,23 +125,5 @@ export type DocsLayoutDrawerProps = Omit<NavDrawerProps, 'nav' | 'sections' | 'c
  * sidebar column's current link.
  */
 export function DocsLayoutDrawer(props: DocsLayoutDrawerProps) {
-  const { triggerClassName, ...rest } = props
-  const layout = React.useContext(DocsLayoutContext)
-  const inlineTarget = React.useCallback(() => {
-    const column = layout?.sidebarRef.current
-    return (
-      column?.querySelector<HTMLElement>('a[aria-current="page"]') ??
-      column?.querySelector<HTMLElement>('a[href]') ??
-      null
-    )
-  }, [layout])
-  return (
-    <NavDrawer
-      {...rest}
-      // Outside a layout there is no sidebar to show.
-      nav={<>{layout?.sidebar}</>}
-      inlineTarget={inlineTarget}
-      triggerClassName={cx(styles.drawerTrigger, triggerClassName)}
-    />
-  )
+  return <PageFrameDrawer {...props} />
 }
