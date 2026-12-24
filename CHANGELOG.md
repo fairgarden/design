@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.9
+
 ## 0.1.0-alpha.8
 
 - Icons: `print`, `delete`, `send`, `undo`, `history`, `visibility`, `difference` and `smart_toy` join the inventory. `send` and `undo` mirror in right-to-left ([#29](https://github.com/fairgarden/design/pull/29))
