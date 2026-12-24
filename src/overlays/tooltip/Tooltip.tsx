@@ -100,6 +100,20 @@ export function Tooltip<Payload = unknown>(props: TooltipProps<Payload>) {
   return <BaseTooltip.Root<Payload> {...props} />
 }
 
+/** Ties triggers anywhere on the page to one tooltip: see `createTooltipHandle`. */
+export type TooltipHandle<Payload = unknown> = BaseTooltip.Handle<Payload>
+
+/**
+ * One tooltip for many triggers, such as a button beside each paragraph of a
+ * long text. Give the handle to the one `Tooltip` and to each
+ * `TooltipTrigger`, wherever it is, with its own `payload`; the Tooltip's
+ * children, as a function, say the words from it. Make it once, outside a
+ * component, in a client module.
+ */
+export function createTooltipHandle<Payload = unknown>(): TooltipHandle<Payload> {
+  return BaseTooltip.createHandle<Payload>()
+}
+
 /** Props for TooltipTrigger: Base UI Tooltip Trigger props plus the trigger form. */
 export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload> & {
   /**

@@ -95,6 +95,20 @@
     font-synthesis-style: auto;
   }
 
+  /*
+   * What is docked at the window's foot lies over the page [D281]. The page
+   * scrolls what it goes to clear of it, a focused control as much as a link's
+   * target, and has as much room past its end, so its last line can be read.
+   * 0 while nothing is docked: utils/dockedFoot.ts says how much there is.
+   */
+  :where(html) {
+    scroll-padding-block-end: var(--fgd-docked-foot, 0px);
+  }
+
+  :where(body) {
+    padding-block-end: var(--fgd-docked-foot, 0px);
+  }
+
   @media (--motionOK) {
     :where(html) {
       scroll-behavior: smooth;
@@ -188,6 +202,20 @@
     text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-1-5);
     text-underline-offset: 0.15em;
+  }
+
+  /*
+   * A highlight: the system's yellow behind words that keep their own ink
+   * [D279]. `Mark` (content/mark) adds the ends. A link in it has the text's
+   * ink for its line, and for its words under a pointer: on dark heather
+   * --role-accent is 2.25:1 on the fill, and --role-link-hover 3.01 on tide's.
+   */
+  :where(mark) {
+    --role-accent: var(--primary12);
+    --role-link-hover: var(--primary12);
+
+    background-color: var(--role-highlight);
+    color: inherit;
   }
 
   /* Firefox dims placeholders with opacity; cancel it so no text is translucent. */

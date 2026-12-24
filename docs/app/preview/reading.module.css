@@ -1,0 +1,4 @@
+/* A preview of a text alone has the page's margins round it, and enough under it to scroll. */
+.page {
+  padding: var(--size-px-9) var(--fgd-space-margin) 100vh;
+}

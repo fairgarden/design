@@ -123,6 +123,13 @@ test('an app layout’s menu has a link to the sidebar and one back, for where t
   assert.doesNotMatch(framed({ sidebar: undefined }), /menuLink/)
 })
 
+test('an app layout has a place for a docked panel, empty and no box until there is one, and out of reach with the page being left', () => {
+  assert.match(framed(), /<\/main><div class="panelPlace"><\/div>/)
+  // Last in the frame: after the page, and after its contents.
+  assert.match(framed({ toc: 'The contents' }), /class="toc">The contents<\/div><div class="panelPlace"><\/div>/)
+  assert.match(framed({ pending: 'The next page' }), /<div class="panelPlace leaving" inert=""><\/div>/)
+})
+
 test('the page being left stays under what stands in for the next, out of reach', () => {
   const there = framed()
   assert.match(there, /<div class="content">The page</)

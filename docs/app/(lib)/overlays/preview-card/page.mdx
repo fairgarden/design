@@ -31,6 +31,25 @@ import { DemoPreviewCardBasic } from './demos/basic'
 
 [See Demo](./demos/basic/)
 
+## One card for many links
+
+A text full of links, such as citations, needs one card and not one for each. Make a handle with `createPreviewCardHandle`, once and outside a component, and give it to the `PreviewCard` and to every `PreviewCardTrigger`. The card draws itself from the `payload` of the link it is at, as a [Tooltip](../tooltip/page.mdx) does:
+
+```tsx
+const citation = createPreviewCardHandle<{ title: string; domain: string }>()
+
+<PreviewCardTrigger handle={citation} payload={oaks} href={oaks.href}>{oaks.title}</PreviewCardTrigger>
+
+<PreviewCard handle={citation}>
+  {({ payload }) => (
+    <PreviewCardPopup>
+      <PreviewCardTitle>{payload?.title}</PreviewCardTitle>
+      <PreviewCardDomain>{payload?.domain}</PreviewCardDomain>
+    </PreviewCardPopup>
+  )}
+</PreviewCard>
+```
+
 ## API Reference
 
 import { TypesPreviewCard, TypesPreviewCardAdditional } from './types'
@@ -40,6 +59,10 @@ import { TypesPreviewCard, TypesPreviewCardAdditional } from './types'
 <TypesPreviewCard.PreviewCard />
 
 <TypesPreviewCard.PreviewCardTrigger />
+
+### createPreviewCardHandle
+
+<TypesPreviewCard.createPreviewCardHandle />
 
 ### PreviewCardPopup and PreviewCardArrow
 

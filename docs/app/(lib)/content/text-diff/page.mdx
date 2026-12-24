@@ -3,7 +3,7 @@
 Two versions of a text compared paragraph by paragraph and word by word: a proposed amendment against the bylaws in force, a policy's revision, a motion as moved and as amended.
 
 ```tsx
-import { TextDiff, diffText } from '@fairgarden/design/content/text-diff'
+import { TextDiff, diffText, rowText } from '@fairgarden/design/content/text-diff'
 ```
 
 Deletions are struck through and insertions double-underlined, the redline convention, so a change reads in one ink, on paper and under forced colors, and an insertion never passes for a link. The strike is `--role-danger-text`, red, and the double underline `--role-success-text`, green, whatever the page’s own colors. Both are [named by meaning](../../overview/color/page.mdx). Paragraphs are separated by a blank line. Paragraphs are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn't touch. Chinese and Japanese, written without spaces, are compared character by character.
@@ -44,9 +44,29 @@ import { DemoTextDiffFolds } from './demos/folds'
 
 [See Demo](./demos/folds/)
 
+## Commented on
+
+import { DemoTextDiffCommented } from './demos/commented'
+
+<DemoTextDiffCommented.Title />
+
+People can say something about particular words of a change. `marks` highlights them as a [Mark](../mark/page.mdx), under the lines that say what changed. `asides` is a place beside each paragraph, at its end, for the way to comment on it and how many have. A mark counts the characters of `rowText(row)`: the row as it is seen, with what was taken out and what was put in. A marked paragraph stays in view, and doesn't fold.
+
+A mark can be of one version alone: something said of a paragraph before it was drawn together with what replaces it. Pass `side`, `before` or `after`, and only that version's words are marked, with a bar at the first and at the last of them, whichever paragraphs those are in. For a mark over several paragraphs it can be a list, one for each. Anything else, such as the `null` a database gives, is no side.
+
+<DemoTextDiffCommented phone />
+
+[See Demo](./demos/commented/)
+
+`asides` is a list by paragraph, not a function, so a server can pass it. With one, every paragraph keeps the room, `--fgd-text-diff-aside` wide, so the words stay where they are when the first comment comes. `rowIdPrefix` gives each paragraph an `id` to link to. None of it prints but the marks.
+
+For people to comment on the words they select, put the Text Diff in an [Annotated Text](../annotated-text/page.mdx) and give it a `source`. They can do that in the `inline` kind only, for now: in `split`, each side has part of a paragraph. Its marks and asides work in both.
+
+**In Chromium a third click stops at the first change or mark**, at the label that is only read out. In an Annotated Text it takes the whole paragraph. Dragging and the keyboard work everywhere.
+
 ## The changes as data
 
-`diffText(before, after)` returns the comparison the component shows: rows that are `equal`, `deleted`, `inserted` or `changed`, a changed row holding its segments. Use it to count the changes in a summary, or to compare on the server.
+`diffText(before, after)` returns the comparison the component shows: rows that are `equal`, `deleted`, `inserted` or `changed`, a changed row holding its segments. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, whole or in part, in place of the two texts: nothing is compared twice, and the numbers in `marks` and `asides` are your own rows'.
 
 ## API Reference
 
@@ -56,7 +76,7 @@ import { TypesTextDiff, TypesTextDiffAdditional } from './types'
 
 <TypesTextDiff.TextDiff />
 
-### diffText
+### diffText and rowText
 
 <TypesTextDiff.diffText />
 

@@ -144,6 +144,28 @@ test.describe('on a page in Arabic', () => {
     expect(leading).toBeCloseTo(1.1, 2)
   })
 
+  for (const lang of ['ar', 'he']) {
+    test(`a highlight’s bars are where its words begin and end: ${lang}`, async ({ page }) => {
+      const at = await page.locator(`p[lang="${lang}"] mark`).evaluate((mark) => {
+        const words = mark.firstChild as Text
+        const letter = (index: number) => {
+          const range = document.createRange()
+          range.setStart(words, index)
+          range.setEnd(words, index + 1)
+          return range.getBoundingClientRect()
+        }
+        const { left, right } = mark.getBoundingClientRect()
+        const { borderLeftWidth, borderRightWidth } = getComputedStyle(mark)
+        return { left, right, bars: [borderLeftWidth, borderRightWidth], first: letter(0).right, last: letter(words.length - 1).left, lines: mark.getClientRects().length }
+      })
+      expect(at.lines).toBe(1)
+      // The first letter is against the bar at the right, the last against the one at the left.
+      expect(at.bars).toEqual(['2px', '2px'])
+      expect(Math.abs(at.right - 2 - at.first)).toBeLessThan(1)
+      expect(Math.abs(at.left + 2 - at.last)).toBeLessThan(1)
+    })
+  }
+
   test('a plot kept left to right sits in a figure that reads right to left', async ({ page }) => {
     const chart = page.getByTestId('time')
     const years = chart.locator('[class*="_plotBars"] [class*="_categoryTick"]')

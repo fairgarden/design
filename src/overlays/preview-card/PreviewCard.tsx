@@ -59,16 +59,30 @@ export function PreviewCard<Payload = unknown>(props: PreviewCardProps<Payload>)
   return <BasePreviewCard.Root<Payload> {...props} />
 }
 
+/** Ties links anywhere on the page to one preview card: see `createPreviewCardHandle`. */
+export type PreviewCardHandle<Payload = unknown> = BasePreviewCard.Handle<Payload>
+
+/**
+ * One preview card for many links, such as every citation in a text. Give
+ * the handle to the one `PreviewCard` and to each `PreviewCardTrigger`,
+ * wherever it is, with its own `payload`; the card's children, as a
+ * function, draw it from that. Make it once, outside a component, in a
+ * client module.
+ */
+export function createPreviewCardHandle<Payload = unknown>(): PreviewCardHandle<Payload> {
+  return BasePreviewCard.createHandle<Payload>()
+}
+
 /** Props for PreviewCardTrigger: Link props plus the hover delays and Base UI's trigger options. */
-export type PreviewCardTriggerProps = LinkProps & {
+export type PreviewCardTriggerProps<Payload = unknown> = LinkProps & {
   /** Hover time before the card opens, in ms. Default 600. */
   delay?: number
   /** Time after the pointer leaves before the card closes, in ms. Default 300. */
   closeDelay?: number
-  /** Associates a detached trigger with a PreviewCard created by `PreviewCard.createHandle`. */
-  handle?: BasePreviewCard.Trigger.Props['handle']
-  /** A payload handed to the PreviewCard's children function when this trigger opens it. */
-  payload?: unknown
+  /** Ties the link to a PreviewCard elsewhere on the page: a `createPreviewCardHandle()` that both are given. */
+  handle?: PreviewCardHandle<Payload>
+  /** Handed to the PreviewCard's children, a function, while this link has it open. */
+  payload?: Payload
 }
 
 /**
@@ -76,10 +90,10 @@ export type PreviewCardTriggerProps = LinkProps & {
  * by default, so it navigates and prints like any link [D79]. The card is
  * never the only route to its information.
  */
-export function PreviewCardTrigger(props: PreviewCardTriggerProps) {
+export function PreviewCardTrigger<Payload = unknown>(props: PreviewCardTriggerProps<Payload>) {
   const { delay = 600, closeDelay = 300, handle, payload, ...linkProps } = props
   return (
-    <BasePreviewCard.Trigger
+    <BasePreviewCard.Trigger<Payload>
       delay={delay}
       closeDelay={closeDelay}
       handle={handle}

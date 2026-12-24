@@ -122,7 +122,10 @@ type SidebarNavItem = {
     | 'history'
     | 'visibility'
     | 'difference'
-    | 'smart_toy';
+    | 'smart_toy'
+    | 'comment'
+    | 'add_comment'
+    | 'settings';
   /** A count at the row's end: new applications, unread messages. `0` shows none. */
   count?: number;
   /** A status glyph at the row's end: a page that needs attention. */

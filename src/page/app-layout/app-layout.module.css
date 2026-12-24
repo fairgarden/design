@@ -8,7 +8,7 @@
  * that pins the contents' compact bar), toc (its sticky column).
  * Its own: page (the page's own column in `main`, as wide as `width` says),
  * content, leaving, pending and standIn (the next page's stand-in over the
- * page being left), footer, waiting and bare (the root's, while a page is on
+ * page being left), panelPlace (where a Docked Panel is drawn, §10.27), footer, waiting and bare (the root's, while a page is on
  * its way and with no header), sheet (the drawer's), menuButton, menuLink,
  * menuOpen, menuClose, menuLabel and closed (the menu where scripting is
  * off).
@@ -122,9 +122,13 @@
     --app-layout-strip-start: var(--app-layout-start);
 
     flex: 1 0 auto;
+    --app-layout-most: calc(var(--fgd-container-wide) + var(--app-layout-start) + var(--app-layout-end));
+
+    /* A panel's place is set by its columns, and takes none of them (below). */
+    position: relative;
     column-gap: var(--fgd-page-safe-margin);
     inline-size: 100%;
-    max-inline-size: calc(var(--fgd-container-wide) + var(--app-layout-start) + var(--app-layout-end));
+    max-inline-size: var(--app-layout-most);
     padding-inline: var(--app-layout-start) var(--app-layout-end);
   }
 
@@ -146,10 +150,39 @@
   }
 
   @media (--fgd-nav-inline-n-above) {
-    /* Beside the sidebar the page's start margin is the gap from its rule. */
+    /* Beside the sidebar the page's start margin is the gap from its rule; and a panel at the window's foot begins at the rule. */
     .withSidebar {
       --app-layout-strip-start: var(--fgd-page-safe-margin);
+      --app-layout-panel-start: calc(var(--app-layout-start) + var(--size-px-13));
+      --docked-safe-start: 0px;
     }
+  }
+
+  /*
+   * A Docked Panel's place [D281]. At the window's foot the panel is fixed
+   * there, and this is no box. Beside the page it is the last column, that of
+   * the contents, half the gap before it and the margin after it. Out of the
+   * flow, so no column is ever placed round it.
+   */
+  .panelPlace {
+    display: contents;
+  }
+
+  @media (--fgd-panel-beside-n-above) {
+    .panelPlace {
+      position: absolute;
+      grid-row: 1;
+      grid-column: -2 / -1;
+      inset-block: 0;
+      inset-inline: auto calc(-1 * var(--app-layout-end));
+      display: block;
+      inline-size: calc(var(--size-px-13) + var(--fgd-page-safe-margin) / 2 + var(--app-layout-end));
+      z-index: var(--layer-3);
+    }
+  }
+
+  .panelPlace:empty {
+    display: none;
   }
 
   /* As a button's label sits in the width it reserves. */
@@ -187,6 +220,11 @@
    */
   .leaving {
     visibility: hidden;
+    opacity: 0;
+  }
+
+  /* A panel's place may be no box, which an opacity does nothing to. */
+  .panelPlace.leaving > * {
     opacity: 0;
   }
 
@@ -253,6 +291,34 @@
   .widthStep .page {
     margin-inline: auto;
   }
+
+  /*
+   * A page with something to comment on has the panel's column from the
+   * first paint, the one the contents take from --xl-n-above: opening the
+   * panel moves no word. An Annotated Text says so in its HTML.
+   */
+  @media (--fgd-panel-beside-n-above) {
+    .frame:has([data-fgd-panel-area]) {
+      grid-template-columns: minmax(0, 1fr) var(--size-px-13);
+    }
+
+    .withSidebar:has([data-fgd-panel-area]) {
+      grid-template-columns: var(--size-px-13) minmax(0, 1fr) var(--size-px-13);
+    }
+
+    /* The strip of contents still runs to the window's end, its bar still over the page. */
+    .frame:has([data-fgd-panel-area]) .tocBar {
+      --app-layout-strip-end: calc(var(--app-layout-end) + var(--fgd-page-safe-margin) + var(--size-px-13));
+
+      margin-inline-end: calc(-1 * var(--app-layout-strip-end));
+      padding-inline-end: var(--app-layout-strip-end);
+    }
+
+    /* Under a panel the contents can't be seen, so they can't be tabbed to either. */
+    .frame:has(> .panelPlace:not(:empty)) .toc {
+      visibility: hidden;
+    }
+  }
 }
 
 @layer states {
@@ -264,6 +330,17 @@
   .menuLink,
   .closed {
     display: none;
+  }
+
+  /*
+   * While words are selected the Text Toolbar has the window's top, and the
+   * strip of contents gives way to it: one bar there at a time [D89]. Its
+   * room is kept, so nothing moves.
+   */
+  @media (--md-n-above) {
+    .main:has([data-fgd-text-toolbar='active']) > .tocBar {
+      visibility: hidden;
+    }
   }
 
   /*
@@ -395,6 +472,7 @@
     }
 
     .pending,
+    .panelPlace,
     .menuLink {
       display: none;
     }

@@ -13,6 +13,7 @@ declare const styles: {
   readonly "menuLink": string;
   readonly "menuOpen": string;
   readonly "page": string;
+  readonly "panelPlace": string;
   readonly "pending": string;
   readonly "sheet": string;
   readonly "sidebar": string;

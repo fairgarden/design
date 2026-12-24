@@ -10,14 +10,15 @@ One comment (§12.25).
 
 **Comment Props:**
 
-| Prop     | Type              | Default | Description                                                                                                                |
-| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------- |
-| actions  | `React.ReactNode` | -       | What to do with it: a Reply button, a Menu.                                                                                |
-| author   | `React.ReactNode` | -       | The author's name.                                                                                                         |
-| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is beside it (§10.12), so it holds nothing to press. |
-| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                       |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                             |
-| children | `React.ReactNode` | -       | The comment's words.                                                                                                       |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                                      |
+| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actions  | `React.ReactNode` | -       | What to do with it, in a row: a Reply button, a Menu, a form that is one button.                                                                                                                                                 |
+| author   | `React.ReactNode` | -       | The author's name.                                                                                                                                                                                                               |
+| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is&#xA;beside it (§10.12), so it holds nothing to press. Without one the words&#xA;take its column too: give one to every comment of a thread, or to none. |
+| form     | `React.ReactNode` | -       | A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies.                                                                                                                           |
+| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                                                                                                                             |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                                   |
+| children | `React.ReactNode` | -       | The comment's words.                                                                                                                                                                                                             |
 
 ### CommentComposer
 
@@ -25,14 +26,48 @@ Writes a comment (§12.25).
 
 **CommentComposer Props:**
 
-| Prop          | Type                                        | Default | Description                                         |
-| :------------ | :------------------------------------------ | :------ | :-------------------------------------------------- |
-| label\*       | `React.ReactNode`                           | -       | The text box's label: "Add a comment".              |
-| busyLabel     | `React.ReactNode`                           | -       | The button's words while the app posts: "Posting…". |
-| onSubmit\*    | `((text: string) => void \| Promise<void>)` | -       | Called with the words; resolve to clear the box.    |
-| rows          | `number`                                    | -       | Rows the box opens with. Default 3.                 |
-| submitLabel\* | `React.ReactNode`                           | -       | The button's words: "Post Comment".                 |
-| className     | `string`                                    | -       | -                                                   |
+| Prop          | Type                                                    | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| :------------ | :------------------------------------------------------ | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name          | `string`                                                | -       | The name the words are posted under. Default "body".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| label\*       | `React.ReactNode`                                       | -       | The text box's label: "Add a comment".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| defaultValue  | `string`                                                | -       | What the box starts with, and goes back to once its form is reset: words to edit, or ones the server gave back.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| action        | `string \| ((data: FormData) => void \| Promise<void>)` | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| busyLabel     | `React.ReactNode`                                       | -       | The button's words while it posts: "Posting…".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| emptyError    | `React.ReactNode`                                       | -       | Said under the box when it is sent empty, in a `Form`. An ordinary form has the browser say it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| error         | `React.ReactNode`                                       | -       | What the server said was wrong, under the box.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| keepAs        | `string`                                                | -       | Keeps what is written here under this name until it is posted, for as&#xA;long as the page lives: a box taken away and drawn again, in a panel&#xA;that was closed, has it back, and so it does if what was posted is&#xA;refused. One name for each thing written, the comment it answers,&#xA;`"reply-42"`: another name is another box. `forgetComment` drops it. A form with a handler of its own, and no function for its `action`, has&#xA;to say when it posts: pass `busy`, or go through `keepUntilPosted`.&#xA;Submitting it says nothing, since an app can stop that. With neither, the&#xA;words stay kept, and are offered again if the form closes as they are&#xA;posted. |
+| maxLength     | `number`                                                | -       | The most characters the box takes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| onSubmit      | `((text: string) => void \| Promise<void>)`             | -       | Called with the words; resolve to clear the box. Words typed&#xA;meanwhile stay. With an `action` too, it is called in the action's&#xA;place once the page's JavaScript is there.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| rows          | `number`                                                | -       | Rows the box opens with. Default 3.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| submitLabel\* | `React.ReactNode`                                       | -       | The button's words: "Post Comment".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| children      | `React.ReactNode`                                       | -       | More of the form, between the box and the button: hidden inputs, a choice of what it is about.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| className     | `string`                                                | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+
+### CommentFields
+
+The composer's box and button without a form of their own (§12.25), for an
+app that has one: a `Form`, or whatever wraps its server actions. The box
+is required, and the button is never off, so it posts before the page's
+JavaScript is there.
+
+**CommentFields Props:**
+
+| Prop          | Type              | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| :------------ | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name          | `string`          | -       | The name the words are posted under. Default "body".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| label\*       | `React.ReactNode` | -       | The text box's label: "Add a comment".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| defaultValue  | `string`          | -       | What the box starts with, and goes back to once its form is reset: words to edit, or ones the server gave back.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| busy          | `boolean`         | -       | Whether it is posting. Default: whether the form around it is, for a form&#xA;with a function for its `action`. Say so for a form with a handler of&#xA;your own: `keepAs` goes by it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| busyLabel     | `React.ReactNode` | -       | The button's words while it posts: "Posting…".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| emptyError    | `React.ReactNode` | -       | Said under the box when it is sent empty, in a `Form`. An ordinary form has the browser say it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| error         | `React.ReactNode` | -       | What the server said was wrong, under the box.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| keepAs        | `string`          | -       | Keeps what is written here under this name until it is posted, for as&#xA;long as the page lives: a box taken away and drawn again, in a panel&#xA;that was closed, has it back, and so it does if what was posted is&#xA;refused. One name for each thing written, the comment it answers,&#xA;`"reply-42"`: another name is another box. `forgetComment` drops it. A form with a handler of its own, and no function for its `action`, has&#xA;to say when it posts: pass `busy`, or go through `keepUntilPosted`.&#xA;Submitting it says nothing, since an app can stop that. With neither, the&#xA;words stay kept, and are offered again if the form closes as they are&#xA;posted. |
+| maxLength     | `number`          | -       | The most characters the box takes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| rows          | `number`          | -       | Rows the box opens with. Default 3.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| submitLabel\* | `React.ReactNode` | -       | The button's words: "Post Comment".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| required      | `boolean`         | -       | Whether the box has to have something in it. Default `true`. `false`&#xA;where the form can be sent for something else as well, by a button of its&#xA;own; or keep it, and give that button `formNoValidate`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| children      | `React.ReactNode` | -       | More of the form, between the box and the button: hidden inputs, a choice of what it is about.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| className     | `string`          | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### CommentThread
 
@@ -45,35 +80,168 @@ The comments on a record, oldest first (§12.25).
 | primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133]. |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.       |
 
+### forgetComment
+
+Drops what was begun under a name given to `keepAs`; all of it, without a
+name. Words that are being posted are forgotten too: they don't come back
+if they are refused. A box that is on the page still has what is in it, for
+as long as it is there. What is posted is dropped by itself: call this for
+an app's own "Discard", and as somebody signs out.
+
+**Parameters:**
+
+| Parameter | Type     | Default | Description |
+| :-------- | :------- | :------ | :---------- |
+| name?     | `string` | -       | -           |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = void;
+```
+
+### keepUntilPosted
+
+Around what posts the words kept under a name given to `keepAs`, for an app
+whose box can be gone before the answer comes, or whose form has a handler
+of its own: an action for `useActionState`, or a request. They are on their
+way from the moment it is called, and dropped once it has taken them. If it
+throws, or its answer has an `error`, they are kept again, and are back in
+the box if one is there. A CommentComposer does this by itself.
+
+**Parameters:**
+
+| Parameter  | Type                                               | Default | Description                                                         |
+| :--------- | :------------------------------------------------- | :------ | :------------------------------------------------------------------ |
+| name       | `string`                                           | -       | -                                                                   |
+| post       | `((args: unknown[]) => Answer \| Promise<Answer>)` | -       | -                                                                   |
+| isRefused? | `((answer: Answer) => boolean)`                    | -       | Whether an answer is a refusal. Default: whether it has an `error`. |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = (args: unknown[]) => Promise<Answer>;
+```
+
 ## Additional Types
 
 ### CommentComposerProps
 
-Props for CommentComposer: its label, the button's words, and the submit handler.
+Props for CommentComposer: CommentFields' and what posts it, a handler, an action or both.
 
 ```typescript
-type CommentComposerProps = {
+type CommentComposerProps = (
+  | {
+      onSubmit: (text: string) => void | Promise<void>;
+      action?: string | ((data: FormData) => void | Promise<void>);
+    }
+  | { action: string | ((data: FormData) => void | Promise<void>); onSubmit?: undefined }
+) & {
+  /** The text box's label: "Add a comment". */
+  label: React.ReactNode;
+  className?: string;
+  /** More of the form, between the box and the button: hidden inputs, a choice of what it is about. */
+  children?: React.ReactNode;
+  /** What the box starts with, and goes back to once its form is reset: words to edit, or ones the server gave back. */
+  defaultValue?: string;
+  /** The button's words: "Post Comment". */
+  submitLabel: React.ReactNode;
+  /** The button's words while it posts: "Posting…". */
+  busyLabel?: React.ReactNode;
+  /** The name the words are posted under. Default "body". */
+  name?: string;
+  /** Rows the box opens with. Default 3. */
+  rows?: number;
+  /** The most characters the box takes. */
+  maxLength?: number;
+  /**
+   * Keeps what is written here under this name until it is posted, for as
+   * long as the page lives: a box taken away and drawn again, in a panel
+   * that was closed, has it back, and so it does if what was posted is
+   * refused. One name for each thing written, the comment it answers,
+   * `"reply-42"`: another name is another box. `forgetComment` drops it.
+   *
+   * A form with a handler of its own, and no function for its `action`, has
+   * to say when it posts: pass `busy`, or go through `keepUntilPosted`.
+   * Submitting it says nothing, since an app can stop that. With neither, the
+   * words stay kept, and are offered again if the form closes as they are
+   * posted.
+   */
+  keepAs?: string;
+  /** What the server said was wrong, under the box. */
+  error?: React.ReactNode;
+  /** Said under the box when it is sent empty, in a `Form`. An ordinary form has the browser say it. */
+  emptyError?: React.ReactNode;
+};
+```
+
+### CommentFieldsProps
+
+Props for CommentFields: the box, its label and name, and the button's words.
+
+```typescript
+type CommentFieldsProps = {
   /** The text box's label: "Add a comment". */
   label: React.ReactNode;
   /** The button's words: "Post Comment". */
   submitLabel: React.ReactNode;
-  /** The button's words while the app posts: "Posting…". */
+  /** The button's words while it posts: "Posting…". */
   busyLabel?: React.ReactNode;
-  /** Called with the words; resolve to clear the box. */
-  onSubmit: (text: string) => void | Promise<void>;
+  /** The name the words are posted under. Default "body". */
+  name?: string;
   /** Rows the box opens with. Default 3. */
   rows?: number;
+  /** The most characters the box takes. */
+  maxLength?: number;
+  /** What the box starts with, and goes back to once its form is reset: words to edit, or ones the server gave back. */
+  defaultValue?: string;
+  /**
+   * Keeps what is written here under this name until it is posted, for as
+   * long as the page lives: a box taken away and drawn again, in a panel
+   * that was closed, has it back, and so it does if what was posted is
+   * refused. One name for each thing written, the comment it answers,
+   * `"reply-42"`: another name is another box. `forgetComment` drops it.
+   *
+   * A form with a handler of its own, and no function for its `action`, has
+   * to say when it posts: pass `busy`, or go through `keepUntilPosted`.
+   * Submitting it says nothing, since an app can stop that. With neither, the
+   * words stay kept, and are offered again if the form closes as they are
+   * posted.
+   */
+  keepAs?: string;
+  /** What the server said was wrong, under the box. */
+  error?: React.ReactNode;
+  /** Said under the box when it is sent empty, in a `Form`. An ordinary form has the browser say it. */
+  emptyError?: React.ReactNode;
+  /**
+   * Whether it is posting. Default: whether the form around it is, for a form
+   * with a function for its `action`. Say so for a form with a handler of
+   * your own: `keepAs` goes by it.
+   */
+  busy?: boolean;
+  /**
+   * Whether the box has to have something in it. Default `true`. `false`
+   * where the form can be sent for something else as well, by a button of its
+   * own; or keep it, and give that button `formNoValidate`.
+   */
+  required?: boolean;
+  /** More of the form, between the box and the button: hidden inputs, a choice of what it is about. */
+  children?: React.ReactNode;
   className?: string;
 };
 ```
 
 ### CommentProps
 
-Props for Comment: who wrote it, when, the words, what to do, and the replies.
+Props for Comment: who wrote it, when, the words, what to do, the replies and a form under them.
 
 ```typescript
 type CommentProps = {
-  /** The author's Avatar. Hidden from assistive technology, since the name is beside it (§10.12), so it holds nothing to press. */
+  /**
+   * The author's Avatar. Hidden from assistive technology, since the name is
+   * beside it (§10.12), so it holds nothing to press. Without one the words
+   * take its column too: give one to every comment of a thread, or to none.
+   */
   avatar?: React.ReactNode;
   /** The author's name. */
   author: React.ReactNode;
@@ -81,10 +249,12 @@ type CommentProps = {
   time?: React.ReactNode;
   /** The comment's words. */
   children: React.ReactNode;
-  /** What to do with it: a Reply button, a Menu. */
+  /** What to do with it, in a row: a Reply button, a Menu, a form that is one button. */
   actions?: React.ReactNode;
   /** Its replies: Comments, one level in. */
   replies?: React.ReactNode;
+  /** A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies. */
+  form?: React.ReactNode;
 };
 ```
 
@@ -160,6 +330,9 @@ type CommentThreadProps = React.ClassAttributes<HTMLUListElement> &
 
 ## Export Groups
 
-- `CommentThread`: `CommentThread`, `Comment`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentComposerProps`
-- `Comment`: `CommentThread`, `Comment`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentComposerProps`
-- `CommentComposer`: `CommentThread`, `Comment`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentComposerProps`
+- `CommentThread`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`
+- `Comment`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`
+- `CommentComposer`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`
+- `CommentFields`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`
+- `keepUntilPosted`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`
+- `forgetComment`: `forgetComment`, `keepUntilPosted`, `CommentThread`, `Comment`, `CommentFields`, `CommentComposer`, `commentThread`, `CommentThreadProps`, `CommentProps`, `CommentFieldsProps`, `CommentComposerProps`

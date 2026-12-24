@@ -1,0 +1,91 @@
+/*
+ * Mark (§12.29) [D279]. Parts: base (the `mark` element), starts and ends (a
+ * bar where the range begins and ends). States: current; pressable, over and
+ * down (in an Annotated Text that answers a press).
+ *
+ * Behind the words, never over them: they keep their ink, and a change's
+ * line runs on across it. The fill alone would be color alone [D15], and it
+ * does not print, so the ends say it too. A bar takes its width back, so
+ * marking words moves none, and is thin enough to leave a full stop after it
+ * to be seen. Colors are role variables only.
+ */
+
+@layer base {
+  .base {
+    border: 0 solid var(--role-highlight-edge);
+    background-color: var(--role-highlight);
+    color: inherit;
+    /* A range that wraps has its bars at its own ends, not at each line's. */
+    box-decoration-break: slice;
+  }
+
+  @media (--motionOK) {
+    .base {
+      transition: background-color var(--fgd-duration-quick) var(--ease-out-3);
+    }
+  }
+}
+
+@layer variants {
+  /* Over the fill of a piece that follows at once, which would paint on the bar. */
+  .starts,
+  .ends {
+    position: relative;
+  }
+
+  .starts {
+    border-inline-start-width: var(--border-size-2);
+    margin-inline-start: calc(-1 * var(--border-size-2));
+  }
+
+  .ends {
+    border-inline-end-width: var(--border-size-2);
+    margin-inline-end: calc(-1 * var(--border-size-2));
+  }
+}
+
+@layer states {
+  .pressable {
+    cursor: pointer;
+  }
+
+  /* On the way to being read [D271]: the deeper fill under a pointer that can rest there, and all of the look while it is pressed. */
+  @media (--fgd-hover) {
+    .over {
+      background-color: var(--role-highlight-current);
+    }
+  }
+
+  .down,
+  .current {
+    /* Its bars are joined into a frame: over and under the words, an inline box's edges take no room. */
+    border-block-width: var(--border-size-1);
+    background-color: var(--role-highlight-current);
+  }
+
+  /*
+   * Forced colors: the browser has a pair of its own for a `mark`, and takes
+   * it. A change's line comes from the `ins` or `del` around it, in the
+   * page's ink, which can be lost on that fill: it is drawn again in the
+   * words' own.
+   */
+  @media (--forcedColors) {
+    .base {
+      text-decoration-line: inherit;
+      text-decoration-style: inherit;
+      text-decoration-thickness: inherit;
+      text-decoration-color: MarkText;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    /* The fill is gone as the page is printed, not on its way. */
+    .base {
+      transition: none;
+      /* Which one was open on the screen says nothing on paper. */
+      border-block-width: 0;
+    }
+  }
+}

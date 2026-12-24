@@ -4,16 +4,19 @@
  * (a split paragraph and its two versions), cellLabel (a version's name,
  * shown while the versions stack and read out beside them), cellEmpty (the
  * side that lacks a paragraph), paragraph, deleted (`del`; `replaced` when
- * its insertion follows at once), inserted (`ins`),
- * fold (a Collapsible, §10.13) and foldPanel. A change is a line on its words
- * (struck or double-underlined), never a fill: it reads in one ink, in print
- * and under forced colors [D15]. Colors are role variables only.
+ * its insertion follows at once, `markRunsOn` when a mark goes on into that),
+ * inserted (`ins`), place (a paragraph and
+ * what is beside it), aside, withAsides (the root's), fold (a Collapsible,
+ * §10.13) and foldPanel. A change is a line on its words (struck or
+ * double-underlined), never a fill: it reads in one ink, in print and under
+ * forced colors [D15]. Colors are role variables only.
  */
 
 /* Composition sits in top-level rules, outside the layers: Lightning CSS
  * (Next.js with Turbopack) rejects `composes` inside @layer or any nesting.
  * The composed classes keep their own layers. */
-.paragraph {
+.paragraph,
+.aside {
   composes: typeBody from '../../utils/type.module.css';
 }
 
@@ -52,6 +55,15 @@
     margin-inline-end: var(--size-px-1);
   }
 
+  /* A mark that runs on into the insertion has the gap in it, with no break in the fill. */
+  .markRunsOn {
+    margin-inline-end: 0;
+  }
+
+  .markRunsOn > mark:last-child {
+    padding-inline-end: var(--size-px-1);
+  }
+
   /* Inserted: a double underline in --role-success-text [D270]; a link's is single, in the accent. */
   .inserted {
     color: var(--primary12);
@@ -61,6 +73,39 @@
     text-decoration-color: var(--role-success-text);
     text-decoration-skip-ink: none;
     text-underline-offset: 0.15em;
+  }
+
+  /*
+   * A paragraph and the place beside it: one width for all of them, whatever
+   * is in it, so the words don't move when something comes. What is there is
+   * centred on the paragraph's first line and makes no row taller.
+   */
+  .place {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--fgd-text-diff-aside, calc(4.5 * var(--fgd-rem)));
+    column-gap: var(--size-px-2);
+  }
+
+  .aside {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--size-px-1);
+    block-size: 1lh;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  /* In large text there is no room beside the words: what goes with a paragraph is under it. */
+  @container (width < 12em) {
+    .place {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aside {
+      justify-content: flex-start;
+      block-size: auto;
+    }
   }
 
   /* Baseline: a split row's versions one above the other, each named. */
@@ -109,7 +154,13 @@
     padding-block: var(--size-px-3);
   }
 
-  .split .row + .row {
+  /* Beside a split row, on the first line of its versions. */
+  .split .aside {
+    margin-block-start: var(--size-px-3);
+  }
+
+  .split .row + .row,
+  .split .place + .place {
     border-block-start: var(--border-size-1) solid var(--role-rule);
   }
 
@@ -126,6 +177,11 @@
       padding-block-end: var(--size-px-2);
       border-block-end: var(--border-size-1) solid var(--role-rule);
       color: var(--role-muted);
+    }
+
+    /* The labels stand over the versions, not over what is beside them. */
+    .split.withAsides .head {
+      padding-inline-end: calc(var(--fgd-text-diff-aside, calc(4.5 * var(--fgd-rem))) + var(--size-px-2));
     }
 
     .split .row {
@@ -166,6 +222,15 @@
     /* Folds print open (the Collapsible's own print rules), without their hairlines. */
     .fold {
       border-block: none;
+    }
+
+    /* What stands beside the paragraphs is for the screen, and the words take its room. */
+    .place {
+      display: block;
+    }
+
+    .aside {
+      display: none;
     }
 
     /* A split row keeps its two versions together. */

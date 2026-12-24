@@ -130,6 +130,14 @@ A page that is a document takes its contents in `toc`: a [Table of Contents](../
 
 [See Demo](./demos/document/)
 
+## A panel beside the page
+
+Something about the page that leaves it in use, such as what people said of some words, goes in a [Docked Panel](../../overlays/docked-panel/page.mdx). Render it anywhere in the page: the layout has a place for it. From 1280 px that is the last column, where the contents are from 1440 px. Below that it is at the foot of the window, from the sidebar to its end.
+
+A page people comment on keeps that column from the first paint, so the panel moves no word as it opens. An [Annotated Text](../../content/annotated-text/page.mdx) in the page is what tells the layout. Any other page has its whole width, and the panel lies over its end.
+
+While the next page is on its way, the panel goes out of sight with the page it is in.
+
 ## While the next page loads
 
 import { DemoAppLayoutPending } from './demos/pending'

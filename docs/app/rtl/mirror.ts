@@ -114,7 +114,20 @@ export async function measure(page: Page, within = 'body'): Promise<Part[]> {
         if ([...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) && !element.matches('textarea')) {
           const range = document.createRange()
           range.selectNodeContents(element)
-          const [start, top] = box(range.getBoundingClientRect())
+          let words = range.getBoundingClientRect()
+          // The bar at a highlight's end hangs out of a line it begins, and Latin words end one on the other side: the words themselves are measured.
+          if (element.querySelector('mark')) {
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+            const rects: DOMRect[] = []
+            while (walker.nextNode()) {
+              if (walker.currentNode.parentElement!.closest('[data-fgd-aside]')) continue
+              range.selectNodeContents(walker.currentNode)
+              rects.push(...range.getClientRects())
+            }
+            const [left, top] = [Math.min(...rects.map((rect) => rect.left)), Math.min(...rects.map((rect) => rect.top))]
+            words = new DOMRect(left, top, Math.max(...rects.map((rect) => rect.right)) - left, words.height)
+          }
+          const [start, top] = box(words)
           const clipped = style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth
           parts.push({ at: `${at}"`, name: `${name(element)} "${element.textContent?.trim().slice(0, 30)}"`, box: clipped ? [] : [start, top], sides: {} })
         }

@@ -1,0 +1,3 @@
+.panel {
+  max-inline-size: calc(17 * var(--fgd-rem));
+}

@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Icon } from '../../foundations/icon'
 import type { NavDrawerProps } from '../../navigation/nav-drawer'
 import { cx } from '../../utils/className'
+import { PanelPlaceContext } from '../../utils/frame'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import type { PageGroundPreset } from '../../utils/scope'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
@@ -35,7 +36,7 @@ import styles from './app-layout.module.css'
  *   on its way (`pending`) the root takes `waiting`, the page being left and
  *   the footer `leaving`, and focus that was in that page goes to `main`.
  * - Parts: base (the page), skipLink, frame (the columns), sidebar (its
- *   sticky column), main, tocBar, toc, page (the page's own column),
+ *   sticky column), main, tocBar, toc, panelPlace (a Docked Panel's), page (the page's own column),
  *   content, pending and standIn (what stands in for the next page),
  *   footer, sheet (the drawer's), menuButton, menuLink, closed.
  * - Scope: the root re-declares the page ground as a `kind="band"` Ground.
@@ -141,35 +142,40 @@ export function AppLayout(props: AppLayoutProps) {
   const mainRef = React.useRef<HTMLElement | null>(null)
   const contentRef = React.useRef<HTMLDivElement | null>(null)
   useFocusInMain(waiting, mainRef, contentRef)
+  // Where a DockedPanel in the page is drawn. State, not a ref: one that is open already waits for it.
+  const [panelPlace, setPanelPlace] = React.useState<HTMLElement | null>(null)
   return (
-    <PageFrame
-      {...rest}
-      parts={styles}
-      header={header}
-      footer={
-        shows(footer) ? (
-          <div className={cx(styles.footer, waiting && styles.leaving)} inert={waiting}>
-            {footer}
+    <PanelPlaceContext.Provider value={panelPlace}>
+      <PageFrame
+        {...rest}
+        parts={styles}
+        header={header}
+        footer={
+          shows(footer) ? (
+            <div className={cx(styles.footer, waiting && styles.leaving)} inert={waiting}>
+              {footer}
+            </div>
+          ) : null
+        }
+        panelPlace={<div ref={setPanelPlace} className={cx(styles.panelPlace, waiting && styles.leaving)} inert={waiting} />}
+        mainId={mainId}
+        // Focus can be put here, and not found by Tab.
+        mainProps={{ ref: mainRef, tabIndex: -1 }}
+        sidebarId={sidebarId}
+        className={appLayout({ width, className: cx(waiting && styles.waiting, !shows(header) && styles.bare, className) })}
+      >
+        <div className={styles.page}>
+          <div ref={contentRef} className={cx(styles.content, waiting && styles.leaving)} inert={waiting}>
+            {children}
           </div>
-        ) : null
-      }
-      mainId={mainId}
-      // Focus can be put here, and not found by Tab.
-      mainProps={{ ref: mainRef, tabIndex: -1 }}
-      sidebarId={sidebarId}
-      className={appLayout({ width, className: cx(waiting && styles.waiting, !shows(header) && styles.bare, className) })}
-    >
-      <div className={styles.page}>
-        <div ref={contentRef} className={cx(styles.content, waiting && styles.leaving)} inert={waiting}>
-          {children}
+          {waiting ? (
+            <div className={styles.pending}>
+              <div className={styles.standIn}>{pending}</div>
+            </div>
+          ) : null}
         </div>
-        {waiting ? (
-          <div className={styles.pending}>
-            <div className={styles.standIn}>{pending}</div>
-          </div>
-        ) : null}
-      </div>
-    </PageFrame>
+      </PageFrame>
+    </PanelPlaceContext.Provider>
   )
 }
 

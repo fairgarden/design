@@ -1,0 +1,115 @@
+# Docked Panel
+
+A panel at the window's edge that leaves the page in use, such as what people said of the words somebody pressed.
+
+```tsx
+import { DockedPanel } from '@fairgarden/design/overlays/docked-panel'
+```
+
+On a phone it is at the foot of the window, where toasts are. From 1280 px it is beside the page. Somebody can read, scroll and press the page while it is open.
+
+## When to use it
+
+| What is shown | Use |
+| --- | --- |
+| Beside the page, for as long as somebody needs it: comments, notes on a row, the details of what they picked | Docked Panel |
+| One thing to do or to decide before anything else | [Dialog](../dialog/page.mdx) |
+| A little, at the control that opened it | [Popover](../popover/page.mdx) |
+| That something was done | [Toast](../../feedback/toast/page.mdx) |
+
+## Reviewing an amendment
+
+import { DemoDockedPanelReview } from './demos/review'
+
+<DemoDockedPanelReview.Title />
+
+Everything for commenting on a text, in one page of an app. Select some words, or press the button beside a paragraph, and say something of them. Press marked words to read what was said. It takes an [App Layout](../../page/app-layout/page.mdx), an [Annotated Text](../../content/annotated-text/page.mdx) round three [Text Diffs](../../content/text-diff/page.mdx), a [Text Toolbar](../../navigation/text-toolbar/page.mdx) and [Comments](../../content/comments/page.mdx) in the panel.
+
+Open the full page to see it at the width of your window. What you say is kept for a day, in a cookie of yours. Turn JavaScript off, and the button beside a paragraph goes to a page with an ordinary form. Replies are under what people said, at the end of the page.
+
+<DemoDockedPanelReview frame="scroll" />
+
+[See Demo](./demos/review/)
+
+## Beside a list
+
+import { DemoDockedPanelNotes } from './demos/notes'
+
+<DemoDockedPanelNotes.Title />
+
+The panel is open while `open` is true, and `onOpenChange` says when somebody closes it. `title` names it, `children` scroll in it, and `actions` stay in reach under them. When it can go from one thing to another without closing, say which in `about`: it then starts over, at its top and with focus in it.
+
+Have one open at a time: two would lie on each other. If two are, Escape closes the one focus is in, or else the one that opened last.
+
+<DemoDockedPanelNotes />
+
+[See Demo](./demos/notes/)
+
+## Where it stands
+
+| Window | In an App Layout | By itself |
+| --- | --- | --- |
+| Up to 1279 px | At the foot of the window, from the sidebar to its end, less than half as tall | The same, across the window |
+| From 1280 px | In the last column, beside the page | At the end side, over the page |
+| From 1440 px, on a page with contents | Over the contents, which are back once it closes | The same |
+
+An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the first paint, so opening the panel moves no word. At 1280 px that leaves 40 rem for the text. Its `panelArea={false}` gives a `wide` page all its width back, and the panel lies over the page's end.
+
+1280 px is `--fgd-panel-beside-n-above`, a custom media set once when the stylesheets are built, like `--fgd-nav-inline-n-above`. A site with a wider page can point its PostCSS at a file that sets it to 1440 px.
+
+## At the foot of the window
+
+**A toast stands on the panel.** Neither covers the other, and what somebody is about to press doesn't move when a toast comes or goes. The bar of a Text Toolbar stands on it in the same way.
+
+**The page keeps clear of it.** What a link or focus goes to is scrolled into view above the panel, and the page has as much more room at its end, so its last line can be read. An Annotated Text brings the words it is about clear of it as it opens.
+
+**It stands on an on-screen keyboard** while somebody writes in it.
+
+A bar of your own that is docked to the foot can do the same, with two lengths on the page's root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall everything docked there is. Neither is set while nothing is.
+
+## Focus and Escape
+
+Focus goes to the panel as it opens, so a screen reader says its name and goes on from there. Pass `initialFocus="field"` when somebody asked to write, and it goes to the first text box. The panel is a landmark, `complementary`, so it can be found again from anywhere in the page. Tab goes on out of it.
+
+Escape and the X close it, and focus goes back to what opened it. Where that was a press on some words, name the control beside them in `finalFocus`. A press beside the panel never closes it.
+
+**Words somebody has begun are not thrown away.** Give each `CommentComposer` in a panel a [`keepAs`](../../content/comments/page.mdx#begun-and-not-posted), a name for each thing written. The words are then there when the panel opens for that again, so both Escape and the X close it.
+
+Escape does nothing over words that would be lost: typed in a text box that keeps nothing, or refused by the server and given back. The X still closes the panel. A box of your own whose words you keep can say so with `data-fgd-kept`, and Escape closes the panel over it.
+
+## Without JavaScript
+
+There is no panel: nothing could open it. Have the control that opens it be a link to the same thing, a list on the page or a page with a form, and answer a plain press on it in the page. The demo does.
+
+It doesn't print.
+
+## Moving an app here
+
+An app with a panel of its own can delete it, with its portal, its place for each width, the code that lifts it over a toast, the empty room at the page's end and the code that scrolls the words clear.
+
+## API Reference
+
+import { TypesDockedPanel, TypesDockedPanelAdditional } from './types'
+
+### DockedPanel
+
+<TypesDockedPanel.DockedPanel />
+
+### Additional types
+
+<TypesDockedPanelAdditional />
+
+[See Types](./types.md)
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/overlays/docked-panel/demos/notes.png */
+          url: '/overlays/docked-panel/demos/notes.png',
+          alt: 'Docked Panel: notes beside a list',
+        },
+      ],
+    },
+  });

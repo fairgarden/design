@@ -4,6 +4,20 @@
 
 ## API Reference
 
+### createTooltipHandle
+
+One tooltip for many triggers, such as a button beside each paragraph of a
+long text. Give the handle to the one `Tooltip` and to each
+`TooltipTrigger`, wherever it is, with its own `payload`; the Tooltip's
+children, as a function, say the words from it. Make it once, outside a
+component, in a client module.
+
+**Return Value:**
+
+```tsx
+type ReturnValue = TooltipHandle<Payload>;
+```
+
 ### Tooltip
 
 One tooltip: a `TooltipTrigger` and a `TooltipPopup`. It opens on hover
@@ -58,6 +72,14 @@ type tooltip = tooltip;
 
 ```typescript
 type TOOLTIP_DELAY_MS = 500;
+```
+
+### TooltipHandle
+
+Ties triggers anywhere on the page to one tooltip: see `createTooltipHandle`.
+
+```typescript
+type TooltipHandle<Payload = unknown> = BaseTooltip.Handle<Payload>;
 ```
 
 ### TooltipPopupProps
@@ -163,10 +185,11 @@ type NonNullable = 'label' | 'hint' | 'term';
 
 ## Export Groups
 
-- `TooltipProvider`: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `Tooltip`: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `TooltipTrigger`: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `TooltipPopup`: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipProvider`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `Tooltip`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipTrigger`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipPopup`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `createTooltipHandle`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
 
 ## Canonical Types
 
