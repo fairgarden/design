@@ -616,3 +616,18 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'Menu' })).toBeHidden()
   })
 })
+
+test('the strip of contents gives the top of the window to a Text Toolbar in use, and keeps its room', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 })
+  await open(page, 'document')
+  const contents = page.getByRole('main').getByRole('navigation', { name: 'Contents' }).or(page.getByRole('main').getByRole('button', { name: /Contents/ })).first()
+  await expect(contents).toBeVisible()
+  const top = () => page.getByRole('heading', { level: 1 }).evaluate((heading) => heading.getBoundingClientRect().top)
+  const before = await top()
+  // What the toolbar says of itself while words are selected.
+  await page.evaluate(() => document.querySelector('main article')!.setAttribute('data-fgd-text-toolbar', 'active'))
+  await expect(contents).toBeHidden()
+  expect(await top()).toBe(before)
+  await page.evaluate(() => document.querySelector('main article')!.setAttribute('data-fgd-text-toolbar', 'rest'))
+  await expect(contents).toBeVisible()
+})

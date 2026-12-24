@@ -29,6 +29,18 @@ export type TextDiffRow =
   | { type: 'deleted'; text: string }
   | { type: 'inserted'; text: string }
 
+/**
+ * The words of a row. By default all that is seen of it, in order: what is
+ * kept, taken out and put in. A TextMark's `from` and `to`, and a TextRange's,
+ * count the characters of that. For words to say or to quote, `before` or
+ * `after` gives the paragraph as that version has it, empty where it lacks it.
+ */
+export function rowText(row: TextDiffRow, version?: 'before' | 'after'): string {
+  const left = version === 'before' ? 'inserted' : version === 'after' ? 'deleted' : undefined
+  const segments: readonly TextDiffSegment[] = row.type === 'changed' ? row.segments : [row]
+  return segments.map(({ type, text }) => (type === left ? '' : text)).join('')
+}
+
 type Op = { type: 'equal'; a: number; b: number } | { type: 'deleted'; a: number } | { type: 'inserted'; b: number }
 
 /** Beyond this many items a pair is shown as replaced outright, which is quicker than comparing it. */

@@ -1,7 +1,9 @@
 /*
- * Comments (§12.25) [D228]. Parts: base (the thread), comment, avatar, main,
- * head, author, time, body, actions, replies (one level in, on the hairline
- * guide), composer, composerActions. Colors are role variables only.
+ * Comments (§12.25) [D228]. Parts: base (the thread), comment, withAvatar (a
+ * column for it), avatar, main, head, author, time, body, actions, replies
+ * (one level in, on the hairline guide), form (one with fields, under it all),
+ * composerForm, composer (the box and the button), composerActions. Colors are
+ * role variables only.
  */
 
 .head {
@@ -30,9 +32,13 @@
 
   .comment {
     display: grid;
-    grid-template-columns: var(--size-px-7) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--size-px-3);
     padding: 0;
+  }
+
+  .withAvatar {
+    grid-template-columns: var(--size-px-7) minmax(0, 1fr);
   }
 
   .avatar {
@@ -81,11 +87,24 @@
     gap: var(--size-px-2);
   }
 
+  /*
+   * A form of one button is as wide as the button. A Form is a container its
+   * fields query, which gives it no width of its own: in a row, none at all.
+   */
+  .actions form {
+    container-type: normal;
+    inline-size: auto;
+  }
+
   /* Replies: one level in, on a hairline guide. */
   .replies {
     margin-block-start: var(--size-px-3);
     padding-inline-start: var(--size-px-3);
     border-inline-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .form {
+    margin-block-start: var(--size-px-3);
   }
 
   .composer {
@@ -103,6 +122,8 @@
 @layer print {
   @media print {
     .actions,
+    .form,
+    .composerForm,
     .composer {
       display: none;
     }

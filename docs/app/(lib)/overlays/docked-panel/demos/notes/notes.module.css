@@ -1,0 +1,21 @@
+.beds,
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes {
+  gap: var(--size-px-5);
+}
+
+.bed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-px-2) var(--size-px-5);
+}

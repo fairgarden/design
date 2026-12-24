@@ -234,7 +234,7 @@ export function createCascade(chain: readonly CascadeNode[], mode: Mode) {
     }
 
     // The theme layer's color blocks (colors.css), then the transcribed rules.
-    if (/^--[a-z]+?(\d+|-contrast|-hover)$/.test(property) && !/^--(primary|secondary|action|danger|success)/.test(property)) {
+    if (/^--[a-z]+?(\d+|-contrast|-hover)$/.test(property) && !/^--(primary|secondary|action|danger|success|highlight)/.test(property)) {
       for (const block of colorBlocks) {
         if (block.media === 'dark' && mode !== 'dark') continue
         const specificity = matchSpecificity(chain, index, block.selectors)

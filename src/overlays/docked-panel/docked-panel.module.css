@@ -1,0 +1,173 @@
+/*
+ * Docked Panel (§10.27) [D281]. CVA function `dockedPanel` in
+ * DockedPanel.tsx. Parts: base (the panel), placed (in the App Layout's
+ * place), header, title, close, body, actions.
+ *
+ * Opaque, full width or full height, against the window's edge, a
+ * --border-size-2 --primary12 rule on its content side [D23]: never a
+ * floating card. Colors are role variables only; local custom properties
+ * carry dimensions, and --docked-at, which says where it stands to
+ * utils/dockedFoot.ts.
+ */
+
+/* Composition sits in top-level rules, outside the layers: Lightning CSS
+ * (Next.js with Turbopack) rejects `composes` inside @layer or any nesting.
+ * The composed classes keep their own layers. */
+.base {
+  composes: typeBodyUi from '../../utils/type.module.css';
+}
+
+.title {
+  composes: typeSubhead from '../../utils/type.module.css';
+}
+
+@layer base {
+  /*
+   * At the window's foot: across it, up to where an App Layout's sidebar
+   * ends, and less than half as tall as the window, so the page is still
+   * there over it. Padded by the most the bottom safe area can be, and
+   * hanging below the screen by what isn't there yet [D272]; over an
+   * on-screen keyboard, lifted by what that covers.
+   */
+  .base {
+    --docked-at: foot;
+    --docked-inset: max(var(--fgd-page-safe-margin, var(--fgd-space-margin)), calc((100% - 40 * var(--fgd-rem)) / 2));
+
+    position: fixed;
+    inset-inline: var(--app-layout-panel-start, 0px) 0;
+    inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
+    z-index: var(--layer-3);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-block-size: min(45dvh, var(--docked-room, 45dvh));
+    margin-block-end: var(--docked-lift, 0px);
+    padding-block-end: var(--fgd-safe-block-end-max);
+    border: 0 solid var(--primary12);
+    border-block-start-width: var(--border-size-2);
+    background-color: var(--primary1);
+    color: var(--primary12);
+    clip-path: inset(0);
+  }
+
+  .header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-px-3);
+    padding-block: var(--size-px-2);
+  }
+
+  .header,
+  .body,
+  .actions {
+    padding-inline: calc(var(--docked-inset) + var(--docked-safe-start, var(--fgd-safe-inline-start)))
+      calc(var(--docked-inset) + var(--fgd-safe-inline-end));
+  }
+
+  .title {
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .close {
+    flex: none;
+  }
+
+  .body {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    padding-block: var(--size-px-1) var(--size-px-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .actions {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-px-2);
+    padding-block: var(--size-px-3);
+    border-block-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  @media (--motionOK) {
+    .base {
+      transition: clip-path var(--fgd-duration-disclosure) var(--ease-out-3);
+    }
+
+    @starting-style {
+      .base {
+        clip-path: inset(100% 0 0 0);
+      }
+    }
+  }
+}
+
+@layer variants {
+  /*
+   * From --fgd-panel-beside-n-above: at the end side, as tall as the window.
+   * In an App Layout that is its last column, where it stays as the page
+   * scrolls; by itself it is fixed to the window.
+   */
+  @media (--fgd-panel-beside-n-above) {
+    .base {
+      --docked-at: side;
+      --docked-inset: var(--size-px-3);
+      --docked-safe-start: 0px;
+
+      inset-block: 0;
+      inset-inline: auto 0;
+      inline-size: calc(19 * var(--fgd-rem) + var(--fgd-safe-inline-end));
+      max-inline-size: 50%;
+      max-block-size: none;
+      margin-block-end: 0;
+      padding-block-end: 0;
+      border-block-start-width: 0;
+      border-inline-start-width: var(--border-size-2);
+    }
+
+    .placed {
+      position: sticky;
+      inset-block: 0 auto;
+      inset-inline: auto;
+      inline-size: auto;
+      max-inline-size: none;
+      /* All of the window, or of a page that is shorter. */
+      block-size: min(100%, 100dvh);
+      /* What it holds ends where the window does while the header is over it, and a header's height short of that once it has scrolled away. */
+      padding-block-end: var(--fgd-page-header, 0px);
+      /* Where the frame stops short of the window, its other side has an edge too. */
+      border-inline-end-width: clamp(0px, calc(100vw - var(--app-layout-most, 100vw)), var(--border-size-1));
+    }
+  }
+
+  @media (--fgd-panel-beside-n-above) and (--motionOK) {
+    @starting-style {
+      .base {
+        clip-path: inset(0 calc(50% - 50% * var(--fgd-inline-sign)) 0 calc(50% + 50% * var(--fgd-inline-sign)));
+      }
+    }
+  }
+}
+
+@layer states {
+  .base:focus {
+    outline: none;
+  }
+
+  .base:focus-visible {
+    outline: var(--fgd-focus-width) solid var(--primary12);
+    outline-offset: calc(-2 * var(--fgd-focus-width));
+  }
+}
+
+@layer print {
+  @media print {
+    .base {
+      display: none;
+    }
+  }
+}

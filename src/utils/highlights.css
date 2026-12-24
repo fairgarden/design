@@ -1,0 +1,30 @@
+/*
+ * What the CSS Custom Highlight API paints. Its names are global, and a CSS
+ * Module would rename them, so the rules live here, imported once by
+ * global.css.
+ *
+ * `fgd-held`: the words somebody is writing about, held by an Annotated Text
+ * (content/annotated-text) until what they write is posted and the words are
+ * a `mark` of their own [D280]. The fill is the current mark's, on each
+ * element's own ground.
+ */
+@layer base {
+  ::highlight(fgd-held) {
+    background-color: var(--role-highlight-current);
+  }
+
+  @media (--forcedColors) {
+    ::highlight(fgd-held) {
+      background-color: Mark;
+      color: MarkText;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    ::highlight(fgd-held) {
+      background-color: transparent;
+    }
+  }
+}

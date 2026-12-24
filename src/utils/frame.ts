@@ -10,3 +10,11 @@ import * as React from 'react'
 /** `true` inside a page frame that renders the page's skip link (the docs and app layouts). */
 export const SkipLinkContext = React.createContext(false)
 SkipLinkContext.displayName = 'SkipLinkContext'
+
+/**
+ * Where a page frame has a place for a docked panel (the app layout does)
+ * [D281]: the element, `null` until it is there, and `undefined` outside
+ * such a frame, where a panel docks to the window by itself.
+ */
+export const PanelPlaceContext = React.createContext<HTMLElement | null | undefined>(undefined)
+PanelPlaceContext.displayName = 'PanelPlaceContext'

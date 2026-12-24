@@ -21,6 +21,8 @@ const previews = fs
   .readdirSync(path.join(directory, '../preview'), { recursive: true, encoding: 'utf8' })
   .filter((file) => path.basename(file) === 'page.tsx')
   .map((file) => `/preview/${path.dirname(file).split(path.sep).join('/')}`)
+  // A page for each paragraph of a text: one of them stands for all.
+  .map((route) => route.replace('[article]/[paragraph]', 'article-4/2'))
 
 // Console output that says nothing about the site. Name each entry's source.
 const knownNoise = [

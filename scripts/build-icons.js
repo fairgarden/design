@@ -99,6 +99,11 @@ const inventory = {
   difference: 'difference',
   // A subject symbol: work handed to an AI agent, whichever one it is.
   smart_toy: 'smart_toy',
+  // What was said of some words, and saying something of them: one bubble,
+  // with lines in it and with a plus. And how a record, or an app, is set up.
+  comment: 'comment',
+  add_comment: 'add_comment',
+  settings: 'settings',
 }
 
 // Tier → size (px) and target strokes (px): rest = the tier's stroke,

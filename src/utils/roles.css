@@ -77,6 +77,19 @@
  * --success12 on amber, clay and pink, and --primary12 on the two green
  * fields, forest and leaf.
  *
+ * Highlight [D279]: --highlight1…12 is yellow, a scale named by meaning like
+ * the two above. --role-highlight is the fill behind words somebody marked,
+ * searched for or was sent to, --role-highlight-current the one being read,
+ * and --role-highlight-edge the bars at its two ends, which say it where the
+ * fill does not (print, or an eye that cannot tell the two apart). One step
+ * per mode holds on all 16 presets: 5 and 9 in a light scope, 5 and 6 in a
+ * dark one. Every ink there is reads on both: --primary12 at 8.4:1 or better,
+ * --role-muted (a Text Diff's deletion) at 4.67, and its lines at 3.7. A
+ * link's two do not in a dark scope, so reset.css gives them --primary12. A
+ * light 6 or a dark 7 would take the muted words to 4.14 and 3.52. The edge
+ * is --highlight11, 3.98 or better on the page grounds and the dark fields;
+ * on the light fields it is 1.45 to 2.67, so there it is --primary12.
+ *
  * Charts [D125]: --role-series-odd is the odd series slots' ink,
  * --secondary11 on light base grounds (and a `white` plate) and --primary12
  * elsewhere (§8.7); the --fgd-series-fill / --fgd-series-pattern switches
@@ -210,6 +223,22 @@
     --success11: var(--green11);
     --success12: var(--green12);
     --role-success-text: var(--success11);
+    /* Highlight [D279]: the highlight scale (yellow), then the light map; 5 and 11 are the dark one's too. */
+    --highlight1: var(--yellow1);
+    --highlight2: var(--yellow2);
+    --highlight3: var(--yellow3);
+    --highlight4: var(--yellow4);
+    --highlight5: var(--yellow5);
+    --highlight6: var(--yellow6);
+    --highlight7: var(--yellow7);
+    --highlight8: var(--yellow8);
+    --highlight9: var(--yellow9);
+    --highlight10: var(--yellow10);
+    --highlight11: var(--yellow11);
+    --highlight12: var(--yellow12);
+    --role-highlight: var(--highlight5);
+    --role-highlight-current: var(--highlight9);
+    --role-highlight-edge: var(--highlight11);
     /* Switches (tokens.css): shaped edges only on the night band in light mode [D179]. */
     --fgd-edge-shaped: none;
     --fgd-link-hover-line: none;
@@ -270,6 +299,8 @@
     --role-danger-text: var(--danger11);
     /* Success, dark map [D270]: night 9.39, brick 4.23, royal 3.26. */
     --role-success-text: var(--success11);
+    /* Highlight, dark map [D279]: --yellow9 is near white there, and would hide the words. */
+    --role-highlight-current: var(--highlight6);
   }
 
   [data-tone='solid-light'],
@@ -539,6 +570,14 @@
     --role-success-text: var(--primary12);
   }
 
+  /* A highlight's edge on the light fields [D279]: --highlight11 is 1.45 to 2.67 there. */
+  [data-ground='leaf'],
+  [data-ground='amber'],
+  [data-ground='clay'],
+  [data-ground='pink'] {
+    --role-highlight-edge: var(--primary12);
+  }
+
   /*
    * The night band in dark mode [D179]: its seam turns visible as its
    * --primary12 (12.7–16.2:1 against the eight dark page grounds), and its
@@ -648,7 +687,8 @@
    * Danger on the page grounds, dark mode [D192]: fill --danger9 with
    * --danger1 (4.75), edge = fill (3.77–4.80 against the eight dark
    * grounds), hover --danger10 (5.57), text --danger11 (6.99–8.92).
-   * Success [D270]: text --success11 (7.86–10.02).
+   * Success [D270]: text --success11 (7.86–10.02). Highlight [D279]: the
+   * current one --highlight6.
    */
   :root[data-theme='dark'],
   [data-theme='dark'] [data-ground][data-scheme='page'] {
@@ -658,6 +698,7 @@
     --role-danger-hover: var(--danger10);
     --role-danger-text: var(--danger11);
     --role-success-text: var(--success11);
+    --role-highlight-current: var(--highlight6);
   }
 
   @media only screen and (prefers-color-scheme: dark) {
@@ -669,6 +710,7 @@
       --role-danger-hover: var(--danger10);
       --role-danger-text: var(--danger11);
       --role-success-text: var(--success11);
+      --role-highlight-current: var(--highlight6);
     }
   }
 
@@ -857,7 +899,7 @@
     --role-select-text-hover: var(--primary11);
   }
 
-  /* Danger and success under a light preview wrapper: the light map again [D192, D270]. */
+  /* Danger, success and the highlight under a light preview wrapper: the light map again [D192, D270, D279]. */
   :root [data-theme='light'] [data-ground][data-scheme='page'] {
     --role-danger: var(--danger11);
     --role-danger-label: var(--danger1);
@@ -865,6 +907,7 @@
     --role-danger-hover: var(--danger12);
     --role-danger-text: var(--danger11);
     --role-success-text: var(--success11);
+    --role-highlight-current: var(--highlight9);
   }
 
   /*

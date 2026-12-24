@@ -24,6 +24,26 @@ paragraphs added or removed around it are their own rows.
 type ReturnValue = TextDiffRow[];
 ```
 
+### rowText
+
+The words of a row. By default all that is seen of it, in order: what is
+kept, taken out and put in. A TextMark's `from` and `to`, and a TextRange's,
+count the characters of that. For words to say or to quote, `before` or
+`after` gives the paragraph as that version has it, empty where it lacks it.
+
+**Parameters:**
+
+| Parameter | Type                  | Default | Description |
+| :-------- | :-------------------- | :------ | :---------- |
+| row       | `TextDiffRow`         | -       | -           |
+| version?  | `'before' \| 'after'` | -       | -           |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = string;
+```
+
 ### TextDiff
 
 Two versions of a text compared paragraph by paragraph and word by word
@@ -33,20 +53,26 @@ data.
 
 **TextDiff Props:**
 
-| Prop               | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                     |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| after\*            | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The later version.                                                                                                                                                                                                                                                              |
-| afterLabel         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The later version's name: "As amended".                                                                                                                                                                                                                                         |
-| before\*           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The earlier version. Paragraphs are separated by a blank line; a single line break stays a line break.                                                                                                                                                                          |
-| beforeLabel        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The earlier version's name, over its column and before each of its paragraphs below 768 px: "Bylaws in force".                                                                                                                                                                  |
-| context            | `number`                                                                                                                                                                                                                                                                                                                                           | -       | How many unchanged paragraphs stay in view on each side of a&#xA;change; longer unchanged stretches fold behind a disclosure, which&#xA;the browser's find in page also opens. Folds print open. Default:&#xA;nothing folds.                                                    |
-| deletedLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each deletion, and hidden on screen: "Deleted:".                                                                                                                                                                                                                |
-| insertedLabel\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each insertion: "Inserted:".                                                                                                                                                                                                                                    |
-| kind               | `TextDiffKind \| 'inline'`                                                                                                                                                                                                                                                                                                                         | -       | `inline` (default): one text, each deletion struck through just&#xA;before its insertion, double-underlined: a redline. `split`: the two&#xA;versions side by side, a paragraph to a row, so a reader can follow&#xA;either one; one above the other below 768 px of container. |
-| primary            | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                           |
-| secondary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: a fold's hover underline (`--role-accent`). The marks don't take it: an insertion's line is `--role-success-text`. Never defaulted.                                                                                                                      |
-| unchangedLabel     | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | A fold's label: "Show 12 unchanged paragraphs", from a function given the count.                                                                                                                                                                                                |
-| unchangedOpenLabel | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | The label of an open fold, when it should differ: "Hide 12 unchanged paragraphs".                                                                                                                                                                                               |
+| Prop               | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                    |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| after              | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The later version.                                                                                                                                                                                                                                                                                                                                                             |
+| afterLabel         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The later version's name: "As amended".                                                                                                                                                                                                                                                                                                                                        |
+| asides             | `React.ReactNode[]`                                                                                                                                                                                                                                                                                                                                | -       | What stands beside each paragraph, at its end and by its number: a&#xA;control, how many comments it has. A list and not a function, so a&#xA;server can pass it. With one, every paragraph has the room, so the&#xA;words stay where they are when something comes:&#xA;`--fgd-text-diff-aside`, 4.5 rem unless you set it. It is no part of&#xA;the text, and doesn't print. |
+| before             | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The earlier version. Paragraphs are separated by a blank line; a single line break stays a line break.                                                                                                                                                                                                                                                                         |
+| beforeLabel        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The earlier version's name, over its column and before each of its paragraphs below 768 px: "Bylaws in force".                                                                                                                                                                                                                                                                 |
+| context            | `number`                                                                                                                                                                                                                                                                                                                                           | -       | How many unchanged paragraphs stay in view on each side of a&#xA;change; longer unchanged stretches fold behind a disclosure, which&#xA;the browser's find in page also opens. Folds print open. Default:&#xA;nothing folds.                                                                                                                                                   |
+| deletedLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each deletion, and hidden on screen: "Deleted:".                                                                                                                                                                                                                                                                                                               |
+| insertedLabel\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each insertion: "Inserted:".                                                                                                                                                                                                                                                                                                                                   |
+| kind               | `TextDiffKind \| 'inline'`                                                                                                                                                                                                                                                                                                                         | -       | `inline` (default): one text, each deletion struck through just&#xA;before its insertion, double-underlined: a redline. `split`: the two&#xA;versions side by side, a paragraph to a row, so a reader can follow&#xA;either one; one above the other below 768 px of container.                                                                                                |
+| markLabel          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each mark, and hidden on screen: "Commented:". `null` leaves it out, where an aside says it.                                                                                                                                                                                                                                                                   |
+| marks              | `TextMark[]`                                                                                                                                                                                                                                                                                                                                       | -       | Words to highlight, such as those somebody commented on. A mark's&#xA;paragraphs are the rows of the comparison, from 0, and its `from`&#xA;and `to` count the characters of `rowText`. A marked paragraph&#xA;doesn't fold.                                                                                                                                                   |
+| primary            | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                          |
+| rowIdPrefix        | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Gives each paragraph an `id` to link to: `changes` makes `changes-1` and on.                                                                                                                                                                                                                                                                                                   |
+| rows               | `TextDiffRow[]`                                                                                                                                                                                                                                                                                                                                    | -       | -                                                                                                                                                                                                                                                                                                                                                                              |
+| secondary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: a fold's hover underline (`--role-accent`). The marks don't take it: an insertion's line is `--role-success-text`. Never defaulted.                                                                                                                                                                                                                     |
+| source             | `string`                                                                                                                                                                                                                                                                                                                                           | -       | What the app knows the text by. An Annotated Text around it then finds&#xA;the words somebody selects, in the `inline` kind.                                                                                                                                                                                                                                                   |
+| unchangedLabel     | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | A fold's label: "Show 12 unchanged paragraphs", from a function given the count.                                                                                                                                                                                                                                                                                               |
+| unchangedOpenLabel | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | The label of an open fold, when it should differ: "Hide 12 unchanged paragraphs".                                                                                                                                                                                                                                                                                              |
 
 ## Additional Types
 
@@ -66,45 +92,221 @@ type TextDiffKind = 'inline' | 'split';
 
 ### TextDiffProps
 
-Props for Text Diff: `div` props, the two texts, the words for a change, the kind and the folds.
+Props for Text Diff: `div` props, the two texts or their comparison, the words for a change, the kind, the folds, and what people say of it.
 
 ```typescript
 type TextDiffProps = (
   | {
+      before: string;
+      after: string;
+      rows?: undefined;
       kind: TextDiffKind;
       beforeLabel: React.ReactNode;
       afterLabel: React.ReactNode;
       context: number | undefined;
       unchangedLabel: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
     }
   | {
+      before: string;
+      after: string;
+      rows?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      before: string;
+      after: string;
+      rows?: undefined;
       kind: TextDiffKind;
       beforeLabel: React.ReactNode;
       afterLabel: React.ReactNode;
       context?: undefined;
       unchangedLabel?: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
     }
   | {
+      before: string;
+      after: string;
+      rows?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      before: string;
+      after: string;
+      rows?: undefined;
       kind?: 'inline';
       beforeLabel?: React.ReactNode;
       afterLabel?: React.ReactNode;
       context: number | undefined;
       unchangedLabel: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
     }
   | {
+      before: string;
+      after: string;
+      rows?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      before: string;
+      after: string;
+      rows?: undefined;
       kind?: 'inline';
       beforeLabel?: React.ReactNode;
       afterLabel?: React.ReactNode;
       context?: undefined;
       unchangedLabel?: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
+    }
+  | {
+      before: string;
+      after: string;
+      rows?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind: TextDiffKind;
+      beforeLabel: React.ReactNode;
+      afterLabel: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context: number | undefined;
+      unchangedLabel: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks: TextMark[] | undefined;
+      markLabel: React.ReactNode;
+    }
+  | {
+      rows: TextDiffRow[];
+      before?: undefined;
+      after?: undefined;
+      kind?: 'inline';
+      beforeLabel?: React.ReactNode;
+      afterLabel?: React.ReactNode;
+      context?: undefined;
+      unchangedLabel?: Words<[number]>;
+      marks?: undefined;
+      markLabel?: React.ReactNode;
     }
 ) & {
   /** The label of an open fold, when it should differ: "Hide 12 unchanged paragraphs". */
   unchangedOpenLabel?: Words<[number]>;
-  /** The earlier version. Paragraphs are separated by a blank line; a single line break stays a line break. */
-  before: string;
-  /** The later version. */
-  after: string;
+  /**
+   * What stands beside each paragraph, at its end and by its number: a
+   * control, how many comments it has. A list and not a function, so a
+   * server can pass it. With one, every paragraph has the room, so the
+   * words stay where they are when something comes:
+   * `--fgd-text-diff-aside`, 4.5 rem unless you set it. It is no part of
+   * the text, and doesn't print.
+   */
+  asides?: React.ReactNode[];
+  /** Gives each paragraph an `id` to link to: `changes` makes `changes-1` and on. */
+  rowIdPrefix?: string;
+  /**
+   * What the app knows the text by. An Annotated Text around it then finds
+   * the words somebody selects, in the `inline` kind.
+   */
+  source?: string;
   /** Read out before each deletion, and hidden on screen: "Deleted:". */
   deletedLabel: React.ReactNode;
   /** Read out before each insertion: "Inserted:". */
@@ -190,5 +392,6 @@ type TextDiffSegment = { type: 'equal' | 'deleted' | 'inserted'; text: string };
 
 ## Export Groups
 
-- `TextDiff`: `diffText`, `TextDiffRow`, `TextDiffSegment`, `TextDiff`, `textDiff`, `TextDiffKind`, `TextDiffProps`
-- `diffText`: `diffText`, `TextDiffRow`, `TextDiffSegment`, `TextDiff`, `textDiff`, `TextDiffKind`, `TextDiffProps`
+- `TextDiff`: `diffText`, `rowText`, `TextDiffRow`, `TextDiffSegment`, `TextDiff`, `textDiff`, `TextDiffKind`, `TextDiffProps`
+- `diffText`: `diffText`, `rowText`, `TextDiffRow`, `TextDiffSegment`, `TextDiff`, `textDiff`, `TextDiffKind`, `TextDiffProps`
+- `rowText`: `diffText`, `rowText`, `TextDiffRow`, `TextDiffSegment`, `TextDiff`, `textDiff`, `TextDiffKind`, `TextDiffProps`

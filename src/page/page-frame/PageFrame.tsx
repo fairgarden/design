@@ -50,6 +50,8 @@ export interface PageFrameProps extends Omit<React.ComponentPropsWithRef<'div'>,
   toc?: React.ReactNode
   children?: React.ReactNode
   footer?: React.ReactNode
+  /** The place of a docked panel, last in the frame, where the layout has one [D281]. */
+  panelPlace?: React.ReactNode
   preset?: PageGroundPreset
   mainId: string
   /** What else the layout sets on `main`. */
@@ -71,6 +73,7 @@ export function PageFrame(props: PageFrameProps) {
     toc,
     children,
     footer,
+    panelPlace,
     preset: presetProp,
     mainId,
     mainProps,
@@ -126,6 +129,7 @@ export function PageFrame(props: PageFrameProps) {
               {children}
             </main>
             {hasToc ? <div className={parts.toc}>{toc}</div> : null}
+            {panelPlace}
           </div>
           {footer}
         </Ground>

@@ -4,6 +4,7 @@ A Base UI Tooltip that names an icon-only control or gives a brief, non-essentia
 
 ```tsx
 import {
+  createTooltipHandle,
   Tooltip,
   TooltipPopup,
   TooltipProvider,
@@ -24,6 +25,18 @@ import { DemoTooltipVariants } from './demos/variants'
 <DemoTooltipVariants />
 
 [See Demo](./demos/variants/)
+
+## One tooltip for many controls
+
+import { DemoTooltipShared } from './demos/shared'
+
+<DemoTooltipShared.Title />
+
+Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`, wherever it is. A trigger's `payload` is what the tooltip needs to say its words: its children are then a function.
+
+<DemoTooltipShared />
+
+[See Demo](./demos/shared/)
 
 ## Primary scale
 
@@ -64,6 +77,10 @@ import { TypesTooltip, TypesTooltipAdditional } from './types'
 ### TooltipPopup
 
 <TypesTooltip.TooltipPopup />
+
+### createTooltipHandle
+
+<TypesTooltip.createTooltipHandle />
 
 ### Additional types
 

@@ -6,7 +6,10 @@
 import * as React from 'react'
 
 import { Chip } from '../src/actions/chip'
+import { CommentComposer, CommentFields, keepUntilPosted } from '../src/content/comments'
+import type { TextMark } from '../src/content/mark'
 import { PricingTier } from '../src/content/pricing'
+import { TextDiff, type TextDiffRow } from '../src/content/text-diff'
 import { Stat } from '../src/data/stat'
 import { Table } from '../src/data/table'
 import { Autocomplete } from '../src/forms/autocomplete'
@@ -18,8 +21,11 @@ import { Slider } from '../src/forms/slider'
 import { Breadcrumb } from '../src/navigation/breadcrumb'
 import { NavDrawer } from '../src/navigation/nav-drawer'
 import { SidebarNav } from '../src/navigation/sidebar-nav'
+import { TextToolbar, TextToolbarButton } from '../src/navigation/text-toolbar'
 import { DialogClose } from '../src/overlays/dialog'
 import { PopoverClose } from '../src/overlays/popover'
+import { createPreviewCardHandle, PreviewCard, PreviewCardTrigger } from '../src/overlays/preview-card'
+import { createTooltipHandle, Tooltip, TooltipTrigger } from '../src/overlays/tooltip'
 import { AnnouncementBar } from '../src/page/announcement-bar'
 import { Footer } from '../src/page/footer'
 import { Newsletter } from '../src/page/newsletter'
@@ -46,7 +52,59 @@ const newsletter = {
   printLabel: 'Subscribe at',
 }
 
+const redline = { deletedLabel: 'Deleted:', insertedLabel: 'Inserted:' }
+declare const compared: TextDiffRow[]
+declare const marked: TextMark[]
+const composer = { label: 'Add a comment', submitLabel: 'Post Comment' }
+const tools = { label: 'Formatting', hint: 'Select some words.' }
+const hint = createTooltipHandle<{ rule: string }>()
+const citation = createPreviewCardHandle<{ title: string }>()
+
+/** One popup for many triggers: the payload has the same shape at both ends. */
+export const detached = [
+  <TooltipTrigger handle={hint} payload={{ rule: 'Water' }} />,
+  <Tooltip handle={hint}>{({ payload }) => payload?.rule.toUpperCase()}</Tooltip>,
+  <PreviewCardTrigger handle={citation} payload={{ title: 'Oaks' }} href="/oaks" />,
+  <PreviewCard handle={citation}>{({ payload }) => payload?.title.toUpperCase()}</PreviewCard>,
+  // @ts-expect-error a payload of another shape
+  <TooltipTrigger handle={hint} payload={{ title: 'Oaks' }} />,
+  // @ts-expect-error a payload of another shape
+  <PreviewCardTrigger handle={citation} payload={{ rule: 'Water' }} href="/oaks" />,
+]
+
+/** An editor's toolbar: it says whether anything is selected, and the words are the editor's own. */
+export const editing = [
+  <TextToolbar {...tools} active={on} status={(range) => range?.words ?? 'Selected'}>
+    <TextToolbarButton disabled={(range) => range === null} onAction={(range) => range?.words}>
+      Bold
+    </TextToolbarButton>
+  </TextToolbar>,
+  // @ts-expect-error there may be no range
+  <TextToolbar {...tools} active={on} status={(range) => range.words} />,
+  // @ts-expect-error there may be no range
+  <TextToolbarButton onAction={(range) => range.words}>Bold</TextToolbarButton>,
+]
+
+/** A mark of one version of a changed text, or of one in each of its paragraphs. */
+export const sides: TextMark[] = [
+  { id: 'a', first: 0, last: 1, side: 'after' },
+  { id: 'a', first: 0, last: 1, side: ['before', 'after'] },
+  // @ts-expect-error one of the two
+  { id: 'a', first: 0, last: 1, side: 'both' },
+]
+
+/** An action keeps its own arguments and answer round what is kept. */
+export const posts: ((state: { error?: string }, form: FormData) => Promise<{ error?: string }>)[] = [
+  keepUntilPosted('reply-42', async (_state: { error?: string }, form: FormData) => (form.has('body') ? {} : { error: 'Write something.' })),
+]
+
 export const conditional = [
+  <TextDiff {...redline} before="Dues are $20." after="Dues are $25." />,
+  <TextDiff {...redline} rows={compared} marks={on ? marked : undefined} markLabel="Commented:" />,
+  <CommentComposer {...composer} onSubmit={act} />,
+  <CommentComposer {...composer} action="/comments" />,
+  <CommentComposer {...composer} action={act} onSubmit={on ? act : undefined} />,
+  <CommentFields {...composer} required={maybe} />,
   <Chip onRemove={on ? act : undefined} removeLabel="Remove Oak">Oak</Chip>,
   <Stat label="Trees" value="12" delta={on ? '2 more' : undefined} deltaLabel="Up" />,
   <Combobox {...combobox} onCreate={on ? act : undefined} createText="Add" />,
@@ -82,6 +140,16 @@ export const conditional = [
 ]
 
 export const missing = [
+  // @ts-expect-error the later version, or the comparison
+  <TextDiff {...redline} before="Dues are $20." />,
+  // @ts-expect-error one or the other
+  <TextDiff {...redline} before="Dues are $20." after="Dues are $25." rows={compared} />,
+  // @ts-expect-error markLabel
+  <TextDiff {...redline} rows={compared} marks={marked} />,
+  // @ts-expect-error something that posts it
+  <CommentComposer {...composer} />,
+  // @ts-expect-error a composer's button is off for an empty box instead
+  <CommentComposer {...composer} onSubmit={act} required={false} />,
   // @ts-expect-error removeLabel
   <Chip onRemove={act}>Oak</Chip>,
   // @ts-expect-error removeLabel, even where the × is only sometimes there

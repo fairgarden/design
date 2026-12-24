@@ -45,7 +45,9 @@
     /* The bar is padded by the most the bottom safe area can be, and hangs below the screen by what isn't there yet [D272]. */
     inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
     z-index: var(--layer-5);
+    /* On top of what is docked there already, a panel or the bar for selected words: what somebody is about to press neither moves nor is covered [D281]. */
     margin: 0;
+    margin-block-end: var(--fgd-docked-foot, 0px);
     padding: 0;
     color: var(--primary12);
   }
@@ -56,6 +58,8 @@
    */
   .base {
     --toast-clip-from: inset(100% 0 0 0);
+    /* On something else it is not at the screen's edge, and keeps clear of nothing. */
+    --toast-safe: max(0px, calc(var(--fgd-safe-block-end-max) - var(--fgd-docked-foot, 0px)));
 
     position: relative;
     display: grid;
@@ -66,8 +70,8 @@
     align-items: center;
     column-gap: var(--size-px-2-5);
     box-sizing: border-box;
-    min-block-size: calc(var(--fgd-size-control-xl) + var(--fgd-safe-block-end-max));
-    padding-block-end: var(--fgd-safe-block-end-max);
+    min-block-size: calc(var(--fgd-size-control-xl) + var(--toast-safe));
+    padding-block-end: var(--toast-safe);
     padding-inline: max(
         calc(var(--fgd-space-margin) + var(--fgd-safe-inline-start)),
         calc((100% - var(--fgd-container-content)) / 2)

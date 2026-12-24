@@ -117,6 +117,18 @@
       --success10: #000;
       --success11: #000;
       --success12: #000;
+      --highlight1: #fff;
+      --highlight2: #fff;
+      --highlight3: #fff;
+      --highlight4: #fff;
+      --highlight5: #fff;
+      --highlight6: #000;
+      --highlight7: #000;
+      --highlight8: #000;
+      --highlight9: #000;
+      --highlight10: #000;
+      --highlight11: #000;
+      --highlight12: #000;
       --primary-contrast: #000;
       --secondary-contrast: #000;
       --action-contrast: #000;
@@ -130,8 +142,16 @@
       --role-ground: #fff;
       --role-seam: #000;
       --role-tint: #fff;
+      --role-highlight: #fff;
+      --role-highlight-current: #fff;
+      --role-highlight-edge: #000;
       --role-grain-light: #fff;
       --role-grain-dark: #fff;
+    }
+
+    /* Nothing docked is printed, so the page has no room for it either. */
+    :where(body) {
+      padding-block-end: 0;
     }
 
     :where(h1, h2, h3, h4, h5, h6) {

@@ -15,12 +15,16 @@ export const demos = [
   '/actions/toggle/demos/groups',
   '/actions/toggle/demos/states',
   '/content/code-block/demos/variants',
+  '/content/annotated-text/demos/amendment',
   '/content/comments/demos/discussion',
+  '/content/comments/demos/narrow',
   '/content/index-rows/demos/kinds',
+  '/content/mark/demos/comments',
   '/content/membership-card/demos/card',
   '/content/motion/demos/amendment',
   '/content/pricing/demos/prices',
   '/content/pricing/demos/tiers',
+  '/content/text-diff/demos/commented',
   '/content/timeline/demos/agenda',
   '/content/timeline/demos/trail',
   '/data/chart/demos/bars',
@@ -54,6 +58,8 @@ export const demos = [
   '/navigation/stepper/demos/signup',
   '/navigation/table-of-contents/demos/bar',
   '/navigation/tabs/demos/variants',
+  '/navigation/text-toolbar/demos/comment',
+  '/navigation/text-toolbar/demos/several',
   '/navigation/toolbar/demos/kinds',
   '/navigation/tree/demos/documents',
   '/overlays/menu/demos/actions',
@@ -92,7 +98,7 @@ export function problemsIn(preview: Locator): Promise<string[]> {
       return false
     }
     const shown = (el: Element) =>
-      el.checkVisibility() && getComputedStyle(el).clipPath !== 'inset(50%)' && el.getBoundingClientRect().width > 1 && !dropped(el)
+      el.checkVisibility({ visibilityProperty: true }) && getComputedStyle(el).clipPath !== 'inset(50%)' && el.getBoundingClientRect().width > 1 && !dropped(el)
     const scrolls = (el: Element) => /auto|scroll/.test(getComputedStyle(el).overflowX + getComputedStyle(el).overflowY)
     const box = root.getBoundingClientRect()
     const found: string[] = []
@@ -125,6 +131,33 @@ export function problemsIn(preview: Locator): Promise<string[]> {
         const b = el.getBoundingClientRect()
         if (t.right > b.right + 6 || t.left < b.left - 6 || t.bottom > b.bottom + 6 || t.top < b.top - 6) found.push(`words outside their box: ${name(el)}`)
         break
+      }
+    }
+    return [...new Set(found)]
+  })
+}
+
+/** Words that lie over a control of a toolbar they are no part of. */
+export function wordsOverTools(root: Locator): Promise<string[]> {
+  return root.evaluate((element) => {
+    const tools = [...element.querySelectorAll('[role="toolbar"] button')].filter((tool) => tool.checkVisibility({ visibilityProperty: true }))
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+    const found: string[] = []
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const around = node.parentElement
+      if (!node.textContent!.trim() || !around || !around.checkVisibility({ visibilityProperty: true })) continue
+      // Words that are only read out are nowhere to be seen.
+      let hidden = false
+      for (let one: Element | null = around; one && one !== element; one = one.parentElement) if (getComputedStyle(one).clipPath === 'inset(50%)') hidden = true
+      if (hidden) continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      for (const words of range.getClientRects()) {
+        for (const tool of tools.filter((one) => !one.contains(node))) {
+          const box = tool.getBoundingClientRect()
+          const [across, down] = [Math.min(words.right, box.right) - Math.max(words.left, box.left), Math.min(words.bottom, box.bottom) - Math.max(words.top, box.top)]
+          if (across > 1 && down > 1) found.push(`“${node.textContent!.trim().slice(0, 30)}” over “${tool.textContent}”`)
+        }
       }
     }
     return [...new Set(found)]

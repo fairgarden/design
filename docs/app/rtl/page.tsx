@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { MarkedText } from '@fairgarden/design/content/mark'
 import { Chart } from '@fairgarden/design/data/chart'
 import { Hero, HeroLockup } from '@fairgarden/design/page/hero'
 import { SectionHeader } from '@fairgarden/design/page/section-header'
@@ -15,9 +16,16 @@ const years = [
   { year: '2025', visitors: 340 },
 ]
 
+/** Words in Arabic, and in Hebrew, with a few of each marked: in the middle of a line, and round a name in Latin letters. */
+const marked = [
+  { lang: 'ar', text: 'يسقي الأعضاء الحديقة باليد في الصباح الباكر.', words: 'الحديقة باليد' },
+  { lang: 'he', text: 'חברי הגינה משקים ביד בשעות הבוקר המוקדמות.', words: 'משקים ביד' },
+]
+
 /**
  * A page in Arabic for what no demo shows right to left: the landing and
- * lockup titles, which set their own type, and a plot kept left to right
+ * lockup titles, which set their own type, a highlight, whose bars are at the
+ * ends of words that read right to left, and a plot kept left to right
  * (test.ts). It isn't linked from the docs.
  */
 export default function Page() {
@@ -41,6 +49,14 @@ export default function Page() {
               tableLabel="عرض البيانات"
             />
           </div>
+          {marked.map(({ lang, text, words }) => {
+            const from = text.indexOf(words)
+            return (
+              <p key={lang} lang={lang}>
+                <MarkedText text={text} marks={[{ id: lang, first: 0, last: 0, from, to: from + words.length }]} markLabel={null} />
+              </p>
+            )
+          })}
           <div lang="en" dir="ltr">
             <SectionHeader heading="Community garden" lede="The same page, in English." />
           </div>

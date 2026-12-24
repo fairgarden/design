@@ -15,10 +15,15 @@ const src = path.join(import.meta.dirname, '../src')
 
 const HANGS = 'calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))'
 
+/** The most there can be, less what a bar stands on: on a panel it is not at the screen's edge [D281]. */
+const ON_ANOTHER = /^max\(0px, calc\(var\(--fgd-safe-block-end-max\) - var\(--fgd-docked-(foot|panel), 0px\)\)\)$/
+
 /** Every bar docked at the foot of a page that scrolls, by the rule it docks in: `[offset's rule, padding's rule]`. */
 const docked = {
   'data/filter-bar/filter-bar.module.css': ['.selection', '.selection'],
   'feedback/toast/toast.module.css': ['.viewport', '.base'],
+  'navigation/text-toolbar/text-toolbar.module.css': ['.bar', '.bar'],
+  'overlays/docked-panel/docked-panel.module.css': ['.base', '.base'],
 }
 
 /** Every modal sheet, and the bottom padding of its sheet. */
@@ -33,6 +38,8 @@ const declarations = readdirSync(src, { recursive: true, encoding: 'utf8' })
   .flatMap((file) => {
     const found = []
     postcss.parse(readFileSync(path.join(src, file), 'utf8'), { from: file }).walkDecls((node) => {
+      // A Docked Panel beside the page is at no foot.
+      if (/--fgd-panel-beside-n-above/.test(node.parent.parent?.params)) return
       found.push({ file, at: `${file}:${node.source.start.line}`, rule: node.parent.selector, prop: node.prop, value: node.value.replace(/\s+/g, ' ') })
     })
     return found
@@ -42,7 +49,14 @@ for (const [file, [offset, padding]] of Object.entries(docked)) {
   test(`${file} hangs by what isn't there yet, and is padded by the most there can be`, () => {
     const of = (rule, prop) => declarations.filter((node) => node.file === file && node.rule === rule && node.prop === prop).map((node) => node.value)
     assert.deepEqual(of(offset, 'inset-block-end'), [HANGS])
-    const pads = [...of(padding, 'padding-block-end'), ...of(padding, 'padding-block')]
+    // A length of the rule's own, `--toast-safe` say, is read as what it says.
+    const pads = [...of(padding, 'padding-block-end'), ...of(padding, 'padding-block')].map((value) =>
+      value.replace(/var\((--[a-z-]+-safe)\)/, (_, name) => {
+        const [own] = of(padding, name)
+        assert.match(own, ON_ANOTHER)
+        return 'var(--fgd-safe-block-end-max)'
+      })
+    )
     assert.equal(pads.length, 1, 'one bottom padding')
     assert.match(pads[0], /var\(--fgd-safe-block-end-max\)\)?$/)
   })

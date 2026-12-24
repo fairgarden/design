@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(11 * var(--fgd-rem)), 100%), 1fr));
+  gap: var(--size-px-3);
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2);
+  padding: var(--size-px-3);
+}
+
+.face > * {
+  margin: 0;
+}

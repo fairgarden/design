@@ -191,7 +191,10 @@ type SearchSuggestion = {
     | 'history'
     | 'visibility'
     | 'difference'
-    | 'smart_toy';
+    | 'smart_toy'
+    | 'comment'
+    | 'add_comment'
+    | 'settings';
   /** Makes the row a link to this page. */
   href?: string;
   disabled?: boolean;

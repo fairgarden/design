@@ -1,0 +1,10 @@
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-3);
+  padding-block: var(--size-px-3);
+}
+
+.rules > * {
+  margin: 0;
+}

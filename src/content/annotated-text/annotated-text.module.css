@@ -1,0 +1,11 @@
+/*
+ * Annotated Text (§12.30) [D280]. Part: base, the box round the texts, which
+ * a Text Toolbar in it sticks within. It draws nothing and spaces nothing:
+ * the words somebody is writing about are painted from utils/highlights.css.
+ */
+
+@layer base {
+  .base {
+    min-inline-size: 0;
+  }
+}

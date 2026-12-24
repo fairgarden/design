@@ -1,0 +1,33 @@
+.page,
+.threads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-7);
+}
+
+.header,
+.article,
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-3);
+}
+
+.article {
+  padding-block-start: var(--size-px-5);
+}
+
+.header > *,
+.article > *,
+.thread > * {
+  margin: 0;
+}
+
+.quoted {
+  color: var(--role-muted);
+}
+
+/* In the middle of the bar's logo slot, which ends a name it has no room for in an ellipsis: only in a block, so this is no flex box. */
+.wordmark {
+  align-content: center;
+}

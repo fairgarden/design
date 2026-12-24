@@ -1,5 +1,6 @@
 import { createMultipleTypes } from '@/functions/createTypes';
 import {
+  createPreviewCardHandle,
   PreviewCard,
   PreviewCardTrigger,
   PreviewCardPopup,
@@ -19,6 +20,7 @@ const { types, AdditionalTypes } = createMultipleTypes(import.meta.url, {
   PreviewCardTitle,
   PreviewCardDescription,
   PreviewCardDomain,
+  createPreviewCardHandle,
 });
 
 export const TypesPreviewCard = types;

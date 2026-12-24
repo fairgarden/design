@@ -1,5 +1,6 @@
 import { createMultipleTypes } from '@/functions/createTypes';
 import {
+  createTooltipHandle,
   Tooltip,
   TooltipProvider,
   TooltipTrigger,
@@ -11,6 +12,7 @@ const { types, AdditionalTypes } = createMultipleTypes(import.meta.url, {
   Tooltip,
   TooltipTrigger,
   TooltipPopup,
+  createTooltipHandle,
 });
 
 export const TypesTooltip = types;

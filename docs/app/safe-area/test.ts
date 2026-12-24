@@ -1,10 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { turnRightToLeft } from '../rtl/mirror'
+import { selectByTouch } from '../selecting'
 
 /*
  * What reaches the foot of a phone's screen keeps its own gap above the
- * device's gesture bar [D272]: a dialog's sheet, the navigation drawer's and
- * a toast. What reaches its sides, on a phone held sideways, keeps clear of
+ * device's gesture bar [D272]: a dialog's sheet, the navigation drawer's, a
+ * toast, a docked panel and the bar for selected words. What reaches its sides, on a phone held sideways, keeps clear of
  * the camera in either writing direction. The insets are Chromium's own
  * emulation of them.
  */
@@ -57,6 +58,24 @@ const surfaces: { what: string; route: string; open: (page: Page, demo: Locator)
     },
     padded: (page) => page.locator('[class*="_base"]', { has: page.getByRole('button', { name: 'Undo' }) }).last(),
   },
+  {
+    what: 'a docked panel’s actions',
+    route: '/overlays/docked-panel/demos/notes',
+    open: async (page, demo) => {
+      await demo.getByRole('button', { name: 'Notes on Bed 1' }).click()
+      return page.getByRole('complementary').getByRole('button', { name: 'Watered Today' })
+    },
+    padded: (page) => page.getByRole('complementary').locator('[class*="_actions"]').last(),
+  },
+  {
+    what: 'the tools for selected words',
+    route: '/navigation/text-toolbar/demos/comment',
+    open: async (page, demo) => {
+      await selectByTouch(page, 'closes the shed')
+      return demo.getByRole('button', { name: 'Comment', exact: true })
+    },
+    padded: (page) => page.getByRole('toolbar', { name: 'Selected words' }).locator('xpath=..'),
+  },
 ]
 
 test('the selection bar docks above the gesture bar', async ({ page }) => {
@@ -100,6 +119,28 @@ for (const { what, route, open } of surfaces) {
     await expect.poll(() => gap(last)).toBe(without)
   })
 }
+
+test('a toast on a docked panel is at no edge: it is on the panel, and no taller for the gesture bar', async ({ page }) => {
+  const demo = await preview(page, '/overlays/docked-panel/demos/notes')
+  await demo.getByRole('button', { name: 'Notes on Bed 1' }).click()
+  const panel = page.getByRole('complementary')
+  await panel.getByRole('button', { name: 'Watered Today' }).click()
+  const toast = page.locator('[class*="_base"]', { has: page.getByText('Watering of Bed 1, tomatoes is noted.') }).last()
+  await expect(toast).toBeVisible()
+  await page.waitForTimeout(600)
+  const at = () => Promise.all([toast.evaluate((element) => [element.getBoundingClientRect().bottom, element.getBoundingClientRect().height]), panel.evaluate((element) => element.getBoundingClientRect().top)])
+  const [[foot, tall], top] = await at()
+  expect(Math.round(foot)).toBe(Math.round(top))
+  for (const bottom of [24, 0]) {
+    await insets(page, { bottom, bottomMax: 24 })
+    await expect
+      .poll(async () => {
+        const [[under, height], over] = await at()
+        return [Math.round(Math.abs(under - over)), Math.round(Math.abs(height - tall))]
+      })
+      .toEqual([0, 0])
+  }
+})
 
 /** An element's own padding at the screen's left and right. */
 const sides = (target: Locator) => target.evaluate((element) => [getComputedStyle(element).paddingLeft, getComputedStyle(element).paddingRight].map(parseFloat))
