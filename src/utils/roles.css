@@ -68,6 +68,15 @@
  * --danger10 (5.57). Where red text fails (leaf, clay, royal) the label
  * falls back to --primary12 and the red stays in the edge and glyph.
  *
+ * Success [D270]: the other side of danger. --success1…12 is the §1.5.4
+ * success status scale (green), published beside the danger scale and named
+ * by meaning as it is, so a theme re-maps it in one place, and
+ * --role-success-text is its line on the ground (a Text Diff's insertion,
+ * whatever the scope's secondary). That is a graphic, so it holds 3:1, not
+ * text's 4.5:1: --success11 on the page grounds, night, royal and brick,
+ * --success12 on amber, clay and pink, and --primary12 on the two green
+ * fields, forest and leaf.
+ *
  * Charts [D125]: --role-series-odd is the odd series slots' ink,
  * --secondary11 on light base grounds (and a `white` plate) and --primary12
  * elsewhere (§8.7); the --fgd-series-fill / --fgd-series-pattern switches
@@ -187,6 +196,20 @@
     --role-danger-edge: var(--danger11);
     --role-danger-hover: var(--danger12);
     --role-danger-text: var(--danger11);
+    /* Success [D270]: the success scale (green), then its line on the ground: --success11, 4.11–4.63 on the eight light grounds. */
+    --success1: var(--green1);
+    --success2: var(--green2);
+    --success3: var(--green3);
+    --success4: var(--green4);
+    --success5: var(--green5);
+    --success6: var(--green6);
+    --success7: var(--green7);
+    --success8: var(--green8);
+    --success9: var(--green9);
+    --success10: var(--green10);
+    --success11: var(--green11);
+    --success12: var(--green12);
+    --role-success-text: var(--success11);
     /* Switches (tokens.css): shaped edges only on the night band in light mode [D179]. */
     --fgd-edge-shaped: none;
     --fgd-link-hover-line: none;
@@ -245,6 +268,8 @@
     --role-danger-edge: var(--danger9);
     --role-danger-hover: var(--danger10);
     --role-danger-text: var(--danger11);
+    /* Success, dark map [D270]: night 9.39, brick 4.23, royal 3.26. */
+    --role-success-text: var(--success11);
   }
 
   [data-tone='solid-light'],
@@ -497,6 +522,24 @@
   }
 
   /*
+   * Success on the fields [D270]: a line, so 3:1 is enough. Royal (3.26)
+   * and brick (4.23) keep --success11, which stays apart from their one ink
+   * where 12 is nearly that ink. On amber, clay and pink 11 is 1.59–2.76, so
+   * it is --success12 (7.21, 4.15, 5.29). On the green fields a green line
+   * sinks into the ground or passes for the ink, so it is --primary12.
+   */
+  [data-ground='amber'],
+  [data-ground='clay'],
+  [data-ground='pink'] {
+    --role-success-text: var(--success12);
+  }
+
+  [data-ground='forest'],
+  [data-ground='leaf'] {
+    --role-success-text: var(--primary12);
+  }
+
+  /*
    * The night band in dark mode [D179]: its seam turns visible as its
    * --primary12 (12.7–16.2:1 against the eight dark page grounds), and its
    * shaped edge drops for that straight rule.
@@ -605,6 +648,7 @@
    * Danger on the page grounds, dark mode [D192]: fill --danger9 with
    * --danger1 (4.75), edge = fill (3.77–4.80 against the eight dark
    * grounds), hover --danger10 (5.57), text --danger11 (6.99–8.92).
+   * Success [D270]: text --success11 (7.86–10.02).
    */
   :root[data-theme='dark'],
   [data-theme='dark'] [data-ground][data-scheme='page'] {
@@ -613,6 +657,7 @@
     --role-danger-edge: var(--danger9);
     --role-danger-hover: var(--danger10);
     --role-danger-text: var(--danger11);
+    --role-success-text: var(--success11);
   }
 
   @media only screen and (prefers-color-scheme: dark) {
@@ -623,6 +668,7 @@
       --role-danger-edge: var(--danger9);
       --role-danger-hover: var(--danger10);
       --role-danger-text: var(--danger11);
+      --role-success-text: var(--success11);
     }
   }
 
@@ -811,13 +857,14 @@
     --role-select-text-hover: var(--primary11);
   }
 
-  /* Danger under a light preview wrapper: the light map again [D192]. */
+  /* Danger and success under a light preview wrapper: the light map again [D192, D270]. */
   :root [data-theme='light'] [data-ground][data-scheme='page'] {
     --role-danger: var(--danger11);
     --role-danger-label: var(--danger1);
     --role-danger-edge: var(--danger11);
     --role-danger-hover: var(--danger12);
     --role-danger-text: var(--danger11);
+    --role-success-text: var(--success11);
   }
 
   /*

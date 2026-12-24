@@ -379,7 +379,8 @@ export function IndexRowCount(props: IndexRowCountProps) {
   const readers = resolve(scope)
   const count = part(scope, readers, (read) => ({ ...typeStyle('bodyUi', read, true), color: read('--role-muted') }), typeNarrow('bodyUi', readers.light))
   return (
-    <span className={count.className} style={{ ...count.style, marginLeft: px(sizePx[1]) }}>
+    // An inline block, as the web's: with no space before it, it could not take the next line otherwise.
+    <span className={count.className} style={{ ...count.style, display: 'inline-block', marginLeft: px(sizePx[1]) }}>
       {props.children}
     </span>
   )

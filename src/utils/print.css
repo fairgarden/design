@@ -1,11 +1,11 @@
 /*
  * The print remap (§1.11.6, §1.4.5). Print always renders light, whatever
  * the screen mode, including inside a data-theme="dark" band: steps 1–5 of
- * the role scales (danger included) go white and 6–12 black, so the danger
- * roles print black; contrast inks and label aliases black; halo, grounds,
- * tints and grain white; the seam black. Browsers drop backgrounds by
- * default, so fills and decorative patterns vanish; borders and inline SVG
- * print. Modules add structural print rules only.
+ * the role scales (danger and success included) go white and 6–12 black, so
+ * the danger and success roles print black; contrast inks and label aliases
+ * black; halo, grounds, tints and grain white; the seam black. Browsers drop
+ * backgrounds by default, so fills and decorative patterns vanish; borders
+ * and inline SVG print. Modules add structural print rules only.
  */
 @layer print {
   @media print {
@@ -105,6 +105,18 @@
       --danger10: #000;
       --danger11: #000;
       --danger12: #000;
+      --success1: #fff;
+      --success2: #fff;
+      --success3: #fff;
+      --success4: #fff;
+      --success5: #fff;
+      --success6: #000;
+      --success7: #000;
+      --success8: #000;
+      --success9: #000;
+      --success10: #000;
+      --success11: #000;
+      --success12: #000;
       --primary-contrast: #000;
       --secondary-contrast: #000;
       --action-contrast: #000;

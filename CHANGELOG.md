@@ -20,6 +20,8 @@
 - `Map`, `Carousel` and `Tree` leave the browser's own shortcuts alone, and a `Map` drawing's patterns no longer change density as the page hydrates ([#29](https://github.com/fairgarden/design/pull/29))
 - `DocsLayout`: the sidebar's rule runs the height of the page. `EventCalendar`: an event's time and title share a baseline. `Stepper` never counts past its last step ([#29](https://github.com/fairgarden/design/pull/29))
 - A callback ref that returns a cleanup has it called in `Dialog`, `Menu`, `Popover` and `ScrollArea`. Before, it was called with `null` ([#29](https://github.com/fairgarden/design/pull/29))
+- `TextDiff`: an insertion's double underline is green in every theme, on the web and in email. Before, it took the page's secondary color. The green is a new role, `--role-success-text`, on a new scale, `--success1` to `--success12`, named by meaning as `--danger*` is, so a theme can re-map it in one place ([#29](https://github.com/fairgarden/design/pull/29))
+- An email `IndexRows` count can take the next line where its title leaves no room, as on the web ([#29](https://github.com/fairgarden/design/pull/29))
 
 ## 0.1.0-alpha.7
 
