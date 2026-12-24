@@ -21,6 +21,12 @@
 - `Stepper` draws the line to the next step as you move on, and draws it in as you go back. In large text the line no longer runs under the markers ([#32](https://github.com/fairgarden/design/pull/32))
 - The bar of `Tabs` travels to the tab you pick, and the bar of `Progress` grows to a new value ([#32](https://github.com/fairgarden/design/pull/32))
 - The arrows of the disclosure glyph turn on the spot, where they swapped. At rest they look the same. All of this is at once under reduced motion ([#32](https://github.com/fairgarden/design/pull/32))
+- `AppLayout`, at `@fairgarden/design/page/app-layout`, frames an app's page: `SidebarNav` beside it or in a drawer, a document's contents, or a step alone in the middle. The margin is the same on both sides, 24 px on a phone, and lines up with the `NavigationBar`'s. Pass what stands in for the next page as `pending`, and it sits where that page will be. Use it in place of `DocsLayout`, which is for documentation; its page says what an app can then delete ([#35](https://github.com/fairgarden/design/pull/35))
+- In an `AppLayout` the menu works where JavaScript is off: it is a link that shows the sidebar. The contents are a list over the page there ([#35](https://github.com/fairgarden/design/pull/35))
+- New tokens: `--fgd-container-step`, `--fgd-container-text` and `--fgd-container-editor` for the widths of an app's page, and `--fgd-size-bar-header` for the header bar's height ([#35](https://github.com/fairgarden/design/pull/35))
+- `NavigationBar`, and the columns of `DocsLayout` with it, keep clear of a phone's camera at their sides, where your viewport covers the whole screen ([#35](https://github.com/fairgarden/design/pull/35))
+- `DocsLayout`: from 1360 px of window its columns line up with the header's edges. They sat up to 40 px inside them, so on a wide window the page is 80 px wider now ([#35](https://github.com/fairgarden/design/pull/35))
+- `DocsLayout` no longer makes a short page scroll by 2 px inside another page `Ground`, such as the body's ([#35](https://github.com/fairgarden/design/pull/35))
 
 ## 0.1.0-alpha.8
 

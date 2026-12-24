@@ -164,7 +164,8 @@ export type FileTabsProps = Omit<
    *   edge (past the header's own end with `frame="none"`) with zero layout
    *   width, whatever the tab count, so the tabs keep the whole header. Its
    *   hit area, `--fgd-size-hit`, extends outward into the gutter, never
-   *   over the tabs. **The host must leave `--fgd-size-file-tabs-control`
+   *   over the tabs; in an `AppLayout` it fills the page's safe margin and
+   *   takes the rest inward, where the tabs stop short of it. **The host must leave `--fgd-size-file-tabs-control`
    *   (24 px) free past its edge, unclipped** (or inside an
    *   `overflow-clip-margin`); where the page ends sooner, clip it sideways
    *   (`overflow-x: clip`) so the rest of the hit area can't scroll it.
@@ -443,7 +444,8 @@ export type FileTabsControlProps = Omit<useRender.ComponentProps<'button'>, 'cla
  * It always hangs outside the host's inline-end edge: an ear `--size-px-4`
  * wide from the host's edge line, from the host's top edge to the header
  * rule's foot, with its `--fgd-size-hit` hit area past that edge and none
- * over the tabs; the host leaves `--fgd-size-file-tabs-control` free there.
+ * over the tabs (in an `AppLayout` what its safe margin has no room for is
+ * inward, and the tabs stop short of it); the host leaves `--fgd-size-file-tabs-control` free there.
  * Hovered or focused, the ear shows at once, drawn in `--primary12` on the
  * `--role-soft-hover` fill (at the top of a rounded host, wrapping the
  * host's top-end corner, so the outline runs unbroken round both); while its popup is open (`aria-expanded="true"`;

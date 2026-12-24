@@ -1,0 +1,235 @@
+# App Layout
+
+The page frame of an app: a skip link, the site header, the app's pages in a sidebar, and the page beside it, between two equal margins. A step on the way somewhere, such as signing in, gets the header and one narrow column in the middle.
+
+```tsx
+import { AppLayout, AppLayoutDrawer } from '@fairgarden/design/page/app-layout'
+```
+
+Compose it from the system's own parts: a `NavigationBar` with `wide` as the `header`, whose `drawer` is an `AppLayoutDrawer`; a `SidebarNav` as the `sidebar`; and the page as `children`, straight on the ground, never in a card. The root is a `kind="band"` Ground on the page ground it sits in, or the `preset` you name.
+
+```tsx
+<AppLayout
+  skipLabel="Skip to main content"
+  header={
+    <NavigationBar
+      wide
+      skipLabel={null}
+      logo={<Wordmark />}
+      logoLabel="Community Garden home"
+      drawer={<AppLayoutDrawer label="Menu" closeLabel="Close" />}
+    />
+  }
+  sidebar={<SidebarNav label="Garden" items={pages} currentPath={pathname} />}
+>
+  {page}
+</AppLayout>
+```
+
+## When to use it
+
+| The page is | Frame |
+| --- | --- |
+| One of an app's: a list, a form, a record, an editor, a document people act on | App Layout |
+| A step on the way somewhere: signing in, agreeing, confirming | App Layout with `width="step"`, no `sidebar` and no `drawer` |
+| Documentation: code blocks, demos and a tree of pages, read out of order | [Docs Layout](../docs-layout/page.mdx) |
+| A site's: a home page, an article, a campaign | Neither: a [Navigation Bar](../../navigation/navigation-bar/page.mdx), full-width bands and a [Footer](../footer/page.mdx) |
+
+The two layouts share their columns, thresholds and drawer. They differ in the margin: the Docs Layout keeps a wider gutter at the page's end alone, for the ⋮ of its many code blocks. An app's page has the same margin on both sides.
+
+Give a page the `sidebar` only if the sidebar lists it, or lists the page it is under. Leave the `drawer` out with it, so there is no menu that opens nothing.
+
+## The frame
+
+import { DemoAppLayoutWorkspace } from './demos/workspace'
+
+<DemoAppLayoutWorkspace.Title />
+
+From 1024 px the sidebar is a 240 px column, sticky with its own scroll, and the rule beside it runs to the foot of the window however short the page is. Below that, the same `SidebarNav` is in the drawer that the header's menu Button opens. The demo runs in a frame that is its own window, so it shows the drawer; open the full page to see the sidebar.
+
+<DemoAppLayoutWorkspace frame="scroll" />
+
+[See Demo](./demos/workspace/)
+
+## The safe margin
+
+The page has one margin, the same at its start and at its end: `--fgd-page-safe-margin`.
+
+| Window | Margin |
+| --- | --- |
+| Up to 767 px | 24 px |
+| From 768 px | 32 px |
+| From 1024 px | 40 px |
+
+It is safe to hang something in: a ⋮ menu off a document's frame, as in the demo above. Its mark is 19 px wide, so the smallest margin holds it with a little to spare. Its tap area stays 44 px wide: it fills the margin and takes the rest inward, at the end of what it hangs from. Keep anything else that can be pressed out of there. [File Tabs](../../navigation/file-tabs/page.mdx)' ⋮ does this by itself, because it reads the property: its tabs stop short of the ⋮'s share, so neither covers the other. A control of your own that hangs there can do the same, without knowing which layout it is in:
+
+```css
+/* The control, past the end of what it belongs to. */
+.more {
+  position: absolute;
+  inset-inline-start: 100%;
+}
+
+/* Its tap area: out to the edge of the margin, and the rest inward. */
+.more::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--fgd-page-safe-margin, var(--fgd-size-hit)) - var(--fgd-size-hit));
+  inline-size: var(--fgd-size-hit);
+}
+```
+
+The Navigation Bar and the drawer take the same margin inside the layout, so the logo is over the page's edge at every width. Beside it, the layout keeps clear of whatever a phone held sideways draws over the sides of its screen.
+
+## A step on the way
+
+import { DemoAppLayoutStep } from './demos/step'
+
+<DemoAppLayoutStep.Title />
+
+`width="step"` puts a 30 rem column in the middle, for the one thing somebody has to do before anything else. It has no sidebar and no menu, so there is nothing to wander off to.
+
+<DemoAppLayoutStep frame="scroll" />
+
+[See Demo](./demos/step/)
+
+## How wide a page is
+
+`width` says how wide the page can be, inside its margins:
+
+| `width` | Up to | For |
+| --- | --- | --- |
+| `text` (default) | 48 rem | Text, lists, forms, records |
+| `wide` | 76 rem | An editor with its preview beside it. Beside a sidebar the frame has 1080 px for it at most, in a window of 1440 px or more, and less in a narrower one |
+| `step` | 30 rem, in the middle | One thing to do, with no sidebar |
+
+An app that needs another width sets `--fgd-page-width` on the layout, by `style` or `className`:
+
+```tsx
+<AppLayout style={{ '--fgd-page-width': 'calc(60 * var(--fgd-rem))' } as React.CSSProperties} …>
+```
+
+Where the layout is shared and only the page knows how wide it is, as in a router's nested layouts, give the layout the widest and let a narrower page keep to a width of its own. The three are tokens too: `--fgd-container-step`, `--fgd-container-text` and `--fgd-container-editor`.
+
+```css
+.textPage {
+  max-inline-size: var(--fgd-container-text);
+}
+```
+
+## A page that is a document
+
+import { DemoAppLayoutDocument } from './demos/document'
+
+<DemoAppLayoutDocument.Title />
+
+A page that is a document takes its contents in `toc`: a [Table of Contents](../../navigation/table-of-contents/page.mdx). From 1440 px they are a third column. Below that, the same element draws as one line at the top of the page, which stays in the window, names the part in view and opens the list. A `toc` that renders nothing leaves no room behind, so a shared layout can always pass one.
+
+<DemoAppLayoutDocument frame="scroll" />
+
+[See Demo](./demos/document/)
+
+## While the next page loads
+
+import { DemoAppLayoutPending } from './demos/pending'
+
+<DemoAppLayoutPending.Title />
+
+Pass what stands in for the next page as `pending` while it is on its way: its title, if you know it, over [Skeletons](../../feedback/skeleton/page.mdx). The layout puts it exactly where that page will begin, however tall it is and wherever the reader has scrolled to, so nothing moves when the page arrives. It is cut off at the foot of the window, so put nothing to press that far down in it: it could take focus where nobody sees it. The page being left stays mounted under it, unseen and `inert`: whoever turns back finds what they had typed, and is where they were. The `footer` goes out of sight until then. A menu or a dialog opened from that page is drawn outside it, so close it as the link in it is followed, as the system's menus do. Type a phone number in the demo, follow a link, and follow the first one again.
+
+<DemoAppLayoutPending frame="scroll" />
+
+[See Demo](./demos/pending/)
+
+The layout knows no router. **The app** says when a page is on its way, and scrolls to the top when it is there. With React and Next.js that is a transition:
+
+```tsx
+const [moving, startMoving] = useTransition()
+const [next, setNext] = useState<string>()
+
+const goTo = (href: string) => {
+  setNext(href)
+  startMoving(() => router.push(href))
+}
+
+<AppLayout pending={moving && next ? <PageSkeleton page={next} /> : undefined} …>
+```
+
+**The layout** looks after focus. A link followed in the page goes out of reach with it, and focus would be lost. It goes to `main` instead, without scrolling, so Tab goes on from there into the next page. A link in the sidebar keeps it, and so does anything the reader has moved to meanwhile. Announcing the new page's title is the router's, as Next.js does.
+
+If the page being left has a `toc` and the next one doesn't, or the other way round, pass the next one's while it loads, or a stand-in for it: the title sits right under it.
+
+## What a page can read
+
+The layout sets these for anything inside it. Each is a length.
+
+| Property | What it is |
+| --- | --- |
+| `--fgd-page-safe-margin` | The margin at each side of the page. The Navigation Bar, the drawer and File Tabs read it too |
+| `--fgd-page-width` | How wide the page can be. Yours to set |
+| `--fgd-page-header` | How far down the header ends: 63 px, and 71 px from 1024 px, with a Navigation Bar of one row; 1 px without a `header`; and 1 px more inside a page ground of your own, such as the body's |
+| `--fgd-page-pinned` | How much is pinned at the top of the window: the line of contents, or 0. Something `sticky` in the page starts under it |
+| `--fgd-page-start` | How far down the window a page begins |
+
+CSS can't measure your header, so say what there is in it besides a bar of one row, in `--fgd-page-header-extra`. The other two take it in. From 1024 px the bar's `utility` row is 37 px, and a `masthead` is 42 px taller than a bar:
+
+```css
+@media (width >= 1024px) {
+  .layout {
+    --fgd-page-header-extra: 37px;
+  }
+}
+```
+
+A header that is no Navigation Bar at all sets `--fgd-page-header` itself, to where it ends.
+
+## Without JavaScript
+
+The frame is CSS alone, so the server's HTML is the final layout, and nothing moves as the page hydrates. Where JavaScript is off, the menu Button gives way to a link of the same words, which shows the sidebar at the top of the page. A second link, in the words of `closeLabel`, closes it without moving the page, and Back opens it again. The contents are a list over the page where there is no column for them. That is where scripting is turned off: where it is on and the scripts don't load, or haven't yet, the Button is there and does nothing, as every part of a page that waits for its scripts.
+
+In print, only the page remains, across the whole sheet.
+
+## Moving an app here from the Docs Layout
+
+Replace `DocsLayout` and `DocsLayoutDrawer` with `AppLayout` and `AppLayoutDrawer`. The slots have the same names. Then delete what made up for the difference:
+
+- A wrapper that capped the page, and one that centered a step: `width` does both.
+- A negative margin over `--docs-layout-gutter`. There is no gutter at the page's end, and the property isn't set here.
+- A `min-block-size` on the `SidebarNav` that carried its rule to the window's foot.
+- Copies of the bar's height or the contents line's, and the media queries that chose between them: read `--fgd-page-start` and `--fgd-page-pinned`. A media query for anything else stays.
+- What hid the page being left and put a skeleton over it: pass the skeleton as `pending`.
+- A list of contents in the page for whoever has no JavaScript, with the query that hid it from 1440 px.
+
+## API Reference
+
+import { TypesAppLayout, TypesAppLayoutAdditional } from './types'
+
+### AppLayout
+
+<TypesAppLayout.AppLayout />
+
+### AppLayoutDrawer
+
+<TypesAppLayout.AppLayoutDrawer />
+
+### Additional types
+
+<TypesAppLayoutAdditional />
+
+[See Types](./types.md)
+
+Specification: `DESIGN-SYSTEM.md` §11.19 (app layout), with the frame it shares with the docs layout in §11.15.
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/page/app-layout/demos/workspace.png */
+          url: '/page/app-layout/demos/workspace.png',
+          alt: 'App Layout: a page of an app',
+        },
+      ],
+    },
+  });

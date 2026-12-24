@@ -15,7 +15,8 @@
  * sheet leaves it unpainted and inert. The sheet grows out of the menu
  * Button by the outline morph (§9.17), else opens and closes at once, never
  * a fade [D91, D205, D206]. Colors are role variables only; local custom
- * properties carry dimensions only.
+ * properties carry dimensions only. Its side margins are the header's: the
+ * App Layout's --fgd-page-safe-margin, or --fgd-space-margin.
  */
 
 /* Composition sits in top-level rules, outside the layers: Lightning CSS
@@ -112,7 +113,7 @@
     block-size: var(--fgd-size-control-xl);
     /* In a Navigation Bar's slot: down to the header's bar, so the close control covers the menu Button (NavDrawer measures it). */
     margin-block-start: var(--nav-drawer-bar-offset, 0px);
-    padding-inline: var(--fgd-space-margin);
+    padding-inline: var(--fgd-page-safe-margin, var(--fgd-space-margin));
     border-block-end: var(--border-size-1) solid var(--role-rule);
   }
 
@@ -164,7 +165,7 @@
   .navHost {
     display: block;
     padding-block: var(--size-px-3) var(--size-px-5);
-    padding-inline: var(--fgd-space-margin);
+    padding-inline: var(--fgd-page-safe-margin, var(--fgd-space-margin));
   }
 
   .list,
@@ -183,7 +184,7 @@
   .item:not(:first-child)::before {
     content: '';
     display: block;
-    margin-inline: var(--fgd-space-margin);
+    margin-inline: var(--fgd-page-safe-margin, var(--fgd-space-margin));
     border-block-start: var(--border-size-1) solid var(--role-hairline);
   }
 
@@ -199,7 +200,7 @@
     min-block-size: var(--fgd-size-control-xl);
     margin: 0;
     padding-block: 0;
-    padding-inline: var(--fgd-space-margin);
+    padding-inline: var(--fgd-page-safe-margin, var(--fgd-space-margin));
     border: 0;
     background: none;
     color: var(--primary12);
@@ -246,8 +247,8 @@
 
   /* Child links sit on a --border-size-1 --role-hairline indent guide, --size-px-5 in. */
   .childList {
-    margin-inline-start: calc(var(--fgd-space-margin) + var(--size-px-5));
-    margin-inline-end: var(--fgd-space-margin);
+    margin-inline-start: calc(var(--fgd-page-safe-margin, var(--fgd-space-margin)) + var(--size-px-5));
+    margin-inline-end: var(--fgd-page-safe-margin, var(--fgd-space-margin));
     margin-block-end: var(--size-px-5);
     border-inline-start: var(--border-size-1) solid var(--role-hairline);
   }
@@ -282,7 +283,7 @@
     align-items: flex-start;
     gap: var(--size-px-2-5);
     padding-block: var(--size-px-3);
-    padding-inline: var(--fgd-space-margin);
+    padding-inline: var(--fgd-page-safe-margin, var(--fgd-space-margin));
     border-block-start: var(--border-size-2) solid var(--role-rule);
   }
 

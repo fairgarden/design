@@ -13,7 +13,9 @@
  * inline threshold --fgd-nav-inline-n-above a build-time constant [D183].
  * Colors are role variables only; local custom properties carry dimensions
  * only: --navigation-bar-logo-size, --navigation-bar-flow-size (the
- * in-flow height held while docked, written by the sticky observer).
+ * in-flow height held while docked, written by the sticky observer). The
+ * space at its ends is the page's margin: --fgd-space-margin, or the App
+ * Layout's --fgd-page-safe-margin, so the two line up.
  */
 
 /* Composition sits in top-level rules, outside the layers: Lightning CSS
@@ -72,6 +74,7 @@
 
   .utility {
     display: none;
+    padding-inline: var(--fgd-safe-inline-start) var(--fgd-safe-inline-end);
     border-block-end: var(--border-size-1) solid var(--role-hairline);
   }
 
@@ -80,7 +83,7 @@
     align-items: center;
     gap: var(--size-px-5);
     box-sizing: border-box;
-    inline-size: min(calc(100% - 2 * var(--fgd-space-margin)), var(--fgd-container-content));
+    inline-size: min(calc(100% - 2 * var(--fgd-page-safe-margin, var(--fgd-space-margin))), var(--fgd-container-content));
     block-size: var(--fgd-size-bar-utility);
     margin-inline: auto;
   }
@@ -142,10 +145,11 @@
 
   /* ── The bar ───────────────────────────────────────────────────────── */
 
-  /* 56 px at base, 64 px from --lg-n-above, over a full-bleed --border-size-1 --role-rule. */
+  /* 56 px at base, 64 px from --lg-n-above, over a full-bleed --border-size-1 --role-rule; what it holds stays clear of the device's safe areas [D272]. */
   .bar {
     box-sizing: content-box;
-    block-size: var(--fgd-size-control-xl);
+    block-size: var(--fgd-size-bar-header);
+    padding-inline: var(--fgd-safe-inline-start) var(--fgd-safe-inline-end);
     border-block-end: var(--border-size-1) solid var(--role-rule);
   }
 
@@ -155,7 +159,7 @@
     align-items: center;
     gap: var(--size-px-5);
     box-sizing: border-box;
-    inline-size: min(calc(100% - 2 * var(--fgd-space-margin)), var(--fgd-container-content));
+    inline-size: min(calc(100% - 2 * var(--fgd-page-safe-margin, var(--fgd-space-margin))), var(--fgd-container-content));
     block-size: 100%;
     margin-inline: auto;
   }
@@ -273,10 +277,6 @@
   }
 
   @media (--lg-n-above) {
-    .bar {
-      block-size: var(--size-px-9);
-    }
-
     .logo {
       --navigation-bar-logo-size: var(--fgd-size-icon-block);
     }
@@ -344,7 +344,7 @@
   /* Wide: the content boxes align with a wide page frame, the docs layout's columns [D202]. */
   .wide .inner,
   .wide .utilityInner {
-    inline-size: min(calc(100% - 2 * var(--fgd-space-margin)), var(--fgd-container-wide));
+    inline-size: min(calc(100% - 2 * var(--fgd-page-safe-margin, var(--fgd-space-margin))), var(--fgd-container-wide));
   }
 
   /* Compact (the docked header): utility row and brand drawing dropped, one row, same height. */
@@ -355,7 +355,7 @@
 
   @media (--fgd-nav-inline-n-above) {
     .compact .bar {
-      block-size: var(--size-px-9);
+      block-size: var(--fgd-size-bar-header);
       border-block-start-width: 0;
     }
 

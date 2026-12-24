@@ -1,0 +1,15 @@
+declare const styles: {
+  readonly "base": string;
+  readonly "drawerTrigger": string;
+  readonly "frame": string;
+  readonly "main": string;
+  readonly "nested": string;
+  readonly "sidebar": string;
+  readonly "skipLink": string;
+  readonly "toc": string;
+  readonly "tocBar": string;
+  readonly "withSidebar": string;
+  readonly "withToc": string;
+};
+export = styles;
+

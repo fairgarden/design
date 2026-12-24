@@ -1,0 +1,31 @@
+declare const styles: {
+  readonly "bare": string;
+  readonly "base": string;
+  readonly "closed": string;
+  readonly "content": string;
+  readonly "footer": string;
+  readonly "frame": string;
+  readonly "leaving": string;
+  readonly "main": string;
+  readonly "menuButton": string;
+  readonly "menuClose": string;
+  readonly "menuLabel": string;
+  readonly "menuLink": string;
+  readonly "menuOpen": string;
+  readonly "page": string;
+  readonly "pending": string;
+  readonly "sheet": string;
+  readonly "sidebar": string;
+  readonly "skipLink": string;
+  readonly "standIn": string;
+  readonly "toc": string;
+  readonly "tocBar": string;
+  readonly "waiting": string;
+  readonly "widthStep": string;
+  readonly "widthText": string;
+  readonly "widthWide": string;
+  readonly "withSidebar": string;
+  readonly "withToc": string;
+};
+export = styles;
+

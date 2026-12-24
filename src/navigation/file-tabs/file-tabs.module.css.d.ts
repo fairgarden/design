@@ -3,6 +3,7 @@ declare const styles: {
   readonly "base": string;
   readonly "control": string;
   readonly "controls": string;
+  readonly "cutEdgeState": string;
   readonly "edge": string;
   readonly "edgeLine": string;
   readonly "frameJoined": string;

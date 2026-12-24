@@ -1,0 +1,17 @@
+.page,
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-7);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2-5);
+}
+
+/* In the middle of the bar's logo slot, which ends a name it has no room for in an ellipsis: only in a block, so this is no flex box. */
+.wordmark {
+  align-content: center;
+}

@@ -13,6 +13,7 @@
 - Newsletter [New] - ([Outline](#newsletter), [Contents](./newsletter/page.mdx))
 - Marquee [New] - ([Outline](#marquee), [Contents](./marquee/page.mdx))
 - Announcement Bar [New] - ([Outline](#announcement-bar), [Contents](./announcement-bar/page.mdx))
+- App Layout [New] - ([Outline](#app-layout), [Contents](./app-layout/page.mdx))
 - Docs Layout [New] - ([Outline](#docs-layout), [Contents](./docs-layout/page.mdx))
 - Record Header [New] - ([Outline](#record-header), [Contents](./record-header/page.mdx))
 
@@ -247,9 +248,45 @@ One short, authored site notice per page: a closure, a deadline, shipping terms,
 
 [Read more](./announcement-bar/page.mdx)
 
+## App Layout
+
+The page frame of an app: a skip link, the site header, the app's pages in a sidebar, and the page beside it, between two equal margins. A step on the way somewhere, such as signing in, gets the header and one narrow column in the middle.
+
+![App Layout: a page of an app](../../../public/page/app-layout/demos/workspace.png)
+
+<details>
+
+<summary>Outline</summary>
+
+- Sections:
+  - When to use it
+  - The frame
+  - The safe margin
+  - A step on the way
+  - How wide a page is
+  - A page that is a document
+  - While the next page loads
+  - What a page can read
+  - Without JavaScript
+  - Moving an app here from the Docs Layout
+  - API Reference
+    - AppLayout
+    - AppLayoutDrawer
+    - Additional types
+- Exports:
+  - AppLayout
+    - Props: children, footer, header, mainId, pending, preset, primary, secondary, sidebar, skipLabel, toc, width
+  - AppLayoutDrawer
+    - Props: className, closeLabel, currentPath, defaultOpen, footer, inlineTarget, label, logo, logoHref, logoLabel, morph, onOpenChange, open, primary, renderLink, secondary, triggerClassName
+- Types: AppLayoutDrawerProps, AppLayoutProps, AppLayoutWidth, appLayout
+
+</details>
+
+[Read more](./app-layout/page.mdx)
+
 ## Docs Layout
 
-The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. It is the one page frame with a sidebar and a contents column; marketing and reading pages keep the centered measure.
+The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. Use it for a component library's reference, a handbook or a guide read out of order; an app's pages take the App Layout, and marketing and reading pages keep the centered measure.
 
 ![Docs Layout: a handbook page](../../../public/page/docs-layout/demos/handbook.png)
 

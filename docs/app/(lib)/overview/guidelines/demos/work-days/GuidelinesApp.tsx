@@ -14,7 +14,7 @@ import { Alert } from '@fairgarden/design/feedback/alert'
 import { NavigationBar } from '@fairgarden/design/navigation/navigation-bar'
 import { SidebarNav } from '@fairgarden/design/navigation/sidebar-nav'
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from '@fairgarden/design/overlays/menu'
-import { DocsLayout, DocsLayoutDrawer } from '@fairgarden/design/page/docs-layout'
+import { AppLayout, AppLayoutDrawer } from '@fairgarden/design/page/app-layout'
 import type from '@fairgarden/design/utils/type.module.css'
 import styles from './work-days.module.css'
 
@@ -50,7 +50,7 @@ const days = [
  */
 export function GuidelinesApp() {
   return (
-    <DocsLayout
+    <AppLayout
       preset="meadow"
       mainId="app-main"
       skipLabel="Skip to main content"
@@ -72,7 +72,7 @@ export function GuidelinesApp() {
               </MenuPopup>
             </Menu>
           }
-          drawer={<DocsLayoutDrawer label="Menu" closeLabel="Close" />}
+          drawer={<AppLayoutDrawer label="Menu" closeLabel="Close" />}
         />
       }
       sidebar={<SidebarNav items={pages} currentPath="/plot" label="Your plot" />}
@@ -104,6 +104,6 @@ export function GuidelinesApp() {
           <Button variant="solid">Offer a Morning</Button>
         </div>
       </div>
-    </DocsLayout>
+    </AppLayout>
   )
 }
