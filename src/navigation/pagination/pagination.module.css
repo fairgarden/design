@@ -346,8 +346,10 @@
   }
 
   /* Previous / Next hover: the bare-text underline on the word [D181]. */
-  .step:hover .word {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .step:hover .word {
+      text-decoration-line: underline;
+    }
   }
 
   /* Pressed: the underline at --border-size-2 in --primary12. */

@@ -50,7 +50,7 @@ import styles from './outline-morph.module.css'
  *   face and drops the popup's own enter and exit transition for that time.
  * - Never runs: without the Web Animations API, under reduced motion (the
  *   duration tokens are 0ms there), in forced colors or in print, or with
- *   no rendered trigger to start from; the popup then opens and closes at
+ *   no rendered trigger, or `opener`, to start from; the popup then opens and closes at
  *   once.
  */
 
@@ -83,6 +83,12 @@ export type UseOutlineMorphOptions = {
    * `--fgd-duration-collapse-surface` (240). Default `false`.
    */
   surface?: boolean
+  /**
+   * The control that opened the popup, where that is no trigger wired with
+   * `sourceRef` (a button that submits, the button of a menu whose item it
+   * was). Read as `open` changes.
+   */
+  opener?: React.RefObject<HTMLElement | null>
 }
 
 /** The refs `useOutlineMorph` returns: stable callbacks for the three elements. */
@@ -117,7 +123,7 @@ export type OutlineMorphRefs = {
  * own enter and exit transition is dropped.
  */
 export function useOutlineMorph(options: UseOutlineMorphOptions): OutlineMorphRefs {
-  const { open, enabled = true, ring = 'focus-visible', duration, surface = false } = options
+  const { open, enabled = true, ring = 'focus-visible', duration, surface = false, opener } = options
   const [controller] = React.useState(() => new OutlineMorphController())
   // Explicit durations only; otherwise the engine reads the tokens at each open and close.
   const openMs = duration?.open
@@ -131,8 +137,9 @@ export function useOutlineMorph(options: UseOutlineMorphOptions): OutlineMorphRe
         : { open: openMs ?? EXPAND_DURATION_MS.open, close: closeMs ?? EXPAND_DURATION_MS.close }
     controller.ring = ring
     controller.surface = surface
+    controller.opener = opener?.current ?? null
     controller.update(open, enabled)
-  }, [controller, open, enabled, ring, surface, openMs, closeMs])
+  }, [controller, open, enabled, ring, surface, opener, openMs, closeMs])
 
   React.useEffect(() => () => controller.stop(), [controller])
 

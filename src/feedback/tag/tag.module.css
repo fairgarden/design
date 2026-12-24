@@ -95,8 +95,16 @@
    * bare-text underline, --role-accent at --border-size-2, offset
    * --size-px-1 (§10.11) [D181].
    */
-  .base[href]:hover .label {
+  @media (--fgd-hover) {
+    .base[href]:hover .label {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* Pressed: the line in --primary12, as every link's. */
+  .base[href]:active .label {
     text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
   }
 
   /* Focus: the ring around icon and label, keyboard only [D45]. */

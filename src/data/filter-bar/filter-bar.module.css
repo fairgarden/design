@@ -62,7 +62,8 @@
    */
   .selection {
     position: sticky;
-    inset-block-end: 0;
+    /* Padded by the most the bottom safe area can be, and docked below the screen's foot by what isn't there yet [D272]. */
+    inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
     z-index: var(--layer-2);
     display: flex;
     flex-wrap: wrap;
@@ -70,9 +71,10 @@
     justify-content: space-between;
     gap: var(--size-px-2) var(--size-px-3);
     box-sizing: border-box;
-    min-block-size: var(--fgd-size-hit);
-    padding-block: var(--size-px-2);
-    padding-inline: var(--fgd-space-margin);
+    min-block-size: calc(var(--fgd-size-hit) + var(--fgd-safe-block-end-max));
+    padding-block: var(--size-px-2) calc(var(--size-px-2) + var(--fgd-safe-block-end-max));
+    padding-inline: calc(var(--fgd-space-margin) + var(--fgd-safe-inline-start))
+      calc(var(--fgd-space-margin) + var(--fgd-safe-inline-end));
     border-block-start: var(--border-size-2) solid var(--primary12);
     background-color: var(--role-ground);
     color: var(--primary12);

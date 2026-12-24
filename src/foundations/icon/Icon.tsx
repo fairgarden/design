@@ -44,7 +44,7 @@ export const icon = cva(styles.base, {
  * - `rest`: the tier's calibrated weight;
  * - `emphasis`: the next stroke tier's weight at the same size, pinned;
  * - `interactive`: rest, swapping to emphasis while an `iconHost` ancestor
- *   is hovered or pressed.
+ *   is hovered or pressed, or has what it opens open.
  */
 export type IconWeightState = 'rest' | 'emphasis' | 'interactive'
 

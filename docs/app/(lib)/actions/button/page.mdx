@@ -6,7 +6,7 @@ A Base UI Button in three builds: the solid action, its outline twin and the tex
 import { Button } from '@fairgarden/design/actions/button'
 ```
 
-Labels are a verb and an object, authored in title case. Handle presses with `onClick`. A navigating action renders an anchor through `render` (with `nativeButton={false}`), keeping link semantics.
+Labels are a verb and an object, authored in title case. Handle presses with `onClick`. A press shows the inverse pair, or a heavier line under a `text` Button. A Button that opens something (a Dialog, Popover or Menu trigger, or any with `aria-haspopup`) underlines its label instead, and stays that way while what it opened is open. A navigating action renders an anchor through `render` (with `nativeButton={false}`), keeping link semantics.
 
 ## Variants and sizes
 

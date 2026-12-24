@@ -38,6 +38,7 @@
     background: none;
     color: var(--primary12);
     white-space: nowrap;
+    text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-1-5);
     text-underline-offset: 0.15em;
     appearance: none;
@@ -85,18 +86,21 @@
    * ink is --primary12 (--fgd-link-hover-line); forced colors add the
    * underline. The open bar, not the hover, marks an open menu.
    */
-  .trigger:not([data-disabled]):hover {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
   }
 
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .trigger:not([data-disabled]):hover {
       text-decoration-line: underline;
     }
   }
 
+  /* Pressed and open are one look, the bar [D271]. */
+  .trigger:not([data-disabled]):active::after,
   .trigger[data-popup-open]::after {
     display: block;
   }

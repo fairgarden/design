@@ -38,7 +38,8 @@ import styles from './date-field.module.css'
  *   --role-select-mark ink, --role-select-edge edge [§1.11.4]; inside a
  *   range → the --primary3 band between hairlines; today → a
  *   --border-size-2 underline; `:hover` (not disabled) → --role-soft-hover
- *   [D181]; `:focus-visible` → the ring inset; disabled → --role-muted, no
+ *   [D181]; `:active` → the picked look a step lighter [D271];
+ *   `:focus-visible` → the ring inset; disabled → --role-muted, no
  *   hover. Never a fill alone: the selected day also takes its edge [D12].
  * - Parts: calendar, calendarHead, calendarTitle, grid, weekday, day.
  */

@@ -5,7 +5,7 @@ import { Form as BaseForm } from '@base-ui/react/form'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { FAILED, openPanelsAround } from '../../disclosure/collapsible/openPanels'
+import { FAILED, isShutIn, openPanelsAround } from '../../disclosure/collapsible/openPanels'
 import { Alert } from '../../feedback/alert'
 import { Link } from '../../actions/link'
 import { useMergedRef } from '../../utils/assignRef'
@@ -217,9 +217,9 @@ export function Form<Values extends Record<string, unknown> = Record<string, unk
     const controls = Array.from(form.querySelectorAll<HTMLElement>(FAILED))
     if (controls.length === 0) return
     unshown.current = false
-    const missed = controls[0].closest('[hidden]') != null
+    const missed = isShutIn(controls[0])
     for (const control of controls) {
-      if (control.closest('[hidden]')) control.dispatchEvent(new Event('invalid'))
+      if (isShutIn(control)) control.dispatchEvent(new Event('invalid'))
     }
     const { activeElement, body } = form.ownerDocument
     const sent = submission.current

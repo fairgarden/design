@@ -7,7 +7,7 @@
  * `edgeLine` (the disabled `line-dotted-fine` underline, true SVG dots),
  * `overflow` (the › button), `panel` and `printLabel`. Colors are role
  * variables only; local custom properties carry dimensions only:
- *   --tab-inset        the tab's side inset; the bar and pressed line match the label
+ *   --tab-inset        the tab's side inset; the bar matches the label
  *   --tab-ring-offset  where the focus ring sits inside the hit area
  */
 
@@ -78,16 +78,6 @@
     text-align: center;
     cursor: pointer;
     appearance: none;
-  }
-
-  /* The pressed line, where the bar sits. */
-  .tab::after {
-    content: '';
-    display: none;
-    position: absolute;
-    inset-inline: var(--tab-inset);
-    inset-block-end: 0;
-    border-block-end: var(--border-size-1-5) solid var(--primary12);
   }
 
   .icon {
@@ -201,6 +191,17 @@
    * so it steps at once [D205].
    */
   @media (--motionOK) {
+    /*
+     * The bar travels to the tab picked, as a Switch's thumb does [D205,
+     * D273]: only then (`data-travel`, set by a pick until the bar is there),
+     * never on the first paint or as the row is measured again.
+     */
+    .base[data-travel] .indicator {
+      transition-property: left, inline-size, max-inline-size; /* `left`: Base UI measures from the physical side */
+      transition-duration: var(--fgd-duration-quick);
+      transition-timing-function: var(--ease-out-3);
+    }
+
     .labelText {
       transition-property: text-decoration-color;
       transition-duration: var(--fgd-duration-quick);
@@ -212,14 +213,13 @@
 @layer variants {
   /*
    * Underline: a --border-size-1 --role-rule baseline under the tablist, at
-   * least the container width; the bar and the pressed line cover it.
+   * least the container width; the bar covers it.
    */
   .underline .list {
     border-block-end: var(--border-size-1) solid var(--role-rule);
   }
 
-  .underline .indicator,
-  .underline .tab::after {
+  .underline .indicator {
     inset-block-end: calc(-1 * var(--border-size-1));
   }
 
@@ -287,14 +287,24 @@
    * --size-px-1), told from the --border-size-2-25 --primary12 current bar by
    * color and position, so hover never reads as current.
    */
-  .tab:not([data-disabled]):hover .labelText {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .tab:not([data-disabled]):hover .labelText {
+      text-decoration-line: underline;
+    }
   }
 
-  /* Pressed: the bar at --border-size-2. */
-  .tab:not([data-disabled]):active::after {
-    display: block;
-    border-block-end-width: var(--border-size-2);
+  /*
+   * Pressed: the label is already the picked one's, ink and weight (its
+   * weight-700 twin holds the width), and the bar follows with the state
+   * [D271]. The current tab, which a press leaves current, doesn't change.
+   */
+  .tab:not([data-disabled]):active,
+  .tab:not([data-disabled]):active .label {
+    color: var(--primary12);
+  }
+
+  .tab:not([data-disabled]):active .label {
+    font-weight: var(--font-weight-7);
   }
 
   /* Focus: the 2 px --primary12 ring on the hit area, inside it so the scrolling row never clips it. */
@@ -329,9 +339,23 @@
     color: var(--role-select-mark);
   }
 
-  /* Its hover moves the fill to --role-select-hover; label, bar and edge stay [D181]. */
-  .filled .tab[data-active]:not([data-disabled]):hover {
+  /* Pressed, a cell is already the picked one, at the fill's hover step, which it lands on under the pointer [D271]. */
+  .filled .tab:not([data-disabled], [data-active]):active {
+    padding: var(--size-px-2);
+    border: var(--border-size-2) solid var(--role-select-edge);
     background-color: var(--role-select-hover);
+    color: var(--role-select-mark);
+  }
+
+  .filled .tab:not([data-disabled]):active .label {
+    color: var(--role-select-mark);
+  }
+
+  /* Its hover moves the fill to --role-select-hover; label, bar and edge stay [D181]. */
+  @media (--fgd-hover) {
+    .filled .tab[data-active]:not([data-disabled]):hover {
+      background-color: var(--role-select-hover);
+    }
   }
 
   .panel:focus-visible {
@@ -350,6 +374,13 @@
  */
 @layer reset {
   @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* On paper every panel shows (§7.7), also one the server or Base UI sent as plain `hidden`. */
+  @media print {
     .panel[hidden] {
       display: block !important;
     }
@@ -375,9 +406,7 @@
       display: none;
     }
 
-    .panel,
-    .panel[hidden] {
-      display: block;
+    .panel {
       margin-block-start: var(--size-px-5);
     }
 
@@ -388,6 +417,13 @@
       border-block-end: var(--border-size-1) solid var(--role-hairline);
       color: var(--primary12);
       break-after: avoid;
+    }
+  }
+
+  /* The labels are gathered by script, so before the page hydrates, and where scripting is off, the panels have none unless the page gives them: the list then prints, as the names of what follows. Tabs with no panels, whose app draws what is picked itself, have nothing for it to name. */
+  @media print {
+    .base:has(.panel):not(:has(.printLabel)) .bar {
+      display: flex;
     }
   }
 }

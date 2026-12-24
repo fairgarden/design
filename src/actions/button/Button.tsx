@@ -22,6 +22,9 @@ import styles from './button.module.css'
  * defaulted [D133]: the `solid` class falls back to the scope's action scale
  * for `secondary`, and an explicit `secondary` wins from the scales layer.
  * `destructive` swaps in the danger roles per variant (compounds) [D192].
+ * `:active` → the inverse pair (text: a heavier line) [D84]; on a button that
+ * opens something (`aria-haspopup`) `:active` and `aria-expanded` are one
+ * look instead, the hover's fill or ink with the label underlined [D271].
  */
 export const button = cva(styles.base, {
   variants: {
@@ -72,8 +75,6 @@ export const button = cva(styles.base, {
 type ButtonVariants = VariantProps<typeof button>
 
 type ClickEvent = Parameters<NonNullable<BaseButton.Props['onClick']>>[0]
-type PointerDownEvent = Parameters<NonNullable<BaseButton.Props['onPointerDown']>>[0]
-type KeyUpEvent = Parameters<NonNullable<BaseButton.Props['onKeyUp']>>[0]
 
 type ButtonCommonProps = Omit<BaseButton.Props, 'children'> & {
     /**
@@ -182,6 +183,9 @@ export function Button(props: ButtonProps) {
   const linkSemantics =
     renderHref(rest.render) != null && !('role' in rest) ? { role: undefined } : null
 
+  // `aria-haspopup={false}` is written out as "false", which opens nothing: the module reads the attribute's presence.
+  const opens = rest['aria-haspopup'] === false || rest['aria-haspopup'] === 'false' ? { 'aria-haspopup': undefined } : null
+
   const element = React.useRef<HTMLElement | null>(null)
   const restWidth = React.useRef<number | null>(null)
 
@@ -211,15 +215,7 @@ export function Button(props: ButtonProps) {
 
   // A `solid` press swaps fill and ink as a pair; the release mark lets the
   // module step the release too, never fading one over the other [D205].
-  const releaseMark = useReleaseMark(element)
-  const handlePointerDown = (event: PointerDownEvent) => {
-    releaseMark.onPointerDown()
-    rest.onPointerDown?.(event)
-  }
-  const handleKeyUp = (event: KeyUpEvent) => {
-    releaseMark.onKeyUp(event)
-    rest.onKeyUp?.(event)
-  }
+  useReleaseMark()
 
   const handleClick = (event: ClickEvent) => {
     if (busy) {
@@ -271,13 +267,12 @@ export function Button(props: ButtonProps) {
     <BaseButton
       {...rest}
       {...linkSemantics}
+      {...opens}
       {...scope}
       ref={setRef}
       disabled={disabled}
       className={resolvedClassName}
       onClick={handleClick}
-      onPointerDown={handlePointerDown}
-      onKeyUp={handleKeyUp}
     >
       {iconPosition === 'end' ? label : glyph}
       {iconPosition === 'end' ? glyph : label}

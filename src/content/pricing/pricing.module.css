@@ -260,11 +260,6 @@
     overflow-x: auto;
   }
 
-  .matrixScroll:focus-visible {
-    outline: var(--border-size-2) solid var(--primary12);
-    outline-offset: var(--border-size-2);
-  }
-
   .matrix {
     inline-size: 100%;
     border-collapse: collapse;
@@ -475,6 +470,11 @@
 }
 
 @layer states {
+  .matrixScroll:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: var(--border-size-2);
+  }
+
   /* Selected (the tier's Radio is checked): the edge steps to --border-size-2-25 in --primary12 [D15]. */
   .tier:has(.choice [data-checked]) {
     --pricing-edge: var(--border-size-2-25);

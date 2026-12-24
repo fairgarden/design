@@ -10,7 +10,7 @@ import {
 } from '@fairgarden/design/disclosure/collapsible'
 ```
 
-The trigger is the disclosure glyph at the 16 px tier plus a label, and the whole trigger is the target. `openLabel` swaps the label while the panel is open ("Show less"). The panel opens with a clip reveal, instantly under reduced motion, and stays in the DOM, so it prints expanded while the trigger is hidden; it does the same where scripting is off. It opens by itself when a field inside it fails validation. It opens on the browser’s `invalid` event, which `form.checkValidity()` fires as well: to ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`. `DisclosureGlyph` is exported for any other in-place disclosure; it reads its state from the Base UI trigger around it.
+The trigger is the disclosure glyph at the 16 px tier plus a label, and the whole trigger is the target. `openLabel` swaps the label while the panel is open ("Show less"). The panel opens with a clip reveal, instantly under reduced motion, and stays in the DOM, so it prints expanded, even with a `hidden` of your own, while the trigger is hidden; it does the same where scripting is off. It opens by itself when a field inside it fails validation. It opens on the browser’s `invalid` event, which `form.checkValidity()` fires as well: to ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`. `DisclosureGlyph` is exported for any other in-place disclosure; it reads its state from the Base UI trigger around it.
 
 `defaultOpen` counts once, when the Collapsible first renders, so it may be computed from data that changes later; pass `open` with `onOpenChange` to follow the data.
 
@@ -20,7 +20,7 @@ import { DemoCollapsibleVariants } from './demos/variants'
 
 <DemoCollapsibleVariants.Title />
 
-The arrows point outward while collapsed and inward while open, muted then in the text ink; they never rotate. A disabled trigger mutes label and glyph.
+The arrows point outward while collapsed and inward while open, muted then in the text ink; each turns on the spot as the row is pressed. A disabled trigger mutes label and glyph.
 
 <DemoCollapsibleVariants />
 

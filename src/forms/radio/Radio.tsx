@@ -38,7 +38,8 @@ import styles from './radio.module.css'
  *   apply), a checked circle's or pill's fill --role-select-hover, edges
  *   and swatch ring unchanged, an unchecked pill's edge --role-rule →
  *   --primary12 [D140], the standard and swatch labels the bare-text
- *   underline; :focus-visible → ring;
+ *   underline; :active on an unchecked one → the checked fill and edge,
+ *   a step lighter [D271]; :focus-visible → ring;
  *   data-disabled → dotted edge, --role-muted; data-readonly → rest roles,
  *   no hover; data-invalid → no change (the group message carries it).
  * - Parts: base (the row, a <label>), circle (Radio.Root), indicator,

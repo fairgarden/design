@@ -118,7 +118,7 @@
     text-underline-offset: var(--size-px-1);
   }
 
-  /* Trailing, top-aligned to the question's first line; it swaps direction, never rotates [D109]. */
+  /* Trailing, top-aligned to the question's first line; its arrows turn on the spot [D109, D273]. */
   .glyph {
     flex: none;
     margin-block: calc((1lh - var(--size-px-4)) / 2);
@@ -225,13 +225,24 @@
     display: block;
   }
 
+  /* Pressed: the open row's bar arrives with the press that opens it, and goes with the one that closes it [D271]. */
+  .barred .trigger:not([data-panel-open], [data-disabled], [data-released]):active .openBar {
+    display: block;
+  }
+
+  .barred .trigger[data-panel-open]:not([data-disabled], [data-released]):active .openBar {
+    display: none;
+  }
+
   /*
    * Hover: the question takes the bare-text underline, --role-accent at
    * --border-size-2, offset --size-px-1; the glyph does not change
    * (§12.5, §10.13) [D109, D181].
    */
-  .trigger:not([data-disabled]):hover .question {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover .question {
+      text-decoration-line: underline;
+    }
   }
 
   /* Focus: the ring around the row, inset --border-size-2 from the rules. */
@@ -278,6 +289,13 @@
  */
 @layer reset {
   @media (scripting: none) {
+    .panel[hidden] {
+      display: block !important;
+    }
+  }
+
+  /* On paper every panel shows (§7.7), also one the server or Base UI sent as plain `hidden`. */
+  @media print {
     .panel[hidden] {
       display: block !important;
     }

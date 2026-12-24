@@ -621,17 +621,30 @@
    * underlined at rest, take the body link's hover. No circle, lift or
    * fill.
    */
-  .socialLink:hover {
-    color: var(--role-link-hover);
+  @media (--fgd-hover) {
+    .socialLink:hover {
+      color: var(--role-link-hover);
+    }
+
+    .contactLink:hover {
+      color: var(--role-link-hover);
+      text-decoration-thickness: var(--border-size-2);
+    }
   }
 
-  .contactLink:hover {
-    color: var(--role-link-hover);
+  /* Pressed: a contact link's line, as every link's; round a mark, which has no line to thicken, the same line. */
+  .contactLink:active {
+    text-decoration-color: var(--primary12);
     text-decoration-thickness: var(--border-size-2);
   }
 
+  .socialLink:active {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: calc(-1 * var(--border-size-2));
+  }
+
   /* Forced colors flatten inks, so every color-only hover adds an underline or outline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .socialLink:hover {
       outline: var(--border-size-2) solid currentColor;
     }

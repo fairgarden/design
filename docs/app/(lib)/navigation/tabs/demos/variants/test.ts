@@ -9,6 +9,49 @@ const route = path
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
 
+test('the bar travels to a tab picked, and at no other time', async ({ page }) => {
+  // Every transition the page starts on a bar, from before anything is drawn.
+  await page.addInitScript(() => {
+    const runs: string[] = []
+    Object.assign(window, { runs })
+    document.addEventListener('transitionrun', (event) => {
+      if ((event.target as Element).className.toString().includes('_indicator')) runs.push(event.propertyName)
+    })
+  })
+  const runs = () => page.evaluate(() => (window as unknown as { runs: string[] }).runs.length)
+  await page.goto(route)
+  const demo = page.locator('.demo').first()
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  const preview = demo.locator('[class*="_preview"]').first()
+  const list = preview.getByRole('tablist').first()
+  const bar = list.locator('[class*="_indicator"]')
+  const under = async (name: string) => {
+    const [line, tab] = await Promise.all([bar.boundingBox(), list.getByRole('tab', { name }).boundingBox()])
+    return line!.x >= tab!.x - 1 && line!.x + line!.width <= tab!.x + tab!.width + 1
+  }
+  await expect.poll(() => under('Overview')).toBe(true)
+
+  // The row is measured again as it narrows: the bar is simply there.
+  await page.setViewportSize({ width: 900, height: 800 })
+  await page.waitForTimeout(300)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.waitForTimeout(300)
+  expect(await runs()).toBe(0)
+  expect(await under('Overview')).toBe(true)
+
+  await list.getByRole('tab', { name: 'Stewardship' }).click()
+  await expect.poll(() => under('Stewardship')).toBe(true)
+  const travelled = await runs()
+  expect(travelled).toBeGreaterThan(0)
+  await expect(page.locator('[data-travel]')).toHaveCount(0)
+
+  // And a resize after a pick is no pick.
+  await page.setViewportSize({ width: 900, height: 800 })
+  await page.waitForTimeout(300)
+  expect(await runs()).toBe(travelled)
+  expect(await under('Stewardship')).toBe(true)
+})
+
 test('variants moves between tabs with the arrow keys and chooses with Enter', async ({ page }) => {
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))

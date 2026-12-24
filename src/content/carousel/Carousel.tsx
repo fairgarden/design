@@ -9,6 +9,7 @@ import { ScrollArea } from '../../data/scroll-area'
 import { useLocale } from '../../utils/ClientProvider'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { formatInteger } from '../../utils/numerals'
+import { prefersReducedMotion } from '../../utils/prefersReducedMotion'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
@@ -155,12 +156,6 @@ interface CarouselState {
 }
 
 const THIN = '\u2009'
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
 
 function slidesOf(list: HTMLElement | null): HTMLElement[] {
   return list ? (Array.from(list.children) as HTMLElement[]) : []

@@ -53,16 +53,27 @@
 
 @layer states {
   /*
-   * Hover (not disabled, not busy) and press (:active, or data-pressed where
-   * Base UI sets it): the emphasis instance replaces the rest one. The press
+   * Hover (not disabled, not busy), press (:active, or data-pressed where
+   * Base UI sets it) and, on a control that opens something, for as long as
+   * it is open: the emphasis instance replaces the rest one. The press
    * colors (the inverse pair) belong to the host [D84].
    */
-  .iconHost:not([data-disabled], :disabled, [aria-busy='true']):is(:hover, :active, [data-pressed])
+  @media (--fgd-hover) {
+    .iconHost:not([data-disabled], :disabled, [aria-busy='true']):hover .rest {
+      display: none;
+    }
+
+    .iconHost:not([data-disabled], :disabled, [aria-busy='true']):hover .emphasis {
+      display: inline;
+    }
+  }
+
+  .iconHost:not([data-disabled], :disabled, [aria-busy='true']):is(:active, [data-pressed], [aria-haspopup][aria-expanded='true'])
     .rest {
     display: none;
   }
 
-  .iconHost:not([data-disabled], :disabled, [aria-busy='true']):is(:hover, :active, [data-pressed])
+  .iconHost:not([data-disabled], :disabled, [aria-busy='true']):is(:active, [data-pressed], [aria-haspopup][aria-expanded='true'])
     .emphasis {
     display: inline;
   }

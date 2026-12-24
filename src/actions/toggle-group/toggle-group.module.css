@@ -151,9 +151,9 @@
     border-block-start: var(--border-size-1) solid var(--role-rule);
   }
 
-  /* A divider beside the pressed cell is hidden; the cell's own inverse pair bounds it. */
-  [data-pressed] + .divider,
-  .divider:has(+ [data-pressed]) {
+  /* A divider beside a selected cell, or one pressed toward it [D271], is hidden; the cell's own inverse pair bounds it. */
+  :is([data-pressed], button:active) + .divider,
+  .divider:has(+ :is([data-pressed], button:active)) {
     visibility: hidden;
   }
 

@@ -104,6 +104,15 @@
     overflow-wrap: anywhere;
   }
 
+  /* Hover transition [D181]: --fgd-duration-quick, --ease-out-3, for a linked event's ink and underline. */
+  @media (--motionOK) {
+    .event {
+      transition-property: color, text-decoration-color;
+      transition-duration: var(--fgd-duration-quick);
+      transition-timing-function: var(--ease-out-3);
+    }
+  }
+
   .eventTime,
   .more {
     color: var(--role-muted);
@@ -153,6 +162,21 @@
 @layer variants {
   .weekday {
     font-weight: var(--font-weight-4);
+  }
+}
+
+@layer states {
+  /* A linked event, as a body link [D181]: its ink and a heavier line on hover, the line in --primary12 when pressed. */
+  @media (--fgd-hover) {
+    .event[href]:hover {
+      color: var(--role-link-hover);
+      text-decoration-thickness: var(--border-size-2);
+    }
+  }
+
+  .event[href]:active {
+    text-decoration-color: var(--primary12);
+    text-decoration-thickness: var(--border-size-2);
   }
 }
 

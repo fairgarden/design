@@ -119,7 +119,7 @@
   /*
    * Hover and press transitions [D181]: --fgd-duration-quick, --ease-out-3,
    * for edges and underlines only. The fill rests at none and the pressed
-   * ink swaps with it, so both step at once [D205].
+   * and selected ink swaps with it, so both step at once [D205].
    */
   @media (--motionOK) {
     .base,
@@ -203,33 +203,35 @@
    *   weight="interactive", hosted by the toggle); no fill.
    * - On (data-pressed): the inverse pair's fill moves to --primary11, a
    *   selected chip's to --role-select-hover; label, mark and edge stay.
-   *   A press in progress keeps the momentary inverse pair below.
+   *   A press in progress wears the look below.
    */
-  .outline:not([data-disabled], [data-pressed], .iconOnly):hover,
-  .segment:not([data-disabled], [data-pressed], .iconOnly):hover {
-    background-color: var(--role-soft-hover);
-  }
+  @media (--fgd-hover) {
+    .outline:not([data-disabled], [data-pressed], .iconOnly):hover,
+    .segment:not([data-disabled], [data-pressed], .iconOnly):hover {
+      background-color: var(--role-soft-hover);
+    }
 
-  .outline:not([data-disabled], [data-pressed], .iconOnly):hover .label,
-  .segment:not([data-disabled], [data-pressed], .iconOnly):hover .label {
-    text-decoration-line: var(--fgd-soft-hover-line);
-  }
+    .outline:not([data-disabled], [data-pressed], .iconOnly, :active):hover .label,
+    .segment:not([data-disabled], [data-pressed], .iconOnly, :active):hover .label {
+      text-decoration-line: var(--fgd-soft-hover-line);
+    }
 
-  .chip:not([data-disabled], [data-pressed]):hover {
-    border-color: var(--primary12);
-    background-color: var(--role-soft-hover);
-  }
+    .chip:not([data-disabled], [data-pressed]):hover {
+      border-color: var(--primary12);
+      background-color: var(--role-soft-hover);
+    }
 
-  .base[data-pressed]:not([data-disabled], :active):hover {
-    background-color: var(--primary11);
-  }
+    .base[data-pressed]:not([data-disabled]):hover {
+      background-color: var(--primary11);
+    }
 
-  .chip[data-pressed]:not([data-disabled], :active):hover {
-    background-color: var(--role-select-hover);
+    .chip[data-pressed]:not([data-disabled]):hover {
+      background-color: var(--role-select-hover);
+    }
   }
 
   /* Forced colors flatten fills and inks, so a hover adds a --border-size-2 outline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .base:not([data-disabled], .iconOnly):hover {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: var(--border-size-2);
@@ -257,10 +259,54 @@
     color: var(--role-select-mark);
   }
 
-  /* Pressed (momentary): the inverse pair; the edge is unchanged [D84]. */
-  .base:not([data-disabled]):active {
-    background-color: var(--primary12);
+  /*
+   * A press in progress is the way into what it brings [D271]: it wears what
+   * the toggle will wear under the pointer the moment it is let go.
+   * - Off, pressed toward on: the inverse pair at its hover step, --primary11;
+   *   a chip's at --role-select-hover, in the selected edge's color.
+   * - On, pressed toward off: the off toggle's hover, the soft fill in the
+   *   rest edge's color (an icon toggle has no fill then); where soft fills
+   *   drop, its underline. The selected item of a group that holds one value
+   *   (`kept`) is not on its way off, so it keeps its look.
+   * The glyph and the weights, the edge's and the label's, come with the
+   * state: each would move the words, or the toggles after it, by a little.
+   * A touch browser holds `:active` on past the new state, so the press is
+   * over once the control is marked `data-released` (useReleaseMark).
+   */
+  .base:not([data-disabled], [data-pressed], [data-released]):active {
+    background-color: var(--primary11);
     color: var(--role-inverse);
+  }
+
+  .chip:not([data-disabled], [data-pressed], [data-released]):active {
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select-hover);
+    color: var(--role-select-mark);
+  }
+
+  .base[data-pressed]:not([data-disabled], [data-released], .kept):active {
+    border-color: var(--primary12);
+    background-color: var(--role-soft-hover);
+    color: var(--primary12);
+  }
+
+  /* A segment has no edge at rest: its selected one goes in the fill's own color. */
+  .segment[data-pressed]:not([data-disabled], [data-released], .kept):active {
+    border-color: var(--role-soft-hover);
+  }
+
+  .iconOnly[data-pressed]:not([data-disabled], [data-released], .kept):active {
+    background: none;
+  }
+
+  /* With no fill to go in, an icon segment's edge goes in the ground. */
+  .segment.iconOnly[data-pressed]:not([data-disabled], [data-released], .kept):active {
+    border-color: var(--role-ground);
+  }
+
+  .outline[data-pressed]:not([data-disabled], [data-released], .kept, .iconOnly):active .label,
+  .segment[data-pressed]:not([data-disabled], [data-released], .kept, .iconOnly):active .label {
+    text-decoration-line: var(--fgd-soft-hover-line);
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset, drawn above neighbours [D45]. */

@@ -125,7 +125,7 @@
   }
 
   /* Hover: the glyph's next tier weight comes from iconHost (§10.1). Forced colors add an outline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .remove:not([data-disabled]):hover {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: calc(-1 * var(--border-size-2));

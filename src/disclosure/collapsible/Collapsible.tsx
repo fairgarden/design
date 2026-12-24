@@ -8,6 +8,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 import styles from './collapsible.module.css'
 import { openOnInvalid } from './openPanels'
 
@@ -23,6 +24,7 @@ import { openOnInvalid } from './openPanels'
  *   takes --primary12, and `openLabel` replaces the label; `:hover` (not
  *   disabled) → the bare-text underline on the label (--role-accent at
  *   --border-size-2, offset --size-px-1), the glyph unchanged [D109, D181];
+ *   `:active` → the glyph the press brings, already turned [D271];
  *   `:focus-visible` → ring;
  *   `data-disabled` → label and glyph --role-muted. Panel `data-starting-style`
  *   / `data-ending-style` → the clip reveal at --fgd-duration-disclosure,
@@ -80,11 +82,15 @@ export type DisclosureGlyphProps = Omit<React.ComponentPropsWithRef<'svg'>, 'chi
  * The expand/collapse glyph [D109]: two thin arrows pointing outward from
  * a short center hairline when collapsed, inward when expanded (§6.10). It
  * reads the state from the nearest Base UI trigger's `data-panel-open`, so
- * place it inside an Accordion or Collapsible trigger. The direction swaps
- * instantly and never rotates; collapsed it is --role-muted, expanded
+ * place it inside an Accordion or Collapsible trigger, or in a row that sets
+ * `data-panel-open` itself, and `data-press` if it is no button. A press on
+ * the trigger already turns it [D271]. Each arrow turns on the spot at
+ * `--fgd-duration-quick` [D273]; collapsed it is --role-muted, expanded
  * --primary12. Decorative: the trigger carries the state (`aria-expanded`).
  */
 export function DisclosureGlyph({ size, className, ...rest }: DisclosureGlyphProps) {
+  // Pressed, the glyph has already turned; the mark tells the module the press is over [D271].
+  useReleaseMark()
   return (
     <svg
       viewBox="0 0 20 20"
@@ -93,18 +99,14 @@ export function DisclosureGlyph({ size, className, ...rest }: DisclosureGlyphPro
       {...rest}
       className={disclosureGlyph({ size, className })}
     >
-      {/* Collapsed: arrows point outward (open V heads at ±30°, §6.2). */}
-      <g className={styles.glyphOut}>
-        <path d="M5 10h10" vectorEffect="non-scaling-stroke" />
-        <path d="M10 7.5v-5M8 5.96l2-3.46 2 3.46" vectorEffect="non-scaling-stroke" />
-        <path d="M10 12.5v5M8 14.04l2 3.46 2-3.46" vectorEffect="non-scaling-stroke" />
-      </g>
-      {/* Expanded: arrows point inward, onto the hairline. */}
-      <g className={styles.glyphIn}>
-        <path d="M5 10h10" vectorEffect="non-scaling-stroke" />
-        <path d="M10 2.5v5M8 4.04l2 3.46 2-3.46" vectorEffect="non-scaling-stroke" />
-        <path d="M10 17.5v-5M8 15.96l2-3.46 2 3.46" vectorEffect="non-scaling-stroke" />
-      </g>
+      <path d="M5 10h10" vectorEffect="non-scaling-stroke" />
+      {/*
+       * Collapsed: the arrows point outward (open V heads at ±30°, §6.2).
+       * Expanded, each is turned about its own center, which is the same
+       * drawing pointing inward, onto the hairline.
+       */}
+      <path className={styles.arrow} d="M10 7.5v-5M8 5.96l2-3.46 2 3.46" vectorEffect="non-scaling-stroke" />
+      <path className={cx(styles.arrow, styles.arrowBelow)} d="M10 12.5v5M8 14.04l2 3.46 2-3.46" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }

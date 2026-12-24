@@ -210,17 +210,6 @@
     border-start-end-radius: var(--file-tab-radius);
   }
 
-  /* The pressed line under the label (the other tabs). */
-  .tab::after {
-    content: '';
-    display: none;
-    position: absolute;
-    inset-inline: var(--file-tab-pad-start) var(--file-tab-pad-end);
-    inset-block-end: 0;
-    border-block-end: var(--border-size-2) solid var(--primary12);
-    pointer-events: none;
-  }
-
   /*
    * The bare-text hover underline's color, weight and offset, as Tabs draws
    * it (§9.5) [D181]. The label reserves its selected width: a hidden,
@@ -702,13 +691,30 @@
   }
 
   /* Hover (the other tabs, not disabled): the bare-text underline [D181]. */
-  .tab:not([data-active]):not([data-disabled]):hover .label {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .tab:not([data-active], :active):not([data-disabled]):hover .label {
+      text-decoration-line: underline;
+    }
   }
 
-  /* Pressed (the other tabs): a --border-size-2 line under the label. */
-  .tab:not([data-active]):not([data-disabled]):active::after {
-    display: block;
+  /*
+   * Pressed (the other tabs): already the picked tab's face, ink and weight
+   * (the label reserves that width) [D271]. The face starts fading with the
+   * press and goes on through the release; the shape, which moves its
+   * neighbours, comes with the state.
+   */
+  .tab:not([data-active]):not([data-disabled]):active {
+    background-color: var(--primary1);
+    color: var(--primary12);
+  }
+
+  .frameNone .tab:not([data-active]):not([data-disabled]):active {
+    background-color: var(--role-ground);
+  }
+
+  .tab:not([data-active]):not([data-disabled]):active .label {
+    color: var(--primary12);
+    font-weight: var(--font-weight-7);
   }
 
   /* Pressed (the selected tab): its radii grow, where motion is OK. */
@@ -747,32 +753,49 @@
    * `aria-expanded`), on the --primary1 face.
    */
   .control[aria-expanded='true']::after,
-  .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible)::after,
+  .control:not(:disabled, [data-disabled]):is(:active, :focus-visible)::after,
   .frameTop .controls:has(> .control[aria-expanded='true'])::before,
   .frameTop .controls:has(> .control[aria-expanded='true'])::after,
-  .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible))::before,
-  .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible))::after {
+  .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:active, :focus-visible))::before,
+  .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:active, :focus-visible))::after {
     display: block;
   }
 
-  /* Pointed at or focused: the soft hover fill, in the ear and the corner's pocket alike. */
-  .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible)::after {
+  /* Focused: the soft hover fill, in the ear and the corner's pocket alike. Pressed, it is already the open ear's face [D271]. */
+  .control:not(:disabled, [data-disabled], :active):focus-visible::after {
     background-color: var(--role-soft-hover);
+  }
+
+  .frameTop .controls:has(> .control:not(:disabled, [data-disabled], :active):focus-visible)::before {
+    box-shadow: 0 0 0 var(--file-tabs-host-radius) var(--role-soft-hover);
+  }
+
+  /* Pointed at: the same. */
+  @media (--fgd-hover) {
+    .control:not(:disabled, [data-disabled]):hover::after,
+    .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):hover)::before,
+    .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):hover)::after {
+      display: block;
+    }
+
+    .control:not(:disabled, [data-disabled], :active):hover::after {
+      background-color: var(--role-soft-hover);
+    }
+
+    .frameTop .controls:has(> .control:not(:disabled, [data-disabled], :active):hover)::before {
+      box-shadow: 0 0 0 var(--file-tabs-host-radius) var(--role-soft-hover);
+    }
   }
 
   /*
    * Forced colors flatten the fill, so a hover adds a --border-size-2
    * outline, as on a Button [D181]: inset, where the focus ring sits.
    */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .control:not(:disabled, [data-disabled]):hover:not(:focus-visible) {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: calc(-1 * var(--border-size-2));
     }
-  }
-
-  .frameTop .controls:has(> .control:not(:disabled, [data-disabled]):is(:hover, :focus-visible))::before {
-    box-shadow: 0 0 0 var(--file-tabs-host-radius) var(--role-soft-hover);
   }
 
   /*
@@ -810,9 +833,16 @@
     transition: none;
   }
 
-  .controls > :is(button, a):not(.control, :disabled, [data-disabled], [aria-busy='true']):is(:hover, :focus-visible) {
+  .controls > :is(button, a):not(.control, :disabled, [data-disabled], [aria-busy='true']):is(:active, :focus-visible) {
     border: var(--border-size-1) solid var(--primary12);
     background-color: var(--role-soft-hover);
+  }
+
+  @media (--fgd-hover) {
+    .controls > :is(button, a):not(.control, :disabled, [data-disabled], [aria-busy='true']):hover {
+      border: var(--border-size-1) solid var(--primary12);
+      background-color: var(--role-soft-hover);
+    }
   }
 
   .panel:focus-visible {
@@ -886,7 +916,6 @@
       overflow-wrap: anywhere;
     }
 
-    .tab::after,
     .edge {
       display: none;
     }

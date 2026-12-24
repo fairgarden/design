@@ -48,7 +48,7 @@ A dialog or a drawer's sheet has no positioner, so its frame sits in a fixed lay
 
 A sheet has no edge where it meets the viewport. There the frame lands one weight past the viewport's edge, so the edge leaves the screen instead of vanishing: the side sheet's frame ends on its 3 px inner edge, and a full-screen sheet's frame ends just outside all four edges. The close starts from there and lands on the ring focus returns to.
 
-A dialog with no trigger to grow from opens and closes at once: an Alert Dialog opened from a Menu item, a dialog whose trigger has left the page, or one opened through a detached `handle` trigger. So does a Dialog with the solid `cover` from 768 px, because the cover hides the trigger in the first frame. The Search Dialog keeps its own expanding morph (Expanding Box).
+A Dialog or an Alert Dialog that something else opened, a submit button that asks first or a Menu item, takes that control as its `source` and grows from there; for an item, that is the menu's button. With neither a trigger nor a `source` it opens and closes at once: a dialog whose trigger has left the page, or one opened through a detached `handle` trigger. So does a Dialog with the solid `cover` from 768 px, because the cover hides the trigger in the first frame. The Search Dialog keeps its own expanding morph (Expanding Box).
 
 ## Tails
 
@@ -94,7 +94,7 @@ The Select takes `morph={false}`; the Menu sits in a region that sets `--fgd-out
 - **Context Menu:** its trigger is a region with no outline, and the menu opens at the pointer, at once.
 - **Navigation Menu panels:** a panel meets the bar's rule with no top edge, and the overview spans the viewport, so the frame could not hand off to them. They open on hover intent, at once, and switch instantly between neighbours.
 - **Toasts:** no control opens them; they enter from their viewport edge.
-- **Dialogs with no trigger, or over the solid cover:** they open and close at once (see Dialogs and sheets).
+- **Dialogs with no trigger and no `source`, or over the solid cover:** they open and close at once (see Dialogs and sheets).
 - **Submenus:** they open as the pointer passes over their row, at once, and the row has no outline to grow from.
 - **Hover opens and menubar switches:** a Menu or Popover opened on hover appears at once, and moving between a Menubar's open menus stays instant.
 

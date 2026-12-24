@@ -118,17 +118,33 @@
     --avatar-size: calc(var(--size-px-7) - 2 * var(--border-size-1));
     --avatar-ring: 0px;
   }
+
+  /* The ring fades, as a linked Avatar's [D181]. */
+  @media (--motionOK) {
+    .trigger {
+      transition-property: border-color;
+      transition-duration: var(--fgd-duration-quick);
+      transition-timing-function: var(--ease-out-3);
+    }
+  }
 }
 
 @layer states {
   /* Hover and open step the ring to --primary12 (D140's step), as on a linked Avatar. */
-  .trigger:not([data-disabled]):hover,
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed, it already wears the open ring [D271]. */
+  .trigger:not([data-disabled]):active,
   .trigger[data-popup-open] {
     border-color: var(--primary12);
   }
 
   /* Forced colors flatten the ring's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .trigger:not([data-disabled]):hover:not(:focus-visible) {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: var(--border-size-2);

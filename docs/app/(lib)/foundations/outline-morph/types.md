@@ -240,6 +240,12 @@ type UseOutlineMorphOptions = {
    * `--fgd-duration-collapse-surface` (240). Default `false`.
    */
   surface?: boolean;
+  /**
+   * The control that opened the popup, where that is no trigger wired with
+   * `sourceRef` (a button that submits, the button of a menu whose item it
+   * was). Read as `open` changes.
+   */
+  opener?: React.RefObject<HTMLElement | null>;
 };
 ```
 

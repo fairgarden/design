@@ -222,16 +222,49 @@
    * drop); an on track moves its fill to --role-select-hover. The label
    * takes the bare-text underline.
    */
-  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .track {
-    background-color: var(--role-soft-hover);
+  @media (--fgd-hover) {
+    .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .track {
+      background-color: var(--role-soft-hover);
+    }
+
+    .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .track[data-checked] {
+      background-color: var(--role-select-hover);
+    }
+
+    .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .label {
+      text-decoration-line: underline;
+    }
   }
 
-  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .track[data-checked] {
+  /*
+   * Pressed: the look it will have under the pointer the moment it is let go
+   * [D271], over once the row is marked `data-released` (useReleaseMark). Off,
+   * the on track's hover step and edge, the thumb in the mark's ink; on, the
+   * soft fill, the rest edge and the hollow thumb. The thumb travels when the
+   * state lands.
+   */
+  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'], :is(a, button:not([role])):active), [data-released]):active .track[data-unchecked] {
+    --switch-edge: var(--border-size-2-25);
+
+    border-color: var(--role-select-edge);
     background-color: var(--role-select-hover);
   }
 
-  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'])):hover .label {
-    text-decoration-line: underline;
+  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'], :is(a, button:not([role])):active), [data-released]):active .thumb[data-unchecked] {
+    border-color: var(--role-select-mark);
+    background-color: var(--role-select-mark);
+  }
+
+  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'], :is(a, button:not([role])):active), [data-released]):active .track[data-checked] {
+    --switch-edge: var(--border-size-2);
+
+    border-color: var(--primary12);
+    background-color: var(--role-soft-hover);
+  }
+
+  .base:not(:has([data-disabled], [data-readonly], [aria-busy='true'], :is(a, button:not([role])):active), [data-released]):active .thumb[data-checked] {
+    border-color: var(--primary12);
+    background: none;
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset outside the track, keyboard only [D45]. */

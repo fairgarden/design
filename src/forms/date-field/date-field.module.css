@@ -134,10 +134,26 @@
     cursor: pointer;
     appearance: none;
   }
+
+  /* The field edge fades, as every field's [D181]; a day's, which starts from none, steps [D205]. */
+  @media (--motionOK) {
+    .trigger {
+      transition-property: border-color;
+      transition-duration: var(--fgd-duration-quick);
+      transition-timing-function: var(--ease-out-3);
+    }
+  }
 }
 
 @layer states {
-  .trigger:not(:disabled):hover,
+  /* Hover, pressed and open: one edge, the field's own [D140, D271]. */
+  @media (--fgd-hover) {
+    .trigger:not(:disabled):hover {
+      border-color: var(--primary12);
+    }
+  }
+
+  .trigger:not(:disabled):active,
   .trigger[data-popup-open] {
     border-color: var(--primary12);
   }
@@ -167,8 +183,17 @@
     background-color: var(--primary3);
   }
 
-  .day:not([aria-disabled='true'], [aria-pressed='true']):hover {
-    background-color: var(--role-soft-hover);
+  @media (--fgd-hover) {
+    .day:not([aria-disabled='true'], [aria-pressed='true']):hover {
+      background-color: var(--role-soft-hover);
+    }
+  }
+
+  /* Pressed: the picked look a step lighter [D271]; its weight comes with the state. */
+  .day:not([aria-disabled='true'], [aria-pressed='true']):active {
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select-hover);
+    color: var(--role-select-mark);
   }
 
   /* Picked: the selection fill, its mark and its edge [§1.11.4]. */
@@ -192,10 +217,12 @@
 
   /* Forced colors flatten fills: a hover adds an outline; the picked day keeps its edge [D181]. */
   @media (--forcedColors) {
-    .trigger:not(:disabled):hover,
-    .day:not([aria-disabled='true']):hover:not(:focus-visible) {
-      outline: var(--border-size-2) solid currentColor;
-      outline-offset: calc(-1 * var(--border-size-2));
+    @media (--fgd-hover) {
+      .trigger:not(:disabled):hover,
+      .day:not([aria-disabled='true']):hover:not(:focus-visible) {
+        outline: var(--border-size-2) solid currentColor;
+        outline-offset: calc(-1 * var(--border-size-2));
+      }
     }
 
     .day[aria-pressed='true'] {

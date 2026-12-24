@@ -67,6 +67,53 @@ test("a server's errors open the first row, and a link of the summary opens its 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('a row still closing is a closed one: its link opens it again, and so does a refused form', async ({ page }) => {
+  const demo = await openDemo(page)
+  const names = ['Garden rules', 'Plot', 'Email', 'Phone']
+  /** Presses one thing after another before the page draws again: faster than any reveal, on any machine. */
+  const inOneGo = async (presses: Locator[]) => {
+    const targets = await Promise.all(presses.map((press) => press.elementHandle()))
+    await page.evaluate(async (elements) => {
+      for (const element of elements) {
+        ;(element as HTMLElement).click()
+        // React answers a press before the next task.
+        await new Promise((resolve) => queueMicrotask(() => queueMicrotask(() => resolve(null))))
+      }
+    }, targets)
+  }
+  /** Once every reveal has ended, the one open row, with the focus in it. */
+  const settled = async (row: string, field: Locator) => {
+    for (const name of names) {
+      const panel = demo.getByRole('region', { name, exact: true, includeHidden: true })
+      if (name === row) await expect(panel).not.toHaveAttribute('hidden')
+      else await expect(panel).toHaveAttribute('hidden')
+    }
+    await expect(openRows(demo)).toHaveText([row])
+    await expect(field).toBeFocused()
+  }
+
+  // The row of the failing field is closed by hand, and the form sent again.
+  const rules = demo.getByRole('checkbox', { name: 'I have read the garden’s rules' })
+  await join(demo).click()
+  await settled('Garden rules', rules)
+  await inOneGo([demo.getByRole('button', { name: 'Garden rules' }), join(demo)])
+  await settled('Garden rules', rules)
+
+  await rules.press('Space')
+  await demo.getByRole('button', { name: 'Plot' }).click()
+  await demo.getByRole('radio', { name: 'In the shade' }).click()
+  await join(demo).click()
+  await expect(demo.getByRole('alert')).toBeFocused()
+
+  // One link of the summary, then another, whose row the first one has just closed.
+  const phone = demo.getByRole('link', { name: 'Enter a phone number.' })
+  const email = demo.getByRole('link', { name: 'Enter an email address.' })
+  await inOneGo([phone, email])
+  await settled('Email', demo.getByRole('textbox', { name: 'Email Address' }))
+  await inOneGo([phone, email, phone])
+  await settled('Phone', demo.getByRole('textbox', { name: 'Phone Number' }))
+})
+
 test("the browser's own check opens the first failing row alone", async ({ page }) => {
   const demo = await openDemo(page)
   await demo.locator('form').evaluate((form: HTMLFormElement) => {

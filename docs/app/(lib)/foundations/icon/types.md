@@ -185,7 +185,7 @@ Which weight instance an icon draws (§10.1 icon states) \[D166]:
 - `rest`: the tier's calibrated weight;
 - `emphasis`: the next stroke tier's weight at the same size, pinned;
 - `interactive`: rest, swapping to emphasis while an `iconHost` ancestor
-  is hovered or pressed.
+  is hovered or pressed, or has what it opens open.
 
 ```typescript
 type IconWeightState = 'rest' | 'emphasis' | 'interactive';

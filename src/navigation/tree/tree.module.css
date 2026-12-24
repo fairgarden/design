@@ -27,14 +27,18 @@
     border-inline-start: var(--border-size-1) solid var(--role-hairline);
   }
 
+  /* The clip reveal (§1.5.15) [D91, D273]: its rows wipe open and closed, past the guide by the picked row's bar. */
+  .group {
+    block-size: var(--collapsible-panel-height);
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: var(--border-size-1);
+  }
+
   .item {
     position: relative;
     display: block;
     padding: 0;
-  }
-
-  .item:focus-visible {
-    outline: none;
   }
 
   /* A row: a 44 px target, the glyph's cell, the icon, the name. */
@@ -80,6 +84,8 @@
     flex: 1 1 0;
     min-inline-size: min(100%, 4em);
     overflow-wrap: anywhere;
+    text-decoration-color: var(--role-accent);
+    text-decoration-thickness: var(--border-size-1-5);
   }
 
   /* What follows the name: a count, a Badge, at the row's end. */
@@ -94,6 +100,21 @@
     color: inherit;
     text-decoration-line: none;
   }
+
+  /* The reveal at --fgd-duration-disclosure; hover [D181] at --fgd-duration-quick, for the ink and its underline. */
+  @media (--motionOK) {
+    .group {
+      transition-property: block-size;
+      transition-duration: var(--fgd-duration-disclosure);
+      transition-timing-function: var(--ease-out-3);
+    }
+
+    .label {
+      transition-property: color, text-decoration-color;
+      transition-duration: var(--fgd-duration-quick);
+      transition-timing-function: var(--ease-out-3);
+    }
+  }
 }
 
 @layer states {
@@ -104,11 +125,57 @@
    * solid grounds). A fill would be the scope's --primary3, a band of
    * another hue on a tinted page ground.
    */
-  .row:hover .label {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-1-5);
+  @media (--fgd-hover) {
+    .row:hover .label {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
+  }
+
+  /*
+   * Pressed: the picked row's bar, in a tree whose press picks the row
+   * (`data-picks`) [D271]. In one that only opens, or leads elsewhere, the
+   * press leaves nothing on the row, so the name takes the line every link
+   * takes; a folder's own press, which opens it, shows in its glyph alone,
+   * which its own module turns, from the row's `data-press` and
+   * `data-panel-open` [D109].
+   */
+  .base[data-picks] .row:active::before {
+    border-inline-start-width: var(--border-size-2-25);
+  }
+
+  .base:not([data-picks]) .row:is(:not([data-press]), :has(a:active)):active .label {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
+    text-decoration-thickness: var(--border-size-2);
+  }
+
+  .group[data-starting-style],
+  .group[data-ending-style] {
+    block-size: 0;
+  }
+
+  /* Open and at rest it clips nothing, as the Collapsible's panel [D256]. */
+  @media (--motionNotOK) {
+    .group[data-open] {
+      overflow: visible;
+    }
+  }
+
+  @media (--motionOK) {
+    @supports (transition-behavior: allow-discrete) {
+      .group[data-open]:not([data-starting-style]) {
+        overflow: visible;
+        transition-property: block-size, overflow;
+        transition-delay: 0s, var(--fgd-duration-disclosure);
+        transition-duration: var(--fgd-duration-disclosure), 0s;
+        transition-behavior: normal, allow-discrete;
+      }
+    }
+  }
+
+  .item:focus-visible {
+    outline: none;
   }
 
   .item:focus-visible > .row {
@@ -129,7 +196,7 @@
   }
 
   /* Under forced colors the hover is the underline [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .row:hover .label {
       text-decoration-line: underline;
     }

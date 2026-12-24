@@ -22,6 +22,9 @@
 
 @layer base {
   .base {
+    /* The marker's side: --size-px-7, or one and a half of its figure's lines in large text; the path keeps clear of it. */
+    --stepper-marker: max(var(--size-px-7), calc(1.5 * var(--fgd-font-size-label) * var(--font-lineheight-1)));
+
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -50,16 +53,50 @@
     padding: 0;
   }
 
-  .step:not(:last-child)::after {
+  .step:not(:last-child)::after,
+  .step:not(:last-child)::before {
     content: '';
     position: absolute;
-    inset-block-start: calc(var(--size-px-7) / 2);
-    inset-inline: calc(var(--size-px-7) + var(--size-px-1)) var(--size-px-1);
+    inset-block-start: calc(var(--stepper-marker) / 2);
+    inset-inline-start: calc(var(--stepper-marker) + var(--size-px-1));
     border-block-start: var(--border-size-1) dashed var(--role-rule);
   }
 
+  .step:not(:last-child)::after {
+    inset-inline-end: var(--size-px-1);
+  }
+
+  /* Walked, the dashes are gone, once the solid line has covered them. */
   .step[data-state='done']:not(:last-child)::after {
+    visibility: hidden;
+  }
+
+  /* The way walked, over the dashes: a solid line from the marker, as long as the way once its step is done. */
+  .step:not(:last-child)::before {
+    z-index: 1;
+    inline-size: 0;
     border-block-start: var(--border-size-2) solid var(--primary12);
+  }
+
+  .step[data-state='done']:not(:last-child)::before {
+    inline-size: calc(100% - var(--stepper-marker) - 2 * var(--size-px-1));
+  }
+
+  /*
+   * Moving on draws the line toward the next marker, and going back draws it
+   * in again: a reveal the press asked for [D205, D273]. The markers and the
+   * names change at once. Nothing plays on a page that arrives as it is.
+   */
+  @media (--motionOK) {
+    .step:not(:last-child)::before {
+      transition-property: inline-size;
+      transition-duration: var(--fgd-duration-disclosure);
+      transition-timing-function: var(--ease-out-3);
+    }
+
+    .step[data-state='done']:not(:last-child)::after {
+      transition: visibility 0s var(--fgd-duration-disclosure);
+    }
   }
 
   .back {
@@ -90,8 +127,8 @@
     place-items: center;
     box-sizing: border-box;
     /* At least --size-px-7, and as large as its figure in large text. */
-    inline-size: max(var(--size-px-7), 1.5lh);
-    block-size: max(var(--size-px-7), 1.5lh);
+    inline-size: var(--stepper-marker);
+    block-size: var(--stepper-marker);
     border: var(--border-size-1) solid var(--role-rule);
     border-radius: var(--radius-round);
     color: var(--role-muted);
@@ -142,11 +179,20 @@
 }
 
 @layer states {
-  button.back:hover .name {
-    text-decoration-line: underline;
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-2);
-    text-underline-offset: var(--size-px-1);
+  @media (--fgd-hover) {
+    button.back:not(:active):hover .name {
+      text-decoration-line: underline;
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-2);
+      text-underline-offset: var(--size-px-1);
+    }
+  }
+
+  /* Pressed: the marker is already the current step's, ringed and with no fill [D271]; its number and the name's weight come with the state. */
+  .step[data-state='done'] button.back:active .marker {
+    border: var(--border-size-2-25) solid var(--primary12);
+    background: none;
+    color: var(--primary12);
   }
 
   /* The current step too: a done one that is pressed becomes it, and keeps the focus. */

@@ -337,6 +337,9 @@
     flex-direction: column;
     box-sizing: border-box;
     margin: 0;
+    /* It reaches every edge of the screen: its bar, list and footer keep their own padding inside the safe areas [D272], as the Dialog's sheet. */
+    padding-block: var(--fgd-safe-block-start) env(safe-area-inset-bottom, 0px);
+    padding-inline: var(--fgd-safe-inline-start) var(--fgd-safe-inline-end);
     /* The band's seams would lie on the viewport's edges: a sheet has none there. */
     border-block-width: 0;
   }
@@ -346,6 +349,7 @@
     .base {
       inset-inline-start: auto;
       inline-size: min(var(--size-sm), 100%);
+      padding-inline-start: 0;
       border-inline-start: var(--border-size-2-25) solid var(--primary12);
     }
   }
@@ -368,14 +372,27 @@
 
 @layer states {
   /* The menu Button and close control: the `text` Button hover [D181]. */
-  .menuTrigger:hover .menuLabel,
-  .close:hover .closeLabel {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
+  @media (--fgd-hover) {
+    .menuTrigger:hover .menuLabel,
+    .close:hover .closeLabel {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
   }
 
-  /* Pressed: the inverse pair (§9.2). */
-  .menuTrigger:active,
+  /*
+   * The menu Button pressed, and while its drawer is open: one look, as a
+   * Button's that opens something [D271], the hover's ink and a line in it.
+   * The close control brings no state on itself, so it takes the inverse
+   * pair (§9.2).
+   */
+  .menuTrigger:is(:active, [aria-expanded='true']) .menuLabel {
+    color: var(--role-link-hover);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--border-size-2);
+  }
+
   .close:active {
     background-color: var(--primary12);
     color: var(--role-inverse);
@@ -386,12 +403,20 @@
    * --border-size-2 [D181]. Child and footer links are Link list links,
    * whose color-only hover Link owns.
    */
-  .groupRow:hover .rowLabel,
-  .directLink:hover .linkLabel {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .groupRow:hover .rowLabel,
+    .directLink:hover .linkLabel {
+      text-decoration-line: underline;
+    }
   }
 
-  @media (--forcedColors) {
+  /* Pressed, a direct link takes the line in --primary12; a group row shows its glyph turned [D109, D271]. */
+  .directLink:active .linkLabel {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
+  }
+
+  @media (--forcedColors) and (--fgd-hover) {
     .menuTrigger:hover .menuLabel,
     .close:hover .closeLabel {
       text-decoration-line: underline;

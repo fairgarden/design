@@ -297,32 +297,13 @@
   }
 
   /*
-   * The code's native scroller takes the keyboard where it scrolls (the
-   * browsers make an overflowing `pre` a tab stop), so it shows the ring,
-   * inset, as the frame's full inner width leaves no room outside [D207].
-   */
-  .pre:focus-visible {
-    outline: var(--fgd-focus-width) solid var(--primary12);
-    outline-offset: calc(-1 * var(--fgd-focus-width));
-  }
-
-  /*
    * Editable code (only with the docs engine's editor): the wrapper is the
    * keyboard stop and shows the ring; the "Press Enter to start editing"
    * prompt is an inverse chip, shown with visibility, never faded.
    */
-  .source :global(.editable-code-wrapper) > :global(pre):focus-visible {
-    outline: none;
-  }
-
   .source :global(.editable-code-wrapper) {
     display: block;
     position: relative;
-  }
-
-  .source :global(.editable-code-wrapper):focus-visible {
-    outline: var(--fgd-focus-width) solid var(--primary12);
-    outline-offset: calc(-1 * var(--fgd-focus-width));
   }
 
   .source :global(.editable-code-wrapper) :global(.editable-code-overlay[hidden]) {
@@ -547,6 +528,26 @@
 
 @layer states {
   /*
+   * The code's native scroller takes the keyboard where it scrolls (the
+   * browsers make an overflowing `pre` a tab stop), so it shows the ring,
+   * inset, as the frame's full inner width leaves no room outside [D207].
+   */
+  .pre:focus-visible {
+    outline: var(--fgd-focus-width) solid var(--primary12);
+    outline-offset: calc(-1 * var(--fgd-focus-width));
+  }
+
+  /* Editable code: the wrapper is the stop, not its `pre`. */
+  .source :global(.editable-code-wrapper) > :global(pre):focus-visible {
+    outline: none;
+  }
+
+  .source :global(.editable-code-wrapper):focus-visible {
+    outline: var(--fgd-focus-width) solid var(--primary12);
+    outline-offset: calc(-1 * var(--fgd-focus-width));
+  }
+
+  /*
    * The TS | JS switch, lightened in the code header only, so it sits with
    * the quiet header controls rather than outweighing them (user,
    * 2026-09-27: "Ok let's try lightening it"). The segmented group
@@ -560,8 +561,10 @@
    * is --role-muted at --font-weight-4 (P11 on the P1 face: 5.77:1 or more
    * in light mode, 8.98:1 in dark). Hover [D181, D140]: the group's edge
    * steps to --primary12 and an off half's label to the ink, at once (the
-   * Toggle's own transition), with no fill or underline; the focus ring and
-   * the momentary pressed inverse pair are the Toggle's. The Toggle and
+   * Toggle's own transition), with no fill or underline. Pressed [D271], an
+   * off half already wears the selected half's ink and weight, and the
+   * selected one, which a press leaves selected, doesn't change. The focus
+   * ring is the Toggle's. The Toggle and
    * Toggle Group components are unchanged everywhere else.
    */
   .transformSwitch > .transformGroup {
@@ -570,8 +573,10 @@
     border-color: var(--role-rule);
   }
 
-  .transformSwitch > .transformGroup:has(> .transformToggle:not([data-disabled]):hover) {
-    border-color: var(--primary12);
+  @media (--fgd-hover) {
+    .transformSwitch > .transformGroup:has(> .transformToggle:not([data-disabled]):hover) {
+      border-color: var(--primary12);
+    }
   }
 
   .transformSwitch > .transformGroup > span[aria-hidden='true'] {
@@ -611,19 +616,32 @@
     }
   }
 
-  .transformSwitch .transformToggle[data-pressed]:not([data-disabled], :active):hover,
-  .transformSwitch .transformToggle:not([data-disabled], [data-pressed]):hover {
+  @media (--fgd-hover) {
+    .transformSwitch .transformToggle[data-pressed]:not([data-disabled]):hover,
+    .transformSwitch .transformToggle:not([data-disabled], [data-pressed]):hover {
+      background: none;
+      color: var(--primary12);
+    }
+
+    .transformSwitch .transformToggle:not([data-disabled], [data-pressed]):hover > span {
+      text-decoration-line: none;
+    }
+  }
+
+  .transformSwitch .transformToggle:not([data-disabled]):active {
+    --toggle-edge: 0px;
+    --type-weight: var(--font-weight-7);
+
     background: none;
     color: var(--primary12);
   }
 
-  .transformSwitch .transformToggle:not([data-disabled], [data-pressed]):hover > span {
+  .transformSwitch .transformToggle[data-pressed]:not([data-disabled]):active > span {
     text-decoration-line: none;
   }
 
-  .transformSwitch .transformToggle:not([data-disabled]):active {
-    background-color: var(--primary12);
-    color: var(--role-inverse);
+  .transformSwitch > .transformGroup:has(> .transformToggle:not([data-disabled]):active) {
+    border-color: var(--primary12);
   }
 
   /* The swap's phases on the `pre`. */
@@ -814,8 +832,10 @@
     display: inline;
   }
 
-  .checkbox:not(:disabled) ~ .toggle:hover .toggleLabel {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .checkbox:not(:disabled) ~ .toggle:hover .toggleLabel {
+      text-decoration-line: underline;
+    }
   }
 
   /* Focus: the ring on the row, inside the frame's clip, keyboard only [D45]. */

@@ -32,7 +32,13 @@
   overflow: hidden;
   overflow: clip; /* the image follows the card's curve */
 
-  &:hover {
+  @media (--fgd-hover) {
+    &:hover {
+      border-color: var(--primary12);
+    }
+  }
+
+  &:active {
     border-color: var(--primary12);
   }
 }

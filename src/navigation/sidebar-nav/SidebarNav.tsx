@@ -41,8 +41,8 @@ import styles from './sidebar-nav.module.css'
  *   [D181]; `aria-current="page"` → the --border-size-2-25 start-edge bar
  *   over the guide and weight 700, whose width every label reserves, so
  *   the current page never rewraps a line. Collapsible Trigger
- *   `data-panel-open` → the D109 glyph turns inward in --primary12; Panel
- *   `data-starting-style` / `data-ending-style` → the clip reveal, instant
+ *   `data-panel-open` → the D109 glyph turns inward in --primary12, with
+ *   the press already [D271]; Panel `data-starting-style` / `data-ending-style` → the clip reveal, instant
  *   under --motionNotOK. `:focus-visible` → the ring, inset inside rows.
  * - Parts: base (the nav), railToggle, groups, group, headingRow, heading,
  *   toggle, glyph, panel, list, item, link, icon, initial, label, labelText,

@@ -94,6 +94,10 @@ Hover follows one model [D181]: it changes a fill or an ink, never an edge, a tr
 
 Wherever `--role-link-hover` is `--primary12`, an ink-only hover also underlines (`--fgd-link-hover-line`); where soft fills drop, `--fgd-soft-hover-line` underlines the outline button's label. Under forced colors, hover adds an underline to links and text and an outline to buttons.
 
+Only a pointer that can rest on a control hovers. A touch browser keeps `:hover` on the last thing tapped, so every hover rule sits inside `@media (--fgd-hover)`; use it for your own.
+
+**Hover and pressed are the way into what a press brings.** Where the press leaves a state on the control (on, checked, current, open), pressed is what the control will look like the moment it is let go, and hover is a lighter step the same way. A control that is on, checked or open is pressed back toward off, unless the press will leave it on: pressed never shows a state the press won't bring. Where the press leaves nothing behind, on a Button that submits or a link, pressed has a look of its own: the inverse pair, or a `--border-size-2` line.
+
 Text is always `--primary12`, and the focus ring is a 2 px `--primary12` line. Every fill has an edge [D12].
 
 ## The 16 ground presets

@@ -1,0 +1,134 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { turnRightToLeft } from '../rtl/mirror'
+
+/*
+ * What reaches the foot of a phone's screen keeps its own gap above the
+ * device's gesture bar [D272]: a dialog's sheet, the navigation drawer's and
+ * a toast. What reaches its sides, on a phone held sideways, keeps clear of
+ * the camera in either writing direction. The insets are Chromium's own
+ * emulation of them.
+ */
+test.use({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true })
+
+async function preview(page: Page, route: string): Promise<Locator> {
+  await page.goto(route)
+  const demo = page.locator('.demo').first()
+  await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
+  return demo.locator('[class*="_preview"]').first()
+}
+
+/** The device's own areas over the screen: `bottom` now, `bottomMax` once the browser's strip has slid away. */
+async function insets(page: Page, areas: Partial<Record<'left' | 'right' | 'bottom' | 'bottomMax', number>>) {
+  const session = await page.context().newCDPSession(page)
+  await session.send('Emulation.setSafeAreaInsetsOverride' as never, { insets: areas } as never)
+}
+
+/** From an element's foot to the screen's. */
+function gap(target: Locator) {
+  return target.evaluate((element) => Math.round(window.innerHeight - element.getBoundingClientRect().bottom))
+}
+
+/** Each opens its surface: the lowest thing in it, and what reaches the screen's sides and pads itself by them. */
+const surfaces: { what: string; route: string; open: (page: Page, demo: Locator) => Promise<Locator>; padded: (page: Page) => Locator }[] = [
+  {
+    what: 'a dialog’s last action',
+    route: '/overlays/dialog/demos/basic',
+    open: async (page, demo) => {
+      await demo.getByRole('button', { name: 'Rename Trail' }).click()
+      return page.getByRole('dialog').getByRole('button', { name: 'Delete Trail' })
+    },
+    padded: (page) => page.getByRole('dialog'),
+  },
+  {
+    what: 'the drawer’s foot',
+    route: '/navigation/nav-drawer/demos/drawer',
+    open: async (page, demo) => {
+      await demo.getByRole('button', { name: 'Menu' }).click()
+      return page.getByRole('dialog').locator('[class*="_footer"]').first()
+    },
+    padded: (page) => page.getByRole('dialog'),
+  },
+  {
+    what: 'a toast’s actions',
+    route: '/feedback/toast/demos/statuses',
+    open: async (page, demo) => {
+      await demo.getByRole('button', { name: 'Remove Items' }).click()
+      return page.getByRole('button', { name: 'Undo' })
+    },
+    padded: (page) => page.locator('[class*="_base"]', { has: page.getByRole('button', { name: 'Undo' }) }).last(),
+  },
+]
+
+test('the selection bar docks above the gesture bar', async ({ page }) => {
+  const demo = await preview(page, '/data/filter-bar/demos/members')
+  await demo.getByRole('checkbox').first().click()
+  const bar = page.locator('[class*="_selection"]').first()
+  await expect(bar).toBeVisible()
+  // Room above it to scroll through, so it is docked at the screen's foot and not in its own place.
+  await bar.evaluate((element) => {
+    const room = document.createElement('div')
+    room.style.blockSize = '2000px'
+    element.before(room)
+    window.scrollTo(0, 0)
+  })
+  const last = bar.locator('button').last()
+  const without = await gap(last)
+  expect(without).toBeGreaterThanOrEqual(0)
+  expect(await gap(bar)).toBe(0)
+  await insets(page, { bottom: 24, bottomMax: 24 })
+  await expect.poll(() => gap(last)).toBe(without + 24)
+  expect(await gap(bar)).toBe(0)
+  // Under the browser's own strip it hangs, and what is in it stays.
+  await insets(page, { bottom: 0, bottomMax: 24 })
+  await expect.poll(() => gap(last)).toBe(without)
+  expect(await gap(bar)).toBe(-24)
+})
+
+for (const { what, route, open } of surfaces) {
+  test(`${what} keeps its gap above the gesture bar`, async ({ page }) => {
+    const last = await open(page, await preview(page, route))
+    await expect(last).toBeVisible()
+    await page.waitForTimeout(600)
+    const without = await gap(last)
+    expect(without).toBeGreaterThanOrEqual(0)
+
+    await insets(page, { bottom: 24, bottomMax: 24 })
+    await expect.poll(() => gap(last)).toBe(without + 24)
+
+    // While the browser's own strip covers the gesture bar nothing is over the page, so nothing moves.
+    await insets(page, { bottom: 0, bottomMax: 24 })
+    await expect.poll(() => gap(last)).toBe(without)
+  })
+}
+
+/** An element's own padding at the screen's left and right. */
+const sides = (target: Locator) => target.evaluate((element) => [getComputedStyle(element).paddingLeft, getComputedStyle(element).paddingRight].map(parseFloat))
+
+for (const direction of ['left to right', 'right to left']) {
+  test.describe(`at the sides, ${direction}`, () => {
+    test.beforeEach(async ({ context }) => {
+      if (direction === 'right to left') await turnRightToLeft(context)
+    })
+
+    // The camera's side and the other differ, so that one taken for the other shows.
+    const clear = async (page: Page, target: Locator) => {
+      await expect(target).toBeVisible()
+      const [left, right] = (await sides(target)) as [number, number]
+      await insets(page, { left: 40, right: 8 })
+      await expect.poll(() => sides(target)).toEqual([left + 40, right + 8])
+    }
+
+    for (const { what, route, open, padded } of surfaces) {
+      test(`the sheet or bar of ${what} keeps clear of the camera`, async ({ page }) => {
+        await open(page, await preview(page, route))
+        await clear(page, padded(page))
+      })
+    }
+
+    test('and so does the selection bar', async ({ page }) => {
+      const demo = await preview(page, '/data/filter-bar/demos/members')
+      await demo.getByRole('checkbox').first().click()
+      await clear(page, page.locator('[class*="_selection"]').first())
+    })
+  })
+}

@@ -13,6 +13,7 @@ import { useInField } from '../field'
 import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './checkbox.module.css'
 
@@ -36,6 +37,7 @@ import styles from './checkbox.module.css'
  *   --role-soft-hover (--primary3 where soft fills apply), checked box fill
  *   --role-select-hover, the edge unchanged; label the bare-text underline;
  *   unchecked card edge --role-rule → --primary12 [D140];
+ *   :active → the look the press brings (`data-released`) [D271];
  *   :focus-visible on the box → ring; data-disabled → dotted edge, fill
  *   dropped, mark --role-muted; data-readonly → rest roles, no hover;
  *   data-invalid → no change (the group message carries it).
@@ -152,6 +154,8 @@ export function Checkbox(props: CheckboxProps) {
   } = props
 
   const scope = useScopeAttributes()
+  // A press looks toward the state it brings; the mark tells the module it is over [D271].
+  useReleaseMark()
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
   const start = useFormReset<HTMLLabelElement, boolean | undefined>(defaultChecked)

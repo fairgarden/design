@@ -533,6 +533,8 @@ export class OutlineMorphController {
   /** Every trigger attached (a popup may have several); `source` is the one this open came from. */
   private sources = new Set<HTMLElement>()
   private source: HTMLElement | null = null
+  /** A control that opened the popup without being its trigger, which the owner named; it goes before them. */
+  opener: HTMLElement | null = null
   private target: HTMLElement | null = null
   private frame: HTMLElement | null = null
   /** The popup's own tail (an adopter's arrow) and the cap that stands in for it while the morph runs. */
@@ -627,11 +629,13 @@ export class OutlineMorphController {
   }
 
   /**
-   * The trigger this open belongs to: the only one attached, else the one
+   * The trigger this open belongs to: the opener its owner named, if it is on
+   * the page, else the only one attached, else the one
    * marked open (Base UI's `aria-expanded` / `data-popup-open`), else the
    * one holding focus, else the last attached. Detached ones are dropped.
    */
   private pickSource(): HTMLElement | null {
+    if (this.opener?.isConnected) return this.opener
     for (const element of this.sources) {
       if (!element.isConnected) this.sources.delete(element)
     }
@@ -716,6 +720,8 @@ export class OutlineMorphController {
     this.target?.removeAttribute(OUTLINE_MORPH_ATTRIBUTE)
     this.target?.removeAttribute(OUTLINE_MORPH_PENDING_ATTRIBUTE)
     this.phase = this.open ? 'open' : 'idle'
+    // Closed, it lets go of what opened it: the next open names its own, and the page this one was on may be gone by then.
+    if (!this.open) this.source = this.opener = null
   }
 
   private startOpen(): void {

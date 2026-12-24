@@ -353,23 +353,54 @@
    * --role-select-hover, label and ● unchanged. The standard label and a
    * swatch's name label (shown in print) take the bare-text underline.
    */
-  .standard:not(:has([data-disabled], [data-readonly])):hover .circle[data-unchecked] {
-    background-color: var(--role-soft-hover);
+  @media (--fgd-hover) {
+    .standard:not(:has([data-disabled], [data-readonly])):hover .circle[data-unchecked] {
+      background-color: var(--role-soft-hover);
+    }
+
+    .standard:not(:has([data-disabled], [data-readonly])):hover .circle[data-checked],
+    .pill:not(:has([data-disabled], [data-readonly])):hover:has(.circle[data-checked]) {
+      background-color: var(--role-select-hover);
+    }
+
+    .standard:not(:has([data-disabled], [data-readonly])):hover .label,
+    .kindSwatch:not(:has([data-disabled], [data-readonly])):hover .label {
+      text-decoration-line: underline;
+    }
+
+    /* An unchecked pill carries hover by its edge: --role-rule → --primary12 at the same weight [D140]. */
+    .pill:not(:has([data-disabled], [data-readonly], [data-checked])):hover {
+      border-color: var(--primary12);
+    }
   }
 
-  .standard:not(:has([data-disabled], [data-readonly])):hover .circle[data-checked],
-  .pill:not(:has([data-disabled], [data-readonly])):hover:has(.circle[data-checked]) {
+  /*
+   * Pressed: the look it will have under the pointer the moment it is let go
+   * [D271]: the checked fill's hover step, the checked edge, a swatch's ring.
+   * The ● comes with the state. A press leaves a checked radio checked, so
+   * that one doesn't change.
+   */
+  .standard:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active)):active .circle[data-unchecked] {
+    --radio-edge: var(--border-size-2-25);
+
+    border-color: var(--role-select-edge);
     background-color: var(--role-select-hover);
   }
 
-  .standard:not(:has([data-disabled], [data-readonly])):hover .label,
-  .kindSwatch:not(:has([data-disabled], [data-readonly])):hover .label {
-    text-decoration-line: underline;
+  .pill:not(:has([data-disabled], [data-readonly], [data-checked], :is(a, button:not([role])):active)):active {
+    --radio-pill-edge: var(--border-size-2);
+
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select-hover);
   }
 
-  /* An unchecked pill carries hover by its edge: --role-rule → --primary12 at the same weight [D140]. */
-  .pill:not(:has([data-disabled], [data-readonly], [data-checked])):hover {
-    border-color: var(--primary12);
+  .pill:not(:has([data-disabled], [data-readonly], [data-checked], :is(a, button:not([role])):active)):active .label {
+    color: var(--role-select-mark);
+  }
+
+  .kindSwatch:not(:has([data-disabled], [data-readonly], :is(a, button:not([role])):active)):active .circle[data-unchecked] > .swatch {
+    outline: var(--border-size-2-25) solid var(--primary12);
+    outline-offset: var(--size-px-1);
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset, keyboard only [D45]; on the pill for pills. */

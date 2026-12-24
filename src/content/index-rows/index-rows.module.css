@@ -416,15 +416,22 @@
    * is added where that ink is --primary12, and under forced colors
    * (§12.11) [D181].
    */
-  .trigger:not([data-disabled]):hover {
-    color: var(--role-link-hover);
+  /* Pressed, on touch: the open row's ink, with its glyph already turned [D271]. Under a pointer the hover's ink stays, as it does once open. */
+  .trigger:not([data-disabled]):active {
+    color: var(--primary12);
   }
 
-  .trigger:not([data-disabled]):hover .triggerLabel {
-    text-decoration-line: var(--fgd-link-hover-line);
+  @media (--fgd-hover) {
+    .trigger:not([data-disabled]):hover {
+      color: var(--role-link-hover);
+    }
+
+    .trigger:not([data-disabled]):hover .triggerLabel {
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
   }
 
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .trigger:not([data-disabled]):hover .triggerLabel {
       text-decoration-line: underline;
     }

@@ -27,7 +27,10 @@ import styles from './stepper.module.css'
  * - Axes: `primary`, `secondary` → scales module classes. Defaults: none.
  * - States: a step's `data-state` done | current | next (from its place, or
  *   its own `state`); a done step's button `:hover` → the bare-text
- *   underline on its name [D181]; `:focus-visible` → the ring.
+ *   underline on its name [D181], `:active` → the current step's ringed
+ *   marker [D271]; `:focus-visible` → the ring. The solid
+ *   line grows to the next marker as a step is done and back as it is not
+ *   [D273]: the `li` stays, so its pseudo-element can.
  * - Parts: base, position, list, step, marker, name, description, back.
  * - Container: `base`; below 640 px the names but the current one hide.
  */

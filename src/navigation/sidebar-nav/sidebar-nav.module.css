@@ -323,19 +323,13 @@
 
 @layer states {
   /* The whole-row toggle: the bare-text underline on its words [D181]. */
-  .headingTrigger:hover > .heading {
-    text-decoration-line: underline;
+  @media (--fgd-hover) {
+    .headingTrigger:hover > .heading {
+      text-decoration-line: underline;
+    }
   }
 
-  .toggle:active,
-  .headingTrigger:active {
-    background-color: var(--primary12);
-    color: var(--role-inverse);
-  }
-
-  .toggle:active .glyph {
-    color: var(--role-inverse);
-  }
+  /* Pressed, a heading or its glyph button already shows the glyph turned, which is the glyph's own [D109, D271]. */
 
   .toggle:focus-visible,
   .headingTrigger:focus-visible {
@@ -367,7 +361,7 @@
     block-size: 0;
   }
 
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .headingTrigger:hover > .heading {
       text-decoration-line: underline;
     }

@@ -1,0 +1,19 @@
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-px-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-px-2-5);
+  align-items: center;
+}
+
+.status {
+  margin: 0;
+  font-family: var(--fgd-font-ui);
+  font-size: var(--fgd-font-size-caption);
+  color: var(--role-muted);
+}

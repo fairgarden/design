@@ -19,7 +19,7 @@ import {
 } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { GroundContext, rootScope, type FieldPreset } from '../../utils/scope'
-import { DialogMorphContext, DialogMorphLayer } from './morph'
+import { DialogMorphContext, DialogMorphLayer, DialogSourceContext, useDialogSource } from './morph'
 import styles from './dialog.module.css'
 
 /*
@@ -39,7 +39,7 @@ import styles from './dialog.module.css'
  * - States: the outline morph (§9.17) from the trigger's ring or edge to the
  *   panel and back (Popup `data-outline-morph` → the border takes the face
  *   while the overlay frame draws the edge), else at once [D205, D206]:
- *   `morph={false}`, no rendered trigger (a programmatic open with none),
+ *   `morph={false}`, no rendered trigger and no `source` (a programmatic open with neither),
  *   the solid cover from --md-n-above, reduced motion, forced colors;
  *   data-nested-dialog-open → the lower
  *   dialog stays visible, framed and inert, never dimmed; body
@@ -90,9 +90,19 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
    * grows into the panel as it opens and shrinks back onto the trigger as
    * it closes. Default `true`. `false`, like `--fgd-outline-morph: none`
    * on an ancestor, opens and closes at once; so does an open with no
-   * rendered trigger, or with the solid cover.
+   * rendered trigger and no `source`, or with the solid cover.
    */
   morph?: boolean
+  /**
+   * The control that opens the dialog, where that is not a `DialogTrigger` of its own: a
+   * submit button that asks first, or the button of the Menu whose item asked.
+   * The panel grows out of it and shrinks back onto it, and focus returns to
+   * it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger
+   * sets itself. If it is hidden, disabled or gone by then, the nearest control
+   * to it takes the focus. A press on the dialog's own trigger goes before it.
+   * Without it, such a dialog opens and closes at once [D274].
+   */
+  source?: React.RefObject<HTMLElement | null>
 }
 
 /**
@@ -100,16 +110,19 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
  * page stays visible, inert and scroll-locked, never dimmed [D24 → D121].
  */
 export function Dialog<Payload = unknown>(props: DialogProps<Payload>) {
-  const { morph = true, open, defaultOpen, onOpenChange, ...rest } = props
-  const root = useOutlineMorphRoot({ open, defaultOpen, onOpenChange, morph, surface: true })
+  const { morph = true, source, open, defaultOpen, onOpenChange, ...rest } = props
+  const from = useDialogSource({ open, onOpenChange, source })
+  const root = useOutlineMorphRoot({ open, defaultOpen, onOpenChange: from.onOpenChange, morph, surface: true, opener: from.opener })
   return (
     <DialogMorphContext.Provider value={root.refs}>
-      <BaseDialog.Root<Payload>
-        {...rest}
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={root.onOpenChange}
-      />
+      <DialogSourceContext.Provider value={from.finalFocus}>
+        <BaseDialog.Root<Payload>
+          {...rest}
+          open={open}
+          defaultOpen={defaultOpen}
+          onOpenChange={root.onOpenChange}
+        />
+      </DialogSourceContext.Provider>
     </DialogMorphContext.Provider>
   )
 }
@@ -209,12 +222,14 @@ export function DialogPopup(props: DialogPopupProps) {
     keepMounted,
     className,
     initialFocus,
+    finalFocus,
     children,
     ref,
     ...rest
   } = props
 
   const morph = React.useContext(DialogMorphContext)
+  const sourceFocus = React.useContext(DialogSourceContext)
   const popupRef = useMergedRef<HTMLDivElement>(ref, morph?.targetRef)
   const bodyRef = React.useRef<HTMLDivElement | null>(null)
   const context = React.useMemo<DialogContextValue>(() => ({ bodyRef }), [])
@@ -234,6 +249,7 @@ export function DialogPopup(props: DialogPopupProps) {
         ref={popupRef}
         {...overlayAttributes}
         initialFocus={initialFocus ?? focusFirstField}
+        finalFocus={finalFocus ?? sourceFocus}
         className={resolveClassName(className, (extra) =>
           dialog({
             wide,

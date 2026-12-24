@@ -154,13 +154,21 @@
    * and does not change [D181]. An adjacent name link takes its own
    * --role-link-hover.
    */
-  :is(a, button):not(:disabled, [data-disabled]):hover > .base,
-  .base:is(a, button):not(:disabled, [data-disabled]):hover {
+  @media (--fgd-hover) {
+    :is(a, button):not(:disabled, [data-disabled]):hover > .base,
+    .base:is(a, button):not(:disabled, [data-disabled]):hover {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed: the hover's ring at once, on touch too; a menu it opens keeps its own look. */
+  :is(a, button):not(:disabled, [data-disabled]):active > .base,
+  .base:is(a, button):not(:disabled, [data-disabled]):active {
     border-color: var(--primary12);
   }
 
   /* Forced colors flatten the ring's ink, so a hover adds a --border-size-2 outline, as on a Button [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     :is(a, button):not(:disabled, [data-disabled]):hover:not(:focus-visible) > .base,
     .base:is(a, button):not(:disabled, [data-disabled]):hover:not(:focus-visible) {
       outline: var(--border-size-2) solid currentColor;

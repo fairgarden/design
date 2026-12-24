@@ -27,7 +27,7 @@ import { moveAccordionFocus } from '../accordion/keyboard'
  * - Defaults: kind ruled, barred false; color axes: none.
  * - Color fallback: inherits the scope.
  * - States: Trigger `data-panel-open` → glyph direction and color, and
- *   `openBar` under `barred`; Panel `data-starting-style` /
+ *   `openBar` under `barred`, both with the press already [D271]; Panel `data-starting-style` /
  *   `data-ending-style` → the §10.13 clip reveal, never opacity [D91];
  *   `:hover` (not disabled) on `trigger` → the bare-text underline on the
  *   question (--role-accent at --border-size-2, offset --size-px-1)

@@ -14,6 +14,7 @@ import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 import { useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
 import {
@@ -50,8 +51,9 @@ export type { MapPmtiles, MapRoute } from './types'
  * - Defaults: kind technical; color axes: none.
  * - Color fallback: inherits the scope.
  * - States: frame `:focus-visible` → the ring; frame `data-dragging` → the
- *   grabbing cursor; marker `:hover` → edge up one tier, `aria-pressed`
- *   (selected, its index entry open) → the inverse pair, `:focus-visible` →
+ *   grabbing cursor; marker `:hover` → the --primary3 fill, `aria-pressed`
+ *   (selected, its index entry open) → the inverse pair, `:active` → on the
+ *   way to whichever the press brings (`data-released`) [D271], `:focus-visible` →
  *   the ring; zoom Buttons are outline icon-only Buttons with Button's D181
  *   hover (the --role-soft-hover fill, the glyph at its interactive weight)
  *   and `data-disabled` at the ends, per §9.2.
@@ -437,6 +439,8 @@ export function Map(props: MapProps) {
   const { locale } = useLocale()
 
   const scope = useScopeAttributes()
+  // A pressed marker looks toward the state it brings; the mark tells the module it is over [D271].
+  useReleaseMark()
   const id = safeId(React.useId(), 'map')
   const frameRef = React.useRef<HTMLDivElement>(null)
   const scheme = useColorScheme(frameRef)

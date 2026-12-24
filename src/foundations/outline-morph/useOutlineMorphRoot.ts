@@ -33,6 +33,8 @@ export type OutlineMorphRootOptions<Details extends MorphOpenChangeDetails> = {
   instant?: (open: boolean, details: Details) => boolean
   /** A modal surface: the `-surface` durations (`useOutlineMorph`). */
   surface?: boolean
+  /** The control that opened the popup, where it has no trigger of its own (`useOutlineMorph`). */
+  opener?: React.RefObject<HTMLElement | null>
 }
 
 export type OutlineMorphRoot<Details extends MorphOpenChangeDetails> = {
@@ -47,12 +49,12 @@ export type OutlineMorphRoot<Details extends MorphOpenChangeDetails> = {
 export function useOutlineMorphRoot<Details extends MorphOpenChangeDetails>(
   options: OutlineMorphRootOptions<Details>
 ): OutlineMorphRoot<Details> {
-  const { open, defaultOpen, onOpenChange, morph, ring, instant: isInstant, surface } = options
+  const { open, defaultOpen, onOpenChange, morph, ring, instant: isInstant, surface, opener } = options
   // The open state after each commit: controlled `open`, else a mirror of
   // the root's own (kept only while the morph is on, so no extra render otherwise).
   const [mirror, setMirror] = React.useState(defaultOpen ?? false)
   const [instant, setInstant] = React.useState(false)
-  const refs = useOutlineMorph({ open: open ?? mirror, enabled: morph && !instant, ring, surface })
+  const refs = useOutlineMorph({ open: open ?? mirror, enabled: morph && !instant, ring, surface, opener })
 
   const handleOpenChange = (next: boolean, details: Details) => {
     onOpenChange?.(next, details)

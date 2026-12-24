@@ -302,8 +302,21 @@
    * --primary12 at the same --border-size-2 weight (derived), so only the
    * open state takes --border-size-2-25 and hover never reads as open [D181].
    */
-  .base:hover:not([data-disabled], [data-invalid], [data-readonly]) {
+  @media (--fgd-hover) {
+    .base:hover:not([data-disabled], [data-invalid], [data-readonly]) {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed: the open look [D271]; the edge at once, on touch too. */
+  .base:active:not([data-disabled], [data-invalid], [data-readonly]) {
     border-color: var(--primary12);
+  }
+
+  .base.underline:active:not([data-disabled], [data-invalid], [data-readonly]) {
+    --select-underline: var(--border-size-2-25);
+
+    border-color: var(--role-accent);
   }
 
   /* Open: the boxed edge goes to --primary12, the underline to --border-size-2-25, the chevron turns. */

@@ -12,9 +12,10 @@ Dialog, never deeper; the Dialog stays visible, framed and inert.
 
 **AlertDialog Props:**
 
-| Prop  | Type      | Default | Description                                                                                                                                                                                                           |
-| :---- | :-------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| morph | `boolean` | -       | The outline morph (§9.17) from the trigger to the panel and back, as&#xA;Dialog's \[D206]. Default `true`; `false` opens and closes at once, as&#xA;does an alert opened with no rendered trigger (from a Menu item). |
+| Prop   | Type                                   | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| :----- | :------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| morph  | `boolean`                              | -       | The outline morph (§9.17) from the trigger to the panel and back, as&#xA;Dialog's \[D206]. Default `true`; `false` opens and closes at once, as&#xA;does an alert opened with no rendered trigger and no `source`.                                                                                                                                                                                                                                                                                                                                                |
+| source | `React.RefObject<HTMLElement \| null>` | -       | The control that opens the alert, where that is not an `AlertDialogTrigger` of its own: a&#xA;submit button that asks first, or the button of the Menu whose item asked.&#xA;The panel grows out of it and shrinks back onto it, and focus returns to&#xA;it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger&#xA;sets itself. If it is hidden, disabled or gone by then, the nearest control&#xA;to it takes the focus. A press on the alert's own trigger goes before it.&#xA;Without it, such an alert opens and closes at once \[D274]. |
 
 ### AlertDialogActions
 
@@ -241,7 +242,10 @@ type AlertDialogPopupProps = {
 Props for AlertDialog: Base UI AlertDialog.Root props (`open`, `onOpenChange` …) plus `morph`.
 
 ```typescript
-type AlertDialogProps<Payload = unknown> = AlertDialogRoot.Props<Payload> & { morph?: boolean };
+type AlertDialogProps<Payload = unknown> = AlertDialogRoot.Props<Payload> & {
+  morph?: boolean;
+  source?: React.RefObject<HTMLElement | null>;
+};
 ```
 
 ### AlertDialogStatus

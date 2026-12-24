@@ -58,7 +58,7 @@ export { NAV_DELAY_MS }
  *   (the --border-size-2 bar); `:hover` (not disabled) [D181] → bar items
  *   the bare-text underline, panel links --role-link-hover only, overview
  *   link, group headings and featured bar the chevron-link hover; `:active`
- *   → bar items a --border-size-2-25 --primary12 underline (derived; flagged),
+ *   → bar items and index categories the open or current bar already [D271],
  *   panel links a --border-size-2 --primary12 underline; `:focus-visible`
  *   → the ring on the hit area; the panel opens, switches and closes at
  *   once (hover intent; no reveal of its own) [D205], with no

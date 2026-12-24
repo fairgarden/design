@@ -387,6 +387,8 @@
     --fgd-inline-sign: 1;
     --fgd-inline-start: left;
     --fgd-inline-end: right;
+    --fgd-safe-inline-start: env(safe-area-inset-left, 0px);
+    --fgd-safe-inline-end: env(safe-area-inset-right, 0px);
   }
 
   [dir='rtl'] {
@@ -394,6 +396,30 @@
     --fgd-inline-sign: -1;
     --fgd-inline-start: right;
     --fgd-inline-end: left;
+    --fgd-safe-inline-start: env(safe-area-inset-right, 0px);
+    --fgd-safe-inline-end: env(safe-area-inset-left, 0px);
+  }
+
+  /*
+   * The safe areas [D272]: what the device draws over the screen's edges (a
+   * gesture bar, a sensor housing), 0 where it draws nothing. A surface that
+   * reaches an edge adds that edge's to its own padding; a modal sheet takes
+   * them as they are. The bottom one has no token: on Android it grows as the
+   * page scrolls and the browser's own strip slides away, and Chrome holds
+   * the strip in place where a page it scrolls takes that value in anything
+   * but an offset, which a token up here would do for every page. A bar
+   * docked at the foot of a page that scrolls is padded by the most it can
+   * be, and hangs below the screen by what isn't there yet:
+   *   inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
+   *   padding-block-end: var(--fgd-safe-block-end-max);
+   * Only its offset then follows the scroll, never its size. A modal sheet,
+   * mounted while the page behind it can't scroll, may pad itself by
+   * `env(safe-area-inset-bottom, 0px)`. The inline ones follow the writing
+   * direction, above.
+   */
+  :root {
+    --fgd-safe-block-start: env(safe-area-inset-top, 0px);
+    --fgd-safe-block-end-max: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
   }
 
   /*

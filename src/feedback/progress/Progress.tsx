@@ -28,7 +28,8 @@ import styles from './progress.module.css'
  * - States: Root `data-progressing` → rest; `data-complete` →
  *   `completeLabel` with the success `status` part; `data-indeterminate` → the track in
  *   `line-dashed`, no indicator, the dashes advancing only under
- *   --motionOK. No hover state.
+ *   --motionOK. A new value → the bar grows to it at
+ *   --fgd-duration-disclosure, instant under --motionNotOK [D273]. No hover state.
  * - Parts: base, label, value, readout, track, indicator, dashes, cell
  *   (cellFilled), ring, ringTrack, ringArc, status (its own CVA function
  *   `progressStatus`: `status` → success | warning | danger), statusGlyph,

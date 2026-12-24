@@ -42,7 +42,8 @@
   .viewport {
     position: fixed;
     inset-inline: 0;
-    inset-block-end: 0;
+    /* The bar is padded by the most the bottom safe area can be, and hangs below the screen by what isn't there yet [D272]. */
+    inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
     z-index: var(--layer-5);
     margin: 0;
     padding: 0;
@@ -65,11 +66,16 @@
     align-items: center;
     column-gap: var(--size-px-2-5);
     box-sizing: border-box;
-    min-block-size: var(--fgd-size-control-xl);
+    min-block-size: calc(var(--fgd-size-control-xl) + var(--fgd-safe-block-end-max));
+    padding-block-end: var(--fgd-safe-block-end-max);
     padding-inline: max(
-      var(--fgd-space-margin),
-      calc((100% - var(--fgd-container-content)) / 2)
-    );
+        calc(var(--fgd-space-margin) + var(--fgd-safe-inline-start)),
+        calc((100% - var(--fgd-container-content)) / 2)
+      )
+      max(
+        calc(var(--fgd-space-margin) + var(--fgd-safe-inline-end)),
+        calc((100% - var(--fgd-container-content)) / 2)
+      );
     border-block-start: var(--border-size-2) solid var(--primary12);
     background-color: var(--primary1);
     color: var(--primary12);
@@ -128,6 +134,7 @@
     background: none;
     color: var(--primary12);
     white-space: nowrap;
+    text-decoration-color: var(--role-accent);
     text-decoration-thickness: var(--border-size-1-5);
     text-underline-offset: 0.15em;
     appearance: none;
@@ -200,6 +207,7 @@
    */
   .actionDestructive {
     color: var(--role-danger-text);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -234,20 +242,20 @@
    * --role-accent only where that ink is --primary12 (--fgd-link-hover-line);
    * forced colors add the underline.
    */
-  .action:not([data-disabled], [aria-busy='true']):hover {
-    color: var(--role-link-hover);
-    text-decoration-line: var(--fgd-link-hover-line);
-    text-decoration-color: var(--role-accent);
+  @media (--fgd-hover) {
+    .action:not([data-disabled], [aria-busy='true']):hover {
+      color: var(--role-link-hover);
+      text-decoration-line: var(--fgd-link-hover-line);
+    }
+
+    /* Destructive hover: the label keeps the danger ink and takes the underline in it [D192]. */
+    .actionDestructive:not([data-disabled], [aria-busy='true']):hover {
+      color: var(--role-danger-text);
+      text-decoration-line: underline;
+    }
   }
 
-  /* Destructive hover: the label keeps the danger ink and takes the underline in it [D192]. */
-  .actionDestructive:not([data-disabled], [aria-busy='true']):hover {
-    color: var(--role-danger-text);
-    text-decoration-line: underline;
-    text-decoration-color: currentColor;
-  }
-
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .action:not([data-disabled], [aria-busy='true']):hover {
       text-decoration-line: underline;
     }
@@ -256,7 +264,7 @@
   /*
    * Pressed: the inverse pair [D84]. Its fill rests at none, so fill and
    * ink swap together at once, and so does the release (marked
-   * `data-released` for two frames, since a release and a hover-in both end
+   * `data-released` as it ends, since a release and a hover-in both end
    * on :hover): the ink never fades over a fill of its own tone. Only the
    * underline keeps its fade; the hover's ink change still fades [D205].
    */

@@ -337,7 +337,14 @@
 
 @layer states {
   /* Hover (not disabled): the 1 px edge steps to --primary12 at the same weight [D140]. */
-  .group:hover:not([data-disabled], [data-readonly], [data-invalid]) {
+  @media (--fgd-hover) {
+    .group:hover:not([data-disabled], [data-readonly], [data-invalid]) {
+      border-color: var(--primary12);
+    }
+  }
+
+  /* Pressed: the hover's edge at once, on touch too. */
+  .group:active:not([data-disabled], [data-readonly], [data-invalid]) {
     border-color: var(--primary12);
   }
 

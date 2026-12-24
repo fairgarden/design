@@ -11,6 +11,7 @@ import {
 import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
+import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './switch.module.css'
 
@@ -32,7 +33,8 @@ import styles from './switch.module.css'
  *   :hover (not disabled, read-only or busy) [D181] → off track fill
  *   --role-soft-hover (--primary3 where soft fills apply), on track fill
  *   --role-select-hover, edges and thumb unchanged, label the bare-text
- *   underline; :focus-visible on the track → ring; data-disabled →
+ *   underline; :active → the look the press brings (`data-released`)
+ *   [D271]; :focus-visible on the track → ring; data-disabled →
  *   dotted track, --role-muted ring; data-readonly → rest roles, no hover;
  *   aria-busy (from the consumer, as on Button) → state word "Saving…",
  *   read-only (inert), rest roles.
@@ -124,6 +126,8 @@ export function Switch(props: SwitchProps) {
   } = props
 
   const scope = useScopeAttributes()
+  // A press looks toward the state it brings; the mark tells the module it is over [D271].
+  useReleaseMark()
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
   const words = useLabelParts(rest, { label: children != null, description: description != null })
 

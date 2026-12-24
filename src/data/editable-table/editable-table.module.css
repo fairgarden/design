@@ -192,15 +192,23 @@
    * a --primary3 fill, and where soft fills drop (tinted and solid grounds)
    * the ground with the value underlined instead.
    */
-  .cellButton:hover {
-    background-color: var(--role-soft-hover);
+  @media (--fgd-hover) {
+    .cellButton:hover {
+      background-color: var(--role-soft-hover);
+    }
+
+    .cellButton:hover .cellText {
+      text-decoration-line: var(--fgd-soft-hover-line);
+      text-decoration-color: var(--role-accent);
+      text-decoration-thickness: var(--border-size-2);
+      text-underline-offset: var(--size-px-1);
+    }
   }
 
-  .cellButton:hover .cellText {
-    text-decoration-line: var(--fgd-soft-hover-line);
-    text-decoration-color: var(--role-accent);
-    text-decoration-thickness: var(--border-size-2);
-    text-underline-offset: var(--size-px-1);
+  /* Pressed: the edge of the field the press puts in its place [D271]. */
+  .cellButton:active {
+    outline: var(--border-size-1) solid var(--primary12);
+    outline-offset: calc(-1 * var(--border-size-1));
   }
 
   .cellButton:focus-visible {
@@ -209,7 +217,7 @@
   }
 
   /* Forced colors flatten the fill, so a hover adds an outline, as on a Button [D181]. */
-  @media (--forcedColors) {
+  @media (--forcedColors) and (--fgd-hover) {
     .cellButton:hover:not(:focus-visible) {
       outline: var(--border-size-2) solid currentColor;
       outline-offset: calc(-1 * var(--border-size-2));

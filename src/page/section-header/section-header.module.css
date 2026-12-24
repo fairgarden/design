@@ -299,8 +299,10 @@
      next tier's weight (Icon weight="interactive" in an iconHost); the rest
      underline stays. Where the hover ink is --primary12 the underline
      already carries it. */
-  .seeAll:hover .seeAllLabel {
-    color: var(--role-link-hover);
+  @media (--fgd-hover) {
+    .seeAll:hover .seeAllLabel {
+      color: var(--role-link-hover);
+    }
   }
 
   .seeAll:active .seeAllLabel {
