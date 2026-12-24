@@ -56,6 +56,16 @@ read it to take the danger scale as their `secondary` (§10.1) \[D129].
 type ReturnValue = boolean;
 ```
 
+### useInField
+
+True inside a Field: a Radio there is an item of its own, or it would take the Field's one control id.
+
+**useInField Return Value:**
+
+```tsx
+type ReturnValue = boolean;
+```
+
 ## Additional Types
 
 ### dangerScale
@@ -161,7 +171,7 @@ type FieldProps = FieldRootProps & {
 
 ## Export Groups
 
-- `Field`: `useFieldInvalid`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
-- `FieldLabel`: `useFieldInvalid`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
-- `FieldDescription`: `useFieldInvalid`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
-- `FieldError`: `useFieldInvalid`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
+- `Field`: `useFieldInvalid`, `useInField`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
+- `FieldLabel`: `useFieldInvalid`, `useInField`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
+- `FieldDescription`: `useFieldInvalid`, `useInField`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`
+- `FieldError`: `useFieldInvalid`, `useInField`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `field`, `dangerScale`, `FieldProps`, `FieldLabelProps`, `FieldDescriptionProps`, `FieldErrorProps`

@@ -24,6 +24,8 @@ A component never names a Radix scale, and never a mode. It reads the scope's st
 | `--primary1` … `--primary12` | The primary scale's 12 steps |
 | `--secondary1` … `--secondary12` | The secondary scale's 12 steps |
 | `--action1` … `--action12` | The scope's action scale, published by Ground; the solid Button reads it as its secondary |
+| `--danger1` … `--danger12` | What destroys, fails or was removed: red |
+| `--success1` … `--success12` | What went well or was added: green |
 | `--primary-contrast`, `--secondary-contrast`, `--action-contrast` | The ink for a glyph or label on step 9 or 10. On a light ground some scales' reach only 3:1 there (green, blue, orange); words on step 9 go through `--role-solid-label` or `--role-action-label` |
 | `--primary-hover`, `--secondary-hover`, `--action-hover` | The step a contained fill moves to on hover: step 9's lighter neighbour in a light scope (step 8 for most scales, `--amber6`, step 5 for yellow, lime, mint and sky), step 10 for purple, indigo, iris, violet and plum, and step 10 in every dark scope |
 
@@ -47,6 +49,8 @@ Roles name a job, not a step, and resolve per ground and mode.
 | `--role-halo` | Paper-colored clearance and knockouts |
 | `--role-glyph` | Chevrons, arrows and text-button glyphs |
 | `--role-status`, `--role-status-fill`, `--role-status-text` | Status glyph, edge and bar; its fill; the status word |
+| `--role-danger-text` | A destructive label, and the strike through deleted text. `--primary12` on `royal`, `leaf` and `clay` |
+| `--role-success-text` | The line under inserted text. It holds 3:1, a line's contrast, and not the 4.5:1 of words. `--primary12` on the green fields, `forest` and `leaf` |
 | `--role-pill`, `-label`, `-edge` | A solid badge's fill; the ink pill on saturated fields |
 | `--role-solid-label` | A word or numeral on the secondary's step 9 (a solid badge's label, the blob mount's mark): the scale's own contrast ink where it carries text there, `--primary12` otherwise |
 | `--role-disabled-edge` | The dotted edge of a disabled control |
@@ -54,6 +58,20 @@ Roles name a job, not a step, and resolve per ground and mode.
 | `--role-ground` | The scope's ground color |
 | `--role-edge` | The container edge of a card, face or panel, published by Ground: `--role-rule` on a band, `--primary10` on a face on a page ground, `--primary12` on a field or light island |
 | `--role-seam` | A band's top and bottom rule: invisible, except on the night band in dark mode |
+
+The danger and success scales are named by meaning, not by hue, and don't follow the page's own colors. A theme re-maps a scale in one place, on every scope, and everything that uses it follows. Keep the re-map to the screen, so print stays black, and never swap the two:
+
+```css
+@media screen {
+  :root,
+  [data-ground] {
+    --success11: var(--teal11);
+    --success12: var(--teal12);
+  }
+}
+```
+
+Color is never the only sign, so keep the words and shapes that say the same.
 
 ## Hover
 

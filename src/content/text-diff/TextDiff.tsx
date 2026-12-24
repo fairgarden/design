@@ -16,7 +16,9 @@ import styles from './text-diff.module.css'
  * as a redline. A proposed amendment against the bylaws in force, a policy's
  * revision, a motion as moved and as amended. Deletions are struck through
  * and insertions double-underlined, so a change reads in one ink, in print
- * and under forced colors, and an insertion never passes for a link.
+ * and under forced colors, and an insertion never passes for a link. The two
+ * lines are named by meaning, never by hue: --role-danger-text and
+ * --role-success-text, the same whatever the scope's scales [D270].
  *
  * Implementation (CSS Modules + CVA)
  * - Module: text-diff.module.css; CVA function `textDiff`.
@@ -106,7 +108,7 @@ export type TextDiffProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'>
     insertedLabel: React.ReactNode
     /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
     primary?: TextDiffVariants['primary']
-    /** Secondary Radix scale: the insertions' underline (`--role-accent`). Never defaulted. */
+    /** Secondary Radix scale: a fold's hover underline (`--role-accent`). The marks don't take it: an insertion's line is `--role-success-text`. Never defaulted. */
     secondary?: TextDiffVariants['secondary']
   }
 

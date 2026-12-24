@@ -6,7 +6,9 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { DisclosureGlyph } from '../collapsible'
+import { openOnInvalid } from '../collapsible/openPanels'
 import { Icon, iconHost, type IconName } from '../../foundations/icon'
+import { useMergedRef } from '../../utils/assignRef'
 import { cx, resolveClassName } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
@@ -35,7 +37,8 @@ import { moveAccordionFocus } from './keyboard'
  *   glyph --role-muted. Item `data-open` → no fill change. Panel
  *   `data-starting-style` / `data-ending-style` → the clip reveal, instant
  *   under --motionNotOK [D91].
- * - Parts: base, item, header, trigger, icon, title, glyph, panel (+ `content`).
+ * - Parts: base, item, header, trigger, icon, words (title, description),
+ *   glyph, panel (+ `content`).
  * - Scope: none. Container: none; inherits its context.
  */
 export const accordion = cva(styles.base, {
@@ -60,7 +63,13 @@ export const accordion = cva(styles.base, {
 type AccordionVariants = VariantProps<typeof accordion>
 export type AccordionGlyph = NonNullable<AccordionVariants['glyph']>
 
-const AccordionGlyphContext = React.createContext<AccordionGlyph>('disclosure')
+interface AccordionContextValue {
+  glyph: AccordionGlyph
+  /** The root of an accordion that keeps one row open. */
+  single?: React.RefObject<HTMLElement | null>
+}
+
+const AccordionContext = React.createContext<AccordionContextValue>({ glyph: 'disclosure' })
 
 /** Props for Accordion: Base UI Accordion Root props plus the glyph, headed and color axes. */
 export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & {
@@ -88,8 +97,10 @@ export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & 
  * A set of disclosure rows divided by `--role-rule` rules, including after
  * the last item. Several items may be open at once (`multiple`, default
  * `true`). Closed panels stay in the DOM (`hiddenUntilFound`, default
- * `true`), so find-in-page reaches them and every panel prints expanded.
- * Never convert an accordion into tabs.
+ * `true`), so find-in-page reaches them and every panel prints expanded, as
+ * it is where scripting is off. A row opens by itself when a field inside it
+ * fails validation. `defaultValue` counts once, when the Accordion first
+ * renders. Never convert an accordion into tabs.
  */
 export function Accordion<Value = unknown>(props: AccordionProps<Value>) {
   const {
@@ -100,24 +111,35 @@ export function Accordion<Value = unknown>(props: AccordionProps<Value>) {
     className,
     multiple = true,
     hiddenUntilFound = true,
+    defaultValue,
+    ref,
     ...rest
   } = props
   const scope = useScopeAttributes()
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const mergedRef = useMergedRef(ref, rootRef)
+  const [initialValue] = React.useState(defaultValue)
+  const context = React.useMemo<AccordionContextValue>(
+    () => ({ glyph: glyph ?? 'disclosure', single: multiple ? undefined : rootRef }),
+    [glyph, multiple]
+  )
   return (
-    <AccordionGlyphContext.Provider value={glyph ?? 'disclosure'}>
+    <AccordionContext.Provider value={context}>
       <BaseAccordion.Root<Value>
         {...mergeProps(rest, {
           onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) =>
             moveAccordionFocus(event, rest.orientation),
         })}
         {...scope}
+        ref={mergedRef}
+        defaultValue={initialValue}
         multiple={multiple}
         hiddenUntilFound={hiddenUntilFound}
         className={resolveClassName(className, (extra) =>
           accordion({ glyph, headed, primary, secondary, className: extra })
         )}
       />
-    </AccordionGlyphContext.Provider>
+    </AccordionContext.Provider>
   )
 }
 
@@ -139,6 +161,14 @@ export type AccordionItemProps = Omit<BaseAccordion.Item.Props, 'title'> & {
    */
   title: React.ReactNode
   /**
+   * One line under the title that says what is inside ("Elected, two-year
+   * terms"), so that nobody has to open the row to know: `type-caption` in
+   * `--role-muted`. It is read after the title in the row's button, but the
+   * panel is named by the title alone. Keep it to a line; the panel holds
+   * the rest.
+   */
+  description?: React.ReactNode
+  /**
    * An optional leading subject symbol (§6.10), Material Symbols Rounded at
    * the tag tier; the panel indents to the title column. Dropped below
    * 360 px so the title keeps its width.
@@ -151,13 +181,15 @@ export type AccordionItemProps = Omit<BaseAccordion.Item.Props, 'title'> & {
 }
 
 /**
- * One row: a heading wrapping the trigger (optional icon, title, glyph at
- * the row's end, top-aligned to the title's first line) and the panel. The
+ * One row: a heading wrapping the trigger (optional icon, title with an
+ * optional line under it, glyph at the row's end, top-aligned to the title's
+ * first line) and the panel. The
  * whole row is the target. There is no fill change when it opens.
  */
 export function AccordionItem(props: AccordionItemProps) {
   const {
     title,
+    description,
     icon,
     headingLevel = 3,
     panelProps,
@@ -165,8 +197,12 @@ export function AccordionItem(props: AccordionItemProps) {
     children,
     ...rest
   } = props
-  const glyph = React.useContext(AccordionGlyphContext)
+  const { glyph, single } = React.useContext(AccordionContext)
   const { className: panelClassName, ...panelRest } = panelProps ?? {}
+  const id = React.useId()
+  const described = description != null && description !== false
+  // A title alone is the trigger's whole name, which Base UI gives the panel.
+  const titleId = described ? id : undefined
 
   return (
     <BaseAccordion.Item
@@ -178,7 +214,12 @@ export function AccordionItem(props: AccordionItemProps) {
           className={glyph === 'plusminus' ? `${styles.trigger} ${iconHost}` : styles.trigger}
         >
           {icon ? <Icon name={icon} size="tag" className={styles.icon} /> : null}
-          <span className={styles.title}>{title}</span>
+          <span className={styles.words}>
+            <span id={titleId} className={styles.title}>
+              {title}
+            </span>
+            {described ? <span className={styles.description}>{description}</span> : null}
+          </span>
           {glyph === 'plusminus' ? (
             // The trigger hosts the sign's hover and press weight (§10.1) [D181].
             <span className={`${styles.glyph} ${styles.circle}`} aria-hidden="true">
@@ -191,7 +232,11 @@ export function AccordionItem(props: AccordionItemProps) {
         </BaseAccordion.Trigger>
       </BaseAccordion.Header>
       <BaseAccordion.Panel
-        {...panelRest}
+        {...(titleId ? { 'aria-labelledby': titleId } : null)}
+        {...mergeProps<'div'>(
+          { onInvalidCapture: (event) => openOnInvalid(event, single?.current) },
+          panelRest as React.ComponentPropsWithRef<'div'>
+        )}
         className={resolveClassName(panelClassName, (extra) => cx(styles.panel, extra))}
       >
         <div className={styles.content}>{children}</div>

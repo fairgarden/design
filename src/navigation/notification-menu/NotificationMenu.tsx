@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import type { Popover as BasePopover } from '@base-ui/react/popover'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Link, type LinkProps } from '../../actions/link'
@@ -12,6 +13,7 @@ import { cx } from '../../utils/className'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
+import { followsLink } from '../nav-drawer/followsLink'
 import styles from './notification-menu.module.css'
 
 /*
@@ -78,13 +80,17 @@ export type NotificationMenuProps = Omit<PopoverProps, 'children'> &
 /**
  * The notifications bell (§11.17): a button in the Navigation Bar's end
  * slot (`search`) with the unread count beside it, opening the list.
+ * Following a notification closes it: a client-side router leaves the
+ * header, and an open panel with it, as it is.
  */
 export function NotificationMenu(props: NotificationMenuProps) {
-  const { label, count, countLabel, heading, footer, primary, secondary, className, children, ...rest } = props
+  const { label, count, countLabel, heading, footer, actionsRef, primary, secondary, className, children, ...rest } = props
+  const ownActions = React.useRef<BasePopover.Root.Actions | null>(null)
+  const actions = actionsRef ?? ownActions
   const { locale } = useLocale()
   const unread = count != null && count > 0 ? count : 0
   return (
-    <Popover {...rest}>
+    <Popover {...rest} actionsRef={actions}>
       <PopoverTrigger variant="text" size="sm" icon="notifications" className={notificationMenu({ primary, secondary, className })}>
         <VisuallyHidden>{label} </VisuallyHidden>
         {unread > 0 ? (
@@ -96,7 +102,14 @@ export function NotificationMenu(props: NotificationMenuProps) {
           </>
         ) : null}
       </PopoverTrigger>
-      <PopoverPopup align="end" aria-label={label} className={styles.panel}>
+      <PopoverPopup
+        align="end"
+        aria-label={label}
+        className={styles.panel}
+        onClick={(event) => {
+          if (followsLink(event)) actions.current?.close()
+        }}
+      >
         {heading != null ? <p className={styles.heading}>{heading}</p> : null}
         {children}
         {footer != null ? (

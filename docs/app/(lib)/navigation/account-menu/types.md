@@ -8,7 +8,8 @@
 
 The signed-in person's menu (§11.16): an avatar button in the Navigation
 Bar's end slot (`search`), opening a panel with their name, their links,
-the way out and their preferences.
+the way out and their preferences. Following a link in it closes it: a
+client-side router leaves the header, and an open panel with it, as it is.
 
 **AccountMenu Props:**
 

@@ -179,6 +179,63 @@ test('kinds title links move focus by keyboard in reading order', async ({ page 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('kinds rows lead where their title does, but for what else is in them', async ({ page }) => {
+  const preview = await openDemo(page)
+  // What a press in the middle of an element lands on: the link it follows, or itself.
+  const lands = (target: Locator) =>
+    target.evaluate((element) => {
+      element.scrollIntoView({ block: 'center' })
+      const box = element.getBoundingClientRect()
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      return hit?.closest('a, button')?.textContent?.trim() ?? null
+    })
+
+  // The key column is part of the row: a thumbnail and a rank lead to the page.
+  const related = listing(preview, page, 'Related')
+  expect(await lands(related.locator('img').first())).toBe('How owls hear')
+  const birding = rowOf(listing(preview, page, 'Most read topics'), page, 'Birding')
+  expect(await lands(birding.getByText('1', { exact: true }))).toBe('Birding')
+
+  // A control an app puts in a row takes its own press, not the row's (§12.1).
+  const dek = preview.getByText('Twenty years after the last sighting, tracks on the sandbar.')
+  expect(await lands(dek)).toMatch(/^The long return of the river otter/)
+  await dek.evaluate((element) => {
+    element.insertAdjacentHTML('beforeend', ' <a href="#map">Map</a> <button type="button">Save</button>')
+  })
+  expect(await lands(dek.getByRole('link', { name: 'Map' }))).toBe('Map')
+  expect(await lands(dek.getByRole('button', { name: 'Save' }))).toBe('Save')
+})
+
+test('kinds lead where their title does from the rank too, the current row included', async ({ page }) => {
+  const preview = await openDemo(page)
+  const rows = listing(preview, page, 'Most read topics').getByRole('listitem')
+  for (const direction of ['ltr', 'rtl']) {
+    await page.evaluate((dir) => document.documentElement.setAttribute('dir', dir), direction)
+    for (const row of await rows.all()) {
+      await row.scrollIntoViewIfNeeded()
+      // The middle of the rank column, at the row's start.
+      const hit = await row.evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        const x = getComputedStyle(element).direction === 'rtl' ? box.right - 8 : box.left + 8
+        return document.elementFromPoint(x, box.top + box.height / 2)?.closest('a')?.textContent ?? null
+      })
+      expect(hit, direction).toBe(await row.getByRole('link').first().textContent())
+    }
+    // The bar stands before the current row's text, clear of its rank.
+    const current = rows.filter({ has: page.locator('a[aria-current]') })
+    const [bar, text] = await current.evaluate((row) => {
+      const area = row.getBoundingClientRect()
+      const style = getComputedStyle(row, '::before')
+      const rtl = getComputedStyle(row).direction === 'rtl'
+      const link = row.querySelector('h3')!.getBoundingClientRect()
+      const start = parseFloat(style.insetInlineStart)
+      return [start + parseFloat(style.borderInlineStartWidth), Math.round(rtl ? area.right - link.right : link.left - area.left)]
+    })
+    expect(bar).toBeLessThan(0)
+    expect(text).toBeGreaterThan(-bar)
+  }
+})
+
 test('kinds makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

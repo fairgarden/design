@@ -41,18 +41,19 @@ disabled.
 
 **FAQItem Props:**
 
-| Prop       | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                              |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| icon       | `'link' \| 'menu' \| 'search' \| 'circle' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3' \| 'person' \| 'notifications' \| 'edit' \| 'filter_list' \| 'left_panel_close' \| 'left_panel_open' \| 'calendar_today' \| 'event' \| 'upload' \| 'attach_file' \| 'folder' \| 'folder_open' \| 'drag_indicator' \| 'arrow_downward' \| 'mobile'` | -       | The leading block icon of the `keyed` kind (§6.10 subject symbol,&#xA;Material Symbols Rounded, block tier). Ignored by the other kinds. |
-| panelProps | `Omit<AccordionPanelProps, 'children'>`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | -       | Props for the answer panel, such as `keepMounted`.                                                                                       |
-| question   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | -       | The question: `type-itemhead` in `--primary12`, inside an `h3`.                                                                          |
+| Prop       | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Default | Description                                                                                                                              |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| icon       | `'link' \| 'menu' \| 'search' \| 'circle' \| 'send' \| 'arrow_forward' \| 'arrow_upward' \| 'expand_more' \| 'close' \| 'remove' \| 'add' \| 'check' \| 'chevron_right' \| 'chevron_left' \| 'more_horiz' \| 'more_vert' \| 'play_arrow' \| 'pause' \| 'download' \| 'zoom_in' \| 'zoom_out' \| 'recenter' \| 'help' \| 'mail' \| 'content_copy' \| 'open_in_new' \| 'restart_alt' \| 'description' \| 'widgets' \| 'deployed_code' \| 'format_h2' \| 'format_h3' \| 'person' \| 'notifications' \| 'edit' \| 'filter_list' \| 'left_panel_close' \| 'left_panel_open' \| 'calendar_today' \| 'event' \| 'upload' \| 'attach_file' \| 'folder' \| 'folder_open' \| 'drag_indicator' \| 'arrow_downward' \| 'mobile' \| 'print' \| 'delete' \| 'undo' \| 'history' \| 'visibility' \| 'difference' \| 'smart_toy'` | -       | The leading block icon of the `keyed` kind (§6.10 subject symbol,&#xA;Material Symbols Rounded, block tier). Ignored by the other kinds. |
+| panelProps | `Omit<AccordionPanelProps, 'children'>`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | -       | Props for the answer panel, such as `keepMounted`.                                                                                       |
+| question   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | -       | The question: `type-itemhead` in `--primary12`, inside an `h3`.                                                                          |
 
 ### FAQList
 
 The item list, a Base UI Accordion Root. Several items may be open at once
 (`multiple`, default `true`); closed answers stay in the DOM
-(`hiddenUntilFound`, default `true`) for find-in-page and print. Never
-open items by hover.
+(`hiddenUntilFound`, default `true`) for find-in-page and print, and show
+where scripting is off. `defaultValue` counts once, when the list first
+renders. Never open items by hover.
 
 ### FAQTitle
 
@@ -107,6 +108,7 @@ type FAQItemProps = {
     | 'menu'
     | 'search'
     | 'circle'
+    | 'send'
     | 'arrow_forward'
     | 'arrow_upward'
     | 'expand_more'
@@ -148,7 +150,14 @@ type FAQItemProps = {
     | 'folder_open'
     | 'drag_indicator'
     | 'arrow_downward'
-    | 'mobile';
+    | 'mobile'
+    | 'print'
+    | 'delete'
+    | 'undo'
+    | 'history'
+    | 'visibility'
+    | 'difference'
+    | 'smart_toy';
   /** Props for the answer panel, such as `keepMounted`. */
   panelProps?: Omit<AccordionPanelProps, 'children'>;
 };

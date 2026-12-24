@@ -149,7 +149,8 @@
     text-underline-offset: var(--size-px-1);
   }
 
-  button.back:focus-visible {
+  /* The current step too: a done one that is pressed becomes it, and keeps the focus. */
+  .back:focus-visible {
     outline: var(--border-size-2) solid var(--primary12);
     outline-offset: var(--border-size-1);
   }

@@ -2,6 +2,27 @@
 
 ## 0.1.0-alpha.8
 
+- Icons: `print`, `delete`, `send`, `undo`, `history`, `visibility`, `difference` and `smart_toy` join the inventory. `send` and `undo` mirror in right-to-left ([#29](https://github.com/fairgarden/design/pull/29))
+- `Accordion`, `Collapsible`, `FAQ` and `Tabs` show their panels where JavaScript is off, as they print. `FileUpload` shows the browser's own input there, and `Checkbox`, `Radio` and `Switch` the browser's own control for a pointer to use. A keyboard and a screen reader cannot reach those three there yet, and a `CheckboxGroup` box that starts unticked posts an empty value ([#29](https://github.com/fairgarden/design/pull/29))
+- `AccordionItem` takes a `description`: one line under the title that says what is inside ([#29](https://github.com/fairgarden/design/pull/29))
+- A closed `Accordion` or `Collapsible` panel opens when a field inside it fails validation, and the field takes focus. With `multiple={false}` the first failing row opens, and a `FormSummary` link opens the row of its own field ([#29](https://github.com/fairgarden/design/pull/29))
+- `Collapsible`, `Accordion` and `FAQList` keep their first `defaultOpen` or `defaultValue`, so one computed from data no longer warns when the data changes. `Checkbox`, `CheckboxGroup`, `RadioGroup` and `Switch` hold theirs until their form is reset, and take up the new one then, or an update later, for as long as nobody has changed them since ([#29](https://github.com/fairgarden/design/pull/29))
+- `Checkbox`, `Radio` and `Switch` go back to their defaults when their form is reset, as what they post does. Before, a reset form could show one answer and post another. After a save they start from the saved answer, when it is given as the new default, whether React or the app resets the form ([#29](https://github.com/fairgarden/design/pull/29))
+- Each `Radio` of a `RadioGroup` in a `Field` has its own name, and so has each `Checkbox` of a `CheckboxGroup`. Before, the radios all had the first one's, and the boxes the group's ([#29](https://github.com/fairgarden/design/pull/29))
+- A long `Select` value ends in an ellipsis ([#29](https://github.com/fairgarden/design/pull/29))
+- Keyboard focus stays where it was after a `Chip` or a file is removed, a comment is posted, a `Stepper` goes back and a `FilterBar` is cleared. After a busy `Form` finishes it returns to where the form was sent from, a `Select` that saves at once included, or to the submit button nearest to there if that has gone or is hidden, without scrolling, and not if the person has done something else since ([#29](https://github.com/fairgarden/design/pull/29))
+- Focus rings are no longer cut off inside an open panel, and a float inside a panel stays inside it ([#29](https://github.com/fairgarden/design/pull/29))
+- `ActivityItem`'s `actor` is optional, for an event with nobody to name, and an avatar stays level with its entry's first line. Initials beside a name are no longer read out, in `ActivityFeed` and `Comments` ([#29](https://github.com/fairgarden/design/pull/29))
+- Links and buttons inside a linked item can be pressed, in `IndexRows`, `Card`, `FeatureGrid`, `Profile`, `Timeline` and `NotificationMenu`. A row's thumbnail, rank or date follows its link ([#29](https://github.com/fairgarden/design/pull/29))
+- `Timeline`: a short entry is as tall as its words. Before, each was held open to about 178 px ([#29](https://github.com/fairgarden/design/pull/29))
+- `AccountMenu` and `NotificationMenu` close when a link in them is followed. The account menu's sign-out row is as tall as the links beside it ([#29](https://github.com/fairgarden/design/pull/29))
+- `EditableTable`: Tab and a press in another field leave a cell without focus jumping back to it ([#29](https://github.com/fairgarden/design/pull/29))
+- `Map`, `Carousel` and `Tree` leave the browser's own shortcuts alone, and a `Map` drawing's patterns no longer change density as the page hydrates ([#29](https://github.com/fairgarden/design/pull/29))
+- `DocsLayout`: the sidebar's rule runs the height of the page. `EventCalendar`: an event's time and title share a baseline. `Stepper` never counts past its last step ([#29](https://github.com/fairgarden/design/pull/29))
+- A callback ref that returns a cleanup has it called in `Dialog`, `Menu`, `Popover` and `ScrollArea`. Before, it was called with `null` ([#29](https://github.com/fairgarden/design/pull/29))
+- `TextDiff`: an insertion's double underline is green in every theme, on the web and in email. Before, it took the page's secondary color. The green is a new role, `--role-success-text`, on a new scale, `--success1` to `--success12`, named by meaning as `--danger*` is, so a theme can re-map it in one place ([#29](https://github.com/fairgarden/design/pull/29))
+- An email `IndexRows` count can take the next line where its title leaves no room, as on the web ([#29](https://github.com/fairgarden/design/pull/29))
+
 ## 0.1.0-alpha.7
 
 - `TextDiff`, at `@fairgarden/design/content/text-diff`: two versions of a text as a redline or side by side, long unchanged stretches folded, for amendments and policy reviews. `diffText` gives the changes as data ([#24](https://github.com/fairgarden/design/pull/24))

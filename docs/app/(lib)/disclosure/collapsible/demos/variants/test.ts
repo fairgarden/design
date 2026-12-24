@@ -95,6 +95,23 @@ test('variants opens by default and holds a disabled trigger shut', async ({ pag
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('every panel shows, and no trigger promises to open it', async ({ page }) => {
+    await page.goto(route)
+    const demo = page.locator('[class*="_preview"]').first()
+    // A build and a development server name a class differently: both end it in `_panel`.
+    const panels = demo.locator('[class$="_panel"], [class*="_panel "]')
+    await expect(panels).not.toHaveCount(0)
+    for (const panel of await panels.all()) {
+      await expect(panel).toBeVisible()
+      expect((await panel.boundingBox())!.height).toBeGreaterThan(20)
+    }
+    await expect(demo.getByRole('button')).toHaveCount(0)
+  })
+})
+
 test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

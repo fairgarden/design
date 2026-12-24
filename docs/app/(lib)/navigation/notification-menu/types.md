@@ -32,6 +32,8 @@ The notifications, newest first: in the menu, or on a page of their own.
 
 The notifications bell (§11.17): a button in the Navigation Bar's end
 slot (`search`) with the unread count beside it, opening the list.
+Following a notification closes it: a client-side router leaves the
+header, and an open panel with it, as it is.
 
 **NotificationMenu Props:**
 

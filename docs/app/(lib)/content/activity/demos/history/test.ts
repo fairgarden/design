@@ -26,8 +26,11 @@ test('history lists what was done, by whom and when', async ({ page }) => {
   const preview = await openPreview(page)
   const feed = preview.getByRole('list', { name: 'History' })
 
-  await expect(feed.getByRole('listitem')).toHaveCount(3)
+  await expect(feed.getByRole('listitem')).toHaveCount(4)
   await expect(feed.getByRole('listitem').first()).toContainText('Sam Lee revised the amendment to Article IV')
+  // Nobody closed the comments: the sentence stands alone, with no empty name before it.
+  await expect(feed.getByRole('listitem').nth(1).getByText('Comments closed', { exact: true })).toBeVisible()
+  await expect(feed.getByRole('listitem').nth(1).locator('[class*="_actor"]')).toHaveCount(0)
   await expect(feed.getByRole('link', { name: 'View the changes' })).toBeVisible()
   await expect(feed.locator('time').first()).toHaveAttribute('datetime', '2027-03-12')
 

@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import type { Popover as BasePopover } from '@base-ui/react/popover'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
@@ -12,6 +13,7 @@ import { Separator } from '../../foundations/separator'
 import { Popover, PopoverPopup, PopoverTrigger, type PopoverProps } from '../../overlays/popover'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { followsLink } from '../nav-drawer/followsLink'
 import styles from './account-menu.module.css'
 
 /*
@@ -72,12 +74,15 @@ export type AccountMenuProps = Omit<PopoverProps, 'children'> & {
 /**
  * The signed-in person's menu (§11.16): an avatar button in the Navigation
  * Bar's end slot (`search`), opening a panel with their name, their links,
- * the way out and their preferences.
+ * the way out and their preferences. Following a link in it closes it: a
+ * client-side router leaves the header, and an open panel with it, as it is.
  */
 export function AccountMenu(props: AccountMenuProps) {
-  const { label, name, detail, avatar, primary, secondary, className, children, ...rest } = props
+  const { label, name, detail, avatar, actionsRef, primary, secondary, className, children, ...rest } = props
+  const ownActions = React.useRef<BasePopover.Root.Actions | null>(null)
+  const actions = actionsRef ?? ownActions
   return (
-    <Popover {...rest}>
+    <Popover {...rest} actionsRef={actions}>
       <PopoverTrigger
         variant="text"
         size="sm"
@@ -92,7 +97,14 @@ export function AccountMenu(props: AccountMenuProps) {
           )}
         </Avatar>
       </PopoverTrigger>
-      <PopoverPopup align="end" aria-label={label} className={styles.panel}>
+      <PopoverPopup
+        align="end"
+        aria-label={label}
+        className={styles.panel}
+        onClick={(event) => {
+          if (followsLink(event)) actions.current?.close()
+        }}
+      >
         {name != null || detail != null ? (
           <div className={styles.who}>
             {name != null ? (

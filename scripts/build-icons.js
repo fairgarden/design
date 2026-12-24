@@ -85,6 +85,20 @@ const inventory = {
   arrow_downward: 'arrow_downward',
   // Demo's phone-width toggle (§12.12).
   mobile: 'mobile',
+  // What an app does to a record, one glyph per act: print it, delete it for
+  // good (`close` only takes something out of view or off a list), send it on,
+  // take back the last act (`restart_alt` puts everything back as it was).
+  print: 'print',
+  delete: 'delete',
+  send: 'send',
+  undo: 'undo',
+  // Reading a record: its past versions, a look at it without changing it, and
+  // two versions side by side.
+  history: 'history',
+  visibility: 'visibility',
+  difference: 'difference',
+  // A subject symbol: work handed to an AI agent, whichever one it is.
+  smart_toy: 'smart_toy',
 }
 
 // Tier → size (px) and target strokes (px): rest = the tier's stroke,

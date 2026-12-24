@@ -184,7 +184,8 @@ export type EditableCellProps = {
  * One cell edited in place (§8.15), inside a TableCell: a button showing its
  * value, and while editing an Input laid over the cell, the value held unseen
  * under it so the column keeps its width. Enter or leaving saves, Escape cancels, a
- * value it can't take stays open and invalid; focus returns to the button.
+ * value it can't take stays open and invalid; focus returns to the button, unless it has
+ * left for another field.
  * In stacked records (below 768 px of the table) it shows the value as text.
  */
 export function EditableCell(props: EditableCellProps) {
@@ -201,7 +202,7 @@ export function EditableCell(props: EditableCellProps) {
     button.current?.focus()
   }, [editing])
 
-  const finish = (save: boolean) => {
+  const finish = (save: boolean, focusBack = true) => {
     if (save) {
       const parsed = parse({ editor: type, required } as EditableTableColumn<unknown>, draft, locale)
       if (parsed === undefined) {
@@ -210,7 +211,7 @@ export function EditableCell(props: EditableCellProps) {
       }
       if (!Object.is(parsed, value)) onCommit(parsed as string | number | null)
     }
-    returnFocus.current = true
+    returnFocus.current = focusBack
     setInvalid(false)
     setEditing(false)
   }
@@ -230,6 +231,8 @@ export function EditableCell(props: EditableCellProps) {
           setInvalid(false)
         }}
         onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+          // Enter and Escape in an input method's own window pick or drop its word.
+          if (event.nativeEvent.isComposing) return
           if (event.key === 'Enter') {
             event.preventDefault()
             finish(true)
@@ -238,7 +241,8 @@ export function EditableCell(props: EditableCellProps) {
             finish(false)
           }
         }}
-        onBlur={() => finish(true)}
+        // Tab, or a press on another field, has taken focus where it belongs: it is not called back.
+        onBlur={(event: React.FocusEvent<HTMLInputElement>) => finish(true, event.relatedTarget == null)}
       />
     </Field>
   ) : null

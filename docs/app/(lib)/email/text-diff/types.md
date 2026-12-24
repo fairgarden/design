@@ -33,7 +33,7 @@ paragraphs, as the web's folds print open.
 | insertedLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The word for an insertion, double-underlined in the key: "Inserted".                                                                                |
 | kind            | `'inline' \| 'split'`                                                                                                                                                                                                                                                                                                                      | -       | `inline` (default): a redline. `split`: each changed paragraph as it was and as it becomes, one above the other, each named.                        |
 | primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope \[D133].                                               |
-| secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the insertions' underline (`--role-accent`). Never defaulted.                                                                |
+| secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused; an insertion's line is `--role-success-text`, whatever the scale. Never defaulted.                                   |
 | unchangedLabel  | `Words<[number]>`                                                                                                                                                                                                                                                                                                                          | -       | The line in place of a left-out stretch: "12 unchanged paragraphs", from a function given the count.                                                |
 
 ## Additional Types
@@ -83,7 +83,7 @@ type TextDiffProps = {
     | 'iris'
     | 'violet'
     | 'purple';
-  /** Secondary Radix scale: the insertions' underline (`--role-accent`). Never defaulted. */
+  /** Secondary Radix scale: unused; an insertion's line is `--role-success-text`, whatever the scale. Never defaulted. */
   secondary?:
     | 'olive'
     | 'sage'

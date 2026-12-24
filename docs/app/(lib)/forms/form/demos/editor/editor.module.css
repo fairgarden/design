@@ -1,0 +1,18 @@
+.bed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-px-2);
+}
+
+.bed > :first-child {
+  flex: 1 1 var(--size-13);
+  inline-size: auto;
+}
+
+.saved {
+  margin: 0;
+  font-family: var(--fgd-font-ui);
+  font-size: var(--fgd-font-size-caption);
+  color: var(--role-muted);
+}

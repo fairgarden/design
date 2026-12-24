@@ -32,10 +32,30 @@ test('attachments adds chosen files to the list and removes them', async ({ page
 
   await preview.locator('input[type="file"]').setInputFiles({ name: 'compost.png', mimeType: 'image/png', buffer: Buffer.alloc(1200) })
   await expect(preview.getByText('compost.png', { exact: true })).toBeVisible()
-  await preview.getByRole('button', { name: 'Remove compost.png' }).click()
+  // It can be removed once it is uploaded.
+  await expect(preview.getByRole('button', { name: 'Remove compost.png' })).toHaveCount(0)
+  await preview.getByRole('button', { name: 'Remove compost.png' }).press('Enter')
   await expect(preview.getByText('compost.png', { exact: true })).toHaveCount(0)
+  // Focus stays in the list.
+  await expect(preview.getByRole('list').getByRole('button', { name: /^Remove/ }).last()).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("the browser's own file input takes the button's place, for a keyboard too", async ({ page }) => {
+    await page.goto(route)
+    const preview = page.locator('[class*="_preview"]').first()
+    const input = preview.locator('input[type="file"]')
+    await expect(input).toBeVisible()
+    await expect(input).toHaveAccessibleName('Attach receipts')
+    await expect(preview.getByRole('button', { name: 'Choose Files' })).toHaveCount(0)
+    await input.focus()
+    await expect(input).toBeFocused()
+    await expect(input).not.toHaveAttribute('tabindex', '-1')
+  })
 })
 
 test('attachments makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {

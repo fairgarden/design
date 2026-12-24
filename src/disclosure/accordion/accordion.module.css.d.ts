@@ -2,6 +2,7 @@ declare const styles: {
   readonly "base": string;
   readonly "circle": string;
   readonly "content": string;
+  readonly "description": string;
   readonly "disclosure": string;
   readonly "glyph": string;
   readonly "headed": string;
@@ -14,6 +15,7 @@ declare const styles: {
   readonly "plusminus": string;
   readonly "title": string;
   readonly "trigger": string;
+  readonly "words": string;
 };
 export = styles;
 

@@ -173,17 +173,20 @@ export type FAQListProps<Value = unknown> = BaseAccordion.Root.Props<Value>
 /**
  * The item list, a Base UI Accordion Root. Several items may be open at once
  * (`multiple`, default `true`); closed answers stay in the DOM
- * (`hiddenUntilFound`, default `true`) for find-in-page and print. Never
- * open items by hover.
+ * (`hiddenUntilFound`, default `true`) for find-in-page and print, and show
+ * where scripting is off. `defaultValue` counts once, when the list first
+ * renders. Never open items by hover.
  */
 export function FAQList<Value = unknown>(props: FAQListProps<Value>) {
-  const { className, multiple = true, hiddenUntilFound = true, ...rest } = props
+  const { className, multiple = true, hiddenUntilFound = true, defaultValue, ...rest } = props
+  const [initialValue] = React.useState(defaultValue)
   return (
     <BaseAccordion.Root<Value>
       {...mergeProps(rest, {
         onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) =>
           moveAccordionFocus(event, rest.orientation),
       })}
+      defaultValue={initialValue}
       multiple={multiple}
       hiddenUntilFound={hiddenUntilFound}
       className={resolveClassName(className, (extra) => cx(styles.list, extra))}

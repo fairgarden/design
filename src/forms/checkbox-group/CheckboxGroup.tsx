@@ -5,6 +5,8 @@ import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-grou
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { CheckboxKindContext } from '../checkbox'
+import { KeepFocus, useFormReset } from '../form/useFormReset'
+import { useMergedRef } from '../../utils/assignRef'
 import { resolveClassName } from '../../utils/className'
 import {
   primaryScaleVariants,
@@ -83,9 +85,11 @@ export type CheckboxGroupProps = BaseCheckboxGroup.Props & {
  * give it a width in shrink-to-fit layouts.
  */
 export function CheckboxGroup(props: CheckboxGroupProps) {
-  const { kind, primary, secondary, className, children, ...rest } = props
+  const { kind, primary, secondary, className, children, ref, defaultValue, onValueChange, ...rest } = props
 
   const scope = useScopeAttributes()
+  const start = useFormReset<HTMLDivElement, typeof defaultValue>(defaultValue)
+  const mergedRef = useMergedRef(ref, start.ref)
 
   const variants = { kind, primary, secondary }
   const resolvedClassName = resolveClassName(className, (extra) =>
@@ -93,10 +97,23 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   )
 
   return (
-    <CheckboxKindContext.Provider value={kind ?? undefined}>
-      <BaseCheckboxGroup {...rest} {...scope} className={resolvedClassName}>
-        {children}
-      </BaseCheckboxGroup>
+    <CheckboxKindContext.Provider value={kind ?? 'standard'}>
+      <KeepFocus drawn={start.key} within={start.ref}>
+        <BaseCheckboxGroup
+          key={start.key}
+          {...rest}
+          {...scope}
+          ref={mergedRef}
+          defaultValue={start.from}
+          onValueChange={(value, details) => {
+            onValueChange?.(value, details)
+            if (!details.isCanceled) start.touch()
+          }}
+          className={resolvedClassName}
+        >
+          {children}
+        </BaseCheckboxGroup>
+      </KeepFocus>
     </CheckboxKindContext.Provider>
   )
 }

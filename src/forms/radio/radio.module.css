@@ -431,6 +431,65 @@
   }
 }
 
+/*
+ * Without scripting a press still changes the browser's own radio, which Base
+ * UI hides beside the drawn one, and the drawn one would never follow. So the
+ * browser's is shown in its place, for a pointer to use and to see change.
+ * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
+ * `tabindex="-1"` and `aria-hidden`. `!important` only outranks the inline
+ * styles that hide it.
+ */
+@layer states {
+  @media (scripting: none) {
+    .standard .circle,
+    .pill .circle {
+      display: none;
+    }
+
+    .standard > input,
+    .pill > input {
+      grid-area: circle;
+      position: static !important;
+      inline-size: var(--size-px-4) !important;
+      block-size: var(--size-px-4) !important;
+      margin-block: calc((1lh - var(--size-px-4)) / 2) 0 !important;
+      margin-inline: 0 var(--size-px-2-5) !important;
+      clip-path: none !important;
+      accent-color: var(--primary12);
+    }
+
+    .pill > input {
+      margin-block: 0 !important;
+    }
+
+    /* A pill keeps one face: its radio says which is chosen. */
+    .pill:has(.circle[data-checked]) {
+      --radio-pill-edge: var(--border-size-1);
+
+      border-color: var(--role-rule);
+      background: none;
+    }
+
+    .pill:has(.circle[data-checked]) .label {
+      color: var(--primary12);
+    }
+
+    /* A swatch is its color, so it stays, and its ring follows the browser's radio; the dot, drawn once, would not. */
+    .kindSwatch .indicator {
+      display: none;
+    }
+
+    .kindSwatch:not(:has(> input:checked)) .circle > .swatch {
+      outline: none;
+    }
+
+    .kindSwatch:has(> input:checked) .circle > .swatch {
+      outline: var(--border-size-2-25) solid var(--primary12);
+      outline-offset: var(--size-px-1);
+    }
+  }
+}
+
 @layer print {
   @media print {
     /* Rings print at 0.75 pt with a black ● when chosen (§10.8). */

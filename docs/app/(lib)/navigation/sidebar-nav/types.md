@@ -114,7 +114,15 @@ type SidebarNavItem = {
     | 'folder_open'
     | 'drag_indicator'
     | 'arrow_downward'
-    | 'mobile';
+    | 'mobile'
+    | 'print'
+    | 'delete'
+    | 'send'
+    | 'undo'
+    | 'history'
+    | 'visibility'
+    | 'difference'
+    | 'smart_toy';
   /** A count at the row's end: new applications, unread messages. `0` shows none. */
   count?: number;
   /** A status glyph at the row's end: a page that needs attention. */

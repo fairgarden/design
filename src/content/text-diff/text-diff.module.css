@@ -52,13 +52,13 @@
     margin-inline-end: var(--size-px-1);
   }
 
-  /* Inserted: a double underline in --role-accent; a link's is single. */
+  /* Inserted: a double underline in --role-success-text [D270]; a link's is single, in the accent. */
   .inserted {
     color: var(--primary12);
     text-decoration-line: underline;
     text-decoration-style: double;
     text-decoration-thickness: var(--border-size-1);
-    text-decoration-color: var(--role-accent);
+    text-decoration-color: var(--role-success-text);
     text-decoration-skip-ink: none;
     text-underline-offset: 0.15em;
   }

@@ -116,6 +116,23 @@ test('variants navigates and toggles questions by keyboard and pointer', async (
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('every answer shows, and no glyph promises a toggle', async ({ page }) => {
+    await page.goto(route)
+    const demo = page.locator('[class*="_preview"]').first()
+    // A build and a development server name a class differently: both end it in `_panel`.
+    const answers = demo.locator('[class$="_panel"], [class*="_panel "]')
+    await expect(answers).toHaveCount(ruledQuestions.length + barredQuestions.length)
+    for (const answer of await answers.all()) {
+      await expect(answer).toBeVisible()
+      expect((await answer.boundingBox())!.height).toBeGreaterThan(20)
+    }
+    for (const glyph of await demo.locator('h3 svg').all()) await expect(glyph).toBeHidden()
+  })
+})
+
 test('variants makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

@@ -183,7 +183,15 @@ type SearchSuggestion = {
     | 'folder_open'
     | 'drag_indicator'
     | 'arrow_downward'
-    | 'mobile';
+    | 'mobile'
+    | 'print'
+    | 'delete'
+    | 'send'
+    | 'undo'
+    | 'history'
+    | 'visibility'
+    | 'difference'
+    | 'smart_toy';
   /** Makes the row a link to this page. */
   href?: string;
   disabled?: boolean;

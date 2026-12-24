@@ -8,6 +8,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
 
@@ -127,51 +128,58 @@ export function Switch(props: SwitchProps) {
   const words = useLabelParts(rest, { label: children != null, description: description != null })
 
   // The state word needs the value, so the switch is always controlled
-  // underneath; an uncontrolled caller keeps `defaultChecked` semantics.
-  const [uncontrolled, setUncontrolled] = React.useState(defaultChecked ?? false)
+  // underneath; an uncontrolled caller keeps `defaultChecked` semantics. What
+  // it was set to counts until its form is reset; then the default does again.
+  const start = useFormReset<HTMLLabelElement, boolean>(defaultChecked ?? false)
+  const [chosen, setChosen] = React.useState<{ key: number; checked: boolean } | null>(null)
   const isControlled = checkedProp !== undefined
-  const checked = isControlled ? checkedProp : uncontrolled
+  const checked = isControlled ? checkedProp : chosen?.key === start.key ? chosen.checked : start.from
 
   const handleCheckedChange: NonNullable<BaseSwitch.Root.Props['onCheckedChange']> = (
     next,
     details
   ) => {
     onCheckedChange?.(next, details)
-    if (!isControlled && !details.isCanceled) setUncontrolled(next)
+    if (isControlled || details.isCanceled) return
+    setChosen({ key: start.key, checked: next })
+    start.touch()
   }
 
   const state = checked ? stateLabels.on : stateLabels.off
   const word = busy ? (busyLabel ?? state) : state
 
   return (
-    <label {...scope} className={switchRoot({ kind, primary, secondary, className })}>
-      {children == null ? null : (
-        <span id={words.labelId} className={styles.label}>
-          {children}
+    <KeepFocus drawn={start.key} within={start.ref}>
+      <label {...scope} ref={start.ref} className={switchRoot({ kind, primary, secondary, className })}>
+        {children == null ? null : (
+          <span id={words.labelId} className={styles.label}>
+            {children}
+          </span>
+        )}
+        <span className={styles.state} aria-hidden="true">
+          {word}
         </span>
-      )}
-      <span className={styles.state} aria-hidden="true">
-        {word}
-      </span>
-      <BaseSwitch.Root
-        {...rest}
-        aria-labelledby={words.labelledBy}
-        aria-describedby={words.describedBy}
-        checked={checked}
-        onCheckedChange={handleCheckedChange}
-        readOnly={readOnly || busy}
-        className={styles.track}
-      >
-        <BaseSwitch.Thumb className={styles.thumb} />
-        <svg className={styles.edge} aria-hidden="true" focusable="false">
-          <rect className={styles.edgeLine} width="100%" height="100%" />
-        </svg>
-      </BaseSwitch.Root>
-      {description == null ? null : (
-        <span id={words.descriptionId} className={styles.description}>
-          {description}
-        </span>
-      )}
-    </label>
+        <BaseSwitch.Root
+          key={start.key}
+          {...rest}
+          aria-labelledby={words.labelledBy}
+          aria-describedby={words.describedBy}
+          checked={checked}
+          onCheckedChange={handleCheckedChange}
+          readOnly={readOnly || busy}
+          className={styles.track}
+        >
+          <BaseSwitch.Thumb className={styles.thumb} />
+          <svg className={styles.edge} aria-hidden="true" focusable="false">
+            <rect className={styles.edgeLine} width="100%" height="100%" />
+          </svg>
+        </BaseSwitch.Root>
+        {description == null ? null : (
+          <span id={words.descriptionId} className={styles.description}>
+            {description}
+          </span>
+        )}
+      </label>
+    </KeepFocus>
   )
 }

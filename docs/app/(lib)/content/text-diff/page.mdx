@@ -6,7 +6,7 @@ Two versions of a text compared paragraph by paragraph and word by word: a propo
 import { TextDiff, diffText } from '@fairgarden/design/content/text-diff'
 ```
 
-Deletions are struck through and insertions double-underlined, the redline convention, so a change reads in one ink, on paper and under forced colors, and an insertion never passes for a link. Paragraphs are separated by a blank line. Paragraphs are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn't touch. Chinese and Japanese, written without spaces, are compared character by character.
+Deletions are struck through and insertions double-underlined, the redline convention, so a change reads in one ink, on paper and under forced colors, and an insertion never passes for a link. The strike is `--role-danger-text`, red, and the double underline `--role-success-text`, green, whatever the page’s own colors. Both are [named by meaning](../../overview/color/page.mdx). Paragraphs are separated by a blank line. Paragraphs are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn't touch. Chinese and Japanese, written without spaces, are compared character by character.
 
 ## Redline
 

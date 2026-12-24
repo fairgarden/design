@@ -21,13 +21,13 @@ One thing done (§12.24).
 
 **ActivityItem Props:**
 
-| Prop     | Type              | Default | Description                                                             |
-| :------- | :---------------- | :------ | :---------------------------------------------------------------------- |
-| actor    | `React.ReactNode` | -       | Who, by name: "Maya Ortiz".                                             |
-| avatar   | `React.ReactNode` | -       | Who: their Avatar.                                                      |
-| detail   | `React.ReactNode` | -       | What changed: a link to it, a Text Diff, a quote.                       |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                          |
-| children | `React.ReactNode` | -       | What they did, after their name: "proposed an amendment to Article IV". |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                                      |
+| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actor    | `React.ReactNode` | -       | Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took.                                                                                                                            |
+| avatar   | `React.ReactNode` | -       | Who: their Avatar. Beside an `actor` it is hidden from assistive technology,&#xA;which reads the name (§10.12), so it holds nothing to press. Without one the entry&#xA;keeps its place on the spine with a ringed dot (§12.24). |
+| detail   | `React.ReactNode` | -       | What changed: a link to it, a Text Diff, a quote.                                                                                                                                                                                |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                                   |
+| children | `React.ReactNode` | -       | What they did, after their name: "proposed an amendment to Article IV".&#xA;With no `actor` it is the whole sentence: "Comments closed".                                                                                         |
 
 ## Additional Types
 
@@ -107,11 +107,18 @@ Props for ActivityItem: who, what, when, and what changed.
 
 ```typescript
 type ActivityItemProps = {
-  /** Who: their Avatar. */
+  /**
+   * Who: their Avatar. Beside an `actor` it is hidden from assistive technology,
+   * which reads the name (§10.12), so it holds nothing to press. Without one the entry
+   * keeps its place on the spine with a ringed dot (§12.24).
+   */
   avatar?: React.ReactNode;
-  /** Who, by name: "Maya Ortiz". */
-  actor: React.ReactNode;
-  /** What they did, after their name: "proposed an amendment to Article IV". */
+  /** Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took. */
+  actor?: React.ReactNode;
+  /**
+   * What they did, after their name: "proposed an amendment to Article IV".
+   * With no `actor` it is the whole sentence: "Comments closed".
+   */
   children: React.ReactNode;
   /** When, as the app words it: a `<time>` element. */
   time?: React.ReactNode;

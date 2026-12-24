@@ -81,7 +81,8 @@ export function Stepper(props: StepperProps) {
   return (
     <StepperContext.Provider value={{ current, onStepChange, doneLabel, locale }}>
       <nav {...scope} aria-label={label} className={stepper({ primary, secondary, className })}>
-        <p className={styles.position}>{say(positionLabel, current + 1, steps.length)}</p>
+        {/* Past the last step, when all are done, the person is still at the last. */}
+        <p className={styles.position}>{say(positionLabel, Math.min(current + 1, steps.length), steps.length)}</p>
         <ol className={styles.list}>
           {steps.map((step, index) => (
             <IndexContext.Provider key={index} value={index}>
@@ -112,6 +113,16 @@ export function StepperStep(props: StepperStepProps) {
   const index = React.useContext(IndexContext)
   const current = stepper?.current ?? 0
   const state = stateProp ?? (index < current ? 'done' : index === current ? 'current' : 'next')
+  const own = React.useRef<HTMLSpanElement | null>(null)
+  const pressed = React.useRef(false)
+  // A done step that is pressed becomes the current one, and is a button no longer: focus stays
+  // on it, where it would fall back to the page. An app that moves focus on, to the step's first
+  // question, does so after this.
+  React.useLayoutEffect(() => {
+    if (state !== 'current' || !pressed.current) return
+    pressed.current = false
+    own.current?.focus()
+  }, [state])
   const marker = (
     <span className={styles.marker} aria-hidden="true">
       {state === 'done' ? <Icon name="check" size="inline" /> : formatInteger(index + 1, stepper?.locale ?? 'en-US')}
@@ -127,12 +138,23 @@ export function StepperStep(props: StepperStepProps) {
   return (
     <li className={cx(styles.step, className)} data-state={state} aria-current={state === 'current' ? 'step' : undefined}>
       {state === 'done' && stepper?.onStepChange != null ? (
-        <button type="button" className={styles.back} onClick={() => stepper.onStepChange?.(index)}>
+        <button
+          type="button"
+          className={styles.back}
+          onClick={() => {
+            pressed.current = true
+            stepper.onStepChange?.(index)
+          }}
+          // The app held the person where they were, and they have gone on: the press is spent.
+          onBlur={() => {
+            pressed.current = false
+          }}
+        >
           {marker}
           {name}
         </button>
       ) : (
-        <span className={styles.back}>
+        <span ref={own} className={styles.back} tabIndex={state === 'current' ? -1 : undefined}>
           {marker}
           {name}
         </span>

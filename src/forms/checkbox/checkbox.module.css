@@ -376,6 +376,55 @@
   }
 }
 
+/*
+ * Without scripting a press still changes the browser's own checkbox, which Base
+ * UI hides beside the drawn one, and the drawn one would never follow. So the
+ * browser's is shown in its place, for a pointer to use and to see change.
+ * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
+ * `tabindex="-1"` and `aria-hidden`. And a box of a CheckboxGroup that starts
+ * unticked posts an empty value, which only a script fills in. `!important`
+ * only outranks the inline styles that hide it.
+ */
+@layer states {
+  @media (scripting: none) {
+    .box {
+      display: none;
+    }
+
+    .base > input {
+      grid-area: box;
+      position: static !important;
+      inline-size: var(--size-px-4) !important;
+      block-size: var(--size-px-4) !important;
+      margin-block: calc((1lh - var(--size-px-4)) / 2) 0 !important;
+      margin-inline: 0 var(--size-px-2-5) !important;
+      clip-path: none !important;
+      accent-color: var(--primary12);
+    }
+
+    .card > input {
+      margin-block: 0 !important;
+    }
+
+    .ledger > input {
+      margin-inline: 0 !important;
+    }
+
+    /* The card's edge follows it too. */
+    .card:has(.box):not(:has(> input:checked)) {
+      --checkbox-card-edge: var(--border-size-1);
+
+      border-color: var(--role-rule);
+    }
+
+    .card:has(> input:checked) {
+      --checkbox-card-edge: var(--border-size-2);
+
+      border-color: var(--role-select-edge);
+    }
+  }
+}
+
 @layer print {
   @media print {
     /* A 0.75 pt square; checked keeps its --border-size-2-25 step and a black mark (§10.7). */

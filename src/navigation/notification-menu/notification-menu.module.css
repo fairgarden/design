@@ -68,11 +68,26 @@
   /* A row: the dot's column, then what happened, when, and more. */
   .item {
     position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: var(--size-px-3) minmax(0, 1fr);
     gap: var(--size-px-2);
     padding-block: var(--size-px-2);
     padding-inline: 0;
+  }
+
+  /*
+   * Anything else to press in a linked row sits above the title link's hit
+   * area and stays a stop of its own (§12.1). It adds no specificity, so a
+   * control that places itself keeps its place.
+   */
+  :where(.item:has(.link)) :where(a, button, summary, label, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .link {
+    position: static; /* its hit area is the row's, never its own */
   }
 
   .item + .item {

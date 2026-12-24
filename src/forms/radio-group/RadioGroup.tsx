@@ -5,6 +5,8 @@ import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { RadioKindContext } from '../radio'
+import { KeepFocus, useFormReset } from '../form/useFormReset'
+import { useMergedRef } from '../../utils/assignRef'
 import { resolveClassName } from '../../utils/className'
 import {
   primaryScaleVariants,
@@ -78,9 +80,11 @@ export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value> & {
  * is an inline-size container, so give it a width in shrink-to-fit layouts.
  */
 export function RadioGroup<Value>(props: RadioGroupProps<Value>) {
-  const { kind, primary, secondary, className, children, ...rest } = props
+  const { kind, primary, secondary, className, children, ref, defaultValue, onValueChange, ...rest } = props
 
   const scope = useScopeAttributes()
+  const start = useFormReset<HTMLDivElement, typeof defaultValue>(defaultValue)
+  const mergedRef = useMergedRef(ref, start.ref)
 
   const variants = { kind, primary, secondary }
   const resolvedClassName = resolveClassName(className, (extra) =>
@@ -89,9 +93,22 @@ export function RadioGroup<Value>(props: RadioGroupProps<Value>) {
 
   return (
     <RadioKindContext.Provider value={kind ?? undefined}>
-      <BaseRadioGroup<Value> {...rest} {...scope} className={resolvedClassName}>
-        {children}
-      </BaseRadioGroup>
+      <KeepFocus drawn={start.key} within={start.ref}>
+        <BaseRadioGroup<Value>
+          key={start.key}
+          {...rest}
+          {...scope}
+          ref={mergedRef}
+          defaultValue={start.from}
+          onValueChange={(value, details) => {
+            onValueChange?.(value, details)
+            if (!details.isCanceled) start.touch()
+          }}
+          className={resolvedClassName}
+        >
+          {children}
+        </BaseRadioGroup>
+      </KeepFocus>
     </RadioKindContext.Provider>
   )
 }

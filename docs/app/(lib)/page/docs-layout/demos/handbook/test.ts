@@ -48,6 +48,13 @@ test('handbook renders a docs page frame', async ({ page }) => {
   await expect(tree.locator('[aria-current="page"]')).toHaveCount(1)
   await expect(tree.locator('[aria-current="page"]')).toHaveAttribute('href', '/handbook/composting')
 
+  // The rule beside the tree runs the height of the page, however short the tree is.
+  const heights = await main.evaluate((element) => ({
+    page: element.getBoundingClientRect().height,
+    rule: Number.parseFloat(getComputedStyle(element.parentElement!, '::before').height),
+  }))
+  expect(heights.rule).toBeCloseTo(heights.page, 0)
+
   // A working demo mounts and renders its content without throwing.
   expect(pageErrors, 'the demo should mount without uncaught errors').toEqual([])
 })

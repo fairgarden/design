@@ -11,6 +11,7 @@ import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales
 import { useScopeAttributes } from '../../utils/scope'
 import { VisuallyHidden } from '../../utils/words'
 import styles from './chip.module.css'
+import { useFocusAfterRemoval } from './useFocusAfterRemoval'
 
 /*
  * Chip (§10.11): the removable chip, a chosen value with its × in its own
@@ -98,7 +99,8 @@ export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & Chi
 /**
  * A removable chip: `--size-px-7` tall, a `--border-size-1-5` `--role-rule`
  * edge, the label in `type-body-ui` and the × (`close`, inline tier) in a
- * `--fgd-size-hit` target with its own focus ring. It prints as the word.
+ * `--fgd-size-hit` target with its own focus ring. In a list, focus goes on to
+ * the next chip's × when a focused one leaves. It prints as the word.
  */
 export function Chip(props: ChipProps) {
   const {
@@ -116,11 +118,15 @@ export function Chip(props: ChipProps) {
   } = props
 
   const scope = useScopeAttributes()
+  const leaving = useFocusAfterRemoval()
 
   const remove = useRender({
     enabled: onRemove != null,
     render: removeRender ?? <BaseButton />,
+    // A button of the caller's (Combobox's) moves focus itself.
+    ref: removeRender ? undefined : leaving.ref,
     props: {
+      ...(removeRender ? null : { 'data-removes': leaving['data-removes'] }),
       className: `${styles.remove} ${iconHost}`,
       disabled,
       onClick: onRemove,

@@ -10,14 +10,14 @@ One comment (§12.25).
 
 **Comment Props:**
 
-| Prop     | Type              | Default | Description                                    |
-| :------- | :---------------- | :------ | :--------------------------------------------- |
-| actions  | `React.ReactNode` | -       | What to do with it: a Reply button, a Menu.    |
-| author   | `React.ReactNode` | -       | The author's name.                             |
-| avatar   | `React.ReactNode` | -       | The author's Avatar.                           |
-| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.           |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element. |
-| children | `React.ReactNode` | -       | The comment's words.                           |
+| Prop     | Type              | Default | Description                                                                                                                |
+| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------- |
+| actions  | `React.ReactNode` | -       | What to do with it: a Reply button, a Menu.                                                                                |
+| author   | `React.ReactNode` | -       | The author's name.                                                                                                         |
+| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is beside it (§10.12), so it holds nothing to press. |
+| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                       |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                             |
+| children | `React.ReactNode` | -       | The comment's words.                                                                                                       |
 
 ### CommentComposer
 
@@ -73,7 +73,7 @@ Props for Comment: who wrote it, when, the words, what to do, and the replies.
 
 ```typescript
 type CommentProps = {
-  /** The author's Avatar. */
+  /** The author's Avatar. Hidden from assistive technology, since the name is beside it (§10.12), so it holds nothing to press. */
   avatar?: React.ReactNode;
   /** The author's name. */
   author: React.ReactNode;

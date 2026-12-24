@@ -333,6 +333,8 @@ export function Carousel(props: CarouselProps) {
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== viewportRef.current) return
+    // With a modifier the keys are the browser's: Alt ← goes back.
+    if (event.altKey || event.ctrlKey || event.metaKey) return
     const rtl = getComputedStyle(event.currentTarget).direction === 'rtl'
     const forward = rtl ? 'ArrowLeft' : 'ArrowRight'
     const back = rtl ? 'ArrowRight' : 'ArrowLeft'

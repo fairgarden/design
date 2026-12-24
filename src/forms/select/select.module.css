@@ -58,15 +58,28 @@
     appearance: none;
   }
 
+  /* A block, not a flex box: only a block's own text ends in "…" when it is cut. */
   .value {
     flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    gap: var(--size-px-2);
+    display: block;
     min-inline-size: 0;
     overflow: hidden;
     color: inherit;
     white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* A swatch before its name, in the trigger and in the list; the name is cut in the trigger and wraps in the list. */
+  .swatched {
+    display: flex;
+    align-items: center;
+    gap: var(--size-px-2);
+    min-inline-size: 0;
+  }
+
+  .swatchLabel {
+    min-inline-size: 0;
+    overflow: hidden;
     text-overflow: ellipsis;
   }
 

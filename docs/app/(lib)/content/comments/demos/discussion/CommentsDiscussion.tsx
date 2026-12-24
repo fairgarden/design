@@ -4,12 +4,13 @@ import * as React from 'react'
 import { Button } from '@fairgarden/design/actions/button'
 import { Comment, CommentComposer, CommentThread } from '@fairgarden/design/content/comments'
 import { Avatar, AvatarFallback } from '@fairgarden/design/feedback/avatar'
+import styles from './discussion.module.css'
 
 /** Members discussing an amendment before its vote. */
 export function CommentsDiscussion() {
   const [added, setAdded] = React.useState<string[]>([])
   return (
-    <div>
+    <div className={styles.stack}>
       <CommentThread aria-label="Comments">
         <Comment
           avatar={<Avatar size="sm"><AvatarFallback>AD</AvatarFallback></Avatar>}

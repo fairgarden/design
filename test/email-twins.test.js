@@ -6,6 +6,7 @@ import { render } from 'react-email'
 import { eventTime } from '../src/data/event-calendar/calendar.ts'
 import { AddToCalendar } from '../src/email/add-to-calendar/index.ts'
 import { Email } from '../src/email/email/index.ts'
+import { Ground } from '../src/email/ground/index.ts'
 import { Link } from '../src/email/link/index.ts'
 import { List } from '../src/email/list/index.ts'
 import {
@@ -40,6 +41,22 @@ test('an email redline keys its marks, and a left-out stretch prints its paragra
   // The folded paragraphs are there for print only, and out of the plain-text version.
   assert.match(html, /data-skip-in-text="true"[^>]*>.*Alpha\..*Gamma\./s)
   assert.match(html, /<del[^>]*>ten<\/del>.*<ins[^>]*>twelve<\/ins>/s)
+})
+
+test('an email redline’s insertion is the success green in any theme, and the ink on a green ground', async () => {
+  const line = async (ground, scales) => {
+    const diff = h(TextDiff, { before: 'Ten.', after: 'Twelve.', deletedLabel: 'Deleted', insertedLabel: 'Inserted', ...scales })
+    const html = await email('en', ground ? h(Ground, { preset: ground, kind: 'field' }, diff) : diff)
+    const style = html.match(/<ins[^>]*style="([^"]*)"/)[1]
+    return { line: style.match(/text-decoration-color:([^;]+)/)[1], ink: style.match(/(?:^|;)color:([^;]+)/)[1] }
+  }
+  assert.equal((await line()).line, '#218358')
+  assert.equal((await line(undefined, { primary: 'mauve', secondary: 'purple' })).line, '#218358')
+  assert.equal((await line('royal')).line, '#3dd68c')
+  for (const ground of ['leaf', 'forest']) {
+    const { line: color, ink } = await line(ground)
+    assert.equal(color, ink, ground)
+  }
 })
 
 test('an email transaction list writes its dates and signed amounts in the locale', async () => {

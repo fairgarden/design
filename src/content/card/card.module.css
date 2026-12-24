@@ -46,6 +46,7 @@
 @layer base {
   .base {
     position: relative; /* the stretched title link's positioned ancestor */
+    isolation: isolate;
     container: card / inline-size;
     display: flex;
     flex-direction: column;
@@ -117,6 +118,20 @@
   .body {
     margin: 0;
     color: var(--primary12);
+  }
+
+  /*
+   * Anything else to press in a linked card sits above the title link's hit
+   * area and stays a stop of its own (§12.1). It adds no specificity, so a
+   * control that places itself keeps its place.
+   */
+  :where(.base:has(.titleLink)) :where(a, button, summary, label, input, select, textarea, [tabindex]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .titleLink {
+    position: static; /* its hit area is the card's, never its own */
   }
 
   /*

@@ -6,7 +6,7 @@ Files added to a record, such as a member’s documents, a receipt or the minute
 import { FileList, FileListItem, FileUpload, formatFileSize } from '@fairgarden/design/forms/file-upload'
 ```
 
-The drop zone is a dashed frame, the system’s line for what is provisional, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. Files dropped on it go to the same native input, so a plain form posts them; `onFiles` gets them either way.
+The drop zone is a dashed frame, the system’s line for what is provisional, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. Files dropped on it go to the same native input, so a plain form posts them; `onFiles` gets them either way. Where JavaScript is off the browser’s own file input takes the button’s place, for a keyboard and a screen reader too.
 
 ## Attachments
 

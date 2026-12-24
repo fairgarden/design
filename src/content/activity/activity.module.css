@@ -37,8 +37,10 @@
     border-inline-start: var(--border-size-1) dashed var(--role-rule);
   }
 
+  /* Level with the entry's first line, where the spine leaves room for it, however much follows. */
   .avatar {
     display: grid;
+    align-self: start;
     place-items: center;
     inline-size: var(--size-px-7);
     min-block-size: var(--size-px-7);

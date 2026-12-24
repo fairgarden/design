@@ -19,11 +19,47 @@ import { DemoFormStates } from './demos/states'
 
 <DemoFormStates.Title />
 
-`FormSummary` is the danger Alert with a `type-subhead` heading and a link to each failing field; render it only while there are errors, and it takes focus when it appears. `FormRow` holds a short pair in a 2:1 split. In `FormActions`, author the solid submit last: it shows first and full width at base and rightmost from `--md-n-above`. `busy` makes the form inert while the submit reads "Sending…".
+`FormSummary` is the danger Alert with a `type-subhead` heading and a link to each failing field; render it only while there are errors, and it takes focus when it appears. `FormRow` holds a short pair in a 2:1 split. In `FormActions`, author the solid submit last: it shows first and full width at base and rightmost from `--md-n-above`. `busy` makes the form inert while the submit reads "Sending…", and focus returns to where the form was submitted from once it is over, without scrolling, unless the person has done something else since. A field that fails inside a closed Accordion or Collapsible opens its panel.
 
 <DemoFormStates phone />
 
 [See Demo](./demos/states/)
+
+## Starting again
+
+import { DemoFormReset } from './demos/reset'
+
+<DemoFormReset.Title />
+
+A form is reset by a `type="reset"` button, and by React after every `<form action>`. Checkbox, Radio and Switch then return to their defaults together with the values they post, and a text field to its own. Select, Combobox, Slider and Number Field do not: they keep what was picked, and post it. To clear those too, give them a `value` of the app’s, or a new `key`.
+
+<DemoFormReset />
+
+[See Demo](./demos/reset/)
+
+## Saved by an action
+
+import { DemoFormAction } from './demos/action'
+
+<DemoFormAction.Title />
+
+After an action, give Checkbox, Checkbox Group, Radio Group and Switch the saved answer as their new default, from the action’s result (`useActionState`) or from the page read again. Each holds the default it has until the reset. From then until someone changes it, it takes up a new default, whether that comes with the reset or an update later; without one it stays at the old answer. This is how a native checkbox behaves under React.
+
+<DemoFormAction />
+
+[See Demo](./demos/action/)
+
+## Reset by the app
+
+import { DemoFormEditor } from './demos/editor'
+
+<DemoFormEditor.Title />
+
+React resets a form after its action whatever came of it. An app that would rather keep what was typed when something is missing sends the form itself and calls `form.reset()` once it was saved. With `busy`, focus returns to where the form was submitted from in either case. If that has gone with its row, or is shut in a panel, it goes to what is in its place, or to the nearest submit button. A Select that saves as soon as something is picked gets it back too. Where nothing in the form had focus, nothing is given it.
+
+<DemoFormEditor />
+
+[See Demo](./demos/editor/)
 
 ## Primary scale
 

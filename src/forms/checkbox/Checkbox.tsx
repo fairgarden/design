@@ -2,12 +2,15 @@
 
 import * as React from 'react'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
+import { Field as BaseField } from '@base-ui/react/field'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { useInField } from '../field'
+import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
 
@@ -143,20 +146,36 @@ export function Checkbox(props: CheckboxProps) {
     description,
     thumb,
     valueLabel,
+    defaultChecked,
+    onCheckedChange,
     ...rest
   } = props
 
   const scope = useScopeAttributes()
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
+  const start = useFormReset<HTMLLabelElement, boolean | undefined>(defaultChecked)
+  const inField = useInField()
   const words = useLabelParts(rest, { label: children != null, value: resolvedKind !== 'standard' && valueLabel != null, description: description != null })
 
-  return (
+  const row = (
     <label
       {...scope}
+      ref={start.ref}
       className={checkbox({ kind: resolvedKind, primary, secondary, className })}
     >
-      <BaseCheckbox.Root {...rest} aria-labelledby={words.labelledBy} aria-describedby={words.describedBy} className={styles.box}>
+      <BaseCheckbox.Root
+        key={start.key}
+        {...rest}
+        defaultChecked={start.from}
+        onCheckedChange={(checked, details) => {
+          onCheckedChange?.(checked, details)
+          if (!details.isCanceled) start.touch()
+        }}
+        aria-labelledby={words.labelledBy}
+        aria-describedby={words.describedBy}
+        className={styles.box}
+      >
         <BaseCheckbox.Indicator className={styles.indicator}>
           <svg
             className={styles.mark}
@@ -193,5 +212,12 @@ export function Checkbox(props: CheckboxProps) {
       )}
       {resolvedKind === 'card' ? <DisabledEdge /> : null}
     </label>
+  )
+
+  return (
+    <KeepFocus drawn={start.key} within={start.ref}>
+      {/* In a group inside a Field each box is an item of its own, or it would take the group's name. */}
+      {inField && groupKind !== undefined ? <BaseField.Item render={row} /> : row}
+    </KeepFocus>
   )
 }

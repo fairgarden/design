@@ -2,13 +2,17 @@
 
 import * as React from 'react'
 import { Form as BaseForm } from '@base-ui/react/form'
+import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
+import { FAILED, openPanelsAround } from '../../disclosure/collapsible/openPanels'
 import { Alert } from '../../feedback/alert'
 import { Link } from '../../actions/link'
+import { useMergedRef } from '../../utils/assignRef'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { focusable } from './focusable'
 import styles from './form.module.css'
 
 /*
@@ -49,7 +53,8 @@ export type FormProps<Values extends Record<string, unknown> = Record<string, un
   className?: string
   /**
    * While the submission is pending: the form is `inert` and
-   * `aria-busy`. Give the solid submit its "-ing…" label ("Sending…").
+   * `aria-busy`, and focus returns to where it was submitted from after,
+   * unless the person has done something since. Give the solid submit its "-ing…" label ("Sending…").
    */
   busy?: boolean
   /** Primary Radix scale: structure and inherited control roles. Never defaulted [D133]. */
@@ -58,22 +63,221 @@ export type FormProps<Values extends Record<string, unknown> = Record<string, un
   secondary?: FormVariants['secondary']
 }
 
+/** A submit, for as long as the person has done nothing since. */
+interface Submission {
+  /** What had focus in the form, or opened the popup that had it. */
+  from: HTMLElement | null
+  /** The form's controls then, in the order of the page: by them its place is found again. */
+  controls: HTMLElement[]
+  /** Where focus was handed back to after `busy`. */
+  returned: HTMLElement | null
+}
+
+/** How long after `busy` what the submit changed may still take focus away: a row leaving, a panel closing. */
+const SETTLING = 600
+
+const SUBMITS = 'button:not([type]), button[type="submit"], input[type="submit"]'
+
+/** The last or first of the controls that `form` still holds, as an index; -1 where none is left. */
+const survivor = (form: HTMLElement, controls: HTMLElement[], from: number, step: 1 | -1): number => {
+  for (let index = from + step; index >= 0 && index < controls.length; index += step) {
+    if (form.contains(controls[index])) return index
+  }
+  return -1
+}
+
+/**
+ * What is in the place of the control the submit came from, if it is of the
+ * same kind, and where among the form's controls that place is.
+ *
+ * The place is found between the nearest controls before and after it that are
+ * still there, not by counting from the top: a summary may leave with the same
+ * save. What was lost between those two and what is new between them match by
+ * kind and order: a third checkbox drawn anew is the third again. Where
+ * nothing is new, the control has gone, and what followed has moved up: the
+ * next row's button, say.
+ */
+function placeOf(form: HTMLElement, from: HTMLElement, controls: HTMLElement[]) {
+  const now = focusable(form)
+  if (form.contains(from)) return { now, place: now.indexOf(from), successor: null }
+
+  const alike = (control: HTMLElement | undefined): control is HTMLElement =>
+    control?.tagName === from.tagName && control.getAttribute('role') === from.getAttribute('role')
+  const at = controls.indexOf(from)
+  const before = survivor(form, controls, at, -1)
+  const after = survivor(form, controls, at, 1)
+  const start = before < 0 ? 0 : now.indexOf(controls[before]) + 1
+  const end = after < 0 ? now.length : Math.max(start, now.indexOf(controls[after]))
+  const lost = controls.slice(before + 1, after < 0 ? undefined : after).filter(alike)
+  const drawn = now.slice(start, end).filter(alike)
+  const offset = at - before - 1
+  const movedUp = now[start + offset]
+  const successor = drawn[lost.indexOf(from)] ?? (drawn.length === 0 && alike(movedUp) ? movedUp : null)
+  return { now, place: Math.min(start + offset, end), successor }
+}
+
+/**
+ * Focuses what the submit came from, without scrolling: itself, what is in its
+ * place now, or the submit button nearest to that place, the ones after it
+ * first. A row's own button may have gone with the row, and a field may be
+ * shut in a panel.
+ *
+ * Where it came from nowhere in the form there is nothing to go by, and
+ * nothing is focused: a guess may be a button that removes something, out of
+ * sight, with a Space meant to scroll on its way. Nor is the button that
+ * submitted, which nobody may have pressed: Enter stands in for the form's
+ * first, and an app may name any.
+ */
+function focusSubmission(form: HTMLElement, { from, controls }: Submission): HTMLElement | null {
+  if (!from) return null
+  const { now, place, successor } = placeOf(form, from, controls)
+  const nearest = [...now.slice(place), ...now.slice(0, place).reverse()]
+  const submits = nearest.filter((control) => control.matches(SUBMITS) && control.tabIndex >= 0)
+  for (const target of [from, successor, ...submits]) {
+    if (!target || !form.contains(target)) continue
+    target.focus({ preventScroll: true })
+    if (form.ownerDocument.activeElement === target) return target
+  }
+  return null
+}
+
 /**
  * A Base UI Form, one column at `--size-sm`. Base UI validates on submit,
  * then re-validates failed fields as they change (§10.2 asks for blur;
  * pass `validationMode="onBlur"` to a Field that should wait for it).
  * Order: an optional `FormSummary`, fields and fieldsets, then
- * `FormActions`.
+ * `FormActions`. A closed Accordion or Collapsible panel opens when a field
+ * inside it fails, so the failing field can take focus.
  */
 export function Form<Values extends Record<string, unknown> = Record<string, unknown>>(
   props: FormProps<Values>,
 ) {
-  const { busy, primary, secondary, className, ...rest } = props
+  const { busy, primary, secondary, className, ref, ...rest } = props
   const scope = useScopeAttributes()
+
+  const formRef = React.useRef<HTMLFormElement | null>(null)
+  const mergedRef = useMergedRef(ref, formRef)
+  /*
+   * The last submit, until the person does something else: focus is only ever
+   * moved for them while it is still where the submit left it.
+   */
+  const submission = React.useRef<Submission | null>(null)
+  const forget = React.useRef<(() => void) | null>(null)
+  /**
+   * The control that last had focus, and what has it in a popup of that control: a popup is elsewhere on the
+   * page, but React passes its focus on to the form. A Select that saves submits while its list has focus.
+   */
+  const inside = React.useRef<{ control: HTMLElement; popup: HTMLElement | null } | null>(null)
+  const follow = (event: React.FocusEvent<HTMLFormElement>) => {
+    const target: HTMLElement = event.target
+    if (event.currentTarget.contains(target)) inside.current = { control: target, popup: null }
+    else if (inside.current) inside.current.popup = target
+  }
+  const remember = (form: HTMLFormElement) => {
+    forget.current?.()
+    const doc = form.ownerDocument
+    const { activeElement } = doc
+    let from: HTMLElement | null = null
+    if (form.contains(activeElement)) from = activeElement as HTMLElement
+    else if (inside.current?.popup && form.contains(inside.current.control)) {
+      const { control, popup } = inside.current
+      // Still in the popup, or left behind by one that has just closed.
+      if (activeElement === popup || (activeElement === doc.body && !popup.isConnected)) from = control
+    }
+    submission.current = {
+      from,
+      controls: from ? focusable(form) : [],
+      returned: null,
+    }
+    const drop = () => {
+      submission.current = null
+      forget.current = null
+      doc.removeEventListener('pointerdown', drop, true)
+      doc.removeEventListener('keydown', drop, true)
+    }
+    doc.addEventListener('pointerdown', drop, true)
+    doc.addEventListener('keydown', drop, true)
+    forget.current = drop
+  }
+  React.useEffect(() => () => forget.current?.(), [])
+
+  /** Whether the failures of the last submit (or of the first render) are still to be shown: once, so a panel closed again stays closed. */
+  const unshown = React.useRef(true)
+
+  /*
+   * Fields are marked as failing once React has drawn them, after Base UI has
+   * tried to focus the first one. Open the closed panels around them, then
+   * focus that first one if it was in such a panel, unless something else (a
+   * FormSummary, the person) has focus by now. Only fields that Form fails are
+   * looked at: an `<input required>` outside a Field does not stop it.
+   */
+  const showFailures = React.useCallback(() => {
+    const form = formRef.current
+    if (!form || !unshown.current) return
+    const controls = Array.from(form.querySelectorAll<HTMLElement>(FAILED))
+    if (controls.length === 0) return
+    unshown.current = false
+    const missed = controls[0].closest('[hidden]') != null
+    for (const control of controls) {
+      if (control.closest('[hidden]')) control.dispatchEvent(new Event('invalid'))
+    }
+    const { activeElement, body } = form.ownerDocument
+    const sent = submission.current
+    if (!missed || !sent || ![null, body, sent.from, sent.returned].includes(activeElement as HTMLElement | null)) return
+    // A group is marked beside its boxes, and cannot take focus itself.
+    for (const control of controls) {
+      control.focus()
+      if (control.ownerDocument.activeElement !== control) continue
+      if (control instanceof HTMLInputElement) control.select()
+      return
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (!rest.errors) return undefined
+    const frame = requestAnimationFrame(showFailures)
+    return () => cancelAnimationFrame(frame)
+  }, [rest.errors, showFailures])
+
+  // `inert` takes focus off the submit button for good. When the form is live again and nothing else (a
+  // summary, a failing field, the app, the person) has taken it, give it back, or a keyboard starts from the
+  // top of the page. Without scrolling: the person may be reading elsewhere by now. And for as long as the
+  // answer is still changing the page, since what was given focus may go with a row, or be shut in a panel.
+  const wasBusy = React.useRef(busy)
+  React.useEffect(() => {
+    const ended = wasBusy.current && !busy
+    wasBusy.current = busy
+    const sent = submission.current
+    if (!ended || !sent) return undefined
+    const until = performance.now() + SETTLING
+    let frame = requestAnimationFrame(function look() {
+      const form = formRef.current
+      // Another submit, or the person has done something.
+      if (!form || submission.current !== sent) return
+      const { activeElement, body } = form.ownerDocument
+      const ours = [sent.from, sent.returned, sent.from && placeOf(form, sent.from, sent.controls).successor]
+      if (activeElement === null || activeElement === body) sent.returned = focusSubmission(form, sent)
+      else if (!ours.includes(activeElement as HTMLElement)) return
+      if (performance.now() < until) frame = requestAnimationFrame(look)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [busy])
 
   return (
     <BaseForm<Values>
-      {...rest}
+      {...mergeProps<'form'>(
+        {
+          onFocusCapture: follow,
+          onSubmitCapture: (event) => {
+            if (event.target !== event.currentTarget) return
+            remember(event.currentTarget)
+            unshown.current = true
+            requestAnimationFrame(showFailures)
+          },
+        },
+        rest as React.ComponentPropsWithRef<'form'>,
+      )}
+      ref={mergedRef}
       {...scope}
       aria-busy={busy || undefined}
       inert={busy || undefined}
@@ -140,6 +344,8 @@ export function FormSummary(props: FormSummaryProps) {
     const target = document.getElementById(id)
     if (!target) return
     event.preventDefault()
+    // The person asked for this one, so its row opens even where only one may be open.
+    openPanelsAround(target)
     target.focus()
     target.scrollIntoView({ block: 'center' })
   }

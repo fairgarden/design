@@ -94,9 +94,11 @@
     list-style: none;
   }
 
+  /* The time and the title share a line of writing, and so the link's underline. */
   .event {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     gap: 0 var(--size-px-1);
     color: var(--primary12);
     overflow-wrap: anywhere;

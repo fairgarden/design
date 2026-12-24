@@ -4,6 +4,7 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
+import { useFocusAfterRemoval } from '../../actions/chip/useFocusAfterRemoval'
 import { Link } from '../../actions/link'
 import { Progress } from '../../feedback/progress'
 import { Icon } from '../../foundations/icon'
@@ -104,6 +105,9 @@ export function FileUpload(props: FileUploadProps) {
   const labelId = React.useId()
   const descriptionId = React.useId()
   const [dragging, setDragging] = React.useState(false)
+  // The button stands in for the input, so the input leaves the tab order, but only once there is a script to run the button.
+  const [scripted, setScripted] = React.useState(false)
+  React.useEffect(() => setScripted(true), [])
 
   const take = (files: FileList | null) => {
     if (files && files.length > 0) onFiles?.(Array.from(files))
@@ -166,7 +170,7 @@ export function FileUpload(props: FileUploadProps) {
         ref={input}
         type="file"
         className={styles.input}
-        tabIndex={-1}
+        tabIndex={scripted ? -1 : undefined}
         aria-labelledby={labelId}
         accept={accept}
         multiple={multiple}
@@ -242,6 +246,7 @@ export function formatFileSize(bytes: number, locale: string): string {
 export function FileListItem(props: FileListItemProps) {
   const { name, size, href, progress, progressLabel, error, errorLabel, onRemove, removeLabel, className } = props
   const { locale } = useLocale()
+  const leaving = useFocusAfterRemoval()
   return (
     <li className={cx(styles.item, className)}>
       <Icon name="description" size="tag" className={styles.itemIcon} />
@@ -265,7 +270,7 @@ export function FileListItem(props: FileListItemProps) {
         ) : null}
       </div>
       {onRemove != null ? (
-        <Button iconOnly variant="outline" size="sm" icon="close" className={styles.itemRemove} onClick={onRemove}>
+        <Button {...leaving} iconOnly variant="outline" size="sm" icon="close" className={styles.itemRemove} onClick={onRemove}>
           {removeLabel}
         </Button>
       ) : null}

@@ -15,7 +15,9 @@ declare const styles: {
   readonly "positioner": string;
   readonly "separator": string;
   readonly "swatch": string;
+  readonly "swatchLabel": string;
   readonly "swatchRing": string;
+  readonly "swatched": string;
   readonly "underline": string;
   readonly "value": string;
 };

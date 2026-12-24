@@ -33,7 +33,7 @@ export interface TextDiffProps {
   unchangedLabel?: Words<[count: number]>
   /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
   primary?: PrimaryScale
-  /** Secondary Radix scale: the insertions' underline (`--role-accent`). Never defaulted. */
+  /** Secondary Radix scale: unused; an insertion's line is `--role-success-text`, whatever the scale. Never defaulted. */
   secondary?: RadixScale
 }
 
@@ -57,13 +57,13 @@ const deletedStyle = (read: Read): React.CSSProperties => ({
   textDecorationColor: read('--role-danger-text'),
 })
 
-/** `.inserted`: the ink, double-underlined at --border-size-1 in --role-accent, 0.15em below. */
+/** `.inserted`: the ink, double-underlined at --border-size-1 in --role-success-text, 0.15em below. */
 const insertedStyle = (read: Read): React.CSSProperties => ({
   color: read('--primary12'),
   textDecorationLine: 'underline',
   textDecorationStyle: 'double',
   textDecorationThickness: px(borderPx[1]),
-  textDecorationColor: read('--role-accent'),
+  textDecorationColor: read('--role-success-text'),
   textDecorationSkipInk: 'none',
   textUnderlineOffset: '0.15em',
 } as React.CSSProperties)
