@@ -4,7 +4,7 @@
   inline-size: 100%;
 }
 
-/* A §11.1 band: --fgd-space-section block padding, the reading column inside. */
+/* A band: --fgd-space-section block padding, the reading column inside. */
 .band {
   padding-block: var(--fgd-space-section);
 }

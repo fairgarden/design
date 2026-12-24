@@ -1,12 +1,12 @@
 # CTA Block
 
-The page's one closing invitation before the footer: "Keep exploring", "Find a garden near you". A labelled section with a kicker, a centered serif headline, an optional support line, the action pill with its leading arrow and an optional outline twin. The saturated and deep kinds are a CTA field, an inset Ground of `kind="field"`, never a full-bleed band.
+The page’s closing invitation, just before the footer: “Keep exploring”, “Find a garden near you”. It holds a kicker, a serif headline, an optional line of support, the action and an optional outline twin. To collect an email address, use a [Newsletter](../newsletter/page.mdx).
 
 ```tsx
 import { CTABlock } from '@fairgarden/design/page/cta-block'
 ```
 
-`action` and `secondaryAction` take a title-case label and an `href` (or `onClick`); the block builds the 48 px solid pill and its outline twin. Never use it for a form (use Newsletter), a repeated mid-page promo or a floating bar.
+`action` and `secondaryAction` take a title-case label and an `href` or an `onClick`. The block builds the Buttons itself.
 
 ## Kinds
 
@@ -14,15 +14,43 @@ import { DemoCTABlockKinds } from './demos/kinds'
 
 <DemoCTABlockKinds.Title />
 
-`sunburst` (default) and `mission` sit on their band's page ground, with the headline in `--primary12` because only that ink sits on a pattern. The `sunburst` kind draws its own ornament: the dashed trail before the kicker, in the accent, and the dotted sunburst in the tint, rising from 40 px below the block and clipped at that line. Pass `trail` or `decor` to replace them with your own art, or `null` to leave them out. `mission` sets its `mount` mark on the blob mount: a hand-cut disc in the secondary's step 9 (green by default) over a larger, turned under-disc in step 7, with the mark in the disc's contrast ink; its speckle belongs on the band's Ground (`patternSpeckle`), so it runs full-bleed. The kicker starts about 15% of the column in while the headline centers. `deep` is a `forest` (or `royal`) field; `saturated` a campaign field (`amber` by default, `leaf`, `clay`, `royal` or `brick`) with one ink and the ink pill. Fields take a 20 px radius and their one-ink edge, and keep a gutter of page ground from other fields and the band's padding from the night footer. `framed` draws the crop-mark box for technical pages. From 768 px of its own width, the deep and framed kinds split headline 7, actions 5.
+| `kind` | What it is | Stands on |
+| --- | --- | --- |
+| `sunburst` (default) | A kicker led in by the dashed trail, a centered headline, and the dotted sunburst rising behind it | Its band’s page ground |
+| `mission` | A mark on the blob mount over the headline | Its band’s page ground |
+| `deep` | The brand’s own panel | A `forest` field, or `royal` |
+| `saturated` | A campaign, in one ink | An `amber` field, or `leaf`, `clay`, `royal` or `brick` |
+| `framed` | A dashed box with crop marks at its corners | Its band’s page ground |
+
+`trail` and `decor` put your own art in place of the `sunburst` kind’s two ornaments, or leave them out with `null`. `mount` holds the `mission` kind’s mark, in the ink that reads on the disc. The speckle behind it belongs on the band’s Ground (`patternSpeckle`), so it runs the full width. `field` picks the color of `deep` and `saturated`.
 
 <DemoCTABlockKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## In print
+## System
 
-The sunburst and the blob's discs drop and the block reads completely without them; the trail prints black at 0.75 pt, the blob's mark prints black, and the actions print "Label (URL)". A CTA field prints its edge as a black frame, the page-ground kinds print between rules, and the framed kind's dashed frame and corner marks print as they are.
+<Rules>
+
+<Rule id="CTA-BLOCK-1">**One CTA Block to a page, just before the footer.** Never repeat it halfway down, float it as a bar or put a form in it.</Rule>
+
+<Rule id="CTA-BLOCK-2">**A headline, a line of support and one `solid` action.** The headline is centered, 45 characters wide and four lines at most. The action is a 48 px Button with an arrow before its words, and a second one is its outline twin.</Rule>
+
+<Rule id="CTA-BLOCK-3">**A page has one sunburst or one blob, never both.** The sunburst rises from 40 px under the block and is cut off at that line. The blob is a hand-cut disc in `--secondary9` over a turned one in `--secondary7`.</Rule>
+
+<Rule id="CTA-BLOCK-4">**The `sunburst` kicker starts 15% of the way in.** It leads the eye to the headline, which stays centered. It is the one start edge that differs from its band’s.</Rule>
+
+<Rule id="CTA-BLOCK-5">**`deep` and `saturated` are fields, never full-width bands.** They have a 20 px radius and their own ink edge, with a gutter to the next field and the band’s padding before the footer.</Rule>
+
+<Rule id="CTA-BLOCK-6">**`framed` is for technical pages.** Its frame is 1 px dashed, square, with a crop mark across each corner.</Rule>
+
+<Rule id="CTA-BLOCK-7">**`deep` and `framed` split once they are 768 px wide.** The headline takes seven columns and the actions five. Narrower than that, and in every other kind, all of it is centered.</Rule>
+
+<Rule id="CTA-BLOCK-8">**On paper the ornament goes and the words stay.** An action that goes somewhere prints with its address. `sunburst` and `mission` stand between two rules, a field prints as a black frame, and the trail and the crop marks print as they are.</Rule>
+
+</Rules>
+
+See also [BAND-5](../../overview/grounds/page.mdx#BAND-5) (two fields never touch), [LINE-13](../../overview/lines/page.mdx#LINE-13) (only the text ink goes on a pattern) and [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one next step to a view).
 
 ## API Reference
 
@@ -31,8 +59,6 @@ import { TypesCTABlock } from './types'
 <TypesCTABlock />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.10 (CTA banner; the CTA field per D177 and D180) and §4.5.5 (crop marks).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

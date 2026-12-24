@@ -6,7 +6,7 @@
 
 ### MembershipCard
 
-Membership Card (§12.27) in email: the card in the welcome or renewal
+Membership Card in email: the card in the welcome or renewal
 notice, to show at the door or print. A face 320 px wide at the bank
 card's proportions, the organization's band over the body, which places
 its parts as the web's grid does: the photo at the start, the name over
@@ -19,14 +19,14 @@ it and link it by `cid:`. Mail clients block `data:` images.
 
 **MembershipCard Props:**
 
-| Prop           | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                   |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------- |
-| logo           | `string`                                                                                                                                                                                                                                                                                                                                   | -       | Its mark before the name: an image's address, shown --size-px-5 tall.         |
-| logoAlt        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The logo's alternative text. Default: none, since the name follows it.        |
-| organization\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The organization's name, in the band.                                         |
-| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted; omitted, it inherits the scope \[D133]. |
-| secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the band. Never defaulted.                             |
-| children\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The body: the parts below, in any order.                                      |
+| Prop           | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                            |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------- |
+| logo           | `string`                                                                                                                                                                                                                                                                                                                                   | -       | Its mark before the name: an image's address, shown --size-px-5 tall.  |
+| logoAlt        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The logo's alternative text. Default: none, since the name follows it. |
+| organization\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The organization's name, in the band.                                  |
+| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted; omitted, it inherits the scope.  |
+| secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the band. Never defaulted.                      |
+| children\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The body: the parts below, in any order.                               |
 
 ### MembershipCardBack
 
@@ -36,7 +36,7 @@ A card's back: the code at its start, 120 px square, its parts beside it.
 
 | Prop       | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                  |
 | :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------- |
-| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                |
+| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                        |
 | secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale. Never defaulted.                                                      |
 | children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. |
 
@@ -109,7 +109,7 @@ The member's photo: a 40 px portrait (the Avatar's `md`), at the body's start.
 
 ### MembershipCardSides
 
-A two-sided card (§12.27) in email: the front above the back, --size-px-4
+A two-sided card in email: the front above the back, --size-px-4
 apart (an email column never fits both side by side at their size). In
 print, where the client keeps print styles, they sit side by side,
 joined at a dashed fold line, to cut out and fold as on the web.
@@ -130,7 +130,7 @@ Props for the email MembershipCardBack: its parts, and the color axes.
 type MembershipCardBackProps = {
   /** The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -258,7 +258,7 @@ type MembershipCardProps = {
   logoAlt?: string;
   /** The body: the parts below, in any order. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

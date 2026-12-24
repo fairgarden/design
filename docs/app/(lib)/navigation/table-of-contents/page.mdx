@@ -1,6 +1,6 @@
 # Table of Contents
 
-The page's "On this page" list: its headings as in-page links, with the section in view marked. It fills the docs layout's contents column on wide screens; below that, its compact bar names the section in view at the top of the page and opens the whole list.
+The page’s “On this page” list: its headings as in-page links, with the section in view marked. It fills the docs layout’s contents column on wide screens; below that, its compact bar names the section in view at the top of the page and opens the whole list.
 
 ```tsx
 import {
@@ -9,7 +9,7 @@ import {
 } from '@fairgarden/design/navigation/table-of-contents'
 ```
 
-Pass `items` as the page's headings, `{ id, title, level }`, in order: level 2 at the top, levels 3 and 4 nested under the heading before them. Pass `activeId` to mark the section in view. The component draws and does nothing else, so the marked section can come from anywhere; `useActiveHeading` provides it from scrolling. Links are plain `#id` anchors, which scroll to the heading and write the hash, unless you pass `renderLink`.
+Pass `items` as the page’s headings, `{ id, title, level }`, in order. With none it renders nothing. Pass `activeId` to mark the section in view. The component draws and does nothing else, so the marked section can come from anywhere, and `useActiveHeading` provides it from scrolling. Links are plain `#id` anchors, which scroll to the heading and write the hash, unless you pass `renderLink`.
 
 ## On this page
 
@@ -17,7 +17,7 @@ import { DemoTableOfContentsBasic } from './demos/contents'
 
 <DemoTableOfContentsBasic.Title />
 
-A `nav` named by its caps heading, `label` ("On this page"), over an ordered list of `type-caption` links on 44 px rows. The entries hang on a hairline guide at the list's start edge, and nested levels step in on their own guide. The section in view takes `aria-current="location"`, the 3 px start-edge bar over the guide and weight 700: the same current-item marks as the sidebar, the drawer and the section bar's Jump list. Every entry reserves its bold width, so marking a section never rewraps a line. Hover follows the list-link rule. Inside the compact bar's panel the heading is hidden, since the bar already says it, and it stays the landmark's name. In print the list is hidden; the document's own headings carry its structure.
+A `nav` named by its heading, `label` (“On this page”), over an ordered list of links. The section in view takes `aria-current="location"`.
 
 <DemoTableOfContentsBasic />
 
@@ -29,7 +29,9 @@ import { DemoTableOfContentsBar } from './demos/bar'
 
 <DemoTableOfContentsBar.Title />
 
-With `kind="bar"` the contents shrink to one line for narrow screens: a field-like box holding "On this page" and the title of the section in view, truncated, with a chevron. Before scrollspy runs (and in the server HTML) it names the first section, and its height never changes, whichever section it names. Pressing it opens the whole list in a panel anchored under the bar, about a third of the viewport tall (at least 240 px, never more than the room below the bar), with the browser's own scrollbar kept clear of its rounded corners. The panel scrolls itself, never the page, so the section in view sits centered and marked, and focus lands on it. Following an entry goes to its heading (clear of a sticky bar, given a `scroll-margin`), closes the panel and moves focus to the heading; Escape or a press outside closes it and focus returns to the bar. The bar's ring, or its edge when pressed with a pointer, grows into the panel's frame as the panel opens and shrinks back as it closes, as the Select's does; pass `morph={false}`, or set `--fgd-outline-morph: none`, to turn that off, and under reduced motion the panel simply appears. The section in view is announced politely when it changes. With no items the component renders nothing. The docs layout draws the same `toc` element as this bar below 1440 px, pinned under its header, so you pass one contents element for both widths. In print the bar and the panel are hidden.
+With `kind="bar"` the contents are one line for narrow screens, and pressing it opens the whole list in a panel under it. The [Docs Layout](../../page/docs-layout/page.mdx) draws its `toc` element as this bar below 1440 px, pinned under its header, so you pass one contents element for both widths.
+
+Give the headings a `scroll-margin`, so the one somebody jumps to stands clear of the bar. The panel opens with the [Outline Morph](../../foundations/outline-morph/page.mdx), as the Select’s does. `morph={false}`, or `--fgd-outline-morph: none`, turns that off.
 
 <DemoTableOfContentsBar />
 
@@ -41,11 +43,33 @@ import { DemoTableOfContentsScrollspy } from './demos/scrollspy'
 
 <DemoTableOfContentsScrollspy.Title />
 
-`useActiveHeading(ids)` returns the id of the section in view. An IntersectionObserver watches the headings against a band from the top of the view down to the activation line, a quarter of the way down unless you pass `line` (in `px` or `%`); each time a heading crosses the line, the last heading above it becomes current. At the top of the page the first heading is current, and scrolled to the end, the last. A pass after each scroll ends catches jumps that cross no line. Pass `root` when the content scrolls in a box of its own, as in this demo. The hook only reads positions, and the list reserves every entry's bold width, so scrollspy moves nothing. It returns `undefined` on the server, so the server HTML marks no section.
+`useActiveHeading(ids)` returns the id of the section in view: the last heading above a line a quarter of the way down the view. Pass `line` (in `px` or `%`) to move it. At the top of the page the first heading is current, and scrolled to the end, the last. Pass `root` when the content scrolls in a box of its own, as in this demo. The hook returns `undefined` on the server, so the server HTML marks no section.
 
 <DemoTableOfContentsScrollspy />
 
 [See Demo](./demos/scrollspy/)
+
+## System
+
+<Rules>
+
+<Rule id="TABLE-OF-CONTENTS-1">**A page with three headings or more has one.** The pages of a site or an app go in a [Sidebar Nav](../sidebar-nav/page.mdx).</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-2">**It lists the page’s own headings, in their order and their words.** `h2` at the top, `h3` and `h4` a step in under theirs. It is an ordered list.</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-3">**It looks like the sidebar, a size smaller.** A caps heading on a 44 px row, then links at the caption size on 44 px rows, hung on a hairline.</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-4">**Marking a section moves nothing.** It takes a 3 px bar over the guide and bold, and every entry keeps room for its bold. The list never scrolls the page.</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-5">**The bar names the section in view, on one line.** It is a box like a field’s, 40 px tall whichever section it names, and a long title is cut short. It starts with the first section, and each new one is read out politely.</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-6">**The bar’s panel is a third of the window tall.** At least 240 px, and never more than the room below the bar. It opens with the section in view in the middle, marked and in focus.</Rule>
+
+<Rule id="TABLE-OF-CONTENTS-7">**Following an entry closes the panel and puts focus on the heading.** Escape or a press outside puts it back on the bar.</Rule>
+
+</Rules>
+
+See also [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place), [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at a time at the top) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper, where the headings do its work).
 
 ## API Reference
 
@@ -64,8 +88,6 @@ import { TypesTableOfContents, TypesTableOfContentsAdditional } from './types'
 <TypesTableOfContentsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.16 (table of contents) [D202, D203], in the docs layout of §11.15.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

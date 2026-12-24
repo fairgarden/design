@@ -12,9 +12,7 @@ import {
 } from '@fairgarden/design/overlays/context-menu'
 ```
 
-The popup is the Menu's build: a portaled `white` scope that follows the page mode, a `--border-size-2` `--primary12` edge, 44 px rows and the highlight with its start-edge bar. It anchors to the pointer, or to the focused object when opened from the keyboard. The trigger area has no visual part of its own. Its items are the Menu's parts, re-exported as `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuSubmenu` and so on. It is hidden in print.
-
-Every item must also exist in a visible "…" Menu on the same row or selection: the context menu is a shortcut, never the only route. Keep it off editorial and marketing pages.
+The popup and its items are the [Menu](../menu/page.mdx)’s, re-exported as `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuSubmenu` and so on. The trigger area has no visual part of its own.
 
 ## Rows with a context menu
 
@@ -22,11 +20,25 @@ import { DemoContextMenuBasic } from './demos/basic'
 
 <DemoContextMenuBasic.Title />
 
-Each row carries the same actions in its "…" Menu, which is also the route on touch screens.
+Each row carries the same actions in its “…” Menu, which is also the route on touch screens.
 
 <DemoContextMenuBasic />
 
 [See Demo](./demos/basic/)
+
+## System
+
+<Rules>
+
+<Rule id="CONTEXT-MENU-1">**Everything in it is also in a “…” Menu that people can see.** On the same row or selection, in the same words. The context menu is a shortcut, never the only way.</Rule>
+
+<Rule id="CONTEXT-MENU-2">**It belongs to the working parts of an app.** Table rows, files in a list, an editor, a canvas. A page to read keeps the browser’s own menu.</Rule>
+
+<Rule id="CONTEXT-MENU-3">**It opens where the pointer is, at once.** From the keyboard it opens at what has focus. On touch a long press opens it, but nobody can see that, so the “…” is what people use there.</Rule>
+
+</Rules>
+
+See also [MENU-3](../menu/page.mdx#MENU-3) (how an item is worded), [MENU-5](../menu/page.mdx#MENU-5) (an item that destroys) and [ACCESS-2](../../overview/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard).
 
 ## API Reference
 
@@ -47,8 +59,6 @@ import { TypesContextMenu, TypesContextMenuAdditional } from './types'
 <TypesContextMenuAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.7 (menu, and its Context Menu sub-spec).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

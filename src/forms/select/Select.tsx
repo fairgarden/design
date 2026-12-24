@@ -88,7 +88,7 @@ export type SelectOption<Value = string> = {
 
 /** A titled group of options; groups are divided by the popup's separator. */
 export type SelectOptionGroup<Value = string> = {
-  /** The group label, set in `type-label` caps. */
+  /** The group label, set in `typeLabel` caps. */
   label: string
   items: readonly SelectOption<Value>[]
 }
@@ -123,7 +123,7 @@ export type SelectProps<Value = string> = RootProps<Value> & {
   'aria-label'?: string
   /**
    * Primary Radix scale: trigger edge, value, chevron and focus ring. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: SelectVariants['primary']
   /**
@@ -146,7 +146,7 @@ export type SelectProps<Value = string> = RootProps<Value> & {
          * over a --role-accent underline that hugs its content.
          */
         variant?: 'outline'
-        /** The trigger's face becomes a nested `white` scope; patterned grounds only (§10.1). */
+        /** The trigger's face becomes a nested `white` scope; patterned grounds only. */
         plate?: boolean
       }
     | { variant: 'underline'; plate?: false }
@@ -348,7 +348,7 @@ export type SelectItemProps = Omit<BaseSelect.Item.Props, 'className'> & {
 /**
  * One option: a `--fgd-size-hit` row. Highlighted rows take the `--primary4`
  * soft fill and the `--border-size-2-25` start bar; the chosen row a leading ✓
- * and `--font-weight-6` [D145].
+ * and `--font-weight-6`.
  */
 export function SelectItem(props: SelectItemProps) {
   const { className, swatch, children, ...rest } = props
@@ -373,7 +373,7 @@ export function SelectItem(props: SelectItemProps) {
 
 /** Props for SelectGroup: Base UI Select.Group props plus its label. */
 export type SelectGroupProps = Omit<BaseSelect.Group.Props, 'className'> & {
-  /** The group label, in `type-label` caps and --role-muted. */
+  /** The group label, in `typeLabel` caps and --role-muted. */
   label: React.ReactNode
   className?: string
 }

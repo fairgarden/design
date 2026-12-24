@@ -25,18 +25,18 @@ type ReturnValue = boolean;
 
 ### FileList
 
-The files attached, one to a row (§10.24).
+The files attached, one to a row.
 
 **FileList Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                   |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------- |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133]. |
-| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.       |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------- |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.   |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted. |
 
 ### FileListItem
 
-One attached file (§10.24).
+One attached file.
 
 **FileListItem Props:**
 
@@ -55,7 +55,7 @@ One attached file (§10.24).
 
 ### FileUpload
 
-A drop zone and file picker (§10.24).
+A drop zone and file picker.
 
 **FileUpload Props:**
 
@@ -70,7 +70,7 @@ A drop zone and file picker (§10.24).
 | multiple      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | More than one file at once.                                                                                                     |
 | onFiles       | `((files: File[]) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called with the files chosen or dropped: those `accept` takes, and only the first without `multiple`.                           |
 | onReject      | `((files: File[]) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called with dropped files the zone turned away (not in `accept`, or past the first without `multiple`), so the app can say why. |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                                                   |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                                                           |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                                                                         |
 | disabled      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                               |
 | className     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                               |
@@ -222,7 +222,7 @@ type FileUploadProps = {
   /** Posts the files under this name with a plain form. */
   name?: string;
   disabled?: boolean;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

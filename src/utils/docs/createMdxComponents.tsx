@@ -53,7 +53,7 @@ export type CreateMdxComponentsOptions = {
    * The source enhancers the server runs on fenced blocks' code. Default
    * `serverSourceEnhancers`: the engine's emphasis enhancer with the options
    * demos get, so every block's emphasis window is in the first paint and
-   * nothing changes size after hydration [D201]. Pass the enhancers your
+   * nothing changes size after hydration. Pass the enhancers your
    * `demoEmphasisOptions` make, if you set them, or `[]` to run none.
    */
   sourceEnhancers?: PreProps['sourceEnhancers']

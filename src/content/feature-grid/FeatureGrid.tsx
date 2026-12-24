@@ -70,7 +70,7 @@ export const featureGrid = cva(styles.base, {
 
 type FeatureGridVariants = VariantProps<typeof featureGrid>
 
-/** The five cell constructions (§12.6). */
+/** The five cell constructions. */
 export type FeatureGridKind = 'icon' | 'numbered' | 'rule-topped' | 'framed' | 'glossary'
 
 interface FeatureGridContextValue {
@@ -99,7 +99,7 @@ export type FeatureGridProps = useRender.ComponentProps<'section'> & {
   kind?: FeatureGridKind
   /**
    * Primary Radix scale: numerals, headings, text, rules and the frame.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: FeatureGridVariants['primary']
   /**
@@ -108,7 +108,7 @@ export type FeatureGridProps = useRender.ComponentProps<'section'> & {
    */
   secondary?: FeatureGridVariants['secondary']
   /**
-   * The module header (§11.8), rendered in the header slot before the
+   * The module header, rendered in the header slot before the
    * children: a `SectionHeader` props object (the section is then labelled
    * by its heading), or any node, such as a `SectionHeader` element. Omit it
    * to compose `FeatureGridHeader` yourself.
@@ -190,7 +190,7 @@ export function FeatureGrid(props: FeatureGridProps) {
 export type FeatureGridHeaderProps = useRender.ComponentProps<'header'>
 
 /**
- * The module header slot: holds the §11.8 `SectionHeader` (FeatureGrid's
+ * The module header slot: holds the `SectionHeader` (FeatureGrid's
  * `header` prop fills it for you); stays with the first cells in print.
  */
 export function FeatureGridHeader(props: FeatureGridHeaderProps) {
@@ -299,8 +299,8 @@ export function FeatureGridDrawing(props: FeatureGridDrawingProps) {
 export type FeatureGridHeadingProps = useRender.ComponentProps<'h3'>
 
 /**
- * The cell's heading: `type-itemhead` in `--primary12`; in the glossary kind
- * a `type-label` caps caption. Renders `<h3>`.
+ * The cell's heading: `typeItemhead` in `--primary12`; in the glossary kind
+ * a `typeLabel` caps caption. Renders `<h3>`.
  */
 export function FeatureGridHeading(props: FeatureGridHeadingProps) {
   const { render, ref, className, ...rest } = props
@@ -320,7 +320,7 @@ export function FeatureGridHeading(props: FeatureGridHeadingProps) {
 export type FeatureGridLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * The cell's one link, inside `FeatureGridHeading`: a §9.3 title Link whose
+ * The cell's one link, inside `FeatureGridHeading`: a title Link whose
  * hit area stretches over the cell. Hover, focus and press underline the
  * heading; the cell draws the focus ring.
  */
@@ -332,7 +332,7 @@ export function FeatureGridLink(props: FeatureGridLinkProps) {
 /** Props for FeatureGridBody: `div` props and `render`. */
 export type FeatureGridBodyProps = useRender.ComponentProps<'div'>
 
-/** A sentence or two of `type-body-ui` in `--primary12`. */
+/** A sentence or two of `typeBodyUi` in `--primary12`. */
 export function FeatureGridBody(props: FeatureGridBodyProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

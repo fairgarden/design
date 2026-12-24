@@ -18,7 +18,7 @@ at the bottom viewport edge on --layer-5, a `white` scope with a
 | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------- |
 | label\*        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The bar region's accessible name: "Notifications".                                                                                      |
 | closeLabel\*   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The close X's accessible name: "Close".                                                                                                 |
-| primary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default \[D133].                                        |
+| primary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default.                                                |
 | queueText      | `Words<[number, number]>`                                                                                                                                                                                                                                                                                                                  | -       | The queue count while more toasts wait: "1 of 3". Default: the figures alone, "1/3".                                                    |
 | secondary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale inside the bar. Omitted, the white preset's default.                                                              |
 | statusLabels\* | `Readonly<Record<ToastStatus, React.ReactNode>>`                                                                                                                                                                                                                                                                                           | -       | What each status's glyph says to assistive technology: "Information", "Success", "Warning", "Error".                                    |
@@ -29,8 +29,8 @@ at the bottom viewport edge on --layer-5, a `white` scope with a
 
 ### useToastManager
 
-Adds, updates and closes toasts from inside a ToastProvider, with the
-§10.17 rules applied: warning, danger and action toasts persist, the
+Adds, updates and closes toasts from inside a ToastProvider, with its
+rules applied: warning, danger and action toasts persist, the
 rest stay at least 6 s, and danger is announced assertively.
 
 **useToastManager Return Value:**
@@ -55,7 +55,7 @@ An action cell's button props: its label (`children`, title case), `onClick`, `a
 type ToastAction = {
   /**
    * A destructive action ("Discard Notes"): the label takes the danger ink,
-   * --role-danger-text [D192]. Default `false`.
+   * --role-danger-text. Default `false`.
    */
   destructive?: boolean;
 };
@@ -71,7 +71,7 @@ type ToastData = { actions?: ToastAction[] };
 
 ### ToastManager
 
-The toast manager with the §10.17 rules applied.
+The toast manager with the rules applied.
 
 ```typescript
 type ToastManager = {
@@ -94,9 +94,9 @@ Options for a toast.
 type ToastOptions = {
   /** Reuse an id to replace a showing toast. */
   id?: string;
-  /** The message's lead, in `type-body-ui` at --font-weight-6 ("3 items removed"). */
+  /** The message's lead, in `typeBodyUi` at --font-weight-6 ("3 items removed"). */
   title?: React.ReactNode;
-  /** The rest of the message, in `type-body-ui`; up to 3 lines at base. */
+  /** The rest of the message, in `typeBodyUi`; up to 3 lines at base. */
   description?: React.ReactNode;
   /**
    * `info` ○, `success` ●, `warning` ▲ or `danger` ◆, each with its inner
@@ -105,10 +105,10 @@ type ToastOptions = {
    */
   status?: ToastStatus;
   /**
-   * Action cells: full-height `type-button` text cells with title-case
+   * Action cells: full-height `typeButton` text cells with title-case
    * labels ("Undo", "View Order"). A toast with actions persists. While an
    * action runs, update it with `aria-busy` and an "-ing…" label ("Undoing…").
-   * A destructive action sets `destructive`, which draws its label red [D192].
+   * A destructive action sets `destructive`, which draws its label red.
    */
   actions?: ToastAction[];
   /**
@@ -140,7 +140,7 @@ type ToastProviderProps = {
    * @base-ui /react, to add toasts from outside React.
    */
   toastManager?: ToastManager;
-  /** Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default [D133]. */
+  /** Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default. */
   primary?:
     | 'ruby'
     | 'olive'

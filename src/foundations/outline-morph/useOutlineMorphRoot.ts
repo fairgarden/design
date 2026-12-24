@@ -78,7 +78,7 @@ const TYPING_REASONS: ReadonlySet<string> = new Set(['input-change', 'input-clea
 
 /**
  * The typing policy for fields that open while typing (Combobox,
- * Autocomplete, Search) [D204]. Explicit opens morph (a press in the
+ * Autocomplete, Search). Explicit opens morph (a press in the
  * field, the chevron, the arrow keys), and so does the first open of a
  * focus session, even when typing caused it. After that, opens and closes
  * caused by typing are instant, so the list keeps up with the keys; a close

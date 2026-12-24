@@ -7,19 +7,19 @@
 ### Field
 
 A Base UI Field.Root: the stack of label, control, description and error.
-Validation follows §10.2: validate on submit, then on blur for a field
+Validation runs on submit, then on blur for a field
 that has already failed (`validationMode` on the Form).
 
 **Field Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                              |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the label, description and, by inheritance, the&#xA;control's edge, value and focus ring. Never defaulted \[D133].  |
-| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Unused at rest; while the field is invalid the&#xA;danger scale replaces it on the error and the control (§10.1). |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                      |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------- |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the label, description and, by inheritance, the&#xA;control's edge, value and focus ring. Never defaulted.  |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Unused at rest; while the field is invalid the&#xA;danger scale replaces it on the error and the control. |
 
 ### FieldDescription
 
-Helper text: `type-caption` in `--role-muted`, `--size-px-1` below the
+Helper text: `typeCaption` in `--role-muted`, `--size-px-1` below the
 box; sentence case. Base UI links it to the control with
 `aria-describedby`.
 
@@ -27,28 +27,27 @@ box; sentence case. Base UI links it to the control with
 
 The error message, shown by Base UI while the field is invalid (or for
 the `match` it names): the danger glyph in `--role-status`, then the
-message in `type-caption` at `--font-weight-6` in `--primary12`. Word it
-as what happened plus how to fix it (§1.9.2). Without children it shows
+message in `typeCaption` at `--font-weight-6` in `--primary12`. Word it
+as what happened plus how to fix it. Without children it shows
 the browser's validation message, which is in the browser's language, not
 the page's.
 
 ### FieldLabel
 
-The field label: `type-field-label` in `--primary12`, authored in title
-case up to about four words, sentence case for longer or question labels
-\[D160]. For a Select or Combobox trigger pass `nativeLabel={false}`: the
+The field label: `typeFieldLabel` in `--primary12`, authored in title
+case up to about four words, sentence case for longer or question labels. For a Select or Combobox trigger pass `nativeLabel={false}`: the
 label then renders a `div` that focuses the control without opening it.
 
 **FieldLabel Props:**
 
-| Prop   | Type              | Default | Description                                                                                                                                                    |
-| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| marker | `React.ReactNode` | -       | The marker, after the label, part of it and in its ink (§10.1):&#xA;"(optional)", or "(required)" where most fields are optional. Never an&#xA;asterisk alone. |
+| Prop   | Type              | Default | Description                                                                                                                                            |
+| :----- | :---------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| marker | `React.ReactNode` | -       | The marker, after the label, part of it and in its ink:&#xA;"(optional)", or "(required)" where most fields are optional. Never an&#xA;asterisk alone. |
 
 ### useFieldInvalid
 
 True while the nearest Field is invalid. Text-entry and select controls
-read it to take the danger scale as their `secondary` (§10.1) \[D129].
+read it to take the danger scale as their `secondary`.
 
 **useFieldInvalid Return Value:**
 
@@ -70,7 +69,7 @@ type ReturnValue = boolean;
 
 ### dangerScale
 
-The §1.5.4 danger scale, passed as `secondary` while a field is invalid \[D129].
+The danger scale, passed as `secondary` while a field is invalid.
 
 ```typescript
 type dangerScale = 'red';

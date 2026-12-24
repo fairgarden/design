@@ -57,7 +57,7 @@ export type FormProps<Values extends Record<string, unknown> = Record<string, un
    * unless the person has done something since. Give the solid submit its "-ing…" label ("Sending…").
    */
   busy?: boolean
-  /** Primary Radix scale: structure and inherited control roles. Never defaulted [D133]. */
+  /** Primary Radix scale: structure and inherited control roles. Never defaulted. */
   primary?: FormVariants['primary']
   /** Secondary Radix scale: accepted, unused. */
   secondary?: FormVariants['secondary']
@@ -143,8 +143,7 @@ function focusSubmission(form: HTMLElement, { from, controls }: Submission): HTM
 
 /**
  * A Base UI Form, one column at `--size-sm`. Base UI validates on submit,
- * then re-validates failed fields as they change (§10.2 asks for blur;
- * pass `validationMode="onBlur"` to a Field that should wait for it).
+ * then re-validates failed fields as they change (pass `validationMode="onBlur"` to a Field that should wait for it).
  * Order: an optional `FormSummary`, fields and fieldsets, then
  * `FormActions`. A closed Accordion or Collapsible panel opens when a field
  * inside it fails, so the failing field can take focus.
@@ -296,7 +295,7 @@ export interface FormSummaryError {
 
 /** Props for FormSummary. */
 export interface FormSummaryProps {
-  /** The heading, in `type-subhead`: "Fix 2 fields to continue". */
+  /** The heading, in `typeSubhead`: "Fix 2 fields to continue". */
   title: React.ReactNode
   /** The failing fields, each a link that moves focus to its control. */
   errors: readonly FormSummaryError[]
@@ -305,7 +304,7 @@ export interface FormSummaryProps {
 }
 
 /**
- * The error summary at the top of the form (§10.2): the danger Alert with
+ * The error summary at the top of the form: the danger Alert with
  * a heading and a link to each failing field. Render it only while there
  * are errors; it takes focus when it appears.
  */
@@ -391,7 +390,7 @@ export type FormActionsProps = React.ComponentPropsWithRef<'div'>
 /**
  * The action row, `--size-px-5` below the last field. Author the solid
  * submit (`size="lg"`) last: it shows first and full width at base, and
- * last (rightmost) from `--md-n-above` [D106].
+ * last (rightmost) from `--md-n-above`.
  */
 export function FormActions(props: FormActionsProps) {
   const { className, ...rest } = props

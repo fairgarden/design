@@ -22,7 +22,7 @@ right, and the extra grows.
 | active     | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | This box holds the transition names now. Exactly one box of a pair is active at a time. Default `false`.                                                                                                                  |
 | as         | `'div' \| 'span'`                                                                                                                                                                                                                                                                                                                                  | -       | `span` inside phrasing-only hosts such as a `<button>`. Default `'div'`.                                                                                                                                                  |
 | collapsed  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Trigger-sized state: the field edge color (`--role-rule`), hover edge step, focus-ring hand-off. Default `false`.                                                                                                         |
-| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edges (hover and expanded `--primary12`), face&#xA;(`--primary1`), focus ring. Never defaulted; omitted, it inherits the&#xA;scope \[D133].                                                          |
+| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edges (hover and expanded `--primary12`), face&#xA;(`--primary1`), focus ring. Never defaulted; omitted, it inherits the&#xA;scope.                                                                  |
 | secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared color contract; no part draws in it today. Never defaulted.                                                                                                                |
 | sheet      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The expanded box is the dialog's sheet below `--md-n-above`. The box keeps&#xA;its radius and frame; the owner insets the host by the page margin (and&#xA;the safe areas). Marks the rows `data-sheet`. Default `false`. |
 | children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `ExpandingBoxMain`, then an optional `ExpandingBoxExtra`, then anything else (unnamed, such as a stats row).                                                                                                              |
@@ -144,7 +144,7 @@ type ExpandingBoxProps = {
   /**
    * Primary Radix scale: edges (hover and expanded `--primary12`), face
    * (`--primary1`), focus ring. Never defaulted; omitted, it inherits the
-   * scope [D133].
+   * scope.
    */
   primary?:
     | 'olive'
@@ -227,7 +227,7 @@ type StartExpandingTransitionOptions = {
    * trigger (default: the root): `--fgd-outline-morph: none` there, or the
    * direction's duration token (`--fgd-duration-expand` to open,
    * `--fgd-duration-collapse` to close) resolving to 0, applies the update
-   * at once [D204].
+   * at once.
    */
   source?: Element | null;
 };

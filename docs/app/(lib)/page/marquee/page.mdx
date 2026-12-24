@@ -1,12 +1,12 @@
 # Marquee
 
-A thin, loud scene divider of brand phrases or short social proof, once per page. It is static only: it never scrolls, clips or animates, so it has no motion control and renders the same under every motion preference.
+A thin, loud divider of brand phrases or short social proof, set large in capitals. For a pause inside one band use a [Section Divider](../section-divider/page.mdx), and for numbers use a [Stat](../../data/stat/page.mdx) row.
 
 ```tsx
 import { Marquee } from '@fairgarden/design/page/marquee'
 ```
 
-Place it full width in its band; it sets its own content container. `phrases` are set once in `type-marquee` caps, separated by solid dots, at least 48 px tall and never clipped: up to two lines at base, one from 768 px. Never put facts a reader needs in it.
+Place it full width in its band. It sets its own content container.
 
 ## Field, page ground and ticker
 
@@ -14,15 +14,33 @@ import { DemoMarqueeGrounds } from './demos/grounds'
 
 <DemoMarqueeGrounds.Title />
 
-By default the phrases sit in a full-container `forest` field, with its radius and its one-ink edge; `field` also takes `leaf` or `amber` within their rations, and `fielded={false}` runs the phrases on the page ground. A field keeps at least a gutter of page ground from any other field and never touches the night footer. `drawing` hangs an illustration from the field's bottom edge, a quarter of it tucked under the field (312 px, 152 px below 768 px). `kind="ticker"` carries serif sentences on the page ground between two full-bleed rules.
+By default the phrases sit in a `forest` field as wide as the content container. `field` takes `leaf` or `amber` in its place, and `fielded={false}` runs the phrases on the page ground. `drawing` hangs an illustration from the field’s bottom edge. `kind="ticker"` sets serif sentences on the page ground.
 
 <DemoMarqueeGrounds />
 
 [See Demo](./demos/grounds/)
 
-## In print
+## System
 
-The phrases print once, centered, in black between two 1.5 pt rules; the field's fill and frame drop. A hanging drawing prints whole, in the flow.
+<Rules>
+
+<Rule id="MARQUEE-1">**One Marquee to a page.** It marks a change of scene. A fact somebody needs is never only in it.</Rule>
+
+<Rule id="MARQUEE-2">**It never runs.** Its words stand still, so it needs no pause button.</Rule>
+
+<Rule id="MARQUEE-3">**Every phrase is shown whole, once.** Two lines at most on a phone and one from 768 px, with a solid 5 px dot between phrases. The run is at least 48 px tall.</Rule>
+
+<Rule id="MARQUEE-4">**Its field is `forest`, `leaf` or `amber`.** It has straight edges and one ink, and keeps a gutter of page ground from any other field and from the footer.</Rule>
+
+<Rule id="MARQUEE-5">**A drawing may hang from its bottom edge.** A quarter of it is tucked under the field. It is 152 px tall, and 312 px from 768 px, in `--primary12` line.</Rule>
+
+<Rule id="MARQUEE-6">**A `ticker` is sentences, not phrases.** They are set in the italic text serif between two full-width rules, on the page ground and never in a field.</Rule>
+
+<Rule id="MARQUEE-7">**It prints once, centered, between two 1.5 pt rules.** The field’s fill and edge go. A hanging drawing prints whole, under the phrases.</Rule>
+
+</Rules>
+
+See also [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing moves by itself), [BAND-6](../../overview/grounds/page.mdx#BAND-6) (each field color once to a page) and [VOICE-3](../../overview/voice/page.mdx#VOICE-3) (one playful word to a view).
 
 ## API Reference
 
@@ -31,8 +49,6 @@ import { TypesMarquee } from './types'
 <TypesMarquee />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.12 (marquee band; static only per D169, a field or the page ground per D180).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

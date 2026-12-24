@@ -16,7 +16,7 @@ import {
 } from '@fairgarden/design/content/membership-card'
 ```
 
-The card is the organization’s band over a body composed of parts, placed by area in any order: `MembershipCardPhoto`, `MembershipCardName`, `MembershipCardFacts` (a fact can take a `date`, shown in the locale’s style) and `MembershipCardCode`. An opaque face with an ink edge at the bank card’s proportions, at most about its true size on screen and exactly 85.6 × 54 mm in print, ready to cut out. It holds the organization, the member, their number and level, the date it runs to in the locale’s style, a photo, and a code for check-in.
+The card is the organization’s band over a body of parts, which find their own places in whatever order they come: `MembershipCardPhoto`, `MembershipCardName`, `MembershipCardFacts` and `MembershipCardCode`. A fact can take a `date`, shown in the locale’s style.
 
 ## A card
 
@@ -24,7 +24,7 @@ import { DemoMembershipCardCard } from './demos/card'
 
 <DemoMembershipCardCard.Title />
 
-The code is the app’s: render a QR code with any library and put it in `MembershipCardCode`, 64 px square. The band takes the secondary’s step 9 with its text-safe ink.
+The code is the app’s: render a QR code with any library and put it in `MembershipCardCode`.
 
 <DemoMembershipCardCard />
 
@@ -36,11 +36,31 @@ import { DemoMembershipCardTwoSided } from './demos/two-sided'
 
 <DemoMembershipCardTwoSided.Title />
 
-`MembershipCardSides` holds a front and a `MembershipCardBack`. The back puts the code at its start, 120 px square, and `MembershipCardLink` beside it: the address the code holds, written out for whoever can’t scan it, a link on screen. Its `label` says what it is, and it shows the address without its protocol unless given its own words. The faces sit side by side, and one above the other where both don’t fit. In print they join at a dashed fold line: cut around the pair, fold it on the line, and the back reads when the card is turned over like a page.
+`MembershipCardSides` holds a front and a `MembershipCardBack`. The back takes a `MembershipCardCode` and a `MembershipCardLink`: the address the code holds, a link on screen. Its `label` says what it is, and it shows the address without its protocol unless given its own words.
 
 <DemoMembershipCardTwoSided />
 
 [See Demo](./demos/two-sided/)
+
+## System
+
+<Rules>
+
+<Rule id="MEMBERSHIP-CARD-1">**It holds what somebody at a door asks for, and nothing more.** The organization, the member, their number and level, the date it runs to, a photo and a code.</Rule>
+
+<Rule id="MEMBERSHIP-CARD-2">**It has the shape and about the size of a bank card.** It is 85.6 to 54, and 320 px wide at most. In large text it grows taller, so that no word is lost.</Rule>
+
+<Rule id="MEMBERSHIP-CARD-3">**It has a 2 px ink edge, 16 px corners and one band of color.** The band takes the secondary’s step 9 and the ink that is safe on it. The rest is the plain face.</Rule>
+
+<Rule id="MEMBERSHIP-CARD-4">**The code is 64 px on a front and 120 px on a back.** The back writes out its address beside it, for whoever can’t scan it.</Rule>
+
+<Rule id="MEMBERSHIP-CARD-5">**Two faces stand side by side, or one over the other where both don’t fit.** Under 264 px, or in large text, a face stacks its parts: photo, name, facts, code.</Rule>
+
+<Rule id="MEMBERSHIP-CARD-6">**On paper it is exactly 85.6 by 54 mm, ready to cut out.** The band and the code print solid. Two faces join at a dashed line: cut around the pair and fold it there, and the back reads when the card is turned like a page.</Rule>
+
+</Rules>
+
+See also [COLOR-10](../../overview/color/page.mdx#COLOR-10) (words on a solid fill), [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line means) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
 
 ## API Reference
 
@@ -87,8 +107,6 @@ import { TypesMembershipCard, TypesMembershipCardAdditional } from './types'
 <TypesMembershipCardAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.27 (membership card).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

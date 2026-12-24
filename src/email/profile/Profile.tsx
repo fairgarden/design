@@ -29,7 +29,7 @@ import { Image } from '../image/Image'
  * initials print black on white.
  */
 
-/** The four profile builds (§12.15). */
+/** The four profile builds. */
 export type ProfileKind = 'byline' | 'author' | 'bio' | 'team'
 
 interface ProfileState {
@@ -107,7 +107,7 @@ export interface ProfileProps {
    * square photos with names and roles, 2-up, 1-up below 480 px.
    */
   kind: ProfileKind
-  /** Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: only the name-link and contact-link underlines (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
@@ -116,7 +116,7 @@ export interface ProfileProps {
 }
 
 /**
- * The profile (§12.15) in email. A byline holds `ProfilePortrait`,
+ * The profile in email. A byline holds `ProfilePortrait`,
  * `ProfileName` and `ProfileDate`; an author block `ProfilePortrait`,
  * `ProfileName`, `ProfileBio`; a bio row `ProfilePortrait` and
  * `ProfileDetails` (name, role, bio, links); a team `ProfileTeam` of
@@ -210,7 +210,7 @@ export function Profile(props: ProfileProps) {
   return root(items)
 }
 
-/** The portrait's size per kind (§12.15 Tokens): byline sm, author md, bio and team lg. */
+/** The portrait's size per kind: byline sm, author md, bio and team lg. */
 const kindSizes: Record<ProfileKind, PortraitSize> = { byline: 'sm', author: 'md', bio: 'lg', team: 'lg' }
 
 /** Props for ProfilePortrait: the photo or the initials, the size and the color axes. */
@@ -233,12 +233,11 @@ export interface ProfilePortraitProps {
 }
 
 /**
- * The portrait: an Avatar (§10.12) sized by the kind (byline 32 px, author
+ * The portrait: an Avatar sized by the kind (byline 32 px, author
  * 40 px, bio 64 px), with its ring, taking the profile's `primary` and
  * `secondary` unless given its own. A photo (`src`), set through the email
  * Image with `radius="round"`, or the initials face: `--primary1` with
- * `--primary12` caps in the UI sans at weight 700, a nested white face
- * [D144]. Blocked, a photo keeps its ring and size. Outlook on Windows
+ * `--primary12` caps in the UI sans at weight 700, a nested white face. Blocked, a photo keeps its ring and size. Outlook on Windows
  * draws it square. In print the ring is `--border-size-1` and the photo
  * grayscale.
  */
@@ -284,8 +283,8 @@ export interface ProfileNameProps {
 }
 
 /**
- * The name in `--primary12`: `type-itemhead` for the author block, bio row
- * and team, `type-body-ui` at `--font-weight-6` in a byline ("By Name").
+ * The name in `--primary12`: `typeItemhead` for the author block, bio row
+ * and team, `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
  * Renders `<h3>`, or `<span>` in a byline.
  */
 export function ProfileName(props: ProfileNameProps) {
@@ -322,7 +321,7 @@ export function ProfileName(props: ProfileNameProps) {
 export type ProfileNameLinkProps = CardTitleLinkProps
 
 /**
- * The profile's one link, inside `ProfileName`: a §9.3 title Link, as the
+ * The profile's one link, inside `ProfileName`: a title Link, as the
  * email Card's title link is. No rest underline; hover takes
  * `--role-link-hover` and the `--role-accent` underline where the client
  * supports hover. Its hit area is the name only. In print it is followed
@@ -337,7 +336,7 @@ export interface ProfileRoleProps {
   children?: React.ReactNode
 }
 
-/** Role or affiliation: `type-label` caps in `--primary12`. Former members say so in words ("Former board chair"); never dim them. */
+/** Role or affiliation: `typeLabel` caps in `--primary12`. Former members say so in words ("Former board chair"); never dim them. */
 export function ProfileRole(props: ProfileRoleProps) {
   const scope = emailScope(props)
   const part = textPart(scope, 'label')
@@ -353,7 +352,7 @@ export interface ProfileBioProps {
   children?: React.ReactNode
 }
 
-/** A short bio or description, 3–5 lines of `type-body-ui` in `--primary12`; prints in full. */
+/** A short bio or description, 3–5 lines of `typeBodyUi` in `--primary12`; prints in full. */
 export function ProfileBio(props: ProfileBioProps) {
   const scope = emailScope(props)
   const part = textPart(scope, 'bodyUi')
@@ -415,7 +414,7 @@ export interface ProfileDateProps {
   children?: React.ReactNode
 }
 
-/** The byline date, after a "·" separator: `type-caption` in `--primary12`, on one line. Pass `dateTime`. */
+/** The byline date, after a "·" separator: `typeCaption` in `--primary12`, on one line. Pass `dateTime`. */
 export function ProfileDate(props: ProfileDateProps) {
   const { dateTime, children } = props
   const scope = emailScope(props)

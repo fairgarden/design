@@ -26,7 +26,7 @@
 
 ## Field
 
-Wires every control's label, description and error: a Base UI Field.Root whose label, control, description and error stack in that order.
+Wires every control’s label, description and error: a Base UI Field.Root whose label, control, description and error stack in that order.
 
 ![Field: states](../../../public/forms/field/demos/states.png)
 
@@ -38,6 +38,7 @@ Wires every control's label, description and error: a Base UI Field.Root whose l
   - States
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
     - Field
     - FieldLabel
@@ -60,7 +61,7 @@ Wires every control's label, description and error: a Base UI Field.Root whose l
 
 ## Fieldset
 
-Groups controls that answer one question, such as an address or a contact preference, and every checkbox or radio group. A native `fieldset` on Base UI's Fieldset, with its legend first.
+Groups controls that answer one question, such as an address or a contact preference, and every checkbox or radio group. A native `fieldset` on Base UI’s Fieldset, with its legend first.
 
 ![Fieldset: variants and states](../../../public/forms/fieldset/demos/variants.png)
 
@@ -72,6 +73,7 @@ Groups controls that answer one question, such as an address or a contact prefer
   - Variants and states
   - Primary scale
   - On grounds
+  - System
   - API Reference
     - Fieldset
     - FieldsetLegend and FieldsetLeader
@@ -104,6 +106,7 @@ Anything submitted: a Base UI Form, one column at `--size-sm`, with an error sum
   - Reset by the app
   - Primary scale
   - On grounds
+  - System
   - API Reference
     - Form
     - FormSummary
@@ -124,7 +127,7 @@ Anything submitted: a Base UI Form, one column at `--size-sm`, with an error sum
 
 ## Input
 
-Single-line text, email, password, telephone and URL, plus multi-line text: Base UI's Input (Field.Control) in the field box, inside a `Field`.
+Single-line text, email, password, telephone and URL, plus multi-line text: Base UI’s Input (Field.Control) in the field box, inside a `Field`.
 
 ![Input: variants and states](../../../public/forms/input/demos/states.png)
 
@@ -136,6 +139,7 @@ Single-line text, email, password, telephone and URL, plus multi-line text: Base
   - Variants and states
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Input
@@ -148,7 +152,7 @@ Single-line text, email, password, telephone and URL, plus multi-line text: Base
 
 ## Number Field
 
-Quantities, amounts and measurements where stepping helps: Base UI's NumberField, inside a `Field`. Codes that only look like numbers, such as postcodes and phone numbers, are Input; approximate values across a range use Slider.
+Quantities and measurements where stepping helps: Base UI’s NumberField, inside a `Field`. Codes that only look like numbers, such as postal codes and phone numbers, are Input; money is a [Currency Field](../currency-field/page.mdx); approximate values across a range use Slider.
 
 ![Number Field: kinds and states](../../../public/forms/number-field/demos/states.png)
 
@@ -160,6 +164,7 @@ Quantities, amounts and measurements where stepping helps: Base UI's NumberField
   - Kinds and states
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
 - Exports:
   - NumberField
@@ -172,7 +177,7 @@ Quantities, amounts and measurements where stepping helps: Base UI's NumberField
 
 ## Select
 
-One choice from a known list of about 5–15 options: Base UI's Select, inside a `Field`. For 2–4 options that should stay visible use Radio or Toggle Group; for long or searchable lists use Combobox.
+One choice from a known list of about 5–15 options: Base UI’s Select, inside a `Field`. For 2–4 options that should stay visible use Radio or Toggle Group; for long or searchable lists use Combobox.
 
 ![Select: variants and states](../../../public/forms/select/demos/states.png)
 
@@ -185,6 +190,7 @@ One choice from a known list of about 5–15 options: Base UI's Select, inside a
   - Primary and secondary
   - On grounds
   - Outline morph
+  - System
   - API Reference
     - Select
     - SelectItem, SelectGroup and SelectSeparator
@@ -206,7 +212,7 @@ One choice from a known list of about 5–15 options: Base UI's Select, inside a
 
 ## Combobox
 
-A value chosen from a filtered list, such as countries, species or members, with optional multiple selection shown as chips: Base UI's Combobox, inside a `Field`. Under about 15 options, use Select.
+A value chosen from a filtered list, such as countries, species or members, with optional multiple selection shown as chips: Base UI’s Combobox, inside a `Field`. Under about 15 options, use Select.
 
 ![Combobox: single, multiple and states](../../../public/forms/combobox/demos/states.png)
 
@@ -219,6 +225,7 @@ A value chosen from a filtered list, such as countries, species or members, with
   - Primary and secondary
   - On grounds
   - Outline morph
+  - System
   - API Reference
 - Exports:
   - Combobox
@@ -231,7 +238,7 @@ A value chosen from a filtered list, such as countries, species or members, with
 
 ## Autocomplete
 
-Free text with suggestions, where any value is valid and suggestions help, such as addresses: Base UI's Autocomplete, inside a `Field`. Site and collection search compose it in Search.
+Free text with suggestions, where any value is valid and suggestions help, such as addresses: Base UI’s Autocomplete, inside a `Field`. Site and collection search compose it in Search.
 
 ![Autocomplete: suggestions and states](../../../public/forms/autocomplete/demos/states.png)
 
@@ -244,6 +251,7 @@ Free text with suggestions, where any value is valid and suggestions help, such 
   - Primary and secondary
   - On grounds
   - Outline morph
+  - System
   - API Reference
 - Exports:
   - Autocomplete
@@ -256,7 +264,7 @@ Free text with suggestions, where any value is valid and suggestions help, such 
 
 ## Search
 
-Where typing beats browsing: site and collection search on Base UI's Autocomplete, in a `search` landmark. Don't make search the only route into content that also needs browsing, and pick a Combobox for one value from a long known set.
+Where typing beats browsing: site and collection search on Base UI’s Autocomplete, in a `search` landmark.
 
 ![Search: kinds and states](../../../public/forms/search/demos/states.png)
 
@@ -269,6 +277,7 @@ Where typing beats browsing: site and collection search on Base UI's Autocomplet
   - Primary and secondary
   - On grounds
   - Outline morph
+  - System
   - API Reference
 - Exports:
   - Search
@@ -294,6 +303,7 @@ A Base UI Checkbox in its own label row for independent yes/no choices, and the 
   - Option cards and ledger rows
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
     - Checkbox
     - CheckboxGroup
@@ -324,6 +334,7 @@ A Base UI Radio in its own label row, always inside a Radio Group, for one choic
   - Option pills and swatches
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
     - Radio
     - RadioGroup
@@ -344,7 +355,7 @@ A Base UI Radio in its own label row, always inside a Radio Group, for one choic
 
 ## Switch
 
-A Base UI Switch for a setting that takes effect the moment it flips, with a label and an "On" / "Off" state word.
+A Base UI Switch for a setting that takes effect the moment it flips, with a label and an “On” / “Off” state word.
 
 ![Switch: states](../../../public/forms/switch/demos/states.png)
 
@@ -356,6 +367,7 @@ A Base UI Switch for a setting that takes effect the moment it flips, with a lab
   - States
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Switch
@@ -380,6 +392,7 @@ A Base UI Slider for approximate values where relative position matters: an outl
   - States
   - Primary scale
   - On grounds
+  - System
   - API Reference
     - Additional types
 - Exports:
@@ -403,6 +416,7 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
 
 - Sections:
   - Dates
+  - System
   - API Reference
     - DateField
     - DateRangeField
@@ -442,6 +456,7 @@ Files added to a record, such as a member’s documents, a receipt or the minute
 
 - Sections:
   - Attachments
+  - System
   - API Reference
     - FileUpload
     - FileList
@@ -476,6 +491,7 @@ A postal address, in the order its country writes it.
 
 - Sections:
   - A mailing address
+  - System
   - API Reference
     - AddressField
     - Additional types
@@ -502,6 +518,7 @@ Money typed and money chosen: a dues payment, a donation, a budget line.
 
 - Sections:
   - A gift
+  - System
   - API Reference
     - CurrencyField
     - AmountPicker

@@ -6,7 +6,9 @@ Who did what to a record, and when: a member’s history, a document’s version
 import { ActivityFeed, ActivityItem } from '@fairgarden/design/content/activity'
 ```
 
-An ordered list, newest first, each entry’s [Avatar](../../feedback/avatar/page.mdx) on the [Timeline](../timeline/page.mdx)’s dashed spine. An entry without an avatar takes a ringed dot. `detail` links what changed: a [Text Diff](../text-diff/page.mdx), a document.
+Each `ActivityItem` is a sentence: the `actor`, then what they did as its `children`. It takes the [Avatar](../../feedback/avatar/page.mdx) of whoever did it, its `time`, and what changed as its `detail`: a link, a [Text Diff](../text-diff/page.mdx), a document.
+
+For planned stages or an agenda, use a [Timeline](../timeline/page.mdx). For what people say to each other, use [Comments](../comments/page.mdx).
 
 ## History
 
@@ -14,11 +16,29 @@ import { DemoActivityFeedHistory } from './demos/history'
 
 <DemoActivityFeedHistory.Title />
 
-Word each entry as a sentence after the actor’s name, and pass the time as a `<time>` element worded by the app. Where nobody did it, a deadline that passed or a step the app took itself, leave `actor` out and word the whole sentence.
+An amendment’s path. Nobody closed the comments, so that entry has no `actor`. Pass each time as a `<time>` element your app words.
 
 <DemoActivityFeedHistory />
 
 [See Demo](./demos/history/)
+
+## System
+
+<Rules>
+
+<Rule id="ACTIVITY-1">**The newest entry is first, and each is one thing done.** What it led to is an entry of its own.</Rule>
+
+<Rule id="ACTIVITY-2">**An entry is a sentence that starts with who did it.** The name is bold, and the rest is in the past tense: “Maya Ortiz proposed an amendment to Article IV”. Where nobody did it, as when a deadline passes, the words are the whole sentence: “Comments closed”.</Rule>
+
+<Rule id="ACTIVITY-3">**The time stands under the sentence, in the muted ink.** What changed comes after it, as a link or a short passage.</Rule>
+
+<Rule id="ACTIVITY-4">**A dashed line runs from one avatar to the next.** It is 1 px, in `--role-rule`. An entry without an avatar has a ringed dot in its place, so the line is never broken.</Rule>
+
+<Rule id="ACTIVITY-5">**It is one column at every width, and paper never splits an entry.**</Rule>
+
+</Rules>
+
+See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line means), [TYPE-7](../../overview/typography/page.mdx#TYPE-7) (one change makes the emphasis) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
 
 ## API Reference
 
@@ -37,8 +57,6 @@ import { TypesActivityFeed, TypesActivityFeedAdditional } from './types'
 <TypesActivityFeedAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.24 (activity feed).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

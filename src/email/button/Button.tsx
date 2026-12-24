@@ -14,17 +14,17 @@ import type { PrimaryScale, RadixScale } from '../../utils/scales'
 export interface ButtonProps {
   /** Where the button goes: every email button is a link. */
   href: string
-  /** `outline` (default) is the outline twin; `solid` is the email's primary action, filled with the scope's action scale; `text` is a text button whose glyph trails (§9.2). */
+  /** `outline` (default) is the outline twin; `solid` is the email's primary action, filled with the scope's action scale; `text` is a text button whose glyph trails. */
   variant?: 'solid' | 'outline' | 'text'
   /** Fixed height: `sm` 32 px, `md` 40 px (default), `lg` 48 px, `xl` 56 px for the email's single transactional action. */
   size?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Marks a destructive action (cancel a gift, unsubscribe from all): the danger (red) roles replace the action and primary inks in every variant [D192]. Default `false`. */
+  /** Marks a destructive action (cancel a gift, unsubscribe from all): the danger (red) roles replace the action and primary inks in every variant. Default `false`. */
   destructive?: boolean
-  /** Primary Radix scale, from the primary roster: the outline edge and labels. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale, from the primary roster: the outline edge and labels. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the `solid` fill and the `text` glyph. Omitted, `solid` falls back to the scope's action scale. */
   secondary?: RadixScale
-  /** One optional functional glyph (§6.10), inline tier. Inline SVG, which Gmail and Outlook on Windows drop: the label must say everything. */
+  /** One optional functional glyph, inline tier. Inline SVG, which Gmail and Outlook on Windows drop: the label must say everything. */
   icon?: IconName
   /** Which side of the label the glyph sits on (a `text` Button's chevron trails). Default `start`. */
   iconPosition?: 'start' | 'end'
@@ -32,14 +32,14 @@ export interface ButtonProps {
   target?: string
   /** The link's `rel`. */
   rel?: string
-  /** The label: verb plus object, authored in title case [D160]. */
+  /** The label: verb plus object, authored in title case. */
   children?: React.ReactNode
 }
 
 const heights = { sm: sizePx[7], md: controlPx.md, lg: sizePx[8], xl: controlPx.xl } as const
 const roles: Record<NonNullable<ButtonProps['size']>, TypeRole> = { sm: 'buttonSm', md: 'button', lg: 'button', xl: 'buttonLg' }
 
-/** The solid variant's action alias (button.module.css `.solid`, layer variants) [D133, D208]. */
+/** The solid variant's action alias (button.module.css `.solid`, layer variants). */
 const actionAlias: Record<string, string> = {
   ...Object.fromEntries(Array.from({ length: 12 }, (_, step) => [`--secondary${step + 1}`, `var(--action${step + 1})`])),
   '--secondary-contrast': 'var(--action-contrast)',
@@ -48,10 +48,10 @@ const actionAlias: Record<string, string> = {
 }
 
 /**
- * The Button (§9.2) as an email link: React Email's Button (its Outlook
+ * The Button as an email link: React Email's Button (its Outlook
  * padding included) for the contained builds and its Link for the text
  * button, in the same three builds, four heights, type roles, edges and
- * colors, resolved in the button's own scope [D148]. React Email's Button
+ * colors, resolved in the button's own scope. React Email's Button
  * sets its label in a span at `line-height: 120%`; the vertical padding is
  * what is left of the height, so the label sits where the web's flex
  * centring puts it.
@@ -60,7 +60,7 @@ const actionAlias: Record<string, string> = {
  * Disabled and busy states have no email equivalent.
  *
  * In print (button.module.css): every email button navigates, so it prints
- * "Label (URL)", the URL cleaned (§7.6) after the web's gap; the outline
+ * "Label (URL)", the URL cleaned after the web's gap; the outline
  * twin's edge drops to `--border-size-1` and the text button's label is
  * underlined, as a link prints. A dark-mode client prints it light.
  */

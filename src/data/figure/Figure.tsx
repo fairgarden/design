@@ -106,7 +106,7 @@ export type FigureProps = React.ComponentPropsWithRef<'figure'> & {
   sideCaption?: boolean
   /**
    * Primary Radix scale: caption, label, credit and frames. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: FigureVariants['primary']
   /** Secondary Radix scale: unused by the figure itself. Never defaulted. */
@@ -145,7 +145,7 @@ export type FigureMediaProps = React.ComponentPropsWithRef<'div'>
 
 /**
  * The media box: an `img`, `svg` or chart. Photos fill the column;
- * technical figures keep their native width and never scale up [D78]. A
+ * technical figures keep their native width and never scale up. A
  * decorative photo (empty `alt`) is left out of print. On a plate it is the
  * nested `white` face, which takes the figure's `primary` and `secondary`.
  */
@@ -176,13 +176,13 @@ export type FigureCaptionProps = React.ComponentPropsWithRef<'figcaption'> & {
    * specimen sets and product sheets; for a crop, "Figure 001 (DETAIL)".
    */
   label?: React.ReactNode
-  /** The credit, in the same run: "Photo: Name / Program" (`type-small`). */
+  /** The credit, in the same run: "Photo: Name / Program" (`typeSmall`). */
   credit?: React.ReactNode
 }
 
 /**
- * The caption: the label in `type-data`, the caption text (the children)
- * in `type-caption` and the credit in `type-small`, all `--role-muted`.
+ * The caption: the label in `typeData`, the caption text (the children)
+ * in `typeCaption` and the credit in `typeSmall`, all `--role-muted`.
  * Number figures only where the text refers to them.
  */
 export function FigureCaption(props: FigureCaptionProps) {

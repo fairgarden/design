@@ -81,7 +81,7 @@ export const navigationMenu = cva(styles.base, {
   },
 })
 
-/** Panel classes: `kind` → dropdown (default) | overview | index [D182]. */
+/** Panel classes: `kind` → dropdown (default) | overview | index. */
 export const navigationMenuContent = cva(styles.content, {
   variants: {
     kind: {
@@ -97,7 +97,7 @@ export const navigationMenuContent = cva(styles.content, {
 
 type NavigationMenuVariants = VariantProps<typeof navigationMenu>
 
-/** The panel kinds of `navigationMenuContent` [D182]. */
+/** The panel kinds of `navigationMenuContent`. */
 export type NavigationMenuContentKind = NonNullable<
   VariantProps<typeof navigationMenuContent>['kind']
 >
@@ -122,7 +122,7 @@ export interface NavigationMenuFrame {
   currentPath?: string
 }
 
-/** Provided by the Navigation Bar (§11.5); a menu outside a bar uses its own `nav`. */
+/** Provided by the Navigation Bar; a menu outside a bar uses its own `nav`. */
 export const NavigationMenuFrameContext = React.createContext<NavigationMenuFrame>({})
 NavigationMenuFrameContext.displayName = 'NavigationMenuFrameContext'
 
@@ -161,7 +161,7 @@ type AnchorProp = PositionerProps['anchor']
 const TEXT_ENTRY = 'input, textarea, select, [role="combobox"], [contenteditable="true"]'
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
 
-/** A field inside the panel has focus: pointer leave must not close it [D182]. */
+/** A field inside the panel has focus: pointer leave must not close it. */
 function fieldHasFocus(container: HTMLElement | null): boolean {
   if (!container) return false
   const active = container.ownerDocument.activeElement
@@ -186,7 +186,7 @@ export type NavigationMenuProps = Omit<
 > & {
   /**
    * Primary Radix scale for the bar's parts: labels, bars and focus ring.
-   * Never defaulted; omitted, it inherits the scope [D133]. The panels keep
+   * Never defaulted; omitted, it inherits the scope. The panels keep
    * the `white` preset's scales.
    */
   primary?: NavigationMenuVariants['primary']
@@ -209,7 +209,7 @@ export type NavigationMenuProps = Omit<
 }
 
 /**
- * The desktop site navigation [D182]: a `nav` holding the
+ * The desktop site navigation: a `nav` holding the
  * bar's items. Triggers are buttons that open their panel on click, Enter,
  * Space or ArrowDown, and on hover intent under a mouse
  * (--fgd-delay-nav-open, closing --fgd-delay-nav-close after the pointer
@@ -466,13 +466,13 @@ export type NavigationMenuTriggerProps = BaseNavigationMenu.Trigger.Props & {
   /**
    * The path of the section this trigger opens (`/what-we-do`). While the
    * page lies in it, the trigger is the parent of current
-   * (`aria-current="true"`, the --border-size-2 bar) [D182].
+   * (`aria-current="true"`, the --border-size-2 bar).
    */
   section?: string
 }
 
 /**
- * A bar trigger: a button with a caps label (`type-label`, [D165]) and the
+ * A bar trigger: a button with a caps label (`typeLabel`,) and the
  * `expand_more` chevron in `--role-glyph`, which flips while open. It opens
  * its panel on click, Enter, Space, ArrowDown or mouse hover intent, never
  * on focus alone; the section's landing page is the panel's first link.
@@ -511,14 +511,13 @@ export function NavigationMenuTrigger(props: NavigationMenuTriggerProps) {
 /** Props for NavigationMenuLink: Base UI Link props. */
 export type NavigationMenuLinkProps = BaseNavigationMenu.Link.Props
 
-/** A panel row's Link classes: the list link's color-only hover, press and current [D181]. */
+/** A panel row's Link classes: the list link's color-only hover, press and current. */
 const panelLink = link({ kind: 'nav', list: true })
 
 /**
  * A link. In the bar it is a caps item with no rest underline; in a panel
- * it is a `type-body-ui` row at a `--fgd-size-hit` pitch in Link's list-link
- * build (`kind="nav"` with `list`), whose hover is `--role-link-hover` only
- * (§9.3) [D181]. `active` defaults to "its path is the current page"
+ * it is a `typeBodyUi` row at a `--fgd-size-hit` pitch in Link's list-link
+ * build (`kind="nav"` with `list`), whose hover is `--role-link-hover` only. `active` defaults to "its path is the current page"
  * (`aria-current="page"`); a bar link whose path is a prefix of the page is
  * the parent of current. Panel links close the panel on click.
  */
@@ -589,7 +588,7 @@ export type NavigationMenuContentProps = ContentBaseProps &
         kind: 'overview'
         /** The overview link, a `NavigationMenuFeatured`: the section's landing page, the panel's first link. */
         featured?: React.ReactNode
-        /** One §9.10 Search field under the overview row; the panel stays open while it has focus. */
+        /** One Search field under the overview row; the panel stays open while it has focus. */
         search?: React.ReactNode
         /** At most one `NavigationMenuPromo` card, in columns 9–12. */
         promo?: React.ReactNode
@@ -674,13 +673,13 @@ export function NavigationMenuContent(props: NavigationMenuContentProps) {
 
 /** Props for NavigationMenuFeatured: Base UI Link props plus the one-line description. */
 export type NavigationMenuFeaturedProps = BaseNavigationMenu.Link.Props & {
-  /** One line of `type-body-ui` in `--role-muted` under the link. */
+  /** One line of `typeBodyUi` in `--role-muted` under the link. */
   description?: React.ReactNode
 }
 
 /**
  * The overview link (`featured`): the trigger's own section landing page, a
- * `type-itemhead` serif link in `--role-heading` with a trailing › in
+ * `typeItemhead` serif link in `--role-heading` with a trailing › in
  * `--role-accent`, then its description. Put it in `featured`.
  */
 export function NavigationMenuFeatured(props: NavigationMenuFeaturedProps) {
@@ -714,7 +713,7 @@ export function NavigationMenuFeatured(props: NavigationMenuFeaturedProps) {
 
 /** Props for NavigationMenuGroup: `div` props, the heading and its optional link. */
 export type NavigationMenuGroupProps = Omit<React.ComponentProps<'div'>, 'children'> & {
-  /** The group heading, set in `type-label` caps. */
+  /** The group heading, set in `typeLabel` caps. */
   heading: React.ReactNode
   /** Makes the heading a link with a trailing ›, to the group's landing page. */
   href?: string
@@ -759,18 +758,18 @@ export function NavigationMenuGroup(props: NavigationMenuGroupProps) {
 export type NavigationMenuPromoProps = {
   /** The destination: the card's one Tab stop, its stretched title link. */
   href: string
-  /** The title, `type-itemhead`. */
+  /** The title, `typeItemhead`. */
   title: React.ReactNode
   /** A 16:9 image (an `img` with its `alt`). */
   image?: React.ReactNode
-  /** A two-line `type-body-ui` blurb. */
+  /** A two-line `typeBodyUi` blurb. */
   children?: React.ReactNode
   /** Class names for the card, added after its own. */
   className?: string
 }
 
 /**
- * The optional promo card of an `overview` panel (≤ 1 per panel): a §12.2
+ * The optional promo card of an `overview` panel (≤ 1 per panel): a
  * card with a 16:9 image, a stretched title link (one Tab stop) and a
  * blurb. Its hover is the title link's `--role-link-hover`; no shadow.
  */
@@ -824,7 +823,7 @@ export function NavigationMenuCategory(props: NavigationMenuCategoryProps) {
 export type NavigationMenuFeaturedBarProps = BaseNavigationMenu.Link.Props
 
 /**
- * The featured bar of an `index` panel: one `type-itemhead` link with a ›
+ * The featured bar of an `index` panel: one `typeItemhead` link with a ›
  * in `--role-glyph`, across both panes above a `--role-hairline` rule. Put
  * it in `featuredBar`.
  */
@@ -1026,7 +1025,7 @@ function SectionPanel({ section }: { section: SitemapSection }) {
 }
 
 /**
- * The bar's items built from the shared navigation data [D187], the object
+ * The bar's items built from the shared navigation data, the object
  * that also feeds `NavDrawer`'s `sections` and `Footer`'s `sitemap`. Each
  * section is a trigger (its `href` marks the parent of current) and the
  * panel `sitemapPanel` picks: `overview` (the overview link and

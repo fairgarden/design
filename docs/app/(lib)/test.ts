@@ -102,7 +102,7 @@ test.describe('the frame', () => {
     '/page/docs-layout',
   ]
   // The size-determining state that is easiest to get wrong: code windows,
-  // a scroll-snap track, a wide table, scroll areas [D201].
+  // a scroll-snap track, a wide table, scroll areas.
   const still = ['/content/code-block', '/content/carousel', '/data/table', '/data/scroll-area']
 
   for (const width of widths) {

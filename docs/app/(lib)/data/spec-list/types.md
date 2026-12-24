@@ -10,10 +10,10 @@ The leader list. Put `SpecListItem`s inside; on a saturated ground keep it to 6 
 
 **SpecList Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                   |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------ |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: labels, leaders and values. Never defaulted;&#xA;omitted, it inherits the scope \[D133]. |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: unused. Never defaulted.                                                               |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                           |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------- |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: labels, leaders and values. Never defaulted;&#xA;omitted, it inherits the scope. |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: unused. Never defaulted.                                                       |
 
 ### SpecListItem
 
@@ -23,9 +23,9 @@ stays right-aligned. A label never splits from its value in print.
 
 **SpecListItem Props:**
 
-| Prop    | Type              | Default | Description                                                |
-| :------ | :---------------- | :------ | :--------------------------------------------------------- |
-| label\* | `React.ReactNode` | -       | The caps label (`type-label`); author it in sentence case. |
+| Prop    | Type              | Default | Description                                               |
+| :------ | :---------------- | :------ | :-------------------------------------------------------- |
+| label\* | `React.ReactNode` | -       | The caps label (`typeLabel`); author it in sentence case. |
 
 ## Additional Types
 

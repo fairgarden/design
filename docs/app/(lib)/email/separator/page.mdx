@@ -1,12 +1,17 @@
 # Separator
 
-A horizontal line for email, in the web Separator's line roles.
+A horizontal line for email, in the web Separator’s line roles.
 
 ```tsx
 import { Separator } from '@fairgarden/design/email/separator'
 ```
 
-`rule` (default) in `--role-rule` is a division the reader must find; `hairline` in `--role-hairline` where whitespace also carries structure; `doubleHair` for totals; `ruleDot` for a thematic break. Each is a table cell's border, which every client draws. The web's `dotted` draws true round dots in SVG, which not every client shows, so it has no email equivalent, nor does the vertical orientation.
+- `rule`, the default, is a division the reader must find.
+- `hairline` is for where whitespace carries the structure too.
+- `doubleHair` is for totals.
+- `ruleDot` is for a thematic break.
+
+Each is a border, which every client draws. There is no `dotted` variant, and no vertical one.
 
 ## Variants
 
@@ -18,6 +23,18 @@ import { DemoEmailSeparatorVariants } from './demos/variants'
 
 [See Demo](./demos/variants/)
 
+## System
+
+<Rules>
+
+<Rule id="EMAIL-SEPARATOR-1">**A Separator never stands in for a heading.** In an email, screen readers skip the line. Where a new part begins, a heading says so.</Rule>
+
+<Rule id="EMAIL-SEPARATOR-2">**Rows draw their own rules.** [Table](../table/page.mdx), [Index Rows](../index-rows/page.mdx) and [Transaction List](../transaction-list/page.mdx) have them, so no Separator goes between two rows.</Rule>
+
+</Rules>
+
+See also [Separator](../../foundations/separator/page.mdx) on the web, whose rules hold here too, and [LINE-1](../../overview/lines/page.mdx#LINE-1) (what divides is solid).
+
 ## API Reference
 
 import { TypesEmailSeparator } from './types'
@@ -25,5 +42,3 @@ import { TypesEmailSeparator } from './types'
 <TypesEmailSeparator />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.12 (separator), §4 (lines); the web Separator is [Foundations › Separator](../../foundations/separator/page.mdx).

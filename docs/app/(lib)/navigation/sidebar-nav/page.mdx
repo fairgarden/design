@@ -1,12 +1,12 @@
 # Sidebar Nav
 
-The page tree of a documentation site: groups under caps headings, their pages on a hairline guide, and the current page marked. The same component fills the docs layout's sidebar column and its drawer.
+The page tree of a documentation site: groups under caps headings, their pages on a hairline guide, and the current page marked. The same component fills the docs layout’s sidebar column and its drawer.
 
 ```tsx
 import { SidebarNav } from '@fairgarden/design/navigation/sidebar-nav'
 ```
 
-Pass `items` as plain data, `{ title, href, items }`, so the column and the drawer render the same object; a docs site builds it from the docs engine's sitemap with `toSidebarItems` from `@fairgarden/design/utils/docs`. Pass `currentPath` and the page whose path matches takes `aria-current="page"`. Links are plain anchors unless you pass `renderLink`, such as `(href) => <NextLink href={href} />`. The `nav` is named "Documentation" unless you pass `label`.
+Pass `items` as plain data, `{ title, href, items }`, so the column and the drawer render the same object. A docs site builds it from the docs engine’s sitemap with `toSidebarItems` from `@fairgarden/design/utils/docs`. Pass `currentPath` and the page whose path matches takes `aria-current="page"`. `label` names the `nav`, such as “Documentation”. Links are plain anchors unless you pass `renderLink`, such as `(href) => <NextLink href={href} />`.
 
 ## Groups and pages
 
@@ -14,7 +14,7 @@ import { DemoSidebarNavGroups } from './demos/groups'
 
 <DemoSidebarNavGroups.Title />
 
-Each top-level item with `items` is a group: its heading is caps wayfinding in `type-label`, a link to the group's index page when it has an `href`, and hairline rules split the groups. Pages are `type-body-ui` links on 44 px rows, hung on a hairline guide at the list's start edge; a page's own `items` nest one level in on their own guide. The current page takes the 3 px start-edge bar over the guide and weight 700, and every label reserves its bold width, so moving the current page never rewraps a line. Hover follows the list-link rule: the link-hover ink, never a fill. When the page loads, and whenever the current page changes, its link is scrolled into view inside the column or the drawer that holds it, never by scrolling the page, so nothing around it moves. In print the navigation is hidden.
+Each top-level item with `items` is a group. Its heading is a link to the group’s index page when it has an `href`. When the page loads, and whenever the current page changes, its link is scrolled into view inside the column or the drawer that holds it, never by scrolling the page.
 
 <DemoSidebarNavGroups />
 
@@ -26,7 +26,7 @@ import { DemoSidebarNavCollapsible } from './demos/collapsible'
 
 <DemoSidebarNavCollapsible.Title />
 
-With `collapsible`, each group is an independent Collapsible, so several may be open. A group with an index page keeps its heading as a link and gets a 44 px glyph toggle beside it; a group without one makes its whole heading row the toggle. The expand/collapse glyph points out when the group is closed and in when it is open, swapping rather than rotating. The group holding the current page starts open in the server HTML; pass an item's `defaultOpen` to override it. `toggleLabel` names the toggle after its group ("Garden care pages"), from a function of its title.
+With `collapsible`, a group with an index page keeps its heading as a link and gets a 44 px glyph toggle beside it. A group without one makes its whole heading row the toggle. Pass an item’s `defaultOpen` to say whether it starts open. `toggleLabel` names the toggle after its group (“Garden care pages”), from a function of its title.
 
 <DemoSidebarNavCollapsible />
 
@@ -38,11 +38,33 @@ import { DemoSidebarNavApp } from './demos/workspace'
 
 <DemoSidebarNavApp.Title />
 
-An app's pages take an `icon`, a `count` (in the locale's digits, said by `countLabel` when given) and a `status` with its `statusLabel`. With `rail`, a button at the top closes the column to a rail of icons, each over its count, its title in a tooltip and still the link's name; a page without an icon shows its first letter. Keep `collapsed` in a preference the first render reads, an indicators preference in FairGarden's apps, so the page never paints the column and then the rail. Groups open and close for the session only.
+An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button at the top closes the column to a rail of icons. Pass it to the column’s Sidebar Nav, never the drawer’s. Keep `collapsed` in a preference the first render reads, an indicators preference in FairGarden’s apps, so the page never paints the column and then the rail.
 
 <DemoSidebarNavApp />
 
 [See Demo](./demos/workspace/)
+
+## System
+
+<Rules>
+
+<Rule id="SIDEBAR-NAV-1">**It lists the pages of an app or a documentation site.** A public site’s main navigation is the [Navigation Bar](../navigation-bar/page.mdx)’s, and the sections of one page are its [Table of Contents](../table-of-contents/page.mdx).</Rule>
+
+<Rule id="SIDEBAR-NAV-2">**It is three levels deep at most.** A group, its pages and their subpages. A fourth level is a page of its own that lists them.</Rule>
+
+<Rule id="SIDEBAR-NAV-3">**A group is a heading in capitals over pages on a hairline.** Headings and pages stand on 44 px rows. A subpage is one step in, on a guide of its own, and a hairline divides two groups.</Rule>
+
+<Rule id="SIDEBAR-NAV-4">**The current page’s bar lies over the guide.** It is 3 px at the start edge, with the title in bold. Every title keeps room for its bold, so no line breaks anew as somebody moves on. A current group heading is underlined instead.</Rule>
+
+<Rule id="SIDEBAR-NAV-5">**Groups fold one by one, and the current page’s is open.** None closes another. How somebody left them lasts for the session only.</Rule>
+
+<Rule id="SIDEBAR-NAV-6">**A count or a status ends its row, and is said in words.** The count is in the reader’s own digits, with `countLabel` for its words. A status glyph has its `statusLabel`.</Rule>
+
+<Rule id="SIDEBAR-NAV-7">**The rail is 64 px of icons, each over its count.** The title is in a tooltip and stays the link’s name, and a page without an icon shows its first letter. Group headings and subpages wait for the open column.</Rule>
+
+</Rules>
+
+See also [PAGE-5](../../overview/guidelines/page.mdx#PAGE-5) (the sidebar lists the app’s pages, by their titles), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves by itself), [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 
@@ -57,8 +79,6 @@ import { TypesSidebarNav, TypesSidebarNavAdditional } from './types'
 <TypesSidebarNavAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.15 (sidebar navigation) [D202], in the docs layout of §11.15, with the disclosure glyph of §10.13 [D109].
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

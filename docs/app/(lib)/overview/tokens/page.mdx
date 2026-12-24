@@ -1,8 +1,36 @@
 # Tokens
 
-Every non-color value is an Open Props step or a FairGarden-only `--fgd-` token, and none holds a color.
+Every value that isn’t a color, by name: the spacing, strokes, radii, sizes, breakpoints, times and print measures that components are built from.
 
-Open Props is used as shipped. Where the system needs a value between two of its steps, that value joins the scale as a step named by its position, to the nearest quarter: `--size-px-2-5` (12 px) sits halfway between `--size-px-2` (8 px) and `--size-px-3` (16 px), and on a linear stretch the suffix reads as the value (`--border-size-1-5` is 1.5 px). Everything else the system defines, from type roles to pattern geometry, takes `--fgd-` [D193].
+## Rules
+
+<Rules>
+
+<Rule id="TOKEN-1">**A size, a stroke, a radius or a time is a token.** Never write a raw value a token has. A number that belongs to one part alone, such as a ratio, is a custom property on its root.</Rule>
+
+<Rule id="TOKEN-2">**No token holds a color.** Colors come only from the role variables of the [color contract](../color/page.mdx). Open Props’ own colors aren’t loaded.</Rule>
+
+<Rule id="TOKEN-3">**Pick a token by its job, not by its value.** `--radius-1` is for fields and `--border-size-2` for control edges. If the job moves to another value, every part with that job follows.</Rule>
+
+<Rule id="TOKEN-4">**Open Props steps are used as they come.** A step between two of them is named by its place, to the nearest quarter. Everything else the system defines takes `--fgd-`.</Rule>
+
+<Rule id="TOKEN-5">**Text is measured in `--fgd-rem`, everything around it in px.** Type grows with the reader’s text size, and space, strokes and radii don’t. A width that holds a length of text is in `--fgd-rem` too.</Rule>
+
+<Rule id="TOKEN-6">**Spacing comes from the px series.** Never from Open Props’ rem, fluid or relative sizes. The exceptions have names: `--fgd-space-stack`, `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content`.</Rule>
+
+<Rule id="TOKEN-7">**No shadow, gradient, mask or fade comes from a token.** Open Props has presets for them, and they aren’t loaded. What says rank and depth instead is on [Surfaces](../surfaces/page.mdx).</Rule>
+
+<Rule id="TOKEN-8">**A token’s print value is set once, in `print.css`.** A module never sets one again for paper.</Rule>
+
+<Rule id="TOKEN-9">**A number a script needs has one mirror.** It is in `utils/tokens.ts`, beside the name of its token. Change the two together.</Rule>
+
+<Rule id="TOKEN-10">**A switch is read, never set.** Tokens such as `--fgd-link-hover-line` belong to the role maps, which set them for each ground. A module that sets one breaks the next ground.</Rule>
+
+<Rule id="TOKEN-11">**A token that isn’t always there is read with a fallback.** `var(--fgd-docked-foot, 0px)`, since it is on the page only while something is docked.</Rule>
+
+</Rules>
+
+Names say where a value sits. `--size-px-2-5` (12 px) is halfway between `--size-px-2` (8 px) and `--size-px-3` (16 px). On a linear stretch the suffix reads as the value: `--border-size-1-5` is 1.5 px.
 
 ## Units
 
@@ -17,7 +45,7 @@ Open Props is used as shipped. Where the system needs a value between two of its
 
 ## Spacing
 
-The Open Props px series, plus three in-between steps. The rem, fluid and relative size series are not used for spacing.
+The Open Props px series, plus three in-between steps.
 
 | Token | Value | Typical use |
 | --- | --- | --- |
@@ -31,11 +59,13 @@ The Open Props px series, plus three in-between steps. The rem, fluid and relati
 | `--size-px-8-5` | 56 px | Section spacing, mobile |
 | `--size-px-10` | 80 px | Section spacing, desktop |
 
-`--fgd-space-section` and `--fgd-space-margin` step up with the page's breakpoints. All gaps are visual: baseline or rule to cap top. The only off-series values are the named exceptions `--fgd-space-stack`, `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content`.
+`--size-px-4` (20 px), `-6` (28 px), `-8` (48 px) and `-9` (64 px) are for the sizes and padding of parts, not for gaps.
 
-Density is set per module, never by breakpoint: a Ground's `density` (`compact`, `default` or `spacious`) is written as `data-density` and sets `--fgd-space-section` and the table cell padding for everything inside it.
+`--fgd-space-section` and `--fgd-space-margin` step up with the page’s breakpoints. All gaps are visual: baseline or rule to cap top.
 
-## Strokes and radii
+Density is set per module, never by breakpoint: a Ground’s `density` (`compact`, `default` or `spacious`) is written as `data-density` and sets `--fgd-space-section` and the table cell padding for everything inside it.
+
+## Strokes
 
 | Token | Value | Job |
 | --- | --- | --- |
@@ -47,33 +77,46 @@ Density is set per module, never by breakpoint: a Ground's `density` (`compact`,
 | `--border-size-2-25` | 3 px | Active-tab bar, dialog border |
 | `--border-size-2-75` | 4 px | Large sticker silhouettes |
 | `--border-size-3-5` | 8 px | Card block edges |
-| `--radius-1` | 2 px | Inputs, joined controls, tabs |
-| `--radius-2-25` | 8 px | Photos, standard cards, panels |
-| `--radius-2-75` | 12 px | File tabs, shaped as paper tabs (their frames keep `--radius-2-25`) |
-| `--radius-3-25` | 20 px | Block-edge cards |
-| `--fgd-radius-feature` | ≈ 1/7 of the container, at most 64 px | The framed feature field |
-| `--radius-round` | pill | Standalone buttons, badges, tags |
 
-Line weights and borders are one scale: the in-between `--border-size-*` steps sit between Open Props' `--border-size-1` (1 px), `--border-size-2` (2 px), `--border-size-3` (5 px) and `--border-size-4` (10 px), and the in-between radii between `--radius-2` (5 px), `--radius-3` (16 px) and `--radius-4` (32 px).
+Line weights and borders are one scale: the in-between `--border-size-*` steps sit between Open Props’ `--border-size-1` (1 px), `--border-size-2` (2 px), `--border-size-3` (5 px) and `--border-size-4` (10 px).
 
-`--radius-conditional-2-25` and `--radius-conditional-3-25` follow Open Props' `--radius-conditional-*` pattern: they keep the full radius while a surface is narrower than the viewport and drop to 0 when it runs full-bleed.
+## Radii
+
+The radii, and what each is for, are on [Surfaces](../surfaces/page.mdx#radii). The in-between ones sit between Open Props’ `--radius-2` (5 px), `--radius-3` (16 px) and `--radius-4` (32 px).
+
+`--radius-conditional-2-25` and `--radius-conditional-3-25` follow Open Props’ `--radius-conditional-*` pattern: they keep the full radius while a surface is narrower than the viewport and drop to 0 when it runs full-bleed.
 
 ## Sizing, breakpoints and motion
 
 - **Controls:** `--size-px-7` (32 px, small), `--fgd-size-control-md` (40 px, default), `--size-px-8` (48 px, large), `--fgd-size-control-xl` (56 px); every target is at least `--fgd-size-hit` (44 px).
-- **File tabs' ⋮:** `--fgd-size-file-tabs-control` (24 px), the room a code block's or demo's hanging "More actions" trigger needs past its frame; a page leaves it free and unclipped beside every code block ([File Tabs](../../navigation/file-tabs/page.mdx)).
-- **Logo:** `--fgd-size-logo`, the logo mark in a lockup beside the wordmark: `--fgd-size-control-md` (40 px), `--size-px-8` (48 px) from `--lg-n-above`, and `--size-px-7` (32 px) below `--xs-n-below`, so it fills the header bar's control height.
+- **File tabs’ ⋮:** `--fgd-size-file-tabs-control` (24 px), the room a code block’s or demo’s hanging “More actions” trigger needs past its frame; a page leaves it free and unclipped beside every code block ([File Tabs](../../navigation/file-tabs/page.mdx)).
+- **Logo:** `--fgd-size-logo`, the logo’s mark beside the name: `--fgd-size-control-md` (40 px), `--size-px-8` (48 px) from `--lg-n-above`, and `--size-px-7` (32 px) where the page is under 22.5em (360 px), so it fills the header bar’s control height.
 - **Header bar:** `--fgd-size-bar-header`, 56 px, 64 px from `--lg-n-above`, without its brand strip and rule.
-- **An app's page:** `--fgd-container-step` (30 rem), `--fgd-container-text` (48 rem) and `--fgd-container-editor` (76 rem), the widths of the [App Layout](../../page/app-layout/page.mdx). They are lengths of text, so they grow with the reader's text size. The layout also publishes `--fgd-page-safe-margin` and a few more to the page inside it.
-- **Custom media** drive the page frame: `--sm-n-above` (480 px), `--md-n-above` (768 px), `--lg-n-above` (1024 px), `--xl-n-above` (1440 px), plus `--fgd-nav-inline-n-above` (1024 px by default), where the inline Navigation Bar replaces the drawer, `--fgd-panel-beside-n-above` (1280 px by default), where a [Docked Panel](../../overlays/docked-panel/page.mdx) stands beside the page, and `--fgd-hover`, for a pointer that can hover. Modules reflow on container queries as a progressive enhancement.
-- **Safe areas:** what a device draws over the screen's edges, a gesture bar or a sensor housing, 0 where it draws nothing: `--fgd-safe-block-start`, and `--fgd-safe-inline-start` and `--fgd-safe-inline-end`, which follow the writing direction. A surface of your own that reaches an edge adds that edge's to its padding. The bottom one changes as an Android page scrolls, so a bar docked there is padded by the most it can be, `--fgd-safe-block-end-max`, and set at `calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))`: it moves with the browser's own strip without changing size.
-- **What is docked at the foot of the window:** `--fgd-docked-foot`, how tall it all is, and `--fgd-docked-panel`, a Docked Panel alone. They are on the page's root while something is docked, and not set otherwise, so read them with a fallback: `var(--fgd-docked-foot, 0px)`.
-- **Motion:** `--fgd-duration-quick` (120 ms) for state changes and hover, a glyph's turn and the Tabs bar's travel, `--fgd-duration-disclosure` (200 ms) for reveals, a line drawn to its new length included, `--ease-out-3`; everything is instant under reduced motion. A Skeleton's marks take `--fgd-duration-skeleton` (900 ms) from one color to the other, and stay still under reduced motion. `--fgd-delay-tooltip` (500 ms) and `--fgd-delay-nav-open` / `--fgd-delay-nav-close` (150 / 300 ms) have number mirrors in `utils/tokens.ts` for Base UI.
+- **An app’s page:** `--fgd-container-step` (480 px), `--fgd-container-text` (768 px) and `--fgd-container-editor` (1216 px), the widths of the [App Layout](../../page/app-layout/page.mdx). They are 30, 48 and 76 `--fgd-rem`, so they grow with the reader’s text size. The layout also publishes `--fgd-page-safe-margin` and a few more to the page inside it.
+- **Custom media** drive the page frame: `--sm-n-above` (480 px), `--md-n-above` (768 px), `--lg-n-above` (1024 px), `--xl-n-above` (1440 px), plus `--fgd-nav-inline-n-above` (1024 px), where the inline Navigation Bar replaces the drawer, `--fgd-panel-beside-n-above` (1280 px), where a [Docked Panel](../../overlays/docked-panel/page.mdx) stands beside the page, and `--fgd-hover`, for a pointer that can hover. An app’s own CSS [writes the query itself](../installation/page.mdx#media-queries-in-your-own-css). Modules reflow on container queries as a progressive enhancement.
+- **Safe areas:** what a device draws over the screen’s edges, a gesture bar or a sensor housing, 0 where it draws nothing: `--fgd-safe-block-start`, and `--fgd-safe-inline-start` and `--fgd-safe-inline-end`, which follow the writing direction. A surface of your own that reaches an edge adds that edge’s to its padding. The bottom one changes as an Android page scrolls, so a bar docked there is padded by the most it can be, `--fgd-safe-block-end-max`, and set at `calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))`: it moves with the browser’s own strip without changing size.
+- **What is docked at the foot of the window:** `--fgd-docked-foot`, how tall it all is, and `--fgd-docked-panel`, a Docked Panel alone. They are on the page’s root while something is docked, and not set otherwise, so read them with a fallback: `var(--fgd-docked-foot, 0px)`.
+- **Motion:** `--fgd-duration-quick` (120 ms) for state changes and hover, a glyph’s turn and the Tabs bar’s travel, `--fgd-duration-disclosure` (200 ms) for reveals, a line drawn to its new length included, `--ease-out-3`; everything is instant under reduced motion. A Skeleton’s marks take `--fgd-duration-skeleton` (900 ms) from one color to the other, and stay still under reduced motion. `--fgd-delay-tooltip` (500 ms) and `--fgd-delay-nav-open` / `--fgd-delay-nav-close` (150 / 300 ms) have number mirrors in `utils/tokens.ts` for Base UI. What takes longer, a dialog that grows from its button or a list that changes places, has its own durations, on [States and motion](../states/page.mdx).
 
-A few `--fgd-` tokens are switches that the role maps set per scope: `--fgd-edge-shaped` (whether a shaped edge draws), `--fgd-link-hover-line` and `--fgd-soft-hover-line` (whether a hover underlines), and `--fgd-series-fill` / `--fgd-series-pattern` (flat chart fills or one-ink patterns). Components read them; they never set them.
+## Switches
 
-## Banned
+Set by the role maps on each ground, and read by components:
 
-No shadows, no transparency, no gradients, and no lift, transform or shadow on hover (§1.3) [D181]. Depth comes from rules, edges and ground changes.
+| Token | Says |
+| --- | --- |
+| `--fgd-edge-shaped` | Whether a shaped edge draws |
+| `--fgd-link-hover-line`, `--fgd-soft-hover-line` | Whether a hover underlines |
+| `--fgd-series-fill`, `--fgd-series-pattern` | Whether a chart shows flat fills or one-ink patterns |
 
-Full specification: `DESIGN-SYSTEM.md` §1.5 (token architecture) and §1.11.7 (units policy); companion guide §E.
+## Print
+
+| Token | Value | Job |
+| --- | --- | --- |
+| `--fgd-print-margin-inline`, `--fgd-print-margin-block` | 18 mm, 20 mm | The sheet’s margins |
+| `--fgd-print-live-width` | 174 mm | The widest anything prints |
+| `--fgd-print-figure-max` | 100 mm | A photo’s or a map’s height |
+| `--fgd-print-hero-max` | 60 mm | A hero photo’s height |
+| `--fgd-print-qr` | 22 mm | A QR code beside its address |
+| `--fgd-measure-print` | 66ch | Reading text |
+
+What the sizes and strokes above become on paper is on [Print](../print/page.mdx#type-on-paper).

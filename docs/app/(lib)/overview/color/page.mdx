@@ -2,6 +2,38 @@
 
 Every component takes a `primary` and a `secondary` Radix scale, and colors its parts only through the `--primaryN`, `--secondaryN` and `--role-*` variables those scales publish.
 
+## Rules
+
+<Rules>
+
+<Rule id="COLOR-1">**Name a role, never a color.** A component’s styles read `--role-*`, `--primary1` to `12`, `--secondary1` to `12`, and the scales named for a meaning, such as `--danger11`. They hold no Radix scale, no hex, `rgb()` or `oklch()` value and none of Open Props’ colors.</Rule>
+
+<Rule id="COLOR-2">**Primary draws the structure, secondary the accents.** Text, rules, edges, faces and the focus ring are primary. Link underlines, meaningful icons, selection and status are secondary.</Rule>
+
+<Rule id="COLOR-3">**Never give a color prop a default.** An omitted `primary` or `secondary` adds no class, so the part takes its ground’s colors.</Rule>
+
+<Rule id="COLOR-4">**Every fill has an edge.** Fills vanish on paper and on a ground of the same tone. The edge is the fill’s own color where that reaches 3:1 against the ground, else the scale’s step 11, else `--primary12`.</Rule>
+
+<Rule id="COLOR-5">**Color is never the only sign.** Say the same with a word, a glyph’s shape or a line. No two meanings differ by hue alone: green and orange, green and amber, and red and green are nearly the same gray.</Rule>
+
+<Rule id="COLOR-6">**Every color is opaque.** No alpha scale, no `opacity`, no blend mode, not for a disabled control either.</Rule>
+
+<Rule id="COLOR-7">**No gradients.** Not in a ground, a control, a chart or an icon, and not as a shortcut for stripes or dots. Where a value needs steps, draw up to five flat bands with hard edges.</Rule>
+
+<Rule id="COLOR-8">**Words reach 4.5:1 at every size.** Large text gets no exception. A pair that reaches only 3:1 may carry glyphs, edges and markers, never words.</Rule>
+
+<Rule id="COLOR-9">**A boundary somebody has to find reaches 3:1.** Use `--role-rule`, or `--role-edge` around a container. `--role-hairline` is for where space and type already show the structure.</Rule>
+
+<Rule id="COLOR-10">**Words on a solid fill take its label role.** Use `--role-action-label` or `--role-solid-label`, or the scale’s contrast ink for a glyph. Never pick a light or dark step by eye.</Rule>
+
+<Rule id="COLOR-11">**A component never knows the mode.** Light and dark swap the values behind the same names, in the global stylesheet. A module has no `data-theme`, `data-ground` or `prefers-color-scheme` selector, and no component has a mode prop.</Rule>
+
+<Rule id="COLOR-12">**Danger, success and highlight are named for what they mean.** Use them for that alone. A theme may move a scale to another hue, in one place, and never swaps two of them.</Rule>
+
+<Rule id="COLOR-13">**Status is a glyph, a word and a color, in that order.** The word carries it. There is no tinted panel: a status block is the ground with a bar at its start.</Rule>
+
+</Rules>
+
 ## Two props on every component
 
 - **`primary`** takes a scale from the primary roster: the neutrals `olive`, `sage`, `slate`, `sand`, `gray` and `mauve`, plus `brown`, `bronze`, `gold`, `red`, `ruby`, `crimson`, `tomato`, `pink`, `plum`, `indigo`, `iris`, `violet` and `purple`. The greens, yellows, oranges, `blue`, `sky` and `cyan` are secondary only.
@@ -10,24 +42,25 @@ Every component takes a `primary` and a `secondary` Radix scale, and colors its 
 Neither prop has a default. An omitted prop adds no class, so the value resolves in order:
 
 1. the prop;
-2. the nearest [Ground](../../foundations/ground/page.mdx) scope's defaults, inherited as custom properties;
+2. the nearest [Ground](../../foundations/ground/page.mdx) scope’s defaults, inherited as custom properties;
 3. the system defaults: primary `olive`, secondary `green`, action `amber`.
 
 **Primary drives almost everything:** text, muted text, rules, hairlines, control edges, the focus ring, faces and soft fills. **Secondary drives accents only:** section heads on light grounds, link underlines and meaningful icons, selection, the action fill, and static category fills such as status.
 
 ## Scale variables
 
-A component never names a Radix scale, and never a mode. It reads the scope's steps, which keep the same names in light and dark mode:
+A component never names a Radix scale, and never a mode. It reads the scope’s steps, which keep the same names in light and dark mode:
 
 | Variable | Holds |
 | --- | --- |
-| `--primary1` … `--primary12` | The primary scale's 12 steps |
-| `--secondary1` … `--secondary12` | The secondary scale's 12 steps |
-| `--action1` … `--action12` | The scope's action scale, published by Ground; the solid Button reads it as its secondary |
+| `--primary1` … `--primary12` | The primary scale’s 12 steps |
+| `--secondary1` … `--secondary12` | The secondary scale’s 12 steps |
+| `--action1` … `--action12` | The scope’s action scale, published by Ground; the solid Button reads it as its secondary |
 | `--danger1` … `--danger12` | What destroys, fails or was removed: red |
 | `--success1` … `--success12` | What went well or was added: green |
-| `--primary-contrast`, `--secondary-contrast`, `--action-contrast` | The ink for a glyph or label on step 9 or 10. On a light ground some scales' reach only 3:1 there (green, blue, orange); words on step 9 go through `--role-solid-label` or `--role-action-label` |
-| `--primary-hover`, `--secondary-hover`, `--action-hover` | The step a contained fill moves to on hover: step 9's lighter neighbour in a light scope (step 8 for most scales, `--amber6`, step 5 for yellow, lime, mint and sky), step 10 for purple, indigo, iris, violet and plum, and step 10 in every dark scope |
+| `--highlight1` … `--highlight12` | What somebody marked, searched for or was sent to: yellow |
+| `--primary-contrast`, `--secondary-contrast`, `--action-contrast` | The ink for a glyph or label on step 9 or 10. On a light ground some scales’ reach only 3:1 there (green, blue, orange); words on step 9 go through `--role-solid-label` or `--role-action-label` |
+| `--primary-hover`, `--secondary-hover`, `--action-hover` | The step a contained fill moves to on hover. In a light scope it is step 9’s lighter neighbor: step 8 for most scales, `--amber6`, and step 5 for yellow, lime, mint and sky. For purple, indigo, iris, violet and plum it is step 10. In a dark scope it is step 10, and step 8 for those five and the neutrals, whose label would drop under 4.5:1 |
 
 ## Role variables
 
@@ -42,25 +75,28 @@ Roles name a job, not a step, and resolve per ground and mode.
 | `--role-tint` | Decorative pattern color, never meaning |
 | `--role-accent` | Link underlines, meaningful icons, trails |
 | `--role-select`, `-mark`, `-edge` | Checked and selected states of value controls |
-| `--role-select-text`, `-label`, `-edge`, `-hover` | Selected states that carry words, such as option pills and labelled filter chips |
+| `--role-select-text`, `-label`, `-edge`, `-hover` | Selected states that carry words, such as option pills and labeled filter chips |
 | `--role-action`, `-label`, `-edge` | Every primary button and submit |
-| `--role-action-pressed`, `-pressed-label` | The pressed primary action: the inverse pair (the ink pill presses to a `--primary1` face) |
+| `--role-action-pressed`, `-pressed-label` | The pressed primary action: the inverse pair (the [ink pill](../system/page.mdx#words-these-pages-use) presses to a `--primary1` face) |
 | `--role-inverse` | The label of an ink fill |
 | `--role-halo` | Paper-colored clearance and knockouts |
 | `--role-glyph` | Chevrons, arrows and text-button glyphs |
 | `--role-status`, `--role-status-fill`, `--role-status-text` | Status glyph, edge and bar; its fill; the status word |
+| `--role-danger`, `-label`, `-edge`, `-hover` | A destructive Button, and a destructive menu item under the highlight |
 | `--role-danger-text` | A destructive label, and the strike through deleted text. `--primary12` on `royal`, `leaf` and `clay` |
-| `--role-success-text` | The line under inserted text. It holds 3:1, a line's contrast, and not the 4.5:1 of words. `--primary12` on the green fields, `forest` and `leaf` |
+| `--role-success-text` | The line under inserted text. It holds 3:1, a line’s contrast, and not the 4.5:1 of words. `--primary12` on the green fields, `forest` and `leaf` |
 | `--role-highlight`, `-current`, `-edge` | The yellow behind words somebody marked, searched for or was sent to; the one being read; and the bars at its ends. Every ink reads on both fills. The edge holds 3:1, and is `--primary12` on the light fields |
-| `--role-pill`, `-label`, `-edge` | A solid badge's fill; the ink pill on saturated fields |
-| `--role-solid-label` | A word or numeral on the secondary's step 9 (a solid badge's label, the blob mount's mark): the scale's own contrast ink where it carries text there, `--primary12` otherwise |
+| `--role-pill`, `-label`, `-edge` | A solid badge’s fill; the ink pill on saturated fields |
+| `--role-solid-label` | A word or numeral on the secondary’s step 9 (a solid badge’s label, the mark on a [blob mount](../system/page.mdx#words-these-pages-use)): the scale’s own contrast ink where it carries text there, `--primary12` otherwise |
 | `--role-disabled-edge` | The dotted edge of a disabled control |
 | `--role-series-odd` | The odd chart series slots: `--secondary11` on `paper` and `white`, `--primary12` elsewhere |
-| `--role-ground` | The scope's ground color |
+| `--role-ground` | The scope’s ground color |
 | `--role-edge` | The container edge of a card, face or panel, published by Ground: `--role-rule` on a band, `--primary10` on a face on a page ground, `--primary12` on a field or light island |
-| `--role-seam` | A band's top and bottom rule: invisible, except on the night band in dark mode |
+| `--role-seam` | A band’s top and bottom rule: invisible, except on the night band in dark mode |
 
-The danger, success and highlight scales are named by meaning, not by hue, and don't follow the page's own colors. A theme re-maps a scale in one place, on every scope, and everything that uses it follows. Keep the re-map to the screen, so print stays black, and never swap the two:
+The roles a hover takes are on [States and motion](../states/page.mdx#hover).
+
+The danger, success and highlight scales are named by meaning, not by hue, and don’t follow the page’s own colors. A theme re-maps a scale in one place, on every scope, and everything that uses it follows. Keep the re-map to the screen, so print stays black, and never swap the two:
 
 ```css
 @media screen {
@@ -74,58 +110,26 @@ The danger, success and highlight scales are named by meaning, not by hue, and d
 
 Color is never the only sign, so keep the words and shapes that say the same.
 
-## Hover
+## Status
 
-Hover follows one model [D181]: it changes a fill or an ink, never an edge, a transform or a shadow. It runs for `--fgd-duration-quick` with `--ease-out-3`, is instant under reduced motion, and never applies to a disabled control.
+A status part sets its `secondary` from its `status` prop. Each status keeps one scale and one glyph everywhere:
 
-- **Contained buttons lighten.** A solid [Button](../../actions/button/page.mdx)'s fill moves to `--role-action-hover`, and a contained selection fill to `--role-select-hover`. Label and edge stay, with no underline.
-- **Outline buttons tint** to `--role-soft-hover`; where soft fills drop, the label underlines instead.
-- **Chevron links change color.** A `standalone` [Link](../../actions/link/page.mdx) and a `text` Button take `--role-link-hover`, and the glyph swaps to its next weight.
-- **Body links** (`inline`) keep their underline, take `--role-link-hover` and thicken the underline to `--border-size-2`.
-- **Bare text underlines.** A `nav` Link (bar and utility items, page numbers, toolbar links) and a tab take a `--border-size-2` `--role-accent` underline.
-- **List links change color only.** `kind="nav" list` (navigation panels, footers, drawers), `muted` breadcrumb ancestors and card `title` links take `--role-link-hover`.
+| Status | Scale | Glyph |
+| --- | --- | --- |
+| `info` | indigo | ○ with an i |
+| `success` | green | ● with a check |
+| `warning` | amber | ▲ with an exclamation mark |
+| `danger` | red | ◆ with a cross |
 
-| Role | Holds |
-| --- | --- |
-| `--role-action-hover` | The action's lighter neighbour: `--amber6` in light scopes, `--amber10` in dark ones, `--primary11` for the ink pill |
-| `--role-select-hover` | A selected fill on hover; `--primary11` where selection is the inverse pair |
-| `--role-link-hover` | The secondary's step 12 on light grounds, step 9 on dark grounds where it is text-safe, and `--primary12` on the solid fields and on dark `rose` and `heather` |
-| `--role-soft-hover` | The outline button's `--primary3` fill, or the ground where soft fills drop (the pastels, `forest`, the solid fields) |
-| `--role-soft-hover-face` | The same hover for a part whose face is `--role-halo`, such as the slider thumb: `--primary3`, or the unchanged face where soft fills drop |
+- The glyph, a badge’s edge and a block’s bar take step 11. On the solid fields they take the ink, and on `brick` step 12. The word is `--primary12`.
+- A badge has a soft fill on `paper` and `white` in light mode, and is outlined everywhere else.
+- Danger on `rose` and `brick`, success on `meadow` and warning on `pollen` are tone on tone, a sign in nearly the hue of its ground, so the glyph and the word do all the work.
+- A plain ● or ○ with no mark inside is data, explained by a legend. It is never a status.
 
-Wherever `--role-link-hover` is `--primary12`, an ink-only hover also underlines (`--fgd-link-hover-line`); where soft fills drop, `--fgd-soft-hover-line` underlines the outline button's label. Under forced colors, hover adds an underline to links and text and an outline to buttons.
+## Check a new pairing
 
-Only a pointer that can rest on a control hovers. A touch browser keeps `:hover` on the last thing tapped, so every hover rule sits inside `@media (--fgd-hover)`; use it for your own.
+Before a ground takes a scale it doesn’t come with:
 
-**Hover and pressed are the way into what a press brings.** Where the press leaves a state on the control (on, checked, current, open), pressed is what the control will look like the moment it is let go, and hover is a lighter step the same way. A control that is on, checked or open is pressed back toward off, unless the press will leave it on: pressed never shows a state the press won't bring. Where the press leaves nothing behind, on a Button that submits or a link, pressed has a look of its own: the inverse pair, or a `--border-size-2` line.
-
-Text is always `--primary12`, and the focus ring is a 2 px `--primary12` line. Every fill has an edge [D12].
-
-## The 16 ground presets
-
-v1 has 16 presets: eight page grounds, the `night` band and seven fields [D180]. [Ground](../../foundations/ground/page.mdx)'s `kind` decides where each may go: `band` (default, full-bleed) takes a page ground or `night`; `field` (inset, with a radius and its own `--primary12` edge) takes a field; `face` (a card face, plate or panel) takes a page ground, and `night` only for the `onMedia` Button.
-
-| Preset | Family | Ground | Primary × secondary; action | Mode |
-| --- | --- | --- | --- | --- |
-| `paper` (default) | page ground | light base (`--orange2`) | olive × green; amber | follows the page |
-| `white` | page ground | light base (`--olive1`) | olive × green; amber | follows the page |
-| `tide` | page ground | pastel (`--blue3`) | slate × blue; amber | follows the page |
-| `meadow` | page ground | pastel (`--green3`) | sage × green; amber | follows the page |
-| `pollen` | page ground | pastel (`--yellow3`) | sand × yellow; amber | follows the page |
-| `apricot` | page ground | pastel (`--orange3`) | sand × orange; amber | follows the page |
-| `rose` | page ground | pastel (`--red3`) | mauve × red; amber | follows the page |
-| `heather` | page ground | pastel (`--purple3`) | mauve × purple; amber | follows the page |
-| `night` | band (footer and media hero only) | deep base | slate × green; amber | always dark |
-| `forest` | field | deep tinted | sage × amber; amber | always dark |
-| `leaf` | field | solid | olive × green; ink | always light |
-| `amber` | field | solid | olive × amber; ink | always light |
-| `clay` | field | solid | olive × orange; ink | always light |
-| `pink` | field | solid | olive × pink; ink | always light |
-| `royal` | field | solid | slate × indigo; amber | always dark |
-| `brick` | field | solid | mauve × red; amber | always dark |
-
-Page grounds paint the same step in both modes, so a pastel is very light in light mode and a rich near-black in dark mode. They hold reading and data; a page takes at most one pastel, with `paper` and `white` as its secondary bands. Fields hold media, actions and short content, inset with page ground around them, so two fields never touch. The solid fields carry one ink and no muted tier. Each page ground has a companion field for inverse placements: `forest` for paper, white, meadow and pollen; `royal` for tide and heather; `brick` for apricot and rose. Inside tinted or solid scopes, override `primary` and `secondary` only with a pairing the §2 matrix verifies.
-
-`sand`, `spruce` and `soil` are deferred and `lichen` is retired; none is a preset, and passing one is a type error.
-
-Full specification: `DESIGN-SYSTEM.md` §1.4 (the ink and ground model), §1.5.3 (role map) and §2.2 (presets and pairings), decisions D176–D181; companion guide §C.
+1. Work out its contrast in both modes: step 12, step 11 and the rule step of a primary; the accent step and step 12 of a secondary.
+2. Look at the part in grayscale on `paper`, on one pastel in both modes, on `forest` and on one solid field.
+3. Print it in black and white with backgrounds off.

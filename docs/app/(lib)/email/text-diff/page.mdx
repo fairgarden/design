@@ -6,9 +6,9 @@ What changed between two versions of a text, as a redline in email: an amendment
 import { TextDiff } from '@fairgarden/design/email/text-diff'
 ```
 
-It compares two texts paragraph by paragraph and word by word, as the web Text Diff does: deletions struck through in the danger ink over the muted ink, insertions double-underlined in the success green, so a change reads in one ink and prints. It lays out as the web’s baseline, since an email is never 768 px wide: `split` sets each paragraph’s two versions one above the other, each named, under hairlines.
+It compares two texts paragraph by paragraph and word by word, as the web Text Diff does: deletions struck through, insertions double-underlined. `split` sets each paragraph’s two versions one above the other, each named, under hairlines.
 
-Email has no visually hidden text, so the words for a change aren’t read before each one: `deletedLabel` and `insertedLabel` head the text as a key, each in its own mark. Gmail drops the underline’s style and draws it single, still unlike a strike. A fold can’t open in email: with `context`, a long unchanged stretch is a line saying how many paragraphs it holds (`unchangedLabel`), and prints as its paragraphs, as the web’s folds print open.
+`deletedLabel` and `insertedLabel` head the text as a key, each in its own mark, since an email has no hidden text to say them before each change. Gmail draws the double underline single, still unlike a strike.
 
 ## A proposed amendment
 
@@ -16,11 +16,23 @@ import { DemoEmailTextDiffAmendment } from './demos/amendment'
 
 <DemoEmailTextDiffAmendment.Title />
 
-The notice puts the redline between why it changed and the way to comment. Link the full text on the web, where the folds open and each change is read out.
+The notice puts the redline between why it changed and the way to comment.
 
 <DemoEmailTextDiffAmendment />
 
 [See Demo](./demos/amendment/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-TEXT-DIFF-1">**The email links the full text on the web.** There the folds open, and a screen reader says of each change what it is. In the email only the key does.</Rule>
+
+<Rule id="EMAIL-TEXT-DIFF-2">**A long text passes `context`.** A stretch without changes becomes a line that says how many paragraphs it holds, in the words of `unchangedLabel`. On paper those paragraphs are back.</Rule>
+
+</Rules>
+
+See also [Text Diff](../../content/text-diff/page.mdx) on the web, whose rules hold here too, and [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign).
 
 ## API Reference
 
@@ -29,5 +41,3 @@ import { TypesEmailTextDiff } from './types'
 <TypesEmailTextDiff />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.23 (text diff); the web Text Diff is [Content › Text Diff](../../content/text-diff/page.mdx).

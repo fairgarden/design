@@ -42,13 +42,13 @@ type Variants = VariantProps<typeof commentThread>
 
 /** Props for CommentThread: `ul` props and the color axes. */
 export type CommentThreadProps = React.ComponentPropsWithRef<'ul'> & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The comments on a record, oldest first (§12.25). */
+/** The comments on a record, oldest first. */
 export function CommentThread(props: CommentThreadProps) {
   const { primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -59,7 +59,7 @@ export function CommentThread(props: CommentThreadProps) {
 export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> & {
   /**
    * The author's Avatar. Hidden from assistive technology, since the name is
-   * beside it (§10.12), so it holds nothing to press. Without one the words
+   * beside it, so it holds nothing to press. Without one the words
    * take its column too: give one to every comment of a thread, or to none.
    */
   avatar?: React.ReactNode
@@ -77,7 +77,7 @@ export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> &
   form?: React.ReactNode
 }
 
-/** One comment (§12.25). */
+/** One comment. */
 export function Comment(props: CommentProps) {
   const { avatar, author, time, children, actions, replies, form, className, ...rest } = props
   const pictured = avatar != null && avatar !== false
@@ -163,7 +163,7 @@ interface Asking extends CommentFieldsProps {
 /** What a refused answer leaves on the fields, for as long as the error is under them. */
 const REFUSED = 'data-fgd-refused'
 
-/** The box's error state [D129]. Not the Field's `invalid`: a `Form` won't be sent again over a field that has that, and only the server can say it no longer holds. */
+/** The box's error state. Not the Field's `invalid`: a `Form` won't be sent again over a field that has that, and only the server can say it no longer holds. */
 const refusedBox = { 'aria-invalid': true, 'data-invalid': '', secondary: dangerScale } as const
 
 /** Puts words in a box, and leaves the caret where somebody is writing if theirs are among them. */
@@ -348,7 +348,7 @@ function Fields(props: Asking) {
 }
 
 /**
- * The composer's box and button without a form of their own (§12.25), for an
+ * The composer's box and button without a form of their own, for an
  * app that has one: a `Form`, or whatever wraps its server actions. The box
  * is required, and the button is never off, so it posts before the page's
  * JavaScript is there.
@@ -426,7 +426,7 @@ function Composer(props: CommentComposerProps) {
   )
 }
 
-/** Writes a comment (§12.25). */
+/** Writes a comment. */
 export function CommentComposer(props: CommentComposerProps) {
   return <Composer key={props.keepAs} {...props} />
 }

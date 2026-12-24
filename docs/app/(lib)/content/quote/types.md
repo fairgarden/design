@@ -14,12 +14,12 @@ carousel.
 
 **Quote Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                  |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| duplicate | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The pull quote repeats text from the article: it renders as an&#xA;`aside` hidden from assistive technology and is hidden in print&#xA;\[D174]. Default `false`: a pull quote with unique text is a `figure`&#xA;and prints. |
-| kind\*    | `'pull' \| 'band' \| 'framed' \| 'block' \| 'epigraph'`                                                                                                                                                                                                                                                                                            | -       | A pull quote: `type-quote` followed by a short rule, no attribution.                                                                                                                                                         |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame and attribution. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                  |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only a linked source's underline&#xA;(`--role-accent`). Never defaulted.                                                                                                                              |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                      |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| duplicate | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The pull quote repeats text from the article: it renders as an&#xA;`aside` hidden from assistive technology and is hidden in print. Default `false`: a pull quote with unique text is a `figure`&#xA;and prints. |
+| kind\*    | `'pull' \| 'band' \| 'framed' \| 'block' \| 'epigraph'`                                                                                                                                                                                                                                                                                            | -       | A pull quote: `typeQuote` followed by a short rule, no attribution.                                                                                                                                              |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame and attribution. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                              |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only a linked source's underline&#xA;(`--role-accent`). Never defaulted.                                                                                                                  |
 
 ### QuoteAttribution
 
@@ -29,7 +29,7 @@ optional `QuoteSource`.
 
 ### QuoteName
 
-The person's name: `type-label` caps in `--primary12`, on its own line.
+The person's name: `typeLabel` caps in `--primary12`, on its own line.
 
 ### QuotePortrait
 
@@ -42,23 +42,23 @@ taking the quote's `primary` and `secondary` unless given its own. Compose
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                   |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the ring. Never defaulted; omitted, it inherits&#xA;the scope \[D133].                                                                                                                   |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the ring. Never defaulted; omitted, it inherits&#xA;the scope.                                                                                                                           |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                                                                                                                                     |
 | size      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| null`                                                                                                                                                                                                                                                                                                     | -       | `xs` 24, `sm` 32, `md` 40 (default), `lg` 64, `xl` 128 px. Up to 40 px&#xA;the ring is `--border-size-1` `--role-rule`; from 64 px it is&#xA;`--border-size-2` `--primary12`. Sizes are fixed at every width. |
 
 ### QuoteRole
 
-Role or affiliation under the name: `type-caption` in `--primary12`.
+Role or affiliation under the name: `typeCaption` in `--primary12`.
 
 ### QuoteSource
 
-The source title in a `cite` (`type-caption`, upright). Link it with a
+The source title in a `cite` (`typeCaption`, upright). Link it with a
 `Link` inside, which owns the `--role-accent` underline and its states.
 
 ### QuoteText
 
 The quoted words, a `blockquote` (pass `cite` for a source URL):
-`type-quote` for band, framed and pull; `type-body` behind the left rule
+`typeQuote` for band, framed and pull; `typeBody` behind the left rule
 for block; display bold italic for epigraph. Curly quotes only; pull
 quotes hang their punctuation. A pull quote closes with its short rule.
 
@@ -80,7 +80,7 @@ type QuoteAttributionProps = useRender.ComponentProps<'figcaption'>;
 
 ### QuoteKind
 
-The five quote builds (§12.8).
+The five quote builds.
 
 ```typescript
 type QuoteKind = 'band' | 'framed' | 'pull' | 'block' | 'epigraph';

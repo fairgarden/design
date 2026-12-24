@@ -13,19 +13,19 @@ to the module edge, never under the key column.
 
 **IndexRow Props:**
 
-| Prop  | Type              | Default | Description                                                                                                                                                      |
-| :---- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| date  | `React.ReactNode` | -       | Event rows: the date key, e.g. `<time dateTime="2026-07-01">01 / 07</time>`;&#xA;`type-data`. Above the title below 768 px of container, a left column from 768. |
-| rank  | `React.ReactNode` | -       | Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular.                                                                             |
-| thumb | `React.ReactNode` | -       | Related rows: a thumbnail `img` (empty alt), `--fgd-size-thumb` square, dropped in print.                                                                        |
+| Prop  | Type              | Default | Description                                                                                                                                                     |
+| :---- | :---------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| date  | `React.ReactNode` | -       | Event rows: the date key, e.g. `<time dateTime="2026-07-01">01 / 07</time>`;&#xA;`typeData`. Above the title below 768 px of container, a left column from 768. |
+| rank  | `React.ReactNode` | -       | Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular.                                                                            |
+| thumb | `React.ReactNode` | -       | Related rows: a thumbnail `img` (empty alt), `--fgd-size-thumb` square, dropped in print.                                                                       |
 
 ### IndexRowCount
 
-The ranked label's count, "(29)": `type-body-ui` in `--role-muted`, after the title.
+The ranked label's count, "(29)": `typeBodyUi` in `--role-muted`, after the title.
 
 ### IndexRowDek
 
-An optional one- or two-line dek under an article title: `type-body-ui`
+An optional one- or two-line dek under an article title: `typeBodyUi`
 in `--primary12`. A paragraph, so it holds words and what sits among them
 (links, `bdi`, `time`). For anything that is a block of its own (a list, a
 `<details>`, a Collapsible, another paragraph) pass `render={<div />}`: a
@@ -34,10 +34,10 @@ longer matches what the server sent.
 
 ### IndexRowDisclosure
 
-An expandable event row (§10.13): the title is the trigger, inside an
+An expandable event row: the title is the trigger, inside an
 `h3`, with the disclosure glyph; the details (body, "Host" /
 "Entrance" pairs, a sm Button) sit in the panel. Collapsed titles are
-`--role-muted` and grow to `type-h2` in `--primary12` when open. Rows
+`--role-muted` and grow to `typeH2` in `--primary12` when open. Rows
 print expanded, glyphs hidden.
 
 **IndexRowDisclosure Props:**
@@ -50,13 +50,13 @@ print expanded, glyphs hidden.
 
 ### IndexRowMeta
 
-The meta line in `--role-muted`: `type-label` caps for article rows,
-`type-caption` otherwise. Past rows say "Past" here; never dim them. From
+The meta line in `--role-muted`: `typeLabel` caps for article rows,
+`typeCaption` otherwise. Past rows say "Past" here; never dim them. From
 1024 px of container an article row's meta moves to a right-aligned column.
 
 ### IndexRows
 
-The index module: an optional `IndexRowsHeader` (the §11.8 eyebrow and
+The index module: an optional `IndexRowsHeader` (the eyebrow and
 hairline, plus any Tabs), the `IndexRowsList` of `IndexRow`s and an
 optional `IndexRowsFooter` ("See all ›"). Rows are separated by rules,
 never boxed; numbers and dates use tabular figures.
@@ -66,19 +66,19 @@ never boxed; numbers and dates use tabular figures.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                    |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind\*    | `IndexRowsKind`                                                                                                                                                                                                                                                                                                                                    | -       | Required. `ranked`: a muted rank numeral column, labels with counts,&#xA;hairline rules. `related`: a thumbnail left of each title, hairline&#xA;rules. `event`: a mono date key, `--role-rule` rules and a column rule;&#xA;rows may expand. `article`: serif titles, a caps meta line, optional&#xA;deks, hairline dividers. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: titles, keys, rules, bars and glyphs. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                        |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: titles, keys, rules, bars and glyphs. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the title links' underline and the footer&#xA;chevron (`--role-accent`, `--role-glyph`). Never defaulted.                                                                                                                                                                                               |
 
 ### IndexRowsFooter
 
-The module footer: a standalone `Link` ("See all ›", `type-label` caps
+The module footer: a standalone `Link` ("See all ›", `typeLabel` caps
 with its `--role-glyph` chevron). Prints "Full list (short URL)" for lists
-of more than 10 rows (§7.6).
+of more than 10 rows.
 
 ### IndexRowsHeader
 
-The module header slot: the §11.8 section header (eyebrow + `--role-hairline`
-rule) and, where needed, "Upcoming / Past" Tabs (§9.5). Stays with the
+The module header slot: the section header (eyebrow + `--role-hairline`
+rule) and, where needed, "Upcoming / Past" Tabs. Stays with the
 first row in print.
 
 ### IndexRowsList
@@ -87,32 +87,32 @@ The rows: an `ol` for ranked lists, whose order means something; a `ul` otherwis
 
 ### IndexRowTitle
 
-The row's title: `type-itemhead` for article and event rows,
-`type-body-ui` at `--font-weight-6` for ranked and related rows. Wrap an
+The row's title: `typeItemhead` for article and event rows,
+`typeBodyUi` at `--font-weight-6` for ranked and related rows. Wrap an
 `IndexRowTitleLink` inside, and follow it with an `IndexRowCount` in
 ranked lists.
 
 ### IndexRowTitleLink
 
-The row's one link, inside `IndexRowTitle`: a §9.3 title Link whose hit
+The row's one link, inside `IndexRowTitle`: a title Link whose hit
 area stretches over the row, its key column included. Anything else to
 press in the row (a link in the meta, a Button, a Collapsible) sits above
-that area and stays a stop of its own (§12.1). Pass `aria-current="page"` (or `"true"` for
+that area and stays a stop of its own. Pass `aria-current="page"` (or `"true"` for
 the active filter row) to mark the current row. `index` adds the visited ✓
 for long indexes.
 
 **IndexRowTitleLink Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| external      | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Marks a link to another site: adds the arrow-open mark. Default `false`.                                                                                                                                                                                                                                                                                                                                                                        |
-| externalLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the external mark says to assistive technology, after the link's&#xA;words: "(external site)". Omitted, only the eye sees the mark.                                                                                                                                                                                                                                                                                                        |
-| index         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the screen-only visited ✓ used in long indexes, such as reference&#xA;and archive lists. Default `false` \[D174, D175].                                                                                                                                                                                                                                                                                                                    |
-| list          | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb&#xA;lists), whose hover is `--role-link-hover` color only, plus the&#xA;`--border-size-1-5` `--role-accent` underline where that ink is&#xA;`--primary12`. Without it, `nav` is bare navigation text (bar and&#xA;utility items, page numbers, toolbar links), whose hover is the&#xA;`--border-size-2` `--role-accent` underline (§9.3) \[D181]. Default&#xA;`false`. |
-| muted         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's&#xA;ancestors. Hover takes `--role-link-hover` only (the underline is added&#xA;where that ink is `--primary12`); with `kind="nav"` it replaces the bar&#xA;item's bare-text underline (§9.3, §9.8) \[D181]. Default `false`.                                                                                                                                               |
-| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the link text and focus ring. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                                                                                 |
-| secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the accent underline. Never defaulted; omitted,&#xA;it inherits the scope.                                                                                                                                                                                                                                                                                                                                               |
-| className     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Extra class names, added after the module's own.                                                                                                                                                                                                                                                                                                                                                                                                |
+| Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| external      | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Marks a link to another site: adds the arrow-open mark. Default `false`.                                                                                                                                                                                                                                                                                                                                                         |
+| externalLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the external mark says to assistive technology, after the link's&#xA;words: "(external site)". Omitted, only the eye sees the mark.                                                                                                                                                                                                                                                                                         |
+| index         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the screen-only visited ✓ used in long indexes, such as reference&#xA;and archive lists. Default `false`.                                                                                                                                                                                                                                                                                                                   |
+| list          | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb&#xA;lists), whose hover is `--role-link-hover` color only, plus the&#xA;`--border-size-1-5` `--role-accent` underline where that ink is&#xA;`--primary12`. Without it, `nav` is bare navigation text (bar and&#xA;utility items, page numbers, toolbar links), whose hover is the&#xA;`--border-size-2` `--role-accent` underline. Default&#xA;`false`. |
+| muted         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's&#xA;ancestors. Hover takes `--role-link-hover` only (the underline is added&#xA;where that ink is `--primary12`); with `kind="nav"` it replaces the bar&#xA;item's bare-text underline. Default `false`.                                                                                                                                                     |
+| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the link text and focus ring. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                          |
+| secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the accent underline. Never defaulted; omitted,&#xA;it inherits the scope.                                                                                                                                                                                                                                                                                                                                |
+| className     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Extra class names, added after the module's own.                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Additional Types
 
@@ -189,7 +189,7 @@ type IndexRowsHeaderProps = useRender.ComponentProps<'header'>;
 
 ### IndexRowsKind
 
-The four listing builds (§12.11).
+The four listing builds.
 
 ```typescript
 type IndexRowsKind = 'ranked' | 'related' | 'event' | 'article';
@@ -279,7 +279,7 @@ type IndexRowTitleLinkProps = {
   className?: string;
   /**
    * Primary Radix scale: the link text and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'
@@ -345,13 +345,13 @@ type IndexRowTitleLinkProps = {
    * `--border-size-1-5` `--role-accent` underline where that ink is
    * `--primary12`. Without it, `nav` is bare navigation text (bar and
    * utility items, page numbers, toolbar links), whose hover is the
-   * `--border-size-2` `--role-accent` underline (§9.3) [D181]. Default
+   * `--border-size-2` `--role-accent` underline. Default
    * `false`.
    */
   list?: boolean | null;
   /**
    * Adds the screen-only visited ✓ used in long indexes, such as reference
-   * and archive lists. Default `false` [D174, D175].
+   * and archive lists. Default `false`.
    */
   index?: boolean | null;
   /** Marks a link to another site: adds the arrow-open mark. Default `false`. */
@@ -360,7 +360,7 @@ type IndexRowTitleLinkProps = {
    * Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's
    * ancestors. Hover takes `--role-link-hover` only (the underline is added
    * where that ink is `--primary12`); with `kind="nav"` it replaces the bar
-   * item's bare-text underline (§9.3, §9.8) [D181]. Default `false`.
+   * item's bare-text underline. Default `false`.
    */
   muted?: boolean | null;
   /**

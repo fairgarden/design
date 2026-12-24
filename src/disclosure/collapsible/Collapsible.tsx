@@ -46,7 +46,7 @@ export const collapsible = cva(styles.base, {
 
 type CollapsibleVariants = VariantProps<typeof collapsible>
 
-/** The disclosure glyph's two tiers (§10.13). */
+/** The disclosure glyph's two tiers. */
 export const disclosureGlyph = cva(styles.glyph, {
   variants: {
     size: {
@@ -62,9 +62,9 @@ export const disclosureGlyph = cva(styles.glyph, {
 /**
  * Add to an icon-only control whose only content is the disclosure glyph
  * (the staircase or section-bar toggle): hover and press then swap the
- * glyph to the next tier's weight (§10.1 icon states) [D181]. Trigger rows
+ * glyph to the next tier's weight. Trigger rows
  * (Accordion, FAQ, Collapsible) never take it: their glyph does not change
- * on hover [D109].
+ * on hover.
  */
 export const disclosureGlyphHost: string = styles.glyphHost
 
@@ -79,13 +79,13 @@ export type DisclosureGlyphProps = Omit<React.ComponentPropsWithRef<'svg'>, 'chi
 }
 
 /**
- * The expand/collapse glyph [D109]: two thin arrows pointing outward from
- * a short center hairline when collapsed, inward when expanded (§6.10). It
+ * The expand/collapse glyph: two thin arrows pointing outward from
+ * a short center hairline when collapsed, inward when expanded. It
  * reads the state from the nearest Base UI trigger's `data-panel-open`, so
  * place it inside an Accordion or Collapsible trigger, or in a row that sets
  * `data-panel-open` itself, and `data-press` if it is no button. A press on
- * the trigger already turns it [D271]. Each arrow turns on the spot at
- * `--fgd-duration-quick` [D273]; collapsed it is --role-muted, expanded
+ * the trigger already turns it. Each arrow turns on the spot at
+ * `--fgd-duration-quick`; collapsed it is --role-muted, expanded
  * --primary12. Decorative: the trigger carries the state (`aria-expanded`).
  */
 export function DisclosureGlyph({ size, className, ...rest }: DisclosureGlyphProps) {
@@ -115,7 +115,7 @@ export function DisclosureGlyph({ size, className, ...rest }: DisclosureGlyphPro
 export type CollapsibleProps = BaseCollapsible.Root.Props & {
   /**
    * Primary Radix scale: label, glyph and panel text. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: CollapsibleVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; no part uses it. */
@@ -123,7 +123,7 @@ export type CollapsibleProps = BaseCollapsible.Root.Props & {
 }
 
 /**
- * One in-place disclosure (§10.13): a `CollapsibleTrigger` (the disclosure
+ * One in-place disclosure: a `CollapsibleTrigger` (the disclosure
  * glyph at the inline tier plus a label) and a `CollapsiblePanel`. Use it for
  * "Show more" on truncated lists and optional detail; never hide content a
  * task depends on. Every panel prints expanded and the trigger is hidden, and

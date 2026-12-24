@@ -9,7 +9,7 @@ import {
 
 /*
  * The docs layout's table-of-contents slot: a placeholder until the page
- * headings come from the docs engine (§11.15, "Wiring plan"). Only the
+ * headings come from the docs engine. Only the
  * Docs Layout page feeds it, with its own headings written out by hand, so
  * the column (from 1440 px) and the compact bar (below) can be seen on a
  * real page. Every other page passes nothing, and the layout
@@ -22,7 +22,7 @@ const staticContents: Record<string, readonly TableOfContentsItem[]> = {
     { id: 'zero-layout-shift', title: 'Zero layout shift', level: 3 },
     { id: 'the-drawer', title: 'The drawer', level: 2 },
     { id: 'the-table-of-contents', title: 'The table of contents', level: 2 },
-    { id: 'wiring-plan-planned', title: 'Wiring plan (planned)', level: 2 },
+    { id: 'system', title: 'System', level: 2 },
     { id: 'api-reference', title: 'API Reference', level: 2 },
     { id: 'docslayout', title: 'DocsLayout', level: 3 },
     { id: 'docslayoutdrawer', title: 'DocsLayoutDrawer', level: 3 },

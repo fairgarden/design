@@ -34,7 +34,7 @@ import styles from './date-field.module.css'
  */
 
 type ColorProps = {
-  /** Primary Radix scale: the box, the calendar's days. Never defaulted [D133]. */
+  /** Primary Radix scale: the box, the calendar's days. Never defaulted. */
   primary?: PrimaryScale | null
   /** Secondary Radix scale: the picked day's fill. Never defaulted. */
   secondary?: RadixScale | null
@@ -130,7 +130,7 @@ function Trigger({
   )
 }
 
-/** A date, picked from a calendar (§10.23). */
+/** A date, picked from a calendar. */
 export function DateField(props: DateFieldProps) {
   const {
     label,
@@ -236,7 +236,7 @@ export type DateRangeFieldProps = FieldWords &
 
 const EMPTY: DateRange = { start: null, end: null }
 
-/** A range of dates, its first then its last day picked from one calendar (§10.23). */
+/** A range of dates, its first then its last day picked from one calendar. */
 export function DateRangeField(props: DateRangeFieldProps) {
   const {
     label,
@@ -344,7 +344,7 @@ export type TimeFieldProps = Omit<React.ComponentPropsWithRef<'input'>, 'type' |
   }
 
 /**
- * A time of day (§10.23): the browser's time input in the field box, so a
+ * A time of day: the browser's time input in the field box, so a
  * phone opens its own picker. Its value is `HH:MM` (24-hour), whatever the
  * reader's clock shows. `step` is in seconds (900 for quarter hours).
  */

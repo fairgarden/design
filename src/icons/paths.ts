@@ -2,7 +2,7 @@
 // (Rounded, FILL 0 unless stated, opsz 48, GRAD 0; Apache License 2.0).
 // Do not edit.
 
-/** The §6.10 UI icon inventory, Material Symbols names. */
+/** The UI icon inventory, Material Symbols names. */
 export const iconNames = [
   'search',
   'arrow_forward',
@@ -73,11 +73,11 @@ export const iconWeights = [400, 500, 600, 700] as const
 
 export type IconWeight = (typeof iconWeights)[number]
 
-/** The icon size tiers (§6.10): inline 16 px, tag 20 px, block 36 px. */
+/** The icon size tiers: inline 16 px, tag 20 px, block 36 px. */
 export type IconTier = 'inline' | 'tag' | 'block'
 
 /**
- * Calibrated weights per tier [D166] (§1.5.12, §10.1). `rest` renders the
+ * Calibrated weights per tier. `rest` renders the
  * tier's target stroke; `emphasis` renders the next stroke tier at the same
  * size (the hover and press instance). Measured stems, 960-unit grid:
  * 400 = 60, 500 = 68.1, 600 = 79.2, 700 = 94.

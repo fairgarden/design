@@ -77,13 +77,13 @@ export type MotionProps = Omit<React.ComponentPropsWithRef<'article'>, 'title'> 
   statusLabel: React.ReactNode
   /** What follows the head: `MotionFacts`, a `MotionTally`, the text (a Text Diff). */
   children?: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: the tally's bars. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** A motion as the minutes record it (§12.26). */
+/** A motion as the minutes record it. */
 export function Motion(props: MotionProps) {
   const { title, headingLevel = 3, number, status, statusLabel, children, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -124,7 +124,7 @@ export type MotionTallyProps = {
   className?: string
 }
 
-/** The vote, a labelled and counted bar per choice (§12.26). */
+/** The vote, a labelled and counted bar per choice. */
 export function MotionTally(props: MotionTallyProps) {
   const { children, threshold, total: totalProp, className } = props
   const { locale } = useLocale()
@@ -152,7 +152,7 @@ export type MotionTallyRowProps = {
   count: number
 }
 
-/** One choice's count (§12.26). */
+/** One choice's count. */
 export function MotionTallyRow({ label, count }: MotionTallyRowProps) {
   const { total, locale } = React.useContext(TallyContext)
   return (
@@ -207,14 +207,14 @@ export type BallotProps = {
   /** Posts the choice under this name with a plain form. */
   name?: string
   disabled?: boolean
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: the picked choice. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** A member's ballot on a motion (§12.26). */
+/** A member's ballot on a motion. */
 export function Ballot(props: BallotProps) {
   const { question, choices, onVote, vote, votedLabel, submitLabel, busyLabel, note, name, disabled, primary, secondary, className } = props
   const scope = useScopeAttributes()

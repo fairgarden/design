@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 
-/** What the text around it tells a mark (§12.30): which are being read, and what a pointer is on. */
+/** What the text around it tells a mark: which are being read, and what a pointer is on. */
 export interface MarkContextValue {
   /** The ids of the marks being read. */
   current: ReadonlySet<string>

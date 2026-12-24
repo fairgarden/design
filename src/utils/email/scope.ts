@@ -58,7 +58,7 @@ export interface EmailScope {
   dir: Direction
 }
 
-/** The html element's scope, before the page ground: the `paper` root (§1.4.3). */
+/** The html element's scope, before the page ground: the `paper` root. */
 export function rootEmailScope(
   options: { appearance?: Appearance; width?: number; print?: PrintMode; lang?: string; dir?: Direction } = {}
 ): EmailScope {

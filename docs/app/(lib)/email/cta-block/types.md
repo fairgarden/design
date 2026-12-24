@@ -6,13 +6,13 @@
 
 ### CTABlock
 
-The CTA block (§11.10) in email: a donation appeal or the email's one
+The CTA block in email: a donation appeal or the email's one
 closing invitation. The kicker, the centered serif headline, the support
 line and the `solid` pill (an email Button, `lg`, with its leading arrow)
 with an optional `outline` twin, in the web CTABlock's type, inks and
 gaps; the saturated and deep kinds sit on their CTA field (a fixed-mode
 Ground field, `--radius-3-25`, `--size-px-7` of padding, its edge in
-`--role-edge`), resolved in that field's scope \[D177, D178].
+`--role-edge`), resolved in that field's scope.
 
 What email can't draw is left out: the `sunburst` pattern and any other
 `decor`, the kicker's `ornament-trail` (so `trail` is gone, and the
@@ -35,20 +35,20 @@ actions print "Label (URL)".
 | action\*        | `CTAAction`                                                                                                                                                                                                                                                                                                                                | -       | The primary action: the `solid` pill at `--size-px-8` with a leading arrow.                                                                                                                                                                                           |
 | field           | `CTASaturatedField \| CTADeepField`                                                                                                                                                                                                                                                                                                        | -       | -                                                                                                                                                                                                                                                                     |
 | headingLevel    | `2 \| 3`                                                                                                                                                                                                                                                                                                                                   | -       | The headline's level. Default `2`.                                                                                                                                                                                                                                    |
-| headline\*      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The headline, `type-h2`, centered, ≤ 4 lines.                                                                                                                                                                                                                         |
-| kicker          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The kicker (`type-kicker`, `--role-heading`), starting 15% of the column in while the headline centers.                                                                                                                                                               |
+| headline\*      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The headline, `typeH2`, centered, ≤ 4 lines.                                                                                                                                                                                                                          |
+| kicker          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The kicker (`typeKicker`, `--role-heading`), starting 15% of the column in while the headline centers.                                                                                                                                                                |
 | kind            | `'sunburst' \| 'mission' \| 'saturated' \| 'deep'`                                                                                                                                                                                                                                                                                         | -       | `sunburst` (default): kicker, centered serif headline, arrow pill, on the&#xA;band's page ground. `mission`: the same, its kicker centered.&#xA;`saturated`: the campaign field, one ink. `deep`: a `forest` or `royal`&#xA;field with the pill and its outline twin. |
 | patterned       | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | `patterned`: the headline takes `--primary12`, as over a pattern.&#xA;Always on for `sunburst` and `mission`. Default `false`.                                                                                                                                        |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: text and the outline twin. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                              |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: text and the outline twin. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                      |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: kicker and unpatterned headline. Never defaulted.                                                                                                                                                                                              |
 | secondaryAction | `CTAAction`                                                                                                                                                                                                                                                                                                                                | -       | The optional outline twin, same height.                                                                                                                                                                                                                               |
-| support         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional support line, `type-body` in `--primary12`, ≤ 45ch.                                                                                                                                                                                                       |
+| support         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional support line, `typeBody` in `--primary12`, ≤ 45ch.                                                                                                                                                                                                        |
 
 ## Additional Types
 
 ### CTAAction
 
-An action: title-case label, authored \[D160], and where it goes.
+An action: title-case label, authored, and where it goes.
 
 ```typescript
 type CTAAction = {
@@ -69,7 +69,7 @@ type CTABlockProps = CTABlockPageProps | CTABlockSaturatedProps | CTABlockDeepPr
 
 ### CTADeepField
 
-The deep field's presets: `forest`, or `royal` (the companion of tide and heather) \[D177].
+The deep field's presets: `forest`, or `royal` (the companion of tide and heather).
 
 ```typescript
 type CTADeepField = 'forest' | 'royal';
@@ -77,7 +77,7 @@ type CTADeepField = 'forest' | 'royal';
 
 ### CTASaturatedField
 
-The saturated campaign field's presets \[D177, D180].
+The saturated campaign field's presets.
 
 ```typescript
 type CTASaturatedField = 'amber' | 'leaf' | 'clay' | 'royal' | 'brick';

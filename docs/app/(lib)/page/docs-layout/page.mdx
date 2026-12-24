@@ -1,12 +1,12 @@
 # Docs Layout
 
-The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. Use it for a component library's reference, a handbook or a guide read out of order; an app's pages take the App Layout, and marketing and reading pages keep the centered measure.
+The page frame for documentation: a skip link, the site header, then the page tree, the page and its contents in up to three columns. Use it for a component library’s reference, a handbook or a guide read out of order. An app’s pages take the [App Layout](../app-layout/page.mdx), and articles and campaigns full-width bands with the text in the middle.
 
 ```tsx
 import { DocsLayout, DocsLayoutDrawer } from '@fairgarden/design/page/docs-layout'
 ```
 
-The [App Layout](../app-layout/page.mdx) has the same columns, thresholds and drawer, between equal margins. Compose this one from the system's own parts: a `NavigationBar` with `wide` as the `header`, whose `drawer` is a `DocsLayoutDrawer`; a `SidebarNav` as the `sidebar`; a `TableOfContents` as the optional `toc`; and the page as `children`. The root is a `kind="band"` Ground on the page ground (`paper` by default), so every part takes the page's role variables and follows light and dark mode, the pastel grounds and right-to-left text by itself.
+Compose it from the system’s own parts: a `NavigationBar` with `wide` as the `header`, whose `drawer` is a `DocsLayoutDrawer`; a `SidebarNav` as the `sidebar`; a `TableOfContents` as the optional `toc`; and the page as `children`. The root is a `kind="band"` Ground on the page ground, `paper` by default, so every part takes the page’s colors and mode by itself.
 
 ```tsx
 function Contents() {
@@ -19,7 +19,7 @@ function Contents() {
   header={
     <NavigationBar
       wide
-      skipLabel="Skip to main content"
+      skipLabel={null}
       logo={<Wordmark />}
       logoLabel="Garden Handbook home"
       search={<Search kind="trigger" label="Search the handbook" />}
@@ -33,15 +33,23 @@ function Contents() {
 </DocsLayout>
 ```
 
+On a site made with the docs engine, `toSidebarItems(sitemap)` from `@fairgarden/design/utils/docs` turns its sitemap into the sidebar’s items: each section’s title and index page over its pages, in the index’s order. The layout marks the current page from the URL.
+
 ## The frame
 
 import { DemoDocsLayoutHandbook } from './demos/handbook'
 
 <DemoDocsLayoutHandbook.Title />
 
-The columns sit inside `--fgd-container-wide`, which the frame reaches at a 1440 px window, with the grid gutter between them. Their edges are the header's at every width: the logo is over the sidebar, and the search ends where the contents do. The sidebar is a 240 px column, sticky at the top of the window with its own scroll, and a hairline rule beside it runs the height of the page; it opens scrolled to the current page. The page column keeps an end gutter at every width (24 px, then 44 px from 768 px) for the code blocks' hanging ⋮, and the frame clips sideways so that hit area never makes the page scroll. Prose inside keeps the reading measure. The contents column is 240 px, sticky and scrolling on its own when long. The layout renders the page's one skip link, aimed at its `main`, so the Navigation Bar in its header renders none. In print only the page remains: the skip link, the columns, the drawer and the contents bar are hidden, and the header prints as its masthead logo.
+| Column | Where it is |
+| --- | --- |
+| Sidebar | 240 px, from 1024 px. Sticky, with its own scroll, which opens at the current page. A hairline beside it runs the height of the page |
+| Page | What is left. At its end it keeps a gutter for the ⋮ that hangs off a code block: 24 px, and 44 px from 768 px. Prose inside keeps the reading measure |
+| Contents | 240 px, from 1440 px. Sticky, with its own scroll when it is long |
 
-The demo runs in a frame that is its own viewport, so at this column's width it shows the drawer and the contents bar: scroll the page and the bar names the section in view; press it and the whole list opens, centered on that section. Open the full page to see the columns.
+The columns sit inside `--fgd-container-wide`, with the grid gutter between them. The frame clips sideways, so the ⋮’s hit area never makes the page scroll. The layout renders the page’s one skip link, aimed at its `main`, so the Navigation Bar in its header renders none.
+
+The demo runs in a frame that is its own window, so at this column’s width it shows the drawer and the line of contents. Scroll the page, and the line names the section in view. Press it, and the whole list opens, centered on that section. Open the full page to see the columns.
 
 <DemoDocsLayoutHandbook frame="scroll" />
 
@@ -49,31 +57,52 @@ The demo runs in a frame that is its own viewport, so at this column's width it 
 
 ## Thresholds
 
-The layout adds no breakpoint. The sidebar column starts at `--fgd-nav-inline-n-above` (1024 px by default), the step where the header already swaps its drawer for inline navigation: below it, every navigation is in the drawer; from it, every navigation is inline. At 1024 px the page column still measures about 620 px after the sidebar, above the reading measure, while at 768 px it would fall to about 430 px, narrower than a phone held sideways. A site that sets the inline threshold to 1440 px moves the sidebar with it.
+The layout adds no breakpoint of its own.
 
-The contents column starts at `--xl-n-above` (1440 px), where three columns fit: 240 px, the page at about 800 px, and 240 px. At 1024 px the page would drop below 400 px. Below 1440 px the contents become their compact bar: one line at the top of the page, straight under the header, that sticks to the top of the window once the header scrolls away. It names the section in view, so a reader always knows where they are and can jump anywhere from there. It is the page's one sticky bar, since the header is static, and it sits in the page column, so it never covers the sidebar.
+- **The sidebar starts at `--fgd-nav-inline-n-above`**, 1024 px, where the header already swaps its drawer for inline navigation. The page is still about 620 px wide there, more than the reading measure. At 768 px it would be about 430 px, narrower than a phone held sideways. A site that sets the inline threshold to 1440 px moves the sidebar with it.
+- **The contents start at `--xl-n-above`**, 1440 px, where three columns fit: 240 px, a page of about 800 px, and 240 px. At 1024 px the page would drop below 400 px.
+
+Below 1440 px the contents are one line at the top of the page, straight under the header. It sticks to the top of the window once the header scrolls away. It sits in the page’s column, so it never covers the sidebar.
 
 ### Zero layout shift
 
-Every placement is viewport media in the layout's CSS: the columns, the menu Button, the contents bar. Nothing is measured and nothing waits for hydration, so the server HTML paints the final frame: no drawer flashes open, and a phone never paints the sidebar in the page flow for a frame. The contents bar has one fixed height and names the first section in the server HTML; naming another section later never changes its size, and its panel is an overlay that moves nothing. Headings in the page keep a `scroll-margin` so a link lands them clear of the bar. The sidebar scrolls to the current page inside its own column (before first paint where `scroll-initial-target` is supported), which moves nothing around it. The sidebar and the contents reserve the bold width of every entry, so marking the current page or the section in view never rewraps a line.
+The columns, the menu Button and the line of contents are placed by media queries alone. Nothing is measured and nothing waits for scripts, so the server’s HTML is already the final frame.
+
+- **The line of contents has one fixed height.** It names the first section in the server’s HTML. Naming another one never changes its size, and its list opens over the page.
+- **Headings keep a `scroll-margin`**, so a link lands them clear of the line.
+- **The sidebar scrolls to the current page inside its own column**, before the first paint where `scroll-initial-target` is supported.
 
 ## The drawer
 
-`DocsLayoutDrawer` is the Nav Drawer showing the layout's `sidebar`: the same `SidebarNav`, from the same data. Put it in the Navigation Bar's `drawer` slot, which shows its menu Button below the inline threshold, exactly where the sidebar column is absent. It keeps the drawer's behavior: a full-screen sheet below 768 px and a 480 px side sheet from there, the header repeated in the sheet's bar, focus moved into the sheet (to the current page's link), trapped there, Escape to close, focus returned to the menu Button, and the page behind inert and still. If the window widens past the threshold while it is open, it closes and focus moves to the current page's link in the sidebar column. Outside a Navigation Bar, the layout hides its menu Button from the threshold itself.
+`DocsLayoutDrawer` is the [Nav Drawer](../../navigation/nav-drawer/page.mdx) with the layout’s `sidebar` in it: the same `SidebarNav`, from the same data. Put it in the Navigation Bar’s `drawer` slot, which shows its menu Button wherever the sidebar column is absent. Outside a Navigation Bar the layout hides that Button from the threshold itself.
+
+It is a full-screen sheet below 768 px and a 480 px side sheet from there. It opens with focus on the current page’s link. If the window widens past the threshold while it is open, it closes, and focus moves to the same link in the sidebar.
 
 ## The table of contents
 
-The `toc` slot takes a `TableOfContents`. From 1440 px it fills the sticky end column; below, the layout draws the same element as the contents' compact bar (`kind="bar"`, which it sets through `TableOfContentsContext`), pinned under the header. The bar names the section in view and opens the whole list in a panel about a third of the window tall, scrolled so that section sits centered and marked. Pass `useActiveHeading(ids)` as its `activeId` for scrollspy; with no items, neither the column nor the bar appears. On this site the slot is a placeholder: only this page feeds it, with its headings written out by hand, until the docs engine's page headings are wired (below).
+The `toc` slot takes a [Table of Contents](../../navigation/table-of-contents/page.mdx). From 1440 px it fills the column at the end. Below that the layout draws the same element as one line (`kind="bar"`, which it sets through `TableOfContentsContext`), and pressing it opens the list in a panel about a third of the window tall. Pass `useActiveHeading(ids)` as its `activeId`, so it follows the section in view. With no items, neither the column nor the line appears.
 
-## Wiring plan (planned)
+## System
 
-This part is planned, not built. The sidebar is already fed from the docs engine; the contents are not yet.
+<Rules>
 
-- **Sidebar (built).** `toSidebarItems(sitemap)` from `@fairgarden/design/utils/docs` maps the engine's sitemap, the object that also feeds search, to `SidebarNav` items on the server: each section's title and index page over its pages, in index order. The layout marks the current page from the URL.
-- **Contents data (planned).** The engine already extracts every page's headings: the section index's outline lists them, and the sitemap carries them as each page's `sections`, which search indexes as "Sections". Some things are missing. The keys are slugs the engine makes itself, which can differ from the ids `rehype-slug` writes on the page: on this site 29 of 607 keys name no heading, because a repeated heading gets a `-1` suffix on the page and punctuation slugs differently. The level is implied by nesting, with H4s not recorded, and demo titles, which render as H3s, aren't listed. The engine should record each heading's rendered id and level.
-- **Helper (planned).** `toTableOfContents(page)` in `@fairgarden/design/utils/docs` will flatten those records into `TableOfContents` items (`id`, `title`, `level`), so the navigation components stay free of the engine, which remains an optional peer.
-- **Route (planned).** A layout can't see its route on the server, so a parallel route slot (`app/(lib)/@toc/[...slug]/page.tsx` with a `default.tsx`) will look the page up in the sitemap and render the contents with scrollspy, server-side, so the column is in the first paint. The static map in the site's `DocsToc` then goes.
-- **Checks (planned).** Every contents link resolves to a heading on its page; no layout shift at 1440, 1024 and 390 px; the bar naming the first section in the server HTML.
+<Rule id="DOCS-LAYOUT-1">**It is for pages read out of order.** Code, demos and a tree of pages need all three columns. An app, an article or a campaign doesn’t.</Rule>
+
+<Rule id="DOCS-LAYOUT-2">**Its edges are the header’s.** The logo stands over the sidebar, and the search ends where the contents do, at every width.</Rule>
+
+<Rule id="DOCS-LAYOUT-3">**All the navigation is in the drawer, or all of it is inline.** Both change at one threshold, so no window shows the sidebar and the menu Button together.</Rule>
+
+<Rule id="DOCS-LAYOUT-4">**The line of contents is the page’s one sticky bar.** The header scrolls away. The line names the section in view, so a reader always knows where they are.</Rule>
+
+<Rule id="DOCS-LAYOUT-5">**Marking a place never moves a line.** The sidebar and the contents keep room for every entry in bold.</Rule>
+
+<Rule id="DOCS-LAYOUT-6">**The gutter at the page’s end is for the ⋮ alone.** Text, code and demos stop before it.</Rule>
+
+<Rule id="DOCS-LAYOUT-7">**On paper only the page is left.** The skip link, the columns, the drawer and the line of contents don’t print. The header prints as its logo.</Rule>
+
+</Rules>
+
+See also [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server’s HTML is the final layout) and [TYPE-8](../../overview/typography/page.mdx#TYPE-8) (how wide running text is).
 
 ## API Reference
 
@@ -92,8 +121,6 @@ import { TypesDocsLayout, TypesDocsLayoutAdditional } from './types'
 <TypesDocsLayoutAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.15 (docs layout) [D202, D203], with the Navigation Bar of §11.5, the drawer of §11.6, the Sidebar Navigation of §9.15 and the Table of Contents of §9.16.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

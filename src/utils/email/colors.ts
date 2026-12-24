@@ -4,8 +4,8 @@ import type { RadixScale } from '../scales'
 /**
  * One Radix scale in both modes, as colors.css declares it (sRGB; the P3
  * values colors.css nests under `color-gamut: p3` have no email equivalent):
- * steps 1 to 12, the contrast ink on step 9, the hover step [D181], and
- * whether the scale carries text on its light step 9 (its light mark, §1.4.7).
+ * steps 1 to 12, the contrast ink on step 9, the hover step, and
+ * whether the scale carries text on its light step 9 (its light mark).
  */
 export interface EmailScale {
   light: readonly string[]

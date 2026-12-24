@@ -52,11 +52,11 @@ test('states shows each kind and state', async ({ page }) => {
   await expect(tickets.group.getByText('adults')).toBeVisible()
 
   // Amount: no step cells, a prefix and a suffix.
-  const donation = field(demo, 'Donation')
-  await expect(donation.input).toHaveValue('50')
-  await expect(donation.group.getByRole('button')).toHaveCount(0)
-  await expect(donation.group.getByText('$')).toBeVisible()
-  await expect(donation.group.getByText('USD')).toBeVisible()
+  const harvest = field(demo, 'Harvest')
+  await expect(harvest.input).toHaveValue('50')
+  await expect(harvest.group.getByRole('button')).toHaveCount(0)
+  await expect(harvest.group.getByText('≈')).toBeVisible()
+  await expect(harvest.group.getByText('kg')).toBeVisible()
 
   // Readout: circular − / + around the value, labelled by its scrub label.
   const water = field(demo, 'Water')
@@ -124,10 +124,10 @@ test('states steps by pointer and keyboard within the range', async ({ page }) =
   await expect(water.input).toHaveValue('2')
 
   // Typing a value commits it on blur.
-  const donation = field(demo, 'Donation')
-  await donation.input.fill('75')
-  await donation.input.blur()
-  await expect(donation.input).toHaveValue('75')
+  const harvest = field(demo, 'Harvest')
+  await harvest.input.fill('75')
+  await harvest.input.blur()
+  await expect(harvest.input).toHaveValue('75')
 
   // Read-only does not step.
   const nights = field(demo, 'Nights Booked')

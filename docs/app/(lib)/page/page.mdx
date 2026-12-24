@@ -21,7 +21,7 @@
 
 ## Hero
 
-The page's one opening statement and its single `h1`. A plain title block counts. Never text on a photo, never sized to the viewport, never animated on load.
+The top of a site’s page: its title, a line that says why it matters, one action, and a photograph or a drawing if there is one. An app’s record page opens with a [Record Header](../record-header/page.mdx) instead.
 
 ![Hero: split photo](../../../public/page/hero/demos/split.png)
 
@@ -32,9 +32,10 @@ The page's one opening statement and its single `h1`. A plain title block counts
 - Sections:
   - Editorial and the media hero
   - Split photo
-  - C, stacked
+  - Split photo, stacked
   - Illustrated
   - Technical
+  - System
   - API Reference
     - Additional types
 - Exports:
@@ -50,7 +51,7 @@ The page's one opening statement and its single `h1`. A plain title block counts
 
 ## Footer
 
-The page's heaviest band and closing summary, required on every page: action blocks, the sitemap, contact, social links, the legal row and the colophon. It absorbs everything other systems float: back to top, accessibility settings, chat and feedback are footer links.
+The page’s closing band: action blocks, the sitemap, contact, social links, the legal row and the colophon.
 
 ![Footer: field guide footer](../../../public/page/footer/demos/guide.png)
 
@@ -62,7 +63,7 @@ The page's heaviest band and closing summary, required on every page: action blo
   - Field guide footer
   - Newsletter column, ruled and minimal
   - One navigation object
-  - In print
+  - System
   - API Reference
     - Footer
     - FooterBlock
@@ -80,7 +81,7 @@ The page's heaviest band and closing summary, required on every page: action blo
 
 ## Section Bar
 
-The page's one sticky bar on deep content: where you are, and a jump to any section. It swaps with the header and the two never stack.
+A sticky bar for a long page of a site: where you are, and a jump to any of its sections. Documentation uses the contents of a [Docs Layout](../docs-layout/page.mdx) instead, and an app’s page those of an [App Layout](../app-layout/page.mdx).
 
 ![Section Bar](../../../public/page/section-bar/demos/section.png)
 
@@ -93,6 +94,7 @@ The page's one sticky bar on deep content: where you are, and a jump to any sect
   - Tab strip
   - Guide bar
   - Outline morph
+  - System
   - API Reference
 - Exports:
   - SectionBar
@@ -105,7 +107,7 @@ The page's one sticky bar on deep content: where you are, and a jump to any sect
 
 ## Section Divider
 
-The seam between two bands, or a pause inside one: the straight cut, the seam rules, and the page's one shaped edge, the hill or the hatched fringe.
+What stands between two bands, or breaks up a long one: a rule, a small ornament, or the page’s one shaped edge.
 
 ![Section Divider: the hill](../../../public/page/section-divider/demos/hill.png)
 
@@ -117,6 +119,7 @@ The seam between two bands, or a pause inside one: the straight cut, the seam ru
   - Seams and pauses
   - The hill
   - The hatched fringe
+  - System
   - API Reference
 - Exports:
   - SectionDivider
@@ -129,7 +132,7 @@ The seam between two bands, or a pause inside one: the straight cut, the seam ru
 
 ## Section Header
 
-Opens every band or module in a fixed order: what kind of thing this is (the eyebrow), what it says (the heading), why it matters (the lede) and where to go next ("See all").
+The top of a band or a module: what kind of thing it is (the eyebrow), what it says (the heading), why it matters (the lede) and where to go next (“See all”). A page opens with a [Hero](../hero/page.mdx), and an app’s record with a [Record Header](../record-header/page.mdx).
 
 ![Section Header: on grounds](../../../public/page/section-header/demos/grounds.png)
 
@@ -140,6 +143,7 @@ Opens every band or module in a fixed order: what kind of thing this is (the eye
 - Sections:
   - Kinds
   - On grounds
+  - System
   - API Reference
 - Exports:
   - SectionHeader
@@ -152,7 +156,7 @@ Opens every band or module in a fixed order: what kind of thing this is (the eye
 
 ## CTA Block
 
-The page's one closing invitation before the footer: "Keep exploring", "Find a garden near you". A labelled section with a kicker, a centered serif headline, an optional support line, the action pill with its leading arrow and an optional outline twin. The saturated and deep kinds are a CTA field, an inset Ground of `kind="field"`, never a full-bleed band.
+The page’s closing invitation, just before the footer: “Keep exploring”, “Find a garden near you”. It holds a kicker, a serif headline, an optional line of support, the action and an optional outline twin. To collect an email address, use a [Newsletter](../newsletter/page.mdx).
 
 ![CTA Block: kinds](../../../public/page/cta-block/demos/kinds.png)
 
@@ -162,7 +166,7 @@ The page's one closing invitation before the footer: "Keep exploring", "Find a g
 
 - Sections:
   - Kinds
-  - In print
+  - System
   - API Reference
 - Exports:
   - CTABlock
@@ -175,7 +179,7 @@ The page's one closing invitation before the footer: "Keep exploring", "Find a g
 
 ## Newsletter
 
-Email capture, as the inline footer form, the royal straddle card, a band or a ruled row. A Base UI Form with a labelled email Field (and optionally a postcode and a consent Checkbox) and a submit Button; the result renders in place, in a polite live region. Never a pop-up, a multi-step flow or a modal.
+A sign-up form for a newsletter: an email address, a postal code and a consent checkbox if you need them, and a submit Button. It is a form in the footer, a card across the footer’s edge, a band or a ruled row.
 
 ![Newsletter: band and ruled row](../../../public/page/newsletter/demos/band.png)
 
@@ -187,7 +191,7 @@ Email capture, as the inline footer form, the royal straddle card, a band or a r
   - Inline, in the footer
   - Straddle card
   - Band and ruled row
-  - In print
+  - System
   - API Reference
 - Exports:
   - Newsletter
@@ -200,7 +204,7 @@ Email capture, as the inline footer form, the royal straddle card, a band or a r
 
 ## Marquee
 
-A thin, loud scene divider of brand phrases or short social proof, once per page. It is static only: it never scrolls, clips or animates, so it has no motion control and renders the same under every motion preference.
+A thin, loud divider of brand phrases or short social proof, set large in capitals. For a pause inside one band use a [Section Divider](../section-divider/page.mdx), and for numbers use a [Stat](../../data/stat/page.mdx) row.
 
 ![Marquee: field, page ground and ticker](../../../public/page/marquee/demos/grounds.png)
 
@@ -210,7 +214,7 @@ A thin, loud scene divider of brand phrases or short social proof, once per page
 
 - Sections:
   - Field, page ground and ticker
-  - In print
+  - System
   - API Reference
 - Exports:
   - Marquee
@@ -223,7 +227,7 @@ A thin, loud scene divider of brand phrases or short social proof, once per page
 
 ## Announcement Bar
 
-One short, authored site notice per page: a closure, a deadline, shipping terms, a policy change. An `aside` labelled "Announcement" with at most one link, an optional countdown and an optional dismiss button. It is not a Toast, never rotates messages and never carries form feedback.
+One short site notice at the top of a page: a closure, a deadline, shipping terms, a policy change. It can carry a link, a countdown and a dismiss button. To answer something a reader just did, use a [Toast](../../feedback/toast/page.mdx). For a problem on the page itself, use an [Alert](../../feedback/alert/page.mdx).
 
 ![Announcement Bar: bars and fields](../../../public/page/announcement-bar/demos/bars.png)
 
@@ -233,7 +237,7 @@ One short, authored site notice per page: a closure, a deadline, shipping terms,
 
 - Sections:
   - Bars and fields
-  - In print
+  - System
   - API Reference
     - AnnouncementBar
     - AnnouncementBarAccent
@@ -250,7 +254,7 @@ One short, authored site notice per page: a closure, a deadline, shipping terms,
 
 ## App Layout
 
-The page frame of an app: a skip link, the site header, the app's pages in a sidebar, and the page beside it, between two equal margins. A step on the way somewhere, such as signing in, gets the header and one narrow column in the middle.
+The page frame of an app: a skip link, the site header, the app’s pages in a sidebar, and the page beside it, between two equal margins. A step on the way somewhere, such as signing in, gets the header and one narrow column in the middle.
 
 ![App Layout: a page of an app](../../../public/page/app-layout/demos/workspace.png)
 
@@ -270,6 +274,7 @@ The page frame of an app: a skip link, the site header, the app's pages in a sid
   - What a page can read
   - Without JavaScript
   - Moving an app here from the Docs Layout
+  - System
   - API Reference
     - AppLayout
     - AppLayoutDrawer
@@ -287,7 +292,7 @@ The page frame of an app: a skip link, the site header, the app's pages in a sid
 
 ## Docs Layout
 
-The documentation page frame: a skip link, the site header, then up to three columns, the page tree, the page and its contents. Use it for a component library's reference, a handbook or a guide read out of order; an app's pages take the App Layout, and marketing and reading pages keep the centered measure.
+The page frame for documentation: a skip link, the site header, then the page tree, the page and its contents in up to three columns. Use it for a component library’s reference, a handbook or a guide read out of order. An app’s pages take the [App Layout](../app-layout/page.mdx), and articles and campaigns full-width bands with the text in the middle.
 
 ![Docs Layout: a handbook page](../../../public/page/docs-layout/demos/handbook.png)
 
@@ -301,7 +306,7 @@ The documentation page frame: a skip link, the site header, then up to three col
     - Zero layout shift
   - The drawer
   - The table of contents
-  - Wiring plan (planned)
+  - System
   - API Reference
     - DocsLayout
     - DocsLayoutDrawer
@@ -319,7 +324,7 @@ The documentation page frame: a skip link, the site header, then up to three col
 
 ## Record Header
 
-The top of an app’s record page, such as a member, a donor, an event or a document: where it sits, what it is, its key facts, what to do with it, and its sections.
+The top of an app’s record page, such as a member, a donor, an event or a document: where it sits, what it is, its key facts, what to do with it, and its sections. A public page opens with a [Hero](../hero/page.mdx), and its bands with a [Section Header](../section-header/page.mdx).
 
 ![Record Header: a member](../../../public/page/record-header/demos/member.png)
 
@@ -329,6 +334,7 @@ The top of an app’s record page, such as a member, a donor, an event or a docu
 
 - Sections:
   - A member
+  - System
   - API Reference
     - RecordHeader
     - RecordHeaderFact

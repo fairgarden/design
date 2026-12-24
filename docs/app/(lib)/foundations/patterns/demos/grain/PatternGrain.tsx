@@ -6,7 +6,7 @@ const presets = ['forest', 'night', 'leaf', 'amber', 'clay', 'pink', 'royal', 'b
 
 /**
  * Grain, the stipple: light and dark flecks from the scope's grain roles,
- * on the fields and the night band [D177]. Pink shows light flecks only and
+ * on the fields and the night band. Pink shows light flecks only and
  * royal dark flecks only; --primary12 text holds 4.5:1 over every fleck.
  */
 export function PatternGrain() {

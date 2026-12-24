@@ -1,12 +1,12 @@
 # Figure
 
-A `figure` with its caption: the media, then a label ("Fig. 3"), a caption that says what to notice, and a credit in the same run. Text never sits on the image.
+A picture, a chart or a diagram with its caption: a label (“Fig. 3”), a line that says what to notice, and a credit in the same run.
 
 ```tsx
 import { Figure, FigureCaption, FigureMedia } from '@fairgarden/design/data/figure'
 ```
 
-The label is set in the mono data face, the caption in caption type and the credit ("Photo: Name / Program") in small type, all in the muted ink. Number figures only where the text refers to them, but give every figure a caption or a credit, because print needs one.
+Give every figure a caption or a credit, since a print has nothing else to say what it is.
 
 ## Photo, technical figure and plate
 
@@ -14,7 +14,13 @@ import { DemoFigureKinds } from './demos/kinds'
 
 <DemoFigureKinds.Title />
 
-`photo` is the default: an editorial photo with an 8 px radius (squared when it runs full-bleed) and its caption right-flush below it. `technical` is for charts, diagrams and drawings: square, never scaled up, with the caption left-aligned below and the label on its own line; `framed` adds a 1 px rule frame. `plate` is a specimen plate: the media becomes a nested `white` face over a fine dot grid, framed in that face's own edge color. It is a light island inside a field or the night band, so a two-ink chart can sit on it on any ground. `label` numbers the figure: "Fig. 3", or "Figure 001" in a catalog, with "(DETAIL)" after it for a crop.
+| `kind` | For | Its look |
+| --- | --- | --- |
+| `photo` (default) | What a camera saw | 8 px radius, square where it runs to the window’s edges. The caption ends flush with the photo |
+| `technical` | A chart, a diagram or a drawing | Square, and never scaled up. The caption starts at the start, its label on a line of its own. `framed` adds a 1 px rule frame |
+| `plate` | A specimen, shown on its own | A `white` face over a fine dot grid, framed in that face’s own edge color |
+
+Inside a field or on the night band the plate is a light island, so a chart in two inks can stand on it on any ground. `label` numbers the figure.
 
 <DemoFigureKinds phone />
 
@@ -26,15 +32,29 @@ import { DemoFigureSideCaption } from './demos/side-caption'
 
 <DemoFigureSideCaption.Title />
 
-With `sideCaption`, the caption moves into the adjacent column once the figure itself is at least 768 px wide, top-aligned beside the media. Narrower, it stays below.
+With `sideCaption` the caption stands beside the media, their tops level, once the figure itself is 768 px wide. Narrower, it stays below.
 
 <DemoFigureSideCaption phone />
 
 [See Demo](./demos/side-caption/)
 
-## In print
+## System
 
-A figure never separates from its caption. Content photos print in grayscale inside a 0.75 pt frame, no taller than 100 mm; decorative photos (empty `alt`) are left out. The plate's dot grid drops, and its frame prints black.
+<Rules>
+
+<Rule id="FIGURE-1">**The kind says where the picture comes from.** A photograph is a `photo`, something drawn or measured is `technical`, and one thing set out to be studied is a `plate`.</Rule>
+
+<Rule id="FIGURE-2">**A caption is one run in the muted ink.** The label is in mono, the words in caption type and the credit in small type: “Photo: Name / Program”.</Rule>
+
+<Rule id="FIGURE-3">**A label counts in one style on a page.** “Fig. 3” in a text, or “Figure 001” in a catalog, with “(DETAIL)” after it for a crop.</Rule>
+
+<Rule id="FIGURE-4">**A side caption takes a quarter of the width.** The picture has nine columns and the caption three. Use it for a large figure, never to fit a small one beside text.</Rule>
+
+<Rule id="FIGURE-5">**A figure and its caption print on one sheet.** The plate’s dot grid drops and its frame prints black. A photo with an empty `alt` is left out.</Rule>
+
+</Rules>
+
+See also [DATA-7](../../overview/information/page.mdx#DATA-7) (a caption says what to notice), [DATA-13](../../overview/information/page.mdx#DATA-13) (when to number a figure), [DRAWING-13](../../overview/drawing/page.mdx#DRAWING-13) (a photo is shown as it was taken) and [PRINT-11](../../overview/print/page.mdx#PRINT-11) (photos on paper).
 
 ## API Reference
 
@@ -57,8 +77,6 @@ import { TypesFigure, TypesFigureAdditional } from './types'
 <TypesFigureAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.5 (figures and captions).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

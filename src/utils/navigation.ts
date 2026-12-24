@@ -42,24 +42,23 @@ export interface SitemapImage {
   alt: string
 }
 
-/** The optional promo card of an `overview` panel (§9.6): one Tab stop, its stretched title link. */
+/** The optional promo card of an `overview` panel: one Tab stop, its stretched title link. */
 export interface SitemapPromo {
   href: string
-  /** The title, `type-itemhead`. */
+  /** The title, `typeItemhead`. */
   title: string
   /** A 16:9 image. */
   image?: SitemapImage
-  /** A two-line `type-body-ui` blurb. */
+  /** A two-line `typeBodyUi` blurb. */
   description?: string
 }
 
-/** The panel a section opens in the desktop Navigation Menu [D182]. */
+/** The panel a section opens in the desktop Navigation Menu. */
 export type SitemapPanel = 'dropdown' | 'overview' | 'index'
 
 /**
  * One top-level navigation section: a bar item and its panel, a drawer
- * group and a footer sitemap group, whose heading is the section's label
- * [D187].
+ * group and a footer sitemap group, whose heading is the section's label.
  */
 export interface SitemapSection {
   /** The bar item, drawer row and footer group heading. */

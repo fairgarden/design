@@ -86,7 +86,7 @@ type DialogVariants = VariantProps<typeof dialog>
 /** Props for Dialog: Base UI Dialog.Root props (`open`, `onOpenChange`, `modal` …) plus `morph`. */
 export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
   /**
-   * The outline morph (§9.17) [D206]: the trigger's focus ring (or edge)
+   * The outline morph: the trigger's focus ring (or edge)
    * grows into the panel as it opens and shrinks back onto the trigger as
    * it closes. Default `true`. `false`, like `--fgd-outline-morph: none`
    * on an ancestor, opens and closes at once; so does an open with no
@@ -100,14 +100,14 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
    * it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger
    * sets itself. If it is hidden, disabled or gone by then, the nearest control
    * to it takes the focus. A press on the dialog's own trigger goes before it.
-   * Without it, such a dialog opens and closes at once [D274].
+   * Without it, such a dialog opens and closes at once.
    */
   source?: React.RefObject<HTMLElement | null>
 }
 
 /**
  * Groups the parts of a dialog (Base UI Dialog.Root). Modal by default: the
- * page stays visible, inert and scroll-locked, never dimmed [D24 → D121].
+ * page stays visible, inert and scroll-locked, never dimmed.
  */
 export function Dialog<Payload = unknown>(props: DialogProps<Payload>) {
   const { morph = true, source, open, defaultOpen, onOpenChange, ...rest } = props
@@ -136,8 +136,7 @@ export type DialogTriggerProps = ButtonProps & {
 }
 
 /**
- * Opens the dialog. Renders a Button (§9.2); author its label in title case
- * [D160]. The panel morphs out of it; a detached trigger (`handle`) sits
+ * Opens the dialog. Renders a Button; author its label in title case. The panel morphs out of it; a detached trigger (`handle`) sits
  * outside the root's morph, so its dialog opens at once.
  */
 export function DialogTrigger(props: DialogTriggerProps) {
@@ -153,7 +152,7 @@ export function DialogTrigger(props: DialogTriggerProps) {
   )
 }
 
-/** Where focus lands on open: the first field in the body, else Base UI's default [§10.14 States]. */
+/** Where focus lands on open: the first field in the body, else Base UI's default. */
 const fieldSelector = [
   'input:not([type="hidden"]):not(:disabled)',
   'select:not(:disabled)',
@@ -179,20 +178,20 @@ export type DialogPopupProps = BaseDialog.Popup.Props & {
   wide?: DialogVariants['wide']
   /**
    * Primary Radix scale inside the panel's `white` scope: text, frame and
-   * rules. Omitted, the white preset's default; never the trigger's [D133].
+   * rules. Omitted, the white preset's default; never the trigger's.
    */
   primary?: DialogVariants['primary']
   /** Secondary Radix scale inside the panel: accents only. Omitted, the white preset's default. */
   secondary?: DialogVariants['secondary']
   /**
    * The optional solid cover, from --md-n-above: the page ground's
-   * companion field [D177] (paper, white, meadow and pollen → `forest`;
+   * companion field (paper, white, meadow and pollen → `forest`;
    * tide and heather → `royal`; apricot and rose → `brick`; see
    * `companionField` from Ground). It renders as a `kind="field"` Ground of
    * that preset at full-viewport geometry with no edge, fully opaque,
-   * hiding the page [D88 → D121]; with it, the panel opens and closes at
+   * hiding the page; with it, the panel opens and closes at
    * once from --md-n-above, since the cover hides the trigger the outline
-   * morph would grow from [D206]. Omitted (default), no backdrop is painted.
+   * morph would grow from. Omitted (default), no backdrop is painted.
    */
   cover?: FieldPreset
   /** The element the portal renders into. Default: `document.body`. */
@@ -271,7 +270,7 @@ export function DialogPopup(props: DialogPopupProps) {
 
 /**
  * The solid cover: the Backdrop rendered as a `kind="field"` Ground of the
- * companion field [D177, D178]. Ground writes the field's fixed mode; the
+ * companion field. Ground writes the field's fixed mode; the
  * Dialog writes no data-theme, and its `covered` class replaces the field's
  * inset geometry and edge with the full viewport. Base UI renders it for
  * the lowest dialog only, so an Alert over a Dialog never adds a second
@@ -309,7 +308,7 @@ export function DialogTopBar(props: DialogTopBarProps) {
 /** Props for DialogEyebrow: `p` props and `render`. */
 export type DialogEyebrowProps = useRender.ComponentProps<'p'>
 
-/** An optional eyebrow above the title, in tracked caps (`type-eyebrow`); dropped below 360 px. */
+/** An optional eyebrow above the title, in tracked caps (`typeEyebrow`); dropped below 360 px. */
 export function DialogEyebrow(props: DialogEyebrowProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -325,7 +324,7 @@ export type DialogTitleProps = BaseDialog.Title.Props
 
 /**
  * The dialog's title and accessible name (Base UI Dialog.Title, an `h2`),
- * in `type-itemhead`. Every dialog has one.
+ * in `typeItemhead`. Every dialog has one.
  */
 export function DialogTitle(props: DialogTitleProps) {
   const { className, ...rest } = props
@@ -340,7 +339,7 @@ export function DialogTitle(props: DialogTitleProps) {
 /** Props for DialogDescription: Base UI Dialog.Description props. */
 export type DialogDescriptionProps = BaseDialog.Description.Props
 
-/** The dialog's description (Base UI Dialog.Description), in `type-body-ui` --primary12. */
+/** The dialog's description (Base UI Dialog.Description), in `typeBodyUi` --primary12. */
 export function DialogDescription(props: DialogDescriptionProps) {
   const { className, ...rest } = props
   return (
@@ -368,7 +367,7 @@ export type DialogCloseProps = Omit<BaseDialog.Close.Props, 'render'> &
 
 /**
  * Closes the dialog. By default the top bar's X: an icon-only Button with
- * the inline-tier `close` glyph and a --fgd-size-hit target (§9.2). Pass
+ * the inline-tier `close` glyph and a --fgd-size-hit target. Pass
  * `render` (for example `<Button variant="outline">Cancel</Button>`) to
  * close from an action instead of the X.
  */
@@ -402,7 +401,7 @@ export type DialogBodyProps = useRender.ComponentProps<'div'>
 /**
  * The scrolling body: description and content. While content is hidden
  * above or below, a --border-size-2 --role-rule edge shows under the top
- * bar or above the action bar (the §10.19 overflow edge), never a fade.
+ * bar or above the action bar (the overflow edge), never a fade.
  */
 export function DialogBody(props: DialogBodyProps) {
   const { render, ref, className, ...rest } = props
@@ -425,9 +424,9 @@ export type DialogActionsProps = useRender.ComponentProps<'div'>
 /**
  * The action bar: a `solid` Button first, then its outline twin, each
  * hugging its label. A destructive action (Delete, Remove, Discard) takes
- * Button `destructive`, drawn in the danger (red) roles [D192]. Stacked
+ * Button `destructive`, drawn in the danger (red) roles. Stacked
  * and docked at the bottom of the sheet below --md-n-above; one row from
- * it [D106].
+ * it.
  */
 export function DialogActions(props: DialogActionsProps) {
   const { render, ref, className, ...rest } = props
@@ -441,7 +440,7 @@ export function DialogActions(props: DialogActionsProps) {
 
 /**
  * Writes data-overflow-y-start / data-overflow-y-end on a scroll container
- * while content is hidden in that direction (the §10.19 Scroll Area names).
+ * while content is hidden in that direction (the Scroll Area names).
  */
 function useOverflowEdges(ref: React.RefObject<HTMLElement | null>) {
   React.useEffect(() => {

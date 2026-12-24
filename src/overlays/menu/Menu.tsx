@@ -85,7 +85,7 @@ export type MenuProps<Payload = unknown> = BaseMenu.Root.Props<Payload> & {
   /**
    * The outline morph: the trigger's focus ring (or, opened by pointer, its
    * edge) grows into the popup's frame as it opens and shrinks back as it
-   * closes. Hover opens and submenus are instant [D205]. Instant
+   * closes. Hover opens and submenus are instant. Instant
    * under reduced motion; off in forced colors and print, and wherever
    * `--fgd-outline-morph: none` applies. Default `true`; `false` opens and
    * closes the popup at once.
@@ -122,8 +122,8 @@ export type MenuTriggerProps = ButtonProps & {
 }
 
 /**
- * Opens the menu. Renders a Button (§9.2): an `outline` or `text` Button
- * with a title-case label ("Sort By", "Export") [D160, D165], or an
+ * Opens the menu. Renders a Button: an `outline` or `text` Button
+ * with a title-case label ("Sort By", "Export"), or an
  * icon-only `more_horiz` "…". A sort trigger shows its current value.
  */
 export function MenuTrigger(props: MenuTriggerProps) {
@@ -142,7 +142,7 @@ export function MenuTrigger(props: MenuTriggerProps) {
  * scope: --primary1 face, --border-size-2 --primary12 edge, --radius-2-25,
  * --size-px-1 padding, 200 px to --size-px-14 wide and at least the
  * trigger's width, --size-px-2 from the trigger, aligned to its start
- * edge. It opens from its trigger by the outline morph, or at once [D205].
+ * edge. It opens from its trigger by the outline morph, or at once.
  * Inside a `MenuSubmenu` it flies out to the end side.
  */
 export function MenuPopup(props: MenuPopupProps) {
@@ -153,28 +153,28 @@ export function MenuPopup(props: MenuPopupProps) {
 
 /** Props for MenuItem: Base UI Menu.Item props plus the leading glyph, shortcut and destructive axis. */
 export type MenuItemProps = BaseMenu.Item.Props & {
-  /** A leading Material Symbols glyph at the inline tier (§6.10). */
+  /** A leading Material Symbols glyph at the inline tier. */
   icon?: IconName
-  /** A trailing keyboard shortcut, in `type-data` --role-muted, end-aligned. */
+  /** A trailing keyboard shortcut, in `typeData` --role-muted, end-aligned. */
   shortcut?: React.ReactNode
   /**
    * A destructive action (delete, remove, clear): the danger glyph (◆ with
    * its inner ×) in the leading slot, the label in --role-danger-text, and
-   * a highlight in the danger fill with --role-danger-label [D192]. The
+   * a highlight in the danger fill with --role-danger-label. The
    * label still names the verb and object ("Delete note"), so color is
    * never the only cue. Default `false`.
    */
   destructive?: MenuItemVariants['destructive']
-  /** The item's secondary scale. Omitted, a destructive item takes the danger scale [D129]. */
+  /** The item's secondary scale. Omitted, a destructive item takes the danger scale. */
   secondary?: MenuItemVariants['secondary']
 }
 
 /**
  * An action row (Base UI Menu.Item): --fgd-size-hit tall at every
- * breakpoint, a --size-px-5 leading slot, the label in `type-body-ui`
+ * breakpoint, a --size-px-5 leading slot, the label in `typeBodyUi`
  * sentence case, and an optional trailing shortcut. Highlight (pointer or
  * keyboard) is the --primary4 fill plus the start-edge bar (the danger fill
- * on a destructive item [D192]); activation closes the menu.
+ * on a destructive item); activation closes the menu.
  */
 export function MenuItem(props: MenuItemProps) {
   const { icon, shortcut, destructive, secondary, className, children, ...rest } = props
@@ -208,7 +208,7 @@ export type MenuCheckboxItemProps = BaseMenu.CheckboxItem.Props
 /**
  * An option that toggles (Base UI Menu.CheckboxItem). Checked shows a
  * leading ✓ in --primary12 and sets the label at --font-weight-6, with no
- * fill and no bar [D145]. It stays open on activation.
+ * fill and no bar. It stays open on activation.
  */
 export function MenuCheckboxItem(props: MenuCheckboxItemProps) {
   const { className, children, ...rest } = props
@@ -241,7 +241,7 @@ export type MenuRadioItemProps = BaseMenu.RadioItem.Props
 /**
  * One choice in a MenuRadioGroup (Base UI Menu.RadioItem). Checked shows a
  * leading ● in --primary12 (the FILL 1 `circle`, always with the weight
- * change) and the label at --font-weight-6; no fill and no bar [D145, D166].
+ * change) and the label at --font-weight-6; no fill and no bar.
  */
 export function MenuRadioItem(props: MenuRadioItemProps) {
   const { className, children, ...rest } = props
@@ -271,7 +271,7 @@ export function MenuGroup(props: MenuGroupProps) {
 /** Props for MenuGroupLabel: Base UI Menu.GroupLabel props. */
 export type MenuGroupLabelProps = BaseMenu.GroupLabel.Props
 
-/** A group's label, in `type-label` --role-muted; not focusable (Base UI Menu.GroupLabel). */
+/** A group's label, in `typeLabel` --role-muted; not focusable (Base UI Menu.GroupLabel). */
 export function MenuGroupLabel(props: MenuGroupLabelProps) {
   const { className, ...rest } = props
   return (
@@ -303,7 +303,7 @@ export type MenuSubmenuProps = BaseMenu.SubmenuRoot.Props
  * Groups a submenu's trigger and popup (Base UI Menu.SubmenuRoot). The
  * nested MenuPopup flies out to the end side at --size-px-2 and flips at
  * the viewport edge and opens at once: the outline morph stays
- * with the top-level menu [D204].
+ * with the top-level menu.
  */
 export function MenuSubmenu(props: MenuSubmenuProps) {
   return (
@@ -315,7 +315,7 @@ export function MenuSubmenu(props: MenuSubmenuProps) {
 
 /** Props for MenuSubmenuTrigger: Base UI Menu.SubmenuTrigger props plus a leading glyph. */
 export type MenuSubmenuTriggerProps = BaseMenu.SubmenuTrigger.Props & {
-  /** A leading Material Symbols glyph at the inline tier (§6.10). */
+  /** A leading Material Symbols glyph at the inline tier. */
   icon?: IconName
 }
 

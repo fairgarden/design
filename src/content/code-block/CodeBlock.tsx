@@ -70,7 +70,7 @@ export type CodeBlockOptions = {
 
 /** Props for CodeBlock: the content props CodeHighlighter hands its `Content`, plus the block's scales. */
 export type CodeBlockProps = ContentProps<CodeBlockOptions> & {
-  /** Primary scale: frame, labels, syntax inks, highlight fills, focus ring. Never defaulted [D133]. */
+  /** Primary scale: frame, labels, syntax inks, highlight fills, focus ring. Never defaulted. */
   primary?: PrimaryScale
   /** Secondary scale: highlight accent bar (`--role-accent`), keywords (`--secondary12`), the selected file tab. Never defaulted. */
   secondary?: RadixScale

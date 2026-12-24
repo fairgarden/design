@@ -1,12 +1,12 @@
 # Pagination
 
-Moving through long paged lists: Previous and Next around the page numbers, or around a "Page 5 of 12" count.
+Moving through long paged lists: Previous and Next around the page numbers, or around a “Page 5 of 12” count.
 
 ```tsx
 import { Pagination } from '@fairgarden/design/navigation/pagination'
 ```
 
-Pass the current `page`, the page `count` and `getHref`, which gives every page its own URL; `renderLink` builds each anchor, for example `(href) => <NextLink href={href} />`. Previous and Next are `text` Buttons rendered as anchors, in `type-label` caps with the `chevron_left` and `chevron_right` glyphs at the inline tier. Page numbers are `Link kind="nav"` in mono at label size with tabular figures, so a changing count never shifts the row. The current page is unlinked, bold and barred. On the first and last pages the Previous or Next control is omitted and its space kept, never shown disabled. While the list loads, mark the list region `aria-busy`; the pager stays put.
+Pass the current `page`, the page `count` and `getHref`, which gives every page its own URL. `renderLink` builds each anchor, for example `(href) => <NextLink href={href} />`. While the list loads, mark its region `aria-busy`. The pager stays where it is.
 
 ## Numbered, compact, step, dots and more
 
@@ -14,9 +14,13 @@ import { DemoPaginationForms } from './demos/forms'
 
 <DemoPaginationForms.Title />
 
-`numbered` (the default) reflows on its own width: below 768 px it shows the compact count; from 768 px the page numbers with one sibling on each side of the current page; from 1024 px two. `compact` keeps the count at every width, for lists over 50 pages. Below 360 px the words drop and the chevrons stand alone, still named by `previousLabel` and `nextLabel`. The numbers are said whole: `pageLabel` and `statusText` are functions of them ("Page 5 of 12"), so a translation sets its own order. The root is an inline-size container, so give it a width in shrink-to-fit layouts. Drag the frame's corner to watch the reflow.
+- **`numbered`** (the default) shows the page numbers where they fit, and the count where they don’t. It reflows on its own width: drag the frame’s corner to watch.
+- **`compact`** is Previous and Next around “Page 5 of 12” at every width.
+- **`step`** is ‹ › circles around “3 of 12”. Pass `onPageChange` to handle the buttons, `getHref` to make them links, or both.
+- **`dots`** adds a dot for each position over the same count, up to 8. With more it is the plain step pager.
+- **`more`** is “Showing 20 of 54” over an outline “Show More” Button that links to the next page. Pass `items` for the count.
 
-`step` is the pager for carousels and figures: icon-only ‹ › circles around a mono "3 of 12". Pass `onPageChange` to handle the buttons, `getHref` to make them links, or both. `dots` adds up to 8 position dots under the same count, the current one solid and larger; with more than 8 it is the plain step pager. Neither prints. `more` is for feeds: "Showing 20 of 54" over an outline "Show More" Button that links to the next page, so every step has a URL; pass `items` for the count. Page numbers and the Previous and Next words take the bare-text underline on hover, and the chevrons their heavier weight.
+The numbers are said whole: `pageLabel` and `statusText` are functions of them (“Page 5 of 12”), so a translation sets its own order. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
 
 <DemoPaginationForms phone />
 
@@ -28,13 +32,33 @@ import { DemoPaginationGrounds } from './demos/grounds'
 
 <DemoPaginationGrounds.Title />
 
-The chevrons take the glyph role: the accent on a page ground, the text ink on a deep field. Lists belong on reading grounds, so saturated fields are rare.
+The chevrons take the glyph role: the accent on a page ground, the text ink on a deep field.
 
 <DemoPaginationGrounds phone />
 
 [See Demo](./demos/grounds/)
 
-In print the pager is hidden and its links print nothing. Pass `items` to print one state line in its place, "Items 41–50 of 118.", and `fullListHref` to follow it with the full list's link.
+## System
+
+<Rules>
+
+<Rule id="PAGINATION-1">**What is paged picks the form.** `numbered` for a list, `compact` past 50 pages, `step` or `dots` for a carousel or a figure, and `more` for a feed.</Rule>
+
+<Rule id="PAGINATION-2">**Every page of a list has its own address.** Numbers, Previous, Next and “Show More” are links, so a page can be sent to somebody. Only a carousel or a figure steps without one.</Rule>
+
+<Rule id="PAGINATION-3">**Page numbers are in mono, with no box.** Previous and Next are caps labels with a chevron. A count that changes never shifts the row.</Rule>
+
+<Rule id="PAGINATION-4">**The current page is bold, barred and not a link.** The bar is 3 px, under the number. Among dots, the current one is solid and larger.</Rule>
+
+<Rule id="PAGINATION-5">**At either end the missing control keeps its space.** The first page has no Previous. It is never shown disabled.</Rule>
+
+<Rule id="PAGINATION-6">**The row never wraps.** From 768 px of its own width it shows one number on each side of the current page, and from 1024 px two. Below 768 px it says “Page 5 of 12”, and below 360 px the chevrons stand without their words.</Rule>
+
+<Rule id="PAGINATION-7">**On paper it is one line, or nothing.** Pass `items` and `itemsText` to print “Items 41–50 of 118.” in its place, and `fullListHref` with `fullListLabel` to add where the whole list is. `step` and `dots` never print.</Rule>
+
+</Rules>
+
+See also [BAND-2](../../overview/grounds/page.mdx#BAND-2) (long lists sit on a page ground), [TYPE-10](../../overview/typography/page.mdx#TYPE-10) (figures line up) and [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place).
 
 ## API Reference
 
@@ -43,8 +67,6 @@ import { TypesPagination } from './types'
 <TypesPagination />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.9 (pagination) and §5.10.2 (reflow), with D165, D174 and D175.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -18,10 +18,10 @@ export const EMAIL_WIDTH = 600
 /** Below `--sm-n-above` (480 px) the email takes its narrow (phone) values. */
 export const NARROW_MEDIA = 'only screen and (max-width: 479px)'
 
-/** Below `--xs-n-above` (360 px), the stack guard [D73]: what fits a 360 px phone but not a 320 px one stacks. */
+/** Below `--xs-n-above` (360 px), the stack guard: what fits a 360 px phone but not a 320 px one stacks. */
 export const GUARD_MEDIA = 'only screen and (max-width: 359px)'
 
-/** The narrowest viewport supported [D73], in px. */
+/** The narrowest viewport supported, in px. */
 export const VIEWPORT_MINIMUM = 320
 
 /** The viewport widths the two layouts read. */

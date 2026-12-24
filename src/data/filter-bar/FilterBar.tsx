@@ -64,13 +64,13 @@ export type FilterBarProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'
     add?: React.ReactNode
     /** What matches, said as a status when it changes: "24 members". */
     summary?: React.ReactNode
-    /** Primary Radix scale. Never defaulted [D133]. */
+    /** Primary Radix scale. Never defaulted. */
     primary?: Variants['primary']
     /** Secondary Radix scale. Never defaulted. */
     secondary?: Variants['secondary']
   }
 
-/** The filters above a list (§8.17). */
+/** The filters above a list. */
 export function FilterBar(props: FilterBarProps) {
   const { label, views, children, add, summary, onClear, clearLabel, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -134,13 +134,13 @@ export type SelectionBarProps = Omit<React.ComponentPropsWithRef<'div'>, 'childr
   onClear: () => void
   /** The unpick button's words: "Clear selection". */
   clearLabel: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The bar docked at the page's foot while rows are picked (§8.17). */
+/** The bar docked at the page's foot while rows are picked. */
 export function SelectionBar(props: SelectionBarProps) {
   const { count, countLabel, actions, onClear, clearLabel, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()

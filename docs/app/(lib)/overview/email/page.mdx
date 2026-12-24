@@ -1,0 +1,139 @@
+# Email rules
+
+What an email keeps of the web’s rules, what it has to drop, and what stands in for it, so a message reads the same in every inbox, with images off, and on paper.
+
+## Rules
+
+<Rules>
+
+<Rule id="EMAIL-1">**An email is built from the email components alone.** They share their web twins’ names and props, and are drawn for clients that read no stylesheet and no custom property. A web component in an email arrives unstyled.</Rule>
+
+<Rule id="EMAIL-2">**Every email starts with `Email`, and bands are its only children.** A band is a Section, a Ground that holds Sections, or the Footer. `Email` works out every color in its place.</Rule>
+
+<Rule id="EMAIL-3">**The light version, inline, is the whole email.** Dark mode, hover, webfonts and the phone layout are extras that some clients drop. Nothing may be lost without them.</Rule>
+
+<Rule id="EMAIL-4">**Words carry the message.** Glyphs, arrows and rings are inline SVG, which Gmail and Outlook on Windows drop. A status keeps its word, a Button its label, a Meter its figure.</Rule>
+
+<Rule id="EMAIL-5">**It reads in full with images off.** Every Image has its `width`, its `height` and an `alt` that can stand in its place. Never put words, a price or a date in a picture.</Rule>
+
+<Rule id="EMAIL-6">**One column, 600 px wide, that stacks on a phone.** Columns stack below 480 px, but Outlook on Windows keeps them side by side, so what they hold is short. A row that might not fit 320 px takes `stack`.</Rule>
+
+<Rule id="EMAIL-7">**An email asks for one thing, and links to it.** Forms, menus, folds and votes happen on a page. The Button that goes there is the email’s one `solid` one.</Rule>
+
+<Rule id="EMAIL-8">**Every address in it is whole.** Links, pictures and calendar files start with `https://`, or `cid:` for an attachment. Mail clients block `data:`, and a path alone leads nowhere.</Rule>
+
+<Rule id="EMAIL-9">**An email stays under 96 KB of HTML.** Gmail cuts a message at 102 KB and hides its foot, with the unsubscribe link. The rest is room for the sender’s tracking.</Rule>
+
+<Rule id="EMAIL-10">**Every email has a preview line and a plain-text version.** The preview adds to the subject and never repeats it. The text version says all that the drawn one does.</Rule>
+
+<Rule id="EMAIL-11">**In an email’s styles, `left` is the start.** Clients drop logical properties, so `Email` turns left and right round for a right-to-left `lang`. This is the one exception to [LOCALE-7](../localization/page.mdx#LOCALE-7).</Rule>
+
+<Rule id="EMAIL-12">**An email ends with a Footer that says who sent it and where they are.** News and appeals must have a postal address and a way to unsubscribe. A receipt keeps the address.</Rule>
+
+<Rule id="EMAIL-13">**An email prints like a page.** Black on white by default. The address of every Button and of every link in the text is written out, whatever its length. The Footer’s links, an Alert’s action and the calendar buttons aren’t printed.</Rule>
+
+</Rules>
+
+[Email](../../email/email/page.mdx) shows how to install and render one. [Voice](../voice/page.mdx) and [Color contract](../color/page.mdx) hold as they are.
+
+## What it keeps, drops and puts in place
+
+| On the web | In an email |
+| --- | --- |
+| Grounds, scales, roles | Kept. Worked out for each part and written inline |
+| Type roles, spacing, strokes, radii | Kept, at the values of a 600 px page. Below 480 px, those of a 360 px one |
+| Webfonts | Loaded where the client can. System faces in the same stack elsewhere |
+| Flex, grid, container queries | Tables. Columns stack below 480 px |
+| Hover | Kept where the client supports it |
+| Focus and pressed | Left to the client |
+| Disabled and busy | A Card can be `disabled`, for what is sold out or closed. Leave out anything else that can’t be used, or say why in words |
+| Dialog, Menu, Tooltip, folds, Tabs | None. Show the content, or link to it |
+| Inputs, Ballot, newsletter form | A Button to the page that has them |
+| Glyphs, the ring’s arc, the arrow on a link | Inline SVG, always beside a word or a figure |
+| Patterns, trails, stickers, shaped edges | Dropped |
+| Dotted leaders and rules | The client’s own dotted border |
+| Live regions, a meter’s role, hidden text | Read as plain text. Write nothing that is only for screen readers |
+| Logical properties | `left` and `right`, exchanged for a right-to-left `lang` |
+| Custom properties, `calc()` on tokens | Resolved before it is sent |
+
+## What each client reads
+
+| Client | Reads | Doesn’t |
+| --- | --- | --- |
+| Apple Mail, iOS Mail, Outlook for Mac | Everything: dark mode, phone layout, hover, webfonts, SVG | |
+| Outlook.com | Dark mode, by its own markers | |
+| Gmail | The inline light styles | Webfonts, SVG, negative margins, any `<style>` over 8,192 characters |
+| Outlook on Windows | The inline light styles, with a face set on every table cell | Webfonts, SVG, media queries. Columns stay side by side |
+| Thunderbird | The styles. The preview, from the plain text | Pictures and webfonts, until the reader allows them |
+
+## Layout
+
+- **The column** is 552 px, in 24 px margins. Below 480 px the margins are 16 px.
+- **[Section](../../email/section/page.mdx)** holds a band’s content, with 32, 56 or 80 px above and below by its `density`.
+- **[Stack](../../email/stack/page.mdx)** sets things under each other, **[Columns](../../email/columns/page.mdx)** beside each other in equal widths, **[Inline](../../email/inline/page.mdx)** in a row at their own.
+- **A table can’t wrap.** Keep the label and the value of a leader line short, or let them stack.
+- **A picture** is drawn at twice its size and shown at its `width`.
+- **One `h1`**, in the [Hero](../../email/hero/page.mdx) or as the first Text, then `h2` for sections.
+
+## Dark mode
+
+`appearance="auto"` follows the reader where the client lets it: the page grounds, `paper` and the pastels, turn dark, and `night` and the fields keep their mode. `appearance="light"` is for an email that has to look the same everywhere.
+
+- **Check it in both.** A client that turns colors round by itself, unasked, gets the same edges and words.
+- **A logo drawn for paper** takes `plate`, a light disc behind it in dark mode. [Lockup](../../email/lockup/page.mdx) does it for you.
+
+## Pictures
+
+- `alt=""` is for decoration alone, as on a page. A blocked picture shows its `alt` as a caption in its box.
+- A QR code, a map or a chart is a picture at an address of the app’s, or attached and linked by `cid:`. The words beside it say the same.
+- A photo is at most as wide as the column. `fill` lets it narrow on a phone.
+
+## Preview and plain text
+
+- **`preview`** runs to 200 characters, and an inbox shows only its start. Put the fact first: “Your gift of $250 arrived.”
+- **The plain text** opens with the preview. Render it from the same email, with the options that keep headings in the case they were written in:
+
+```tsx
+import { render } from 'react-email'
+import { plainTextOptions } from '@fairgarden/design/email/email'
+
+const html = await render(<Receipt gift={gift} />)
+const text = await render(<Receipt gift={gift} />, {
+  plainText: true,
+  htmlToTextOptions: plainTextOptions,
+})
+```
+
+## Weight
+
+A newsletter with a hero, stories, a table, events, a quote and a footer fits the 96 KB. When one doesn’t:
+
+- cut sections before pictures, since a picture weighs nothing in the HTML;
+- link to the full list after five rows;
+- send two emails for two subjects.
+
+`docs/app/parity/budget` holds such a newsletter and measures it, and that no `<style>` is longer than Gmail keeps.
+
+## On paper
+
+`print="mono"` is the default: black ink and edges on white, no fills. `print="color"` keeps the light colors, for a letter from a color printer. An email holds one of the two, so render it again for the other. The rest is as on [Print](../print/page.mdx), but for links: a page prints only a short address ([PRINT-7](../print/page.mdx#PRINT-7)), and an email prints every one, since it may be posted as a letter.
+
+## A component of your own
+
+- It is a function of its props. `Email` calls it directly, so it can’t use hooks, context or `async`.
+- Build it from the email components and React Email’s own. Give your styles inline, in `px`, with no custom property.
+- It draws the same as its web twin where it has one. The tests in `docs/app/parity` compare the two at 600 and 360 px, in both modes and in print. Add a case for each new part.
+- What it can’t do goes on its page.
+
+## How to test
+
+| Test | It passes when |
+| --- | --- |
+| Images blocked | It still says who, what and what next |
+| The `<head>` removed | It reads, in light colors and system faces |
+| 360 px wide | Nothing scrolls sideways |
+| Dark mode, in a client that honors it | Every ink reads, and the logo shows |
+| `lang="ar"` | It is the mirror image |
+| The plain text | It says everything, with its links |
+| Printed, in black and white | Every address is there |
+| Sent to Gmail and to Outlook on Windows | It holds together. No local test shows these two exactly |

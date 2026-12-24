@@ -1,12 +1,12 @@
 # Sortable List
 
-A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
+A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections. To sort rows by one of their values, use a [Table](../table/page.mdx) whose headers sort.
 
 ```tsx
 import { SortableList } from '@fairgarden/design/data/sortable-list'
 ```
 
-Each row moves by its Move up and Move down [Buttons](../../actions/button/page.mdx), from the keyboard and on a phone, or by its drag handle under a pointer. Each move is said once, politely, and focus stays with the row moved.
+It takes the rows in their order and calls back with the new one. A row’s content is yours, such as an agenda item’s title and its minutes.
 
 ## An agenda
 
@@ -14,11 +14,31 @@ import { DemoSortableListAgenda } from './demos/agenda'
 
 <DemoSortableListAgenda.Title />
 
-A row’s content is yours: an agenda item’s title and its minutes, say. A row being dragged takes a dotted edge, and a line marks where it will land.
+Move a row with its buttons, or drag it by its handle.
 
 <DemoSortableListAgenda />
 
 [See Demo](./demos/agenda/)
+
+## System
+
+<Rules>
+
+<Rule id="SORTABLE-LIST-1">**Every row has a Move up and a Move down Button.** They work from the keyboard and on a phone. The handle is an extra for a pointer, never the only way.</Rule>
+
+<Rule id="SORTABLE-LIST-2">**Each move is read out once, and focus stays with the row.** Pressing the same Button again moves the same row on. At the end of the list focus goes to the other Button.</Rule>
+
+<Rule id="SORTABLE-LIST-3">**A row being dragged has a dotted edge and muted ink.** It is on its way, and stays in its place until it is let go.</Rule>
+
+<Rule id="SORTABLE-LIST-4">**A 3 px line shows where the row will land.** It is drawn between two rows in `--primary12`, and nothing moves to make room for it.</Rule>
+
+<Rule id="SORTABLE-LIST-5">**It has no numbers of its own.** The order is what people see. Where a number matters, as on a ballot, it is part of the row’s content.</Rule>
+
+<Rule id="SORTABLE-LIST-6">**It prints as a plain list, in its order.** The handles and the Buttons are left out.</Rule>
+
+</Rules>
+
+See also [CONTROL-1](../../overview/controls/page.mdx#CONTROL-1) (targets of 44 px), [ACCESS-2](../../overview/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard) and [ACCESS-11](../../overview/accessibility/page.mdx#ACCESS-11) (changes are announced once).
 
 ## API Reference
 
@@ -33,8 +53,6 @@ import { TypesSortableList, TypesSortableListAdditional } from './types'
 <TypesSortableListAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.16 (sortable list).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

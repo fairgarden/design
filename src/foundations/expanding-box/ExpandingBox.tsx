@@ -95,7 +95,7 @@ export type ExpandingBoxProps = {
   /**
    * Primary Radix scale: edges (hover and expanded `--primary12`), face
    * (`--primary1`), focus ring. Never defaulted; omitted, it inherits the
-   * scope [D133].
+   * scope.
    */
   primary?: ExpandingBoxVariants['primary']
   /** Secondary Radix scale, accepted for the shared color contract; no part draws in it today. Never defaulted. */

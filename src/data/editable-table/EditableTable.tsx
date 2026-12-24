@@ -105,9 +105,9 @@ export type EditableTableProps<Row> = EditableTableFilterProps & {
   cancelLabel: React.ReactNode
   /** The sheet's close button's accessible name: "Close". */
   closeLabel: React.ReactNode
-  /** The Table's density (§8.2). */
+  /** The Table's density. */
   density?: 'compact' | 'default'
-  /** Primary Radix scale, for the Table. Never defaulted [D133]. */
+  /** Primary Radix scale, for the Table. Never defaulted. */
   primary?: PrimaryScale | null
   /** Secondary Radix scale, for the Table. Never defaulted. */
   secondary?: RadixScale | null
@@ -181,7 +181,7 @@ export type EditableCellProps = {
 }
 
 /**
- * One cell edited in place (§8.15), inside a TableCell: a button showing its
+ * One cell edited in place, inside a TableCell: a button showing its
  * value, and while editing an Input laid over the cell, the value held unseen
  * under it so the column keeps its width. Enter or leaving saves, Escape cancels, a
  * value it can't take stays open and invalid; focus returns to the button, unless it has
@@ -270,7 +270,7 @@ export function EditableCell(props: EditableCellProps) {
 }
 
 /**
- * A light editable table (§8.15): the Table with its cells edited in place
+ * A light editable table: the Table with its cells edited in place
  * on a wide screen, each row in a sheet on a phone, and an optional filter.
  */
 export function EditableTable<Row>(props: EditableTableProps<Row>) {

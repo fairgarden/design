@@ -138,8 +138,7 @@ type FooterSitemapProps =
   | {
       /**
        * The sitemap: the shared navigation data (utils/navigation), one group
-       * per top-level section, headed by its label and linked to its `href`
-       * [D187]. Each group lists the section's `links`; the mega panels' third
+       * per top-level section, headed by its label and linked to its `href`. Each group lists the section's `links`; the mega panels' third
        * tier (a link's own `links`) stays in the panels.
        */
       sitemap: readonly SitemapSection[] | undefined
@@ -163,7 +162,7 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   /**
    * The footer's band: `night` (default for `guide`, slate × green, amber
    * action), or a page ground (default `paper` for `ruled` and `minimal`).
-   * Never a field [D177].
+   * Never a field.
    */
   preset?: BandPreset
   /** The logo link or wordmark, at the head of the brand column. */
@@ -179,7 +178,7 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   /** The © line, e.g. "© 2026 FairGarden". */
   copyright?: React.ReactNode
   /**
-   * The colophon, `type-small` (dates and versions in `<data>` or `<time>`):
+   * The colophon, `typeSmall` (dates and versions in `<data>` or `<time>`):
    * "Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last
    * updated 22 Sept 2026."
    */
@@ -199,7 +198,7 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   printedOnText?: Words<[date: string]>
   /** The locale `printedOnText`'s date is written in. Default: the provider's. */
   locale?: string
-  /** Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground [D133]. */
+  /** Primary Radix scale: text, rules, rings. Never defaulted; omitted, it inherits the Ground. */
   primary?: FooterVariants['primary']
   /** Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted. */
   secondary?: FooterVariants['secondary']
@@ -225,7 +224,7 @@ interface FooterGuideOwnProps extends FooterCommonProps {
   kind?: 'guide'
   /**
    * The sitemap in columns 1–7 and the inline newsletter in 8–12 behind a
-   * vertical rule, from `--lg-n-above` [D187]. Default `false`.
+   * vertical rule, from `--lg-n-above`. Default `false`.
    */
   newsletterColumn?: boolean
   /** The inline Newsletter for the newsletter column. */
@@ -258,8 +257,8 @@ const ACCORDION_THRESHOLD = 24
 const headingTags = { 2: 'h2', 3: 'h3' } as const
 
 /**
- * A sitemap link: the §9.3 list link (`kind="nav"` with `list`), whose hover
- * is color only [D181]; Link draws the external mark.
+ * A sitemap link: the list link (`kind="nav"` with `list`), whose hover
+ * is color only; Link draws the external mark.
  */
 function SitemapAnchor({
   link,
@@ -671,13 +670,13 @@ export type FooterBlockProps = Omit<React.ComponentPropsWithRef<'section'>, 'chi
    * symbol's SVG element in `currentColor`. It takes `--role-accent`.
    */
   icon?: IconName | React.ReactElement
-  /** The heading, `type-itemhead` (an item head, not a section head). */
+  /** The heading, `typeItemhead` (an item head, not a section head). */
   heading: React.ReactNode
   /** The heading level. Default `2`. */
   headingLevel?: HeadingLevel
-  /** The body, `type-body-ui`. */
+  /** The body, `typeBodyUi`. */
   children?: React.ReactNode
-  /** The action: a §9.2 Button, links or the §11.11 inline form. */
+  /** The action: a Button, links or the inline form. */
   action?: React.ReactNode
 }
 

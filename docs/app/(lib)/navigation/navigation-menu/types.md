@@ -42,7 +42,7 @@ type ReturnValue = boolean;
 
 ### NavigationMenu
 
-The desktop site navigation \[D182]: a `nav` holding the
+The desktop site navigation: a `nav` holding the
 bar's items. Triggers are buttons that open their panel on click, Enter,
 Space or ArrowDown, and on hover intent under a mouse
 (--fgd-delay-nav-open, closing --fgd-delay-nav-close after the pointer
@@ -57,7 +57,7 @@ instantly and scroll in a Scroll Area when taller than the viewport.
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | label       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Main".                                                                                                                                                                                                                                               |
 | currentPath | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path. A link whose path equals it is current&#xA;(`aria-current="page"`); a bar item whose section is a path prefix of it&#xA;is the parent of current (`aria-current="true"`). Inside a Navigation&#xA;Bar it defaults to the bar's `currentPath`. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's parts: labels, bars and focus ring.&#xA;Never defaulted; omitted, it inherits the scope \[D133]. The panels keep&#xA;the `white` preset's scales.                                                                                        |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's parts: labels, bars and focus ring.&#xA;Never defaulted; omitted, it inherits the scope. The panels keep&#xA;the `white` preset's scales.                                                                                                |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for the bar's parts: the chevrons and the hover&#xA;underline (`--role-glyph`, `--role-accent`). Never defaulted.                                                                                                                                    |
 | children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `NavigationMenuItem`s, in bar order.                                                                                                                                                                                                                                       |
 
@@ -98,18 +98,18 @@ container, with square top and `--radius-2-25` bottom corners.
 ### NavigationMenuFeatured
 
 The overview link (`featured`): the trigger's own section landing page, a
-`type-itemhead` serif link in `--role-heading` with a trailing › in
+`typeItemhead` serif link in `--role-heading` with a trailing › in
 `--role-accent`, then its description. Put it in `featured`.
 
 **NavigationMenuFeatured Props:**
 
-| Prop        | Type              | Default | Description                                                  |
-| :---------- | :---------------- | :------ | :----------------------------------------------------------- |
-| description | `React.ReactNode` | -       | One line of `type-body-ui` in `--role-muted` under the link. |
+| Prop        | Type              | Default | Description                                                |
+| :---------- | :---------------- | :------ | :--------------------------------------------------------- |
+| description | `React.ReactNode` | -       | One line of `typeBodyUi` in `--role-muted` under the link. |
 
 ### NavigationMenuFeaturedBar
 
-The featured bar of an `index` panel: one `type-itemhead` link with a ›
+The featured bar of an `index` panel: one `typeItemhead` link with a ›
 in `--role-glyph`, across both panes above a `--role-hairline` rule. Put
 it in `featuredBar`.
 
@@ -122,7 +122,7 @@ A caps link group in an `overview` panel: a heading (a link with › when
 
 | Prop     | Type              | Default | Description                                                              |
 | :------- | :---------------- | :------ | :----------------------------------------------------------------------- |
-| heading  | `React.ReactNode` | -       | The group heading, set in `type-label` caps.                             |
+| heading  | `React.ReactNode` | -       | The group heading, set in `typeLabel` caps.                              |
 | href     | `string`          | -       | Makes the heading a link with a trailing ›, to the group's landing page. |
 | children | `React.ReactNode` | -       | The group's `NavigationMenuLink`s.                                       |
 
@@ -135,15 +135,14 @@ controlled; omitted, one is generated.
 ### NavigationMenuLink
 
 A link. In the bar it is a caps item with no rest underline; in a panel
-it is a `type-body-ui` row at a `--fgd-size-hit` pitch in Link's list-link
-build (`kind="nav"` with `list`), whose hover is `--role-link-hover` only
-(§9.3) \[D181]. `active` defaults to "its path is the current page"
+it is a `typeBodyUi` row at a `--fgd-size-hit` pitch in Link's list-link
+build (`kind="nav"` with `list`), whose hover is `--role-link-hover` only. `active` defaults to "its path is the current page"
 (`aria-current="page"`); a bar link whose path is a prefix of the page is
 the parent of current. Panel links close the panel on click.
 
 ### NavigationMenuPromo
 
-The optional promo card of an `overview` panel (≤ 1 per panel): a §12.2
+The optional promo card of an `overview` panel (≤ 1 per panel): a
 card with a 16:9 image, a stretched title link (one Tab stop) and a
 blurb. Its hover is the title link's `--role-link-hover`; no shadow.
 
@@ -153,13 +152,13 @@ blurb. Its hover is the title link's `--role-link-hover`; no shadow.
 | :-------- | :---------------- | :------ | :------------------------------------------------------------------ |
 | href\*    | `string`          | -       | The destination: the card's one Tab stop, its stretched title link. |
 | image     | `React.ReactNode` | -       | A 16:9 image (an `img` with its `alt`).                             |
-| title\*   | `React.ReactNode` | -       | The title, `type-itemhead`.                                         |
-| children  | `React.ReactNode` | -       | A two-line `type-body-ui` blurb.                                    |
+| title\*   | `React.ReactNode` | -       | The title, `typeItemhead`.                                          |
+| children  | `React.ReactNode` | -       | A two-line `typeBodyUi` blurb.                                      |
 | className | `string`          | -       | Class names for the card, added after its own.                      |
 
 ### NavigationMenuSections
 
-The bar's items built from the shared navigation data \[D187], the object
+The bar's items built from the shared navigation data, the object
 that also feeds `NavDrawer`'s `sections` and `Footer`'s `sitemap`. Each
 section is a trigger (its `href` marks the parent of current) and the
 panel `sitemapPanel` picks: `overview` (the overview link and
@@ -176,16 +175,16 @@ link. Put it inside `NavigationMenu`, alone or beside hand-built items.
 
 ### NavigationMenuTrigger
 
-A bar trigger: a button with a caps label (`type-label`, \[D165]) and the
+A bar trigger: a button with a caps label (`typeLabel`,) and the
 `expand_more` chevron in `--role-glyph`, which flips while open. It opens
 its panel on click, Enter, Space, ArrowDown or mouse hover intent, never
 on focus alone; the section's landing page is the panel's first link.
 
 **NavigationMenuTrigger Props:**
 
-| Prop    | Type     | Default | Description                                                                                                                                                                                   |
-| :------ | :------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| section | `string` | -       | The path of the section this trigger opens (`/what-we-do`). While the&#xA;page lies in it, the trigger is the parent of current&#xA;(`aria-current="true"`, the --border-size-2 bar) \[D182]. |
+| Prop    | Type     | Default | Description                                                                                                                                                                           |
+| :------ | :------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| section | `string` | -       | The path of the section this trigger opens (`/what-we-do`). While the&#xA;page lies in it, the trigger is the parent of current&#xA;(`aria-current="true"`, the --border-size-2 bar). |
 
 ### toPath
 
@@ -237,7 +236,7 @@ type NavigationMenuCategoryProps = {
 
 ### navigationMenuContent
 
-Panel classes: `kind` → dropdown (default) | overview | index \[D182].
+Panel classes: `kind` → dropdown (default) | overview | index.
 
 ```typescript
 type navigationMenuContent = navigationMenuContent;
@@ -245,7 +244,7 @@ type navigationMenuContent = navigationMenuContent;
 
 ### NavigationMenuContentKind
 
-The panel kinds of `navigationMenuContent` \[D182].
+The panel kinds of `navigationMenuContent`.
 
 ```typescript
 type NavigationMenuContentKind = NonNullable<'dropdown' | 'overview' | 'index' | null | undefined>;
@@ -319,7 +318,7 @@ type NavigationMenuFrame = {
 
 ### NavigationMenuFrameContext
 
-Provided by the Navigation Bar (§11.5); a menu outside a bar uses its own `nav`.
+Provided by the Navigation Bar; a menu outside a bar uses its own `nav`.
 
 ```typescript
 type NavigationMenuFrameContext = React.Context<NavigationMenuFrame>;
@@ -331,7 +330,7 @@ Props for NavigationMenuGroup: `div` props, the heading and its optional link.
 
 ```typescript
 type NavigationMenuGroupProps = {
-  /** The group heading, set in `type-label` caps. */
+  /** The group heading, set in `typeLabel` caps. */
   heading: React.ReactNode;
   /** Makes the heading a link with a trailing ›, to the group's landing page. */
   href?: string;
@@ -364,11 +363,11 @@ Props for NavigationMenuPromo.
 type NavigationMenuPromoProps = {
   /** The destination: the card's one Tab stop, its stretched title link. */
   href: string;
-  /** The title, `type-itemhead`. */
+  /** The title, `typeItemhead`. */
   title: React.ReactNode;
   /** A 16:9 image (an `img` with its `alt`). */
   image?: React.ReactNode;
-  /** A two-line `type-body-ui` blurb. */
+  /** A two-line `typeBodyUi` blurb. */
   children?: React.ReactNode;
   /** Class names for the card, added after its own. */
   className?: string;
@@ -383,7 +382,7 @@ Props for NavigationMenu: Base UI Root props (without the delays), the color axe
 type NavigationMenuProps = {
   /**
    * Primary Radix scale for the bar's parts: labels, bars and focus ring.
-   * Never defaulted; omitted, it inherits the scope [D133]. The panels keep
+   * Never defaulted; omitted, it inherits the scope. The panels keep
    * the `white` preset's scales.
    */
   primary?:

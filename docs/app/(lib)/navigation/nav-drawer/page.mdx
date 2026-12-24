@@ -1,6 +1,6 @@
 # Nav Drawer
 
-Primary navigation below `--fgd-nav-inline-n-above`: a menu Button that opens a modal Dialog sheet in the header's own scope. It is the single owner of the mobile drawer; put it in the Navigation Bar's `drawer` slot, which removes it from the inline threshold.
+Primary navigation below `--fgd-nav-inline-n-above`: a menu Button that opens a modal Dialog sheet in the header’s own scope. Put it in the [Navigation Bar](../navigation-bar/page.mdx)’s `drawer` slot, which removes it from the inline threshold.
 
 ```tsx
 import {
@@ -11,7 +11,7 @@ import {
 } from '@fairgarden/design/navigation/nav-drawer'
 ```
 
-The menu Button shows the `menu` icon and `label` ("Menu"), which swap to × and `closeLabel` ("Close") while the drawer is open. Below 360 px the label drops to the icon, and it stays the accessible name. The sheet is full screen below `--md-n-above`. From there it is a 480 px side sheet docked to the end edge, with a `--border-size-2-25` inner edge, and the page beside it is left unpainted and inert. No backdrop or tint is painted. The sheet grows out of the menu Button by the [Outline Morph](../../foundations/outline-morph/page.mdx): the Button's ring runs out to the sheet's inner edge and off the screen's other edges, and the close lands back on the Button. `morph={false}` opens and closes it at once. The sheet re-declares the header's preset, so a page-ground header gives a page-ground sheet and a `night` header a `night` one, never a `white` overlay.
+`label` (“Menu”) names the menu Button and the sheet, and `closeLabel` (“Close”) the control that closes it. The sheet grows out of the menu Button by the [Outline Morph](../../foundations/outline-morph/page.mdx): the Button’s ring runs out to the sheet’s inner edge and off the screen’s other edges, and the close lands back on the Button. `morph={false}` opens and closes it at once.
 
 ## The drawer
 
@@ -19,11 +19,39 @@ import { DemoNavDrawerBasic } from './demos/drawer'
 
 <DemoNavDrawerBasic.Title />
 
-The sheet repeats the header's bar, with the close control where the menu Button was. In the Navigation Bar's `drawer` slot the drawer measures the menu Button as the sheet opens and moves its bar down to the header's, past the header's seams and brand strip, so the close control covers the Button exactly and the morph starts and lands on that one box. Each `NavDrawerGroup` is an independent Collapsible, so several may be open. Its row is set in the display serif and carries the expand/collapse glyph: arrows point out in `--role-muted` when collapsed and in, in `--primary12`, when expanded. The glyph swaps and never rotates. Child links sit on a hairline indent guide. A `NavDrawerLink` at the top level is a direct link styled as a row. The group holding the current page opens by default, and the current link takes the `--border-size-2-25` start-edge bar and weight 700. The list scrolls in a Scroll Area between the fixed bar and the `NavDrawerFooter`, which holds the action pill, the utility links and the locale Select. Pass `sections` (the shared navigation data from `@fairgarden/design/utils/navigation`) to build the rows from the object that also feeds the Navigation Menu and the footer sitemap: each section with links becomes a group, opening with its landing page, and a section with only an `href` a direct link. Or pass `nav`, a complete navigation such as the [Docs Layout](../../page/docs-layout/page.mdx)'s [Sidebar Nav](../sidebar-nav/page.mdx), which fills the Scroll Area in place of the drawer's own list; its `DocsLayoutDrawer` does this for you. Focus moves to the first row (with `nav`, to its current page's link), stays trapped, and returns to the menu Button on close. Following a link in the drawer closes it, with nothing to wire up. If the window widens past the inline threshold while the drawer is open, it closes and focus moves to the matching bar item, or to what `inlineTarget` returns. The menu Button's and the close control's labels reserve 48 px, so the web font arriving never moves the header's end.
+Fill the sheet in one of three ways:
+
+- **`sections`** is the shared navigation data from `@fairgarden/design/utils/navigation`, the object that also feeds the Navigation Menu and the footer sitemap. Each section with links becomes a group, opening with its landing page, and a section with only an `href` a direct link.
+- **`NavDrawerGroup` and `NavDrawerLink`** are the same rows, written out. A `NavDrawerLink` at the top level is a direct link styled as a row.
+- **`nav`** is a complete navigation such as the [Docs Layout](../../page/docs-layout/page.mdx)’s [Sidebar Nav](../sidebar-nav/page.mdx), in place of the drawer’s own list. Its `DocsLayoutDrawer` does this for you.
+
+Focus moves to the first row (with `nav`, to its current page’s link), stays trapped, and returns to the menu Button on close. Following a link in the drawer closes it, with nothing to wire up. If the window widens past the inline threshold while the drawer is open, it closes and focus moves to the matching bar item, or to what `inlineTarget` returns.
 
 <DemoNavDrawerBasic />
 
 [See Demo](./demos/drawer/)
+
+## System
+
+<Rules>
+
+<Rule id="NAV-DRAWER-1">**The drawer holds everything the bar drops on a narrow window.** Below 1024 px that is the menu and the utility links, and below 768 px the bar’s action too. A site has no second menu Button and no bar of icons.</Rule>
+
+<Rule id="NAV-DRAWER-2">**The menu Button is an icon and a word.** “Menu” with its three lines becomes “Close” with ×, in the same place. Both words keep 48 px of room, so the header doesn’t move as the font arrives. Below 360 px the icon stands alone, and the word stays its name.</Rule>
+
+<Rule id="NAV-DRAWER-3">**The sheet is the header, unfolded.** It has the header’s ground and its logo, and not the `white` ground that [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) gives other overlays. A `night` header opens a `night` sheet.</Rule>
+
+<Rule id="NAV-DRAWER-4">**It fills a phone, and is 480 px wide from 768 px.** There it stands at the window’s end edge, with a 3 px ink line on its inner side.</Rule>
+
+<Rule id="NAV-DRAWER-5">**Rows are in the display serif, their links in the UI face.** Rows are 56 px tall with a hairline between them. Links hang 44 px tall on a hairline guide. Family and weight carry the rank, not size.</Rule>
+
+<Rule id="NAV-DRAWER-6">**Groups open one by one, and none closes another.** The group that holds the current page is open from the start.</Rule>
+
+<Rule id="NAV-DRAWER-7">**The list scrolls, and the bar and the footer stay.** `NavDrawerFooter` holds the action, the utility links and the choice of language, so the action is always in sight.</Rule>
+
+</Rules>
+
+See also [OVERLAY-9](../../overview/overlays/page.mdx#OVERLAY-9) (the page behind is never dimmed), [STATE-4](../../overview/states/page.mdx#STATE-4) (how the current page is marked), [LAYOUT-14](../../overview/layout/page.mdx#LAYOUT-14) (safe areas at the screen’s edges) and [ACCORDION-4](../../disclosure/accordion/page.mdx#ACCORDION-4) (the glyph for what folds).
 
 ## API Reference
 
@@ -48,8 +76,6 @@ import { TypesNavDrawer, TypesNavDrawerAdditional } from './types'
 <TypesNavDrawerAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.6 (mobile navigation drawer) [D97, D183], with the Dialog of §10.14 and the disclosure glyph of §10.13 [D109].
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

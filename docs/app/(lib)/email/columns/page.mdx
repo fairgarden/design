@@ -6,7 +6,7 @@ Equal columns side by side, stacking on a phone, for email.
 import { Columns } from '@fairgarden/design/email/columns'
 ```
 
-Email only: a fixed-layout table whose gutters are cells of their own, so every column takes the same width, as a grid's equal tracks do on the web. `count` fixes the number of columns, so a last row with fewer children keeps their width. Below 480 px the columns stack full width with the gutter as space between them (`stack={false}` keeps the row). Outlook on Windows reads no media queries and keeps the row.
+It is for email only: a table with a fixed layout, whose gutters are cells of their own, so every column takes the same width. Below 480 px the columns stack at full width, with the gutter as the space between them. `stack={false}` keeps the row. For things at their own width, such as Buttons, reach for [Inline](../inline/page.mdx).
 
 ## Equal columns
 
@@ -17,6 +17,20 @@ import { DemoEmailColumnsStacking } from './demos/stacking'
 <DemoEmailColumnsStacking />
 
 [See Demo](./demos/stacking/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-COLUMNS-1">**Columns hold peers.** Two cards, two photos, two short texts, each of which makes sense alone, since a phone parts them. A label and its value go in a [Spec List](../spec-list/page.mdx) or a [Spec Grid](../spec-grid/page.mdx).</Rule>
+
+<Rule id="EMAIL-COLUMNS-2">**The first column is the one to read first.** On a phone the columns stack in the order they are written.</Rule>
+
+<Rule id="EMAIL-COLUMNS-3">**Rows under one another have the same number of columns.** Give a last row with fewer things `count`, and its columns keep the width of those above.</Rule>
+
+</Rules>
+
+See also [EMAIL-6](../../overview/email/page.mdx#EMAIL-6) (one column that stacks on a phone, but not in Outlook on Windows) and [LAYOUT-3](../../overview/layout/page.mdx#LAYOUT-3) (the gutter equals the margin).
 
 ## API Reference
 

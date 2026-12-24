@@ -19,9 +19,7 @@ import {
 } from '@fairgarden/design/overlays/menu'
 ```
 
-The trigger is a Button: an `outline` or `text` Button with a title-case label ("Sort By"), or an icon-only "…". The popup renders in a portal as a `white` scope that follows the page mode, whatever the trigger's ground, with a `--border-size-2` `--primary12` edge. It sits 8 px from the trigger, aligned to its start edge, 200 to 320 px wide and at least as wide as the trigger. Rows are 44 px at every width, with a leading slot, a sentence-case label and an optional shortcut. It opens from its trigger by the outline morph, or at once, and is hidden in print; the state it sets prints as a caption.
-
-Use a menu for actions on the current object (more, sort, export, share, row actions), not for page navigation or form values.
+The trigger is a [Button](../../actions/button/page.mdx): an `outline` or `text` Button with a label, or an icon-only “…”. A value that a form sends is a [Select](../../forms/select/page.mdx), and pages to go to are a [Navigation Menu](../../navigation/navigation-menu/page.mdx).
 
 ## Action menu
 
@@ -29,7 +27,7 @@ import { DemoMenuActions } from './demos/actions'
 
 <DemoMenuActions.Title />
 
-Highlight, by pointer or keyboard, is a soft fill plus a `--border-size-2-25` start-edge bar; the bar alone survives forced colors. A `destructive` item is red: the danger glyph ◆ and a `--role-danger-text` label, highlighted in the danger fill with its label ink. It still names the verb and object, so color is never the only cue. A disabled item is muted, takes no highlight and says why where it can. Submenus fly out to the end side.
+Items with a glyph and a shortcut, a submenu with a disabled item in it, and a group with a `destructive` one.
 
 <DemoMenuActions />
 
@@ -41,7 +39,7 @@ import { DemoMenuOptions } from './demos/options'
 
 <DemoMenuOptions.Title />
 
-A checked radio item shows a leading ●, and a checked checkbox item a leading ✓, in `--primary12` with the label at `--font-weight-6`: no fill and no bar. The sort trigger shows the current value. On the forest ground the trigger takes forest's roles, while the popup keeps its white scope.
+A radio group for the sort order and checkbox items for what is shown. On the forest ground the trigger takes forest’s roles, while the popup keeps its white scope.
 
 <DemoMenuOptions />
 
@@ -49,7 +47,31 @@ A checked radio item shows a leading ●, and a checked checkbox item a leading 
 
 ## Outline morph
 
-On by default: the trigger's focus ring grows into the popup's frame as it opens and shrinks back as it closes. Opened by pointer, where no ring shows, the trigger's own edge grows instead: an `outline` Button's edge, a `solid` Button's box in its fill, or, for a `text` Button, the box its focus ring draws, in its ink. A menu opened on hover opens at once, and so do submenus, which open as the pointer passes over their row, and context menus. `morph={false}` on Menu opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+On by default: the trigger’s focus ring grows into the popup’s frame as it opens and shrinks back as it closes. Opened by pointer, where no ring shows, the trigger’s own edge grows instead: an `outline` Button’s edge, a `solid` Button’s box in its fill, or, for a `text` Button, the box its focus ring draws, in its ink. A menu opened on hover opens at once, and so do submenus. `morph={false}` on Menu opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+
+## System
+
+<Rules>
+
+<Rule id="MENU-1">**A menu holds things to do, never places to go.** Actions on one thing, a sort order, what a view shows. What people do often also has a button in view.</Rule>
+
+<Rule id="MENU-2">**Its trigger says what is in it.** “Export”, in title case. One that sorts says the order it is in, “Sort: Distance”. An icon-only “…” has a name that is read out: “Note Actions”.</Rule>
+
+<Rule id="MENU-3">**An item is a verb and its object, in sentence case.** “Download note”. Its row is 44 px tall, with a column for glyphs at the start and the shortcut in mono at the end.</Rule>
+
+<Rule id="MENU-4">**● is one of several, and ✓ is on or off.** The chosen row’s words are semibold, with no fill, since a fill is the highlight. The menu stays open when one of these is pressed.</Rule>
+
+<Rule id="MENU-5">**An item that destroys is red, with a ◆.** Under the highlight its whole row takes the danger fill. It comes last, after a rule, and its words alone say what it does: “Delete note”.</Rule>
+
+<Rule id="MENU-6">**An item that can’t be used stays, muted, and says why.** “Archive (needs 1 photo)”. It never takes the highlight.</Rule>
+
+<Rule id="MENU-7">**Past ten items, make groups or a page.** A rule separates two groups, and a label in caps names one that needs it.</Rule>
+
+<Rule id="MENU-8">**A submenu opens beside its row, at once.** On the end side, or the other where there is no room.</Rule>
+
+</Rules>
+
+See also [STATE-4](../../overview/states/page.mdx#STATE-4) (selected and current), [BUTTON-6](../../actions/button/page.mdx#BUTTON-6) (the open trigger is underlined), [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-10](../../overview/overlays/page.mdx#OVERLAY-10) (it grows from its trigger).
 
 ## API Reference
 
@@ -94,8 +116,6 @@ import { TypesMenu, TypesMenuAdditional } from './types'
 <TypesMenuAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.7 (menu), §9.1 (overlay panels) and §1.11.4 (list-option states).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

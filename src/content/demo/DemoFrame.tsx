@@ -96,7 +96,7 @@ export type DemoFrameProps = ContentFrameProps<object> & {
    * client component that wraps DemoFrame.
    */
   renderPreview?: (component: React.ReactNode) => React.ReactNode
-  /** Primary scale: frame, labels, syntax inks, focus ring. Never defaulted [D133]. */
+  /** Primary scale: frame, labels, syntax inks, focus ring. Never defaulted. */
   primary?: PrimaryScale
   /** Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted. */
   secondary?: RadixScale

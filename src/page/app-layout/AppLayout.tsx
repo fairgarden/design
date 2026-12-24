@@ -113,7 +113,7 @@ export type AppLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'
     mainId?: string
     /** The skip link's words: "Skip to main content". */
     skipLabel: React.ReactNode
-    /** Override the page ground's primary. Never defaulted [D133]. */
+    /** Override the page ground's primary. Never defaulted. */
     primary?: AppLayoutVariants['primary']
     /** Override the page ground's secondary. Never defaulted. */
     secondary?: AppLayoutVariants['secondary']

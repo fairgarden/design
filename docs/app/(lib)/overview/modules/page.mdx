@@ -1,0 +1,72 @@
+# Content modules
+
+What cards, rows, quotes, prices and every other block of content have in common, and which one suits what you have.
+
+## Rules
+
+<Rules>
+
+<Rule id="MODULE-1">**The content picks the module.** Start from what you have and how many there are, in the table below. Never from a look you want on the page.</Rule>
+
+<Rule id="MODULE-2">**A module has a header, one body, and one link at its end at most.** The body is a grid, a list or a stack, never two of them. The link says “See all” and what of.</Rule>
+
+<Rule id="MODULE-3">**An item has one link, on its title, and the link covers the item.** Anything else to press lies above it and is a stop of its own.</Rule>
+
+<Rule id="MODULE-4">**A module has no ground of its own.** It stands on the band’s, and takes its colors from it. A colored panel is a field [Ground](../../foundations/ground/page.mdx) around a module, not a prop of one.</Rule>
+
+<Rule id="MODULE-5">**A solid field holds one short module.** A quote, a few stats, four features, five questions. [Grounds and banding](../grounds/page.mdx#what-a-solid-field-holds) says how much of each. Anything longer stays on a page ground.</Rule>
+
+<Rule id="MODULE-6">**A module carries as much ornament as its density allows.** None in rows, prices, questions and spec sheets. One in a grid of cards, a timeline or a profile. One to an element in a quote, a lone stat or an empty state.</Rule>
+
+<Rule id="MODULE-7">**Items of one kind look the same.** Same parts, same order, same picture shape. An item that lacks a part leaves it out, and nothing stands in for it.</Rule>
+
+<Rule id="MODULE-8">**A module reads whole in one column.** Everything in it is there on a phone, in the same order.</Rule>
+
+</Rules>
+
+See also [PAGE-3](../guidelines/page.mdx#PAGE-3) (a card is one of several), [LAYOUT-4](../layout/page.mdx#LAYOUT-4) (a module answers to its container) and [PRINT-10](../print/page.mdx#PRINT-10) (what stays on one sheet).
+
+## Which module
+
+| You have | A few | Many |
+| --- | --- | --- |
+| Things picked by their picture | [Card](../../content/card/page.mdx) | [Card Grid](../../content/card-grid/page.mdx), or a [Carousel](../../content/carousel/page.mdx) for what is beside the point |
+| Things picked by their words | [Feature Grid](../../content/feature-grid/page.mdx) | [Index Rows](../../content/index-rows/page.mdx) |
+| Facts about one thing | [Spec Grid](../../data/spec-grid/page.mdx) | [Spec Sheet](../../data/spec-sheet/page.mdx) |
+| Prices | [Pricing](../../content/pricing/page.mdx) | [Spec List](../../data/spec-list/page.mdx), with leaders |
+| Things in time | [Timeline](../../content/timeline/page.mdx) | Index Rows of events, or the [Event Calendar](../../data/event-calendar/page.mdx) |
+| Places | [Map](../../data/map/page.mdx) with its index | The same |
+| Numbers | [Stat](../../data/stat/page.mdx) | [Chart](../../data/chart/page.mdx) or [Table](../../data/table/page.mdx) |
+| What people said | [Quote](../../content/quote/page.mdx) | Two framed quotes at most |
+| People | [Profile](../../content/profile/page.mdx) | A grid of profiles |
+| Questions and answers | [FAQ](../../disclosure/faq/page.mdx) | FAQ, in groups |
+| Nothing yet | [Empty State](../../content/empty-state/page.mdx) | |
+| One offer | A framed field [Ground](../../foundations/ground/page.mdx), once to a page | |
+| Source code, or a part at work | [Code Block](../../content/code-block/page.mdx), [Demo](../../content/demo/page.mdx) | Code Block with a tab to a file |
+| The props of a part | [Types Table](../../content/types-table/page.mdx) | The same |
+| Changes to a text | [Text Diff](../../content/text-diff/page.mdx) | Text Diff with what didn’t change folded |
+| Words people comment on | [Annotated Text](../../content/annotated-text/page.mdx) with a [Mark](../../content/mark/page.mdx) | The same |
+| What was done, and by whom | [Activity Feed](../../content/activity/page.mdx) | The same |
+| A discussion on a record | [Comments](../../content/comments/page.mdx) | The same |
+| A decision and its vote | [Motion](../../content/motion/page.mdx) | One after another, as in the minutes |
+| The services an app works with | [Connections](../../content/connections/page.mdx) | The same |
+| A member’s card | [Membership Card](../../content/membership-card/page.mdx) | |
+
+[Information design](../information/page.mdx#which-form) has the same choice for data.
+
+## The frame of a module
+
+| Part | On a page to read | On a page to find things |
+| --- | --- | --- |
+| Header | An `h2` over a hairline, then a line that explains it | An eyebrow with a hairline beside or under it |
+| Body | One column at the reading measure, or a grid as wide as the container | A grid or rows, as wide as the container |
+| End | Nothing | “See all trails”, with a chevron |
+
+[Section Header](../../page/section-header/page.mdx) draws both headers. The gap between items is `--fgd-space-margin`, as in [LAYOUT-3](../layout/page.mdx#LAYOUT-3).
+
+## An item that is a link
+
+- **At rest** its title has no underline. On hover it takes `--role-link-hover`, and underlines on the grounds where that is the text ink.
+- **Pressed**, a face’s edge goes from 1 to 2 px, and the layout keeps still.
+- **The focus ring** goes round the whole item. Where two items touch, as rows do, it lies inside.
+- **The picture is part of the link**, so its `alt` is empty when the title says the same.

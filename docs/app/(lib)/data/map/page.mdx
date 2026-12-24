@@ -1,12 +1,19 @@
 # Map
 
-A map figure with the pan-and-zoom interactive map of v1: a caps title, an in-flow zoom toolbar, numbered index markers, a caption, and an index that lists every place.
+A map in a figure: a caps title, a zoom toolbar, numbered markers, a caption, and an index that lists every place. For one address and nothing to look around at, write the address.
 
 ```tsx
 import { Map } from '@fairgarden/design/data/map'
 ```
 
-The map is a progressive enhancement over a static map, which stays the baseline and the print form. The base is either an SVG drawing in role variables, which follows the mode with no script and prints as black line, or a vector map: OpenStreetMap data in a Protomaps PMTiles archive, drawn by MapLibre GL JS in the same role variables. Only the canvas comes from MapLibre; the view, the markers, the labels and the controls are the component's own. The toolbar sits above the map, never over it, and holds icon-only zoom in, zoom out and reset view Buttons at the tag tier, each named and paired with a Tooltip. Zoom steps are discrete, and the current step is announced. The map pans by dragging or with the arrow keys when it is focused, and zooms with plus and minus or a two-finger pinch. The wheel always scrolls the page, and one finger on a touch screen scrolls the page too. Markers, labels, strokes and pattern pitches keep their screen size at every zoom step. Changes are instant.
+Its base is one of two:
+
+| Base | What it is | Pass |
+| --- | --- | --- |
+| A drawing | An SVG in role variables, drawn for the page. It follows the mode with no script, and prints as black line | `drawing` |
+| A vector map | OpenStreetMap data in a Protomaps PMTiles archive, drawn by MapLibre GL JS in the same role variables | `pmtiles` |
+
+Only the canvas is MapLibre’s. The view, the markers, the labels and the controls are the component’s own. `messages` holds the words of the controls, the instructions and the index, in the page’s language.
 
 ## A drawn map
 
@@ -14,7 +21,16 @@ import { DemoMapDrawn } from './demos/drawing'
 
 <DemoMapDrawn.Title />
 
-`drawing.render` receives a kit with the §8.10 encodings, each unique to this map: `fill.water` (hatch 45°), `fill.green` (dot screen in the odd slot ink), `fill.planned` (hatch 135°, always labeled), and line classes for boundaries, dotted subdivisions, ranked roads, buildings, patterned-area edges and the dashed route in `--role-accent`. Text goes in `labels`, so it stays at screen size on a halo plate. Markers are 24 px numbered circles, squares or diamonds, told apart by shape and index group, never by color. Selecting an index entry pans its marker into view and opens its details; selecting a marker opens its entry. The index is the complete non-visual route to every place, so markers are not tab stops.
+`drawing.render` receives a kit whose patterns are unique to this map:
+
+| In the kit | Drawn as | For |
+| --- | --- | --- |
+| `fill.water` | 45° hatch | Water |
+| `fill.green` | Dot screen in the first series ink | Green space |
+| `fill.planned` | 135° hatch, always with a word | What isn’t there yet |
+| Line classes | Boundaries, dotted subdivisions, ranked roads, buildings, edges of patterned areas, and the dashed route in `--role-accent` | The rest |
+
+Words go in `labels`, so they stay at their size on a plate. Choose an entry in the index, and its marker comes into view with its details open. Choose a marker, and its entry opens.
 
 <DemoMapDrawn phone />
 
@@ -26,25 +42,68 @@ import { DemoMapLocation } from './demos/pmtiles'
 
 <DemoMapLocation.Title />
 
-Pass `pmtiles={{ url, center, zoom }}` (plus `minZoom`, `maxZoom`, `ratio`, `lang`, `glyphs`, `workerUrl` and `attribution` as needed). The archive must use the Protomaps basemap schema v4 or later and be served with HTTP range requests and CORS. `kind="location"` draws the `--radius-3-25` frame with a `--border-size-2` `--primary12` edge and always carries a mixed-case text address. `routes` draws `line-dashed` routes in `--role-accent` (alternates in `--primary12`) over the roads and under the labels.
-
-`messages` holds the words of the controls, the instructions and the index, in the page's language.
-
-**Setup.** `maplibre-gl`, `pmtiles` and `@protomaps/basemaps` are optional peer dependencies: install them in apps that use `Map`. They load with a dynamic import when a PMTiles map mounts, so pages without one never fetch them. MapLibre's stylesheet is not needed, because the component positions the canvas itself and uses no MapLibre control, marker or popup. Under a bundler MapLibre needs its worker URL: copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` into one public directory at build time (a `predev` and `prebuild` script, as MapLibre's installation guide shows for Next.js) and pass `workerUrl: '/maplibre/maplibre-gl-worker.mjs'`. This site serves the pair from a route handler beside this page instead.
-
-**Style.** The MapLibre style reuses the `@protomaps/basemaps` layers and takes every color from the role variables, read with `getComputedStyle` on the map at runtime (the non-CSS consumer of §1.11.9). Land is `--role-tint`; the frame and road faces are `--role-ground`; road edges are `--role-hairline` (minor roads, links, paths) and `--role-rule` (major roads, highways), as are boundaries and rail; buildings are a ground face with a hairline edge; water is the scope's `--secondary5`; green space is the §8.10 dot screen in `--secondary11`; labels are `--primary12` on a `--border-size-2` `--role-halo` knockout. Every paint is opaque, with no opacity, blur or shadow. With `oneInk`, water takes the 45° hatch and the dots take `--primary12`. The style rebuilds when the mode or the scope changes (`useColorScheme`, and any `data-theme`, `data-ground`, `data-tone` or `data-scheme` change). Labels draw in the page's UI font, found in the document's `@font-face` rules and handed to MapLibre as `font-faces`; characters it lacks, and every label when the font files are unreadable, fall back to Protomaps' hosted Noto Sans glyphs (`glyphs` points them at your own copy).
-
-**Attribution.** The credit is "© OpenStreetMap", its name linked to openstreetmap.org/copyright, below the frame and never on the map; print spells out the URL. It is the only credit these tiles need. OpenStreetMap's ODbL requires it, and the OSMF guidelines accept "© OpenStreetMap". Protomaps asks for a credit but does not require one. Natural Earth is public domain. The landcover layer (ESA WorldCover, CC BY 4.0) and the POI icons (Mapzen, MIT) would each need their own credit, so the style does not draw them. MapLibre (BSD-3) puts nothing on the map. Pass `attribution` when your archive carries other sources.
-
-**Demo tiles.** The demo reads Protomaps' public OpenStreetMap build on Source Cooperative (`data.source.coop/protomaps/openstreetmap/v4.pmtiles`, no key), fetching only the byte ranges it needs. Set `NEXT_PUBLIC_MAP_PMTILES_URL` to use another archive. Production maps host their own extract (`pmtiles extract`), since Protomaps discourages hotlinking its builds.
+Pass `pmtiles={{ url, center, zoom }}`, and `minZoom`, `maxZoom`, `ratio`, `lang`, `glyphs`, `workerUrl` and `attribution` as you need them. The archive must use the Protomaps basemap schema v4 or later, and be served with HTTP range requests and CORS. `routes` draws dashed routes in `--role-accent`, with alternates in `--primary12`, over the roads and under the labels.
 
 <DemoMapLocation phone />
 
 [See Demo](./demos/pmtiles/)
 
-## Layout and print
+## Setting up a vector map
 
-Below 1024 px of its container the index follows the map as an Accordion; from 1024 px they sit side by side at 2:1. In print the toolbar is hidden, the map shows its reset extent within `--fgd-print-figure-max`, the full index prints expanded, and `url` prints in `type-url` with the `qr` code beside it, never instead of it. A drawing prints through the remap. A vector map never prints its canvas, because WebGL canvases print unreliably and `beforeprint` leaves no time to load tiles. Once the live map settles, a hidden second MapLibre instance renders the reset extent in the print palette (black line on white, water hatched, green space dotted) at 2×, and print swaps that image in, with the markers over it and the credit and its URL below. `printFallback`, a static figure of your own, replaces the image, and then none is rendered.
+`maplibre-gl`, `pmtiles` and `@protomaps/basemaps` are optional peer dependencies. Install them in an app that uses one. They load when a vector map mounts, so pages without one never fetch them. MapLibre’s stylesheet isn’t needed.
+
+Under a bundler MapLibre needs the address of its worker. Copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` into one public directory at build time, in a `predev` and a `prebuild` script, and pass `workerUrl: '/maplibre/maplibre-gl-worker.mjs'`. This site serves the pair from a route handler beside this page instead.
+
+The demo reads Protomaps’ public build of OpenStreetMap (`data.source.coop/protomaps/openstreetmap/v4.pmtiles`, no key), and fetches only the byte ranges it needs. Set `NEXT_PUBLIC_MAP_PMTILES_URL` to use another archive. A map in production hosts its own extract (`pmtiles extract`), since Protomaps discourages linking to its builds.
+
+### Colors and labels
+
+The style reuses the layers of `@protomaps/basemaps` and reads every color from the role variables on the map. It is built again when the mode or the scope changes.
+
+| On the map | Color |
+| --- | --- |
+| Land | `--role-tint` |
+| Frame and road faces | `--role-ground` |
+| Edges of minor roads, links and paths | `--role-hairline` |
+| Edges of major roads and highways, boundaries, rail | `--role-rule` |
+| Buildings | A ground face with a hairline edge |
+| Water | `--secondary5`, or the 45° hatch with `oneInk` |
+| Green space | Dot screen in `--secondary11`, or `--primary12` with `oneInk` |
+| Labels | `--primary12`, on a 2 px knockout in `--role-halo` |
+
+Labels are set in the page’s UI font, found in the document’s `@font-face` rules. Characters it lacks, and every label when the font files can’t be read, fall back to Protomaps’ hosted Noto Sans. `glyphs` points them at a copy of your own.
+
+### Credit
+
+“© OpenStreetMap”, linked to openstreetmap.org/copyright, is the only credit these tiles need. OpenStreetMap’s license (ODbL) requires it. Protomaps asks for a credit but doesn’t require one, and Natural Earth is in the public domain. The landcover layer (ESA WorldCover, CC BY 4.0) and the POI icons (Mapzen, MIT) would each need their own, so the style doesn’t draw them. Pass `attribution` when your archive has other sources.
+
+### Its print
+
+A canvas doesn’t print reliably, and there is no time to load tiles once somebody presses Print. So when the live map settles, a second, hidden one draws the reset extent in black line on white, at twice the size. Print shows that picture, with the markers over it. `printFallback`, a static figure of your own, takes its place, and then none is drawn.
+
+## System
+
+<Rules>
+
+<Rule id="MAP-1">**The index is the whole map in words.** It lists every place, in groups, with the numbers of the markers. The markers aren’t tab stops, since the index is the way in from the keyboard.</Rule>
+
+<Rule id="MAP-2">**Three Buttons zoom it, in a toolbar above the frame.** In, out and back to the start, each an icon with a name and a [Tooltip](../../overlays/tooltip/page.mdx). Zoom goes in steps, and each step is read out.</Rule>
+
+<Rule id="MAP-3">**The map never takes the page’s scroll.** The wheel and one finger scroll the page. Dragging, the arrow keys, plus and minus, or two fingers move the map.</Rule>
+
+<Rule id="MAP-4">**Markers, labels, lines and patterns keep their size at every zoom.** Only the places move apart. Each step is there at once, with no glide.</Rule>
+
+<Rule id="MAP-5">**A map of one place to go to is `kind="location"`.** It has a 2 px `--primary12` edge, a 20 px radius and the address in words under it. Every other map is `technical`, square with a 1 px edge.</Rule>
+
+<Rule id="MAP-6">**The credit stands under the frame, never on the map.** It is linked on screen, and prints with its address.</Rule>
+
+<Rule id="MAP-7">**The index follows the map until there is room beside it.** Below 1024 px of its own width it is an Accordion. From there the map takes two thirds and the index one.</Rule>
+
+<Rule id="MAP-8">**It prints as it first stood, with its whole index open.** The toolbar goes. The map’s address prints in words with a QR code beside it, and never as the code alone.</Rule>
+
+</Rules>
+
+See also [Maps](../../overview/information/page.mdx#maps) (markers, hatches and routes), [SURFACE-12](../../overview/surfaces/page.mdx#SURFACE-12) (what lies over something hides it), [DATA-1](../../overview/information/page.mdx#DATA-1) (say it in words first) and [LINE-3](../../overview/lines/page.mdx#LINE-3) (a line keeps its weight).
 
 ## API Reference
 
@@ -57,8 +116,6 @@ import { TypesMap, TypesMapAdditional } from './types'
 <TypesMapAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.10 (maps), §6.10 (the zoom icons) and §1.11.9 (mode detection for the canvas); decisions D158, D168, D169 and D191.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

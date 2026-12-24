@@ -82,7 +82,7 @@ export const combobox = cva(styles.base, {
 
 type ComboboxVariants = VariantProps<typeof combobox>
 
-/** A chosen value's chip: the Chip module's removable chip (§10.11), on Base UI's Chip. */
+/** A chosen value's chip: the Chip module's removable chip, on Base UI's Chip. */
 const chipClassName = chip({ removable: true })
 
 /** One option: a string value and the words the list and the input show. */
@@ -94,7 +94,7 @@ export type ComboboxOption = {
 
 /** A titled group of options. */
 export type ComboboxOptionGroup = {
-  /** The group label, in `type-label` caps. */
+  /** The group label, in `typeLabel` caps. */
   label: string
   items: readonly ComboboxOption[]
 }
@@ -185,9 +185,9 @@ type ComboboxOwnProps<Multiple extends boolean | undefined> = RootProps<Multiple
   'aria-label'?: string
   /** Class names for the box, added after the module's own. */
   className?: string
-  /** The box face becomes a nested `white` scope; patterned grounds only (§10.1). */
+  /** The box face becomes a nested `white` scope; patterned grounds only. */
   plate?: boolean
-  /** Primary Radix scale: edge, value, icons, chips and focus ring. Never defaulted [D133]. */
+  /** Primary Radix scale: edge, value, icons, chips and focus ring. Never defaulted. */
   primary?: ComboboxVariants['primary']
   /** Secondary Radix scale. Unused at rest; the danger scale while invalid. */
   secondary?: ComboboxVariants['secondary']
@@ -494,7 +494,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
 }
 
 /**
- * The loading row (`loadingText`, busy wording [D84]) and the fetch-failure
+ * The loading row (`loadingText`, busy wording) and the fetch-failure
  * row, in a polite live region that stays mounted. The failure carries the
  * danger scale for its glyph.
  */

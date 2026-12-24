@@ -1,4 +1,4 @@
-/** A small line drawing with its halo, standing in for a §6.14 sticker in these demos. */
+/** A small line drawing with its halo, standing in for a sticker in these demos. */
 export function Sticker() {
   return (
     <svg viewBox="0 0 152 152" role="img" aria-label="A leaf">

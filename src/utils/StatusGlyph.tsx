@@ -14,7 +14,7 @@ import type { RadixScale } from './scales'
 
 export type Status = 'info' | 'success' | 'warning' | 'danger'
 
-/** §1.5.4 status scales, passed as the host's computed secondary [D129]. */
+/** Status scales, passed as the host's computed secondary. */
 export const statusScales = {
   info: 'indigo',
   success: 'green',
@@ -63,7 +63,7 @@ export type StatusGlyphProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   label?: string | null
 }
 
-/** A §1.5.4 status glyph, drawn custom with its inner mark [D58]. */
+/** A status glyph, drawn custom with its inner mark. */
 export function StatusGlyph({ status, label, ...rest }: StatusGlyphProps) {
   const a11y =
     label == null

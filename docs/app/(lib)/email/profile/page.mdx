@@ -1,6 +1,6 @@
 # Profile
 
-The people behind an email: who signs it, who to write to with a question, the author of a story and the board, in the web Profile's builds, type and inks.
+The people behind an email: who signs it, who to write to with a question, the author of a story and the board, in the web Profile’s builds, type and inks.
 
 ```tsx
 import {
@@ -12,7 +12,14 @@ import {
 } from '@fairgarden/design/email/profile'
 ```
 
-`kind` is required: `byline`, `author`, `bio` or `team`. Portraits take a photo `src`, set through the email [Image](../image/page.mdx) in its round frame, or 1–2 initials as children, because an email can't swap in initials when a photo fails. Write contact details as text links: an email address with `mailto:`, a phone number with `tel:`. What differs from the web: only the name is a link, with no focus ring; the bio row stacks below 480 px wherever it sits, and its portrait stays 64 px; the team prints 2-up; Outlook on Windows draws portraits square.
+`kind` is required: `byline`, `author`, `bio` or `team`. A portrait takes a photo’s `src`, or one or two initials as children.
+
+What differs from the web:
+
+- only the name is a link, not the whole profile;
+- the bio row stacks below 480 px wherever it sits, and its portrait stays 64 px;
+- the team prints two across;
+- Outlook on Windows draws portraits square.
 
 ## Sign-off and contact
 
@@ -20,7 +27,7 @@ import { DemoEmailProfileSignOff } from './demos/sign-off'
 
 <DemoEmailProfileSignOff.Title />
 
-A bio row without a portrait is a sign-off: the name in `type-itemhead` over the role in `type-label` caps, 12 px apart. With a portrait and `ProfileLinks`, it is the coordinator to write to: the 64 px portrait beside the details, which stack under it below 480 px.
+A bio row without a portrait is a sign-off: the name in `typeItemhead` over the role in `typeLabel` caps, 12 px apart. With a portrait and `ProfileLinks`, it is the coordinator to write to: the 64 px portrait beside the details, which stack under it below 480 px.
 
 <DemoEmailProfileSignOff />
 
@@ -32,11 +39,25 @@ import { DemoEmailProfileTeam } from './demos/team'
 
 <DemoEmailProfileTeam.Title />
 
-A `byline` sets a 32 px portrait, "By Name" and the date after a "·" on one row. `team` lays out square photos with names and roles 2-up, 1-up below 480 px; give each photo the 2-up width, 262 px, which a phone's wider cell scales up. The `author` block stacks a 40 px portrait, the name and a description, 24 px apart.
+A `byline` sets a 32 px portrait, “By Name” and the date after a “·” on one row. `team` lays out square photos with names and roles two across, and one below 480 px. The `author` block stacks a 40 px portrait, the name and a description, 24 px apart.
 
 <DemoEmailProfileTeam />
 
 [See Demo](./demos/team/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-PROFILE-1">**An email address or a phone number is written out, and linked.** `mailto:` for the one, `tel:` for the other. There are no icon-only links, and on paper the words are the address.</Rule>
+
+<Rule id="EMAIL-PROFILE-2">**A portrait is a photo or initials, never one behind the other.** An email can’t put initials in when a photo fails. A blocked photo keeps its ring and its size, and the name is beside it.</Rule>
+
+<Rule id="EMAIL-PROFILE-3">**A team photo is square, and has a `width` of 262.** That is its size two across, and what Outlook on Windows shows. On a phone it grows with its cell, so send a file of twice that or more.</Rule>
+
+</Rules>
+
+See also [Profile](../../content/profile/page.mdx) on the web, whose rules hold here too, and [EMAIL-LINK-3](../link/page.mdx#EMAIL-LINK-3) (an address is its own link’s words).
 
 ## API Reference
 
@@ -81,5 +102,3 @@ import { TypesEmailProfile, TypesEmailProfileAdditional } from './types'
 <TypesEmailProfileAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.15 (profile and team) and §10.12 (avatar); the web Profile is [Content › Profile](../../content/profile/page.mdx).

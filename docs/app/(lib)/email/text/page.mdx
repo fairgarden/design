@@ -1,12 +1,14 @@
 # Text
 
-Text in one of the system's type roles, for email.
+Text in one of the system’s type roles, for email.
 
 ```tsx
 import { Text } from '@fairgarden/design/email/text'
 ```
 
-On the web the type roles are classes (`utils/type.module.css`) composed into each component's parts; in email they are this component's `type`. Each role keeps its family, weight, size, leading, tracking, case and figures. Sizes follow the web at a 600 px viewport, and at 360 px below 480 px. Text sets no margins: space it with a Section or a Stack. `runIn` opens a paragraph with a bold lead in its own size (`type-runin`), as "P.S." opens a postscript; `lines` sets its text as separate lines, as an address is written.
+It is for email only. On the web the type roles are classes that a component composes into its parts. In an email they are this component’s `type`.
+
+`runIn` opens a paragraph with a bold lead in its own size, as “P.S.” opens a postscript. `lines` sets its text as separate lines, as an address is written.
 
 ## Type roles
 
@@ -30,6 +32,18 @@ import { DemoEmailTextInks } from './demos/inks'
 
 [See Demo](./demos/inks/)
 
+## System
+
+<Rules>
+
+<Rule id="EMAIL-TEXT-1">**Words outside another component go in a Text, never in a bare `p`.** A bare one has the client’s own margins, and none of the type roles. Text has no margins: a [Stack](../stack/page.mdx) or a Section spaces it.</Rule>
+
+<Rule id="EMAIL-TEXT-2">**`type` picks the look, and `as` the element.** `displayXl` and `display` are an `h1` unless told otherwise, `h2` is an `h2`, and `itemhead` and `kicker` are an `h3`. Pass `as` wherever the outline needs another.</Rule>
+
+</Rules>
+
+See also [Typography](../../overview/typography/page.mdx), whose rules hold here too, [TYPE-2](../../overview/typography/page.mdx#TYPE-2) (a part takes a type role, never a size of its own) and [PAGE-7](../../overview/guidelines/page.mdx#PAGE-7) (one `h1`).
+
 ## API Reference
 
 import { TypesEmailText } from './types'
@@ -37,5 +51,3 @@ import { TypesEmailText } from './types'
 <TypesEmailText />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §1.5.6 (type roles), D152, D170.

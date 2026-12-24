@@ -1,0 +1,134 @@
+# Controls and forms
+
+The sizes of controls, the box every field shares, labels and errors, how a form is laid out, and which control suits which question.
+
+## Rules
+
+<Rules>
+
+<Rule id="CONTROL-1">**Every target is at least 44 by 44 px.** A smaller control extends its hit area to `--fgd-size-hit` without looking bigger. Only links in running text, the utility bar’s links (24 px) and calendar days on a screen under 360 px are smaller.</Rule>
+
+<Rule id="CONTROL-2">**Every field is the same box.** It is 48 px tall with a 1 px `--role-rule` edge and a 2 px radius, open to its ground. Only on a pattern does it take a face, with `plate`.</Rule>
+
+<Rule id="CONTROL-3">**Every field has a label people can see.** It sits above the box, or inside the 56 px one with `labelInside`. A placeholder is an example that goes away, never the label. Site search is the one exception: its magnifier and button say it, and its name is still read out.</Rule>
+
+<Rule id="CONTROL-4">**A label names the answer, in title case.** Up to about four words: “Email Address”. A longer label, a question and all help text are in sentence case.</Rule>
+
+<Rule id="CONTROL-5">**Mark the few, in words.** Put “(optional)” in the label where most fields are required, and “(required)” where most are optional. Never an asterisk alone.</Rule>
+
+<Rule id="CONTROL-6">**Say what a field needs before it is filled in.** A format, a limit or a reason goes in the help text under the box. Never only in a placeholder, a tooltip or the error. See [ACCESS-12](../accessibility/page.mdx#ACCESS-12) for nothing needed in a hover.</Rule>
+
+<Rule id="CONTROL-7">**An error says what to do, under its own field.** Lead with the ◆ glyph and write the fix: “Enter 1–12”. Never “Invalid input”, and never the browser’s own words, which come in the browser’s language. See [VOICE-6](../voice/page.mdx#VOICE-6) for wording an error.</Rule>
+
+<Rule id="CONTROL-8">**Check when somebody submits, not while they type.** After that, a field that failed is checked again as it changes, so its error goes as soon as it is right.</Rule>
+
+<Rule id="CONTROL-9">**A form that fails lists its errors at the top.** The summary takes focus and links to each field. What was typed stays.</Rule>
+
+<Rule id="CONTROL-10">**A form is one column, 480 px wide at most.** Two short answers that belong together, such as city and postal code, may share a row. Questions never run side by side.</Rule>
+
+<Rule id="CONTROL-11">**A field is as wide as its answer.** Give a postal code room for its characters with `chars`. Free text fills the form.</Rule>
+
+<Rule id="CONTROL-12">**Controls that answer one question share a fieldset.** Every group of checkboxes or radios is in a [Fieldset](../../forms/fieldset/page.mdx), with the question as its legend. An ordinary form has no frames.</Rule>
+
+<Rule id="CONTROL-13">**A switch applies at once, and a checkbox waits for the submit.** Never put a switch in a form that is sent later. A switch that can’t save goes back, and a toast says why.</Rule>
+
+<Rule id="CONTROL-14">**One submit to a form, last in its source.** It is the `solid` Button, at the end of the row from 768 px, and first and full width on a phone. It is the only button that fills a width. In a Dialog the actions stand as [DIALOG-3](../../overlays/dialog/page.mdx#DIALOG-3) says.</Rule>
+
+</Rules>
+
+See also [BUTTON-2](../../actions/button/page.mdx#BUTTON-2) (a label is a verb and its object), [STATE-7](../states/page.mdx#STATE-7) (how an error looks) and [STATE-8](../states/page.mdx#STATE-8) (how a busy control looks).
+
+## Which control
+
+Start from the question, then from how many answers there are.
+
+| The question | Use | Instead of |
+| --- | --- | --- |
+| One of 2 to 7 answers, worth seeing together | [Radio](../../forms/radio/page.mdx) | A Select that hides them |
+| One of about 5 to 15 known answers | [Select](../../forms/select/page.mdx) | A long column of radios |
+| One of many, or several of many | [Combobox](../../forms/combobox/page.mdx) | A Select people scroll through |
+| Several of a few | [Checkbox](../../forms/checkbox/page.mdx) group | A Combobox with `multiple` |
+| Yes or no, sent with a form | Checkbox | A Switch, or two radios |
+| On or off, from now on | [Switch](../../forms/switch/page.mdx) | A Checkbox and a Save button |
+| A few words of their own | [Input](../../forms/input/page.mdx) | |
+| Several sentences | Input with `multiline` | |
+| Their own words, with likely ones offered | [Autocomplete](../../forms/autocomplete/page.mdx) | A Combobox, which only takes what it lists |
+| A quantity | [Number Field](../../forms/number-field/page.mdx) | A Slider |
+| About how much, along a range | [Slider](../../forms/slider/page.mdx), with the value in text | A Slider for an exact number |
+| A code made of digits: a postal code, a phone number | Input | A Number Field |
+| Money | [Currency Field](../../forms/currency-field/page.mdx) | A Number Field |
+| A day, some days or a time | [Date Field](../../forms/date-field/page.mdx) | Three Selects |
+| A postal address | [Address Field](../../forms/address-field/page.mdx) | Fields in one country’s order |
+| A file | [File Upload](../../forms/file-upload/page.mdx) | |
+| Where something is on the site | [Search](../../forms/search/page.mdx) | |
+| How to show what is on the page: a view, a unit, a filter | [Toggle Group](../../actions/toggle/page.mdx), 2 to 4 | Radios |
+| Which part of a page to see | [Tabs](../../navigation/tabs/page.mdx) | A Toggle Group |
+
+## Sizes
+
+| Height | Token | Controls |
+| --- | --- | --- |
+| 32 px | `--size-px-7` | `sm` Button, in a toolbar or a dense row |
+| 40 px | `--fgd-size-control-md` | `md` Button and Toggle, the default |
+| 48 px | `--size-px-8` | Every field, an option pill, and the `lg` Button beside or under them |
+| 56 px | `--fgd-size-control-xl` | A field with its label inside, and the `xl` Button: a page’s one transaction |
+
+- **Controls in one row are one height.** Beside a field, a Button is `lg`.
+- These are minimums. A control grows with the reader’s text, and on a phone its label may wrap.
+- A checkbox or radio is drawn at 20 px, a switch at 44 × 24 px and a slider’s thumb at 20 × 28 px. The whole row of the first three is the target, label included.
+- Rows in a list are at least 44 px, and buttons and fields side by side keep [LAYOUT-13](../layout/page.mdx#LAYOUT-13) (8 px between targets).
+
+## The field box
+
+Input, Number Field, Select, Combobox, Autocomplete, Date Field and Currency Field share it.
+
+| Part | Value |
+| --- | --- |
+| Box | 48 px tall, `--radius-1`, 12 px of padding at each side |
+| Edge | `--border-size-1` in `--role-rule`: a boundary people must find |
+| Value | `typeBodyUi` in `--primary12`, never under 16 px on a phone, which would make iOS zoom in |
+| Placeholder | The value’s size in `--role-muted`, ending in “…” |
+| Unit or symbol | `--role-muted`, inside the box, before or after the value |
+| Label | `typeFieldLabel`, 8 px above |
+| Help and error | `typeCaption`, 4 px below, the error at weight 600 with its ◆ |
+| Next field | 24 px below |
+
+`variant="underline"` keeps only a rule under the value. It is for dense settings rows and forms that are printed and filled in by hand. The box’s states are in [States and motion](../states/page.mdx#every-state).
+
+## Words around a field
+
+| Part | Write | Example |
+| --- | --- | --- |
+| Label | What goes in the box | “Phone Number” |
+| Legend | The question the group answers | “How should we reach you?” |
+| Help | What is needed, or why it is asked | “We only call about your plot.” |
+| Placeholder | An example, or nothing | “name@example.org…” |
+| Error | What to do | “Enter a date after 1 March.” |
+| Error summary | How many to fix | “Fix 2 fields to continue” |
+| Checkbox | A statement that can be true, never a negative | “Send me the newsletter” |
+| Switch | The setting, not the action | “Email Reminders” |
+
+- Set `autocomplete`, `type` and `inputmode`, so a browser can fill the field in and a phone opens the right keyboard.
+- A password field has the `reveal` toggle.
+
+How the words themselves are chosen is in [Voice](../voice/page.mdx).
+
+## Laying out a form
+
+| Part | Rule |
+| --- | --- |
+| Width | `--size-sm`. A framed panel for technical settings may be wider |
+| Between fields | 24 px |
+| Between groups | 40 px, with a legend over a hairline |
+| Short pairs | [`FormRow`](../../forms/form/page.mdx), 2 to 1. One column below 480 px of form |
+| Action row | 24 px below the last field |
+
+- A Fieldset’s `outline` frame is for technical panels and calculators. Its `ledger` frame, dotted with leaders, is for order forms and checklists that are also printed.
+- A form in several steps has a [Stepper](../../navigation/stepper/page.mdx) over it, which says how many there are and which one this is. What was entered stays when somebody goes back.
+- While a form is sent it is inert, and its submit says “Sending…”. Focus then returns to where the form was submitted from.
+- What can be undone needs no question first: do it and offer Undo in a [Toast](../../feedback/toast/page.mdx). What can’t be undone asks in an [Alert Dialog](../../overlays/alert-dialog/page.mdx).
+- On `leaf`, `amber`, `clay` and `pink` keep a form to a field or two. Long forms go on a page ground.
+
+## On paper
+
+A printed form is a form to fill in. Empty fields print as frames, underlined ones as rules, and checkboxes and radios as empty shapes. Placeholders, buttons and step cells are left out. See [Print](../print/page.mdx).

@@ -72,7 +72,7 @@ export type FileUploadProps = {
   /** Posts the files under this name with a plain form. */
   name?: string
   disabled?: boolean
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
@@ -97,7 +97,7 @@ export function accepts(file: File, accept: string | undefined): boolean {
   )
 }
 
-/** A drop zone and file picker (§10.24). */
+/** A drop zone and file picker. */
 export function FileUpload(props: FileUploadProps) {
   const { label, description, browseLabel, dropLabel, onFiles, onReject, accept, multiple, name, disabled, primary, secondary, className } = props
   const scope = useScopeAttributes()
@@ -184,13 +184,13 @@ export function FileUpload(props: FileUploadProps) {
 
 /** Props for FileList: `ul` props. */
 export type FileListProps = React.ComponentPropsWithRef<'ul'> & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The files attached, one to a row (§10.24). */
+/** The files attached, one to a row. */
 export function FileList(props: FileListProps) {
   const { primary, secondary, className, ...rest } = props
   return <ul {...rest} className={fileList({ primary, secondary, className })} />
@@ -242,7 +242,7 @@ export function formatFileSize(bytes: number, locale: string): string {
   }).format(value)
 }
 
-/** One attached file (§10.24). */
+/** One attached file. */
 export function FileListItem(props: FileListItemProps) {
   const { name, size, href, progress, progressLabel, error, errorLabel, onRemove, removeLabel, className } = props
   const { locale } = useLocale()

@@ -76,8 +76,7 @@ const AccordionContext = React.createContext<AccordionContextValue>({ glyph: 'di
 /** Props for Accordion: Base UI Accordion Root props plus the glyph, headed and color axes. */
 export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & {
   /**
-   * `disclosure` (default): the expand/collapse glyph at the row's end
-   * [D109]. `plusminus`: the outline circle holding + or −, the documented
+   * `disclosure` (default): the expand/collapse glyph at the row's end. `plusminus`: the outline circle holding + or −, the documented
    * alternate for product UI. Never mix the two on one page.
    */
   glyph?: AccordionVariants['glyph']
@@ -88,7 +87,7 @@ export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & 
   headed?: AccordionVariants['headed']
   /**
    * Primary Radix scale: rules, titles, glyph and panel text. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: AccordionVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; no part uses it. */
@@ -160,20 +159,20 @@ const headingTags = {
 /** Props for AccordionItem: Base UI Accordion Item props (without `title`) plus the row content. */
 export type AccordionItemProps = Omit<BaseAccordion.Item.Props, 'title'> & {
   /**
-   * The row's title, `type-subhead` in `--primary12`. Write it to stand
+   * The row's title, `typeSubhead` in `--primary12`. Write it to stand
    * alone: it becomes the printed heading.
    */
   title: React.ReactNode
   /**
    * One line under the title that says what is inside ("Elected, two-year
-   * terms"), so that nobody has to open the row to know: `type-caption` in
+   * terms"), so that nobody has to open the row to know: `typeCaption` in
    * `--role-muted`. It is read after the title in the row's button, but the
    * panel is named by the title alone. Keep it to a line; the panel holds
    * the rest.
    */
   description?: React.ReactNode
   /**
-   * An optional leading subject symbol (§6.10), Material Symbols Rounded at
+   * An optional leading subject symbol, Material Symbols Rounded at
    * the tag tier; the panel indents to the title column. Dropped below
    * 360 px so the title keeps its width.
    */

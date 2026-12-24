@@ -67,7 +67,7 @@ export const checkbox = cva(styles.base, {
 
 type CheckboxVariants = VariantProps<typeof checkbox>
 
-/** The structural build of a Checkbox (§10.7). */
+/** The structural build of a Checkbox. */
 export type CheckboxKind = NonNullable<CheckboxVariants['kind']>
 
 /**
@@ -96,7 +96,7 @@ export type CheckboxProps = Omit<
   kind?: CheckboxVariants['kind']
   /**
    * Primary Radix scale: box edge, label and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: CheckboxVariants['primary']
   /**
@@ -109,7 +109,7 @@ export type CheckboxProps = Omit<
   className?: string
   /**
    * The label, phrased positively. Short labels (about four words) are
-   * authored in title case [D160]; the option card sets its title in caps.
+   * authored in title case; the option card sets its title in caps.
    */
   children?: React.ReactNode
   /** Optional helper text under the label, in sentence case. */
@@ -135,7 +135,7 @@ function DisabledEdge() {
  * A Base UI Checkbox inside its own label row, so the whole row is the hit
  * target. The ✓ and the indeterminate bar are drawn at --border-size-2
  * with round caps; checked is a --role-select fill, the mark and a 3 px
- * edge, never fill alone [D15]. Use it for independent yes/no choices or
+ * edge, never fill alone. Use it for independent yes/no choices or
  * inside a CheckboxGroup; an instant setting is a Switch.
  */
 export function Checkbox(props: CheckboxProps) {

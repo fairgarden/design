@@ -20,7 +20,7 @@ import { LeaderLine, stacks } from '../spec-list/leader'
 /** Props for Table: the strategy, density and color axes, and the notes below it. */
 export interface TableProps {
   /**
-   * The responsive strategy (§8.2). `stack` (default, for records): the
+   * The responsive strategy. `stack` (default, for records): the
    * email's column is always under the 768 px where the web's records turn
    * back into a table, so each row is a block, its row header over a
    * leader list of header → value. `fit`: ≤ 4 short columns, a table at
@@ -42,13 +42,13 @@ export interface TableProps {
    * `white` Ground.
    */
   onSolid?: boolean
-  /** Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused by the table itself. Never defaulted. */
   secondary?: RadixScale
   /**
-   * Notes below the table: "Source:" and "Note:" lines in `type-small` and
-   * lettered cell notes (§8.12). Define "—" (empty cell) here. Each child
+   * Notes below the table: "Source:" and "Note:" lines in `typeSmall` and
+   * lettered cell notes. Define "—" (empty cell) here. Each child
    * (a string or a `p`) is one line.
    */
   notes?: React.ReactNode
@@ -59,11 +59,11 @@ export interface TableProps {
 
 /** Props for TableCaption: the label, the title and the scope note. */
 export interface TableCaptionProps {
-  /** The table label, e.g. "Table 2", in `type-data`. */
+  /** The table label, e.g. "Table 2", in `typeData`. */
   label?: React.ReactNode
-  /** A scope note for units or time zone, in `type-caption`. */
+  /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode
-  /** The title, in `type-subhead`. */
+  /** The title, in `typeSubhead`. */
   children?: React.ReactNode
 }
 
@@ -169,15 +169,15 @@ export function TableRow(props: TableRowProps) {
 }
 
 /**
- * A header cell. In the head it is a column header (`type-label` caps,
+ * A header cell. In the head it is a column header (`typeLabel` caps,
  * bottom-aligned, aligned like its data; put units here, "Amount (USD)");
- * in the body or foot it is a row header (`type-body-ui` at weight 600).
+ * in the body or foot it is a row header (`typeBodyUi` at weight 600).
  */
 export function TableHeaderCell(props: TableHeaderCellProps) {
   return marker('th', props)
 }
 
-/** A data cell in `type-body-ui` with lining tabular figures. Never leave one blank: write "—" and define it in the notes. */
+/** A data cell in `typeBodyUi` with lining tabular figures. Never leave one blank: write "—" and define it in the notes. */
 export function TableCell(props: TableCellProps) {
   return marker('td', props)
 }
@@ -281,12 +281,12 @@ function styled(scope: EmailScope, readers: Readers, paint: (read: Read) => Reac
 }
 
 /**
- * The Table (§8.2) in email: the three-rule data table, a `--border-size-2`
+ * The Table in email: the three-rule data table, a `--border-size-2`
  * `--primary12` frame above and below, a `--border-size-1` `--primary12`
- * header rule and hairline row rules, no verticals and no zebra [D83]; more
+ * header rule and hairline row rules, no verticals and no zebra; more
  * than 10 body rows take the five-row cadence; the total row opens on the
  * double hair. Numbers are right-aligned lining tabular figures. Colors
- * resolve where the table sits [D148].
+ * resolve where the table sits.
  *
  * `fit` is real table markup (`caption`, `thead`, `tbody`, `tfoot`, `th
  * scope`). `stack` lays each row out as a record in layout tables, which
@@ -548,7 +548,7 @@ interface ResolvedProps {
 /**
  * Stacked records (table.module.css, strategy `stack` under 768 px): each
  * row a block between --role-rule rules, its row header in the
- * type-itemhead tokens, then a leader line of header → value per cell; the
+ * typeItemhead tokens, then a leader line of header → value per cell; the
  * body opens on the --border-size-2 frame line, the foot on a
  * --border-size-1 --primary12 rule, and the frame closes the table.
  */
@@ -646,7 +646,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
   )
 }
 
-/** The notes block (table.module.css `.notes`): type-small in --primary12, a --size-px-1 gap between lines. */
+/** The notes block (table.module.css `.notes`): typeSmall in --primary12, a --size-px-1 gap between lines. */
 function Notes(props: ResolvedProps & { notes: React.ReactNode }) {
   const { notes, scope, readers } = props
   const { style, className } = styled(scope, readers, (read) => ({ ...typeStyle('small', read), color: read('--primary12') }), typeNarrow('small', readers.light))

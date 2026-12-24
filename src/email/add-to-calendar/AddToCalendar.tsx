@@ -23,7 +23,7 @@ export interface AddToCalendarProps {
 }
 
 /**
- * Add to Calendar (§8.20) in email: the web's menu of choices as a row of
+ * Add to Calendar in email: the web's menu of choices as a row of
  * small buttons, which stack below 480 px: Google Calendar and Outlook,
  * which open their new-event forms, and the calendar file every other app
  * opens. The file has to be served (the app's route, or attached and linked

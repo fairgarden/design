@@ -1,6 +1,6 @@
 import type { IconName } from './paths'
 
-/** Glyphs that point along the inline axis, mirrored in right-to-left layouts (§6.10). */
+/** Glyphs that point along the inline axis, mirrored in right-to-left layouts. */
 export const directionalIcons: ReadonlySet<IconName> = new Set<IconName>([
   'arrow_forward',
   'chevron_left',

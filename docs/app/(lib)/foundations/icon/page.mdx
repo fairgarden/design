@@ -14,7 +14,7 @@ import { DemoIconSizes } from './demos/sizes'
 
 <DemoIconSizes.Title />
 
-Three tiers, never scaled in between: `inline` 16 px beside text, `tag` 20 px in tags and chips, `block` 36 px in feature blocks. Each tier draws the Material Symbols weight whose stroke matches its line weight, so an icon sits at the same weight as the rules and edges around it.
+At the default text size `inline` is 16 px, `tag` 20 px and `block` 36 px. Each tier draws the Material Symbols weight whose stroke matches its line weight.
 
 <DemoIconSizes />
 
@@ -26,7 +26,7 @@ import { DemoIconWeights } from './demos/weights'
 
 <DemoIconWeights.Title />
 
-The weight follows the tier. `weight="emphasis"` draws the next stroke weight at the same size, as the weight-change cue of a pressed or selected state; the glyph never grows.
+`weight="emphasis"` draws the next stroke weight at the same size.
 
 | Tier | Size | Target stroke | Rest weight | Emphasis weight |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ The weight follows the tier. `weight="emphasis"` draws the next stroke weight at
 | `tag` | 20 px | `--border-size-1-5` | 500 (1.42 px) | 700 (1.96 px) |
 | `block` | 36 px | `--border-size-2` | 400 (2.25 px) | 600 (2.97 px) |
 
-The weights were measured from the packages' stems, not guessed; `iconTierWeights` in `@fairgarden/design/icons/paths` holds them.
+`iconTierWeights` in `@fairgarden/design/icons/paths` holds them.
 
 <DemoIconWeights />
 
@@ -46,7 +46,7 @@ import { DemoIconHover } from './demos/hover'
 
 <DemoIconHover.Title />
 
-An icon inside a control thickens on hover instead of changing color or size. Give the control the `iconHost` class and the icon `weight="interactive"`: the icon swaps to its emphasis weight while the control is hovered or pressed, and keeps its rest weight while the control is disabled or busy. In a CSS module, compose the class instead:
+Give the control the `iconHost` class and the icon `weight="interactive"`. The icon swaps to its emphasis weight while the control is hovered or pressed, or has what it opens open. In a CSS module, compose the class instead:
 
 ```css filename=close-button.module.css
 .base {
@@ -64,7 +64,9 @@ import { DemoIconInventory } from './demos/inventory'
 
 <DemoIconInventory.Title />
 
-The UI inventory, by Material Symbols name. One glyph has one meaning: `close` takes something out of view, `delete` ends it; `undo` takes back the last act, `restart_alt` puts everything back as it was; `history` opens past versions, and `difference` compares two of them; `comment` is what was said of something, and `add_comment` says something of it. Glyphs that point along the inline axis (`arrow_forward`, `chevron_left`, `chevron_right`, `open_in_new`, `left_panel_close`, `left_panel_open`, `send`, `undo`) mirror in right-to-left layouts. `directional` mirrors another, or keeps one of these as it is drawn.
+The UI inventory, by Material Symbols name. [Drawing and icons](../../overview/drawing/page.mdx#icons) says which meanings are easy to mix up. Two more pairs: `history` opens past versions and `difference` compares two of them, `comment` is what was said of something and `add_comment` says something of it.
+
+Glyphs that point along the inline axis (`arrow_forward`, `chevron_left`, `chevron_right`, `open_in_new`, `left_panel_close`, `left_panel_open`, `send`, `undo`) mirror in right-to-left layouts. `directional` mirrors another, or keeps one of these as it is drawn.
 
 <DemoIconInventory />
 
@@ -76,11 +78,33 @@ import { DemoIconGrounds } from './demos/grounds'
 
 <DemoIconGrounds.Title />
 
-Icon has no `primary` or `secondary` props. Its color is its part's ink role, so it follows the ground and the page mode without a selector of its own.
+The same icon on three grounds. It follows the ground and the page mode without a selector of its own.
 
 <DemoIconGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="ICON-1">**Where an icon stands decides its size.** `inline` goes beside text and in a control, `tag` in a tag or a header, `block` at the head of a feature or an empty place. Never set its width or height.</Rule>
+
+<Rule id="ICON-2">**Its weight comes with its size.** So its strokes match the rules and edges around it, and icons beside each other look alike.</Rule>
+
+<Rule id="ICON-3">**`emphasis` is for what is selected or pressed.** It goes with a second sign, such as a bar, an edge or a word. Never use it to make an icon at rest stand out.</Rule>
+
+<Rule id="ICON-4">**Only `circle` is a filled glyph.** It is the ● of a choice. Every other icon is an outline in every state.</Rule>
+
+<Rule id="ICON-5">**In a control it thickens under a pointer, and nothing else.** It keeps its color and its size. While the control is disabled or busy it stays as it is.</Rule>
+
+<Rule id="ICON-6">**It has no color of its own.** There is no `primary` or `secondary`: it takes the ink of the part it stands in. To change it, give that part another role.</Rule>
+
+<Rule id="ICON-7">**On paper it is black, at the size it has on screen.** 16 px prints as 12 pt, 20 px as 15 pt and 36 px as 27 pt.</Rule>
+
+</Rules>
+
+See also [DRAWING-11](../../overview/drawing/page.mdx#DRAWING-11) (one glyph has one meaning), [DRAWING-14](../../overview/drawing/page.mdx#DRAWING-14) (an icon beside a label is hidden from a screen reader) and [LOCALE-8](../../overview/localization/page.mdx#LOCALE-8) (what points along the text mirrors).
 
 ## API Reference
 
@@ -89,8 +113,6 @@ import { TypesIcon } from './types'
 <TypesIcon />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §6.10 (icons) and §1.5.12 (sizing).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

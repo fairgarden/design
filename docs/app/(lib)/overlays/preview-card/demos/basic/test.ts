@@ -74,7 +74,7 @@ test('basic opens the card on hover and closes it when the pointer leaves', asyn
   // Its horizontal centre falls within the link's span.
   expect(a.x + a.width / 2).toBeGreaterThan(t.x)
   expect(a.x + a.width / 2).toBeLessThan(t.x + t.width)
-  // The card appears at once, never by motion [D205].
+  // The card appears at once, never by motion.
   expect(await popup.evaluate((el) => el.getAnimations().length)).toBe(0)
   await expect(popup).toHaveAttribute('data-ground', 'white')
   await expect(popup).toHaveAttribute('data-scheme', 'page')

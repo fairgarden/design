@@ -6,23 +6,23 @@
 
 ### Comment
 
-One comment (§12.25).
+One comment.
 
 **Comment Props:**
 
-| Prop     | Type              | Default | Description                                                                                                                                                                                                                      |
-| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| actions  | `React.ReactNode` | -       | What to do with it, in a row: a Reply button, a Menu, a form that is one button.                                                                                                                                                 |
-| author   | `React.ReactNode` | -       | The author's name.                                                                                                                                                                                                               |
-| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is&#xA;beside it (§10.12), so it holds nothing to press. Without one the words&#xA;take its column too: give one to every comment of a thread, or to none. |
-| form     | `React.ReactNode` | -       | A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies.                                                                                                                           |
-| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                                                                                                                             |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                                   |
-| children | `React.ReactNode` | -       | The comment's words.                                                                                                                                                                                                             |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                             |
+| :------- | :---------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actions  | `React.ReactNode` | -       | What to do with it, in a row: a Reply button, a Menu, a form that is one button.                                                                                                                                        |
+| author   | `React.ReactNode` | -       | The author's name.                                                                                                                                                                                                      |
+| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is&#xA;beside it, so it holds nothing to press. Without one the words&#xA;take its column too: give one to every comment of a thread, or to none. |
+| form     | `React.ReactNode` | -       | A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies.                                                                                                                  |
+| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                                                                                                                    |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                          |
+| children | `React.ReactNode` | -       | The comment's words.                                                                                                                                                                                                    |
 
 ### CommentComposer
 
-Writes a comment (§12.25).
+Writes a comment.
 
 **CommentComposer Props:**
 
@@ -45,7 +45,7 @@ Writes a comment (§12.25).
 
 ### CommentFields
 
-The composer's box and button without a form of their own (§12.25), for an
+The composer's box and button without a form of their own, for an
 app that has one: a `Form`, or whatever wraps its server actions. The box
 is required, and the button is never off, so it posts before the page's
 JavaScript is there.
@@ -71,14 +71,14 @@ JavaScript is there.
 
 ### CommentThread
 
-The comments on a record, oldest first (§12.25).
+The comments on a record, oldest first.
 
 **CommentThread Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                   |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133]. |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.       |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------- |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.   |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted. |
 
 ### forgetComment
 
@@ -239,7 +239,7 @@ Props for Comment: who wrote it, when, the words, what to do, the replies and a 
 type CommentProps = {
   /**
    * The author's Avatar. Hidden from assistive technology, since the name is
-   * beside it (§10.12), so it holds nothing to press. Without one the words
+   * beside it, so it holds nothing to press. Without one the words
    * take its column too: give one to every comment of a thread, or to none.
    */
   avatar?: React.ReactNode;

@@ -78,7 +78,7 @@ export type FAQProps = useRender.ComponentProps<'section'> & {
   barred?: FAQVariants['barred']
   /**
    * Primary Radix scale: rules, questions, glyph and answers. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: FAQVariants['primary']
   /**
@@ -114,7 +114,7 @@ export function FAQ(props: FAQProps) {
 /** Props for FAQHeader: `header` props and `render`. */
 export type FAQHeaderProps = useRender.ComponentProps<'header'>
 
-/** The module header: the chapter-stack title, then the optional intro (§3.5 Recipe A). */
+/** The module header: the chapter-stack title, then the optional intro. */
 export function FAQHeader(props: FAQHeaderProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -128,7 +128,7 @@ export function FAQHeader(props: FAQHeaderProps) {
 /** Props for FAQTitle: heading props and `render` (default `<h2>`). */
 export type FAQTitleProps = useRender.ComponentProps<'h2'>
 
-/** The section head: `type-h2` in `--role-heading`. Renders `<h2>`. */
+/** The section head: `typeH2` in `--role-heading`. Renders `<h2>`. */
 export function FAQTitle(props: FAQTitleProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -196,10 +196,10 @@ export function FAQList<Value = unknown>(props: FAQListProps<Value>) {
 
 /** Props for FAQItem: Base UI Accordion Item props (without `disabled`) plus the question. */
 export type FAQItemProps = Omit<BaseAccordion.Item.Props, 'disabled' | 'title'> & {
-  /** The question: `type-itemhead` in `--primary12`, inside an `h3`. */
+  /** The question: `typeItemhead` in `--primary12`, inside an `h3`. */
   question: React.ReactNode
   /**
-   * The leading block icon of the `keyed` kind (§6.10 subject symbol,
+   * The leading block icon of the `keyed` kind (a subject symbol,
    * Material Symbols Rounded, block tier). Ignored by the other kinds.
    */
   icon?: IconName
@@ -210,7 +210,7 @@ export type FAQItemProps = Omit<BaseAccordion.Item.Props, 'disabled' | 'title'> 
 /**
  * One question and its answer. The question is an `h3` wrapping the trigger;
  * the disclosure glyph trails it, top-aligned to its first line. The answer
- * is `type-body`, within `--fgd-measure-reading`. FAQ items are never
+ * is `typeBody`, within `--fgd-measure-reading`. FAQ items are never
  * disabled.
  */
 export function FAQItem(props: FAQItemProps) {

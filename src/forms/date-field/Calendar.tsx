@@ -90,14 +90,14 @@ export type CalendarProps = {
   weekStart?: number
   /** Focus the picked day (or today) when the calendar mounts, as in a field's panel. */
   autoFocus?: boolean
-  /** Primary Radix scale: the days and the rules. Never defaulted [D133]. */
+  /** Primary Radix scale: the days and the rules. Never defaulted. */
   primary?: CalendarVariants['primary']
   /** Secondary Radix scale: the picked day's fill. Never defaulted. */
   secondary?: CalendarVariants['secondary']
   className?: string
 }
 
-/** One month of days to pick from (§10.23). */
+/** One month of days to pick from. */
 export function Calendar(props: CalendarProps) {
   const {
     value,

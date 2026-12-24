@@ -1,12 +1,14 @@
 # Section
 
-The email's column: a band's content at the email's width, inset by the page margin, its children stacked.
+The email’s column: a band’s content at the email’s width, inset by the page margin, its children stacked.
 
 ```tsx
 import { Section } from '@fairgarden/design/email/section'
 ```
 
-Email only: on the web a page lays its content out in its container. A Section centres a column of at most 552 px (the 600 px email less the 24 px page margin each side; 16 px below 480 px) and stacks its children with `gap` between them, a `--size-px-*` step. `density` picks the space above and below from the web's density sets: `compact` 32 px, `default` 56 px, `spacious` 80 px. Place Sections directly in [Email](../email/page.mdx) or inside a band [Ground](../ground/page.mdx).
+It is for email only. A Section centers a column of at most 552 px, the 600 px email less a margin of 24 px at each side (16 px below 480 px). It stacks its children with `gap` between them, 16 px by default. `density` sets the space above and below: `compact` 32 px, `default` 56 px, `spacious` 80 px.
+
+Place Sections directly in [Email](../email/page.mdx), or in a band [Ground](../ground/page.mdx).
 
 ## Density and gap
 
@@ -18,6 +20,18 @@ import { DemoEmailSectionDensity } from './demos/density'
 
 [See Demo](./demos/density/)
 
+## System
+
+<Rules>
+
+<Rule id="EMAIL-SECTION-1">**What an email says is in a Section, or in the Footer.** Straight in `Email` or in a band, it has no margins and touches the edge of a phone.</Rule>
+
+<Rule id="EMAIL-SECTION-2">**The space of two Sections adds up.** Between two on one ground it is 112 px at the default density. Where they belong together, `padding="top"` or `padding="bottom"` leaves it to one of them.</Rule>
+
+</Rules>
+
+See also [EMAIL-2](../../overview/email/page.mdx#EMAIL-2) (bands are the only children of `Email`), [LAYOUT-9](../../overview/layout/page.mdx#LAYOUT-9) (what belongs together stands nearer) and [LAYOUT-2](../../overview/layout/page.mdx#LAYOUT-2) (bands reach the edges, and content never does).
+
 ## API Reference
 
 import { TypesEmailSection } from './types'
@@ -25,5 +39,3 @@ import { TypesEmailSection } from './types'
 <TypesEmailSection />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §1.5.10 (space) and §1.5.16 (density sets).

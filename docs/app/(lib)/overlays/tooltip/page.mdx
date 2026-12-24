@@ -1,6 +1,6 @@
 # Tooltip
 
-A Base UI Tooltip that names an icon-only control or gives a brief, non-essential hint, on the overlay scope's face.
+A Base UI Tooltip that names an icon-only control or gives a brief, non-essential hint, on the overlay scope’s face.
 
 ```tsx
 import {
@@ -12,7 +12,7 @@ import {
 } from '@fairgarden/design/overlays/tooltip'
 ```
 
-It opens on hover after 500 ms (`--fgd-delay-tooltip`) and on keyboard focus, appears instantly with no fade, stays open while the pointer moves onto it, and Esc dismisses it. The popup is one short line of caption text in a `--border-size-2` frame, at most 280 px wide. Touch screens never show it, and it never prints, so never put links, actions or required information in a tooltip.
+It opens on hover and on keyboard focus. Touch screens never show it, and it never prints. For what somebody has to read there, or a link, use a [Popover](../popover/page.mdx).
 
 ## Label, hint and term
 
@@ -20,7 +20,7 @@ import { DemoTooltipVariants } from './demos/variants'
 
 <DemoTooltipVariants.Title />
 
-`kind="label"` (default) wraps your control through `render`; its text equals the control's accessible name. `kind="hint"` draws the Material `help` glyph beside a label, with the children as its hidden name. `kind="term"` underlines a term in `line-dotted-fine`; its definition must also exist as a footnote. A `TooltipProvider` lets neighbors open at once.
+`kind="label"` (default) wraps your control through `render`. `kind="hint"` draws the Material `help` glyph beside a label, with the children as its hidden name. `kind="term"` underlines a term with fine dots. A `TooltipProvider` lets neighbors open at once.
 
 <DemoTooltipVariants />
 
@@ -32,7 +32,7 @@ import { DemoTooltipShared } from './demos/shared'
 
 <DemoTooltipShared.Title />
 
-Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`, wherever it is. A trigger's `payload` is what the tooltip needs to say its words: its children are then a function.
+Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`, wherever it is. A trigger’s `payload` is what the tooltip needs to say its words: its children are then a function.
 
 <DemoTooltipShared />
 
@@ -44,7 +44,7 @@ import { DemoTooltipColor } from './demos/color'
 
 <DemoTooltipColor.Title />
 
-The popup is a portaled overlay scope: it takes only the props passed to `TooltipPopup` and never inherits the trigger's scales.
+The popup is a portaled overlay scope: it takes only the props passed to `TooltipPopup` and never inherits the trigger’s scales.
 
 <DemoTooltipColor />
 
@@ -59,6 +59,26 @@ import { DemoTooltipGrounds } from './demos/grounds'
 <DemoTooltipGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="TOOLTIP-1">**It names an icon, or adds a hint nobody needs.** Never a link, an action, an instruction or an error.</Rule>
+
+<Rule id="TOOLTIP-2">**An icon’s tooltip is its accessible name, word for word.** What is seen and what is read out are the same.</Rule>
+
+<Rule id="TOOLTIP-3">**One line is best, and three are the most.** It is caption text, in a box up to 280 px wide.</Rule>
+
+<Rule id="TOOLTIP-4">**It waits 500 ms for a pointer, and not at all for the keyboard.** Beside one that is open there is no wait either. It stays while the pointer moves onto it.</Rule>
+
+<Rule id="TOOLTIP-5">**A term with a dotted underline is explained on the page too.** As a footnote or in a glossary. On paper the dots are still there to say so.</Rule>
+
+<Rule id="TOOLTIP-6">**An icon has to be plain without its tooltip.** On touch there is none. If the icon alone could be misread, give its button a visible label.</Rule>
+
+</Rules>
+
+See also [OVERLAY-12](../../overview/overlays/page.mdx#OVERLAY-12) (nothing needed is only in a hover), [OVERLAY-10](../../overview/overlays/page.mdx#OVERLAY-10) (it appears at once) and [BUTTON-7](../../actions/button/page.mdx#BUTTON-7) (an icon alone needs a name).
 
 ## API Reference
 
@@ -87,8 +107,6 @@ import { TypesTooltip, TypesTooltipAdditional } from './types'
 <TypesTooltipAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.16 (tooltip) and §10.1 (the overlay surface).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

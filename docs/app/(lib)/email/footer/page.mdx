@@ -1,12 +1,14 @@
 # Footer
 
-The email's closing band: the organization, its postal address, contact, a short list of links and the legal row with manage preferences, unsubscribe and privacy.
+The email’s closing band: the organization, its postal address, contact, a short list of links and the legal row with manage preferences, unsubscribe and privacy.
 
 ```tsx
 import { Footer, FooterBlock } from '@fairgarden/design/email/footer'
 ```
 
-Place it in Email as a band, after the last Section. It keeps the web Footer's band, type, rules, inks and link builds, at the email's widths: blocks stacked, the brand column above the sitemap, its groups two across (one below 480 px), the legal links above the ©. Commercial email must carry a postal address and a way to unsubscribe: pass `address` and an unsubscribe link in `legal`. There is no newsletter form, sign-off wordmark, back to top or `ruled` kind, and social links are text.
+Place it in Email as a band, after the last Section. It lays the web Footer out at the email’s widths: the blocks stacked, the brand column above the sitemap, the sitemap’s groups two across (one below 480 px), and the legal links above the ©.
+
+There is no newsletter form, sign-off wordmark, back to top or `ruled` kind. Social links are words, since an icon alone would show nothing in Gmail.
 
 ## Field guide footer
 
@@ -26,11 +28,27 @@ import { DemoEmailFooterMinimal } from './demos/minimal'
 
 <DemoEmailFooterMinimal.Title />
 
-`minimal` sits on a page ground under a rule: the brand with the postal address under it, one link line, the legal row and the colophon. Unlike the web's minimal footer it shows `address`, which commercial email must carry.
+`minimal` sits on a page ground under a rule: the brand with the postal address under it, one link line, the legal row and the colophon. Unlike the web’s minimal footer, it shows `address`.
 
 <DemoEmailFooterMinimal />
 
 [See Demo](./demos/minimal/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-FOOTER-1">**News and appeals pass `address`, and an unsubscribe link in `legal`.** The law asks for both, and nothing stops an email without them from being sent. Every other email passes `address`.</Rule>
+
+<Rule id="EMAIL-FOOTER-2">**The sitemap is a few links.** On a phone its groups stand one under another, and the legal row has to stay within reach. The rest of the site is one link away.</Rule>
+
+<Rule id="EMAIL-FOOTER-3">**The `colophon` says why the reader got this email.** “You’re getting this because you’re a member of Riverbend Land Trust.”</Rule>
+
+<Rule id="EMAIL-FOOTER-4">**Pass `organization`, even beside a `brand`.** On paper only an imprint is left, and it opens with that name. The address, the contact, the © and the colophon follow it.</Rule>
+
+</Rules>
+
+See also [Footer](../../page/footer/page.mdx) on the web, whose rules hold here too, [EMAIL-12](../../overview/email/page.mdx#EMAIL-12) (who sent it and where they are) and [BAND-8](../../overview/grounds/page.mdx#BAND-8) (the night band is for the footer).
 
 ## API Reference
 
@@ -49,5 +67,3 @@ import { TypesEmailFooter, TypesEmailFooterAdditional } from './types'
 <TypesEmailFooterAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.13 (footer) and D179 (seams); the web Footer is [Page › Footer](../../page/footer/page.mdx).

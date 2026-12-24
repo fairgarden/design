@@ -13,11 +13,11 @@ export type AlertStatus = Status
 /** Props for Alert: the status, lead, message, action and color axes of the web Alert. */
 export interface AlertProps {
   /**
-   * Required by §10.20 (no default). Optional in the type only so a bare
+   * Required (no default). Optional in the type only so a bare
    * `<Alert />` compiles; without it nothing renders.
    */
   status?: AlertStatus
-  /** The `type-runin` word lead, e.g. "Payment declined." It runs into the message. */
+  /** The `typeRunin` word lead, e.g. "Payment declined." It runs into the message. */
   title?: React.ReactNode
   /** An optional action, normally one Button (`variant="outline"`, `size="md"`). */
   action?: React.ReactNode
@@ -26,11 +26,11 @@ export interface AlertProps {
    * when the words beside it already say it.
    */
   statusLabel: string | null
-  /** Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
-  /** Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red) [D129]. */
+  /** Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red). */
   secondary?: RadixScale
-  /** The message, in `type-body-ui`. */
+  /** The message, in `typeBodyUi`. */
   children?: React.ReactNode
 }
 
@@ -45,9 +45,9 @@ function glyphHeight(width: 'wide' | 'narrow') {
 }
 
 /**
- * The Alert (§10.20) [D110] in email: the inline status block on the
- * ground, never a tinted panel: a start bar and the §1.5.4 glyph in
- * `--role-status`, a `type-runin` word lead, the message in `type-body-ui`
+ * The Alert in email: the inline status block on the
+ * ground, never a tinted panel: a start bar and the glyph in
+ * `--role-status`, a `typeRunin` word lead, the message in `typeBodyUi`
  * `--primary12`, and an optional action below it. The glyph is inline SVG,
  * which Gmail and Outlook on Windows drop: the lead and message carry the
  * status. An email is not a live region, so the web's `role` (status,

@@ -54,7 +54,7 @@ type ChipVariants = Omit<VariantProps<typeof chip>, 'removable'>
 /**
  * The module's part classes, for a composed component that renders the
  * chip on its own Base UI parts (the Combobox's `Chip` and `ChipRemove`)
- * and leaves the look to this module (§1.11.1).
+ * and leaves the look to this module.
  */
 export const chipParts = {
   base: styles.base,
@@ -89,7 +89,7 @@ export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & Chi
   disabled?: boolean
   /**
    * Primary Radix scale: edge, label, × and focus rings. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: ChipVariants['primary']
   /** Secondary Radix scale: accepted for the shared contract; unused. Never defaulted. */
@@ -98,7 +98,7 @@ export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & Chi
 
 /**
  * A removable chip: `--size-px-7` tall, a `--border-size-1-5` `--role-rule`
- * edge, the label in `type-body-ui` and the × (`close`, inline tier) in a
+ * edge, the label in `typeBodyUi` and the × (`close`, inline tier) in a
  * `--fgd-size-hit` target with its own focus ring. In a list, focus goes on to
  * the next chip's × when a focused one leaves. It prints as the word.
  */

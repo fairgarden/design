@@ -19,7 +19,7 @@ export interface TransactionListProps {
   locale?: string
   /** The entries: `Transaction`s, in order. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale. Never defaulted. */
   secondary?: RadixScale
@@ -29,7 +29,7 @@ export interface TransactionListProps {
 const lists = new WeakMap<EmailScope['chain'], { currency: string; locale: string }>()
 
 /**
- * Transaction List (§8.18) in email: a receipt, a donation's
+ * Transaction List in email: a receipt, a donation's
  * acknowledgment, the month's entries in a treasurer's report. Each entry
  * its date over what it was and its category, its signed amount at the end,
  * over a hairline, as on the web; dates and amounts in the email's locale.

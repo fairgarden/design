@@ -4,27 +4,27 @@
  * in tokens.css; change both together.
  */
 
-/** The anchored-panel offset from its trigger: `--fgd-popup-offset` (8 px, §9.1, §10.1). */
+/** The anchored-panel offset from its trigger: `--fgd-popup-offset` (8 px). */
 export const POPUP_OFFSET_PX = 8
 
 /**
  * Viewport clearance before a panel flips or shifts: `--fgd-popup-clearance`
- * (16 px, the base `--fgd-space-margin`, §10.1).
+ * (16 px, the base `--fgd-space-margin`).
  */
 export const POPUP_CLEARANCE_PX = 16
 
-/** The tooltip open delay: `--fgd-delay-tooltip` (500 ms, §1.5.15) [D175]. */
+/** The tooltip open delay: `--fgd-delay-tooltip` (500 ms). */
 export const TOOLTIP_DELAY_MS = 500
 
 /**
- * `--fgd-duration-disclosure` (200 ms, §1.5.15), for motion JavaScript runs:
- * a chart's opt-in entry animation [D167]. Recharts takes a number, and the
+ * `--fgd-duration-disclosure` (200 ms), for motion JavaScript runs:
+ * a chart's opt-in entry animation. Recharts takes a number, and the
  * chart passes it only when `animate` is set and motion is allowed.
  */
 export const DISCLOSURE_DURATION_MS = 200
 
 /**
- * Desktop Navigation Menu hover intent [D182], for Base UI's Root `delay`
+ * Desktop Navigation Menu hover intent, for Base UI's Root `delay`
  * and `closeDelay`: `--fgd-delay-nav-open` (150 ms) and `--fgd-delay-nav-close`
  * (300 ms). Every input still opens a panel by click, Enter, Space or
  * ArrowDown; the delays apply to a fine pointer only.
@@ -43,7 +43,7 @@ export const EXPAND_DURATION_MS = { open: 333, close: 200 } as const
 
 /**
  * The outline morph on modal surfaces (Dialog, Alert Dialog, the drawer's
- * side and full sheets) [D206]: open `--fgd-duration-expand-surface`
+ * side and full sheets): open `--fgd-duration-expand-surface`
  * (400 ms), close `--fgd-duration-collapse-surface` (240 ms), on the same
  * `--fgd-ease-expand`. Instant under reduced motion. The engine reads the
  * CSS tokens at each open and close; these are its fallback.
@@ -68,7 +68,7 @@ export const EXPAND_EASE =
 export const SWAP_DURATION_MS = 350
 
 /**
- * The marker and trail geometry (§1.5.16, §4.7), for SVG viewBoxes, which
+ * The marker and trail geometry, for SVG viewBoxes, which
  * take numbers: `--fgd-marker-trail` (5 px), `--fgd-marker-timeline` (8 px),
  * `--fgd-marker-waypoint` (9 px), `--fgd-marker-current` (10 px),
  * `--fgd-arrow-head` (6 px), the markers' `--border-size-1-5` stroke, and the

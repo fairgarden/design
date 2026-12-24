@@ -86,8 +86,8 @@ export type PreviewCardTriggerProps<Payload = unknown> = LinkProps & {
 }
 
 /**
- * The link that opens the card on hover. Renders a Link (§9.3), `inline`
- * by default, so it navigates and prints like any link [D79]. The card is
+ * The link that opens the card on hover. Renders a Link, `inline`
+ * by default, so it navigates and prints like any link. The card is
  * never the only route to its information.
  */
 export function PreviewCardTrigger<Payload = unknown>(props: PreviewCardTriggerProps<Payload>) {
@@ -107,7 +107,7 @@ type PositionerProps = BasePreviewCard.Positioner.Props
 
 /** Props for PreviewCardPopup: Base UI PreviewCard.Popup props plus placement, color axes and portal options. */
 export type PreviewCardPopupProps = BasePreviewCard.Popup.Props & {
-  /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default [D133]. */
+  /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default. */
   primary?: PreviewCardVariants['primary']
   /** Secondary Radix scale inside the popup: accents only. */
   secondary?: PreviewCardVariants['secondary']
@@ -194,7 +194,7 @@ export type PreviewCardThumbProps = useRender.ComponentProps<'img'>
 
 /**
  * The page's thumbnail: a --ratio-widescreen photograph with the nested
- * radius (--radius-2-25 − --size-px-3, floored at --radius-1) [D40].
+ * radius (--radius-2-25 − --size-px-3, floored at --radius-1).
  * Give it `alt` (empty when the title already names it).
  */
 export function PreviewCardThumb(props: PreviewCardThumbProps) {
@@ -210,7 +210,7 @@ export function PreviewCardThumb(props: PreviewCardThumbProps) {
 /** Props for PreviewCardTitle: `p` props and `render`. */
 export type PreviewCardTitleProps = useRender.ComponentProps<'p'>
 
-/** The linked page's title, in `type-itemhead` --primary12. */
+/** The linked page's title, in `typeItemhead` --primary12. */
 export function PreviewCardTitle(props: PreviewCardTitleProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -224,7 +224,7 @@ export function PreviewCardTitle(props: PreviewCardTitleProps) {
 /** Props for PreviewCardDescription: `p` props and `render`. */
 export type PreviewCardDescriptionProps = useRender.ComponentProps<'p'>
 
-/** A one-line description, in `type-body-ui` --primary12. */
+/** A one-line description, in `typeBodyUi` --primary12. */
 export function PreviewCardDescription(props: PreviewCardDescriptionProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -238,7 +238,7 @@ export function PreviewCardDescription(props: PreviewCardDescriptionProps) {
 /** Props for PreviewCardDomain: `p` props and `render`. */
 export type PreviewCardDomainProps = useRender.ComponentProps<'p'>
 
-/** The page's domain, in `type-data` --role-muted (mono measures). */
+/** The page's domain, in `typeData` --role-muted (mono measures). */
 export function PreviewCardDomain(props: PreviewCardDomainProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

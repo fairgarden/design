@@ -6,9 +6,9 @@
 
 ### Alert
 
-The Alert (§10.20) \[D110] in email: the inline status block on the
-ground, never a tinted panel: a start bar and the §1.5.4 glyph in
-`--role-status`, a `type-runin` word lead, the message in `type-body-ui`
+The Alert in email: the inline status block on the
+ground, never a tinted panel: a start bar and the glyph in
+`--role-status`, a `typeRunin` word lead, the message in `typeBodyUi`
 `--primary12`, and an optional action below it. The glyph is inline SVG,
 which Gmail and Outlook on Windows drop: the lead and message carry the
 status. An email is not a live region, so the web's `role` (status,
@@ -20,15 +20,15 @@ action drops: on paper it can't be pressed.
 
 **Alert Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                          |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------- |
-| action        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional action, normally one Button (`variant="outline"`, `size="md"`).                                                          |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope \[D133].                                       |
-| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red) \[D129]. |
-| status        | `AlertStatus`                                                                                                                                                                                                                                                                                                                              | -       | Required by §10.20 (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders.           |
-| statusLabel\* | `string \| null`                                                                                                                                                                                                                                                                                                                           | -       | The glyph's accessible name: the status word ("Error"). Pass `null` only&#xA;when the words beside it already say it.                |
-| title         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The `type-runin` word lead, e.g. "Payment declined." It runs into the message.                                                       |
-| children      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The message, in `type-body-ui`.                                                                                                      |
+| Prop          | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                  |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------- |
+| action        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional action, normally one Button (`variant="outline"`, `size="md"`).                                                  |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope.                                       |
+| secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red). |
+| status        | `AlertStatus`                                                                                                                                                                                                                                                                                                                              | -       | Required (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders.             |
+| statusLabel\* | `string \| null`                                                                                                                                                                                                                                                                                                                           | -       | The glyph's accessible name: the status word ("Error"). Pass `null` only&#xA;when the words beside it already say it.        |
+| title         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The `typeRunin` word lead, e.g. "Payment declined." It runs into the message.                                                |
+| children      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The message, in `typeBodyUi`.                                                                                                |
 
 ## Additional Types
 
@@ -39,11 +39,11 @@ Props for Alert: the status, lead, message, action and color axes of the web Ale
 ```typescript
 type AlertProps = {
   /**
-   * Required by §10.20 (no default). Optional in the type only so a bare
+   * Required (no default). Optional in the type only so a bare
    * `<Alert />` compiles; without it nothing renders.
    */
   status?: AlertStatus;
-  /** The `type-runin` word lead, e.g. "Payment declined." It runs into the message. */
+  /** The `typeRunin` word lead, e.g. "Payment declined." It runs into the message. */
   title?: React.ReactNode;
   /** An optional action, normally one Button (`variant="outline"`, `size="md"`). */
   action?: React.ReactNode;
@@ -52,7 +52,7 @@ type AlertProps = {
    * when the words beside it already say it.
    */
   statusLabel: string | null;
-  /** Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the message ink. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'
@@ -73,7 +73,7 @@ type AlertProps = {
     | 'iris'
     | 'violet'
     | 'purple';
-  /** Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red) [D129]. */
+  /** Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red). */
   secondary?:
     | 'olive'
     | 'sage'
@@ -106,7 +106,7 @@ type AlertProps = {
     | 'sky'
     | 'teal'
     | 'yellow';
-  /** The message, in `type-body-ui`. */
+  /** The message, in `typeBodyUi`. */
   children?: React.ReactNode;
 };
 ```

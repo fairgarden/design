@@ -57,7 +57,7 @@ export type FieldsetProps = BaseFieldset.Root.Props & {
    * forms, with `FieldsetLeader` rows.
    */
   variant?: FieldsetVariants['variant']
-  /** Primary Radix scale: legend, frame and rules. Never defaulted [D133]. */
+  /** Primary Radix scale: legend, frame and rules. Never defaulted. */
   primary?: FieldsetVariants['primary']
   /** Secondary Radix scale: accepted, unused (structure is primary only). */
   secondary?: FieldsetVariants['secondary']
@@ -94,9 +94,9 @@ export function Fieldset(props: FieldsetProps) {
 export type FieldsetLegendProps = BaseFieldset.Legend.Props
 
 /**
- * The legend, a native `legend`: `type-field-label` in `--primary12`, title
+ * The legend, a native `legend`: `typeFieldLabel` in `--primary12`, title
  * case up to about four words, sentence case for longer or question
- * legends [D160]. Open fieldsets draw the hairline rule under it; framed
+ * legends. Open fieldsets draw the hairline rule under it; framed
  * fieldsets set it into the top edge.
  */
 export function FieldsetLegend(props: FieldsetLegendProps) {

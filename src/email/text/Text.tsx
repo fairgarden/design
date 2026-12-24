@@ -14,7 +14,7 @@ type TextElement = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'div
 /** Props for Text: the type role, the element, the ink and the scales. */
 export interface TextProps {
   /**
-   * The type role (§1.5.6, utils/type.module.css): `displayXl`, `display`,
+   * The type role (utils/type.module.css): `displayXl`, `display`,
    * `h2`, `itemhead`, `kicker`, `subhead`, `lead`, `quote`, `body`
    * (default), `bodyUi`, `secondaryName`, `footnote`, `buttonLg`, `button`,
    * `buttonSm`, `fieldLabel`, `label`, `eyebrow`, `caption`, `small`,
@@ -25,19 +25,19 @@ export interface TextProps {
   as?: TextElement
   /**
    * The ink: `ink` (`--primary12`), `heading` (`--role-heading`, the band
-   * head's ink [D60]) or `muted` (`--role-muted`, one weight lighter in
-   * dark scopes [D170]). Default: `heading` for `displayXl`, `display` and
+   * head's ink) or `muted` (`--role-muted`, one weight lighter in
+   * dark scopes). Default: `heading` for `displayXl`, `display` and
    * `h2`, else `ink`.
    */
   tone?: 'ink' | 'heading' | 'muted'
   /** Text alignment. Default: the Section's. */
   align?: 'start' | 'center' | 'end'
-  /** Primary Radix scale for the ink. Omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale for the ink. Omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale (the heading ink). Omitted, it inherits the scope. */
   secondary?: RadixScale
   /**
-   * A bold lead that opens the paragraph in its own size (`type-runin`, the
+   * A bold lead that opens the paragraph in its own size (`typeRunin`, the
    * UI face at `--font-weight-7`), as "P.S." opens a postscript.
    */
   runIn?: React.ReactNode

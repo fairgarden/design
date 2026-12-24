@@ -6,7 +6,7 @@
 
 ### TextDiff
 
-Text Diff (§12.23) in email: a proposed amendment's redline in the notice
+Text Diff in email: a proposed amendment's redline in the notice
 that asks members to review it. Deletions are struck through and
 insertions double-underlined, in one ink, as on the web; a client that
 drops the underline's style (Gmail) draws it single, still unlike a
@@ -32,7 +32,7 @@ paragraphs, as the web's folds print open.
 | deletedLabel\*  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The word for a deletion, shown struck through in the key above the text: "Deleted".                                                                 |
 | insertedLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The word for an insertion, double-underlined in the key: "Inserted".                                                                                |
 | kind            | `'inline' \| 'split'`                                                                                                                                                                                                                                                                                                                      | -       | `inline` (default): a redline. `split`: each changed paragraph as it was and as it becomes, one above the other, each named.                        |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope \[D133].                                               |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope.                                                       |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused; an insertion's line is `--role-success-text`, whatever the scale. Never defaulted.                                   |
 | unchangedLabel  | `Words<[number]>`                                                                                                                                                                                                                                                                                                                          | -       | The line in place of a left-out stretch: "12 unchanged paragraphs", from a function given the count.                                                |
 
@@ -62,7 +62,7 @@ type TextDiffProps = {
   context?: number;
   /** The line in place of a left-out stretch: "12 unchanged paragraphs", from a function given the count. */
   unchangedLabel?: Words<[number]>;
-  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

@@ -7,9 +7,9 @@ import type { SidebarNavItem } from '../../navigation/sidebar-nav'
  * page tree (§11.15) [D202]. Server-safe plain data: build it where the
  * sitemap is imported (a layout) and hand it to the client SidebarNav.
  *
- * Planned beside it (§11.15, "Wiring plan"): `toTableOfContents(page)`,
- * the page's headings as TableOfContents items, once the engine records
- * each heading's rendered id and level.
+ * Planned beside it (§11.15): `toTableOfContents(page)`, the page's headings
+ * as TableOfContents items, once the engine records each heading's rendered
+ * id and level.
  */
 
 /**

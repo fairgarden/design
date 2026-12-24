@@ -16,7 +16,7 @@ A [Docked Panel](../../overlays/docked-panel/page.mdx) is where to write and to 
 
 ## When to use it
 
-Use it where people comment on particular words: a draft, an amendment, a policy under review. For a discussion of the whole thing, [Comments](../comments/page.mdx) under it is enough. It is no editor: nobody changes the text in it.
+Use it where people comment on particular words: a draft, an amendment, a policy under review. For a discussion of the whole thing, [Comments](../comments/page.mdx) under it is enough.
 
 ## Commenting on an amendment
 
@@ -30,7 +30,7 @@ Select some words, by mouse or by touch, and press Comment. Or press the button 
 
 [See Demo](./demos/amendment/)
 
-A Text Diff in it needs a `source`: the name the app knows the text by. While something is being written, pass its range as `held`. The browser drops a selection as focus goes to a text box, and this keeps the words painted. It uses the CSS Custom Highlight API and leaves the text as it is; a browser without that paints nothing, so show the `words` beside the box too.
+A Text Diff in it needs a `source`: the name the app knows the text by. While something is being written, pass its range as `held`. The browser drops a selection as focus goes to a text box, and this keeps the words painted. It uses the CSS Custom Highlight API and leaves the text as it is; a browser without that paints nothing.
 
 ## The range
 
@@ -43,13 +43,13 @@ What you get is a `TextRange`:
 | `from`, `to` | Characters into the first, and into the last |
 | `words` | What they read, for people: a blank line between paragraphs, and without what is struck out |
 
-Characters are counted in the text **as you sent it**, so a server can take the same characters with the string's own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as "Deleted:", counts nothing.
+Characters are counted in the text **as you sent it**, so a server can take the same characters with the string’s own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as “Deleted:”, counts nothing.
 
-A range stays in one text. A selection that runs on into another is cut where the first one ends. One that begins and ends outside, such as Select All, gives the whole text it goes over; where it goes over several, there is no range. Nor is there one for a selection with words of two Annotated Texts. Blanks at either end are left out, and a third click takes a paragraph whole. With Shift, that click is the browser's own.
+A range stays in one text. A selection that runs on into another is cut where the first one ends. One that begins and ends outside, such as Select All, gives the whole text it goes over; where it goes over several, there is no range. Nor is there one for a selection with words of two Annotated Texts. Blanks at either end are left out, and a third click takes a paragraph whole. With Shift, that click is the browser’s own.
 
-A range comes once the selection has stayed as it is for a moment, and never while a mouse button, a pen or a finger is down. The words are then brought clear of the toolbar if it covers them. Where none of them are in the window, the page stays where it is. After a touch the page waits a little longer to move, since nobody can tell whether somebody still has hold of the phone's own handles.
+A range comes once the selection has stayed as it is for a moment, and never while a mouse button, a pen or a finger is down. The words are then brought clear of the toolbar if it covers them. Where none of them are in the window, the page stays where it is. After a touch the page waits a little longer to move, since nobody can tell whether somebody still has hold of the phone’s own handles.
 
-Store the range and the `words`, and pass it back as one of the `marks`. When the text has changed since, finding the words again is the app's to do: it knows what else it stored.
+Store the range and the `words`, and pass it back as one of the `marks`. When the text has changed since, finding the words again is the app’s to do: it knows what else it stored.
 
 ## Your own paragraphs
 
@@ -57,7 +57,7 @@ import { DemoAnnotatedTextRules } from './demos/rules'
 
 <DemoAnnotatedTextRules.Title />
 
-Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something inside a paragraph that is no part of it, such as a note's number.
+Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something inside a paragraph that is no part of it, such as a note’s number.
 
 <DemoAnnotatedTextRules phone />
 
@@ -75,15 +75,31 @@ Outside a Text Diff, say which element holds the text and which are its paragrap
 
 ## Without a mouse, and without JavaScript
 
-Selecting words is a shortcut. Many people can't: with most screen readers, a selection never reaches the page. So give every paragraph a control of its own that says what it is about, "Comment on Section 4", and takes the whole paragraph. A Text Diff has a place for it, `asides`. Make it a link to a page with an ordinary form, and commenting works before JavaScript is there, or without it.
-
-`onMarkPress` is a shortcut in the same way. Lead to what was said from beside the paragraph too.
+With most screen readers, a selection never reaches the page. That is why every paragraph has a control of its own, and a Text Diff has a place for it, `asides`.
 
 Somebody who selects by keyboard, with caret browsing (F7), gets the toolbar as well. Alt+F10 goes to it and Escape goes back, with the words still selected.
 
 ## Moving an app here
 
 An app that found selections by hand can delete its code for that: the listeners for a selection and for the end of one, the counting of characters, the painting of commented words and the test of what a press is over. It keeps how it stores a comment, and how it finds the words in a text that has changed.
+
+## System
+
+<Rules>
+
+<Rule id="ANNOTATED-TEXT-1">**The text in it is read, never edited.** People say something about its words, and nobody types in them.</Rule>
+
+<Rule id="ANNOTATED-TEXT-2">**Every paragraph has a control of its own.** It says what it is about, “Comment on Section 4”, and takes the whole paragraph. Make it a link to a page with an ordinary form, so that commenting needs neither a mouse nor JavaScript.</Rule>
+
+<Rule id="ANNOTATED-TEXT-3">**Selecting words and pressing a mark are shortcuts.** What each leads to can be reached from beside the paragraph too.</Rule>
+
+<Rule id="ANNOTATED-TEXT-4">**The words somebody is writing about stay in sight.** They are painted in the text while the box is open, and stand beside the box as well.</Rule>
+
+<Rule id="ANNOTATED-TEXT-5">**On paper the text prints with its marks, and without the toolbar.**</Rule>
+
+</Rules>
+
+See also [MARK-5](../mark/page.mdx#MARK-5) (a mark is no link or button) and [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (a page works without its scripts).
 
 ## API Reference
 

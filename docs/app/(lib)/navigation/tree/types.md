@@ -6,7 +6,7 @@
 
 ### Tree
 
-Nested folders and documents (§9.18).
+Nested folders and documents.
 
 **Tree Props:**
 
@@ -17,7 +17,7 @@ Nested folders and documents (§9.18).
 | expanded         | `string[]`                                                                                                                                                                                                                                                                                                                                         | -       | The open folders' ids, controlled.                              |
 | onExpandedChange | `((expanded: string[]) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called with the open folders' ids when one opens or closes.     |
 | onSelect         | `((id: string) => void)`                                                                                                                                                                                                                                                                                                                           | -       | Called with an item's id when it's picked.                      |
-| primary          | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                   |
+| primary          | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                           |
 | secondary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                         |
 | selectedId       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The picked item's id.                                           |
 | children\*       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The top level: `TreeItem`s.                                     |
@@ -25,7 +25,7 @@ Nested folders and documents (§9.18).
 
 ### TreeItem
 
-One node: a folder when it holds items (§9.18).
+One node: a folder when it holds items.
 
 **TreeItem Props:**
 
@@ -149,7 +149,7 @@ type TreeProps = {
   defaultExpanded?: string[];
   /** Called with the open folders' ids when one opens or closes. */
   onExpandedChange?: (expanded: string[]) => void;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

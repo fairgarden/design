@@ -6,7 +6,7 @@
 
 ### DockedPanel
 
-A panel docked to the window's edge that is not modal (§10.27): the page
+A panel docked to the window's edge that is not modal: the page
 beside it can be read, scrolled and pressed while it is open. In an
 AppLayout it takes the last column from 1280 px, over a document's
 contents; below that, and on a phone, it is at the foot of the window, and
@@ -80,7 +80,7 @@ type DockedPanelProps = {
    * whoever came by pressing those.
    */
   finalFocus?: () => HTMLElement | null | undefined;
-  /** Primary Radix scale inside the panel's `white` scope. Omitted, that preset's default [D133]. */
+  /** Primary Radix scale inside the panel's `white` scope. Omitted, that preset's default. */
   primary?:
     | 'ruby'
     | 'olive'

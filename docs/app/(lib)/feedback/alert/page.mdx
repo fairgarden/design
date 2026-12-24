@@ -6,7 +6,7 @@ The inline status block: a start bar, a status glyph, a word lead, the message a
 import { Alert } from '@fairgarden/design/feedback/alert'
 ```
 
-`status` is required; without it, or without any words, nothing renders. The glyph's accessible name is the status in words, so status is never shape or color alone. `role` is `status` (polite), or `alert` for `danger`.
+`status` is required. Without it, or without any words, nothing renders. `statusLabel` is what the glyph says to assistive technology: the status in a word, such as “Error”. `role` is `status` (polite), or `alert` for `danger`.
 
 ## Statuses
 
@@ -42,6 +42,26 @@ import { DemoAlertGrounds } from './demos/grounds'
 
 [See Demo](./demos/grounds/)
 
+## System
+
+<Rules>
+
+<Rule id="ALERT-1">**An Alert stays for as long as what it says is true.** What passes by itself is a [Toast](../toast/page.mdx). What is wrong with one answer is said under its [Field](../../forms/field/page.mdx).</Rule>
+
+<Rule id="ALERT-2">**The lead says what happened, and the message what to do.** “Couldn’t load the trails.” runs into the next sentence. It has one action at most, an `outline` Button such as “Retry”.</Rule>
+
+<Rule id="ALERT-3">**It has a 3 px bar at its start, and no box.** The bar and the glyph take the status color. The words keep the text’s ink.</Rule>
+
+<Rule id="ALERT-4">**Only `danger` interrupts.** It is read out at once, and the other three wait for a pause. A `danger` that doesn’t stop anybody takes `role="status"`.</Rule>
+
+<Rule id="ALERT-5">**It is as wide as its place.** In large text on a phone the words run under the glyph instead of beside it.</Rule>
+
+<Rule id="ALERT-6">**On paper it keeps its words and loses its action.** The bar and the glyph print black, and an Alert is never split between two sheets.</Rule>
+
+</Rules>
+
+See also [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [VOICE-6](../../overview/voice/page.mdx#VOICE-6) (an error says how to fix it) and [OVERLAY-14](../../overview/overlays/page.mdx#OVERLAY-14) (what is wrong is said in its place).
+
 ## API Reference
 
 import { TypesAlert } from './types'
@@ -49,8 +69,6 @@ import { TypesAlert } from './types'
 <TypesAlert />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.20 (alert) and §1.5.4 (status).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

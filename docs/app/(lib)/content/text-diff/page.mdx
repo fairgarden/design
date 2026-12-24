@@ -1,12 +1,14 @@
 # Text Diff
 
-Two versions of a text compared paragraph by paragraph and word by word: a proposed amendment against the bylaws in force, a policy's revision, a motion as moved and as amended.
+Two versions of a text compared paragraph by paragraph and word by word: a proposed amendment against the bylaws in force, a policy’s revision, a motion as moved and as amended.
 
 ```tsx
 import { TextDiff, diffText, rowText } from '@fairgarden/design/content/text-diff'
 ```
 
-Deletions are struck through and insertions double-underlined, the redline convention, so a change reads in one ink, on paper and under forced colors, and an insertion never passes for a link. The strike is `--role-danger-text`, red, and the double underline `--role-success-text`, green, whatever the page’s own colors. Both are [named by meaning](../../overview/color/page.mdx). Paragraphs are separated by a blank line. Paragraphs are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn't touch. Chinese and Japanese, written without spaces, are compared character by character.
+Put a blank line between paragraphs. They are compared first, then the words of each changed pair, so a long document stays quick and a change never reaches into a paragraph it doesn’t touch. Chinese and Japanese, written without spaces, are compared character by character.
+
+For code, use a [Code Block](../code-block/page.mdx).
 
 ## Redline
 
@@ -14,7 +16,7 @@ import { DemoTextDiffRedline } from './demos/redline'
 
 <DemoTextDiffRedline.Title />
 
-The default `inline` kind reads as one text, each deletion just before its insertion. A paragraph added or removed whole is one insertion or deletion. `deletedLabel` and `insertedLabel` are read out before each change and hidden on screen, since screen readers don't announce `del` and `ins` reliably.
+The default `inline` kind reads as one text. A paragraph added or removed whole is one insertion or deletion. `deletedLabel` and `insertedLabel` are the words read out before each change.
 
 <DemoTextDiffRedline phone />
 
@@ -26,7 +28,7 @@ import { DemoTextDiffSplit } from './demos/split'
 
 <DemoTextDiffSplit.Title />
 
-`kind="split"` sets the two versions side by side, a paragraph to a row, so a reader can follow either one. Below 768 px of container they stack, each named by `beforeLabel` or `afterLabel`, which also head the columns when there's room.
+`kind="split"` sets the two versions side by side, a paragraph to a row, so a reader can follow either one. `beforeLabel` and `afterLabel` name them: over the columns, or over each paragraph where the versions stack.
 
 <DemoTextDiffSplit phone />
 
@@ -38,7 +40,7 @@ import { DemoTextDiffFolds } from './demos/folds'
 
 <DemoTextDiffFolds.Title />
 
-`context` keeps that many unchanged paragraphs on each side of a change and folds longer unchanged stretches behind a [Collapsible](../../disclosure/collapsible/page.mdx). Folded text stays in the page, so find in page opens its fold, and folds print open. `unchangedLabel` names a fold, from a function given the count; `unchangedOpenLabel` names it while open.
+`context` keeps that many unchanged paragraphs on each side of a change and folds longer unchanged stretches behind a [Collapsible](../../disclosure/collapsible/page.mdx). Folded text stays in the page, so find in page opens its fold. `unchangedLabel` names a fold, from a function given the count; `unchangedOpenLabel` names it while open.
 
 <DemoTextDiffFolds phone />
 
@@ -50,23 +52,47 @@ import { DemoTextDiffCommented } from './demos/commented'
 
 <DemoTextDiffCommented.Title />
 
-People can say something about particular words of a change. `marks` highlights them as a [Mark](../mark/page.mdx), under the lines that say what changed. `asides` is a place beside each paragraph, at its end, for the way to comment on it and how many have. A mark counts the characters of `rowText(row)`: the row as it is seen, with what was taken out and what was put in. A marked paragraph stays in view, and doesn't fold.
+People can say something about particular words of a change. `marks` highlights them as a [Mark](../mark/page.mdx), under the lines that say what changed. `asides` is a place beside each paragraph, at its end, for the way to comment on it and how many have. A mark counts the characters of `rowText(row)`: the row as it is seen, with what was taken out and what was put in. A marked paragraph stays in view, and doesn’t fold.
 
-A mark can be of one version alone: something said of a paragraph before it was drawn together with what replaces it. Pass `side`, `before` or `after`, and only that version's words are marked, with a bar at the first and at the last of them, whichever paragraphs those are in. For a mark over several paragraphs it can be a list, one for each. Anything else, such as the `null` a database gives, is no side.
+A mark can be of one version alone: something said of a paragraph before it was drawn together with what replaces it. Pass `side`, `before` or `after`, and only that version’s words are marked, with a bar at the first and at the last of them, whichever paragraphs those are in. For a mark over several paragraphs it can be a list, one for each. Anything else, such as the `null` a database gives, is no side.
 
 <DemoTextDiffCommented phone />
 
 [See Demo](./demos/commented/)
 
-`asides` is a list by paragraph, not a function, so a server can pass it. With one, every paragraph keeps the room, `--fgd-text-diff-aside` wide, so the words stay where they are when the first comment comes. `rowIdPrefix` gives each paragraph an `id` to link to. None of it prints but the marks.
+`asides` is a list by paragraph, not a function, so a server can pass it. With one, every paragraph keeps the room for it, `--fgd-text-diff-aside` wide. `rowIdPrefix` gives each paragraph an `id` to link to.
 
-For people to comment on the words they select, put the Text Diff in an [Annotated Text](../annotated-text/page.mdx) and give it a `source`. They can do that in the `inline` kind only, for now: in `split`, each side has part of a paragraph. Its marks and asides work in both.
+For people to comment on the words they select, put the Text Diff in an [Annotated Text](../annotated-text/page.mdx) and give it a `source`. They can do that in the `inline` kind only: in `split`, each side has part of a paragraph. Its marks and asides work in both.
 
 **In Chromium a third click stops at the first change or mark**, at the label that is only read out. In an Annotated Text it takes the whole paragraph. Dragging and the keyboard work everywhere.
 
 ## The changes as data
 
-`diffText(before, after)` returns the comparison the component shows: rows that are `equal`, `deleted`, `inserted` or `changed`, a changed row holding its segments. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, whole or in part, in place of the two texts: nothing is compared twice, and the numbers in `marks` and `asides` are your own rows'.
+`diffText(before, after)` returns the comparison the component shows: rows that are `equal`, `deleted`, `inserted` or `changed`, a changed row holding its segments. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, whole or in part, in place of the two texts: nothing is compared twice, and the numbers in `marks` and `asides` are your own rows’.
+
+## System
+
+<Rules>
+
+<Rule id="TEXT-DIFF-1">**What went is struck through, and what came is double-underlined.** Both are lines on the words, never a fill, so a change reads in one ink and an insertion never passes for a link.</Rule>
+
+<Rule id="TEXT-DIFF-2">**The strike is red and the double underline green, whatever the page’s colors.** On `leaf` and `forest` a green line would sink into the ground, so it is `--primary12`. What went is in the muted ink as well.</Rule>
+
+<Rule id="TEXT-DIFF-3">**A deletion comes right before what replaced it.**</Rule>
+
+<Rule id="TEXT-DIFF-4">**Every change is said before it is read.** “Deleted:” and “Inserted:” are hidden on screen, since few screen readers announce the change by themselves.</Rule>
+
+<Rule id="TEXT-DIFF-5">**Text that didn’t change shows, or folds behind a count.** “12 unchanged paragraphs”. A paragraph somebody commented on never folds.</Rule>
+
+<Rule id="TEXT-DIFF-6">**The versions stand side by side from 768 px of its own width.** Below that they stack, each under its name.</Rule>
+
+<Rule id="TEXT-DIFF-7">**What stands beside a paragraph has its room from the start.** The words stay where they are when the first comment comes.</Rule>
+
+<Rule id="TEXT-DIFF-8">**On paper the redline prints whole, with its folds open.** Its marks print, and what stands beside the paragraphs doesn’t.</Rule>
+
+</Rules>
+
+See also [COLOR-12](../../overview/color/page.mdx#COLOR-12) (danger and success are named for what they mean), [TYPE-12](../../overview/typography/page.mdx#TYPE-12) (a link is underlined) and [MARK-2](../mark/page.mdx#MARK-2) (the bars of a mark).
 
 ## API Reference
 
@@ -85,8 +111,6 @@ import { TypesTextDiff, TypesTextDiffAdditional } from './types'
 <TypesTextDiffAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.23 (text diff).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -70,7 +70,7 @@ export const breadcrumb = cva(styles.base, {
   },
 })
 
-/** A staircase row's indent (§9.8 Tokens): level 2 adds the chevron slot, deeper levels step by --size-px-2. */
+/** A staircase row's indent: level 2 adds the chevron slot, deeper levels step by --size-px-2. */
 export const breadcrumbStairRow = cva(styles.stairRow, {
   variants: {
     level: {
@@ -90,7 +90,7 @@ type StairLevel = NonNullable<VariantProps<typeof breadcrumbStairRow>['level']>
 
 /** One ancestor level. */
 export interface BreadcrumbCrumb {
-  /** The level's name, authored in sentence case; the CSS sets the caps [D165]. */
+  /** The level's name, authored in sentence case; the CSS sets the caps. */
   label: React.ReactNode
   /** The level's page. Omitted, the level has no page and shows as plain muted text. */
   href?: string
@@ -102,14 +102,14 @@ type BreadcrumbKindProps =
        * `inline` (default): the in-page breadcrumb, a module that reflows on its
        * own width (parent link only, then one line). `staircase`: the section-bar
        * breadcrumb, the staircase below `--md-n-above` and one line from it,
-       * the current crumb at `--font-weight-7` acting as the title [D184].
+       * the current crumb at `--font-weight-7` acting as the title.
        * `parent`: always the single "‹ Parent" link.
        */
       kind?: BreadcrumbKind | null
       /**
        * `kind="staircase"` only: render the staircase's own Collapsible (toggle,
        * truncated title and rows) below `--md-n-above`. Pass `false` when a host
-       * reveals the staircase itself, as the §11.7 SectionBar does across its
+       * reveals the staircase itself, as the SectionBar does across its
        * whole bar; the breadcrumb then renders only its one line. Default `true`.
        */
       withStaircase?: boolean
@@ -150,7 +150,7 @@ interface BreadcrumbOwnProps
   current: React.ReactNode
   /**
    * Primary Radix scale: every part's ink and the focus ring. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: BreadcrumbVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; the breadcrumb carries no accent. */
@@ -165,19 +165,19 @@ interface BreadcrumbOwnProps
   /**
    * Builds the one line's ancestor links in place of `renderLink`; the "…"
    * menu's items, the staircase rows and the parent link keep `renderLink`.
-   * The §11.7 SectionBar passes a Toolbar link here, so its crumbs join the
+   * The SectionBar passes a Toolbar link here, so its crumbs join the
    * toolbar's arrow-key roving.
    */
   renderCrumb?: (href: string) => React.ReactElement
   /**
    * Prints the path as one plain line of caps, ancestors joined by " / ",
-   * current page omitted, no URLs (§7.8) [D80, D105]. Pass `false` when the
+   * current page omitted, no URLs. Pass `false` when the
    * page masthead prints the path instead. Default `true`.
    */
   printLine?: boolean
   /**
    * The "…" menu's outline morph: the button's ring (or box) grows into
-   * the menu's frame as it opens and back as it closes [D204]. Default
+   * the menu's frame as it opens and back as it closes. Default
    * `true`; `false` opens and closes the menu at once.
    */
   morph?: boolean
@@ -187,7 +187,7 @@ function anchor(href: string, renderLink?: (href: string) => React.ReactElement)
   return renderLink ? renderLink(href) : <a href={href} />
 }
 
-/** The level count at which each tier collapses the middle, root and last ancestors kept (§9.8). */
+/** The level count at which each tier collapses the middle, root and last ancestors kept. */
 function collapse(count: number, maxLevels: number) {
   const keep = maxLevels - 2
   if (count + 1 <= maxLevels) {
@@ -344,7 +344,7 @@ function CrumbList({
   return <ol className={styles.list}>{rows}</ol>
 }
 
-/** "‹ Parent": a `text` Button rendered as an anchor, in `type-label` caps [D165]. */
+/** "‹ Parent": a `text` Button rendered as an anchor, in `typeLabel` caps. */
 function ParentLink({
   items,
   renderLink,
@@ -424,7 +424,7 @@ function Staircase({
 /**
  * A `nav` holding the ancestors in order, then the
  * current page, unlinked and marked `aria-current="page"`. Crumbs are
- * `type-label` caps; ancestors are `--role-muted` at `--font-weight-4`, the
+ * `typeLabel` caps; ancestors are `--role-muted` at `--font-weight-4`, the
  * current page `--primary12` at `--font-weight-6`, and › chevrons separate
  * them. Crumbs never wrap: the middle collapses into a "…" menu instead.
  * Use it on pages two or more levels deep, never as a history trail.

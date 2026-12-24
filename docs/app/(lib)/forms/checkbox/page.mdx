@@ -7,7 +7,7 @@ import { Checkbox } from '@fairgarden/design/forms/checkbox'
 import { CheckboxGroup } from '@fairgarden/design/forms/checkbox-group'
 ```
 
-The whole row is the hit target, at least 44 px tall. Checked is a `--role-select` fill, a ✓ in `--role-select-mark` and a 3 px `--role-select-edge`, so the fill is never the only signal; indeterminate swaps the ✓ for a bar. Phrase labels positively and author short ones in title case. A setting that applies at once is a Switch.
+The whole row is the target. For one of several answers use a [Radio](../radio/page.mdx), and for a setting that applies at once a [Switch](../switch/page.mdx).
 
 Where JavaScript is off the browser’s own checkbox takes the drawn one’s place. A pointer can use it, sees it change, and the form posts it. A keyboard and a screen reader cannot reach it yet, and a box of a group that starts unticked posts an empty value, so a form that must work there needs another way to answer.
 
@@ -17,7 +17,7 @@ import { DemoCheckboxStates } from './demos/states'
 
 <DemoCheckboxStates.Title />
 
-Hover gives an unchecked box a soft `--primary3` fill where soft fills apply, lightens a checked box to `--role-select-hover` and underlines the label in the accent; the edge never changes, so hover never reads as checked. Disabled draws a dotted edge and drops the fill, never dimming; read-only keeps its rest look and ignores hover. A "select all" parent is a `Checkbox` with `parent` inside a controlled group with `allValues`, and turns indeterminate while only some are ticked. An error never turns a box red: the group message sits under the legend.
+Boxes at rest, checked, disabled and read-only. A read-only box keeps its rest look and ignores hover. The “select all” of the group below is a `Checkbox` with `parent`, inside a controlled group with `allValues`.
 
 <DemoCheckboxStates phone />
 
@@ -29,7 +29,7 @@ import { DemoCheckboxKinds } from './demos/kinds'
 
 <DemoCheckboxKinds.Title />
 
-`kind="card"` is the option card: a bordered row with an optional `thumb`, a caps title and a right-aligned `valueLabel`; its edge goes from `--role-rule` to `--primary12` on hover and to a 2 px `--role-select-edge` when checked. `kind="ledger"` puts the box at the end of a dotted leader. A group's `kind` is its checkboxes' default. The group is an inline-size container: short labels run in two columns from 480 px, more than four cards go 2-up from 768 px, and below 360 px a card's value drops under its title.
+`kind="card"` is the option card: a bordered row with an optional `thumb`, a title and a `valueLabel` at its end. `kind="ledger"` puts the box at the end of a dotted leader. A group’s `kind` is its checkboxes’ default. The group is an inline-size container, so its layout follows its own width.
 
 <DemoCheckboxKinds phone />
 
@@ -53,11 +53,37 @@ import { DemoCheckboxGrounds } from './demos/grounds'
 
 <DemoCheckboxGrounds.Title />
 
-On paper the checked box is green with a green-11 edge and a loam ✓. On forest, and on every saturated ground, it takes the inverse pair: a `--primary12` fill with a `--role-inverse` ✓.
+On paper the checked box is green with a darker green edge. On forest it is the inverse pair.
 
 <DemoCheckboxGrounds phone />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="CHECKBOX-1">**A checkbox is an answer that can be true by itself.** One alone is a yes or no that a form sends. Several are any number of answers from a set in view, and past about 15 they are a [Combobox](../combobox/page.mdx) with `multiple`.</Rule>
+
+<Rule id="CHECKBOX-2">**Its label is a statement, never a negative.** “Send me the newsletter”, not “Don’t send me the newsletter”.</Rule>
+
+<Rule id="CHECKBOX-3">**Checked is a fill, a ✓ and a 3 px edge.** An empty box is a 2 px `--primary12` edge around the ground. Where only some of a group are ticked, the box over them has a bar in place of the ✓.</Rule>
+
+<Rule id="CHECKBOX-4">**A long group starts with a box for all of it.** “All Trails” ticks or clears the rest, and has the bar while only some are ticked.</Rule>
+
+<Rule id="CHECKBOX-5">**An option card is for a choice with a picture or a price.** Its title is in caps, its value at the end, and its 1 px edge becomes 2 px when it is checked.</Rule>
+
+<Rule id="CHECKBOX-6">**On a dotted leader the box comes last.** That is `kind="ledger"`, for order forms and checklists: label, leader, value, box.</Rule>
+
+<Rule id="CHECKBOX-7">**On `forest` and the solid fields, checked is the inverse pair.** A `--primary12` fill with a `--role-inverse` mark, as on `heather` in dark mode. Everywhere else it takes the scope’s secondary. Radios and switches do the same.</Rule>
+
+<Rule id="CHECKBOX-8">**Short labels run in two columns from 480 px of their group.** More than four cards stand two to a row from 768 px. Below 360 px a card’s value goes under its title.</Rule>
+
+<Rule id="CHECKBOX-9">**On paper a checked box keeps its ✓ and its heavier edge.** An empty one prints as a square to tick by hand, and a disabled one is left out.</Rule>
+
+</Rules>
+
+See also [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (every group has a fieldset), [CONTROL-13](../../overview/controls/page.mdx#CONTROL-13) (a checkbox waits for the submit) and [STATE-7](../../overview/states/page.mdx#STATE-7) (a group’s error goes under its legend, and no box turns red).
 
 ## API Reference
 
@@ -76,8 +102,6 @@ import { TypesCheckbox, TypesCheckboxAdditional } from './types'
 <TypesCheckboxAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.7 (checkbox and checkbox group) and §10.1 (the selected fill).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

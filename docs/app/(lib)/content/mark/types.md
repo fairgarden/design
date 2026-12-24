@@ -6,7 +6,7 @@
 
 ### Mark
 
-Highlighted words (§12.29). For words given by a range, see MarkedText and `splitMarks`.
+Highlighted words. For words given by a range, see MarkedText and `splitMarks`.
 
 **Mark Props:**
 
@@ -18,7 +18,7 @@ Highlighted words (§12.29). For words given by a range, see MarkedText and `spl
 
 ### MarkedText
 
-A text with its marks (§12.29): the words alone, for the element they go in.
+A text with its marks: the words alone, for the element they go in.
 
 **MarkedText Props:**
 

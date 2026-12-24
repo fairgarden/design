@@ -83,7 +83,7 @@ interface DrawerContextValue {
 const DrawerContext = React.createContext<DrawerContextValue>({})
 /**
  * Link's list-link build (`kind="nav"` with `list`) for the child (panel)
- * and footer links: its color-only hover, press and ring [D181].
+ * and footer links: its color-only hover, press and ring.
  */
 const listLink = link({ kind: 'nav', list: true })
 
@@ -107,7 +107,7 @@ type NavDrawerNavProps =
   | {
       /**
        * A complete navigation shown in the Scroll Area in place of the drawer's
-       * own list: the docs layout's `SidebarNav` [D202]. It carries its own
+       * own list: the docs layout's `SidebarNav`. It carries its own
        * `nav` landmark, so `sections` and `children` go unused, and
        * focus moves to its current page's link (`aria-current="page"`), else
        * its first link.
@@ -125,7 +125,7 @@ type NavDrawerOwnProps = {
   /**
    * The top-level rows from the shared navigation data (utils/navigation),
    * the object that also feeds `NavigationMenuSections` and `Footer`'s
-   * `sitemap` [D187]. A section with links is a group (its landing page
+   * `sitemap`. A section with links is a group (its landing page
    * first, then its links); one with only an `href` is a direct link. They
    * come before `children`.
    */
@@ -141,7 +141,7 @@ type NavDrawerOwnProps = {
   inlineTarget?: () => HTMLElement | null
   /** The fixed footer zone: a `NavDrawerFooter`. */
   footer?: React.ReactNode
-  /** The menu Button's label and the sheet's name: "Menu", authored in title case [D160]. */
+  /** The menu Button's label and the sheet's name: "Menu", authored in title case. */
   label: string
   /** The close control's label: "Close". */
   closeLabel: React.ReactNode
@@ -165,12 +165,12 @@ type NavDrawerOwnProps = {
   /** Called when the drawer opens or closes. */
   onOpenChange?: (open: boolean) => void
   /**
-   * The outline morph (§9.17) [D206]: the menu Button's ring (or its ink
+   * The outline morph: the menu Button's ring (or its ink
    * box) grows into the sheet as it opens and shrinks back onto it as it
    * closes. Default `true`; `false` opens and closes at once.
    */
   morph?: boolean
-  /** Override the header scope's primary. Never defaulted [D133]. */
+  /** Override the header scope's primary. Never defaulted. */
   primary?: NavigationDrawerVariants['primary']
   /** Override the header scope's secondary. Never defaulted. */
   secondary?: NavigationDrawerVariants['secondary']
@@ -181,7 +181,7 @@ type NavDrawerOwnProps = {
 }
 
 /**
- * The navigation drawer below --fgd-nav-inline-n-above [D183]: the menu
+ * The navigation drawer below --fgd-nav-inline-n-above: the menu
  * Button (the `menu` icon plus `label`; × plus `closeLabel` while open) and a
  * modal Dialog sheet in the header's own scope, full screen below
  * --md-n-above and a 480 px side sheet with a --border-size-2-25 inner edge
@@ -347,8 +347,7 @@ export function NavDrawer(props: NavDrawerProps) {
  * The sheet's bar. In a Navigation Bar's drawer slot it sits where the
  * header's bar is, so its close control covers the menu Button's box
  * exactly (the header's seams, brand strip, a docked header or a banner
- * above it included) and the morph starts and lands on that one box
- * [§11.6, D206]. Measured as the sheet mounts, before it paints, and on
+ * above it included) and the morph starts and lands on that one box. Measured as the sheet mounts, before it paints, and on
  * resize; written as custom properties the module maps: the bar's block
  * offset and the control's inline shift (physical px).
  */
@@ -416,7 +415,7 @@ function sectionRow(section: SitemapSection) {
 
 /** Props for NavDrawerGroup: Base UI Collapsible Root props, the row label and its links. */
 export type NavDrawerGroupProps = Omit<BaseCollapsible.Root.Props, 'children'> & {
-  /** The group row's label, in the display serif (`type-itemhead`). */
+  /** The group row's label, in the display serif (`typeItemhead`). */
   label: React.ReactNode
   /** The group's `NavDrawerLink`s. Nest groups one level deep at most. */
   children?: React.ReactNode
@@ -424,7 +423,7 @@ export type NavDrawerGroupProps = Omit<BaseCollapsible.Root.Props, 'children'> &
 
 /**
  * One top-level group: an independent Collapsible whose trigger row shows
- * the expand/collapse glyph [D109] (outward in --role-muted, inward in
+ * the expand/collapse glyph (outward in --role-muted, inward in
  * --primary12 when open; its arrows turn on the spot), over its child links on
  * an indent guide. A group holding the current page opens by default and
  * its row takes the start-edge bar (`aria-current="true"`).
@@ -464,9 +463,8 @@ export type NavDrawerLinkProps = React.ComponentProps<'a'> & {
 /**
  * A drawer link. At the top level it is a direct link, styled as a group
  * row without the glyph (the bare-text underline on hover); in a group, a
- * `type-body-ui` child link on the indent guide; in the footer, a utility
- * link. Child and footer links are list links, whose hover is color only
- * [D181]. The current page takes `aria-current="page"`, the --border-size-2-25
+ * `typeBodyUi` child link on the indent guide; in the footer, a utility
+ * link. Child and footer links are list links, whose hover is color only. The current page takes `aria-current="page"`, the --border-size-2-25
  * start-edge bar and weight 700.
  */
 export function NavDrawerLink(props: NavDrawerLinkProps) {

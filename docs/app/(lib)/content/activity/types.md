@@ -6,28 +6,28 @@
 
 ### ActivityFeed
 
-Who did what, and when, newest first (§12.24).
+Who did what, and when, newest first.
 
 **ActivityFeed Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                   |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133]. |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.       |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------- |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.   |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted. |
 
 ### ActivityItem
 
-One thing done (§12.24).
+One thing done.
 
 **ActivityItem Props:**
 
-| Prop     | Type              | Default | Description                                                                                                                                                                                                                      |
-| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| actor    | `React.ReactNode` | -       | Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took.                                                                                                                            |
-| avatar   | `React.ReactNode` | -       | Who: their Avatar. Beside an `actor` it is hidden from assistive technology,&#xA;which reads the name (§10.12), so it holds nothing to press. Without one the entry&#xA;keeps its place on the spine with a ringed dot (§12.24). |
-| detail   | `React.ReactNode` | -       | What changed: a link to it, a Text Diff, a quote.                                                                                                                                                                                |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                                   |
-| children | `React.ReactNode` | -       | What they did, after their name: "proposed an amendment to Article IV".&#xA;With no `actor` it is the whole sentence: "Comments closed".                                                                                         |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                    |
+| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actor    | `React.ReactNode` | -       | Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took.                                                                                                          |
+| avatar   | `React.ReactNode` | -       | Who: their Avatar. Beside an `actor` it is hidden from assistive technology,&#xA;which reads the name, so it holds nothing to press. Without one the entry&#xA;keeps its place on the spine with a ringed dot. |
+| detail   | `React.ReactNode` | -       | What changed: a link to it, a Text Diff, a quote.                                                                                                                                                              |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                 |
+| children | `React.ReactNode` | -       | What they did, after their name: "proposed an amendment to Article IV".&#xA;With no `actor` it is the whole sentence: "Comments closed".                                                                       |
 
 ## Additional Types
 
@@ -109,8 +109,8 @@ Props for ActivityItem: who, what, when, and what changed.
 type ActivityItemProps = {
   /**
    * Who: their Avatar. Beside an `actor` it is hidden from assistive technology,
-   * which reads the name (§10.12), so it holds nothing to press. Without one the entry
-   * keeps its place on the spine with a ringed dot (§12.24).
+   * which reads the name, so it holds nothing to press. Without one the entry
+   * keeps its place on the spine with a ringed dot.
    */
   avatar?: React.ReactNode;
   /** Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took. */

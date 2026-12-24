@@ -6,7 +6,7 @@ What can be done with the words somebody has selected, such as commenting on the
 import { TextToolbar, TextToolbarButton } from '@fairgarden/design/navigation/text-toolbar'
 ```
 
-Put it first in an [Annotated Text](../../content/annotated-text/page.mdx), which finds the words and keeps them while the toolbar is used. Its row is a [Toolbar](../toolbar/page.mdx), so one Tab stop enters it and arrow keys move within it.
+Put it first in an [Annotated Text](../../content/annotated-text/page.mdx), which finds the words and keeps them while the toolbar is used. Its row is a [Toolbar](../toolbar/page.mdx), so one Tab stop enters it and arrow keys move within it. It has its own place at the foot of a phone’s window and its own live region, so an app needs no panel of its own for selected words.
 
 ## When to use it
 
@@ -22,7 +22,7 @@ import { DemoTextToolbarComment } from './demos/comment'
 
 <DemoTextToolbarComment.Title />
 
-`onAction` gets the range that was selected as the press began. A phone may drop a selection under the finger that presses the button, and the button still has the words. `status` and `disabled` can be functions of the range, to say that this is too much and turn the button off.
+`onAction` gets the range that was selected as the press began. A phone may drop a selection under the finger that presses the button, and the button still has the words. `status` and `disabled` can be functions of the range.
 
 **A `status` function is called with `null` too, each time the page is drawn with nothing selected.** The row keeps room for its words from the start. So never read `range.words` without asking: it would throw, and take the page with it. Answer `null` with what you say of most selections:
 
@@ -43,9 +43,7 @@ status={(range) => (range !== null && range.last > range.first + 1 ? 'That is to
 | Up to 767 px | The `hint` alone, a line over the text | A bar at the foot of the window, where toasts are, or on the [Docked Panel](../../overlays/docked-panel/page.mdx) that is there |
 | From 768 px | A row at the top of the text, its buttons off, the `hint` beside them | The same row, which stays at the top of the window while the text scrolls |
 
-On a phone the browser's own menu and handles are at the words, so the foot of the window is clear of them. On a wide window the row is always there, so nothing moves when words are selected, and people see that they can do something before they try. In an [App Layout](../../page/app-layout/page.mdx) it takes the place of the line of contents while words are selected: there is one bar at the top at a time. Words selected where the row comes to stand are brought clear of it, as they are on a phone.
-
-The row is as tall as the taller of the hint and the status, so it stays the same height. In larger text, or beside many tools, they go under the tools, which never shrink.
+In an [App Layout](../../page/app-layout/page.mdx) it takes the place of the line of contents while words are selected. In larger text, or beside many tools, the hint and the status go under the tools, which never shrink.
 
 ## Several
 
@@ -53,7 +51,7 @@ import { DemoTextToolbarSeveral } from './demos/several'
 
 <DemoTextToolbarSeveral.Title />
 
-It takes anything a Toolbar does. Group the tools with `ToolbarGroup` and `ToolbarSeparator`. A control of your own goes in a `ToolbarItem` and asks for the words with `useTextRange()`: a Toggle that is on for words that are kept, or, one day, bold. The words stay selected from one tool to the next.
+It takes anything a Toolbar does. Group the tools with `ToolbarGroup` and `ToolbarSeparator`. A control of your own goes in a `ToolbarItem` and asks for the words with `useTextRange()`: a Toggle that is on for words that are kept, say.
 
 <DemoTextToolbarSeveral phone />
 
@@ -69,17 +67,33 @@ An editor has a selection of its own, and all the toolbar has to know is whether
 </TextToolbar>
 ```
 
-The `status` is shown and read out whenever it is active. `status`, `disabled` and `onAction` get `null` for the range, and the editor knows its own. A press leaves its selection as it is. Alt+F10 and Escape are the editor's to answer.
+The `status` is shown and read out whenever it is active. `status`, `disabled` and `onAction` get `null` for the range, and the editor knows its own. A press leaves its selection as it is. Alt+F10 and Escape are the editor’s to answer.
 
 ## Without a mouse, and without JavaScript
 
 While words are selected, Alt+F10 goes to the toolbar and Escape goes back to the text, with the words still selected. `status` is read out as it comes, and describes the toolbar for as long as it is there.
 
-Selecting is a shortcut, never the only way: see [Annotated Text](../../content/annotated-text/page.mdx). Without scripting the toolbar isn't there, and `noScript` stands in its place: say the other way to do the same.
+Without scripting the toolbar isn’t there, and `noScript` stands in its place.
 
-## Moving an app here
+## System
 
-An app with a panel of its own for selected words can delete it, with its place at the foot of the window, its live region and the code that kept the selection through a press.
+<Rules>
+
+<Rule id="TEXT-TOOLBAR-1">**It never stands at the words themselves.** A phone’s own menu and handles are there. On a phone it is a bar at the foot of the window, and from 768 px a row at the top of the text.</Rule>
+
+<Rule id="TEXT-TOOLBAR-2">**Before anything is selected it says what selecting will do.** “Select words to comment on them.” From 768 px the row is already there with its buttons off, so people see that they can do something before they try.</Rule>
+
+<Rule id="TEXT-TOOLBAR-3">**The status says what can be done, or why it can’t.** “You can comment on what you selected.” “That is too much.”, with the button off. It takes the hint’s place.</Rule>
+
+<Rule id="TEXT-TOOLBAR-4">**Selecting words moves nothing.** From 768 px the row is as tall as the taller of the hint and the status, from the start. Words that would end up under it are brought clear.</Rule>
+
+<Rule id="TEXT-TOOLBAR-5">**The words stay selected from one press to the next.** A tool acts on what was selected as the press began.</Rule>
+
+<Rule id="TEXT-TOOLBAR-6">**Selecting is a shortcut, never the only way.** Whatever it does can be done without selecting, and `noScript` says how. See [Annotated Text](../../content/annotated-text/page.mdx).</Rule>
+
+</Rules>
+
+See also [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at a time at the top), [OVERLAY-4](../../overview/overlays/page.mdx#OVERLAY-4) (what is docked stands on what is there), [ACCESS-11](../../overview/accessibility/page.mdx#ACCESS-11) (what changes is announced once) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 

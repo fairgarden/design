@@ -45,7 +45,7 @@ export const OUTLINE_MORPH_PROPERTY = '--fgd-outline-morph'
  * two, at most PLACEMENT_FRAMES): the foundation's CSS holds the popup
  * clipped away meanwhile (still focusable, as Base UI moves focus in during
  * the wait), a discrete hold, so it never paints unclipped before the morph
- * starts [D196]. A timeout removes it and the popup shows at once.
+ * starts. A timeout removes it and the popup shows at once.
  */
 export const OUTLINE_MORPH_PENDING_ATTRIBUTE = 'data-outline-morph-pending'
 
@@ -407,7 +407,7 @@ function resolveOn(element: HTMLElement, value: string): number | null {
  * trigger's computed outline (its color as its transition lands).
  * Predicted (focus is elsewhere and returns with a ring): the system's ring
  * tokens as the trigger resolves them, `--fgd-focus-width` solid
- * `--primary12` at `--fgd-focus-offset` [D45]; a trigger whose ring sits
+ * `--primary12` at `--fgd-focus-offset`; a trigger whose ring sits
  * elsewhere (inset) sets those tokens on itself.
  */
 function ringBox(source: HTMLElement, drawn: boolean, resolve: LengthResolver): Box {
@@ -492,7 +492,7 @@ type TargetFrame = {
 type TailNormal = 'up' | 'down' | 'left' | 'right'
 
 /**
- * A tail riding the morph (the tail cap, §9.17): the popup's own tail's
+ * A tail riding the morph (the tail cap): the popup's own tail's
  * box in the container's coordinates (its centre, its unrotated layout
  * size, its depth `d` including the overlap with the popup's edge) and the
  * way its popup edge faces. `side` is Base UI's `data-side`, copied to the
@@ -587,7 +587,7 @@ export class OutlineMorphController {
     else this.detachSoon()
   }
 
-  /** The popup's own tail, if it has one: the cap draws its copy while the morph runs [§9.17]. */
+  /** The popup's own tail, if it has one: the cap draws its copy while the morph runs. */
   readonly tailSourceRef = (element: HTMLElement | null) => {
     this.tailSource = element
   }

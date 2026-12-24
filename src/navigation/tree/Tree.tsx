@@ -94,14 +94,14 @@ export type TreeProps = {
   defaultExpanded?: readonly string[]
   /** Called with the open folders' ids when one opens or closes. */
   onExpandedChange?: (expanded: string[]) => void
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** Nested folders and documents (§9.18). */
+/** Nested folders and documents. */
 export function Tree(props: TreeProps) {
   const { label, children, selectedId, onSelect, expanded: expandedProp, defaultExpanded, onExpandedChange, primary, secondary, className } = props
   const { direction } = useLocale()
@@ -214,7 +214,7 @@ export type TreeItemProps = {
   className?: string
 }
 
-/** One node: a folder when it holds items (§9.18). */
+/** One node: a folder when it holds items. */
 export function TreeItem(props: TreeItemProps) {
   const { id, label, href, render, icon, end, children, className } = props
   const tree = React.useContext(TreeContext)

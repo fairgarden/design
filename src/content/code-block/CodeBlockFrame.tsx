@@ -81,7 +81,7 @@ export type CodeBlockToggleProps = {
 /**
  * The window's control: a visually hidden checkbox (the state, which works
  * before hydration) and its label, a full-width row with the disclosure
- * glyph [D109].
+ * glyph.
  */
 export function CodeBlockToggle(props: CodeBlockToggleProps) {
   const { id, lines, checked, defaultChecked, disabled, onChange, toggleRef } = props

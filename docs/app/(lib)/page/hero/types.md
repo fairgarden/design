@@ -18,7 +18,7 @@ on a flat ground, the photo as its own captioned figure.
   the photo under the text in the reading span, straddling the edge.
 - `technical` (D): the double-ruled frame, with `aside` and `cells`.
 
-Straddles \[D185]: `entries` (up to 3) cross the bottom edge from
+Straddles: `entries` (up to 3) cross the bottom edge from
 `--lg-n-above` and stack under the hero below it; the stacked photo
 crosses it too, with the hill behind. `rail` pins the rotated label to
 the bottom end corner, its trail crossing the seam. The hero then renders
@@ -37,34 +37,34 @@ its exit seam on `next`, the band below. Prints as the masthead title.
 | entries       | `HeroEntries`                                                                                                                                                                                                                                                                                                                                      | -       | Up to 3 entry cards straddling the hero's bottom edge from `--lg-n-above` (with a photo).                                                                                                                                                                                        |
 | field         | `'leaf' \| 'amber'`                                                                                                                                                                                                                                                                                                                                | -       | -                                                                                                                                                                                                                                                                                |
 | kind          | `'editorial' \| 'split' \| 'illustrated' \| 'technical'`                                                                                                                                                                                                                                                                                           | -       | A: type only, or the media hero's photo figure (centred, on `night`).                                                                                                                                                                                                            |
-| landing       | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Landing pages: the title may take `type-display-xl` from `--lg-n-above`. Default `false`.                                                                                                                                                                                        |
-| lede          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The lede: `type-lead` in `--primary12` (a mono subtitle in `technical`).                                                                                                                                                                                                         |
+| landing       | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Landing pages: the title may take `typeDisplayXl` from `--lg-n-above`. Default `false`.                                                                                                                                                                                          |
+| lede          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The lede: `typeLead` in `--primary12` (a mono subtitle in `technical`).                                                                                                                                                                                                          |
 | next          | `'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather'`                                                                                                                                                                                                                                                         | -       | The page ground of the band below the hero, which the exit seam takes&#xA;(the stacked photo's lower half and caption, the entry cards, the&#xA;trail and the hill all land on it). Default: the enclosing page&#xA;ground, else `paper`. Open the next band on the same preset. |
 | photo         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The photo, usually an `img` with its `alt`, at 3:2. With a photo the text centres.                                                                                                                                                                                               |
-| photoAction   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | An icon-only `onMedia` Button over the photo's corner (the §9.2 media variant).                                                                                                                                                                                                  |
+| photoAction   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | An icon-only `onMedia` Button over the photo's corner (the media variant).                                                                                                                                                                                                       |
 | plate         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                |
-| preset        | `'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather' \| 'night'`                                                                                                                                                                                                                                              | -       | The hero's band: a page ground (default: the enclosing page ground,&#xA;else `paper`), or `night` as the media hero \[D177].                                                                                                                                                     |
-| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default \[D133].                                                                                                                                                                                |
+| preset        | `'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather' \| 'night'`                                                                                                                                                                                                                                              | -       | The hero's band: a page ground (default: the enclosing page ground,&#xA;else `paper`), or `night` as the media hero.                                                                                                                                                             |
+| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default.                                                                                                                                                                                        |
 | rail          | `HeroRail`                                                                                                                                                                                                                                                                                                                                         | -       | The explore rail: an inline link under the lede at base; the rotated corner label from `--md-n-above`.                                                                                                                                                                           |
 | renderLink    | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor (rail, entry cards), e.g. `(href) => <NextLink href={href} />`.                                                                                                                                                                                               |
 | secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for the hero's scope: the title, the trail and the accents.                                                                                                                                                                                                |
 | stacked       | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | -                                                                                                                                                                                                                                                                                |
-| title\*       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The `h1`: `type-display`, about 20ch, in 2–3 lines. Real text, never on a photo.                                                                                                                                                                                                 |
+| title\*       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The `h1`: `typeDisplay`, about 20ch, in 2–3 lines. Real text, never on a photo.                                                                                                                                                                                                  |
 | titleId       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The title's `id`.                                                                                                                                                                                                                                                                |
 | transactional | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A transactional hero: the actions carry the page's single&#xA;`--fgd-size-control-xl` pill (pass `size="xl"` to its Button). Default `false`.                                                                                                                                    |
-| wayfinding    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Wayfinding above the title: a §9.8 Breadcrumb, an eyebrow, a pill badge or a topic tag.                                                                                                                                                                                          |
+| wayfinding    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Wayfinding above the title: a Breadcrumb, an eyebrow, a pill badge or a topic tag.                                                                                                                                                                                               |
 
 ### HeroLockup
 
-The Display Lockup (§3.8) as the illustrated hero's title: caps words and
+The Display Lockup as the illustrated hero's title: caps words and
 one accent word, real text in the `h1`. Pass it as `title`.
 
 **HeroLockup Props:**
 
-| Prop     | Type              | Default | Description                                   |
-| :------- | :---------------- | :------ | :-------------------------------------------- |
-| accent\* | `React.ReactNode` | -       | The one accent word, in `type-lockup-accent`. |
-| caps\*   | `React.ReactNode` | -       | The caps words, in `type-lockup-caps`.        |
+| Prop     | Type              | Default | Description                                 |
+| :------- | :---------------- | :------ | :------------------------------------------ |
+| accent\* | `React.ReactNode` | -       | The one accent word, in `typeLockupAccent`. |
+| caps\*   | `React.ReactNode` | -       | The caps words, in `typeLockupCaps`.        |
 
 ## Additional Types
 
@@ -84,7 +84,7 @@ type HeroCell = { label: React.ReactNode; value: React.ReactNode };
 
 ### HeroEntries
 
-Up to three entry cards \[D185].
+Up to three entry cards.
 
 ```typescript
 type HeroEntries = [] | [HeroEntry] | [HeroEntry, HeroEntry] | [HeroEntry, HeroEntry, HeroEntry];
@@ -92,15 +92,15 @@ type HeroEntries = [] | [HeroEntry] | [HeroEntry, HeroEntry] | [HeroEntry, HeroE
 
 ### HeroEntry
 
-One compact entry card \[D185], rendered as `Card kind="entry"`: square image, caps category, item-head link.
+One compact entry card, rendered as `Card kind="entry"`: square image, caps category, item-head link.
 
 ```typescript
 type HeroEntry = {
   /** The card's one link. */
   href: string;
-  /** The category, in `type-label` caps. */
+  /** The category, in `typeLabel` caps. */
   category: React.ReactNode;
-  /** The link text, in `type-itemhead`. */
+  /** The link text, in `typeItemhead`. */
   title: React.ReactNode;
   /** A square image, usually an `img` with its `alt`. */
   image?: React.ReactNode;
@@ -109,7 +109,7 @@ type HeroEntry = {
 
 ### HeroKind
 
-The four §11.9 builds: A editorial, B illustrated, C split photo, D technical.
+The four builds: A editorial, B illustrated, C split photo, D technical.
 
 ```typescript
 type HeroKind = NonNullable<'editorial' | 'illustrated' | 'split' | 'technical' | null | undefined>;
@@ -121,9 +121,9 @@ Props for HeroLockup.
 
 ```typescript
 type HeroLockupProps = {
-  /** The caps words, in `type-lockup-caps`. */
+  /** The caps words, in `typeLockupCaps`. */
   caps: React.ReactNode;
-  /** The one accent word, in `type-lockup-accent`. */
+  /** The one accent word, in `typeLockupAccent`. */
   accent: React.ReactNode;
 };
 ```
@@ -264,14 +264,14 @@ type HeroProps = (
       rail?: undefined;
     }
 ) & {
-  /** Landing pages: the title may take `type-display-xl` from `--lg-n-above`. Default `false`. */
+  /** Landing pages: the title may take `typeDisplayXl` from `--lg-n-above`. Default `false`. */
   landing?: boolean;
   /**
    * A transactional hero: the actions carry the page's single
    * `--fgd-size-control-xl` pill (pass `size="xl"` to its Button). Default `false`.
    */
   transactional?: boolean;
-  /** Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default [D133]. */
+  /** Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -327,13 +327,13 @@ type HeroProps = (
     | 'teal'
     | 'yellow'
     | null;
-  /** Wayfinding above the title: a §9.8 Breadcrumb, an eyebrow, a pill badge or a topic tag. */
+  /** Wayfinding above the title: a Breadcrumb, an eyebrow, a pill badge or a topic tag. */
   wayfinding?: React.ReactNode;
-  /** The `h1`: `type-display`, about 20ch, in 2–3 lines. Real text, never on a photo. */
+  /** The `h1`: `typeDisplay`, about 20ch, in 2–3 lines. Real text, never on a photo. */
   title: React.ReactNode;
   /** The title's `id`. */
   titleId?: string;
-  /** The lede: `type-lead` in `--primary12` (a mono subtitle in `technical`). */
+  /** The lede: `typeLead` in `--primary12` (a mono subtitle in `technical`). */
   lede?: React.ReactNode;
   /** The action Buttons: one `solid` pill (`size="lg"`) and at most its outline twin. */
   actions?: React.ReactNode;
@@ -351,7 +351,7 @@ type HeroProps = (
 
 ### HeroRail
 
-The explore rail \[D185]: the rotated rail label and its optional compass.
+The explore rail: the rotated rail label and its optional compass.
 
 ```typescript
 type HeroRail = {
@@ -359,7 +359,7 @@ type HeroRail = {
   href: string;
   /** The label, e.g. "Explore the garden". */
   label: React.ReactNode;
-  /** An optional compass: an icon-only §9.2 Button that scrolls with the hero, never a fixed launcher. */
+  /** An optional compass: an icon-only Button that scrolls with the hero, never a fixed launcher. */
   compass?: React.ReactNode;
 };
 ```

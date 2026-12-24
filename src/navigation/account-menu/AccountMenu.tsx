@@ -61,7 +61,7 @@ export type AccountMenuProps = Omit<PopoverProps, 'children'> & {
    * (initials). Default: the person glyph, for someone with no photo.
    */
   avatar?: React.ReactNode
-  /** Primary Radix scale: the trigger's ring and the avatar. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the trigger's ring and the avatar. Never defaulted; omitted, it inherits the scope. */
   primary?: AccountMenuVariants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: AccountMenuVariants['secondary']
@@ -72,7 +72,7 @@ export type AccountMenuProps = Omit<PopoverProps, 'children'> & {
 }
 
 /**
- * The signed-in person's menu (§11.16): an avatar button in the Navigation
+ * The signed-in person's menu: an avatar button in the Navigation
  * Bar's end slot (`search`), opening a panel with their name, their links,
  * the way out and their preferences. Following a link in it closes it: a
  * client-side router leaves the header, and an open panel with it, as it is.

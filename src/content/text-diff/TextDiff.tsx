@@ -64,7 +64,7 @@ export const textDiff = cva(styles.base, {
 
 type TextDiffVariants = VariantProps<typeof textDiff>
 
-/** The two Text Diff builds (§12.23). */
+/** The two Text Diff builds. */
 export type TextDiffKind = 'inline' | 'split'
 
 type TextDiffKindProps =
@@ -162,7 +162,7 @@ export type TextDiffProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'>
     deletedLabel: React.ReactNode
     /** Read out before each insertion: "Inserted:". */
     insertedLabel: React.ReactNode
-    /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
+    /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope. */
     primary?: TextDiffVariants['primary']
     /** Secondary Radix scale: a fold's hover underline (`--role-accent`). The marks don't take it: an insertion's line is `--role-success-text`. Never defaulted. */
     secondary?: TextDiffVariants['secondary']
@@ -404,8 +404,7 @@ function blocks(all: readonly TextDiffRow[], context: number | undefined, marks:
 const NONE: readonly TextMark[] = []
 
 /**
- * Two versions of a text compared paragraph by paragraph and word by word
- * (§12.23): a redline inline, or the two versions side by side. Long
+ * Two versions of a text compared paragraph by paragraph and word by word: a redline inline, or the two versions side by side. Long
  * unchanged stretches can fold. `diffText` gives the same comparison as
  * data.
  */

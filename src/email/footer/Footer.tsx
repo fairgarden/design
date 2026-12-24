@@ -47,7 +47,7 @@ type FooterSitemapProps =
   | {
       /**
        * The sitemap: the shared navigation data (utils/navigation), one group
-       * per section, headed by its label and linked to its `href` [D187]. Keep
+       * per section, headed by its label and linked to its `href`. Keep
        * it short in an email.
        */
       sitemap: readonly SitemapSection[] | undefined
@@ -71,7 +71,7 @@ interface FooterCommonProps {
   /**
    * The footer's band: `night` (default for `guide`, slate × green, amber
    * action), or a page ground (default `paper` for `minimal`). Never a
-   * field [D177].
+   * field.
    */
   preset?: BandPreset
   /** The organization's name or lockup (an email Text, an Img), at the head of the brand column. */
@@ -92,11 +92,11 @@ interface FooterCommonProps {
   social?: readonly FooterSocialLink[]
   /** The © line, e.g. "© 2026 Riverbend Land Trust". */
   copyright?: React.ReactNode
-  /** The colophon, `type-small`: why the reader got this email. */
+  /** The colophon, `typeSmall`: why the reader got this email. */
   colophon?: React.ReactNode
   /** Heading level of the group headings. Default `2`. */
   headingLevel?: HeadingLevel
-  /** Primary Radix scale: text and rules. Never defaulted; omitted, it inherits the band [D133]. */
+  /** Primary Radix scale: text and rules. Never defaulted; omitted, it inherits the band. */
   primary?: PrimaryScale
   /** Secondary Radix scale: icons, chevrons, contact underlines, link hover. Never defaulted. */
   secondary?: RadixScale
@@ -163,11 +163,11 @@ function flatten(node: React.ReactNode): React.ReactNode[] {
 }
 
 /**
- * The Footer (§11.13) as an email's closing band: the organization, the
+ * The Footer as an email's closing band: the organization, the
  * postal address an email must carry, contact, a short list of links and the
  * legal row (manage preferences, unsubscribe, privacy) above the ©, in the
  * web Footer's band, type, rules, inks and link builds, resolved on its
- * Ground (`night` by default) [D148, D179]. Place it in Email as a band.
+ * Ground (`night` by default). Place it in Email as a band.
  *
  * The web's parts that apply keep its layout at the email's widths: action
  * blocks stacked, the brand column above the sitemap, its groups 2-up (one
@@ -183,9 +183,9 @@ function flatten(node: React.ReactNode): React.ReactNode[] {
  * icons align). Unlike the web's, the minimal kind shows the address, under
  * the brand: an email must carry it. Its lists are `div`s with list roles.
  *
- * In print, as on the web (§7.12.3), only the imprint prints: the
+ * In print, as on the web, only the imprint prints: the
  * `organization`, the address, the contact written out, the © and the
- * colophon, in `type-small` black above a `--border-size-1` rule, the band
+ * colophon, in `typeSmall` black above a `--border-size-1` rule, the band
  * white between its seams, `--size-px-3` in at the top. The blocks, brand
  * column, links and legal row drop: on paper a link can't be followed.
  */
@@ -517,17 +517,17 @@ export interface FooterBlockProps {
    * Windows drop: decoration only.
    */
   icon?: IconName | React.ReactElement
-  /** The heading, `type-itemhead` (an item head, not a section head). */
+  /** The heading, `typeItemhead` (an item head, not a section head). */
   heading: React.ReactNode
   /** The heading level. Default `2`. */
   headingLevel?: HeadingLevel
-  /** The body, `type-body-ui`. */
+  /** The body, `typeBodyUi`. */
   children?: React.ReactNode
   /** The action: an email Button or Link. */
   action?: React.ReactNode
 }
 
-/** An action block (§11.13): icon → heading (--size-px-3) → body (--size-px-7) → action (--size-px-7). */
+/** An action block: icon → heading (--size-px-3) → body (--size-px-7) → action (--size-px-7). */
 export function FooterBlock(props: FooterBlockProps) {
   const { icon, heading, headingLevel = 2, children, action } = props
   const scope = emailScope(props)

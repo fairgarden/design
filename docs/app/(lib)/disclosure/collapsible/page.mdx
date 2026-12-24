@@ -1,6 +1,6 @@
 # Collapsible
 
-A Base UI Collapsible for one in-place disclosure, such as "Show 12 more" under a truncated list, led by the disclosure glyph.
+A Base UI Collapsible for one in-place disclosure, such as “Show 12 more” under a truncated list, led by the disclosure glyph.
 
 ```tsx
 import {
@@ -10,9 +10,11 @@ import {
 } from '@fairgarden/design/disclosure/collapsible'
 ```
 
-The trigger is the disclosure glyph at the 16 px tier plus a label, and the whole trigger is the target. `openLabel` swaps the label while the panel is open ("Show less"). The panel opens with a clip reveal, instantly under reduced motion, and stays in the DOM, so it prints expanded, even with a `hidden` of your own, while the trigger is hidden; it does the same where scripting is off. It opens by itself when a field inside it fails validation. It opens on the browser’s `invalid` event, which `form.checkValidity()` fires as well: to ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`. `DisclosureGlyph` is exported for any other in-place disclosure; it reads its state from the Base UI trigger around it.
+`defaultOpen` counts once, when the Collapsible first renders, so it may be computed from data that changes later. Pass `open` with `onOpenChange` to follow the data. The panel prints even with a `hidden` of your own, so leave out what shouldn’t.
 
-`defaultOpen` counts once, when the Collapsible first renders, so it may be computed from data that changes later; pass `open` with `onOpenChange` to follow the data.
+It opens by itself when a field inside it fails validation, on the browser’s `invalid` event, which `form.checkValidity()` fires as well. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
+
+`DisclosureGlyph` is exported for any other in-place disclosure. It reads its state from the Base UI trigger around it.
 
 ## Show more
 
@@ -20,7 +22,7 @@ import { DemoCollapsibleVariants } from './demos/variants'
 
 <DemoCollapsibleVariants.Title />
 
-The arrows point outward while collapsed and inward while open, muted then in the text ink; each turns on the spot as the row is pressed. A disabled trigger mutes label and glyph.
+`openLabel` takes the label’s place while the panel is open. A disabled trigger mutes label and glyph.
 
 <DemoCollapsibleVariants />
 
@@ -46,6 +48,22 @@ import { DemoCollapsibleGrounds } from './demos/grounds'
 
 [See Demo](./demos/grounds/)
 
+## System
+
+<Rules>
+
+<Rule id="COLLAPSIBLE-1">**It is one fold, in its place.** Several in a row are an [Accordion](../accordion/page.mdx). What opens over the page is a [Popover](../../overlays/popover/page.mdx).</Rule>
+
+<Rule id="COLLAPSIBLE-2">**The label says what will show, and how much.** “Show 12 more”, never “More”. While it is open, `openLabel` says the way back: “Show less”.</Rule>
+
+<Rule id="COLLAPSIBLE-3">**The glyph comes before the label, at 16 px.** The two are one target, at least 44 px tall, with no box around it.</Rule>
+
+<Rule id="COLLAPSIBLE-4">**On paper and without JavaScript the content shows and the trigger goes.** Write the content so that it reads on without its label.</Rule>
+
+</Rules>
+
+See also [ACCORDION-4](../accordion/page.mdx#ACCORDION-4) (what the two arrows mean, and when to use a chevron), [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open) and [STATE-13](../../overview/states/page.mdx#STATE-13) (how fast it opens).
+
 ## API Reference
 
 import { TypesCollapsible, TypesCollapsibleAdditional } from './types'
@@ -69,8 +87,6 @@ import { TypesCollapsible, TypesCollapsibleAdditional } from './types'
 <TypesCollapsibleAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.13 (accordion and collapsible) and §6.10 (the disclosure glyph).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

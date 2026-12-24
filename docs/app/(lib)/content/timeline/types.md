@@ -10,26 +10,26 @@ The timeline module: a `TimelineList` of `TimelineEntry`s (trail and
 date-block), or `TimelineDay`s holding a `TimelineDateHead`, a
 `TimelineScope` and a `TimelineList` of `TimelineSession`s (agenda). A
 `TimelineCaption` defines the current marker. Entries never alternate
-sides; the spine is always dashed \[D174].
+sides; the spine is always dashed.
 
 **Timeline Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                            |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kind      | `TimelineKind`                                                                                                                                                                                                                                                                                                                                     | -       | `trail` (default): a straight dashed spine with the §4.7 markers&#xA;(origin, waypoints, terminal, "now"). `agenda`: date heads, a scope&#xA;caption and sessions led by the » marker. `date-block`: a stacked&#xA;date block (month / day / weekday) in a fixed key column, no spine. |
-| ongoing   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The timeline continues: the last entry keeps a waypoint and the&#xA;terminal marker sits past it. Default `false`.                                                                                                                                                                     |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: markers, date keys, titles and text. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                 |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the spine, the agenda's » markers&#xA;(`--role-accent`), title-link underlines and the date heads on light&#xA;grounds (`--role-heading`). Never defaulted.                                                                                                     |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                       |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kind      | `TimelineKind`                                                                                                                                                                                                                                                                                                                                     | -       | `trail` (default): a straight dashed spine with the markers&#xA;(origin, waypoints, terminal, "now"). `agenda`: date heads, a scope&#xA;caption and sessions led by the » marker. `date-block`: a stacked&#xA;date block (month / day / weekday) in a fixed key column, no spine. |
+| ongoing   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The timeline continues: the last entry keeps a waypoint and the&#xA;terminal marker sits past it. Default `false`.                                                                                                                                                                |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: markers, date keys, titles and text. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                    |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the spine, the agenda's » markers&#xA;(`--role-accent`), title-link underlines and the date heads on light&#xA;grounds (`--role-heading`). Never defaulted.                                                                                                |
 
 ### TimelineCaption
 
 The legend line that defines the current marker, e.g. "● Today, 22 Sep
-2026" (§8.11): `type-caption` in `--primary12`. In print, write it as
+2026": `typeCaption` in `--primary12`. In print, write it as
 "As of 22 Sep 2026".
 
 ### TimelineDateHead
 
-The agenda date head: `type-itemhead` in `--role-heading` (a group head). Renders `<h3>`.
+The agenda date head: `typeItemhead` in `--role-heading` (a group head). Renders `<h3>`.
 
 ### TimelineDateStack
 
@@ -40,8 +40,8 @@ The date-block key: MONTH / day / WEEKDAY, stacked. Pass `dateTime`.
 | Prop    | Type              | Default | Description                                 |
 | :------ | :---------------- | :------ | :------------------------------------------ |
 | day     | `React.ReactNode` | -       | The day of the month: a large data numeral. |
-| month   | `React.ReactNode` | -       | The month, e.g. "Jul": `type-label` caps.   |
-| weekday | `React.ReactNode` | -       | The weekday, e.g. "Sat": `type-label` caps. |
+| month   | `React.ReactNode` | -       | The month, e.g. "Jul": `typeLabel` caps.    |
+| weekday | `React.ReactNode` | -       | The weekday, e.g. "Sat": `typeLabel` caps.  |
 
 ### TimelineDay
 
@@ -49,7 +49,7 @@ One agenda day: `TimelineDateHead`, `TimelineScope`, then a `TimelineList` of se
 
 ### TimelineDescription
 
-A session's description: `type-body-ui` in `--primary12`.
+A session's description: `typeBodyUi` in `--primary12`.
 
 ### TimelineEntry
 
@@ -60,7 +60,7 @@ One milestone: its date key, the spine with its marker, and the body
 
 | Prop   | Type              | Default | Description                                                                                                                                                                                                                                                    |
 | :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| date   | `React.ReactNode` | -       | The date key: a `time` element (`type-data`), or a `TimelineDateStack`&#xA;in the date-block kind. Above the title at base; a column left of the&#xA;spine from 768 px of container.                                                                           |
+| date   | `React.ReactNode` | -       | The date key: a `time` element (`typeData`), or a `TimelineDateStack`&#xA;in the date-block kind. Above the title at base; a column left of the&#xA;spine from 768 px of container.                                                                            |
 | marker | `TimelineMarker`  | -       | Overrides the marker. By default the first entry draws the origin&#xA;circle, the last the terminal triangle (unless the timeline is&#xA;ongoing), the rest waypoint X's, and the current entry the "now" dot.                                                 |
 | stage  | `TimelineStage`   | -       | `planned` (default): waypoint X, and say "Planned" in the date key.&#xA;`past`: waypoint X; the date (or "Past") carries it, never dimmed.&#xA;`current`: the solid "now" dot, `aria-current="step"`, and its dated&#xA;label ("Today, 22 Sep 2026") in words. |
 
@@ -71,7 +71,7 @@ closes with the terminal marker past the last entry.
 
 ### TimelineMeta
 
-A session's meta line: `type-caption` in `--primary12` ("Happening now", "Past").
+A session's meta line: `typeCaption` in `--primary12` ("Happening now", "Past").
 
 ### TimelineScope
 
@@ -85,7 +85,7 @@ One agenda session, led by the » block marker in `--role-accent`:
 
 ### TimelineSessionTitle
 
-The session title, `type-itemhead` in `--primary12`, with its meta pipe-joined. Renders `<h4>`.
+The session title, `typeItemhead` in `--primary12`, with its meta pipe-joined. Renders `<h4>`.
 
 **TimelineSessionTitle Props:**
 
@@ -95,29 +95,29 @@ The session title, `type-itemhead` in `--primary12`, with its meta pipe-joined. 
 
 ### TimelineText
 
-The entry text: `type-body-ui` in `--primary12`. Put long entries in a Collapsible.
+The entry text: `typeBodyUi` in `--primary12`. Put long entries in a Collapsible.
 
 ### TimelineTitle
 
-The entry title: `type-itemhead` in `--primary12`, within the reading measure. Renders `<h3>`.
+The entry title: `typeItemhead` in `--primary12`, within the reading measure. Renders `<h3>`.
 
 ### TimelineTitleLink
 
-A linked entry's one link, inside `TimelineTitle`: a §9.3 title Link
+A linked entry's one link, inside `TimelineTitle`: a title Link
 whose hit area stretches over the entry; the entry draws the ring.
 
 **TimelineTitleLink Props:**
 
-| Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| external      | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Marks a link to another site: adds the arrow-open mark. Default `false`.                                                                                                                                                                                                                                                                                                                                                                        |
-| externalLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the external mark says to assistive technology, after the link's&#xA;words: "(external site)". Omitted, only the eye sees the mark.                                                                                                                                                                                                                                                                                                        |
-| index         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the screen-only visited ✓ used in long indexes, such as reference&#xA;and archive lists. Default `false` \[D174, D175].                                                                                                                                                                                                                                                                                                                    |
-| list          | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb&#xA;lists), whose hover is `--role-link-hover` color only, plus the&#xA;`--border-size-1-5` `--role-accent` underline where that ink is&#xA;`--primary12`. Without it, `nav` is bare navigation text (bar and&#xA;utility items, page numbers, toolbar links), whose hover is the&#xA;`--border-size-2` `--role-accent` underline (§9.3) \[D181]. Default&#xA;`false`. |
-| muted         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's&#xA;ancestors. Hover takes `--role-link-hover` only (the underline is added&#xA;where that ink is `--primary12`); with `kind="nav"` it replaces the bar&#xA;item's bare-text underline (§9.3, §9.8) \[D181]. Default `false`.                                                                                                                                               |
-| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the link text and focus ring. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                                                                                 |
-| secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the accent underline. Never defaulted; omitted,&#xA;it inherits the scope.                                                                                                                                                                                                                                                                                                                                               |
-| className     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Extra class names, added after the module's own.                                                                                                                                                                                                                                                                                                                                                                                                |
+| Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| external      | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Marks a link to another site: adds the arrow-open mark. Default `false`.                                                                                                                                                                                                                                                                                                                                                         |
+| externalLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the external mark says to assistive technology, after the link's&#xA;words: "(external site)". Omitted, only the eye sees the mark.                                                                                                                                                                                                                                                                                         |
+| index         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the screen-only visited ✓ used in long indexes, such as reference&#xA;and archive lists. Default `false`.                                                                                                                                                                                                                                                                                                                   |
+| list          | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb&#xA;lists), whose hover is `--role-link-hover` color only, plus the&#xA;`--border-size-1-5` `--role-accent` underline where that ink is&#xA;`--primary12`. Without it, `nav` is bare navigation text (bar and&#xA;utility items, page numbers, toolbar links), whose hover is the&#xA;`--border-size-2` `--role-accent` underline. Default&#xA;`false`. |
+| muted         | `boolean \| null`                                                                                                                                                                                                                                                                                                                                  | -       | Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's&#xA;ancestors. Hover takes `--role-link-hover` only (the underline is added&#xA;where that ink is `--primary12`); with `kind="nav"` it replaces the bar&#xA;item's bare-text underline. Default `false`.                                                                                                                                                     |
+| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the link text and focus ring. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                          |
+| secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the accent underline. Never defaulted; omitted,&#xA;it inherits the scope.                                                                                                                                                                                                                                                                                                                                |
+| className     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Extra class names, added after the module's own.                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Additional Types
 
@@ -149,11 +149,11 @@ Props for TimelineDateStack: `time` props, `render` and the three lines.
 
 ```typescript
 type TimelineDateStackProps = {
-  /** The month, e.g. "Jul": `type-label` caps. */
+  /** The month, e.g. "Jul": `typeLabel` caps. */
   month: React.ReactNode;
   /** The day of the month: a large data numeral. */
   day: React.ReactNode;
-  /** The weekday, e.g. "Sat": `type-label` caps. */
+  /** The weekday, e.g. "Sat": `typeLabel` caps. */
   weekday?: React.ReactNode;
 };
 ```
@@ -194,7 +194,7 @@ type TimelineEntryProps = React.ClassAttributes<HTMLLIElement> &
 
 ### TimelineKind
 
-The three timeline builds (§12.14).
+The three timeline builds.
 
 ```typescript
 type TimelineKind = 'trail' | 'agenda' | 'date-block';
@@ -210,7 +210,7 @@ type TimelineListProps = useRender.ComponentProps<'ol'>;
 
 ### TimelineMarker
 
-The §4.7 marker set drawn on the spine.
+The marker set drawn on the spine.
 
 ```typescript
 type TimelineMarker = 'origin' | 'waypoint' | 'terminal' | 'current';
@@ -343,7 +343,7 @@ type TimelineTitleLinkProps = {
   className?: string;
   /**
    * Primary Radix scale: the link text and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'
@@ -409,13 +409,13 @@ type TimelineTitleLinkProps = {
    * `--border-size-1-5` `--role-accent` underline where that ink is
    * `--primary12`. Without it, `nav` is bare navigation text (bar and
    * utility items, page numbers, toolbar links), whose hover is the
-   * `--border-size-2` `--role-accent` underline (§9.3) [D181]. Default
+   * `--border-size-2` `--role-accent` underline. Default
    * `false`.
    */
   list?: boolean | null;
   /**
    * Adds the screen-only visited ✓ used in long indexes, such as reference
-   * and archive lists. Default `false` [D174, D175].
+   * and archive lists. Default `false`.
    */
   index?: boolean | null;
   /** Marks a link to another site: adds the arrow-open mark. Default `false`. */
@@ -424,7 +424,7 @@ type TimelineTitleLinkProps = {
    * Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's
    * ancestors. Hover takes `--role-link-hover` only (the underline is added
    * where that ink is `--primary12`); with `kind="nav"` it replaces the bar
-   * item's bare-text underline (§9.3, §9.8) [D181]. Default `false`.
+   * item's bare-text underline. Default `false`.
    */
   muted?: boolean | null;
   /**

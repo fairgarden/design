@@ -41,11 +41,11 @@ export type AlertStatus = Status
 export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
   VariantProps<typeof alert> & {
     /**
-     * Required by §10.20 (no default). Optional in the type only so a bare
+     * Required (no default). Optional in the type only so a bare
      * `<Alert />` compiles; without it nothing renders.
      */
     status?: AlertStatus
-    /** The `type-runin` word lead, e.g. "Couldn't load." It runs into the message. */
+    /** The `typeRunin` word lead, e.g. "Couldn't load." It runs into the message. */
     title?: React.ReactNode
     /** An optional action, normally a Retry Button (`variant="outline"`, `size="md"`). */
     action?: React.ReactNode
@@ -57,16 +57,15 @@ export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
   }
 
 /**
- * The inline status block: start bar, status glyph (custom §1.5.4 shape with
+ * The inline status block: start bar, status glyph (custom shape with
  * its inner mark), word lead, message and optional action, on the page
  * ground with no fill.
  *
- * `role` defaults to `status` (polite) and to `alert` for danger (§10.20);
+ * `role` defaults to `status` (polite) and to `alert` for danger;
  * pass `role="status"` for a danger notice that does not block the task.
  *
  * Renders nothing when `status` is missing, or when there is neither a
- * `title` nor children: a status block needs a status and words (§1.5.4,
- * §10.20), and an empty live region must not be announced.
+ * `title` nor children: a status block needs a status and words, and an empty live region must not be announced.
  */
 export function Alert(props: AlertProps) {
   const {

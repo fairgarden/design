@@ -20,7 +20,7 @@ export function NumberFieldColor() {
       </Field>
       <Field>
         <FieldLabel>Primary Slate</FieldLabel>
-        <NumberField primary="slate" kind="amount" prefix="€" defaultValue={25} />
+        <NumberField primary="slate" kind="amount" suffix="km" defaultValue={25} />
       </Field>
     </div>
   )

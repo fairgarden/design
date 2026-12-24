@@ -6,7 +6,7 @@ Items at their own width in one row, for email: a row of buttons or links.
 import { Inline } from '@fairgarden/design/email/inline'
 ```
 
-Email only: a row of table cells with `gap` between them (12 px by default, the web's gap between buttons). An email table can't wrap, so a row that might not fit a phone takes `stack`, which stacks it below 480 px, as the second row here does.
+It is for email only: a row of table cells with `gap` between them, 12 px by default. An email table can’t wrap. `stack` sets the items under one another below 480 px, as in the second row here. For equal widths, reach for [Columns](../columns/page.mdx).
 
 ## A row of actions
 
@@ -17,6 +17,18 @@ import { DemoEmailInlineActions } from './demos/actions'
 <DemoEmailInlineActions />
 
 [See Demo](./demos/actions/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-INLINE-1">**Two Buttons in a row take `stack`.** A phone 320 px wide leaves 288 px for both, and a translation is longer than the English.</Rule>
+
+<Rule id="EMAIL-INLINE-2">**The first item is the one that matters most.** It is read first in the row, and stands on top when the row stacks.</Rule>
+
+</Rules>
+
+See also [EMAIL-6](../../overview/email/page.mdx#EMAIL-6) (one column that stacks on a phone) and [LAYOUT-13](../../overview/layout/page.mdx#LAYOUT-13) (two targets keep 8 px between them).
 
 ## API Reference
 

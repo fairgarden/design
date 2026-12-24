@@ -6,7 +6,7 @@
 
 ### Stepper
 
-Where a multi-step form stands (§9.19).
+Where a multi-step form stands.
 
 **Stepper Props:**
 
@@ -17,14 +17,14 @@ Where a multi-step form stands (§9.19).
 | doneLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read before a done step's name, hidden on screen: "Done:".                                        |
 | onStepChange    | `((index: number) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called with a done step's index when it's pressed. Without it, done steps aren't buttons.         |
 | positionLabel\* | `Words<[number, number]>`                                                                                                                                                                                                                                                                                                                          | -       | Where the person is, over the steps: "Step 2 of 4", from a function given the step and the count. |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                     |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                             |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: a done step's fill. Never defaulted.                                       |
 | children\*      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The steps: `StepperStep`s, in order.                                                              |
 | className       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                 |
 
 ### StepperStep
 
-One step (§9.19).
+One step.
 
 **StepperStep Props:**
 
@@ -61,7 +61,7 @@ type StepperProps = {
   doneLabel: React.ReactNode;
   /** The steps: `StepperStep`s, in order. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

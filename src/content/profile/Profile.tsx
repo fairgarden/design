@@ -68,7 +68,7 @@ export const profile = cva(styles.base, {
 
 type ProfileVariants = VariantProps<typeof profile>
 
-/** The four profile builds (§12.15). */
+/** The four profile builds. */
 export type ProfileKind = 'byline' | 'author' | 'bio' | 'team'
 
 interface ProfileContextValue {
@@ -84,7 +84,7 @@ const ProfileContext = React.createContext<ProfileContextValue>({
 })
 ProfileContext.displayName = 'ProfileContext'
 
-/** The §10.12 Avatar size the module passes per kind (§12.15 Tokens). */
+/** The Avatar size the module passes per kind. */
 const portraitSizes: Record<Exclude<ProfileKind, 'team'>, AvatarSize> = {
   byline: 'sm',
   author: 'md',
@@ -103,7 +103,7 @@ export type ProfileProps = useRender.ComponentProps<'div'> & {
   kind: ProfileKind
   /**
    * Primary Radix scale: rings, frames, initials and text. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: ProfileVariants['primary']
   /**
@@ -148,8 +148,8 @@ export type ProfilePortraitProps = AvatarProps
 
 /**
  * The portrait: an Avatar sized by the kind (byline 32 px, author 40 px,
- * bio 64 px stepping to 128 px from 768 px of container), with its ring per
- * §10.12, taking the module's `primary` and `secondary` unless given its
+ * bio 64 px stepping to 128 px from 768 px of container), with its ring,
+ * taking the module's `primary` and `secondary` unless given its
  * own. Compose `AvatarImage` (empty alt where the name is adjacent) and
  * `AvatarFallback` (1–2 initials) inside; the fallback keeps the spacing.
  */
@@ -204,8 +204,8 @@ export function ProfileDetails(props: ProfileDetailsProps) {
 export type ProfileNameProps = useRender.ComponentProps<'h3'>
 
 /**
- * The name in `--primary12`: `type-itemhead` for the author block, bio row
- * and team, `type-body-ui` at `--font-weight-6` in a byline ("By Name").
+ * The name in `--primary12`: `typeItemhead` for the author block, bio row
+ * and team, `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
  * Renders `<h3>`, or `<span>` in a byline. Wrap a `ProfileNameLink` inside
  * to link the profile.
  */
@@ -228,7 +228,7 @@ export function ProfileName(props: ProfileNameProps) {
 export type ProfileNameLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * The profile's one link, inside `ProfileName`: a §9.3 title Link whose hit
+ * The profile's one link, inside `ProfileName`: a title Link whose hit
  * area stretches over the member (or the whole profile). Hover, focus and
  * press underline the name; the item draws the focus ring.
  */
@@ -241,7 +241,7 @@ export function ProfileNameLink(props: ProfileNameLinkProps) {
 export type ProfileRoleProps = useRender.ComponentProps<'p'>
 
 /**
- * Role or affiliation: `type-label` caps in `--primary12`. Former members
+ * Role or affiliation: `typeLabel` caps in `--primary12`. Former members
  * say so in words ("Former board chair"); never dim them.
  */
 export function ProfileRole(props: ProfileRoleProps) {
@@ -257,7 +257,7 @@ export function ProfileRole(props: ProfileRoleProps) {
 /** Props for ProfileBio: `div` props and `render`. */
 export type ProfileBioProps = useRender.ComponentProps<'div'>
 
-/** A short bio or description, 3–5 lines of `type-body-ui` in `--primary12`; prints in full. */
+/** A short bio or description, 3–5 lines of `typeBodyUi` in `--primary12`; prints in full. */
 export function ProfileBio(props: ProfileBioProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -290,7 +290,7 @@ export function ProfileLinks(props: ProfileLinksProps) {
 /** Props for ProfileDate: `time` props and `render`. */
 export type ProfileDateProps = useRender.ComponentProps<'time'>
 
-/** The byline date, after a "·" separator: `type-caption` in `--primary12`. Pass `dateTime`. */
+/** The byline date, after a "·" separator: `typeCaption` in `--primary12`. Pass `dateTime`. */
 export function ProfileDate(props: ProfileDateProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

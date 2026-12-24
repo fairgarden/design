@@ -1,0 +1,150 @@
+# Drawing and icons
+
+How things are drawn: hand art and technical figures in one even line, interface icons from one set, and photographs left as they were taken.
+
+## Rules
+
+<Rules>
+
+<Rule id="DRAWING-1">**One drawing has one ink.** Lines, solid parts and patterns share it. The only other color is a sticker’s own face and halo.</Rule>
+
+<Rule id="DRAWING-2">**The line carries the drawing.** Take every fill away and it must still read. Fills are small: a mouth, a seed, a flag.</Rule>
+
+<Rule id="DRAWING-3">**Two line weights at most, with the outline one step heavier.** Take both from the `--border-size-*` steps. Show what is nearer or matters more by weight, never by a lighter tone.</Rule>
+
+<Rule id="DRAWING-4">**Lines are even, with round caps and round joins.** No taper. A sharp point is for things that are sharp, such as a thorn or a star.</Rule>
+
+<Rule id="DRAWING-5">**No shading.** No tones, highlights, washes, grain or cast shadows, and no hatching to model light. A hatch or a dot screen names a material, as on a map.</Rule>
+
+<Rule id="DRAWING-6">**No words inside a drawing.** Labels, numbers and captions are live text beside it, so they can be read out, translated and resized.</Rule>
+
+<Rule id="DRAWING-7">**A drawing is shown at the size it was drawn for.** Another size is another drawing with the same line weights. Where there is no room, swap it or leave it out.</Rule>
+
+<Rule id="DRAWING-8">**If misreading it would mislead, draw it with a ruler.** Freehand sets a mood. Anything people must interpret is geometric: level, upright, 45° and true circles.</Rule>
+
+<Rule id="DRAWING-9">**One sticker to a scene, and one hand drawing to a module.** They open a page, close it or fill an empty place. Never in a table, a form or long reading, and never on a photo.</Rule>
+
+<Rule id="DRAWING-10">**Interface icons come from one set.** Material Symbols, Rounded, outlined, through [Icon](../../foundations/icon/page.mdx). Never an emoji, another family or an icon drawn for one page.</Rule>
+
+<Rule id="DRAWING-11">**One glyph has one meaning.** Look for the meaning in the inventory first. A new one is added there before it is used, and a glyph with a meaning is never used for another.</Rule>
+
+<Rule id="DRAWING-12">**An icon has the ink of its words and one of three sizes.** It says selected or pressed with a heavier weight and a second sign, never by being filled in.</Rule>
+
+<Rule id="DRAWING-13">**A photo is shown as it was taken.** Natural color, no filter and no scrim, and nothing written on it. One that says something has a caption and a credit.</Rule>
+
+<Rule id="DRAWING-14">**A picture that says something has alt text, and decoration has none.** Stickers, trails and icons beside a label are hidden from a screen reader. An icon alone in a control needs a name. See [VOICE-11](../voice/page.mdx#VOICE-11) for writing the alt text.</Rule>
+
+</Rules>
+
+See also [SYSTEM-9](../system/page.mdx#SYSTEM-9) (strokes never scale), [COLOR-7](../color/page.mdx#COLOR-7) (no gradients) and [BUTTON-7](../../actions/button/page.mdx#BUTTON-7) (an icon alone needs a name).
+
+## Kinds of drawing
+
+| Kind | Hand or ruler | For | Ink |
+| --- | --- | --- | --- |
+| [Sticker](../../foundations/sticker/page.mdx) | Hand, heavy, a little playful | Heroes, calls to action, empty states | `--role-heading` of its own face |
+| Bare sketch: a Sticker with `bare` | Hand, open, calm | A mark or a spot in an article | `--role-heading` |
+| Trail | Hand, dashed | Leading the eye to one action | `--role-accent` |
+| Technical figure, in a [Figure](../../data/figure/page.mdx) | Ruler | How a thing is made, sized or put together | `--primary12` |
+| Diagram and map | Ruler | Systems, places, routes | `--primary12`, one route in `--role-accent` |
+| Icon | The set | The interface | The ink of its label |
+
+A page has one voice of the hand: stickers or sketches, not both. Hand art opens a scene and geometric art carries what the page says.
+
+## Line
+
+| Drawing | Size | Outline | Inside |
+| --- | --- | --- | --- |
+| Sticker `l` | 312 px | `--border-size-2-75` (4 px) | `--border-size-2-25` (3 px) |
+| Sticker `s` | 152 px | `--border-size-2-25` (3 px) | `--border-size-2` (2 px) |
+| Technical figure | 320 px | `--border-size-2-25` (3 px) | `--border-size-2` (2 px) |
+| Fine-line drawing | 48 px or more | `--border-size-0-75` to `--border-size-1` | The same |
+
+- Parallel lines keep twice their weight between them, and 3 px at least. A closed shape is at least 4 px across and a dot 3 px. Anything finer fills in on paper.
+- A line stops where it passes behind something. Don’t cover it with a patch of ground color, which shows on the next ground.
+- Freehand lines wander 1 or 2 px off a true curve. The wobble is in the path, never in the weight.
+- An arrow has an open head with round ends. A dimension ends in a tick at each side, with its value in a gap in the line. No head is filled.
+- What a dashed or dotted line means is the same in a drawing as anywhere: see [Lines and patterns](../lines/page.mdx).
+
+## Fills
+
+| Fill | In | On paper |
+| --- | --- | --- |
+| None: the ground shows through | Everything, by default | White |
+| Solid ink | A small part that matters | Black |
+| The sticker’s face, `--primary1` | Stickers only | White |
+| Dot screen or hatch, in the drawing’s ink | Technical figures, diagrams and maps, for a material or an area | Kept |
+
+Behind a mark there may be one flat shape, the blob mount: a disc in `--secondary9` over one in `--secondary7`. It carries a logo in a [CTA Block](../../page/cta-block/page.mdx) or one [Stat](../../data/stat/page.mdx) to a page. Never on `forest` or a solid field, and it doesn’t print.
+
+## Stickers
+
+- The halo is what lifts a sticker off any ground, so it needs no shadow. See [SURFACE-13](../surfaces/page.mdx#SURFACE-13) for its width and where it may lie. It is a path in the drawing, never a stroke or an outline added by CSS.
+- A sticker is a small ground of its own, so it looks the same everywhere. On a page ground it follows light and dark. In a field or on `night` it stays light.
+- A bare drawing has no halo and takes the ink of its ground. Keep it off patterns.
+- A sticker may sit on a heading, or hang from the edge of a [Marquee](../../page/marquee/page.mdx). It never covers a word.
+- Below 360 px use the small size, or leave it out.
+
+## Trails
+
+A trail is a wandering dashed line, with a circle where it starts and a triangle where it ends. [CTA Block](../../page/cta-block/page.mdx), [Hero](../../page/hero/page.mdx) and [Empty State](../../content/empty-state/page.mdx) draw it.
+
+- It ends by the one thing to do next. It is never a border or a divider between two equals.
+- It breaks 8 px before any word and after it. If it would touch type, it goes.
+- It is its element’s one ornament. An empty state has a trail or a sticker, never both.
+- It is not a route. A trail people follow on foot is on a [Map](../../data/map/page.mdx).
+
+## Icons
+
+| `size` | Drawn at | For |
+| --- | --- | --- |
+| `inline` | 16 px | Beside text, chevrons, close, inside fields and most buttons |
+| `tag` | 20 px | A header, a tag, a map’s controls |
+| `block` | 36 px | The head of a feature or an empty place |
+
+- A size grows with the reader’s text and with nothing else. Icons beside each other are one size.
+- Each size has its own weight, so an icon matches the line weight of the rules around it. On hover it takes the next weight at the same size.
+- An icon beside a label adds speed, not meaning. If the label is clear without it, it may go.
+- Put an icon in a circle only where the circle means something: a button, or a marker on a map.
+- Glyphs that point along the line, such as `chevron_right`, `arrow_forward` and `undo`, mirror in right-to-left text by themselves.
+
+Some meanings are easy to mix up:
+
+| Glyph | Means | Not |
+| --- | --- | --- |
+| `close` | Take out of view, clear, take off a list | Delete |
+| `delete` | End a thing for good | Close |
+| `undo` | Take back the last act | Start again |
+| `restart_alt` | Put everything back as it was | Undo |
+| `expand_more` | Opens a list or a menu | Unfold a panel, which has the disclosure glyph of the [Accordion](../../disclosure/accordion/page.mdx) |
+| `chevron_right` | Go on, or into | Submit |
+| `arrow_forward` | Submit what was typed | A link |
+| `check` | Chosen, or included | “Done”, which is a toast |
+| `help` | A hint is here | The status ○ with an i |
+| `history` | Past versions | Undo |
+| `visibility` | Look without changing | |
+| `more_horiz` | The rest of these | A site’s menu, which is `menu` |
+
+Four things are drawn by the system and aren’t in the set: the disclosure glyph, the four status glyphs, long arrows with an open head, and the marks of other services. ▲ and ▼ are type.
+
+## Photographs
+
+People, places, plants and work, in the light they were seen in.
+
+| Token | Shape | For |
+| --- | --- | --- |
+| `--ratio-photo` | 3:2 | Most photos |
+| `--ratio-widescreen` | 16:9 | Video, wide scenes |
+| `--ratio-portrait` | 3:4 | A species, a person |
+| `--ratio-square` | 1:1 | Products, thumbnails |
+
+- One shape to a grid. Choose the crop by hand when a face or a flower would be cut.
+- A photo has a `--radius-2-25` corner and no frame. On paper it gets a thin one, since a pale sky would run into the page.
+- One that runs from edge to edge has square corners and a band of its own.
+- A circle is for people’s [Avatars](../../feedback/avatar/page.mdx) alone.
+- Photos sit on a page ground, on `night` in a [Hero](../../page/hero/page.mdx), or in a `forest` or `royal` field. The other fields are too loud beside one.
+- Give every image its `width` and `height`. A control on a photo has an opaque face: `onMedia` on an `iconOnly` Button.
+- A video shows a still with a play button and never starts by itself.
+- Content photos print in gray with their caption. Decorative ones don’t print.
+
+How to write alt text, a caption and a credit is in [Voice](../voice/page.mdx).

@@ -26,7 +26,7 @@ import { Inline } from '../inline/Inline'
  * doesn't print; the caption prints start-aligned.
  */
 
-/** The §11.9 builds an email takes: A editorial (type only, or the media hero with its photo) and C split photo. */
+/** The builds an email takes: A editorial (type only, or the media hero with its photo) and C split photo. */
 export type HeroKind = 'editorial' | 'split'
 
 interface HeroCommonProps {
@@ -36,21 +36,21 @@ interface HeroCommonProps {
    * pill (pass `size="xl"` to its Button). Default `false`.
    */
   transactional?: boolean
-  /** Primary Radix scale for the hero's scope: the lede, the eyebrow and the outline twin. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale for the hero's scope: the lede, the eyebrow and the outline twin. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale for the hero's scope: the title (`--role-heading`). Never defaulted. */
   secondary?: RadixScale
   /**
    * Wayfinding above the title. Text (a string or number) is set as an
-   * eyebrow: `type-eyebrow` caps in `--primary12`, authored in sentence
+   * eyebrow: `typeEyebrow` caps in `--primary12`, authored in sentence
    * case. Any element passes through as given (an email `Text`, a `Badge`).
    */
   wayfinding?: React.ReactNode
-  /** The `h1`: `type-display` in `--role-heading`, about 20ch, in 2–3 lines. Real text, never on a photo. */
+  /** The `h1`: `typeDisplay` in `--role-heading`, about 20ch, in 2–3 lines. Real text, never on a photo. */
   title: React.ReactNode
   /** The title's `id`. */
   titleId?: string
-  /** The lede: `type-lead` in `--primary12`. */
+  /** The lede: `typeLead` in `--primary12`. */
   lede?: React.ReactNode
   /**
    * The action Buttons (email `Button`s): one `solid` pill (`size="lg"`)
@@ -240,7 +240,7 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
 /**
  * The email's one hero, with its single `h1`: the opening statement of a
  * receipt, a confirmation or an appeal, in the web Hero's parts, type, inks
- * and gaps, resolved in the hero's own scope [D148]. Place it first in the
+ * and gaps, resolved in the hero's own scope. Place it first in the
  * email's first Section (in a `Ground` band for another preset): the
  * Section is the web hero's band and container, so the band's own padding
  * and `preset` are the Section's and the Ground's.

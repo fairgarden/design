@@ -1,12 +1,12 @@
 # Section Divider
 
-The seam between two bands, or a pause inside one: the straight cut, the seam rules, and the page's one shaped edge, the hill or the hatched fringe.
+What stands between two bands, or breaks up a long one: a rule, a small ornament, or the page’s one shaped edge.
 
 ```tsx
 import { SectionDivider } from '@fairgarden/design/page/section-divider'
 ```
 
-Render a band seam (`seam`, `page-seam`, `hill`, `fringe`) as the **first child of the lower band's** `<Ground kind="band">`, whose block padding is `--fgd-space-section`. The divider takes that band's colors and sits on its top edge. `chrome` and `pause` sit in the flow where you place them. The default, `straight`, renders nothing: the change of ground is the cut.
+Render a band seam (`seam`, `page-seam`, `hill`, `fringe`) as the **first child of the lower band’s** `<Ground kind="band">`, whose block padding is `--fgd-space-section`. The divider takes that band’s colors and sits on its top edge. `chrome` and `pause` sit in the flow where you place them. The default, `straight`, renders nothing: the change of ground is the cut.
 
 ## Seams and pauses
 
@@ -14,7 +14,7 @@ import { DemoSectionDividerSeams } from './demos/seams'
 
 <DemoSectionDividerSeams.Title />
 
-Two different page grounds meet across the `page-seam` hairline, in the lower band's hairline color, in light and dark mode alike. Leave it out when the lower band opens with an eyebrow rule. Two bands on the same ground take the `seam` rule. A `pause` breaks one long band once, with a dotted run, or with the rule–dot–rule or dot-and-star ornament in the accent color. It never sits at a boundary.
+A `page-seam` between two page grounds, a `seam` between two bands on the same one, and the three kinds of `pause`: a dotted run, a rule with a dot in it, and a dot and star, the last two in the accent color.
 
 <DemoSectionDividerSeams />
 
@@ -26,7 +26,7 @@ import { DemoSectionDividerHill } from './demos/hill'
 
 <DemoSectionDividerHill.Title />
 
-The hill sits only on the night media hero's lower seam, where tone separates the two grounds. The page ground below rises into the night band as one asymmetric curve, cresting at two thirds of the width. It stands 4.6% of the width high, clamped between 12 and 64 px, and no rule runs under it. The height joins the lower band's top padding. On a dark page, in print and in forced colors it drops for the straight seam. Use it for editorial and reference pages, once per page.
+The page ground below rises into the night band as one long curve, highest at two thirds of the width. It is 4.6% of the width tall, from 12 to 64 px, and its height is added to the lower band’s top padding.
 
 <DemoSectionDividerHill />
 
@@ -38,11 +38,31 @@ import { DemoSectionDividerFringe } from './demos/fringe'
 
 <DemoSectionDividerFringe.Title />
 
-The fringe hangs short ticks from the night band's edge in light mode. It can sit on the footer's top edge, in the night band's ink, or under the media hero, in the page ground's ink. The ticks repeat at a fixed pitch and never stretch. Like the hill it drops on a dark page and in print, and the two share the page's one shaped edge.
+Short ticks hang from the night band’s edge: on the footer’s top edge in the night band’s ink, or under the media hero in the page ground’s. The ticks repeat at a fixed pitch and never stretch.
 
 <DemoSectionDividerFringe />
 
 [See Demo](./demos/fringe/)
+
+## System
+
+<Rules>
+
+<Rule id="SECTION-DIVIDER-1">**Two page grounds meet at `page-seam`, two bands on one ground at `seam`.** The first is a hairline in the lower band’s color, in light mode and in dark. Use neither where the lower band opens with an eyebrow and its rule.</Rule>
+
+<Rule id="SECTION-DIVIDER-2">**A `pause` breaks up one long band, once.** It never stands where two bands meet, and never takes the place of a heading.</Rule>
+
+<Rule id="SECTION-DIVIDER-3">**`chrome` is the rule of a header or a footer.** It is 1 px in `--role-rule`. `heavy`, 2 px in `--primary12`, is for technical pages alone.</Rule>
+
+<Rule id="SECTION-DIVIDER-4">**The hill and the fringe share one place on a page.** The hill goes under the night media hero of an article or a reference page. The fringe goes on the edge of the night band on a campaign page.</Rule>
+
+<Rule id="SECTION-DIVIDER-5">**No rule runs along a hill or a fringe.** The change of tone is the line there.</Rule>
+
+<Rule id="SECTION-DIVIDER-6">**Where tone doesn’t separate, a shaped edge is a straight rule.** That is on a dark page, on paper and in forced colors. The Divider makes the change itself.</Rule>
+
+</Rules>
+
+See also [BAND-10](../../overview/grounds/page.mdx#BAND-10) (two page grounds meet at a hairline), [LINE-11](../../overview/lines/page.mdx#LINE-11) (one shaped edge to a page) and [What may meet](../../overview/grounds/page.mdx#what-may-meet).
 
 ## API Reference
 
@@ -51,8 +71,6 @@ import { TypesSectionDivider } from './types'
 <TypesSectionDivider />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.2 (section divider and shaped edge), §4.9 (edge geometry) and D179, D189 (seams, the hill).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

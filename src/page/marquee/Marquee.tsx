@@ -63,7 +63,7 @@ export const marquee = cva(styles.base, {
 
 type MarqueeVariants = VariantProps<typeof marquee>
 
-/** The fields a marquee may sit in [D180]: `forest` (default), `leaf` or `amber`, within their rations. */
+/** The fields a marquee may sit in: `forest` (default), `leaf` or `amber`, within their rations. */
 export type MarqueeField = 'forest' | 'leaf' | 'amber'
 
 interface MarqueeCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
@@ -83,7 +83,7 @@ interface MarqueeCommonProps extends Omit<React.ComponentPropsWithRef<'section'>
   drawing?: React.ReactNode
   /**
    * Primary Radix scale: the phrases, dots and rules. Never defaulted;
-   * omitted, it inherits the scope or the field's defaults [D133].
+   * omitted, it inherits the scope or the field's defaults.
    */
   primary?: MarqueeVariants['primary']
   /** Secondary Radix scale: accepted for the shared contract; unused. Never defaulted. */
@@ -99,7 +99,7 @@ interface MarqueeStaticProps extends MarqueeCommonProps {
   kind?: 'static'
   /**
    * The phrases sit in a full-container field (default `true`); `false`
-   * runs them on the page ground [D180].
+   * runs them on the page ground.
    */
   fielded?: boolean
   /** The field preset. Default `forest`. */
@@ -124,7 +124,7 @@ function Dot() {
 }
 
 /**
- * The marquee band. It never scrolls, clips or animates [D169]: every
+ * The marquee band. It never scrolls, clips or animates: every
  * phrase shows whole. In print the phrases print once, centered, between two
  * 1.5 pt rules, and the field's fill drops.
  */

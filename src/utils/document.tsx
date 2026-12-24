@@ -12,8 +12,8 @@ import type { RadixScale } from './scales'
  */
 
 /**
- * The bright fields a page's browser chrome can take [D248]: the solid
- * fields, each one color in both modes (fixed-mode surfaces, §1.4.2).
+ * The bright fields a page's browser chrome can take: the solid
+ * fields, each one color in both modes (fixed-mode surfaces).
  */
 export const themeFields = ['leaf', 'amber', 'clay', 'pink', 'royal', 'brick'] as const satisfies readonly FieldPreset[]
 export type ThemeField = (typeof themeFields)[number]
@@ -62,8 +62,7 @@ export const viewport: DocumentViewport = documentViewport()
 /**
  * The document's own head tags, inside the root layout's `<head>`: the
  * `text-scale` meta, so text follows the reader's text size where the
- * browser passes it on (Apple devices follow theirs through the reset,
- * [D247]). Here rather than in a framework's metadata, which can stream
+ * browser passes it on (Apple devices follow theirs through the reset,). Here rather than in a framework's metadata, which can stream
  * into `<body>` after the page is first laid out.
  */
 export function DocumentHead(): React.ReactElement {

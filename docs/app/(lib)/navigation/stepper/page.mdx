@@ -6,7 +6,7 @@ Where a multi-step form stands: a membership application, an onboarding, a donat
 import { Stepper, StepperStep } from '@fairgarden/design/navigation/stepper'
 ```
 
-Composed of `StepperStep`s in order, each with its name and an optional line under it; a step’s state follows the stepper’s `current`, or its own `state`. The list shows done steps done (the selection fill with a check, a button back to it), current (its number ringed) and to come. The path between them is solid where walked and dashed ahead, the system’s line for a path. Moving on draws the solid line to the next marker, and going back draws it in again; the steps themselves change at once. Below 640 px of it only the current step keeps its name, under “Step 2 of 4”. A done step that is pressed becomes the current one and keeps the focus; to send focus on to the step’s first question, move it as the step changes.
+Compose it of `StepperStep`s in order, each with its name and an optional line under it. A step’s state follows the stepper’s `current`, or its own `state`. With `onStepChange`, a done step is a button back to it. Pressed, it becomes the current one and keeps the focus. To send focus on to the step’s first question, move it as the step changes.
 
 ## A membership application
 
@@ -19,6 +19,30 @@ Put it above a [Form](../../forms/form/page.mdx) with Back and Next [Buttons](..
 <DemoStepperSignup phone />
 
 [See Demo](./demos/signup/)
+
+## System
+
+<Rules>
+
+<Rule id="STEPPER-1">**It counts the steps of one form.** Not the pages of a site, which have a [Breadcrumb](../breadcrumb/page.mdx), and not a task that runs by itself, which has [Progress](../../feedback/progress/page.mdx).</Rule>
+
+<Rule id="STEPPER-2">**It says in words where somebody is.** “Step 2 of 4” stands over the steps at every width.</Rule>
+
+<Rule id="STEPPER-3">**A step is named for what it asks.** A word or two in sentence case: “Contact details”. The line under it may say how long it takes: “2 minutes”.</Rule>
+
+<Rule id="STEPPER-4">**Done, current and to come each have their own marker.** Done is a check on the selection fill. Current is its number in a 3 px ink ring, with the name in bold. To come is a muted number in a 1 px ring.</Rule>
+
+<Rule id="STEPPER-5">**The way walked is solid, and the way ahead is dashed.** 2 px of ink against 1 px of `--role-rule`. Moving on draws the line to the next marker, and going back draws it in again.</Rule>
+
+<Rule id="STEPPER-6">**Only a step that is done can be pressed.** It leads back to what was answered. A step ahead is never a button.</Rule>
+
+<Rule id="STEPPER-7">**In a narrow place only the current step keeps its name.** That is below 640 px of its own width. The others keep their markers, and their names for a screen reader.</Rule>
+
+<Rule id="STEPPER-8">**On paper it prints as it stands.** The way ahead is dashed in black.</Rule>
+
+</Rules>
+
+See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (a dashed line is a path) and [CONTROL-14](../../overview/controls/page.mdx#CONTROL-14) (one submit to a form, last in its source).
 
 ## API Reference
 
@@ -37,8 +61,6 @@ import { TypesStepper, TypesStepperAdditional } from './types'
 <TypesStepperAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.19 (stepper).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

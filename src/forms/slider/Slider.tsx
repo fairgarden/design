@@ -88,12 +88,12 @@ export type SliderProps<Value extends number | readonly number[] = number | read
     stepped?: SliderVariants['stepped']
     /**
      * Primary Radix scale: every part (track edge, indicator, thumb edge,
-     * ticks, value). Never defaulted; omitted, it inherits the scope [D133].
+     * ticks, value). Never defaulted; omitted, it inherits the scope.
      */
     primary?: SliderVariants['primary']
     /** Secondary Radix scale: unused by the slider itself. Never defaulted. */
     secondary?: SliderVariants['secondary']
-    /** The field label, above the track; title case up to about four words [D160]. */
+    /** The field label, above the track; title case up to about four words. */
     label?: React.ReactNode
     /**
      * Formats the value readout at the right end of the label row, e.g. a

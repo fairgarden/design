@@ -13,7 +13,7 @@ import styles from './search-dialog.module.css'
 /**
  * On both roots: the trigger (the page scope) and the popup (the overlay
  * scope). Axes: `primary`, `secondary` → scales module classes, never
- * defaulted [D133].
+ * defaulted.
  */
 export const searchDialog = cva(styles.base, {
   variants: {

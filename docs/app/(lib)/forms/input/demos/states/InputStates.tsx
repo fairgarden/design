@@ -22,8 +22,8 @@ export function InputStates() {
         <Input type="email" placeholder="Email address…" />
       </Field>
       <Field>
-        <FieldLabel>Donation</FieldLabel>
-        <Input inputMode="decimal" prefix="$" suffix="USD" defaultValue="50" />
+        <FieldLabel>Trail Length</FieldLabel>
+        <Input inputMode="decimal" prefix="≈" suffix="km" defaultValue="50" />
       </Field>
       <Field>
         <FieldLabel>Find a Trail</FieldLabel>

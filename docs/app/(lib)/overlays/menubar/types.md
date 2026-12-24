@@ -18,24 +18,24 @@ as a labelled group.
 | collapsedLabel\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The single trigger's label below --lg-n-above, where the menus collapse&#xA;into one menu of labelled groups: "Menu". Title case.                                                                                                                                               |
 | collapsedPopupProps | `MenuPopupProps`                                                                                                                                                                                                                                                                                                                                   | -       | Props for the collapsed menu's popup.                                                                                                                                                                                                                                           |
 | morph               | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The outline morph for every menu of the bar: a press grows the&#xA;trigger's ring (or box) into the popup's frame, and Escape, a choice&#xA;or an outside press shrinks it back; moving between menus stays&#xA;instant. Default `true`; `false` opens and closes them at once. |
-| primary             | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar: triggers, rule, open bar and ring. Never defaulted \[D133].                                                                                                                                                                                    |
+| primary             | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar: triggers, rule, open bar and ring. Never defaulted.                                                                                                                                                                                            |
 | secondary           | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for the bar. Never defaulted.                                                                                                                                                                                                                             |
 
 ### MenubarMenu
 
-One menu of the bar: a `type-button-sm` trigger and a Menu popup of its
+One menu of the bar: a `typeButtonSm` trigger and a Menu popup of its
 items. Inside the collapsed menu it renders as a MenuGroup under a
 MenuGroupLabel of the same label.
 
 **MenubarMenu Props:**
 
-| Prop       | Type              | Default | Description                                                                                                                                      |
-| :--------- | :---------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
-| label      | `React.ReactNode` | -       | The trigger's label, authored in title case with no tracking ("File",&#xA;"Edit", "View Options") \[D160, D165]; the group label when collapsed. |
-| morph      | `boolean`         | -       | The outline morph for this menu. Default: the Menubar's `morph`.                                                                                 |
-| popupProps | `MenuPopupProps`  | -       | Props for the menu's popup (placement, color axes).                                                                                              |
-| disabled   | `boolean`         | -       | Disables the trigger.                                                                                                                            |
-| children   | `React.ReactNode` | -       | The menu's items: MenuItem, MenuCheckboxItem, MenuRadioGroup, MenuSubmenu …                                                                      |
+| Prop       | Type              | Default | Description                                                                                                                        |
+| :--------- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------- |
+| label      | `React.ReactNode` | -       | The trigger's label, authored in title case with no tracking ("File",&#xA;"Edit", "View Options"); the group label when collapsed. |
+| morph      | `boolean`         | -       | The outline morph for this menu. Default: the Menubar's `morph`.                                                                   |
+| popupProps | `MenuPopupProps`  | -       | Props for the menu's popup (placement, color axes).                                                                                |
+| disabled   | `boolean`         | -       | Disables the trigger.                                                                                                              |
+| children   | `React.ReactNode` | -       | The menu's items: MenuItem, MenuCheckboxItem, MenuRadioGroup, MenuSubmenu …                                                        |
 
 ## Additional Types
 
@@ -53,7 +53,7 @@ Props for MenubarMenu: Base UI Menu.Root props plus the trigger label and the po
 type MenubarMenuProps = {
   /**
    * The trigger's label, authored in title case with no tracking ("File",
-   * "Edit", "View Options") [D160, D165]; the group label when collapsed.
+   * "Edit", "View Options"); the group label when collapsed.
    */
   label: React.ReactNode;
   /** Disables the trigger. */

@@ -50,7 +50,7 @@ export interface PageFrameProps extends Omit<React.ComponentPropsWithRef<'div'>,
   toc?: React.ReactNode
   children?: React.ReactNode
   footer?: React.ReactNode
-  /** The place of a docked panel, last in the frame, where the layout has one [D281]. */
+  /** The place of a docked panel, last in the frame, where the layout has one. */
   panelPlace?: React.ReactNode
   preset?: PageGroundPreset
   mainId: string

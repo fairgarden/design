@@ -81,7 +81,7 @@ export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> 
   kind?: SwitchVariants['kind']
   /**
    * Primary Radix scale: the off track and thumb, label and state word.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: SwitchVariants['primary']
   /**
@@ -91,11 +91,11 @@ export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> 
   secondary?: SwitchVariants['secondary']
   /** Class for the row (the `base` part). */
   className?: string
-  /** The label: name the setting, not the action, in title case [D160]. */
+  /** The label: name the setting, not the action, in title case. */
   children?: React.ReactNode
   /** Optional helper text under the label, in sentence case. */
   description?: React.ReactNode
-  /** The state words beside the track: "On" and "Off". Set in `type-label` caps. */
+  /** The state words beside the track: "On" and "Off". Set in `typeLabel` caps. */
   stateLabels: SwitchStateLabels
   /** The state word while `aria-busy` is set: "Saving…". Omitted, the state's own word stays. */
   busyLabel?: React.ReactNode
@@ -104,9 +104,9 @@ export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> 
 /**
  * A Base UI Switch for a setting that takes effect the moment it flips.
  * Off → on changes position, thumb shape (ring → disc), edge weight and
- * fill, so state is never fill alone [D15]. While the change is saving,
+ * fill, so state is never fill alone. While the change is saving,
  * pass `aria-busy`: the state word reads `busyLabel` and the switch is
- * inert; on failure revert `checked` and explain in a toast (§10.17).
+ * inert; on failure revert `checked` and explain in a toast.
  */
 export function Switch(props: SwitchProps) {
   const {

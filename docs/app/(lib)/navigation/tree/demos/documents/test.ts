@@ -26,7 +26,7 @@ test('documents opens and closes folders from the keyboard and picks a document'
   const preview = await openPreview(page)
   const tree = preview.getByRole('tree', { name: 'Documents' })
 
-  // Hover is an ink on the name, never a fill: the row keeps the ground it sits on [D181].
+  // Hover is an ink on the name, never a fill: the row keeps the ground it sits on.
   const bylawsRow = tree.getByRole('treeitem', { name: /^Bylaws/ }).locator('> *').first()
   const rest = await bylawsRow.evaluate((row) => getComputedStyle(row).backgroundColor)
   await bylawsRow.hover()

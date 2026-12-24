@@ -38,7 +38,7 @@ type ReturnValue = string;
 
 ### Calendar
 
-One month of days to pick from (§10.23).
+One month of days to pick from.
 
 **Calendar Props:**
 
@@ -52,7 +52,7 @@ One month of days to pick from (§10.23).
 | onMonthChange   | `((month: string) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called when the month in view changes.                                                                                                                                                                                                                                                                                     |
 | onSelect\*      | `((date: string) => void)`                                                                                                                                                                                                                                                                                                                         | -       | Called with the day picked.                                                                                                                                                                                                                                                                                                |
 | previousLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The previous month button's name: "Previous month".                                                                                                                                                                                                                                                                        |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the days and the rules. Never defaulted \[D133].                                                                                                                                                                                                                                                      |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the days and the rules. Never defaulted.                                                                                                                                                                                                                                                              |
 | range           | `{ start: string \| null; end: string \| null }`                                                                                                                                                                                                                                                                                                   | -       | A picked range, drawn as a band from start to end.                                                                                                                                                                                                                                                                         |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked day's fill. Never defaulted.                                                                                                                                                                                                                                                             |
 | weekStart       | `number`                                                                                                                                                                                                                                                                                                                                           | -       | The day the week starts on, 0 Sunday to 6 Saturday. Default: the locale region's.                                                                                                                                                                                                                                          |
@@ -63,7 +63,7 @@ One month of days to pick from (§10.23).
 
 ### DateField
 
-A date, picked from a calendar (§10.23).
+A date, picked from a calendar.
 
 **DateField Props:**
 
@@ -80,7 +80,7 @@ A date, picked from a calendar (§10.23).
 | nextLabel      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The calendar's next month button: "Next month".                                           |
 | placeholder    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the box shows with no date: "Choose a date".                                         |
 | previousLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The calendar's previous month button: "Previous month".                                   |
-| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted \[D133].               |
+| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted.                       |
 | secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked day's fill. Never defaulted.                            |
 | weekStart      | `number`                                                                                                                                                                                                                                                                                                                                           | -       | The day the week starts on, 0 Sunday to 6 Saturday. Default: the locale region's.         |
 | min            | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The first day that can be picked, `YYYY-MM-DD`.                                           |
@@ -90,7 +90,7 @@ A date, picked from a calendar (§10.23).
 
 ### DateRangeField
 
-A range of dates, its first then its last day picked from one calendar (§10.23).
+A range of dates, its first then its last day picked from one calendar.
 
 **DateRangeField Props:**
 
@@ -107,7 +107,7 @@ A range of dates, its first then its last day picked from one calendar (§10.23)
 | nextLabel      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The calendar's next month button: "Next month".                                           |
 | placeholder    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What the box shows with no date: "Choose a date".                                         |
 | previousLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The calendar's previous month button: "Previous month".                                   |
-| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted \[D133].               |
+| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted.                       |
 | secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked day's fill. Never defaulted.                            |
 | startName      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the first day under this name.                                                      |
 | weekStart      | `number`                                                                                                                                                                                                                                                                                                                                           | -       | The day the week starts on, 0 Sunday to 6 Saturday. Default: the locale region's.         |
@@ -132,18 +132,18 @@ type ReturnValue = boolean;
 
 ### TimeField
 
-A time of day (§10.23): the browser's time input in the field box, so a
+A time of day: the browser's time input in the field box, so a
 phone opens its own picker. Its value is `HH:MM` (24-hour), whatever the
 reader's clock shows. `step` is in seconds (900 for quarter hours).
 
 **TimeField Props:**
 
-| Prop        | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                 |
-| :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------- |
-| label       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The field's label: "Start time".                                            |
-| description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Help under the field.                                                       |
-| primary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted \[D133]. |
-| secondary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked day's fill. Never defaulted.              |
+| Prop        | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                         |
+| :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------ |
+| label       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The field's label: "Start time".                                    |
+| description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Help under the field.                                               |
+| primary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the box, the calendar's days. Never defaulted. |
+| secondary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked day's fill. Never defaulted.      |
 
 ## Additional Types
 
@@ -191,7 +191,7 @@ type CalendarProps = {
   weekStart?: number;
   /** Focus the picked day (or today) when the calendar mounts, as in a field's panel. */
   autoFocus?: boolean;
-  /** Primary Radix scale: the days and the rules. Never defaulted [D133]. */
+  /** Primary Radix scale: the days and the rules. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -279,7 +279,7 @@ type DateFieldProps = {
   isDateDisabled?: (date: string) => boolean;
   /** The day the week starts on, 0 Sunday to 6 Saturday. Default: the locale region's. */
   weekStart?: number;
-  /** Primary Radix scale: the box, the calendar's days. Never defaulted [D133]. */
+  /** Primary Radix scale: the box, the calendar's days. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -382,7 +382,7 @@ type DateRangeFieldProps = {
   isDateDisabled?: (date: string) => boolean;
   /** The day the week starts on, 0 Sunday to 6 Saturday. Default: the locale region's. */
   weekStart?: number;
-  /** Primary Radix scale: the box, the calendar's days. Never defaulted [D133]. */
+  /** Primary Radix scale: the box, the calendar's days. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -473,7 +473,7 @@ Props for TimeField: the label and the browser time input's own props.
 
 ```typescript
 type TimeFieldProps = {
-  /** Primary Radix scale: the box, the calendar's days. Never defaulted [D133]. */
+  /** Primary Radix scale: the box, the calendar's days. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

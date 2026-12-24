@@ -67,12 +67,12 @@ export const sectionHeader = cva(styles.base, {
 
 type SectionHeaderVariants = VariantProps<typeof sectionHeader>
 
-/** The six §11.8 builds. */
+/** The six builds. */
 export type SectionHeaderKind = NonNullable<SectionHeaderVariants['kind']>
 
-/** The "See all" link: a standalone link in `type-label` caps with a trailing arrow. */
+/** The "See all" link: a standalone link in `typeLabel` caps with a trailing arrow. */
 export interface SectionHeaderSeeAll {
-  /** The destination; a short absolute URL also prints after the label (§7.6). */
+  /** The destination; a short absolute URL also prints after the label. */
   href: string
   /** The link's words, "See all", authored in sentence case; the CSS sets the caps. */
   label: React.ReactNode
@@ -82,14 +82,14 @@ export interface SectionHeaderSeeAll {
 
 type SectionHeaderCommonProps = Omit<useRender.ComponentProps<'div'>, 'children'> & {
   /**
-   * `band` (default): an `h2` in `type-h2`, the section head in
-   * `--role-heading`. `module`: an `h3` in `type-itemhead` in `--primary12`
-   * (an item head, not a section head [D60]).
+   * `band` (default): an `h2` in `typeH2`, the section head in
+   * `--role-heading`. `module`: an `h3` in `typeItemhead` in `--primary12`
+   * (an item head, not a section head).
    */
   level?: SectionHeaderVariants['level']
   /**
    * Primary Radix scale: the eyebrow, lede, module heading and rules. Never
-   * defaulted; omitted, it inherits the band or field [D133].
+   * defaulted; omitted, it inherits the band or field.
    */
   primary?: SectionHeaderVariants['primary']
   /**
@@ -102,7 +102,7 @@ type SectionHeaderCommonProps = Omit<useRender.ComponentProps<'div'>, 'children'
   heading: React.ReactNode
   /** The heading's `id`, for the band's `aria-labelledby`. */
   headingId?: string
-  /** Why it matters: `type-lead` in `--primary12`, capped at `--fgd-measure-reading`. */
+  /** Why it matters: `typeLead` in `--primary12`, capped at `--fgd-measure-reading`. */
   lede?: React.ReactNode
   /** Where to go next: below the lede at base, at the heading row's end from `--lg-n-above`. */
   seeAll?: SectionHeaderSeeAll
@@ -115,10 +115,10 @@ type SectionHeaderKindProps =
       /**
        * `editorial` (default): eyebrow, hairline, content. With an
        * eyebrow the header opens with its rule, so the band needs no
-       * page-seam hairline above it [D179].
+       * page-seam hairline above it.
        */
       kind?: 'editorial'
-      /** What kind of thing this is: `type-eyebrow` caps in `--primary12`, over its hairline. */
+      /** What kind of thing this is: `typeEyebrow` caps in `--primary12`, over its hairline. */
       eyebrow?: React.ReactNode
       kicker?: never
       art?: never
@@ -128,7 +128,7 @@ type SectionHeaderKindProps =
   | {
       /** `trailed`: a display-serif kicker threaded by the dashed trail; the heading centred below it. */
       kind: 'trailed'
-      /** The kicker: `type-kicker` in `--role-heading`, a section head. */
+      /** The kicker: `typeKicker` in `--role-heading`, a section head. */
       kicker: React.ReactNode
       eyebrow?: never
       art?: never
@@ -147,7 +147,7 @@ type SectionHeaderKindProps =
   | {
       /** `anchored`: a sticker drawing sitting on the heading, then an action. */
       kind: 'anchored'
-      /** The sticker (§6.14) at `--fgd-size-art-s`; its halo touches the heading's cap tops. */
+      /** The sticker at `--fgd-size-art-s`; its halo touches the heading's cap tops. */
       art: React.ReactNode
       eyebrow?: never
       kicker?: never
@@ -157,9 +157,9 @@ type SectionHeaderKindProps =
   | {
       /** `technical`: a mono section number and a caps label with a colon, over a rule. */
       kind: 'technical'
-      /** The section number, e.g. "03", in `type-data`. */
+      /** The section number, e.g. "03", in `typeData`. */
       number: React.ReactNode
-      /** The label, in `type-label` caps; the colon is added. */
+      /** The label, in `typeLabel` caps; the colon is added. */
       eyebrow: React.ReactNode
       kicker?: never
       art?: never
@@ -168,7 +168,7 @@ type SectionHeaderKindProps =
   | {
       /** `topic`: an icon and caps topic tag above the heading. */
       kind: 'topic'
-      /** The topic tag: a §10 Tag with its icon, which keeps its own module. */
+      /** The topic tag: a Tag with its icon, which keeps its own module. */
       topic: React.ReactNode
       eyebrow?: never
       kicker?: never
@@ -180,7 +180,7 @@ type SectionHeaderKindProps =
 export type SectionHeaderProps = SectionHeaderCommonProps & SectionHeaderKindProps
 
 /**
- * The entry-left `ornament-trail` (§4.7.1): an origin circle, a freehand
+ * The entry-left `ornament-trail`: an origin circle, a freehand
  * rise with one loop, then a level run stopping `--fgd-space-halo` before the
  * kicker. Fixed art, 120 × 56 px; decorative.
  */
@@ -225,7 +225,7 @@ function TrailTail() {
   )
 }
 
-/** "See all →": `type-label` caps, underlined at rest in `--role-accent`, with a `--fgd-size-hit` target. */
+/** "See all →": `typeLabel` caps, underlined at rest in `--role-accent`, with a `--fgd-size-hit` target. */
 function SeeAll({ href, label, render }: SectionHeaderSeeAll) {
   const url = printUrl(href)
   return useRender({

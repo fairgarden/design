@@ -36,7 +36,7 @@ export interface MotionProps {
   statusLabel: React.ReactNode
   /** Its parts: `MotionFacts`, `MotionTally`, Text. */
   children?: React.ReactNode
-  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the tally's bars (`--role-pill`). Never defaulted. */
   secondary?: RadixScale
@@ -46,7 +46,7 @@ export interface MotionProps {
 const tallies = new WeakMap<EmailScope['chain'], { total: number; locale: string; rows: number; seen: number }>()
 
 /**
- * Motion (§12.26) in email: a motion's result in the minutes or the notice
+ * Motion in email: a motion's result in the minutes or the notice
  * that it passed: its number, title and status badge, its facts, and the
  * tally, each choice's count beside a bar on an outlined track. Between
  * hairlines, its parts --size-px-3 apart, as on the web.
@@ -211,7 +211,7 @@ export interface MotionTallyRowProps {
   count: number
 }
 
-/** A bar's fill on an outlined track: a line and a fill, never a fill alone [D12]. */
+/** A bar's fill on an outlined track: a line and a fill, never a fill alone. */
 const barPaint = (read: Read): React.CSSProperties => ({
   backgroundColor: read('--role-pill'),
   WebkitPrintColorAdjust: 'exact',

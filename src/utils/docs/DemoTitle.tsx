@@ -7,7 +7,7 @@ export type DemoTitleProps = { slug?: string; children?: string }
 
 /**
  * The heading the demo factories render for `<DemoX.Title />`: an H3 in
- * type-subhead that links to itself, so a demo can be linked by its slug.
+ * typeSubhead that links to itself, so a demo can be linked by its slug.
  */
 export function DemoTitle({ slug, children }: DemoTitleProps) {
   return slug ? (

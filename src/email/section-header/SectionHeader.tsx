@@ -10,10 +10,10 @@ import { borderPx, px, sizePx, type Responsive } from '../../utils/email/tokens'
 import { typeLeading, typeNarrow, typePrint, typeRoles, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
-/** The §11.8 builds an email takes. */
+/** The builds an email takes. */
 export type SectionHeaderKind = 'editorial' | 'trailed' | 'scene' | 'technical'
 
-/** The "See all" link: a standalone link in `type-label` caps with a trailing arrow. */
+/** The "See all" link: a standalone link in `typeLabel` caps with a trailing arrow. */
 export interface SectionHeaderSeeAll {
   /** The destination. */
   href: string
@@ -23,12 +23,12 @@ export interface SectionHeaderSeeAll {
 
 interface SectionHeaderCommonProps {
   /**
-   * `band` (default): an `h2` in `type-h2`, the section head in
-   * `--role-heading`. `module`: an `h3` in `type-itemhead` in `--primary12`
-   * (an item head, not a section head [D60]).
+   * `band` (default): an `h2` in `typeH2`, the section head in
+   * `--role-heading`. `module`: an `h3` in `typeItemhead` in `--primary12`
+   * (an item head, not a section head).
    */
   level?: 'band' | 'module'
-  /** Primary Radix scale: the eyebrow, lede, module heading and rules. Never defaulted; omitted, it inherits the band or field [D133]. */
+  /** Primary Radix scale: the eyebrow, lede, module heading and rules. Never defaulted; omitted, it inherits the band or field. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the band heading and kicker (`--role-heading`), the "See all" underline (`--role-accent`) and its hover ink. Never defaulted. */
   secondary?: RadixScale
@@ -36,7 +36,7 @@ interface SectionHeaderCommonProps {
   heading: React.ReactNode
   /** The heading's `id`. */
   headingId?: string
-  /** Why it matters: `type-lead` in `--primary12`. */
+  /** Why it matters: `typeLead` in `--primary12`. */
   lede?: React.ReactNode
   /** Where to go next: below the lede. */
   seeAll?: SectionHeaderSeeAll
@@ -48,7 +48,7 @@ type SectionHeaderKindProps =
   | {
       /** `editorial` (default): eyebrow, hairline, content. */
       kind?: 'editorial'
-      /** What kind of thing this is: `type-eyebrow` caps in `--primary12`, over its hairline. */
+      /** What kind of thing this is: `typeEyebrow` caps in `--primary12`, over its hairline. */
       eyebrow?: React.ReactNode
       kicker?: never
       number?: never
@@ -56,7 +56,7 @@ type SectionHeaderKindProps =
   | {
       /** `trailed`: a display-serif kicker over the heading, both centred. */
       kind: 'trailed'
-      /** The kicker: `type-kicker` in `--role-heading`, a section head. */
+      /** The kicker: `typeKicker` in `--role-heading`, a section head. */
       kicker: React.ReactNode
       eyebrow?: never
       number?: never
@@ -71,9 +71,9 @@ type SectionHeaderKindProps =
   | {
       /** `technical`: a mono section number and a caps label with a colon, over a rule. */
       kind: 'technical'
-      /** The section number, e.g. "03", in `type-data`. */
+      /** The section number, e.g. "03", in `typeData`. */
       number: React.ReactNode
-      /** The label, in `type-label` caps; the colon is added. */
+      /** The label, in `typeLabel` caps; the colon is added. */
       eyebrow: React.ReactNode
       kicker?: never
     }
@@ -98,7 +98,7 @@ const faceMetrics: Record<string, { ascent: number; descent: number; cap: number
  * above its cap height and its last line below its baseline, in px, as the
  * browser lays the line out: ascent and descent rounded to the pixel, the
  * leading's top half floored. No email client trims, so the gaps the web
- * measures between trimmed parts [D74, D100] are measured from these.
+ * measures between trimmed parts are measured from these.
  */
 function trim(role: TypeRole, width: Width, read: Read): { top: number; bottom: number } {
   const spec = typeRoles[role]
@@ -113,16 +113,16 @@ function trim(role: TypeRole, width: Width, read: Read): { top: number; bottom: 
 
 const both = (value: (width: Width) => number): Responsive<number> => ({ wide: value('wide'), narrow: value('narrow') })
 
-/** `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content` [D100]. */
+/** `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content`. */
 const eyebrowRule = 14
 const eyebrowContent = 19
 /** The trail kicker's row: the trail art's 56 px height, the kicker centred in it. */
 const trailRow = 56
 
 /**
- * The opener of an email section (§11.8): eyebrow → heading → lede →
+ * The opener of an email section: eyebrow → heading → lede →
  * action, in the web SectionHeader's builds, inks and type, resolved in the
- * header's own scope [D148]. Gaps are the web's visual gaps: email clients
+ * header's own scope. Gaps are the web's visual gaps: email clients
  * don't trim text boxes, so each margin takes off the half-leading the web
  * trims, and the header's first and last lines keep theirs (a few px more
  * space above and below than on the web).
@@ -130,7 +130,7 @@ const trailRow = 56
  * `trailed` drops its `ornament-trail` (dashed SVG art email clients don't
  * all show): the kicker sits centred over the heading in the trail's row.
  * Left out: `anchored` (the sticker drawing and its halo set on the cap
- * height) and `topic` (the §10 Tag has no email twin). The heading row's
+ * height) and `topic` (the Tag has no email twin). The heading row's
  * "See all" at `--lg-n-above` is a page-frame rule an email never reaches;
  * its arrow keeps its rest weight on hover. Dropped: `render`, the `div`
  * props and `seeAll.render` (no Base UI in email).

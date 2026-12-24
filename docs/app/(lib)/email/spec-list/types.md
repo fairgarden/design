@@ -6,11 +6,11 @@
 
 ### SpecList
 
-The leader list (§8.3; the §12.7 leader sheet) in email: label, a dotted
+The leader list (the leader sheet) in email: label, a dotted
 leader, then the value right-aligned in tabular figures; receipt details,
-prices, dimensions. Labels are `type-label` in `--role-muted` (one weight
-lighter in dark scopes \[D170]), the leader `--role-rule`, values
-`--primary12`, resolved where the list sits \[D148].
+prices, dimensions. Labels are `typeLabel` in `--role-muted` (one weight
+lighter in dark scopes), the leader `--role-rule`, values
+`--primary12`, resolved where the list sits.
 
 Each pair is its own row of cells, so each leader starts at its own label
 and ends at its own value, on the label's baseline. Unlike the web, the
@@ -24,12 +24,12 @@ below 480 px, as the web does under 320 px of the list's width.
 
 **SpecList Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                               |
-| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------- |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope \[D133]. |
-| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused. Never defaulted.                                                           |
-| id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                         |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `SpecListItem`s.                                                                                          |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                       |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------ |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope. |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused. Never defaulted.                                                   |
+| id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                 |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `SpecListItem`s.                                                                                  |
 
 ### SpecListItem
 
@@ -39,10 +39,10 @@ list of one.
 
 **SpecListItem Props:**
 
-| Prop     | Type              | Default | Description                                                |
-| :------- | :---------------- | :------ | :--------------------------------------------------------- |
-| label\*  | `React.ReactNode` | -       | The caps label (`type-label`); author it in sentence case. |
-| children | `React.ReactNode` | -       | The value, in lining tabular figures.                      |
+| Prop     | Type              | Default | Description                                               |
+| :------- | :---------------- | :------ | :-------------------------------------------------------- |
+| label\*  | `React.ReactNode` | -       | The caps label (`typeLabel`); author it in sentence case. |
+| children | `React.ReactNode` | -       | The value, in lining tabular figures.                     |
 
 ## Additional Types
 
@@ -52,7 +52,7 @@ Props for SpecListItem: the label and the value.
 
 ```typescript
 type SpecListItemProps = {
-  /** The caps label (`type-label`); author it in sentence case. */
+  /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode;
   /** The value, in lining tabular figures. */
   children?: React.ReactNode;
@@ -65,7 +65,7 @@ Props for SpecList: the color axes and the items.
 
 ```typescript
 type SpecListProps = {
-  /** Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

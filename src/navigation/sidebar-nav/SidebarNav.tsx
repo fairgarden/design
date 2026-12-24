@@ -73,7 +73,7 @@ type SidebarNavVariants = VariantProps<typeof sidebarNav>
 
 /** One entry of the page tree: a group (top level, with `items`), a page, or a page with subpages. */
 export interface SidebarNavItem {
-  /** The link text, authored in sentence case; a group heading sets its own caps [D165]. */
+  /** The link text, authored in sentence case; a group heading sets its own caps. */
   title: string
   /** The page. Omitted on a group, whose heading is then plain text. */
   href?: string
@@ -102,7 +102,7 @@ export interface SidebarNavItem {
 type SidebarNavCollapsibleProps =
   | {
       /**
-       * Groups become independent Collapsibles, each heading with the D109
+       * Groups become independent Collapsibles, each heading with the disclosure
        * glyph; the group holding the current page opens by default. Default
        * `false`: every group open, no toggles.
        */
@@ -151,7 +151,7 @@ type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
     renderLink?: (href: string) => React.ReactElement
     /**
      * In the rail. Keep it in a preference the first render reads, so the
-     * page never paints the column and then the rail [D219]. Uncontrolled
+     * page never paints the column and then the rail. Uncontrolled
      * without it.
      */
     collapsed?: boolean
@@ -161,7 +161,7 @@ type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
     onCollapsedChange?: (collapsed: boolean) => void
     /** A page's count as words, read instead of the digits: "3 new", from a function given the count. Default: the digits. */
     countLabel?: Words<[count: number]>
-    /** Override the scope's primary. Never defaulted [D133]. */
+    /** Override the scope's primary. Never defaulted. */
     primary?: SidebarNavVariants['primary']
     /** Override the scope's secondary. Never defaulted. */
     secondary?: SidebarNavVariants['secondary']
@@ -206,8 +206,8 @@ function scrollParent(element: HTMLElement): HTMLElement | null {
 }
 
 /**
- * The docs page tree [D202]: a `nav` of groups, each a caps heading
- * (`type-label`, a link to the group's index page when it has one) over its
+ * The docs page tree: a `nav` of groups, each a caps heading
+ * (`typeLabel`, a link to the group's index page when it has one) over its
  * pages on a --role-hairline guide, groups split by hairline rules. The
  * current page takes `aria-current="page"`, the --border-size-2-25
  * start-edge bar and weight 700. The same component, from the same data,

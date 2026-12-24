@@ -90,7 +90,7 @@ interface NumberFieldOwnProps {
   roleDescription?: string
   /**
    * Primary Radix scale: group edge, dividers, glyphs and value. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: NumberFieldVariants['primary']
   /** Secondary Radix scale. Unused at rest; the danger scale while invalid. */
@@ -112,7 +112,7 @@ type KindProps =
        * −/+ buttons around a large mono value, for dashboards.
        */
       kind?: 'stepper'
-      /** The group's face becomes a nested `white` scope; patterned grounds only (§10.1). */
+      /** The group's face becomes a nested `white` scope; patterned grounds only. */
       plate?: boolean
     } & StepperProps)
   | ({ kind: 'amount'; plate?: boolean } & Partial<StepperProps>)
@@ -124,7 +124,7 @@ export type NumberFieldProps = RootProps & NumberFieldOwnProps & KindProps
 /**
  * A Base UI NumberField inside a `Field`. At the minimum or maximum the
  * matching cell is disabled; out-of-range errors read "Enter 1–12" with an
- * en dash [D32]. Use steppers for up to about 20 steps and tabular figures
+ * en dash. Use steppers for up to about 20 steps and tabular figures
  * throughout.
  */
 export function NumberField(props: NumberFieldProps) {

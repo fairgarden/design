@@ -6,7 +6,7 @@
 
 ### Pipeline
 
-Stages side by side, or one at a time on a phone (§8.19).
+Stages side by side, or one at a time on a phone.
 
 **Pipeline Props:**
 
@@ -15,7 +15,7 @@ Stages side by side, or one at a time on a phone (§8.19).
 | defaultStage    | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The stage first shown on a phone. Default: the first.                |
 | headingLevel    | `2 \| 3 \| 4`                                                                                                                                                                                                                                                                                                                                      | -       | The stage headings' level. Default 3.                                |
 | onStageChange   | `((stage: string) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called when the phone switcher shows another stage.                  |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                        |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the switcher's picked stage. Never defaulted. |
 | stage           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The stage shown on a phone, controlled.                              |
 | switcherLabel\* | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The phone switcher's accessible name: "Stage".                       |
@@ -24,7 +24,7 @@ Stages side by side, or one at a time on a phone (§8.19).
 
 ### PipelineStage
 
-One stage of a pipeline (§8.19).
+One stage of a pipeline.
 
 **PipelineStage Props:**
 
@@ -64,7 +64,7 @@ type PipelineProps = {
   onStageChange?: (stage: string) => void;
   /** The stage headings' level. Default 3. */
   headingLevel?: 2 | 3 | 4;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

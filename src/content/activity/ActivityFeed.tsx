@@ -33,13 +33,13 @@ type Variants = VariantProps<typeof activityFeed>
 
 /** Props for ActivityFeed: `ol` props and the color axes. */
 export type ActivityFeedProps = React.ComponentPropsWithRef<'ol'> & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** Who did what, and when, newest first (§12.24). */
+/** Who did what, and when, newest first. */
 export function ActivityFeed(props: ActivityFeedProps) {
   const { primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -50,8 +50,8 @@ export function ActivityFeed(props: ActivityFeedProps) {
 export type ActivityItemProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> & {
   /**
    * Who: their Avatar. Beside an `actor` it is hidden from assistive technology,
-   * which reads the name (§10.12), so it holds nothing to press. Without one the entry
-   * keeps its place on the spine with a ringed dot (§12.24).
+   * which reads the name, so it holds nothing to press. Without one the entry
+   * keeps its place on the spine with a ringed dot.
    */
   avatar?: React.ReactNode
   /** Who, by name: "Maya Ortiz". Left out when nobody did it: a deadline that passed, a step the app took. */
@@ -67,7 +67,7 @@ export type ActivityItemProps = Omit<React.ComponentPropsWithRef<'li'>, 'childre
   detail?: React.ReactNode
 }
 
-/** One thing done (§12.24). */
+/** One thing done. */
 export function ActivityItem(props: ActivityItemProps) {
   const { avatar, actor, children, time, detail, className, ...rest } = props
   return (

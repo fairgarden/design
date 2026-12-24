@@ -85,13 +85,13 @@ export const timelineEntry = cva(styles.entry, {
 
 type TimelineVariants = VariantProps<typeof timeline>
 
-/** The three timeline builds (§12.14). */
+/** The three timeline builds. */
 export type TimelineKind = 'trail' | 'agenda' | 'date-block'
 
 /** A milestone's stage: past and planned keep the waypoint X (told apart by words); current is "now". */
 export type TimelineStage = 'past' | 'current' | 'planned'
 
-/** The §4.7 marker set drawn on the spine. */
+/** The marker set drawn on the spine. */
 export type TimelineMarker = 'origin' | 'waypoint' | 'terminal' | 'current'
 
 interface TimelineContextValue {
@@ -108,7 +108,7 @@ TimelineContext.displayName = 'TimelineContext'
 /** Props for Timeline: `section` props, `render`, the kind, `ongoing` and the color axes. */
 export type TimelineProps = useRender.ComponentProps<'section'> & {
   /**
-   * `trail` (default): a straight dashed spine with the §4.7 markers
+   * `trail` (default): a straight dashed spine with the markers
    * (origin, waypoints, terminal, "now"). `agenda`: date heads, a scope
    * caption and sessions led by the » marker. `date-block`: a stacked
    * date block (month / day / weekday) in a fixed key column, no spine.
@@ -121,7 +121,7 @@ export type TimelineProps = useRender.ComponentProps<'section'> & {
   ongoing?: boolean
   /**
    * Primary Radix scale: markers, date keys, titles and text. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: TimelineVariants['primary']
   /**
@@ -137,7 +137,7 @@ export type TimelineProps = useRender.ComponentProps<'section'> & {
  * date-block), or `TimelineDay`s holding a `TimelineDateHead`, a
  * `TimelineScope` and a `TimelineList` of `TimelineSession`s (agenda). A
  * `TimelineCaption` defines the current marker. Entries never alternate
- * sides; the spine is always dashed [D174].
+ * sides; the spine is always dashed.
  */
 export function Timeline(props: TimelineProps) {
   const {
@@ -212,7 +212,7 @@ export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
    */
   stage?: TimelineStage
   /**
-   * The date key: a `time` element (`type-data`), or a `TimelineDateStack`
+   * The date key: a `time` element (`typeData`), or a `TimelineDateStack`
    * in the date-block kind. Above the title at base; a column left of the
    * spine from 768 px of container.
    */
@@ -258,7 +258,7 @@ export function TimelineEntry(props: TimelineEntryProps) {
 }
 
 /**
- * The §4.7 markers at the timeline size (§1.5.16), from the shared ornament
+ * The markers at the timeline size, from the shared ornament
  * utilities: origin, an open circle at --fgd-marker-timeline; waypoint, a
  * stroked X at --fgd-marker-waypoint; terminal, an open triangle at
  * --fgd-marker-timeline pointing along the spine; current, a solid dot at
@@ -289,7 +289,7 @@ function MarkerGlyph({ fixed }: { fixed?: TimelineMarker }) {
 /** Props for TimelineTitle: heading props and `render` (default `<h3>`). */
 export type TimelineTitleProps = useRender.ComponentProps<'h3'>
 
-/** The entry title: `type-itemhead` in `--primary12`, within the reading measure. Renders `<h3>`. */
+/** The entry title: `typeItemhead` in `--primary12`, within the reading measure. Renders `<h3>`. */
 export function TimelineTitle(props: TimelineTitleProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -304,7 +304,7 @@ export function TimelineTitle(props: TimelineTitleProps) {
 export type TimelineTitleLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * A linked entry's one link, inside `TimelineTitle`: a §9.3 title Link
+ * A linked entry's one link, inside `TimelineTitle`: a title Link
  * whose hit area stretches over the entry; the entry draws the ring.
  */
 export function TimelineTitleLink(props: TimelineTitleLinkProps) {
@@ -315,7 +315,7 @@ export function TimelineTitleLink(props: TimelineTitleLinkProps) {
 /** Props for TimelineText: `div` props and `render`. */
 export type TimelineTextProps = useRender.ComponentProps<'div'>
 
-/** The entry text: `type-body-ui` in `--primary12`. Put long entries in a Collapsible. */
+/** The entry text: `typeBodyUi` in `--primary12`. Put long entries in a Collapsible. */
 export function TimelineText(props: TimelineTextProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -331,7 +331,7 @@ export type TimelineCaptionProps = useRender.ComponentProps<'p'>
 
 /**
  * The legend line that defines the current marker, e.g. "● Today, 22 Sep
- * 2026" (§8.11): `type-caption` in `--primary12`. In print, write it as
+ * 2026": `typeCaption` in `--primary12`. In print, write it as
  * "As of 22 Sep 2026".
  */
 export function TimelineCaption(props: TimelineCaptionProps) {
@@ -346,11 +346,11 @@ export function TimelineCaption(props: TimelineCaptionProps) {
 
 /** Props for TimelineDateStack: `time` props, `render` and the three lines. */
 export type TimelineDateStackProps = Omit<useRender.ComponentProps<'time'>, 'children'> & {
-  /** The month, e.g. "Jul": `type-label` caps. */
+  /** The month, e.g. "Jul": `typeLabel` caps. */
   month: React.ReactNode
   /** The day of the month: a large data numeral. */
   day: React.ReactNode
-  /** The weekday, e.g. "Sat": `type-label` caps. */
+  /** The weekday, e.g. "Sat": `typeLabel` caps. */
   weekday?: React.ReactNode
 }
 
@@ -394,7 +394,7 @@ export function TimelineDay(props: TimelineDayProps) {
 /** Props for TimelineDateHead: heading props and `render` (default `<h3>`). */
 export type TimelineDateHeadProps = useRender.ComponentProps<'h3'>
 
-/** The agenda date head: `type-itemhead` in `--role-heading` (a group head). Renders `<h3>`. */
+/** The agenda date head: `typeItemhead` in `--role-heading` (a group head). Renders `<h3>`. */
 export function TimelineDateHead(props: TimelineDateHeadProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -465,7 +465,7 @@ export type TimelineSessionTitleProps = useRender.ComponentProps<'h4'> & {
   meta?: React.ReactNode[]
 }
 
-/** The session title, `type-itemhead` in `--primary12`, with its meta pipe-joined. Renders `<h4>`. */
+/** The session title, `typeItemhead` in `--primary12`, with its meta pipe-joined. Renders `<h4>`. */
 export function TimelineSessionTitle(props: TimelineSessionTitleProps) {
   const { render, ref, className, meta, children, ...rest } = props
   const fields = (meta ?? []).filter((field) => field != null && field !== false && field !== '')
@@ -496,7 +496,7 @@ export function TimelineSessionTitle(props: TimelineSessionTitleProps) {
 /** Props for TimelineMeta: paragraph props and `render`. */
 export type TimelineMetaProps = useRender.ComponentProps<'p'>
 
-/** A session's meta line: `type-caption` in `--primary12` ("Happening now", "Past"). */
+/** A session's meta line: `typeCaption` in `--primary12` ("Happening now", "Past"). */
 export function TimelineMeta(props: TimelineMetaProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -510,7 +510,7 @@ export function TimelineMeta(props: TimelineMetaProps) {
 /** Props for TimelineDescription: `div` props and `render`. */
 export type TimelineDescriptionProps = useRender.ComponentProps<'div'>
 
-/** A session's description: `type-body-ui` in `--primary12`. */
+/** A session's description: `typeBodyUi` in `--primary12`. */
 export function TimelineDescription(props: TimelineDescriptionProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

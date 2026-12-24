@@ -65,7 +65,7 @@ const MorphContext = React.createContext(true)
 
 /** Props for Menubar: Base UI Menubar props plus the color axes and the collapsed label. */
 export type MenubarProps = BaseMenubar.Props & {
-  /** Primary Radix scale for the bar: triggers, rule, open bar and ring. Never defaulted [D133]. */
+  /** Primary Radix scale for the bar: triggers, rule, open bar and ring. Never defaulted. */
   primary?: MenubarVariants['primary']
   /** Secondary Radix scale for the bar. Never defaulted. */
   secondary?: MenubarVariants['secondary']
@@ -137,7 +137,7 @@ export function Menubar(props: MenubarProps) {
 export type MenubarMenuProps = Omit<BaseMenu.Root.Props, 'children'> & {
   /**
    * The trigger's label, authored in title case with no tracking ("File",
-   * "Edit", "View Options") [D160, D165]; the group label when collapsed.
+   * "Edit", "View Options"); the group label when collapsed.
    */
   label: React.ReactNode
   /** Disables the trigger. */
@@ -151,7 +151,7 @@ export type MenubarMenuProps = Omit<BaseMenu.Root.Props, 'children'> & {
 }
 
 /**
- * One menu of the bar: a `type-button-sm` trigger and a Menu popup of its
+ * One menu of the bar: a `typeButtonSm` trigger and a Menu popup of its
  * items. Inside the collapsed menu it renders as a MenuGroup under a
  * MenuGroupLabel of the same label.
  */

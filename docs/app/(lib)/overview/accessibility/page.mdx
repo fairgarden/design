@@ -1,0 +1,130 @@
+# Accessibility
+
+The least every part and every page must do, so people can read, reach and use it with any eyes, hands, text size, device or connection.
+
+## Rules
+
+<Rules>
+
+<Rule id="ACCESS-1">**WCAG 2.2 level AA is the least a part may meet.** Where this system asks for more, more applies. A part that fails one line of the floor isn’t finished.</Rule>
+
+<Rule id="ACCESS-2">**Everything works from the keyboard.** Each part follows Base UI’s keys for its kind. Tab goes in reading order, nothing traps it but an open modal, and closing an overlay returns focus to what opened it.</Rule>
+
+<Rule id="ACCESS-3">**The focus ring reaches 5:1 on every ground, and is never removed.** It is always `--primary12`, so don’t recolor it either. [STATE-10](../states/page.mdx#STATE-10) says how it is drawn.</Rule>
+
+<Rule id="ACCESS-4">**Every control has a name, a role and a state that can be read out.** Use the native element or the Base UI part that has them. A glyph is hidden from screen readers, and its word is what they say.</Rule>
+
+<Rule id="ACCESS-5">**A small control has a large hit area, clear of its neighbors.** The sizes and the few exceptions are in [CONTROL-1](../controls/page.mdx#CONTROL-1), the room between two in [LAYOUT-13](../layout/page.mdx#LAYOUT-13).</Rule>
+
+<Rule id="ACCESS-6">**A page works at 320 px wide and at 400% zoom.** The page itself never scrolls sideways. A wide table, a figure, code or a row of tabs scrolls inside its own box.</Rule>
+
+<Rule id="ACCESS-7">**Text follows the reader’s text size, up to 300%.** Every size comes from `--fgd-rem`. Heights are minimums, so a box grows with its words, and a row wraps before a word is cut.</Rule>
+
+<Rule id="ACCESS-8">**Wider text spacing cuts nothing off.** Set no fixed height on a box that holds words, and don’t clip one to make it fit.</Rule>
+
+<Rule id="ACCESS-9">**Where the reader’s own colors apply, lines and glyphs carry everything.** Edges, bars, underlines, rings and glyphs stay. Decorative patterns drop. A hover that only changes a fill or an ink adds an underline or an outline.</Rule>
+
+<Rule id="ACCESS-10">**Nobody needs movement to understand a page.** With reduced motion every change is instant ([STATE-14](../states/page.mdx#STATE-14)) and a loading mark stays still, so words or a number say the same.</Rule>
+
+<Rule id="ACCESS-11">**What changes away from the reader’s focus is announced, once.** A toast, a count, a saved state and an error each have a live region or take focus, not both.</Rule>
+
+<Rule id="ACCESS-12">**Nothing needed is only in a hover, a tooltip or a placeholder.** Touch has no hover, and a placeholder goes as soon as somebody types.</Rule>
+
+<Rule id="ACCESS-13">**A page can be read and used before its scripts run, and without them.** The server’s HTML is the whole layout. Folded panels show, links are anchors and forms post.</Rule>
+
+</Rules>
+
+Contrast is on [Color contract](../color/page.mdx): words at 4.5:1 at every size ([COLOR-8](../color/page.mdx#COLOR-8)), a boundary somebody has to find at 3:1 ([COLOR-9](../color/page.mdx#COLOR-9)), and never color alone ([COLOR-5](../color/page.mdx#COLOR-5)).
+
+## The floor
+
+| | WCAG 2.2 AA | This system |
+| --- | --- | --- |
+| Text | 4.5:1, or 3:1 when large | 4.5:1 at every size |
+| Edges, glyphs, control states | 3:1 | 3:1 |
+| Focus ring | 3:1 | 5:1 on every ground |
+| Targets | 24 by 24 px | 44 by 44 px (`--fgd-size-hit`). 24 px for links in text and utility bars |
+| Smallest text | None set | 12 px on screen, 7.5 pt on paper |
+| Zoom and reflow | 400% at 1280 px, 200% text | The same, and 300% text on a phone |
+| Text spacing | Survives | Survives |
+| Motion | Can be paused | Starts by itself only while something loads, instant with reduced motion |
+
+## Keyboard
+
+| Part | Keys |
+| --- | --- |
+| Buttons, links, folds | Tab to reach, Enter to press. Space too, but not on a link |
+| Tabs, radios, toggle groups, toolbars | One Tab stop. Arrow keys move inside, mirrored on a right-to-left page |
+| Menus, selects, comboboxes | Arrow keys, Home and End, and typing the first letters where there is no text field |
+| Dialogs, drawers, popovers | Escape closes and focus goes back. A modal holds Tab inside |
+| Navigation Menu | Tab visits the triggers and opens nothing. Enter, Space or the down arrow opens a panel |
+| Page | The skip link is the first stop and goes to the page’s own content |
+
+A press by keyboard shows the ring, and so does any focus in a field.
+
+## Names and roles
+
+- **An icon-only control** keeps its label in the page, out of sight: `iconOnly` on [Button](../../actions/button/page.mdx) does it. Give it a Tooltip as well.
+- **Place and action are different elements.** What goes somewhere is an anchor, what does something is a button, whatever it looks like.
+- **Headings go down one level at a time.** The level says where a part sits, a [type role](../typography/page.mdx) says how large it is.
+- **Decoration says nothing.** Patterns, trails, spot art and glyphs beside a word are hidden from assistive technology. `alt` is on [Voice](../voice/page.mdx#pictures-and-captions).
+- **A disabled control that matters stays reachable** with `focusableWhenDisabled`, so its reason can be read.
+
+## Zoom and text size
+
+The reader sets their text size in three places, and the system follows each:
+
+| Set in | How it reaches the page |
+| --- | --- |
+| The browser’s zoom | The page’s width shrinks in CSS px, so 400% at 1280 px is a 320 px page |
+| The browser’s or the system’s text size | Through `rem`. The `text-scale` tag in [`DocumentHead`](../installation/page.mdx#document-head-and-viewport) asks for it |
+| Apple’s text size | The reset gives the root the system’s body text, and `--fgd-rem` corrects it to 16 px at the default: 16/17 of iOS’s 17 px, and macOS’s 13 px plus 3 |
+
+What that asks of a part:
+
+- **Write a length of text in `--fgd-rem`, never in `rem`.** On an Apple device `rem` is the system’s size and off by 1 to 3 px.
+- **Reflow for large text on the page’s container, not the window.** `@container fgd-page (width < 22.5em)` follows the reader’s size everywhere ([Layout](../layout/page.mdx#breakpoints-and-columns) says when to wait until 20em). An `em` in a media query stays 16 px on iOS.
+- **Keep space, strokes and radii in px**, so a page at 300% spends its width on words.
+- **A word longer than its line breaks.** The reset does it. In a flex row, let the row wrap first.
+- **A field is never under 16 px on iOS**, so focusing one doesn’t zoom the page.
+- **Never lock the zoom.** Export `viewport` from the package: as wide as the device, with no maximum scale.
+
+## Forced colors
+
+Windows’ contrast themes replace every color with a few of the reader’s. Because each fill has an edge ([COLOR-4](../color/page.mdx#COLOR-4)), most parts need nothing. In a stylesheet, `@media (--forcedColors)`, which is [`(forced-colors: active)`](../installation/page.mdx#media-queries-in-your-own-css), is for:
+
+| What | Do |
+| --- | --- |
+| A mark whose fill says something: a step reached, a chosen option | Draw it in a system color with `forced-color-adjust: none`, or as a border |
+| An SVG stroke in a role | `currentColor` |
+| A hover that only changes a fill or an ink | An underline on links and text, a 2 px outline on buttons |
+| Decorative patterns and shaped edges | Nothing. The shared modules drop them, and leave a straight rule |
+
+## Motion
+
+Reduced motion is `@media (--motionNotOK)`. Write a transition inside `@media (--motionOK)` instead, so still is what a part does unless it is told otherwise. A script asks `prefersReducedMotion()`. What may move, and for how long, is on [States and motion](../states/page.mdx).
+
+## Without scripts
+
+- **Folds are open.** Under `@media (scripting: none)` the [Accordion](../../disclosure/accordion/page.mdx), [Collapsible](../../disclosure/collapsible/page.mdx), [FAQ](../../disclosure/faq/page.mdx) and [Tabs](../../navigation/tabs/page.mdx) show every panel.
+- **Choices are the browser’s own.** A Checkbox, a Radio and a Switch show the browser’s control in place of the drawn one. A pointer reaches it, but the keyboard and a screen reader don’t yet, so a form that must work without scripts needs a native field there.
+- **Nothing moves when scripts arrive.** Never measure a part to lay it out. CSS does, from the first paint.
+- **What only works with a script says so,** or isn’t there, as a Text Toolbar’s words for this case do.
+
+## How to test
+
+| Test | How | It passes when |
+| --- | --- | --- |
+| Keyboard | Put the mouse away. Tab through, press, open, Escape | Every action is reached, in reading order, with a ring on every stop |
+| Screen reader | NVDA with Firefox or Chrome, VoiceOver with Safari on macOS and iOS | Names, roles and states are said, a status by its word, decoration not at all |
+| Zoom | 400% in a 1280 px window | The page doesn’t scroll sideways, nothing is cut or covered |
+| Text size | 300% on a 390 px phone, 200% at 768 px, and iOS’s largest Dynamic Type | Every word is in its box, no words lie over a toolbar’s tools |
+| Text spacing | Line height 1.5, paragraphs 2 em apart, letters 0.12 em, words 0.16 em | Nothing is cut and controls grow |
+| Forced colors | A Windows contrast theme, light and dark. Hover everything | Edges, bars, rings and glyphs are there, and each hover shows |
+| Reduced motion | `prefers-reduced-motion: reduce` | Every change is a cut |
+| Targets | Measure the hit area, not the drawing | 44 by 44 px, or 24 px for links in text |
+| Right to left | `dir="rtl"` and a right-to-left locale ([LOCALE-6](../localization/page.mdx#LOCALE-6)) | It is the mirror image, but for what stays |
+| No scripts | Turn JavaScript off and reload | It reads whole, its links work, and the layout is the same |
+| No color | Grayscale, then print | No two things are told apart by hue alone |
+
+The browser suites in `docs/app` cover much of this for every demo: `text-scale`, `apple-text`, `rtl`, `states`, `safe-area` and `print`. Add a new demo to the list in `text-scale/checks.ts`. A new one is mirrored and compared without being listed. Screen readers, contrast themes and text spacing are still checked by hand.

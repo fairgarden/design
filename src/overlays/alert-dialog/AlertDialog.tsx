@@ -58,8 +58,8 @@ export type AlertDialogStatus = 'warning' | 'danger'
 /** Props for AlertDialog: Base UI AlertDialog.Root props (`open`, `onOpenChange` …) plus `morph`. */
 export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Payload> & {
   /**
-   * The outline morph (§9.17) from the trigger to the panel and back, as
-   * Dialog's [D206]. Default `true`; `false` opens and closes at once, as
+   * The outline morph from the trigger to the panel and back, as
+   * Dialog's. Default `true`; `false` opens and closes at once, as
    * does an alert opened with no rendered trigger and no `source`.
    */
   morph?: boolean
@@ -70,7 +70,7 @@ export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Pay
    * it. Give it `aria-haspopup="dialog"` and `aria-expanded`, which a trigger
    * sets itself. If it is hidden, disabled or gone by then, the nearest control
    * to it takes the focus. A press on the alert's own trigger goes before it.
-   * Without it, such an alert opens and closes at once [D274].
+   * Without it, such an alert opens and closes at once.
    */
   source?: React.RefObject<HTMLElement | null>
 }
@@ -107,7 +107,7 @@ export type AlertDialogTriggerProps = ButtonProps & {
 }
 
 /**
- * Opens the alert dialog. Renders a Button (§9.2) whose label names the act
+ * Opens the alert dialog. Renders a Button whose label names the act
  * ("Delete Photos"); the alert morphs out of it.
  */
 export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
@@ -129,9 +129,9 @@ const CancelContext = React.createContext<React.RefObject<HTMLButtonElement | nu
 export type AlertDialogPopupProps = Omit<DialogPopupProps, 'wide'> & {
   /**
    * Required (no default): `warning` draws ▲ with !, `danger` ◆ with ×, at
-   * the block tier above the title [D58]. The glyph and the words carry the
+   * the block tier above the title. The glyph and the words carry the
    * seriousness; a destructive confirm adds the red fill (Button
-   * `destructive`) [D192].
+   * `destructive`).
    */
   status: AlertDialogStatus
   /**
@@ -194,7 +194,7 @@ export function AlertDialogCancel(props: AlertDialogCancelProps) {
 /** Props for AlertDialogTitle: DialogTitle props. */
 export type AlertDialogTitleProps = DialogTitleProps
 
-/** The alert's title and accessible name, in `type-itemhead`: the question ("Delete 3 photos?"). */
+/** The alert's title and accessible name, in `typeItemhead`: the question ("Delete 3 photos?"). */
 export function AlertDialogTitle(props: AlertDialogTitleProps) {
   return <DialogTitle {...props} />
 }
@@ -202,7 +202,7 @@ export function AlertDialogTitle(props: AlertDialogTitleProps) {
 /** Props for AlertDialogDescription: DialogDescription props. */
 export type AlertDialogDescriptionProps = DialogDescriptionProps
 
-/** One consequence sentence, in `type-body-ui` --primary12. */
+/** One consequence sentence, in `typeBodyUi` --primary12. */
 export function AlertDialogDescription(props: AlertDialogDescriptionProps) {
   return <DialogDescription {...props} />
 }
@@ -222,7 +222,7 @@ export type AlertDialogActionsProps = DialogActionsProps
  * The action bar: the confirming `solid` Button first ("Delete 3 Photos",
  * "Deleting…" while busy), then `AlertDialogCancel`. A confirm that
  * destroys (every `danger` alert's, and any Delete, Remove or Discard)
- * takes `destructive`, the danger fill [D192]. Stacked below
+ * takes `destructive`, the danger fill. Stacked below
  * --md-n-above, one row from it.
  */
 export function AlertDialogActions(props: AlertDialogActionsProps) {

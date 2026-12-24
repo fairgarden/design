@@ -1,12 +1,12 @@
 # Spec Grid
 
-The signature spec list: a boxless grid of cells, each topped by a hairline at column width, with a caps label over its value. Use it for an item's measurable attributes: a species' size and range, a product's dimensions.
+The facts about one thing, in a grid of short labels over values: a species’ size and range, a product’s dimensions. For prices and other amounts with one label each use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a full sheet with a lead and a figure a [Spec Sheet](../spec-sheet/page.mdx).
 
 ```tsx
 import { SpecGrid, SpecGridItem } from '@fairgarden/design/data/spec-grid'
 ```
 
-Each `SpecGridItem` has an optional decorative `icon` and a muted caps label on its first line, with the value below it, flush under the icon. Units sit after a no-break space with the metric figure first: "28–34 cm (11–13 in)". The gutter equals the page margin, and there is no rule after the last row. The sheet carries no ornament.
+Each `SpecGridItem` has a label, its value and an optional `icon`, which is decoration and stands before the label.
 
 ## At a glance
 
@@ -14,15 +14,33 @@ import { DemoSpecGridGlance } from './demos/glance'
 
 <DemoSpecGridGlance.Title />
 
-The grid reflows on its own width, not the viewport's: 1 column below 360 px, 2 from 360, 3 from 768 and 4 from 1024. Without container queries it packs 160 px columns, capped at 4. `estimated` swaps the hairline for a dotted rule and adds "≈" before the value.
+One species, with its wingspan marked `estimated`. The grid answers to its own width and not the window’s, so it reflows the same in a card or beside a photo.
 
 <DemoSpecGridGlance phone />
 
 [See Demo](./demos/glance/)
 
-## In print
+## System
 
-The grid prints 2-up. Its rules and dots print black at 0.75 pt, and cells never split across pages.
+<Rules>
+
+<Rule id="SPEC-GRID-1">**A label is a few words in muted caps, over its value.** Four words at most. The value is a line or two in the text ink, and anything longer goes in the text.</Rule>
+
+<Rule id="SPEC-GRID-2">**A measurement gives the metric figure first.** “28–34 cm (11–13 in)”, with a no-break space before each unit.</Rule>
+
+<Rule id="SPEC-GRID-3">**A cell has a hairline on top and no other line.** The line is as wide as its column. There is no box, no fill, and no rule after the last row.</Rule>
+
+<Rule id="SPEC-GRID-4">**It carries no ornament.** An icon before a label is muted and hidden from a screen reader. It never stands in for the label.</Rule>
+
+<Rule id="SPEC-GRID-5">**An estimate has a dotted line and “≈”.** `estimated` draws both, so it can be told from a measured value on paper too.</Rule>
+
+<Rule id="SPEC-GRID-6">**It has one to four columns, by its own width.** One below 360 px, two from there, three from 768 px and four from 1024 px. The gutter is the page’s margin.</Rule>
+
+<Rule id="SPEC-GRID-7">**It prints in two columns.** A cell never splits across two sheets.</Rule>
+
+</Rules>
+
+See also [DATA-10](../../overview/information/page.mdx#DATA-10) (no blank cells), [SYSTEM-6](../../overview/system/page.mdx#SYSTEM-6) (the denser, the plainer) and [TYPE-11](../../overview/typography/page.mdx#TYPE-11) (dashes and units).
 
 ## API Reference
 
@@ -41,8 +59,6 @@ import { TypesSpecGrid, TypesSpecGridAdditional } from './types'
 <TypesSpecGridAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.3 (key-value and spec lists) and §12.7 (spec sheet).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

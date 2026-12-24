@@ -1,6 +1,6 @@
 # Card
 
-A story, event or appeal in a newsletter: a photo, a title link and a few lines, in the web Card's kinds, edges and rhythm.
+A story, event or appeal in a newsletter: a photo, a title link and a few lines, in the web Card’s kinds, edges and rhythm.
 
 ```tsx
 import {
@@ -13,7 +13,9 @@ import {
 } from '@fairgarden/design/email/card'
 ```
 
-`CardTitleLink` is the card's one link; `CardTitle` takes `as="h2"` to fit the outline. Put an [Image](../image/page.mdx) inside `CardMedia`, with an absolute `src` and its `width` and `height` in the email, which Outlook on Windows reads, and crop it to the card's ratio at the source: 3:2, 16:9 in a block card, square in an entry card. What differs from the web: only the title is a link and takes the hover (the web stretches it over the card); there is no focus ring, pressed edge or `CardChoice`; cards in a Columns row keep their own heights; the footer stacks below 480 px rather than in any card narrower than 360 px; and the lead card stacks, as the web's does below 1024 px.
+Put an [Image](../image/page.mdx) inside `CardMedia`, and `as="h2"` on `CardTitle` where the outline asks for it.
+
+What differs from the web’s layout: the footer stacks below 480 px, a `lead` card always stacks its photo over its text, and there is no `CardChoice`.
 
 ## A newsletter digest
 
@@ -33,11 +35,25 @@ import { DemoEmailCardKinds } from './demos/kinds'
 
 <DemoEmailCardKinds.Title />
 
-Editorial cards are bare by default; `faced` adds a white face and its `--role-edge` edge. `kind="block"` is the featured card, one family per email, with its 3 px and 8 px `--primary12` edge. `kind="entry"` is the compact card with a 120 px square photo. `disabled` marks an unavailable card: a dotted edge, a muted body and no footer; say why in words. On the night band and inside a field, a faced card is a paper light island.
+Editorial cards are bare by default; `faced` adds a white face and its `--role-edge` edge. `kind="block"` is the featured card, with its 3 px and 8 px `--primary12` edge. `kind="entry"` is the compact card with a 120 px square photo. `disabled` marks an unavailable card: a dotted edge, a muted body and no footer. On the night band and inside a field, a faced card is a paper light island.
 
 <DemoEmailCardKinds />
 
 [See Demo](./demos/kinds/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-CARD-1">**A card links by its title alone.** The web stretches that link over the card, and an email can’t, so the photo and the text go nowhere. A card that needs an action has one small `outline` Button in its `CardFooter`.</Rule>
+
+<Rule id="EMAIL-CARD-2">**The photo is cropped before it is sent.** 3:2, 16:9 in a `block` card, square in an `entry` card: some clients show the file as it is. Across the column its `width` and `height` are 552 and 368.</Rule>
+
+<Rule id="EMAIL-CARD-3">**Cards side by side say about as much.** Each keeps its own height in [Columns](../columns/page.mdx), so with uneven texts their edges and actions don’t line up.</Rule>
+
+</Rules>
+
+See also [Card](../../content/card/page.mdx) on the web, whose rules hold here too, [SURFACE-11](../../overview/surfaces/page.mdx#SURFACE-11) (one family of cards has the block edge) and [VOICE-12](../../overview/voice/page.mdx#VOICE-12) (a `disabled` card says why).
 
 ## API Reference
 
@@ -72,5 +88,3 @@ import { TypesEmailCard, TypesEmailCardAdditional } from './types'
 <TypesEmailCardAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.2 (card); the web Card is [Content › Card](../../content/card/page.mdx).

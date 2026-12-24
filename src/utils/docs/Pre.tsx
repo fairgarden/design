@@ -27,7 +27,7 @@ export type PreProps = {
    * The source enhancers the server runs on code it parses. Default
    * `serverSourceEnhancers` (the engine's emphasis enhancer, with the
    * options demos get), so the emphasis window is in the server HTML and
-   * nothing changes size after hydration [D201]. A fence the build
+   * nothing changes size after hydration. A fence the build
    * precomputed already carries its window; this covers any code the server
    * still parses. Pass `[]` to run none.
    */

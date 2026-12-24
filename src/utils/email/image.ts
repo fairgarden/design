@@ -10,7 +10,7 @@ import type * as React from 'react'
 import type { Read } from './scope'
 import { typeStyle } from './type'
 
-/** An image's alt text where the image is blocked: `type-caption` in `--role-muted`, as a figure's caption reads. */
+/** An image's alt text where the image is blocked: `typeCaption` in `--role-muted`, as a figure's caption reads. */
 export function altText(read: Read): React.CSSProperties {
   return { ...typeStyle('caption', read, true), color: read('--role-muted') }
 }

@@ -31,7 +31,7 @@ function atEnd(root: Element | null): boolean {
 }
 
 /**
- * Scrollspy for a table of contents [D202]: the id of the heading whose
+ * Scrollspy for a table of contents: the id of the heading whose
  * section is in view, for `TableOfContents`' `activeId`. An
  * IntersectionObserver watches the headings against a band from the root's
  * top edge down to `line`; each time one crosses the line the hook takes

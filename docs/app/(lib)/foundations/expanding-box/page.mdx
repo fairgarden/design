@@ -13,15 +13,20 @@ import {
 } from '@fairgarden/design/foundations/expanding-box'
 ```
 
-The box has no behavior of its own. An owner renders two boxes, the trigger's (`collapsed`) and the panel's, under one name from `useExpandingBoxName()`, and keeps exactly one of them `active`. The state change that swaps them runs inside `startExpandingTransition(update, { direction })`, and the browser animates each named piece from the old box to the new one.
+The box has no behavior of its own. An owner renders two boxes, the trigger’s (`collapsed`) and the panel’s, under one name from `useExpandingBoxName()`, and keeps exactly one of them `active`. The state change that swaps them runs inside `startExpandingTransition(update, { direction })`, and the browser animates each named piece from the old box to the new one.
 
 ## How the morph works
 
-The frame is a 9-slice: a head row and a foot row of corner and edge cells, and a content row whose face and two side-edge pieces fill in the rest. While a box is active, each piece carries its own `view-transition-name`, set inline per instance, so two boxes on a page never collide. The corners translate without scaling, so their radii stay crisp. The four edges stretch only along their length, so they keep their weight, and the face stretches behind them. `ExpandingBoxMain` rides the left edge, the one element marked `expandingBoxParts.end` rides the right edge, and `ExpandingBoxExtra` grows out of the trigger's empty extra.
+The frame is a 9-slice: a head row and a foot row of corner and edge cells, and a content row whose face and two side-edge pieces fill in the rest. While a box is active, each piece carries its own `view-transition-name`, set inline per instance, so two boxes on a page never collide.
 
-Only geometry moves. No piece fades: each shows its new state from the first frame while its box travels, and the page behind it does not crossfade either. Opening takes 333 ms on a critically damped curve that never overshoots (`--fgd-duration-expand`, `--fgd-ease-expand`). Closing takes 200 ms (`--fgd-duration-disclosure`), so the way back is faster. The trigger's focus ring does not travel with the frame. It stays hidden for 200 ms and shows once the frame has landed.
+- **The corners** travel and never scale, so their radii stay crisp.
+- **The four edges** stretch only along their length, and the face stretches behind them.
+- **`ExpandingBoxMain`** rides the start edge, and the one element marked `expandingBoxParts.end` rides the end edge.
+- **`ExpandingBoxExtra`** grows out of the trigger’s empty extra.
 
-Both states share one radius, `--radius-2-25`, and one edge, `--border-size-2`, so the corners keep their shape and only travel; the focus ring follows the radius. Only the edge color changes: `--role-rule` collapsed, stepping to `--primary12` on hover, and `--primary12` expanded. Opening switches to the expanded color as the box starts to move. Closing keeps the expanded color while the box shrinks, and the landed trigger eases back to `--role-rule` once the morph has finished. The face is `--primary1`. `sheet` marks the dialog's box below 768 px, where its owner insets the panel by the page margin; the frame stays the same.
+Each piece shows its new state from the first frame while its box travels, and the page behind it does not crossfade either. Opening takes 333 ms on a critically damped curve that never overshoots (`--fgd-duration-expand`, `--fgd-ease-expand`). Closing takes 200 ms (`--fgd-duration-disclosure`).
+
+Opening switches to the expanded color as the box starts to move. Closing keeps it while the box shrinks, and the landed trigger eases back once the morph has finished. `sheet` marks the dialog’s box below 768 px, where its owner insets the panel.
 
 ## The morph
 
@@ -49,11 +54,29 @@ Each owner takes its own name, so each pair morphs on its own. `primary` recolor
 
 ## Reduced motion and fallbacks
 
-`startExpandingTransition` reads `prefers-reduced-motion` when it is called. Under reduced motion, or in a browser without View Transitions and `view-transition-class`, it runs the update directly and the panel appears at once. The owner can add its own fallback where motion is allowed, as the search dialog does with the Dialog's clip reveal. The promise it returns resolves when the morph finishes, or straight away when there is none, and it never rejects.
+`startExpandingTransition` reads `prefers-reduced-motion` when it is called. Under reduced motion, or in a browser without View Transitions and `view-transition-class`, it runs the update directly and the panel appears at once. The owner can add its own fallback where motion is allowed, as the search dialog does with the Dialog’s clip reveal. The promise it returns resolves when the morph finishes, or straight away when there is none, and it never rejects.
 
-While a morph runs, `<html>` carries `data-fgd-expanding="open"` or `"close"`, so an owner's CSS can step aside (for example, to turn off a clip reveal that would fight the morph). The global rules live in `utils/view-transitions.css`, which `utils/global.css` imports.
+While a morph runs, `<html>` carries `data-fgd-expanding="open"` or `"close"`, so an owner’s CSS can step aside (for example, to turn off a clip reveal that would fight the morph). The global rules live in `utils/view-transitions.css`, which `utils/global.css` imports.
 
-In print the box drops its slices and prints its content inside one black `--border-size-1` frame.
+## System
+
+<Rules>
+
+<Rule id="EXPANDING-BOX-1">**Use it where a control and what it opens are one box.** A search field that becomes its own dialog is one. What any other control opens has the [Outline Morph](../outline-morph/page.mdx), and what unfolds in place is a [Collapsible](../../disclosure/collapsible/page.mdx).</Rule>
+
+<Rule id="EXPANDING-BOX-2">**Both boxes have the same corner and the same edge.** That is `--radius-2-25` and `--border-size-2`, on a `--primary1` face. Only the edge’s color tells them apart: `--role-rule` closed, `--primary12` under a pointer and open.</Rule>
+
+<Rule id="EXPANDING-BOX-3">**Only geometry moves.** The pieces travel and stretch. None of them fades, and no line changes its weight on the way.</Rule>
+
+<Rule id="EXPANDING-BOX-4">**The focus ring waits for the box to land.** It doesn’t travel with the frame. After a close it stays hidden for 200 ms, then shows on the trigger.</Rule>
+
+<Rule id="EXPANDING-BOX-5">**On a phone the open box keeps its frame.** Below 768 px its owner insets it by the page margin. It is never a square sheet that fills the screen.</Rule>
+
+<Rule id="EXPANDING-BOX-6">**On paper it is its content in one black frame.** The frame is 1 px. An owner with nothing to say on paper leaves the box out.</Rule>
+
+</Rules>
+
+See also [OVERLAY-10](../../overview/overlays/page.mdx#OVERLAY-10) (an overlay grows from the control that opened it) and [STATE-14](../../overview/states/page.mdx#STATE-14) (under reduced motion it is there at once).
 
 ## API Reference
 
@@ -80,8 +103,6 @@ import { TypesExpandingBox, TypesExpandingBoxAdditional } from './types'
 <TypesExpandingBoxAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.10 (search) [D194], §10.14 (the overlay frame) and §1.5.15 (motion).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

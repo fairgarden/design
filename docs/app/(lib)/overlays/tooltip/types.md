@@ -28,7 +28,7 @@ prints: definitions behind terms must also exist as footnotes.
 
 ### TooltipPopup
 
-The popup: one short line of `type-caption` (three at most), at most
+The popup: one short line of `typeCaption` (three at most), at most
 `--fgd-size-tooltip` (280 px) wide, on the overlay scope's `--primary1` face inside a
 `--border-size-2` `--primary12` frame with `--radius-1`. It sits
 `--size-px-2` from the trigger (`side`, default `top`) and flips or shifts

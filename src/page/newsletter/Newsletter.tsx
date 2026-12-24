@@ -89,7 +89,7 @@ export const newsletter = cva(styles.base, {
   },
 })
 
-/** The status part (§1.5.4): success (green) or a server-failure warning (amber). */
+/** The status part: success (green) or a server-failure warning (amber). */
 export const newsletterStatus = cva(styles.status, {
   variants: {
     status: {
@@ -111,7 +111,7 @@ export interface NewsletterValues {
   consent?: boolean
 }
 
-/** The campaign fields a `band` newsletter may sit in [D177, D180]. */
+/** The campaign fields a `band` newsletter may sit in. */
 export type NewsletterBandField = 'leaf' | 'amber'
 
 type HeadingLevel = 2 | 3 | 4
@@ -151,20 +151,20 @@ interface NewsletterCommonProps extends Omit<
   'children' | 'onSubmit'
 > {
   /**
-   * The heading: `type-itemhead` (inline, straddle, ruled) or `type-h2`
+   * The heading: `typeItemhead` (inline, straddle, ruled) or `typeH2`
    * in `--role-heading` (band). It names the section.
    */
   heading: React.ReactNode
   /** The heading level. Default `2`. */
   headingLevel?: HeadingLevel
-  /** A one-line pitch, `type-body-ui`, ≤ 2 lines. */
+  /** A one-line pitch, `typeBodyUi`, ≤ 2 lines. */
   pitch?: React.ReactNode
   /**
-   * The legal or consent line, `type-small` at weight 600; links are Links,
+   * The legal or consent line, `typeSmall` at weight 600; links are Links,
    * underlined at rest.
    */
   legal?: React.ReactNode
-  /** The email field's visible label: "Email Address" (title case [D160]). */
+  /** The email field's visible label: "Email Address" (title case). */
   emailLabel: React.ReactNode
   /** A placeholder: an example only, never the label; end it with "…". */
   emailPlaceholder?: string
@@ -192,7 +192,7 @@ interface NewsletterCommonProps extends Omit<
   printUrl: string
   /** What the print says before `printUrl`: "Subscribe at". */
   printLabel: React.ReactNode
-  /** Primary Radix scale: text, field edges and focus rings. Never defaulted [D133]. */
+  /** Primary Radix scale: text, field edges and focus rings. Never defaulted. */
   primary?: NewsletterVariants['primary']
   /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
   secondary?: NewsletterVariants['secondary']
@@ -225,7 +225,7 @@ interface NewsletterStraddleProps extends NewsletterCommonProps {
   /**
    * Reference and editorial pages: from `--lg-n-above` the card aligns to
    * the reading column's start edge and widens to the reading measure;
-   * scene pages keep `--size-sm`, centered [D187]. Default `false`.
+   * scene pages keep `--size-sm`, centered. Default `false`.
    */
   reading?: boolean
   field?: never

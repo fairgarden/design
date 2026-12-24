@@ -1,14 +1,40 @@
 # Usage guidelines
 
-How to put the components together into a page, a site or an app: what to reach for, and where to stop. Each component's page says what that part does.
+How to put the components together into a page, a site or an app: what to reach for, and where to stop. Each component’s page says what that part does.
 
-## An app's page
+## Rules
+
+<Rules>
+
+<Rule id="PAGE-1">**An app keeps one page ground on every page.** Where several apps share a site, each has its own pastel, so people know which one they are in before they read a word.</Rule>
+
+<Rule id="PAGE-2">**The page goes straight on its ground.** A title, text, a form and a list are held together by spacing, with a hairline between parts. Never put a whole page in a card.</Rule>
+
+<Rule id="PAGE-3">**A card is one of several.** If it would be the only card there, it isn’t one. Never put a box in a box.</Rule>
+
+<Rule id="PAGE-4">**The bar is the same on every page of a site.** It says where you are and who you are. Nothing that belongs to one page goes in it.</Rule>
+
+<Rule id="PAGE-5">**The sidebar lists the app’s pages, by their titles.** A page it doesn’t list is a step, and a step has no sidebar.</Rule>
+
+<Rule id="PAGE-6">**One next step to a view.** One `solid` Button, for what most people came to do.</Rule>
+
+<Rule id="PAGE-7">**One `h1` to a page, the same words as its entry in the sidebar.** Sections are `h2`. A type role picks the size, not the heading’s level.</Rule>
+
+<Rule id="PAGE-8">**Nothing a reader is looking at moves unless they moved it.** The page is laid out in the server’s HTML, and loading fills it in.</Rule>
+
+<Rule id="PAGE-9">**Only what is missing is a skeleton.** Titles, labels and headings are there from the start, and a default never stands in for data.</Rule>
+
+<Rule id="PAGE-10">**A page works on a phone 320 px wide, in both modes, right to left and by keyboard.** Check it before it ships.</Rule>
+
+</Rules>
+
+## An app’s page
 
 import { DemoGuidelinesApp } from './demos/work-days'
 
 <DemoGuidelinesApp.Title />
 
-One ground, one bar, the app's pages in a sidebar, and what the page is for straight on the ground. The demo runs in a frame that is its own viewport, so at this column's width its sidebar is in the drawer. Open the full page to see the columns.
+One ground, one bar, the app’s pages in a sidebar, and what the page is for straight on the ground. The demo runs in a frame that is its own viewport, so at this column’s width its sidebar is in the drawer. Open the full page to see the columns.
 
 <DemoGuidelinesApp frame="scroll" />
 
@@ -16,7 +42,7 @@ One ground, one bar, the app's pages in a sidebar, and what the page is for stra
 
 ## Give each app one ground
 
-Pick one page ground and keep it on every page. A site is `paper` unless there is a reason. Where several apps share a site, give each its own pastel and people know which one they are in before they read a word: FairGarden's sign-in is `rose`, its members' pages `heather`.
+Pick one page ground and keep it on every page. A site is `paper` unless there is a reason. Of several apps on one site each has its own pastel: FairGarden’s sign-in is `rose`, its members’ pages `heather`.
 
 Set it on `body` with [Ground](../../foundations/ground/page.mdx), and name it on `html` too, for what is outside the body: the gutter the scrollbar keeps to itself, and past the end of the page.
 
@@ -38,15 +64,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-- A pastel page takes `paper` and `white` as its secondary bands, never another pastel.
-- Let the ground color the components. Pass `primary` or `secondary` only for a meaning the ground doesn't have.
-- Danger on `rose`, success on `meadow` and warning on `pollen` are tone on tone. Their glyph and word carry them, so always pass a `statusLabel`, or a first word that says it.
+- A pastel page takes `paper` and `white` as its secondary bands, never another pastel. [Grounds and banding](../grounds/page.mdx) has the rest.
+- Let the ground color the components. Pass `primary` or `secondary` only for a meaning the ground doesn’t have.
+- Danger on `rose`, success on `meadow` and warning on `pollen` are tone on tone ([COLOR-13](../color/page.mdx#COLOR-13)), so always pass a `statusLabel`, or a first word that says it.
 
 ## Put the page on the ground
 
-The ground is the page. A title, text, a form and a list go straight on it, held together by spacing, with a hairline between parts. Don't put a page in a [Card](../../content/card/page.mdx): a box around everything says nothing about what is in it, and takes the room the content needed.
-
-A card is one of several. If it would be the only card there, it isn't one. Reach for what the content is:
+The ground is the page. A [Card](../../content/card/page.mdx) around everything says nothing about what is in it, and takes the room the content needed. Reach for what the content is:
 
 | You have | Use |
 | --- | --- |
@@ -61,30 +85,28 @@ A card is one of several. If it would be the only card there, it isn't one. Reac
 | One thing to do next, on a page that sells it | [CTA Block](../../page/cta-block/page.mdx) |
 | Media, or a short message in strong color | A `field` [Ground](../../foundations/ground/page.mdx), with page ground around it |
 
-Never put a box in a box.
+[Content modules](../modules/page.mdx#which-module) has the rest, by what you have and how many.
 
 ## Pick a frame
 
 | The page is | Frame |
 | --- | --- |
-| One of an app's | [App Layout](../../page/app-layout/page.mdx), with a `wide` [Navigation Bar](../../navigation/navigation-bar/page.mdx) and a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) |
+| One of an app’s | [App Layout](../../page/app-layout/page.mdx), with a `wide` [Navigation Bar](../../navigation/navigation-bar/page.mdx) and a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) |
 | One step on the way somewhere: signing in, agreeing, confirming | App Layout with `width="step"`: the bar with the logo alone, and a 30-unit column in the middle |
-| One of a handbook's, or of documentation | [Docs Layout](../../page/docs-layout/page.mdx), with the same bar and sidebar |
-| A site's: a home page, an article | The bar with a [Navigation Menu](../../navigation/navigation-menu/page.mdx), full-width bands, a [Footer](../../page/footer/page.mdx) |
+| One of a handbook’s, or of documentation | [Docs Layout](../../page/docs-layout/page.mdx), with the same bar and sidebar |
+| A site’s: a home page, an article | The bar with a [Navigation Menu](../../navigation/navigation-menu/page.mdx), full-width bands, a [Footer](../../page/footer/page.mdx) |
 
-**The bar says where you are and who you are:** the logo, search, the account menu, one action. It is the same on every page of every app on a site, so put nothing in it that belongs to one page.
+**The bar holds** the logo, search, the account menu and one action, the same on every page of every app on a site.
 
-**The sidebar says which page.** List the app's pages in one or two groups, named as their titles are. Two pages that always go together are one page; a page with five sections that don't is five. Give a page the sidebar only if the sidebar lists it: a step has nothing to wander off to.
+**The sidebar says which page.** List the app’s pages in one or two groups, named as their titles are. Two pages that always go together are one page; a page with five sections that don’t is five. Give a page the sidebar only if the sidebar lists it: a step has nothing to wander off to.
 
-Below 1024 px the sidebar is the bar's drawer, through `AppLayoutDrawer`, or `DocsLayoutDrawer` in documentation. It shows the layout's own `sidebar`, so there is one list to keep.
+Below 1024 px the sidebar is the bar’s drawer, through `AppLayoutDrawer`, or `DocsLayoutDrawer` in documentation. It shows the layout’s own `sidebar`, so there is one list to keep.
 
 ## Keep one next step
 
 One `solid` [Button](../../actions/button/page.mdx) to a view: what most people came to do. Everything beside it is `outline`, then `text`. A destructive action is never the solid one unless confirming it is all the page is for.
 
 ## Load without moving
-
-Nothing a reader is looking at moves unless they moved it. A page is laid out from the first paint, in the server's HTML, and loading only fills it in.
 
 **Draw the page, and load what is missing.** The title, the labels and the headings need no loading, so they are there from the start. Wherever data will go, put a [Skeleton](../../feedback/skeleton/page.mdx), inside the component that will hold it:
 
@@ -97,44 +119,41 @@ Nothing a reader is looking at moves unless they moved it. A page is laid out fr
 ```
 
 - **The same components, loading and loaded.** A gray box of about the right height is a second layout, and it will be wrong by a few pixels.
-- **One `SkeletonGroup` for what loads together,** with words for those who can't see it. Two requests that finish at different times are two groups, so neither waits for the other.
+- **One `SkeletonGroup` for what loads together,** with words for those who can’t see it. Two requests that finish at different times are two groups, so neither waits for the other.
 - **What might not be there goes last.** An Alert that turns up over a list pushes the whole list down, and a line over a title moves the title. A button goes over a list that grows, not under it.
 - **Use what you have, above all in a line that wraps.** A long name takes two lines on a phone. Who is signed in has usually loaded before the rest, so show it. Where you know only how long the text will be, give `SkeletonText` words of that length.
-- **Never show a default as if it were the data.** An unticked checkbox says "no". Until its value has loaded, it is a skeleton. So is a control that can't work yet.
+- **Never show a default as if it were the data.** An unticked checkbox says “no”. Until its value has loaded, it is a skeleton. So is a control that can’t work yet.
 - **Content replaces its skeleton at once:** the data, an Empty State, or an Alert that says it failed. No part fades or slides in.
 - **Pictures have their size.** Give every image its `width` and `height`.
 - **Nothing to draw yet?** A step that could become one of several pages has no skeleton. Its title says what is happening.
-- **Saving isn't loading.** The Button that was pressed says "Saving…", and what is on the page stays there.
+- **Saving isn’t loading.** The Button that was pressed says “Saving…”, and what is on the page stays there.
 - **A change made while the page loads is kept.** It is newer than the data that was asked for before it.
 
-In Next, a page that reads its address has its skeleton in the `fallback` of its `Suspense`, so it is in the server's HTML. Don't use `loading.tsx` for a page that may redirect: with one, the server has replied before the page can send anyone elsewhere. Let the frame draw the next page while it loads, as the [Members](https://github.com/fairgarden/members) app does, and drop it at once if they turn back.
+In Next, a page that reads its address has its skeleton in the `fallback` of its `Suspense`, so it is in the server’s HTML. Don’t use `loading.tsx` for a page that may redirect: with one, the server has replied before the page can send anyone elsewhere. Let the frame draw the next page while it loads, as the [Members](https://github.com/fairgarden/members) app does, and drop it at once if they turn back.
 
 Measure it: hold the requests back in a browser test, note where every part is, let them go, and compare, on a phone as well.
 
 ## Mind the measure
 
-- A form or a step runs to 30 units, a page beside a sidebar to 48, running text to `--fgd-measure-reading`. The App Layout's `width` sets the first two, and 76 for an editor with its preview beside it. The room left over stays empty. A unit is `--fgd-rem` (16 px at the default text size): write `calc(30 * var(--fgd-rem))`, not `30rem`, since on Apple devices `rem` is the system's text size (17 px on iOS, 13 px on macOS) and `--fgd-rem` corrects it.
-- One `h1` to a page, the same words as its entry in the sidebar. Sections are `h2`. Pick the size with a [type role](../typography/page.mdx), not with the heading's level.
+- A form or a step runs to 30 units, a page beside a sidebar to 48, running text to `--fgd-measure-reading`. The App Layout’s `width` sets the first two, and 76 for an editor with its preview beside it. The room left over stays empty. A unit is `--fgd-rem` (16 px at the default text size): write `calc(30 * var(--fgd-rem))`, not `30rem`, since on Apple devices `rem` is the system’s text size (17 px on iOS, 13 px on macOS) and `--fgd-rem` corrects it.
 - `--size-px-7` (32 px) between the parts of a page, `--size-px-2-5` (12 px) between a title and what explains it, or an Alert and its Button. Things that belong together are nearer each other than anything else.
 
 ## Show the logo
 
 The bar takes the logo at `--fgd-size-logo`. Give the image its `width` and `height`, so nothing moves when it loads.
 
-- A mark, as wide as it is tall or nearly, has the name beside it in `type-kicker`, and drops the name where the bar is narrow. A wordmark stands alone.
+- A mark, as wide as it is tall or nearly, has the name beside it in `typeKicker`, and drops the name where the bar is narrow. A wordmark stands alone.
 - Art drawn for paper goes on a round plate of `--primary12` in dark mode, or gives way to a dark version. Never recolor it to suit the mode.
-- Apps on one site share the mark, each with the part that isn't ink in step 9 of its ground's scale: `red9` on `rose`, `purple9` on `heather`. The bar's brand strip is that color too, by itself.
+- Apps on one site share the mark, each with the part that isn’t ink in step 9 of its ground’s scale: `red9` on `rose`, `purple9` on `heather`. The bar’s brand strip is that color too, by itself.
 
 ## Before it ships
 
 - **Both modes.** Force each with `data-theme`, and look at the logo, the status colors and the links.
-- **A phone, at 320 px.** The bar keeps the logo's mark, the account and the menu.
+- **A phone, at 320 px.** The bar keeps the logo’s mark, the account and the menu.
 - **Right to left.** Set `dir="rtl"` on `<html>` and a right-to-left `locale`. An email address, a URL or a phone number in a sentence goes in `<bdi dir="ltr">`.
-- **A slow connection.** Hold the page's requests back for a few seconds. It shows that it is loading, and nothing moves when it has.
+- **A slow connection.** Hold the page’s requests back for a few seconds. It shows that it is loading, and nothing moves when it has.
 - **The keyboard.** Tab from the skip link through the bar, the sidebar and the page, in that order.
 - **No color.** Print it. Anything lost was only ever said in color.
-
-Specification: `DESIGN-SYSTEM.md` §1.4.2 (grounds and their allocation), §11.5 (navigation bar), §11.15 (docs layout) and §12.2 (card).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

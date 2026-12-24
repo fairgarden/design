@@ -109,7 +109,7 @@ export const sectionBar = cva(styles.base, {
 
 type SectionBarVariants = VariantProps<typeof sectionBar>
 
-/** The three §11.7 builds. */
+/** The three builds. */
 export type SectionBarKind = NonNullable<SectionBarVariants['kind']>
 
 /** One in-page section: the target's `id` and the label the Jump list, title and tabs show. */
@@ -120,7 +120,7 @@ export interface SectionBarSection {
   label: React.ReactNode
 }
 
-/** The guide bar's `listen` jump [D184]: a standalone link with an opaque count badge. */
+/** The guide bar's `listen` jump: a standalone link with an opaque count badge. */
 export interface SectionBarListen {
   /** The recordings' anchor, e.g. "#recordings"; following it moves focus to that heading. */
   href: string
@@ -130,7 +130,7 @@ export interface SectionBarListen {
   count?: number
 }
 
-/** The tab strip's way back up [D184]. */
+/** The tab strip's way back up. */
 export interface SectionBarToTop {
   /** The skip link's target, e.g. "#main". Focus moves there. */
   href: string
@@ -164,10 +164,10 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   /**
    * The docked position: sticky at the top edge on `--layer-2`. The page
    * shell sets it from `onDockChange` and swaps it with the header on
-   * upward scroll; the two never stack [D89, D183]. Default `false`.
+   * upward scroll; the two never stack. Default `false`.
    */
   docked?: boolean
-  /** Primary Radix scale for the bar's scope. Never defaulted [D133]. */
+  /** Primary Radix scale for the bar's scope. Never defaulted. */
   primary?: SectionBarVariants['primary']
   /** Secondary Radix scale: the Jump indicator, tab hover and link hover. Never defaulted. */
   secondary?: SectionBarVariants['secondary']
@@ -177,7 +177,7 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   label: string
   /** The name of the breadcrumb landmark inside it: "Breadcrumb". */
   breadcrumbLabel: string
-  /** The current page: the last crumb, at `--font-weight-7`, acting as the title [D184]. */
+  /** The current page: the last crumb, at `--font-weight-7`, acting as the title. */
   current: React.ReactNode
   /** The section in view, controlled. Omitted, the bar follows scroll (scrollspy). */
   activeSection?: string
@@ -185,19 +185,19 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   onActiveSectionChange?: (id: string) => void
   /**
    * Called when the sentinel at the bar's in-flow position leaves (`true`)
-   * or re-enters (`false`) the viewport top [D183]. Pass it to wire `docked`.
+   * or re-enters (`false`) the viewport top. Pass it to wire `docked`.
    */
   onDockChange?: (docked: boolean) => void
-  /** End tools, such as the §9.4 audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel. */
+  /** End tools, such as the audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel. */
   tools?: React.ReactNode
-  /** Share links (inline-tier icon links), from `--xl-n-above` [D184]. */
+  /** Share links (inline-tier icon links), from `--xl-n-above`. */
   share?: React.ReactNode
   /** Builds each crumb anchor, e.g. `(href) => <NextLink href={href} />`. */
   renderLink?: (href: string) => React.ReactElement
   /**
    * The outline morph for the Jump panel and the breadcrumb's "…" menu:
    * the trigger's ring (or box) grows into the panel's frame as it opens
-   * and back as it closes [D204]. Default `true`; `false` opens and closes
+   * and back as it closes. Default `true`; `false` opens and closes
    * them at once.
    */
   morph?: boolean
@@ -220,9 +220,9 @@ type SectionBarKindProps =
     }
   | {
       kind: 'guide'
-      /** A §9.10 Autocomplete (Search) at `--fgd-size-control-md`, capped at `--size-px-13`, from `--md-n-above`. */
+      /** An Autocomplete (Search) at `--fgd-size-control-md`, capped at `--size-px-13`, from `--md-n-above`. */
       search?: React.ReactNode
-      /** The end `listen` jump [D184]. */
+      /** The end `listen` jump. */
       listen?: SectionBarListen
       toTop?: never
     }

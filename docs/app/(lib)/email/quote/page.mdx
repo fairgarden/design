@@ -12,7 +12,7 @@ import {
 } from '@fairgarden/design/email/quote'
 ```
 
-The web Quote's five builds, type and rules, every part in the scope's one ink. Use curly quotes, keep testimonials to 40 words, and never fabricate or anonymize an attribution. What differs from the web: `QuotePortrait` takes a photo `src` or the initials as children, because an email can't swap in initials when a photo fails; the pull quote's hanging punctuation shows only where the client supports it; and Outlook on Windows shows the framed glyph whole and the portrait square.
+It has the web Quote’s five kinds. `QuotePortrait` takes a photo’s `src`, or initials as children. The marks of a pull quote hang outside its edge only where the client can do that, such as Apple Mail. Outlook on Windows shows the framed glyph whole and the portrait square.
 
 ## Testimonials
 
@@ -32,11 +32,21 @@ import { DemoEmailQuotePassages } from './demos/passages'
 
 <DemoEmailQuotePassages.Title />
 
-`pull` closes with a short rule and has no attribution; add `duplicate` when it repeats the email's text, which renders an `aside` hidden from assistive technology and from print. `block` indents a quoted passage behind a 3 px rule; a linked `QuoteSource` holds a `Link`. `epigraph` is one or two lines of display bold italic with no marks.
+`pull` closes with a short rule and has no attribution; add `duplicate` when it repeats the email’s text, which renders an `aside` hidden from assistive technology and from print. `block` indents a quoted passage behind a 3 px rule; a linked `QuoteSource` holds a `Link`. `epigraph` is one or two lines of display bold italic with no marks.
 
 <DemoEmailQuotePassages />
 
 [See Demo](./demos/passages/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-QUOTE-1">**A `band` or a `pull` quote has its marks typed in its words.** Curly ones, as the quote’s language writes them. `framed` draws one large mark of its own, and `block` and `epigraph` take none.</Rule>
+
+</Rules>
+
+See also [Quote](../../content/quote/page.mdx) on the web, whose rules hold here too (what `duplicate` is for, [QUOTE-5](../../content/quote/page.mdx#QUOTE-5)), and [EMAIL-PROFILE-2](../profile/page.mdx#EMAIL-PROFILE-2) (a portrait is a photo or initials).
 
 ## API Reference
 
@@ -69,5 +79,3 @@ import { TypesEmailQuote, TypesEmailQuoteAdditional } from './types'
 <TypesEmailQuoteAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.8 (testimonial and quote); the web Quote is [Content › Quote](../../content/quote/page.mdx).

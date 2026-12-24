@@ -75,7 +75,7 @@ export const toggle = cva(styles.base, {
 
 type ToggleVariants = VariantProps<typeof toggle>
 
-/** A Toggle's look (§9.4). */
+/** A Toggle's look. */
 export type ToggleVariant = NonNullable<ToggleVariants['variant']>
 
 /** What a ToggleGroup tells the toggles inside it. */
@@ -102,7 +102,7 @@ type ToggleCommonProps = Omit<BaseToggle.Props<string>, 'children'> & {
    * sets it.
    */
   variant?: ToggleVariants['variant']
-  /** Primary Radix scale: edges, label, the inverse pair and the ring. Never defaulted [D133]. */
+  /** Primary Radix scale: edges, label, the inverse pair and the ring. Never defaulted. */
   primary?: ToggleVariants['primary']
   /** Secondary Radix scale: drives only the selected chip (--role-select). Never defaulted. */
   secondary?: ToggleVariants['secondary']
@@ -116,11 +116,11 @@ type LabelledToggleProps = {
    * 40 px (segments, standalone; default, chips default to `sm`).
    */
   size?: ToggleVariants['size']
-  /** One optional leading glyph (§6.10), inline tier, FILL 0. */
+  /** One optional leading glyph, inline tier, FILL 0. */
   icon?: IconName
   /** Not used on a labelled toggle: it shows ✓ or ● when pressed. */
   pressedIcon?: never
-  /** The label, authored in title case ("Grid View") [D160]. */
+  /** The label, authored in title case ("Grid View"). */
   children?: React.ReactNode
 }
 
@@ -129,9 +129,9 @@ type IconOnlyToggleProps = {
   iconOnly: true
   /** `sm` or `md` (default). */
   size?: ToggleVariants['size']
-  /** The glyph while not pressed (§6.10). */
+  /** The glyph while not pressed. */
   icon: IconName
-  /** The glyph while pressed: a different icon, never only its FILL 1 twin [D166]. */
+  /** The glyph while pressed: a different icon, never only its FILL 1 twin. */
   pressedIcon: IconName
   /** The accessible name, visually hidden. Pair the toggle with a Tooltip. */
   children: React.ReactNode
@@ -155,7 +155,7 @@ function DisabledEdge() {
 /**
  * A Base UI Toggle: an on/off button for immediate, reversible changes to
  * how content is shown (view, units, formatting, filters). Selection is a
- * heavier inside edge, a glyph and a weight change; fill is extra [D15].
+ * heavier inside edge, a glyph and a weight change; fill is extra.
  * Values a form submits use Radio or Checkbox Group; panels use Tabs.
  */
 export function Toggle(props: ToggleProps) {

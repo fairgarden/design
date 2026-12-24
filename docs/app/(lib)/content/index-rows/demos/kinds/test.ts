@@ -196,7 +196,7 @@ test('kinds rows lead where their title does, but for what else is in them', asy
   const birding = rowOf(listing(preview, page, 'Most read topics'), page, 'Birding')
   expect(await lands(birding.getByText('1', { exact: true }))).toBe('Birding')
 
-  // A control an app puts in a row takes its own press, not the row's (§12.1).
+  // A control an app puts in a row takes its own press, not the row's.
   const dek = preview.getByText('Twenty years after the last sighting, tracks on the sandbar.')
   expect(await lands(dek)).toMatch(/^The long return of the river otter/)
   await dek.evaluate((element) => {

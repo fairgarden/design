@@ -93,7 +93,7 @@ export const map = cva(styles.base, {
 
 type MapVariants = VariantProps<typeof map>
 
-/** Index marker shapes (§8.10): categories are told apart by shape and index group, never by color. */
+/** Index marker shapes: categories are told apart by shape and index group, never by color. */
 export type MapMarkerShape = 'circle' | 'square' | 'diamond'
 
 /** A place on the map: a numbered index marker and its index entry. */
@@ -134,7 +134,7 @@ export interface MapLabel {
   lat?: number
 }
 
-/** The §8.10 encodings a drawing uses: pattern fills and line classes, unique to this map. */
+/** The encodings a drawing uses: pattern fills and line classes, unique to this map. */
 export interface MapDrawingKit {
   /**
    * Area fills as `url(#…)` strings for a shape's `fill`: `water` (hatch
@@ -254,19 +254,18 @@ export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'ti
    * print palette, rendered once the map settles.
    */
   printFallback?: React.ReactNode
-  /** The map's URL, printed in `type-url` beside the QR code [D168]. */
+  /** The map's URL, printed in `typeUrl` beside the QR code. */
   url?: string
   /** A QR code for `url` as inline SVG, printed at --fgd-print-qr beside the URL, never instead of it. */
   qr?: React.ReactNode
   /**
    * One ink: area patterns in --primary12 (a vector map also hatches its
-   * water). Pass it on any ground but a light base or a `white` plate
-   * (§8.10). Default `false`.
+   * water). Pass it on any ground but a light base or a `white` plate. Default `false`.
    */
   oneInk?: boolean
-  /** Primary Radix scale: lines, markers, labels. Never defaulted [D133]. */
+  /** Primary Radix scale: lines, markers, labels. Never defaulted. */
   primary?: MapVariants['primary']
-  /** Secondary Radix scale: odd-slot area patterns. Never defaulted [D133]. */
+  /** Secondary Radix scale: odd-slot area patterns. Never defaulted. */
   secondary?: MapVariants['secondary']
   /** The map's own words, in the page's language. */
   messages: MapMessages
@@ -356,7 +355,7 @@ const OSM_NAME = 'OpenStreetMap'
 
 /**
  * The minimal credit the tiles need: "© OpenStreetMap", its name linked to
- * the copyright page, whose URL Link prints beside it (§7.6.1). Protomaps
+ * the copyright page, whose URL Link prints beside it. Protomaps
  * asks for no credit, and MapLibre (BSD) needs none on the map.
  */
 function OsmCredit() {
@@ -400,7 +399,7 @@ function ToolButton({ icon, label, disabled, onClick }: ToolButtonProps) {
 }
 
 /**
- * A map figure (§8.10) with the pan-and-zoom interactive map of v1 [D169]:
+ * A map figure with the pan-and-zoom interactive map of v1:
  * a caps title, an in-flow Toolbar (zoom in, zoom out, reset view), the
  * framed map with numbered index markers, the caption, and the index, an
  * Accordion that is the complete non-visual route to every place.

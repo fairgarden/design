@@ -18,7 +18,7 @@ function resolve(element: Element | null | undefined): ColorScheme {
 }
 
 /**
- * Reports the color scheme in effect at an element [D158], mirroring the CSS
+ * Reports the color scheme in effect at an element, mirroring the CSS
  * precedence: the nearest ancestor's `data-theme`, else the OS preference,
  * else light. Re-evaluates when either changes. Server rendering assumes
  * light. An escape hatch for non-CSS consumers only (canvas, map tiles,

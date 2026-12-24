@@ -6,7 +6,7 @@
 
 ### AddToCalendar
 
-Offers an event to the reader's calendar: Google, Outlook, or a file (§8.20).
+Offers an event to the reader's calendar: Google, Outlook, or a file.
 
 **AddToCalendar Props:**
 
@@ -55,7 +55,7 @@ The links that open the event in Google Calendar's and Outlook's new-event forms
 
 ### EventCalendar
 
-A month of events (§8.20).
+A month of events.
 
 **EventCalendar Props:**
 
@@ -70,7 +70,7 @@ A month of events (§8.20).
 | nextLabel\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The next month button's name.                                                             |
 | onMonthChange   | `((month: string) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called when the month in view changes.                                                    |
 | previousLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The previous month button's name.                                                         |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                             |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                     |
 | renderEvent     | `((event: CalendarEvent) => React.ReactNode)`                                                                                                                                                                                                                                                                                                      | -       | An event's content, inside its link: default its time, then its title.                    |
 | renderLink      | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each event's link, e.g. `(href) => <NextLink href={href} />`. Default: `<a href>`. |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                                   |
@@ -191,7 +191,7 @@ type EventCalendarProps = (
   renderLink?: (href: string) => ReactElement;
   /** The day the week starts on. Default: the locale region's. */
   weekStart?: number;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

@@ -11,7 +11,7 @@ import {
 } from '@fairgarden/design/forms/form'
 ```
 
-The root is the inline-size container `form`: short pairs share a row from 480 px of form width, framed fieldsets tighten below 360 px, and a butted submit turns icon-only there. Base UI validates on submit and then re-validates failed fields as they change.
+Base UI validates on submit, and then checks a failed field again as it changes. The root is the inline-size container `form`, whose width its parts answer to.
 
 ## Summary, pairs and actions
 
@@ -19,7 +19,9 @@ import { DemoFormStates } from './demos/states'
 
 <DemoFormStates.Title />
 
-`FormSummary` is the danger Alert with a `type-subhead` heading and a link to each failing field; render it only while there are errors, and it takes focus when it appears. `FormRow` holds a short pair in a 2:1 split. In `FormActions`, author the solid submit last: it shows first and full width at base and rightmost from `--md-n-above`. `busy` makes the form inert while the submit reads "Sending…", and focus returns to where the form was submitted from once it is over, without scrolling, unless the person has done something else since. A field that fails inside a closed Accordion or Collapsible opens its panel.
+`FormSummary` is the danger Alert with a heading and a link to each failing field; render it only while there are errors. `FormRow` holds a short pair in a 2:1 split. In `FormActions`, write the solid submit last: it shows first at base, and at the end of the row from `--md-n-above`.
+
+`busy` makes the form inert while the submit reads “Sending…”. Once it is over, focus returns to where the form was submitted from, without scrolling, unless the person has done something else since.
 
 <DemoFormStates phone />
 
@@ -67,7 +69,7 @@ import { DemoFormColor } from './demos/color'
 
 <DemoFormColor.Title />
 
-The Form's `primary` reaches every field inside it; `secondary` is accepted and unused.
+The Form’s `primary` reaches every field inside it; `secondary` is accepted and unused.
 
 <DemoFormColor phone />
 
@@ -79,11 +81,31 @@ import { DemoFormGrounds } from './demos/grounds'
 
 <DemoFormGrounds.Title />
 
-On forest the field roles take the deep ground's map and the submit stays amber.
+On forest the field roles take the deep ground’s map and the submit stays amber.
 
 <DemoFormGrounds phone />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="FORM-1">**Errors, then the fields, then the actions.** The summary is there only while something is wrong, and nothing stands between the last field and the action row.</Rule>
+
+<Rule id="FORM-2">**A send that failed keeps what people typed.** Reset a form only once what it holds has been saved.</Rule>
+
+<Rule id="FORM-3">**After a save the form shows what was saved.** Give its checkboxes, radios and switches the saved answer as their new default, or they go back to the old one.</Rule>
+
+<Rule id="FORM-4">**A field that fails is never out of sight.** If it is in a closed Accordion or Collapsible, the panel opens.</Rule>
+
+<Rule id="FORM-5">**Its own width decides how its fields stand.** A short pair always shares a row from 480 px of form. Below 360 px, framed groups tighten and a submit joined to its field shows its icon alone.</Rule>
+
+<Rule id="FORM-6">**On paper the action row is left out.** The summary prints if there is one.</Rule>
+
+</Rules>
+
+See also [CONTROL-9](../../overview/controls/page.mdx#CONTROL-9) (a summary of errors), [CONTROL-10](../../overview/controls/page.mdx#CONTROL-10) (one column), [CONTROL-14](../../overview/controls/page.mdx#CONTROL-14) (one submit) and [CONTROL-13](../../overview/controls/page.mdx#CONTROL-13) (no switches in a form).
 
 ## API Reference
 
@@ -108,8 +130,6 @@ import { TypesForm, TypesFormAdditional } from './types'
 <TypesFormAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.2 (field, fieldset and form) and §5.10.2 (the form's container thresholds).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

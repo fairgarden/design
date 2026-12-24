@@ -44,7 +44,7 @@ test('kinds labels the icon grid, orders the numbered one and frames the last in
   const gridWith = (heading: string) =>
     grids.filter({ has: page.getByRole('heading', { level: 3, name: heading, exact: true }) })
 
-  // The icon grid: labelled by its §11.8 header heading, so it is a named region.
+  // The icon grid: labelled by its header's heading, so it is a named region.
   const visit = preview.getByRole('region', { name: 'Plan your walk' })
   await expect(visit).toBeVisible()
   await expect(visit).toHaveAttribute('aria-labelledby', /.+/)

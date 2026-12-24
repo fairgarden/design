@@ -104,14 +104,14 @@ export type AddressFieldProps = {
   /** Every part but the second line and the region is required. */
   required?: boolean
   disabled?: boolean
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: PrimaryScale | null
   /** Secondary Radix scale. Never defaulted. */
   secondary?: RadixScale | null
   className?: string
 }
 
-/** A postal address, in its country's order (§10.26). */
+/** A postal address, in its country's order. */
 export function AddressField(props: AddressFieldProps) {
   const { legend, countries, value: valueProp, defaultValue, onValueChange, labels, name, required, disabled, primary, secondary, className } = props
   const { locale } = useLocale()

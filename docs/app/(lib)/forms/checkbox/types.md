@@ -9,7 +9,7 @@
 A Base UI Checkbox inside its own label row, so the whole row is the hit
 target. The ✓ and the indeterminate bar are drawn at --border-size-2
 with round caps; checked is a --role-select fill, the mark and a 3 px
-edge, never fill alone \[D15]. Use it for independent yes/no choices or
+edge, never fill alone. Use it for independent yes/no choices or
 inside a CheckboxGroup; an instant setting is a Switch.
 
 **Checkbox Props:**
@@ -18,11 +18,11 @@ inside a CheckboxGroup; an instant setting is a Switch.
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Optional helper text under the label, in sentence case.                                                                                                                                                                                                                |
 | kind        | `'standard' \| 'card' \| 'ledger' \| null`                                                                                                                                                                                                                                                                                                         | -       | `standard` (default): box plus label. `card`: the option card, a&#xA;bordered row with an optional thumbnail, caps title and right-aligned&#xA;value. `ledger`: the box at the end of a dotted leader row. Inside a&#xA;CheckboxGroup the group's kind is the default. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: box edge, label and focus ring. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                                                                                                                                                      |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: box edge, label and focus ring. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                              |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the checked fill, mark and edge through&#xA;--role-select. Omitted, it inherits the scope (green by default). Never&#xA;the danger scale, even in an error.                                                                                     |
 | thumb       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `card` only: an optional thumbnail (an `img`), shown after the box.                                                                                                                                                                                                    |
 | valueLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `card` and `ledger`: the value, such as a price ("+ $75.00") or a&#xA;quantity blank. Right-aligned on a card; before the box on a ledger row.                                                                                                                         |
-| children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label, phrased positively. Short labels (about four words) are&#xA;authored in title case \[D160]; the option card sets its title in caps.                                                                                                                         |
+| children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label, phrased positively. Short labels (about four words) are&#xA;authored in title case; the option card sets its title in caps.                                                                                                                                 |
 | className   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class for the row (the `base` part).                                                                                                                                                                                                                                   |
 
 ### CheckboxGroup
@@ -31,7 +31,7 @@ Shared state for a set of Checkboxes (Base UI Checkbox Group). A "select
 all" parent is a Checkbox with `parent`, and the group needs `allValues`
 and a controlled `value`. Put the group inside a Fieldset whose legend
 names the question; the group error message sits under the legend and
-never turns a box red (§10.7). The root is an inline-size container, so
+never turns a box red. The root is an inline-size container, so
 give it a width in shrink-to-fit layouts.
 
 **CheckboxGroup Props:**
@@ -39,7 +39,7 @@ give it a width in shrink-to-fit layouts.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                    |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind      | `'standard' \| 'card' \| 'ledger' \| null`                                                                                                                                                                                                                                                                                                         | -       | The build of the checkboxes inside, and so the group's layout:&#xA;`standard` (default), `card` (option cards, `--size-px-5` apart) or&#xA;`ledger` (leader rows). Each Checkbox takes it as its default kind. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for every checkbox inside. Never defaulted \[D133].                                                                                                                                        |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for every checkbox inside. Never defaulted.                                                                                                                                                |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for every checkbox inside: the checked fill,&#xA;mark and edge. Never defaulted, and never the danger scale.                                                                             |
 
 ## Additional Types
@@ -123,7 +123,7 @@ type CheckboxGroupProps = CheckboxGroupProps & {
 
 ### CheckboxKind
 
-The structural build of a Checkbox (§10.7).
+The structural build of a Checkbox.
 
 ```typescript
 type CheckboxKind = NonNullable<'standard' | 'card' | 'ledger' | null | undefined>;
@@ -154,7 +154,7 @@ type CheckboxProps = {
   kind?: 'standard' | 'card' | 'ledger' | null;
   /**
    * Primary Radix scale: box edge, label and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'
@@ -219,7 +219,7 @@ type CheckboxProps = {
   className?: string;
   /**
    * The label, phrased positively. Short labels (about four words) are
-   * authored in title case [D160]; the option card sets its title in caps.
+   * authored in title case; the option card sets its title in caps.
    */
   children?: React.ReactNode;
   /** Optional helper text under the label, in sentence case. */

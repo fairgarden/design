@@ -20,7 +20,7 @@ import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
 /** Props for SpecGrid: the color axes, the accessible name, the column count and the items. */
 export interface SpecGridProps {
-  /** Primary Radix scale: rules, labels, icons and values. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: rules, labels, icons and values. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused; the sheet carries no accents. Never defaulted. */
   secondary?: RadixScale
@@ -41,7 +41,7 @@ export interface SpecGridProps {
 
 /** Props for SpecGridItem: the label, an optional icon, the estimate flag and the value. */
 export interface SpecGridItemProps {
-  /** The caps label (`type-label`); author it in sentence case. */
+  /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode
   /**
    * A decorative data icon before the label (Material Symbols Rounded,
@@ -52,7 +52,7 @@ export interface SpecGridItemProps {
   /** An estimated value: dotted top rule and a leading "≈". Don't write the "≈" yourself. */
   estimated?: boolean
   /**
-   * The value, in `type-body-ui` with lining tabular figures. Units sit
+   * The value, in `typeBodyUi` with lining tabular figures. Units sit
    * after a no-break space, metric first: "28–34 cm (11–13 in)". It may
    * hold more than a line: an address, a link.
    */
@@ -104,13 +104,13 @@ function part(scope: EmailScope, readers: Readers, paint: (read: Read) => React.
 }
 
 /**
- * The spec grid (§8.3, the signature variant; the §12.7 "At a Glance"
+ * The spec grid (the signature variant; the "At a Glance"
  * sheet) in email: a boxless grid of cells, each topped by a
  * `--border-size-1` `--role-hairline` rule at column width (dotted
  * `--role-rule` on an estimated cell), the rules breaking at the gutter,
- * with a caps label (`type-label` in `--role-muted`, one weight lighter in
- * dark scopes [D170]) over the value (`type-body-ui` in `--primary12`,
- * tabular figures). Colors resolve where the grid sits [D148].
+ * with a caps label (`typeLabel` in `--role-muted`, one weight lighter in
+ * dark scopes) over the value (`typeBodyUi` in `--primary12`,
+ * tabular figures). Colors resolve where the grid sits.
  *
  * It lays its cells out as the web's `spec-grid` container does at the
  * email's widths: 2 columns at 600 px (the column, or a field in it, is a
@@ -287,7 +287,7 @@ function Cell(props: {
 }
 
 /**
- * One spec cell: icon and caps label on line 1, the value (`type-body-ui`)
+ * One spec cell: icon and caps label on line 1, the value (`typeBodyUi`)
  * below. Units sit outside the figure after a no-break space, metric in
  * parentheses: "28–34 cm (11–13 in)". On its own it renders as a grid of
  * one.

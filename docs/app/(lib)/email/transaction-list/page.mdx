@@ -6,7 +6,7 @@ An account’s entries in email: a receipt, a donation’s acknowledgment, the m
 import { Transaction, TransactionList } from '@fairgarden/design/email/transaction-list'
 ```
 
-Each `Transaction` is its date over what it was and its category, with its signed amount at the end, over a hairline, as on the web. Dates and amounts are written in the email’s `lang` (or the list’s `locale`), the amount signed either way, never colored. `end` holds a link to the entry’s record or receipt.
+Each `Transaction` is its date over what it was and its category, with its signed amount at the end. Dates and amounts are written in the email’s `lang`, or in the list’s `locale`. `end` holds what comes after the amount.
 
 ## A gift receipt
 
@@ -19,6 +19,18 @@ A year’s gifts, each with its receipt, and the words a donor keeps for their r
 <DemoEmailTransactionListReceipt />
 
 [See Demo](./demos/receipt/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-TRANSACTION-LIST-1">**An entry links to its receipt in `end`.** One short word or two, “Receipt”, since that column doesn’t wrap.</Rule>
+
+<Rule id="EMAIL-TRANSACTION-LIST-2">**Entries with a total go in a Table.** This list has no row for one. A yearly statement is a [Table](../table/page.mdx) with `strategy="fit"`.</Rule>
+
+</Rules>
+
+See also [Transaction List](../../data/ledger/page.mdx) on the web, whose rules hold here too, [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers in a column line up at the end) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (numbers and dates follow the locale).
 
 ## API Reference
 
@@ -37,5 +49,3 @@ import { TypesEmailTransactionList, TypesEmailTransactionListAdditional } from '
 <TypesEmailTransactionListAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.18 (ledger); the web Transaction List is [Data › Ledger](../../data/ledger/page.mdx).

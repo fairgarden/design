@@ -23,7 +23,7 @@ export function CardColor() {
           <CardTitleLink href="#color">Royal pairing</CardTitleLink>
         </CardTitle>
         <CardMeta>primary=&quot;slate&quot; secondary=&quot;indigo&quot;</CardMeta>
-        <CardBody>A verified pairing from the §2 matrix.</CardBody>
+        <CardBody>A pairing with its contrast checked.</CardBody>
       </Card>
       <Card faced primary="olive" secondary="orange">
         <CardTitle>

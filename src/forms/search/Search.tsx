@@ -91,7 +91,7 @@ export type SearchSuggestion = {
 
 /** A titled group of suggestions; each group after the first sits under a rule. */
 export type SearchSuggestionGroup = {
-  /** The group head, in `type-label` caps. */
+  /** The group head, in `typeLabel` caps. */
   label: string
   items: readonly SearchSuggestion[]
 }
@@ -199,7 +199,7 @@ interface SearchFieldOwnProps {
   disabled?: boolean
   /** Class names for the landmark, added after the module's own. */
   className?: string
-  /** Primary Radix scale: field, rules, rows and focus ring. Never defaulted [D133]. */
+  /** Primary Radix scale: field, rules, rows and focus ring. Never defaulted. */
   primary?: SearchVariants['primary']
   /** Secondary Radix scale: accepted; the submit takes the scope's action scale. */
   secondary?: SearchVariants['secondary']
@@ -224,7 +224,7 @@ interface SearchTriggerProps {
   render?: React.ReactElement
   /** Class names for the Button, added after its own. */
   className?: string
-  /** Primary Radix scale for the Button. Never defaulted [D133]. */
+  /** Primary Radix scale for the Button. Never defaulted. */
   primary?: SearchVariants['primary']
   /** Secondary Radix scale for the Button. */
   secondary?: SearchVariants['secondary']

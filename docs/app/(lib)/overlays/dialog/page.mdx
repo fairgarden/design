@@ -17,9 +17,9 @@ import {
 } from '@fairgarden/design/overlays/dialog'
 ```
 
-The panel renders in a portal as a `white` scope that follows the page mode, whatever the trigger's ground. Its `--border-size-2-25` frame carries the boundary in both modes; there is no tinted backdrop, so the page stays visible, inert and scroll-locked. Below 768 px the panel is a full-screen sheet with the actions docked at its foot, clear of the device's gesture bar; from 768 px it is centered. The panel grows out of its trigger by the [Outline Morph](../../foundations/outline-morph/page.mdx) and shrinks back onto it on close: the trigger's ring or edge becomes the panel's frame, or, on phones, runs off the screen's edges as the sheet fills it. A dialog that something else opens takes that control as its `source` ([Alert Dialog](../alert-dialog/page.mdx) shows how). Without the morph (`morph={false}`, reduced motion, neither a trigger nor a `source` to grow from, or the solid cover from 768 px) it opens and closes at once. Focus moves to the first field in the body. An open dialog prints alone.
+What stays open beside the page is a [Docked Panel](../docked-panel/page.mdx), and a question before something is destroyed is an [Alert Dialog](../alert-dialog/page.mdx).
 
-Use a dialog for a short form or a detail view, never for marketing or exit-intent prompts. Put the `solid` action first, then its outline twin. A destructive action (Delete, Remove, Discard) takes Button `destructive` and is red.
+The panel grows out of its trigger by the [Outline Morph](../../foundations/outline-morph/page.mdx) and shrinks back onto it on close. A dialog that something else opens takes that control as its `source` ([Alert Dialog](../alert-dialog/page.mdx#opened-by-something-else) shows how). With neither to grow from, with `morph={false}`, under reduced motion or over a `cover` from 768 px, it opens and closes at once.
 
 ## A focused task
 
@@ -27,7 +27,7 @@ import { DemoDialogBasic } from './demos/basic'
 
 <DemoDialogBasic.Title />
 
-The top bar holds an optional eyebrow, the title (the dialog's accessible name) and the close X. `DialogClose` also closes from an action: pass the action Button as `render`.
+The top bar holds an optional eyebrow, the title (the dialog’s accessible name) and the close X. `DialogClose` also closes from an action: pass the action Button as `render`.
 
 <DemoDialogBasic />
 
@@ -39,11 +39,33 @@ import { DemoDialogCover } from './demos/cover'
 
 <DemoDialogCover.Title />
 
-`wide` sets the detail-view width. `cover` names the page ground's partner preset (paper → forest, white → night); from 768 px it renders as a fully opaque Ground that hides the page, never a tint. When the body overflows, a rule marks each edge with hidden content.
+`wide` sets the detail-view width. `cover` names the page ground’s companion field, here `forest`; from 768 px it renders as a fully opaque Ground that hides the page. When the body overflows, a rule marks each edge with hidden content.
 
 <DemoDialogCover />
 
 [See Demo](./demos/cover/)
+
+## System
+
+<Rules>
+
+<Rule id="DIALOG-1">**It holds one short form, or the details of one thing.** What people will link to, print or read at length has a page.</Rule>
+
+<Rule id="DIALOG-2">**Its bar has the title first and one X at the end.** An eyebrow over the title may say what it belongs to, and drops out below 360 px.</Rule>
+
+<Rule id="DIALOG-3">**The `solid` action comes first, then its outline twin.** They are at the foot, in one row from 768 px and stacked below it, each as wide as its label.</Rule>
+
+<Rule id="DIALOG-4">**It is 480 px wide, or 66 characters with `wide`.** `wide` is for details to read or compare. At least 40 px stay free on every side.</Rule>
+
+<Rule id="DIALOG-5">**A cover is the companion field of the page’s ground.** `forest` for `paper`, `white`, `meadow` and `pollen`, `royal` for `tide` and `heather`, `brick` for `apricot` and `rose`. No other ground is a cover.</Rule>
+
+<Rule id="DIALOG-6">**Below 768 px it is a sheet that fills the screen.** Square and without a frame, with a 3 px rule under its bar. The actions stay at its foot, clear of the phone’s own bars.</Rule>
+
+<Rule id="DIALOG-7">**An open dialog prints alone, at its full length.** The page behind it and the cover are left out.</Rule>
+
+</Rules>
+
+See also [OVERLAY-6](../../overview/overlays/page.mdx#OVERLAY-6) (opened because somebody asked), [OVERLAY-9](../../overview/overlays/page.mdx#OVERLAY-9) (the page is never dimmed), [OVERLAY-13](../../overview/overlays/page.mdx#OVERLAY-13) (two deep at most) and [BUTTON-5](../../actions/button/page.mdx#BUTTON-5) (a destructive action is red).
 
 ## API Reference
 
@@ -82,8 +104,6 @@ import { TypesDialog, TypesDialogAdditional } from './types'
 <TypesDialogAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.14 (dialog), §10.1 (the overlay surface and backdrop) and §1.3.2 (no scrims).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

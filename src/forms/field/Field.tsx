@@ -38,14 +38,14 @@ export const field = cva(styles.base, {
   },
 })
 
-/** The error part's own function: it takes a secondary the root does not (§1.11.3). */
+/** The error part's own function: it takes a secondary the root does not. */
 const fieldError = cva(styles.error, {
   variants: {
     secondary: secondaryScaleVariants,
   },
 })
 
-/** The §1.5.4 danger scale, passed as `secondary` while a field is invalid [D129]. */
+/** The danger scale, passed as `secondary` while a field is invalid. */
 export const dangerScale = statusScales.danger
 
 /** Whether the nearest Field is invalid; `null` outside a Field. */
@@ -54,7 +54,7 @@ FieldInvalidContext.displayName = 'FieldInvalidContext'
 
 /**
  * True while the nearest Field is invalid. Text-entry and select controls
- * read it to take the danger scale as their `secondary` (§10.1) [D129].
+ * read it to take the danger scale as their `secondary`.
  */
 export function useFieldInvalid(): boolean {
   return React.useContext(FieldInvalidContext) === true
@@ -71,19 +71,19 @@ type FieldVariants = VariantProps<typeof field>
 export type FieldProps = BaseField.Root.Props & {
   /**
    * Primary Radix scale: the label, description and, by inheritance, the
-   * control's edge, value and focus ring. Never defaulted [D133].
+   * control's edge, value and focus ring. Never defaulted.
    */
   primary?: FieldVariants['primary']
   /**
    * Secondary Radix scale. Unused at rest; while the field is invalid the
-   * danger scale replaces it on the error and the control (§10.1).
+   * danger scale replaces it on the error and the control.
    */
   secondary?: FieldVariants['secondary']
 }
 
 /**
  * A Base UI Field.Root: the stack of label, control, description and error.
- * Validation follows §10.2: validate on submit, then on blur for a field
+ * Validation runs on submit, then on blur for a field
  * that has already failed (`validationMode` on the Form).
  */
 export function Field(props: FieldProps) {
@@ -112,7 +112,7 @@ export function Field(props: FieldProps) {
 /** Props for FieldLabel: Base UI Field.Label props plus the marker. */
 export type FieldLabelProps = BaseField.Label.Props & {
   /**
-   * The marker, after the label, part of it and in its ink (§10.1):
+   * The marker, after the label, part of it and in its ink:
    * "(optional)", or "(required)" where most fields are optional. Never an
    * asterisk alone.
    */
@@ -120,9 +120,8 @@ export type FieldLabelProps = BaseField.Label.Props & {
 }
 
 /**
- * The field label: `type-field-label` in `--primary12`, authored in title
- * case up to about four words, sentence case for longer or question labels
- * [D160]. For a Select or Combobox trigger pass `nativeLabel={false}`: the
+ * The field label: `typeFieldLabel` in `--primary12`, authored in title
+ * case up to about four words, sentence case for longer or question labels. For a Select or Combobox trigger pass `nativeLabel={false}`: the
  * label then renders a `div` that focuses the control without opening it.
  */
 export function FieldLabel(props: FieldLabelProps) {
@@ -150,7 +149,7 @@ export function FieldLabel(props: FieldLabelProps) {
 export type FieldDescriptionProps = BaseField.Description.Props
 
 /**
- * Helper text: `type-caption` in `--role-muted`, `--size-px-1` below the
+ * Helper text: `typeCaption` in `--role-muted`, `--size-px-1` below the
  * box; sentence case. Base UI links it to the control with
  * `aria-describedby`.
  */
@@ -170,8 +169,8 @@ export type FieldErrorProps = Omit<BaseField.Error.Props, 'render'>
 /**
  * The error message, shown by Base UI while the field is invalid (or for
  * the `match` it names): the danger glyph in `--role-status`, then the
- * message in `type-caption` at `--font-weight-6` in `--primary12`. Word it
- * as what happened plus how to fix it (§1.9.2). Without children it shows
+ * message in `typeCaption` at `--font-weight-6` in `--primary12`. Word it
+ * as what happened plus how to fix it. Without children it shows
  * the browser's validation message, which is in the browser's language, not
  * the page's.
  */

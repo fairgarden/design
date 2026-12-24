@@ -15,9 +15,9 @@ import {
 } from '@fairgarden/design/overlays/alert-dialog'
 ```
 
-The alert uses the Dialog's panel: a portaled `white` scope with the `--border-size-2-25` frame, a full-screen sheet below 768 px and centered from it, with no tinted backdrop. Like the Dialog, it grows out of its trigger by the [Outline Morph](../../foundations/outline-morph/page.mdx), or opens and closes at once. `status` is required: `danger` draws ◆ with its ×, `warning` ▲ with its !, in the status scale above the title. There is no close X: `AlertDialogCancel`, the least destructive action, takes focus on open, and Esc means Cancel. An outside press never dismisses it.
+It is the [Dialog](../dialog/page.mdx)’s panel, and opens and closes as a Dialog does. `status` is required: `danger` or `warning`. `AlertDialogCancel` is the least destructive action, and takes focus as the alert opens.
 
-Both buttons name the act ("Delete 3 Photos" and "Keep Photos"), never "OK". A confirm that destroys (every `danger` alert's, and any Delete, Remove or Discard) is a `solid` Button with `destructive`, so it is red; the glyph and the words still carry the meaning. While the confirmation runs, the solid Button reads "Deleting…" at its rest width and the alert stays open.
+The confirming action is a `solid` [Button](../../actions/button/page.mdx), with `destructive` if it destroys something. While it runs, give it its “Deleting…” label and keep the alert open.
 
 ## Danger and warning
 
@@ -35,11 +35,31 @@ import { DemoAlertDialogSource } from './demos/source'
 
 <DemoAlertDialogSource.Title />
 
-Not every alert has an `AlertDialogTrigger`: a form's submit button may ask first, and so may a [Menu](../menu/page.mdx) item, which is gone once it is pressed. Pass `source`, a ref to the control that asked (for an item, the menu's button). The panel grows out of it and shrinks back onto it, and focus returns to it. Give a button of your own `aria-haspopup="dialog"` and `aria-expanded`, which a trigger sets itself. If the control is hidden, disabled or gone by the time the alert closes, as a row’s own Delete button is, focus goes to the one nearest to where it stood. A dialog that has a trigger as well goes back to whichever opened it. Without a `source` such an alert opens at once. Dialog takes the same prop.
+Not every alert has an `AlertDialogTrigger`: a form’s submit button may ask first, and so may a [Menu](../menu/page.mdx) item, which is gone once it is pressed. Pass `source`, a ref to the control that asked (for an item, the menu’s button). The panel grows out of it and shrinks back onto it, and focus returns to it. Give a button of your own `aria-haspopup="dialog"` and `aria-expanded`, which a trigger sets itself. If the control is hidden, disabled or gone by the time the alert closes, as a row’s own Delete button is, focus goes to the one nearest to where it stood. A dialog that has a trigger as well goes back to whichever opened it. Without a `source` such an alert opens at once. Dialog takes the same prop.
 
 <DemoAlertDialogSource />
 
 [See Demo](./demos/source/)
+
+## System
+
+<Rules>
+
+<Rule id="ALERT-DIALOG-1">**Ask only before something that can’t be undone.** What can be undone is done at once, with Undo in a [Toast](../../feedback/toast/page.mdx).</Rule>
+
+<Rule id="ALERT-DIALOG-2">**The title is the question, and one sentence says what follows.** “Delete 3 photos?” Then “They leave the trail report for everyone and can’t be restored.”</Rule>
+
+<Rule id="ALERT-DIALOG-3">**It has two buttons, and the one that acts comes first.** That one is `solid`, and red if it destroys: always in a `danger` alert, and for any Delete, Remove or Discard. The one that keeps things as they are is its outline twin, and says so: “Keep Photos” beside “Delete 3 Photos”.</Rule>
+
+<Rule id="ALERT-DIALOG-4">**Danger has a ◆ with a ×, a warning a ▲ with a !.** The glyph stands above the title in the status color. The words alone still say how serious it is.</Rule>
+
+<Rule id="ALERT-DIALOG-5">**It is answered, never closed.** It has no X, and a press outside does nothing. Escape does what the button that changes nothing does.</Rule>
+
+<Rule id="ALERT-DIALOG-6">**It stays open until the act is done.** The button says “Deleting…” meanwhile. If it fails, the alert is still there to try again.</Rule>
+
+</Rules>
+
+See also [VOICE-8](../../overview/voice/page.mdx#VOICE-8) (both buttons name the act), [BUTTON-5](../../actions/button/page.mdx#BUTTON-5) (a destructive action is red), [OVERLAY-13](../../overview/overlays/page.mdx#OVERLAY-13) (an alert may open over a dialog) and [DIALOG-6](../dialog/page.mdx#DIALOG-6) (a sheet on a phone).
 
 ## API Reference
 
@@ -74,8 +94,6 @@ import { TypesAlertDialog, TypesAlertDialogAdditional } from './types'
 <TypesAlertDialogAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.14 (alert dialog), §1.5.4 (status glyphs) and §1.9.2 (destructive confirmations).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

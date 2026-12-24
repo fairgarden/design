@@ -1,12 +1,19 @@
 # Spec Sheet
 
-An item's measurable attributes: a species' size and range, a product's dimensions, a menu item's allergens. It wraps the spec grid and the leader list with the sheet's heading, lead, provenance line, optional figure and "More Details" disclosure. The densest module: rules only, no ornament.
+A whole sheet of facts about one thing: a species, a product, a dish and its allergens. It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading, with a lead, a line on where the facts came from, a figure and a “More Details” fold if you give it them. For a few facts beside other content, use one of those two alone.
 
 ```tsx
 import { SpecGridItem, SpecListItem, SpecSheet } from '@fairgarden/design/data/spec-sheet'
 ```
 
-`kind` picks the build: `glance` (default) is the rule-topped At a Glance grid of `SpecGridItem`s; `leader` a single column of "Label ···· Value" `SpecListItem`s; `form-box` the grid inside a ruled box; `manual` a double-line frame for a full-page item. `heading` is the chapter-stack H2 in the section-head color; at `headingLevel` 3 or 4 it becomes a module head.
+| `kind` | What it is | Holds |
+| --- | --- | --- |
+| `glance` (default) | The At a Glance grid | `SpecGridItem`s |
+| `leader` | One column of label, leader and value | `SpecListItem`s |
+| `form-box` | The grid in a ruled box | `SpecGridItem`s |
+| `manual` | A page of its own, in a double frame | Either |
+
+`heading` is the `h2` of a chapter. At `headingLevel` 3 or 4 it becomes the head of a module.
 
 ## At a Glance and the split
 
@@ -14,7 +21,7 @@ import { DemoSpecSheetGlance } from './demos/glance'
 
 <DemoSpecSheetGlance.Title />
 
-On reference pages `identity` heads the reading column: the portrait, the common name and the italic secondary name. With `split`, from 1024 px of viewport the lead and provenance line take the first half of the reading span and the grid the second; the grid's own container keeps it 2-up. Below 1024 px the lead stacks above the grid. Nothing is sticky: neither a scroll-spy rail nor aside cards. `more` adds a "More Details" Collapsible that prints expanded; a linked book title in the provenance line is a Link around a `cite`.
+On a reference page `identity` opens the sheet: the portrait, the common name and the second name in italics. `split` sets the lead beside the grid. `more` adds a “More Details” fold. A book in the provenance line is a Link around a `cite`.
 
 <DemoSpecSheetGlance phone />
 
@@ -26,15 +33,35 @@ import { DemoSpecSheetKinds } from './demos/kinds'
 
 <DemoSpecSheetKinds.Title />
 
-The leader list holds its value column to the reading measure; a value that would wrap drops under its label and loses the leader. The form box draws a ruled box around the grid. The manual page frames its content in a double line. A `figure` sits beside the sheet from 1024 px of the sheet's own width (sheet 5, figure 7).
+The leader list is no wider than the reading measure. The form box draws a ruled box around the grid, and the manual page frames all of its content in a double line. A `figure` stands beside the sheet where there is room.
 
 <DemoSpecSheetKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## Grounds and print
+## System
 
-Page grounds are the home; on forest or the night band the rules and labels take that scope's roles, and on a saturated field only a quick-facts block of up to 4 cells belongs. The sheet prints as on screen, stacked, with black 0.75 pt rules and leaders; cells never split across pages.
+<Rules>
+
+<Rule id="SPEC-SHEET-1">**The common name comes first, and the second name in italics under it.** Both stand by the portrait, over the facts.</Rule>
+
+<Rule id="SPEC-SHEET-2">**It says where its facts came from.** One line in small type, before the grid, names the work, or the person and the date.</Rule>
+
+<Rule id="SPEC-SHEET-3">**The `manual` sheet is the page’s one double frame.** Use it for a page that is one item. `form-box` has a 1 px box, for a sheet people copy or fill in.</Rule>
+
+<Rule id="SPEC-SHEET-4">**Its home is a page ground.** On `forest` or the night band its rules and labels take that ground’s colors. On a solid field it holds four facts at most, as a list of quick facts.</Rule>
+
+<Rule id="SPEC-SHEET-5">**From a 1024 px window the lead and the grid may stand side by side.** `split` gives each half of the reading span, and the grid keeps two columns. Below that the lead stands over the grid.</Rule>
+
+<Rule id="SPEC-SHEET-6">**From 1024 px of its own width a figure stands beside the facts.** The facts take five columns and the figure seven. Narrower, it follows them.</Rule>
+
+<Rule id="SPEC-SHEET-7">**Nothing in it is sticky.** Neither the name nor a list of sections follows the reader down.</Rule>
+
+<Rule id="SPEC-SHEET-8">**It prints as it looks, in one stack.** “More Details” prints open, and no fact splits across two sheets.</Rule>
+
+</Rules>
+
+See also [MODULE-6](../../overview/modules/page.mdx#MODULE-6) (no ornament in a spec sheet), [SYSTEM-6](../../overview/system/page.mdx#SYSTEM-6) (the denser, the plainer), [LINE-9](../../overview/lines/page.mdx#LINE-9) (one double frame to a page), [DATA-12](../../overview/information/page.mdx#DATA-12) (name the source) and [BAND-2](../../overview/grounds/page.mdx#BAND-2) (reading and data sit on a page ground).
 
 ## API Reference
 
@@ -55,8 +82,6 @@ import { TypesSpecSheet, TypesSpecSheetAdditional } from './types'
 <TypesSpecSheetAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.7 (spec sheet, D188), §8.3 (spec grid) and §5.10.2 (module reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

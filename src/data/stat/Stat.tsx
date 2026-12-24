@@ -78,13 +78,13 @@ export type StatBlockProps = {
    */
   kind?: StatBlockVariants['kind']
   /**
-   * Sets every figure in `type-stat-compact`. Default: on for four or more
+   * Sets every figure in `typeStatCompact`. Default: on for four or more
    * stats, at every width, so figures never change size as the row wraps.
    */
   compact?: boolean
   /**
    * Primary Radix scale: every text and the cell rules. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: StatBlockVariants['primary']
   /** Secondary Radix scale: only the hero's mount discs. Never defaulted. */
@@ -167,7 +167,7 @@ type StatDeltaProps =
 export type StatProps = StatOwnProps & StatDeltaProps
 
 interface StatOwnProps {
-  /** The caps label above the figure (`type-label`); author it in sentence case. */
+  /** The caps label above the figure (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode
   /**
    * The figure in lining tabular numerals, with locale separators and a
@@ -177,9 +177,9 @@ interface StatOwnProps {
   value: React.ReactNode
   /** The unit, set after a no-break space at roughly half the figure's size. */
   unit?: React.ReactNode
-  /** A qualifier ("per plot") in `type-caption`; pass a `TooltipTrigger kind="term"` for a defined term. */
+  /** A qualifier ("per plot") in `typeCaption`; pass a `TooltipTrigger kind="term"` for a defined term. */
   qualifier?: React.ReactNode
-  /** The source: a note reference (§8.12), in `type-small`. */
+  /** The source: a note reference, in `typeSmall`. */
   source?: React.ReactNode
   className?: string
 }

@@ -69,14 +69,14 @@ export type PipelineProps = {
   onStageChange?: (stage: string) => void
   /** The stage headings' level. Default 3. */
   headingLevel?: 2 | 3 | 4
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: the switcher's picked stage. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** Stages side by side, or one at a time on a phone (§8.19). */
+/** Stages side by side, or one at a time on a phone. */
 export function Pipeline(props: PipelineProps) {
   const { children, switcherLabel, stage, defaultStage, onStageChange, headingLevel = 3, primary, secondary, className } = props
   const { locale } = useLocale()
@@ -138,7 +138,7 @@ export type PipelineStageProps = {
   className?: string
 }
 
-/** One stage of a pipeline (§8.19). */
+/** One stage of a pipeline. */
 export function PipelineStage(props: PipelineStageProps) {
   const { id, label, count, end, children, className } = props
   const pipeline = React.useContext(PipelineContext)

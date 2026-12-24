@@ -25,7 +25,7 @@ import { CardTitleLink, type CardTitleLinkProps } from '../card'
  * never binds in the email's column.
  */
 
-/** The four listing builds (§12.11). */
+/** The four listing builds. */
 export type IndexRowsKind = 'ranked' | 'related' | 'event' | 'article'
 
 /** The kind of the IndexRows each part sits in, by the chain of the scope IndexRows hands its parts. */
@@ -89,7 +89,7 @@ export interface IndexRowsProps {
    * dividers.
    */
   kind: IndexRowsKind
-  /** Primary Radix scale: titles, keys and rules. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: titles, keys and rules. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the title links' hover underline (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
@@ -99,13 +99,13 @@ export interface IndexRowsProps {
 }
 
 /**
- * The index module (§12.11) in email: many same-kind items, each a row of
+ * The index module in email: many same-kind items, each a row of
  * a heading link and its meta, separated by `--border-size-1` rules
  * (`--role-hairline`, `--role-rule` for events), never boxed; numbers and
- * dates in tabular figures. An optional `IndexRowsHeader` (a §11.8 section
+ * dates in tabular figures. An optional `IndexRowsHeader` (a section
  * header), the `IndexRowsList` of `IndexRow`s and an optional
  * `IndexRowsFooter` (a standalone "See all" Link, whose words are yours).
- * Colors resolve in the module's own scope [D148].
+ * Colors resolve in the module's own scope.
  *
  * What email can't do: the title link's hit area is the title only (the
  * web stretches it over the row), with no focus ring; there is no current
@@ -139,7 +139,7 @@ export function IndexRows(props: IndexRowsProps) {
 
 /** Props for IndexRowsHeader: the header's content. */
 export interface IndexRowsHeaderProps {
-  /** A `SectionHeader` (the §11.8 eyebrow and hairline), or a heading `Text`. */
+  /** A `SectionHeader` (the eyebrow and hairline), or a heading `Text`. */
   children?: React.ReactNode
 }
 
@@ -169,7 +169,7 @@ export function IndexRowsList(props: IndexRowsListProps) {
 export interface IndexRowProps {
   /** Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular, right-aligned in a 2.5ch column. */
   rank?: React.ReactNode
-  /** Event rows: the date key, e.g. `<time dateTime="2027-01-17">17 / 01</time>`, in `type-data`, above the title. */
+  /** Event rows: the date key, e.g. `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title. */
   date?: React.ReactNode
   /**
    * Related rows: the thumbnail, an email `Image` 72 × 72 with `radius="frame"`
@@ -325,8 +325,8 @@ export interface IndexRowTitleProps {
 }
 
 /**
- * The row's title in `--primary12`: `type-itemhead` for article and event
- * rows, `type-body-ui` at `--font-weight-6` for ranked and related rows.
+ * The row's title in `--primary12`: `typeItemhead` for article and event
+ * rows, `typeBodyUi` at `--font-weight-6` for ranked and related rows.
  * Renders `<h3>`.
  */
 export function IndexRowTitle(props: IndexRowTitleProps) {
@@ -357,7 +357,7 @@ export function IndexRowTitle(props: IndexRowTitleProps) {
 export type IndexRowTitleLinkProps = CardTitleLinkProps
 
 /**
- * The row's one link, inside `IndexRowTitle`: a §9.3 title Link. No rest
+ * The row's one link, inside `IndexRowTitle`: a title Link. No rest
  * underline; hover takes `--role-link-hover`, and the `--role-accent`
  * underline where that ink is `--primary12`, where the client supports
  * hover. Its hit area is the title only. In print it is followed by its
@@ -373,7 +373,7 @@ export interface IndexRowCountProps {
   children?: React.ReactNode
 }
 
-/** The ranked label's count, "(29)": `type-body-ui` in `--role-muted` (one weight lighter in dark scopes), `--size-px-1` after the title. */
+/** The ranked label's count, "(29)": `typeBodyUi` in `--role-muted` (one weight lighter in dark scopes), `--size-px-1` after the title. */
 export function IndexRowCount(props: IndexRowCountProps) {
   const scope = emailScope(props)
   const readers = resolve(scope)
@@ -393,8 +393,7 @@ export interface IndexRowMetaProps {
 }
 
 /**
- * The meta line in `--role-muted` (one weight lighter in dark scopes
- * [D170]): `type-label` caps for article rows, `type-caption` otherwise.
+ * The meta line in `--role-muted` (one weight lighter in dark scopes): `typeLabel` caps for article rows, `typeCaption` otherwise.
  */
 export function IndexRowMeta(props: IndexRowMetaProps) {
   const scope = emailScope(props)
@@ -413,7 +412,7 @@ export interface IndexRowDekProps {
   children?: React.ReactNode
 }
 
-/** An optional one- or two-line dek under an article title: `type-body-ui` in `--primary12`, `--size-px-1` further down. */
+/** An optional one- or two-line dek under an article title: `typeBodyUi` in `--primary12`, `--size-px-1` further down. */
 export function IndexRowDek(props: IndexRowDekProps) {
   const scope = emailScope(props)
   const readers = resolve(scope)

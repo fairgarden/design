@@ -57,7 +57,7 @@ export const cardGrid = cva(styles.base, {
 
 type CardGridVariants = VariantProps<typeof cardGrid>
 
-/** The four grid builds (§12.3). */
+/** The four grid builds. */
 export type CardGridKind = 'editorial' | 'compact' | 'block' | 'lead'
 
 /** Props for CardGrid: `section` props, `render`, the kind and the color axes. */
@@ -67,12 +67,12 @@ export type CardGridProps = useRender.ComponentProps<'section'> & {
    * `compact`: species, products and team, 1 → 2 → 4 columns. `block`: the
    * block-edge featured cards (1–3 per page, one card family), 1 → 2 → 3
    * columns with extra clearance for the heavy edge. `lead`: one lead card
-   * across the grid, followed by §12.11 index rows.
+   * across the grid, followed by Index Rows.
    */
   kind: CardGridKind
   /**
    * Primary Radix scale: the count and footer link text. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: CardGridVariants['primary']
   /**
@@ -81,7 +81,7 @@ export type CardGridProps = useRender.ComponentProps<'section'> & {
    */
   secondary?: CardGridVariants['secondary']
   /**
-   * The module header (§11.8), rendered in the header slot before the
+   * The module header, rendered in the header slot before the
    * children: a `SectionHeader` props object (the section is then labelled
    * by its heading), or any node, such as a `SectionHeader` element. Omit it
    * to compose `CardGridHeader` yourself.
@@ -102,11 +102,11 @@ function isSectionHeaderProps(value: unknown): value is SectionHeaderProps {
 
 /**
  * The card grid module: an optional header (`header`, or a composed
- * `CardGridHeader` holding the §11.8 section header), an optional
+ * `CardGridHeader` holding the section header), an optional
  * `CardGridToolbar` and `CardGridCount`, the
  * `CardGridList` of `CardGridItem`s (one `Card` each), and an optional
  * `CardGridFooter` with a `CardGridFooterLink` ("See all ›"). Never mix
- * card kinds in one grid, and never scroll it horizontally (use §12.4).
+ * card kinds in one grid, and never scroll it horizontally (use a Carousel).
  */
 export function CardGrid(props: CardGridProps) {
   const { render, ref, className, kind, primary, secondary, header, children, ...rest } = props
@@ -149,7 +149,7 @@ export function CardGrid(props: CardGridProps) {
 export type CardGridHeaderProps = useRender.ComponentProps<'header'>
 
 /**
- * The module header slot: holds the §11.8 `SectionHeader` (eyebrow +
+ * The module header slot: holds the `SectionHeader` (eyebrow +
  * hairline for explore grids; CardGrid's `header` prop fills it for you).
  * Sits `--size-px-5` above the grid and stays with the first row in print.
  */
@@ -167,7 +167,7 @@ export function CardGridHeader(props: CardGridHeaderProps) {
 export type CardGridToolbarProps = useRender.ComponentProps<'div'>
 
 /**
- * The filter and sort bar: filter chips (§9.4) and a sort Select (§10.5),
+ * The filter and sort bar: filter chips and a sort Select,
  * wrapping onto more lines as needed. Hidden in print.
  */
 export function CardGridToolbar(props: CardGridToolbarProps) {
@@ -236,7 +236,7 @@ export function CardGridItem(props: CardGridItemProps) {
 /** Props for CardGridFooter: `div` props and `render`. */
 export type CardGridFooterProps = useRender.ComponentProps<'div'>
 
-/** The module footer, `--size-px-7` below the grid: a `CardGridFooterLink` or §9.9 pagination. */
+/** The module footer, `--size-px-7` below the grid: a `CardGridFooterLink` or a Pagination. */
 export function CardGridFooter(props: CardGridFooterProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -251,7 +251,7 @@ export function CardGridFooter(props: CardGridFooterProps) {
 export type CardGridFooterLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * "See all ›": the standalone Link (§9.3), `type-label` caps authored in
+ * "See all ›": the standalone Link, `typeLabel` caps authored in
  * sentence case, with its chevron in `--role-glyph`. The Link owns every
  * state, so hover follows the central link model.
  */

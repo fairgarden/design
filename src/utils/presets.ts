@@ -12,58 +12,57 @@ import type { PrimaryScale, RadixScale } from './scales'
  * and retired (lichen) presets are not accepted.
  */
 
-/** The six step-3 pastel page grounds [D176]. */
+/** The six step-3 pastel page grounds. */
 export const pastelPresets = ['tide', 'meadow', 'pollen', 'apricot', 'rose', 'heather'] as const
 
 export type PastelPreset = (typeof pastelPresets)[number]
 
 /**
- * The eight page grounds [D176]: follows-mode bands (or faces), painting the
+ * The eight page grounds: follows-mode bands (or faces), painting the
  * same step in both modes. A page has at most one pastel, as its page
- * ground, with `paper` and `white` as its secondary bands [D179].
+ * ground, with `paper` and `white` as its secondary bands.
  */
 export const pageGroundPresets = ['paper', 'white', ...pastelPresets] as const
 
 export type PageGroundPreset = (typeof pageGroundPresets)[number]
 
 /**
- * The seven fields [D177]: inset, fixed-mode surfaces with a radius and a
+ * The seven fields: inset, fixed-mode surfaces with a radius and a
  * `--primary12` edge, never full-bleed. `kind="field"` only.
  */
 export const fieldPresets = ['forest', 'leaf', 'amber', 'clay', 'pink', 'royal', 'brick'] as const
 
 export type FieldPreset = (typeof fieldPresets)[number]
 
-/** The presets a full-bleed band takes: the page grounds, and `night` for the footer and the media hero [D177]. */
+/** The presets a full-bleed band takes: the page grounds, and `night` for the footer and the media hero. */
 export type BandPreset = PageGroundPreset | 'night'
 
-/** Every v1 preset (§1.4.2) [D180]. */
+/** Every v1 preset. */
 export type GroundPreset = PageGroundPreset | 'night' | FieldPreset
 
 /**
- * Ground's structural axis [D178]: a full-bleed `band` (a page ground, or
+ * Ground's structural axis: a full-bleed `band` (a page ground, or
  * the `night` band), an inset `field`, or a nested `face` (card face, plate,
  * panel).
  */
 export type GroundKind = 'band' | 'field' | 'face'
 
 /**
- * Tone, as `roles.css` keys it (§1.4.2, §1.4.3) [D116]: `light-base` (paper,
- * white), `tinted` (the six pastels, one "pastel" ladder in both modes
- * [D176]), `dark-base` (night), `dark-tinted` (forest), `solid-light` (leaf,
+ * Tone, as `roles.css` keys it: `light-base` (paper,
+ * white), `tinted` (the six pastels, one "pastel" ladder in both modes), `dark-base` (night), `dark-tinted` (forest), `solid-light` (leaf,
  * amber, clay, pink) and `solid-dark` (royal, brick).
  */
 export type Tone = 'light-base' | 'tinted' | 'dark-base' | 'dark-tinted' | 'solid-light' | 'solid-dark'
 
 /**
  * `page`: a follows-mode scope; `light` / `dark`: a fixed-mode scope
- * (always-light field, light island, always-dark field or band) [D148].
+ * (always-light field, light island, always-dark field or band).
  */
 export type Scheme = 'page' | 'light' | 'dark'
 
 export type ModeClass = 'follows' | 'always-light' | 'always-dark'
 
-/** A preset's family (§1.4.2): which `kind` values accept it. */
+/** A preset's family: which `kind` values accept it. */
 export type PresetFamily = 'page' | 'night' | 'field'
 
 export interface PresetDefinition {
@@ -72,7 +71,7 @@ export interface PresetDefinition {
   mode: ModeClass
 }
 
-/** §1.4.2 preset table: family, tone and mode class per preset. */
+/** Preset table: family, tone and mode class per preset. */
 export const presets: Record<GroundPreset, PresetDefinition> = {
   paper: { family: 'page', tone: 'light-base', mode: 'follows' },
   white: { family: 'page', tone: 'light-base', mode: 'follows' },
@@ -99,7 +98,7 @@ export interface PresetDefaults {
   action: RadixScale | 'ink'
 }
 
-/** §1.4.2: defaults primary × secondary; action. Amber is the action on every page ground [D176]. */
+/** Defaults: primary × secondary; action. Amber is the action on every page ground. */
 export const presetDefaults: Record<GroundPreset, PresetDefaults> = {
   paper: { primary: 'olive', secondary: 'green', action: 'amber' },
   white: { primary: 'olive', secondary: 'green', action: 'amber' },
@@ -120,7 +119,7 @@ export const presetDefaults: Record<GroundPreset, PresetDefaults> = {
 }
 
 /**
- * Each page ground's companion field [D177], which replaces the inverse
+ * Each page ground's companion field, which replaces the inverse
  * pairs: the dark field for "inverse" placements and the Dialog's solid
  * cover.
  */
@@ -135,7 +134,7 @@ export const companionFields: Record<PageGroundPreset, FieldPreset> = {
   rose: 'brick',
 }
 
-/** The companion field of a page ground [D177], e.g. `companionField('tide')` is `royal`. */
+/** The companion field of a page ground, e.g. `companionField('tide')` is `royal`. */
 export function companionField(preset: PageGroundPreset): FieldPreset {
   return companionFields[preset]
 }
@@ -161,7 +160,7 @@ export interface ScopeValue {
   ground: GroundPreset
   tone: Tone
   scheme: Scheme
-  /** The scope's `kind` [D178]. */
+  /** The scope's `kind`. */
   kind: GroundKind
 }
 
@@ -171,7 +170,7 @@ export interface ScopeAttributes {
   'data-scheme': Scheme
 }
 
-/** The page root is a `paper` band that follows the page mode (§1.4.3). */
+/** The page root is a `paper` band that follows the page mode. */
 export const rootScope = {
   ground: 'paper',
   tone: 'light-base',
@@ -181,7 +180,7 @@ export const rootScope = {
 
 /**
  * Portaled overlay faces (menu, popover, dialog, toast) are a `white` scope
- * that follows the page mode, whatever the trigger's ground [D139].
+ * that follows the page mode, whatever the trigger's ground.
  */
 export const overlayScope = {
   ground: 'white',
@@ -201,7 +200,7 @@ export function toScopeAttributes(scope: ScopeValue): ScopeAttributes {
 /**
  * The scheme a nested scope of `preset` takes inside `parent`: fixed presets
  * (the night band and the fields) keep their mode; a page ground inside a
- * fixed scope is a light island [D149, D179]; otherwise it follows the page.
+ * fixed scope is a light island; otherwise it follows the page.
  */
 export function resolveScheme(preset: GroundPreset, parent: ScopeValue): Scheme {
   const { mode } = presets[preset]

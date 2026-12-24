@@ -6,7 +6,7 @@ The inline status block for email: start bar, status glyph, word lead, message a
 import { Alert } from '@fairgarden/design/email/alert'
 ```
 
-An alert sits on the ground, never in a tinted panel: a 3 px start bar and the §1.5.4 glyph in the status color, a bold lead that runs into the message, and the message in `type-body-ui`. It needs a `status` and words; without them it renders nothing. The glyph is inline SVG, which Gmail and Outlook on Windows drop, so the lead and message carry the status. An email is no live region, so the web's `role` and `render` have no email equivalent.
+It sits on the ground: a 3 px start bar and the status glyph in the status color, and a bold lead that runs into the message. It needs a `status` and words. Without them it renders nothing.
 
 ## Statuses
 
@@ -14,7 +14,7 @@ import { DemoEmailAlertStatuses } from './demos/statuses'
 
 <DemoEmailAlertStatuses.Title />
 
-`info` (○), `success` (●), `warning` (▲) and `danger` (◆) set the glyph and the status scale (indigo, green, amber, red), which colors the bar and the glyph. Lead with the status in words: "Gift received.", "Card expiring."
+`info` (○), `success` (●), `warning` (▲) and `danger` (◆) set the glyph and the status scale (indigo, green, amber, red), which colors the bar and the glyph.
 
 <DemoEmailAlertStatuses />
 
@@ -26,11 +26,23 @@ import { DemoEmailAlertAction } from './demos/action'
 
 <DemoEmailAlertAction.Title />
 
-`action` sits under the message, 12 px below it: one outline Button that fixes the problem.
+`action` sits 12 px under the message.
 
 <DemoEmailAlertAction />
 
 [See Demo](./demos/action/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-ALERT-1">**The lead says the status in words.** “Gift received.”, “Card expiring.” Gmail and Outlook on Windows don’t draw the glyph, and there the bar’s color is all that is left beside the words.</Rule>
+
+<Rule id="EMAIL-ALERT-2">**The message says how to fix it, with or without the action.** `action` is one `outline` Button, and it doesn’t print.</Rule>
+
+</Rules>
+
+See also [Alert](../../feedback/alert/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 
@@ -39,5 +51,3 @@ import { TypesEmailAlert } from './types'
 <TypesEmailAlert />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.20 (alert), §1.5.4 (status glyphs), D110 and D141; the web Alert is [Feedback › Alert](../../feedback/alert/page.mdx).

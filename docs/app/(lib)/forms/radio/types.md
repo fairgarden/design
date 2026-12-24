@@ -8,7 +8,7 @@
 
 A Base UI Radio inside its own label row, so the whole row is the hit
 target. Always inside a RadioGroup. Checked is a --role-select fill, an
-8 px ● in --role-select-mark and a 3 px edge, never fill alone \[D15].
+8 px ● in --role-select-mark and a 3 px edge, never fill alone.
 
 **Radio Props:**
 
@@ -17,23 +17,23 @@ target. Always inside a RadioGroup. Checked is a --role-select fill, an
 | description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Optional helper text under the label, in sentence case.                                                                                                                                                                            |
 | feedback    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Quiz feedback shown after the label: a RadioFeedback.                                                                                                                                                                              |
 | kind        | `'standard' \| 'pill' \| 'swatch' \| null`                                                                                                                                                                                                                                                                                                         | -       | `standard` (default): circle plus label. `pill`: a stacked&#xA;`--size-px-8` option pill. `swatch`: a color disc whose name is the&#xA;accessible label (shown in print). Inside a RadioGroup the group's kind&#xA;is the default. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: circle edge, labels, swatch rings and focus ring.&#xA;Never defaulted; omitted, it inherits the scope \[D133].                                                                                                |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: circle edge, labels, swatch rings and focus ring.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                        |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the checked fill, dot and edge through&#xA;--role-select. Omitted, it inherits the scope. Never the danger scale.                                                                                           |
 | swatch      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | `swatch` only: the disc's color or image, as a CSS `background` value.&#xA;The color is content, not a role; its name is `children`.                                                                                               |
-| children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label, authored in title case up to about four words \[D160]; a swatch's color name.                                                                                                                                           |
+| children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label, authored in title case up to about four words; a swatch's color name.                                                                                                                                                   |
 | className   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class for the row (the `base` part).                                                                                                                                                                                               |
 
 ### RadioFeedback
 
-Quiz feedback for a Radio's `feedback` slot: the §1.5.4 success glyph
+Quiz feedback for a Radio's `feedback` slot: the success glyph
 (● with its check) or danger glyph (◆ with its ×) in --role-status,
-always paired with a word, so fill is never the only signal \[D58].
+always paired with a word, so fill is never the only signal.
 
 **RadioFeedback Props:**
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                     |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------ |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the word. Never defaulted \[D133].                         |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the word. Never defaulted.                                 |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the glyph. Omitted, the status scale (green or red).     |
 | status    | `RadioFeedbackStatus`                                                                                                                                                                                                                                                                                                                              | -       | `success` for the correct answer, `danger` for a wrong pick.                    |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The word: "Correct", "Not quite". Required: the glyph is never the only signal. |
@@ -51,7 +51,7 @@ is an inline-size container, so give it a width in shrink-to-fit layouts.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                          |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind      | `'standard' \| 'pill' \| 'swatch' \| null`                                                                                                                                                                                                                                                                                                         | -       | The build of the radios inside, and so the layout: `standard`&#xA;(default), `pill` (option pills, always stacked) or `swatch` (color&#xA;discs that wrap). Each Radio takes it as its default kind. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for every radio inside. Never defaulted \[D133].                                                                                                                                 |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for every radio inside. Never defaulted.                                                                                                                                         |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for every radio inside. Never defaulted, never the danger scale.                                                                                                               |
 
 ## Additional Types
@@ -76,7 +76,7 @@ Props for RadioFeedback: `span` props, the status, the word and the color axes.
 type RadioFeedbackProps = {
   /** `success` for the correct answer, `danger` for a wrong pick. */
   status: RadioFeedbackStatus;
-  /** Primary Radix scale: the word. Never defaulted [D133]. */
+  /** Primary Radix scale: the word. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -139,7 +139,7 @@ type RadioFeedbackProps = {
 
 ### RadioFeedbackStatus
 
-Quiz feedback status (§10.8).
+Quiz feedback status.
 
 ```typescript
 type RadioFeedbackStatus = 'success' | 'danger';
@@ -218,7 +218,7 @@ type RadioGroupProps<Value = unknown> = RadioGroup.Props<Value> & {
 
 ### RadioKind
 
-The structural build of a Radio (§10.8).
+The structural build of a Radio.
 
 ```typescript
 type RadioKind = NonNullable<'standard' | 'pill' | 'swatch' | null | undefined>;
@@ -248,7 +248,7 @@ type RadioProps<Value = unknown> = {
   kind?: 'standard' | 'pill' | 'swatch' | null;
   /**
    * Primary Radix scale: circle edge, labels, swatch rings and focus ring.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'
@@ -310,7 +310,7 @@ type RadioProps<Value = unknown> = {
     | null;
   /** Class for the row (the `base` part). */
   className?: string;
-  /** The label, authored in title case up to about four words [D160]; a swatch's color name. */
+  /** The label, authored in title case up to about four words; a swatch's color name. */
   children?: React.ReactNode;
   /** Optional helper text under the label, in sentence case. */
   description?: React.ReactNode;

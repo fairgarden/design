@@ -6,7 +6,7 @@
 
 ### AddressField
 
-A postal address, in its country's order (§10.26).
+A postal address, in its country's order.
 
 **AddressField Props:**
 
@@ -19,7 +19,7 @@ A postal address, in its country's order (§10.26).
 | countries\*   | `string[]`                                                                                                                                                                                                                                                                                                                                         | -       | The countries offered, ISO 3166-1 alpha-2; named in the page's language and sorted by it. |
 | labels\*      | `AddressLabels`                                                                                                                                                                                                                                                                                                                                    | -       | The fields' names.                                                                        |
 | legend\*      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The fieldset's legend: "Mailing address".                                                 |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                             |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                     |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                                   |
 | disabled      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                         |
 | required      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Every part but the second line and the region is required.                                |
@@ -97,7 +97,7 @@ type AddressFieldProps = {
   /** Every part but the second line and the region is required. */
   required?: boolean;
   disabled?: boolean;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

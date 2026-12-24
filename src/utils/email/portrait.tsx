@@ -11,7 +11,7 @@ import { borderPx, fluid, px, sizePx, type Responsive } from './tokens'
 export type PortraitSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /**
- * The Avatar sizes (§10.12, §1.5.12): the diameter, the ring and the
+ * The Avatar sizes: the diameter, the ring and the
  * initials. Up to 40 px a `--border-size-1` `--role-rule` ring; from 64 px
  * `--border-size-2` `--primary12`. Initials: --font-size-0 (12 px),
  * --font-size-1 (16 px), --font-size-4 (24 px), --fgd-font-size-display.
@@ -25,10 +25,10 @@ const portraits: Record<PortraitSize, { size: number; ring: number; initials: Re
 }
 
 /**
- * An Avatar (§10.12) as a portrait in email, for Profile and Quote: the
+ * An Avatar as a portrait in email, for Profile and Quote: the
  * frame and its ring around a photo (the email Image, `round`) or the
  * initials face, `--primary1` with `--primary12` caps in the UI sans at
- * weight 700, a nested white face [D144]. Blocked, a photo keeps its ring
+ * weight 700, a nested white face. Blocked, a photo keeps its ring
  * and size and shows its alt text. Outlook on Windows draws it square. In
  * print (avatar.module.css) the ring is `--border-size-1`, the frame keeps
  * its diameter, and the photo prints grayscale (in color print, in color).

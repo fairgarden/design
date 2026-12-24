@@ -1,12 +1,12 @@
 # Ledger
 
-A budget’s lines and an account’s transactions.
+A budget’s lines and an account’s transactions. For amounts to compare across several columns use a [Table](../table/page.mdx), and for a plain list of prices a [Spec List](../spec-list/page.mdx).
 
 ```tsx
 import { BudgetLine, BudgetLines, Transaction, TransactionList } from '@fairgarden/design/data/ledger'
 ```
 
-A budget line sets what was spent against what was budgeted: an outlined bar, the amounts in the locale’s currency, and what is left or how far over, in words. Over budget, the bar is full and hatched with the danger glyph, never a color alone.
+`BudgetLines` holds `BudgetLine`s, each with what was budgeted and what was spent. `TransactionList` holds `Transaction`s, each with any content for what it was (a link to its record), a category and an optional `end` (a receipt). Amounts and dates are written in the reader’s locale.
 
 ## A budget
 
@@ -14,11 +14,31 @@ import { DemoLedgerBudget } from './demos/budget'
 
 <DemoLedgerBudget.Title />
 
-A `TransactionList` holds `Transaction`s, each with any content for what it was (a link to its record), a category and an optional `end` (a receipt). It sets each entry’s date in the locale’s medium style, what it was, its category, and its amount signed in the locale’s format, so in and out read in print and under forced colors.
+A budget with one line over, and the account it was spent from.
 
 <DemoLedgerBudget />
 
 [See Demo](./demos/budget/)
+
+## System
+
+<Rules>
+
+<Rule id="LEDGER-1">**A budget line says what is left, in words.** “$160 left”, or “$40 over”. The note stands under the bar, so nobody has to judge a length or do a sum.</Rule>
+
+<Rule id="LEDGER-2">**The bar has the accent’s fill, in an outlined track 8 px tall.** Its length is the share that was spent. It never runs past the end of the track.</Rule>
+
+<Rule id="LEDGER-3">**Over budget, the bar is full and hatched.** The ◆ glyph and the words follow in the danger ink. The hatch and the words still say it without color.</Rule>
+
+<Rule id="LEDGER-4">**Every transaction has its sign.** “+$40.00” came in and “−$120.00” went out, with a true minus. The amount is never red or green.</Rule>
+
+<Rule id="LEDGER-5">**The amount stands at the end of its row.** It is in tabular mono, and the date is over the description, in the muted ink. It is the same on a phone.</Rule>
+
+<Rule id="LEDGER-6">**The bars print with their fill.** They are one of the few fills that do, since a bar is the data. A row never splits across two sheets.</Rule>
+
+</Rules>
+
+See also [DATA-11](../../overview/information/page.mdx#DATA-11) (how to write a change), [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers line up at the end) and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 
@@ -45,8 +65,6 @@ import { TypesLedger, TypesLedgerAdditional } from './types'
 <TypesLedgerAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.18 (ledger).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

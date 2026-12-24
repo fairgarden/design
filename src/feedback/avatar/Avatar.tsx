@@ -99,7 +99,7 @@ export type AvatarProps = BaseAvatar.Root.Props & {
   size?: AvatarVariants['size']
   /**
    * Primary Radix scale: the ring. Never defaulted; omitted, it inherits
-   * the scope [D133].
+   * the scope.
    */
   primary?: AvatarVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; no part uses it. */
@@ -167,7 +167,7 @@ export function AvatarFallback(props: AvatarFallbackProps) {
 
 /** Props for AvatarStatus: `span` props, the status and its word. */
 export type AvatarStatusProps = Omit<React.ComponentPropsWithRef<'span'>, 'children'> & {
-  /** The presence or state: info, success, warning or danger (§1.5.4). */
+  /** The presence or state: info, success, warning or danger. */
   status: Status
   /**
    * The state in words, e.g. "Away": what the glyph says to assistive
@@ -178,7 +178,7 @@ export type AvatarStatusProps = Omit<React.ComponentPropsWithRef<'span'>, 'child
 }
 
 /**
- * The status glyph (§1.5.4, with its inner mark) on its own white disc at
+ * The status glyph (with its inner mark) on its own white disc at
  * the frame's bottom end, `--size-px-3`, in `--role-status` of its status
  * scale.
  */

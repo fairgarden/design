@@ -6,7 +6,7 @@
 
 ### AmountPicker
 
-Preset amounts, an "Other" amount, and a recurring switch (§10.25).
+Preset amounts, an "Other" amount, and a recurring switch.
 
 **AmountPicker Props:**
 
@@ -20,7 +20,7 @@ Preset amounts, an "Other" amount, and a recurring switch (§10.25).
 | currency\*           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The ISO 4217 code.                                          |
 | onRecurringChange    | `((recurring: boolean) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called when the Switch turns.                               |
 | otherLabel\*         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The "Other" choice, and its field's label: "Other amount".  |
-| primary              | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].               |
+| primary              | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                       |
 | recurring            | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Repeats the gift or payment: a Switch under the amounts.    |
 | recurringLabel       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The Switch's words: "Give monthly".                         |
 | recurringStateLabels | `SwitchStateLabels`                                                                                                                                                                                                                                                                                                                                | -       | The Switch's state words: `{ on: 'Monthly', off: 'Once' }`. |
@@ -29,7 +29,7 @@ Preset amounts, an "Other" amount, and a recurring switch (§10.25).
 
 ### CurrencyField
 
-Money, typed in the locale's marks (§10.25).
+Money, typed in the locale's marks.
 
 **CurrencyField Props:**
 
@@ -42,7 +42,7 @@ Money, typed in the locale's marks (§10.25).
 | onValueChange | `((value: number \| null) => void)`                                                                                                                                                                                                                                                                                                                | -       | Called with the amount as it's typed, null when empty. |
 | currency      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The ISO 4217 code: "USD", "EUR".                       |
 | description   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Help under the field.                                  |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].          |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                  |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                |
 | min           | `number`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                      |
 | max           | `number`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                      |
@@ -92,7 +92,7 @@ type AmountPickerProps = (
       recurringStateLabels?: SwitchStateLabels;
     }
 ) & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -172,7 +172,7 @@ Props for CurrencyField: the label, the currency, the amount and its limits.
 
 ```typescript
 type CurrencyFieldProps = {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

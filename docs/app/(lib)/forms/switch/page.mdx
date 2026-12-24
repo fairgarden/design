@@ -1,12 +1,12 @@
 # Switch
 
-A Base UI Switch for a setting that takes effect the moment it flips, with a label and an "On" / "Off" state word.
+A Base UI Switch for a setting that takes effect the moment it flips, with a label and an “On” / “Off” state word.
 
 ```tsx
 import { Switch } from '@fairgarden/design/forms/switch'
 ```
 
-Label the setting, not the action. In a form that is submitted later, use a Checkbox instead, and never use a switch for a choice that isn't on or off. Off → on changes the thumb's position and shape (ring → disc), the edge weight and the fill, so the state never rests on fill alone.
+`stateLabels` gives the two state words. In a form that is submitted later, use a [Checkbox](../checkbox/page.mdx) instead.
 
 Where JavaScript is off the browser’s own checkbox takes the switch’s place, without the state word. A pointer can use it, sees it change, and the form posts it; a keyboard and a screen reader cannot reach it yet.
 
@@ -16,7 +16,7 @@ import { DemoSwitchStates } from './demos/states'
 
 <DemoSwitchStates.Title />
 
-`kind="row"` (default) puts the label left and the switch right, with a hairline rule under each row, and the state in words beside it (`stateLabels`, "On" and "Off"); `kind="inline"` puts the switch first. Hover gives an off track a soft `--primary3` fill where soft fills apply, lightens an on track to `--role-select-hover` and underlines the label; the edge and thumb never change. Disabled draws a dotted track and a muted thumb ring. While a change saves remotely, pass `aria-busy`: the state word reads `busyLabel` ("Saving…") and the switch is inert; on failure revert `checked` and explain in a toast.
+A list of rows, two of them disabled, then a switch by itself with `kind="inline"`. The first row takes a moment to save: while it does, pass `aria-busy`, and the state word reads `busyLabel` (“Saving…”) and the switch is inert. If saving fails, set `checked` back and say why in a [Toast](../../feedback/toast/page.mdx).
 
 <DemoSwitchStates />
 
@@ -40,11 +40,33 @@ import { DemoSwitchGrounds } from './demos/grounds'
 
 <DemoSwitchGrounds.Title />
 
-On is green on paper and the inverse pair on forest and the saturated grounds. In print the graphic is hidden and each row prints as "Label: On".
+On is green on paper and the inverse pair on forest.
 
 <DemoSwitchGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="SWITCH-1">**A switch is one thing that is on or off.** Two choices of equal weight, such as miles and kilometers, are a [Toggle Group](../../actions/toggle/page.mdx).</Rule>
+
+<Rule id="SWITCH-2">**The label names the setting, and a word says its state.** “Email Alerts”, then “On” beside the switch. The label never changes with the state.</Rule>
+
+<Rule id="SWITCH-3">**On is a place, a shape, an edge and a fill.** The thumb goes to the end, its ring becomes a disc, the edge goes from 2 to 3 px and the track is filled.</Rule>
+
+<Rule id="SWITCH-4">**While a change is saved, the word says “Saving…”.** The switch can’t be pressed until it is.</Rule>
+
+<Rule id="SWITCH-5">**A list of settings is a list of rows.** Label at the start, word and switch at the end, a hairline under each. `inline` puts the switch first, for one that stands by itself.</Rule>
+
+<Rule id="SWITCH-6">**In very large text the switch goes under its label.** That happens where the page is less than 20em wide. The word stays beside it.</Rule>
+
+<Rule id="SWITCH-7">**It prints as its label and its state.** “Email Alerts: On”, without the drawing. A disabled one is left out.</Rule>
+
+</Rules>
+
+See also [CONTROL-13](../../overview/controls/page.mdx#CONTROL-13) (a switch applies at once), [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground) and [STATE-9](../../overview/states/page.mdx#STATE-9) (a confirmation is a toast).
 
 ## API Reference
 
@@ -53,8 +75,6 @@ import { TypesSwitch } from './types'
 <TypesSwitch />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.9 (switch) and §10.1 (the selected fill).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

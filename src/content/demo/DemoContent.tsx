@@ -37,7 +37,7 @@ export { demo, type DemoOptions } from './DemoFrame'
 
 /** Props for DemoContent: the content props the demo factories hand over, plus the scales. */
 export type DemoContentProps = ContentProps<DemoOptions> & {
-  /** Primary scale: labels, syntax inks, focus ring. Never defaulted: omitted, the code inherits the frame's [D133]. */
+  /** Primary scale: labels, syntax inks, focus ring. Never defaulted: omitted, the code inherits the frame's. */
   primary?: PrimaryScale
   /** Secondary scale: keywords, highlight accent, the selected file tab. Never defaulted: omitted, the code inherits the frame's. */
   secondary?: RadixScale

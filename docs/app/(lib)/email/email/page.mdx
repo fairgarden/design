@@ -1,6 +1,6 @@
 # Email
 
-The email document: React Email's Html, Head and Preview around a body painted with the page ground, resolving every component inside it for each client.
+The email document: React Email’s Html, Head and Preview around a body painted with the page ground, resolving every component inside it for each client.
 
 ```tsx
 import { Email } from '@fairgarden/design/email/email'
@@ -9,7 +9,9 @@ import { render } from 'react-email'
 const html = await render(<Receipt gift={gift} />)
 ```
 
-Install `react-email` beside the design system (`pnpm add react-email`), an optional peer as `@fairgarden/docs` is. Every email starts with `Email`; its children are bands: [Sections](../section/page.mdx), and [Grounds](../ground/page.mdx) holding Sections. Render it with React Email's `render` wherever React renders on a server, a Next.js route handler or server action included.
+Install `react-email` beside the design system (`pnpm add react-email`). It is an optional peer, as `@fairgarden/docs` is. Render the email with React Email’s `render` wherever React renders on a server, a Next.js route handler or a server action included.
+
+Its children are bands: [Sections](../section/page.mdx), [Grounds](../ground/page.mdx) that hold Sections, and a [Footer](../footer/page.mdx).
 
 ## How it looks the same
 
@@ -17,11 +19,14 @@ import { DemoEmailComplete } from './demos/complete'
 
 <DemoEmailComplete.Title />
 
-Email clients resolve no custom properties and read few stylesheets, so `Email` resolves the role maps for every component in its tree, in the component's own scope, exactly as `roles.css` does on the web, and inlines the light-mode result. What an inline style can't say goes into the head as rules on each element's own class: the dark role maps under the reader's color-scheme query (Apple Mail, iOS Mail, Outlook for Mac; Outlook.com's dark mode through its own markers), the hover states, and the narrow layout below 480 px. Gmail and Outlook on Windows read the inline light-mode styles. An inline value an element would inherit anyway, from an ancestor in the same table cell, is left out, as is the initial value of a property nothing above sets (tracking 0, weight 400). The head sets every table cell and caption in the UI face, since Outlook on Windows doesn't carry a face into a nested table, so text in that face carries it only where an ancestor sets another.
+Email clients resolve no custom properties and read few stylesheets. So `Email` resolves the role maps for every component in its tree, in the component’s own scope, as `roles.css` does on the web, and writes the result in two places:
 
-The email lays out as the web does at a 600 px viewport, the email's column, and below 480 px as the web does at 360 px: type sizes, the page margin and the section space take those two values. The four webfonts load from jsDelivr's mirror of the Fontsource packages (`fontOrigin`); a client without webfonts (Gmail, Outlook on Windows) reads the system faces in each stack. The head declares the extended Latin faces (ő, ł, ș …) only when the email's text has such a character, so an email in English carries about 5 KB less.
+- **Inline**, the light styles, which every client reads. A value an element would inherit anyway from the same table cell is left out, and so is a property’s initial value where nothing above sets it.
+- **In the head**, as rules on each element’s own class, what an inline style can’t say: the dark role maps, the hover states and the layout below 480 px. The head also sets every table cell and caption in the UI face, since Outlook on Windows doesn’t carry a face into a nested table.
 
-`Email` hands each component its scope as it expands the tree before React renders it, as React Email's Tailwind does, because a React Server Components environment has no context. A component of your own inside it is called directly, so it can't use hooks.
+The four webfonts load from jsDelivr’s mirror of the Fontsource packages, or from the `fontOrigin` you pass. The extended Latin faces (ő, ł, ș …) are declared only when the email’s text has such a character, so an email in English carries about 5 KB less.
+
+`Email` hands each component its scope as it expands the tree, before React renders it, because a React Server Components environment has no context. That is why [a component of your own](../../overview/email/page.mdx#a-component-of-your-own) can’t use hooks.
 
 <DemoEmailComplete />
 
@@ -29,28 +34,36 @@ The email lays out as the web does at a 600 px viewport, the email's column, and
 
 ## Right to left
 
-An email whose `lang` is written right to left mirrors: text aligns right, columns, bars and chevrons turn round, and the head's rules with them. Email clients don't read logical properties, so the components are written left to right and `Email` exchanges every left and right at the end. Your own `style` in it turns too, so write `left` for the start.
-
-A passage in another language says both its `lang` and its `dir`, on any element around it: `<div lang="en" dir="ltr">` in an Arabic email, `<div lang="ar" dir="rtl">` in an English one. The components in it are then laid out, set and numbered as in an email of that language. Put a phone number in a sentence in `<span dir="ltr">`, since Gmail and Outlook drop `<bdi>`; a `tel:` [Link](../link/page.mdx) sees to its own.
+An email whose `lang` is written right to left mirrors: text aligns right, and columns, bars and chevrons turn round, and the head’s rules with them. The components are written left to right, and `Email` exchanges every left and right at the end, in your own `style` too.
 
 ## Previews
 
-`preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so the preview doesn't run on into the email, and it opens the plain-text version React Email renders (`render(email, { plainText: true, htmlToTextOptions: plainTextOptions })`: `plainTextOptions`, from this package, keeps headings in the case they were written in, where html-to-text sets them in capitals), which a multipart email sends first and from which clients such as Thunderbird take their preview. A client that reads the body's text without its styles reads the preview first too.
+`preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so that it doesn’t run on into the email. It opens the plain-text version too, from which clients such as Thunderbird take their preview.
+
+`plainTextOptions` keeps the headings of that version in the case they were written in, where html-to-text sets them in capitals. [Preview and plain text](../../overview/email/page.mdx#preview-and-plain-text) shows how to render it.
 
 ## Printing
 
-An email prints as the web does: light, whatever the reader's mode, in the print type sizes (§1.11.6). `print="mono"` (the default) prints black inks and edges on white, with no fills, for a black-and-white printer or a letter to post; `print="color"` keeps the light-mode colors, grounds and fills, for a color printer. An email carries only its own mode's print rules, which keeps it small; to post a color letter of an email sent in black and white, render it again:
+An email prints light, whatever the reader’s mode, in the print type sizes. It carries the print rules of `mono`, the default, or of `color`, and never both, which keeps it small. To post a color letter of an email sent in black and white, render it again:
 
 ```tsx
 const html = await render(<Receipt gift={gift} />)
 const forColor = await render(<Receipt gift={gift} print="color" />)
 ```
 
-Links and buttons print their address after their words, as on the web, so a printed email can still be followed.
+## System
 
-## Images
+<Rules>
 
-Many clients load no images until the reader asks (Outlook, Thunderbird), and some never do. Every [Image](../image/page.mdx) carries its `width` and `height`, so the layout holds without it, and its `alt` text, set in the caption type, reads in its place. Nothing in an email depends on an image: the webfonts, which Thunderbird also blocks as remote content, fall back to the system faces in each stack.
+<Rule id="EMAIL-ROOT-1">**`lang` is the language the email is written in.** It sets the direction, how numbers and dates are written, and the voice that reads the email aloud. Take it from the reader’s choice, together with the words.</Rule>
+
+<Rule id="EMAIL-ROOT-2">**A passage that runs the other way says both its `lang` and its `dir`.** Set them on any element around it: `<div lang="en" dir="ltr">` in an Arabic email, `<div lang="ar" dir="rtl">` in an English one. The components in it are laid out, set and numbered to match.</Rule>
+
+<Rule id="EMAIL-ROOT-3">**A phone number in a sentence goes in `<span dir="ltr">`.** Gmail and Outlook drop the `<bdi>` that a page uses. A `tel:` [Link](../link/page.mdx) sees to its own.</Rule>
+
+</Rules>
+
+See also [Email rules](../../overview/email/page.mdx) for what is true of every email, first [EMAIL-2](../../overview/email/page.mdx#EMAIL-2) (bands are the only children) and [EMAIL-10](../../overview/email/page.mdx#EMAIL-10) (a preview and a plain-text version), and [Ground](../../foundations/ground/page.mdx) for the page grounds `preset` takes.
 
 ## API Reference
 
@@ -59,5 +72,3 @@ import { TypesEmail } from './types'
 <TypesEmail />
 
 [See Types](./types.md)
-
-The page ground and its scales are the web's [Ground](../../foundations/ground/page.mdx) presets (§1.4.2).

@@ -1,12 +1,12 @@
 # Carousel
 
-Secondary items in short horizontal space: similar species, related products, photo sets, at least four. Base UI has no carousel, so it is composed from a Scroll Area in its `rail` kind (the track, whose native scrollbar is the position rail), a list of slides, Previous and Next buttons and a polite count. It never autoplays or loops, and it has no dots.
+Secondary items in short horizontal space: similar species, related products, photo sets. Base UI has no carousel, so it is composed from a Scroll Area in its `rail` kind (the track, whose native scrollbar is the position rail), a list of slides, Previous and Next buttons and a polite count.
 
 ```tsx
 import { Carousel, CarouselPhoto, CarouselSlide } from '@fairgarden/design/content/carousel'
 ```
 
-The track runs from the container's start edge to its end edge, and the next slide peeks at the end, cut at the container's edge, inside the page's margin. Snapping is the browser's own: swipe and trackpad come to rest on a slide's start, and the buttons and the arrow, Home and End keys on the focused track scroll straight to where snap would put the slide, in one movement (at once under reduced motion). A vertical wheel never moves the track and scrolls the page. At either end that button is hidden with its space kept, and the count states the position. When every slide fits, the controls are hidden, their row kept, and the slides sit as a static row. The track, its slides and their scrolling need no script; the buttons, keys and count are the script's, and nothing moves when it loads.
+The track, its slides and their scrolling need no script. The buttons, the count, and the arrow, Home and End keys on the focused track are the script’s, and nothing moves when it loads.
 
 ## Card carousels
 
@@ -14,7 +14,16 @@ import { DemoCarouselCards } from './demos/cards'
 
 <DemoCarouselCards.Title />
 
-`kind="cards"` holds `CarouselSlide`s. Counts come from the carousel's own width and only rise with it: image and portrait cards run 2 + peek (1 + peek below 360 px); with `post`, editorial post cards run 1 at about 85% at base, 2 + peek from 768 px and 3 + peek from 1024 px. Without container queries the slide widths are percentages of the track, so the peek still holds.
+`kind="cards"` holds `CarouselSlide`s: image or portrait cards, or with `post` the wider editorial ones. How many show follows the carousel’s own width:
+
+| Width | Image and portrait cards | `post` cards |
+| --- | --- | --- |
+| Below 360 px | 1 and a peek | 1 and a peek |
+| From 360 px | 2 and a peek | 1 and a peek |
+| From 768 px | 2 and a peek | 2 and a peek |
+| From 1024 px | 2 and a peek | 3 and a peek |
+
+Without container queries the slides are percentages of the track, so the peek still holds.
 
 <DemoCarouselCards phone />
 
@@ -26,15 +35,35 @@ import { DemoCarouselPhotos } from './demos/photos'
 
 <DemoCarouselPhotos.Title />
 
-`kind="photos"` holds `CarouselPhoto`s: a photo figure whose caption stays visible, right-flush. Below 1024 px of container each slide is about 88% of the track, and its photo stops at 480 px tall: a portrait photo narrows to its own ratio at that height, uncropped, with its caption under it. From 1024 px the carousel becomes a fixed strip: a 480 px track height, each slide as wide as its photo at that height (from `ratio`), so nothing is cropped, with 12 px gaps.
+`kind="photos"` holds `CarouselPhoto`s, each with its caption under it. Below 1024 px a slide is about 88% of the track, and a portrait photo is as narrow as its height allows. From 1024 px the slides are a strip of one height. Give each photo its `ratio`, which the strip takes its width from.
 
 <DemoCarouselPhotos phone />
 
 [See Demo](./demos/photos/)
 
-## In print
+## System
 
-Controls, count, peek and rail are hidden. Card slides print as a 2-up grid; photo sets of up to 6 print 3-up at their own ratios. A larger photo set prints its first slide and caption and "n more images (`printUrl`)".
+<Rules>
+
+<Rule id="CAROUSEL-1">**It is for secondary things, four or more of them.** For what people came to see, or for fewer, use a [Card Grid](../card-grid/page.mdx).</Rule>
+
+<Rule id="CAROUSEL-2">**It stops at both ends, and has no dots.** It never loops. The count says where somebody is, “3 of 8”, and the scrollbar shows it.</Rule>
+
+<Rule id="CAROUSEL-3">**The next slide is always cut off at the container’s edge.** The peek says that there is more. It stays inside the page’s margin, never running to the window’s edge.</Rule>
+
+<Rule id="CAROUSEL-4">**However it is moved, it comes to rest at the start of a slide.** A swipe, a button and a key all land there. A vertical wheel scrolls the page, never the track.</Rule>
+
+<Rule id="CAROUSEL-5">**Its controls have a row of their own, never over the slides.** The count is at the start, Previous and Next at the end. A button that leads nowhere is hidden, and its room stays, so nothing moves.</Rule>
+
+<Rule id="CAROUSEL-6">**A photo is never cropped, and its caption always shows.** A photo is 480 px tall at most. From 1024 px every one is that tall, 12 px apart.</Rule>
+
+<Rule id="CAROUSEL-7">**It sits on a page ground, or in a `forest` field.** Never in a solid field or on the night band.</Rule>
+
+<Rule id="CAROUSEL-8">**On paper it unfolds.** Cards print two to a row, and up to six photos three to a row. A larger set prints its first photo, how many more there are, and your `printUrl`.</Rule>
+
+</Rules>
+
+See also [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing moves by itself), [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways) and [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open).
 
 ## API Reference
 
@@ -57,8 +86,6 @@ import { TypesCarousel, TypesCarouselAdditional } from './types'
 <TypesCarouselAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.4 (carousel; desktop counts and the photo strip per D186), §10.19 (scroll area) and §5.10.2 (module reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

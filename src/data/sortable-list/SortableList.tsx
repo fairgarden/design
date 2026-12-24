@@ -55,7 +55,7 @@ export type SortableListProps<Item> = {
   moveDownLabel: Words<[item: string]>
   /** Said after a move: "Treasurer's report, 2 of 5", from a function given the name, the position and the count. */
   movedText: Words<[item: string, position: number, count: number]>
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
@@ -69,7 +69,7 @@ function move<Item>(items: readonly Item[], from: number, to: number): Item[] {
   return next
 }
 
-/** A list put in order by buttons or by dragging (§8.16). */
+/** A list put in order by buttons or by dragging. */
 export function SortableList<Item>(props: SortableListProps<Item>) {
   const { label, items, getKey, getLabel, renderItem, onReorder, moveUpLabel, moveDownLabel, movedText, primary, secondary, className } = props
   const scope = useScopeAttributes()

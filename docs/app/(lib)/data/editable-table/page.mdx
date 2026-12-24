@@ -1,12 +1,12 @@
 # Editable Table
 
-A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a filter above it: a member list, a budget's lines, an event's volunteers. Light by design: one cell at a time, no formulas, no ranges.
+A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a filter above it. Use it for a short list somebody keeps up to date: members, a budget’s lines, an event’s volunteers. For one record on a page of its own, use a [Form](../../forms/form/page.mdx).
 
 ```tsx
 import { EditableCell, EditableTable, type EditableTableColumn } from '@fairgarden/design/data/editable-table'
 ```
 
-Give it the rows, the columns and `onRowChange`, which receives each row as edited. A column's `editor` says how its cells edit: `text`, `number`, a `select` among options, or a `checkbox`; without one it reads only.
+Give it the rows, the columns and `onRowChange`, which receives each row as edited. A column’s `editor` says how its cells edit: `text`, `number`, a `select` among options, or a `checkbox`; without one it reads only.
 
 ## Members
 
@@ -14,7 +14,7 @@ import { DemoEditableTableMembers } from './demos/members'
 
 <DemoEditableTableMembers.Title />
 
-On a wide screen a text or number cell is a button showing its value: press it to edit, Enter or leaving the cell saves (Tab goes on to the next field), Escape cancels, and a value the column can't take stays open, marked invalid. Selects and checkboxes are their controls. Below 768 px of the table the rows stack as records, and each record's Edit button opens the whole row in a sheet, since a cell is too small a target to edit on a phone. `filterLabel` adds a filter that matches any column's text.
+Press a text or number cell to edit it. Tab saves it and goes on to the next field. `filterLabel` adds a filter that matches any column’s text.
 
 <DemoEditableTableMembers phone />
 
@@ -22,7 +22,7 @@ On a wide screen a text or number cell is a button showing its value: press it t
 
 ## Your own table
 
-`EditableTable` is a convenience over parts you can compose yourself. `EditableCell` is the in-place cell on its own: put it in any [Table](../table/page.mdx)'s `TableCell`, give it the value, its formatted text, its name and `onCommit`, and it edits in place on a wide screen and reads as text in stacked records. Pair it with a [Select](../../forms/select/page.mdx) or [Checkbox](../../forms/checkbox/page.mdx) in other cells, and a [Dialog](../../overlays/dialog/page.mdx) for the row on a phone.
+`EditableTable` is a convenience over parts you can compose yourself. `EditableCell` is the in-place cell on its own: put it in any [Table](../table/page.mdx)’s `TableCell`, give it the value, its formatted text, its name and `onCommit`, and it edits in place on a wide screen and reads as text in stacked records. Pair it with a [Select](../../forms/select/page.mdx) or [Checkbox](../../forms/checkbox/page.mdx) in other cells, and a [Dialog](../../overlays/dialog/page.mdx) for the row on a phone.
 
 ```tsx
 <TableCell numeric>
@@ -31,6 +31,28 @@ On a wide screen a text or number cell is a button showing its value: press it t
   </EditableCell>
 </TableCell>
 ```
+
+## System
+
+<Rules>
+
+<Rule id="EDITABLE-TABLE-1">**It isn’t a spreadsheet.** One cell is edited at a time. There are no formulas, no ranges and no pasting of many cells.</Rule>
+
+<Rule id="EDITABLE-TABLE-2">**A cell that can be edited is a button showing its value.** It takes a soft fill on hover. Selects and checkboxes stand in their cells as themselves, and a cell that only reads is plain text.</Rule>
+
+<Rule id="EDITABLE-TABLE-3">**Enter saves a cell, and Escape puts the old value back.** Leaving the cell saves it too, and a select or a checkbox saves as it changes. No Save button stands under the table.</Rule>
+
+<Rule id="EDITABLE-TABLE-4">**A value the column can’t take stays open.** The field is marked invalid and keeps what was typed. It is never dropped or corrected in silence.</Rule>
+
+<Rule id="EDITABLE-TABLE-5">**Focus stays where the work is.** After a cell is saved it goes back to that cell, unless the reader has moved to another field.</Rule>
+
+<Rule id="EDITABLE-TABLE-6">**On a phone a whole row is edited at once.** Below 768 px of the table its rows stack as records, and each one’s Edit button opens it in a sheet. A cell alone is too small a target there.</Rule>
+
+<Rule id="EDITABLE-TABLE-7">**It prints as a Table.** The values are plain text, and the filter and the Edit buttons are left out.</Rule>
+
+</Rules>
+
+See also [DATA-8](../../overview/information/page.mdx#DATA-8) (a table has rules, never stripes), [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers line up at the end) and [STATE-7](../../overview/states/page.mdx#STATE-7) (what an error looks like).
 
 ## API Reference
 
@@ -49,8 +71,6 @@ import { TypesEditableTable, TypesEditableTableAdditional } from './types'
 <TypesEditableTableAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.15 (editable table).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

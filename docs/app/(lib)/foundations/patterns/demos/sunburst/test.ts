@@ -83,7 +83,7 @@ test('sunburst drops out in print', async ({ page }) => {
   await expect(band).toHaveClass(/patternSunburst/)
   await page.emulateMedia({ media: 'print' })
   await expect.poll(() => pseudo(band, '::before', 'display')).toBe('none')
-  // The display type prints; action buttons drop out of print by design (§9.2).
+  // The display type prints; action buttons drop out of print by design.
   await expect(band.getByText('Find a garden near you', { exact: true })).toBeVisible()
   await expect(band.locator('button')).toBeHidden()
 

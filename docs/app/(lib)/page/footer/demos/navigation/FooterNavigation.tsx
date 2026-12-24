@@ -13,7 +13,7 @@ import styles from './navigation.module.css'
 /**
  * One navigation object feeds the header's menu (from 1024 px), the drawer
  * (below it; narrow the window) and the footer sitemap, so the footer
- * mirrors the mega panels [D187]. The page sits in Programs › Garden programs.
+ * mirrors the mega panels. The page sits in Programs › Garden programs.
  */
 export function FooterNavigation() {
   return (

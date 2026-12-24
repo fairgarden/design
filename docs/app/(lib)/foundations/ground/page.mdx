@@ -6,14 +6,14 @@ The ground scope: paints one of the 16 presets as a band, a field or a face, pub
 import { Ground } from '@fairgarden/design/foundations/ground'
 ```
 
-Ground writes `data-ground`, `data-tone` and `data-scheme` (and `data-theme` where the scope fixes its mode) and provides the scope through React context. Components inside take their colors from it; nothing below a Ground chooses a mode. It also publishes `--role-edge`, the edge that cards, faces and panels inside it draw.
+Ground writes `data-ground`, `data-tone` and `data-scheme` (and `data-theme` where the scope fixes its mode) and provides the scope through React context. Components inside take their colors from it. It also publishes `--role-edge`, the edge that cards, faces and panels inside it draw.
 
 `kind` is its structural axis, and each preset belongs to one kind. The props type is a discriminated union, so a preset outside its kind is a type error.
 
 | `kind` | Presets | Mode | Geometry | `--role-edge` |
 | --- | --- | --- | --- | --- |
 | `band` (default) | The page grounds: `paper`, `white`, `tide`, `meadow`, `pollen`, `apricot`, `rose`, `heather`; and `night`, for the footer and the media hero only | Page grounds follow the page mode; `night` is always dark | Full-bleed section or the page root, with a seam rule that shows only on the night band in dark mode | `--role-rule` |
-| `field` | `forest`, `royal`, `brick` (always dark); `leaf`, `amber`, `clay`, `pink` (always light) | Fixed | Inset inside the content container, with padding, a radius and its own `--primary12` edge; never full-bleed. `framed` makes it the page's one framed feature field | `--primary12` |
+| `field` | `forest`, `royal`, `brick` (always dark); `leaf`, `amber`, `clay`, `pink` (always light) | Fixed | Inset inside the content container, with padding, a radius and its own `--primary12` edge; never full-bleed. `framed` makes it the page’s one framed feature field | `--primary12` |
 | `face` | The page grounds, as a card face, plate or panel; `night` only with `onMedia`, for the media Button | On a page ground it follows the mode; inside a field or the night band it is a light island | Set by the composing component | `--primary10`, or `--primary12` as a light island |
 
 ## Page grounds
@@ -22,7 +22,7 @@ import { DemoGroundPageGrounds } from './demos/page-grounds'
 
 <DemoGroundPageGrounds.Title />
 
-A page takes `paper`, `white` or one pastel as its page ground, with `paper` and `white` as its secondary bands; two pastels never meet. Each page ground paints the same step in both modes: the pastels are step 3 of their hue, a pastel in light mode and a rich near-black in dark mode. They share one ladder: rule step 10, hairline step 8 (7 in dark mode), and no soft fills, so components take their outline form. Amber is the action on all eight.
+Each page ground paints the same step in both modes. The pastels are step 3 of their hue, a pastel in light mode and a rich near-black in dark mode. They share one ladder: rule step 10, hairline step 8 (7 in dark mode), and no soft fills, so components take their outline form. Amber is the action on all eight page grounds.
 
 <DemoGroundPageGrounds />
 
@@ -34,7 +34,7 @@ import { DemoGroundFields } from './demos/fields'
 
 <DemoGroundFields.Title />
 
-Saturated color arrives only as a field: a card, a CTA or campaign panel, a brand or program panel. A field sits inside the content container with page ground around it, so two fields never touch. It keeps its mode in both page modes and draws its own `--primary12` edge, which carries the boundary wherever tone does not. The solid fields carry one ink: the action becomes the ink pill, and every hover that would change only an ink also underlines.
+The seven fields: a card, a campaign panel, a brand or program panel. A field keeps its mode in both page modes, and its edge carries the boundary wherever tone does not. The solid fields carry one ink, so every hover that would change only an ink also underlines. On `leaf`, `amber`, `clay` and `pink` the action becomes the ink pill. On `forest`, `royal` and `brick` it stays amber.
 
 <DemoGroundFields />
 
@@ -46,7 +46,7 @@ import { DemoGroundKinds } from './demos/kinds'
 
 <DemoGroundKinds.Title />
 
-Each page ground has a companion field, which replaces the old inverse pairs. Use it for inverse placements and for the Dialog's solid cover (`companionField(preset)` returns it):
+Each page ground has a companion field, for a panel that should stand against it and for the Dialog’s solid cover. `companionField(preset)` returns it:
 
 | Page ground | Companion field |
 | --- | --- |
@@ -64,11 +64,31 @@ import { DemoGroundOverrides } from './demos/overrides'
 
 <DemoGroundOverrides.Title />
 
-`primary`, `secondary` and `action` override the preset's scales for the whole scope. Section heads, link underlines and rules re-resolve from the new scales. Inside tinted or solid scopes, use only pairings the §2 matrix verifies.
+`primary`, `secondary` and `action` override the preset’s scales for the whole scope. Section heads, link underlines and rules re-resolve from the new scales. The pairs that have been checked are on [Grounds and banding](../../overview/grounds/page.mdx#pairings).
 
 <DemoGroundOverrides />
 
 [See Demo](./demos/overrides/)
+
+## System
+
+<Rules>
+
+<Rule id="GROUND-1">**Change a ground with Ground, never with a background color.** Everything on it takes its ink, its rules and its action from the scope. A color painted by hand leaves them as they were.</Rule>
+
+<Rule id="GROUND-2">**`kind` says what the ground is on the page.** `band` is the page itself or a section across the window. `field` is a panel inside the content container. `face` is a card, a plate or a panel within another part.</Rule>
+
+<Rule id="GROUND-3">**Nothing inside a Ground sets light or dark.** Page grounds follow the page, and `night` and the fields keep their own mode. A page ground inside one of those is a light island: it stays light in both modes, with a `--primary12` edge.</Rule>
+
+<Rule id="GROUND-4">**A field draws its own edge.** It is 1 px in `--primary12`, with a `--radius-2-25` corner and the page margin as padding. `framed` makes it 2 px, with a corner of up to 64 px.</Rule>
+
+<Rule id="GROUND-5">**A band has no edge of its own.** Only `night` on a dark page shows a rule, above it and below. Where two page grounds meet, add a [Section Divider](../../page/section-divider/page.mdx).</Rule>
+
+<Rule id="GROUND-6">**On paper every ground is white, and its edge is black.** A band prints its rule and a field its frame. A field is never split between two sheets.</Rule>
+
+</Rules>
+
+See also [BAND-3](../../overview/grounds/page.mdx#BAND-3) (one pastel to a page), [BAND-4](../../overview/grounds/page.mdx#BAND-4) (strong color arrives only as a field), [BAND-12](../../overview/grounds/page.mdx#BAND-12) (override the scales only with a checked pair) and [SURFACE-4](../../overview/surfaces/page.mdx#SURFACE-4) (a container’s edge is `--role-edge`).
 
 ## API Reference
 
@@ -77,8 +97,6 @@ import { TypesGround } from './types'
 <TypesGround />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §1.4.2 (ground families and presets), §1.5.3 (role maps) and §1.11.5 (the ground scope component) [D176–D181].
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

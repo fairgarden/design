@@ -67,7 +67,7 @@ export type CheckboxGroupProps = BaseCheckboxGroup.Props & {
    * `ledger` (leader rows). Each Checkbox takes it as its default kind.
    */
   kind?: CheckboxGroupVariants['kind']
-  /** Primary Radix scale for every checkbox inside. Never defaulted [D133]. */
+  /** Primary Radix scale for every checkbox inside. Never defaulted. */
   primary?: CheckboxGroupVariants['primary']
   /**
    * Secondary Radix scale for every checkbox inside: the checked fill,
@@ -81,7 +81,7 @@ export type CheckboxGroupProps = BaseCheckboxGroup.Props & {
  * all" parent is a Checkbox with `parent`, and the group needs `allValues`
  * and a controlled `value`. Put the group inside a Fieldset whose legend
  * names the question; the group error message sits under the legend and
- * never turns a box red (§10.7). The root is an inline-size container, so
+ * never turns a box red. The root is an inline-size container, so
  * give it a width in shrink-to-fit layouts.
  */
 export function CheckboxGroup(props: CheckboxGroupProps) {

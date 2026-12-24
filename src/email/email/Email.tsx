@@ -38,7 +38,7 @@ export interface EmailProps {
    */
   dir?: 'ltr' | 'rtl'
   /**
-   * The page ground (§1.4.2) [D176]: `paper` (default), `white`, or one
+   * The page ground: `paper` (default), `white`, or one
    * pastel (`tide`, `meadow`, `pollen`, `apricot`, `rose`, `heather`). It
    * paints the whole email, as the page root does on the web.
    */

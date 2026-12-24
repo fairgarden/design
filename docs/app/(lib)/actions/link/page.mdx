@@ -6,7 +6,7 @@ A semantic anchor in six builds: inline links in running text, standalone module
 import { Link } from '@fairgarden/design/actions/link'
 ```
 
-Links carry `--primary12` text; the inline underline is the scope's `--role-accent` at 1.5 px. `render` swaps the element, for example `render={<NextLink href="/trails" />}`; these docs render every internal link that way.
+`render` swaps the element, for example `render={<NextLink href="/trails" />}`; these docs render every internal link that way.
 
 ## Kinds
 
@@ -14,7 +14,13 @@ import { DemoLinkKinds } from './demos/kinds'
 
 <DemoLinkKinds.Title />
 
-`inline` (the default) underlines in running text. `standalone` is the caps module link with a trailing chevron. `nav` has no rest underline and marks the current page with `aria-current="page"` or `data-active`; on hover, bare navigation text (a bar item, a page number, a toolbar link) takes the accent underline. Add `list` for a link in a list (a navigation panel, footer or drawer): its hover changes only the ink, to `--role-link-hover`, and adds an underline only where that ink is the main ink. `muted` rests in `--role-muted`, as a breadcrumb's ancestors, with the same ink-only hover. `external` adds the arrow-open mark, and `externalLabel` says what it means to assistive technology ("(external site)").
+- **`inline`** (the default) is underlined, in running text.
+- **`standalone`** is the caps module link with a trailing chevron.
+- **`nav`** has no underline at rest, and marks the current page with `aria-current="page"` or `data-active`. Add `list` for a link in a list, such as a navigation panel, a footer or a drawer.
+- **`title`** stretches over the card or list item around it, which has to be positioned.
+- **`noteref`** and **`backref`** are a note’s number in the text and the ↩ back from it.
+
+`muted` rests in `--role-muted`, as a breadcrumb’s ancestors. `external` adds the arrow-open mark, and `externalLabel` says what it means to assistive technology (“(external site)”). `index` marks what has been visited with a ✓. How each kind looks under a pointer is on [States and motion](../../overview/states/page.mdx#hover).
 
 <DemoLinkKinds />
 
@@ -26,7 +32,7 @@ import { DemoLinkColor } from './demos/color'
 
 <DemoLinkColor.Title />
 
-Without props a link inherits its scope's scales. `secondary` recolors the accent underline; `primary` recolors the text ink and focus ring.
+Without props a link inherits its scope’s scales. `secondary` recolors the accent underline; `primary` recolors the text ink and focus ring.
 
 <DemoLinkColor />
 
@@ -44,6 +50,32 @@ The accent follows the ground: a non-text green on paper, a text-safe amber on f
 
 [See Demo](./demos/grounds/)
 
+## System
+
+<Rules>
+
+<Rule id="LINK-1">**A Link goes somewhere.** What changes something is a [Button](../button/page.mdx), even where it should look like a link.</Rule>
+
+<Rule id="LINK-2">**The words have the text’s ink, and only the line has the accent.** The line is 1.5 px in `--role-accent`. Never color the words at rest to make them look like a link.</Rule>
+
+<Rule id="LINK-3">**A `standalone` link stands at the end of a module or beside its heading.** It is in capitals with a ›, and never inside a sentence.</Rule>
+
+<Rule id="LINK-4">**An item has one `title` link, and it covers the whole item.** That is a card, a row or an entry. [MODULE-3](../../overview/modules/page.mdx#MODULE-3) says what else in it may be pressed.</Rule>
+
+<Rule id="LINK-5">**A link to another site ends in ↗ and says so.** Give it an `externalLabel` for those who can’t see the mark.</Rule>
+
+<Rule id="LINK-6">**A link is never disabled.** Where there is nowhere to go yet, write plain words.</Rule>
+
+<Rule id="LINK-7">**A visited link looks like any other.** Only a long index, such as an archive, marks what was read, with a ✓ after the words.</Rule>
+
+<Rule id="LINK-8">**A note’s number has no underline.** It keeps the ink of the words around it and turns bold under a pointer. So does the ↩ that leads back.</Rule>
+
+<Rule id="LINK-9">**On paper the ✓ and the ↩ are left out.** They only help on a screen.</Rule>
+
+</Rules>
+
+See also [TYPE-12](../../overview/typography/page.mdx#TYPE-12) (a link in running text is always underlined), [VOICE-10](../../overview/voice/page.mdx#VOICE-10) (its words name where it goes) and [PRINT-7](../../overview/print/page.mdx#PRINT-7) (when its address prints).
+
 ## API Reference
 
 import { TypesLink } from './types'
@@ -51,8 +83,6 @@ import { TypesLink } from './types'
 <TypesLink />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.3 (link) and §3.12 (links in running text).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

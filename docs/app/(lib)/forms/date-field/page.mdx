@@ -6,7 +6,7 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
 import { Calendar, DateField, DateRangeField, TimeField } from '@fairgarden/design/forms/date-field'
 ```
 
-A date field is a [field box](../input/page.mdx) showing the date in the locale’s medium style. It opens a [Popover](../../overlays/popover/page.mdx) holding the `Calendar`, which picks and closes; the value is a plain ISO date (`2027-03-14`), the same day on the server and in every browser, posted by a hidden input under `name`.
+A date field is a [field box](../input/page.mdx) that opens a [Popover](../../overlays/popover/page.mdx) holding the `Calendar`, which picks and closes. The value is a plain ISO date (`2027-03-14`), posted by a hidden input under `name`. `clearLabel` adds the button that empties the field.
 
 ## Dates
 
@@ -14,11 +14,33 @@ import { DemoDateFieldDates } from './demos/dates'
 
 <DemoDateFieldDates.Title />
 
-In the calendar the arrows move a day (mirrored right to left) or a week, Page Up and Down a month, Home and End the week’s ends, and Enter picks. Weekdays, month names, digits and the week’s first day come from the locale. A range field picks its first day, then its last. The time field is the browser’s own time input in the same box, so a phone opens its system picker; its value is `HH:MM`.
+In the calendar the arrows move a day (mirrored right to left) or a week, Page Up and Down a month, Home and End the week’s ends, and Enter picks. The time field is the browser’s own time input in the same box, so a phone opens its system picker; its value is `HH:MM`.
 
 <DemoDateFieldDates />
 
 [See Demo](./demos/dates/)
+
+## System
+
+<Rules>
+
+<Rule id="DATE-FIELD-1">**A date, a range and a time each have their own field.** Never three Selects for one date, and never two date fields for one range.</Rule>
+
+<Rule id="DATE-FIELD-2">**A date is shown in the reader’s words, and kept as a day.** It has no time and no zone, so it is the same day for everybody, wherever they are.</Rule>
+
+<Rule id="DATE-FIELD-3">**The calendar is the reader’s own.** The names of its days and months, its digits and the first day of its week come from the page’s locale.</Rule>
+
+<Rule id="DATE-FIELD-4">**Today is underlined, and the picked day is filled.** A range is a soft band between two hairlines, from its first day to its last.</Rule>
+
+<Rule id="DATE-FIELD-5">**The two ends of a range come from one calendar.** One press is the first and the next is the last, in either order.</Rule>
+
+<Rule id="DATE-FIELD-6">**A day that can’t be picked is struck through, not skipped.** Focus still reaches it, so somebody going through the days by keyboard hears that it can’t be had. Focus never goes past the first or the last day allowed.</Rule>
+
+<Rule id="DATE-FIELD-7">**A day is 44 px wide and high.** It is narrower only in a window under 372 px, where seven still have to fit: 42 px on a phone 360 px wide, an exception to [CONTROL-1](../../overview/controls/page.mdx#CONTROL-1).</Rule>
+
+</Rules>
+
+See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale) and [POPOVER-2](../../overlays/popover/page.mdx#POPOVER-2) (what it opens in).
 
 ## API Reference
 
@@ -45,8 +67,6 @@ import { TypesDateField, TypesDateFieldAdditional } from './types'
 <TypesDateFieldAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.23 (date fields).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -82,7 +82,7 @@ export type PopoverKind = NonNullable<PopoverVariants['kind']>
 
 const KindContext = React.createContext<PopoverKind>('panel')
 
-/** The popover's outline morph refs, or `null` with `morph={false}` [D204]. */
+/** The popover's outline morph refs, or `null` with `morph={false}`. */
 const MorphContext = React.createContext<OutlineMorphRefs | null>(null)
 
 /** Props for Popover: Base UI Popover.Root props (`open`, `onOpenChange`, `modal` …) plus the outline morph. */
@@ -127,8 +127,7 @@ export type PopoverTriggerProps = ButtonProps & {
 }
 
 /**
- * Opens the popover on press, never on hover (§10.15). Renders a Button
- * (§9.2); its data-popup-open shows the expanded state.
+ * Opens the popover on press, never on hover. Renders a Button; its data-popup-open shows the expanded state.
  */
 export function PopoverTrigger(props: PopoverTriggerProps) {
   const { handle, payload, ...buttonProps } = props
@@ -149,7 +148,7 @@ type PositionerProps = BasePopover.Positioner.Props
 export type PopoverPopupProps = BasePopover.Popup.Props & {
   /** `panel` (default): a padded panel. `definition`: a term, its definition and an optional source. */
   kind?: PopoverVariants['kind']
-  /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default [D133]. */
+  /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default. */
   primary?: PopoverVariants['primary']
   /** Secondary Radix scale inside the popup: link underlines and other accents only. */
   secondary?: PopoverVariants['secondary']
@@ -266,7 +265,7 @@ export type PopoverTitleProps = BasePopover.Title.Props
 /**
  * The popover's heading (Base UI Popover.Title, an `h2`) and accessible
  * name. In the `definition` kind it is the term, in tracked caps
- * (`type-label`); in a panel, `type-subhead`.
+ * (`typeLabel`); in a panel, `typeSubhead`.
  */
 export function PopoverTitle(props: PopoverTitleProps) {
   const { className, ...rest } = props
@@ -283,7 +282,7 @@ export function PopoverTitle(props: PopoverTitleProps) {
 /** Props for PopoverDescription: Base UI Popover.Description props. */
 export type PopoverDescriptionProps = BasePopover.Description.Props
 
-/** The content or the definition (Base UI Popover.Description), in `type-body-ui` --primary12. */
+/** The content or the definition (Base UI Popover.Description), in `typeBodyUi` --primary12. */
 export function PopoverDescription(props: PopoverDescriptionProps) {
   const { className, ...rest } = props
   return (
@@ -297,7 +296,7 @@ export function PopoverDescription(props: PopoverDescriptionProps) {
 /** Props for PopoverSource: `p` props and `render`. */
 export type PopoverSourceProps = useRender.ComponentProps<'p'>
 
-/** A definition's source caption, in `type-caption` --role-muted. */
+/** A definition's source caption, in `typeCaption` --role-muted. */
 export function PopoverSource(props: PopoverSourceProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -325,7 +324,7 @@ export type PopoverCloseProps = Omit<BasePopover.Close.Props, 'render'> &
 
 /**
  * The optional close X, top end: an icon-only Button with the inline-tier
- * `close` glyph and a --fgd-size-hit target (§9.2). Pass `render` to close
+ * `close` glyph and a --fgd-size-hit target. Pass `render` to close
  * from another control instead of the X.
  */
 export function PopoverClose(props: PopoverCloseProps) {

@@ -6,7 +6,7 @@ import styles from './speckle.module.css'
 /**
  * The speckle: jittered dots and seed flecks in --role-tint, one mark per
  * 16 px cell. One full-bleed band or one field per page; on a solid field
- * it is tone-on-tone [D177].
+ * it is tone-on-tone.
  */
 export function PatternSpeckle() {
   return (

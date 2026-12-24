@@ -17,7 +17,7 @@ wrap it (or pass `render`): on hover a ring up to 40 px steps to
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                   |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the ring. Never defaulted; omitted, it inherits&#xA;the scope \[D133].                                                                                                                   |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the ring. Never defaulted; omitted, it inherits&#xA;the scope.                                                                                                                           |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                                                                                                                                     |
 | size      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| null`                                                                                                                                                                                                                                                                                                     | -       | `xs` 24, `sm` 32, `md` 40 (default), `lg` 64, `xl` 128 px. Up to 40 px&#xA;the ring is `--border-size-1` `--role-rule`; from 64 px it is&#xA;`--border-size-2` `--primary12`. Sizes are fixed at every width. |
 
@@ -49,7 +49,7 @@ The photo or seal, cropped to the circle. Prints in grayscale.
 
 ### AvatarStatus
 
-The status glyph (§1.5.4, with its inner mark) on its own white disc at
+The status glyph (with its inner mark) on its own white disc at
 the frame's bottom end, `--size-px-3`, in `--role-status` of its status
 scale.
 
@@ -58,7 +58,7 @@ scale.
 | Prop   | Type              | Default | Description                                                                                                                                                                                                   |
 | :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | label  | `React.ReactNode` | -       | The state in words, e.g. "Away": what the glyph says to assistive&#xA;technology. Show the word beside the avatar too; presence is never a&#xA;color dot alone. `null` when that word is already in the text. |
-| status | `Status`          | -       | The presence or state: info, success, warning or danger (§1.5.4).                                                                                                                                             |
+| status | `Status`          | -       | The presence or state: info, success, warning or danger.                                                                                                                                                      |
 
 ## Additional Types
 
@@ -244,7 +244,7 @@ Props for AvatarStatus: `span` props, the status and its word.
 
 ```typescript
 type AvatarStatusProps = {
-  /** The presence or state: info, success, warning or danger (§1.5.4). */
+  /** The presence or state: info, success, warning or danger. */
   status: Status;
   /**
    * The state in words, e.g. "Away": what the glyph says to assistive

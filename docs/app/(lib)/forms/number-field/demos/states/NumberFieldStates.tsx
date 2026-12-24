@@ -21,8 +21,8 @@ export function NumberFieldStates() {
         />
       </Field>
       <Field>
-        <FieldLabel>Donation</FieldLabel>
-        <NumberField kind="amount" prefix="$" suffix="USD" defaultValue={50} min={1} />
+        <FieldLabel>Harvest</FieldLabel>
+        <NumberField kind="amount" prefix="≈" suffix="kg" defaultValue={50} min={1} />
       </Field>
       <Field>
         <NumberField

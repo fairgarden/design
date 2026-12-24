@@ -1,12 +1,12 @@
 # Footer
 
-The page's heaviest band and closing summary, required on every page: action blocks, the sitemap, contact, social links, the legal row and the colophon. It absorbs everything other systems float: back to top, accessibility settings, chat and feedback are footer links.
+The page’s closing band: action blocks, the sitemap, contact, social links, the legal row and the colophon.
 
 ```tsx
 import { Footer, FooterBlock } from '@fairgarden/design/page/footer'
 ```
 
-The footer is a band Ground, `night` by default (slate × green, amber action); never a field. Page ground always lies above it, so no field touches it except a straddle card crossing its seam (`straddle`). On a dark page Ground draws its top seam as a one-ink rule. `sitemap` takes the navigation data, one group per top-level section, so the footer and the navigation panels never drift apart; a section with an `href` gets a linked heading with a chevron.
+`sitemap` takes the navigation data, with one group for each top-level section. A section with an `href` gets a linked heading with a chevron. `straddle` takes a [Newsletter](../newsletter/page.mdx) card that crosses the footer’s top edge.
 
 ## Field guide footer
 
@@ -14,7 +14,7 @@ import { DemoFooterGuide } from './demos/guide'
 
 <DemoFooterGuide.Title />
 
-`FooterBlock`s stack at base and run 3-up from 944 px of their row. Sitemap links have no rest underline, stand 44 px apart and take the link hover ink only; the current page carries a 3 px start bar and bold. Contact links are underlined at rest. The legal row sits above a rule, stacked at base with © last and on one line from 768 px (© left, links right). From 1024 px the brand, contact and social take columns 1–4 and the sitemap 5–12, its groups 4-up.
+The whole footer: `FooterBlock`s in a row, then the brand, contact and social links in columns 1 to 4 and the sitemap in 5 to 12, from 1024 px. The legal row is stacked on a phone with © last. From 768 px it is one line, © at its start and the links at its end.
 
 <DemoFooterGuide frame phone />
 
@@ -26,7 +26,7 @@ import { DemoFooterColumn } from './demos/column'
 
 <DemoFooterColumn.Title />
 
-With `newsletterColumn`, from 1024 px the sitemap takes columns 1–7 (the brand above, groups 3-up) and the inline `newsletter` columns 8–12 behind a vertical rule, which turns horizontal when the column stacks. Above 24 links the groups collapse into an Accordion on phones; at 24 or fewer they stay open. `signoff` crops a large wordmark in the tint at the band's bottom edge. `kind="ruled"` sets a full-bleed grid of caps link cells and contact rows on a page ground; `kind="minimal"` a top rule, the logo, one link line, the legal row and the colophon.
+With `newsletterColumn`, from 1024 px the sitemap takes columns 1 to 7, with the brand above it, and the inline `newsletter` columns 8 to 12 behind a vertical rule. The rule turns level when the column stacks. `signoff` crops a large wordmark in the tint at the band’s bottom edge. `kind="ruled"` sets a full-width grid of caps links and contact rows. `kind="minimal"` is a top rule, the logo, one line of links, the legal row and the colophon.
 
 <DemoFooterColumn frame phone />
 
@@ -38,15 +38,35 @@ import { DemoFooterNavigation } from './demos/navigation'
 
 <DemoFooterNavigation.Title />
 
-The footer mirrors the mega panels because both read the same data: a `Sitemap` (`SitemapSection`s from `@fairgarden/design/utils/navigation`). The Navigation Menu builds its bar from it with `NavigationMenuSections`, the drawer with its `sections` prop, and the footer with `sitemap`. Each section is a bar item, a drawer group and a footer group headed by its label. A link with its own `links` is a third tier that only the panels show: a caps group in an `overview` panel, a category in an `index` panel. `description` and `promo` fill the overview panel and `featured` the index panel's featured bar. The menu and drawer mark current pages by path; the footer has no path, so it reads `current` from the data.
+The footer mirrors the mega panels because both read the same data: a `Sitemap` (`SitemapSection`s from `@fairgarden/design/utils/navigation`). The Navigation Menu builds its bar from it with `NavigationMenuSections`, the drawer with its `sections` prop, and the footer with `sitemap`. Each section is a bar item, a drawer group and a footer group headed by its label. A link with its own `links` is a third tier that only the panels show: a caps group in an `overview` panel, a category in an `index` panel. `description` and `promo` fill the overview panel and `featured` the index panel’s featured bar. The menu and drawer mark current pages by path; the footer has no path, so it reads `current` from the data.
 
 <DemoFooterNavigation frame phone />
 
 [See Demo](./demos/navigation/)
 
-## In print
+## System
 
-Only the imprint prints, above a 0.75 pt rule: `organization`, the address, the contact line written out, "Printed on" the date, ©, the colophon and, with the newsletter column, "Newsletter (`newsletterUrl`)". The sitemap, social links, buttons, forms, sign-off and back-to-top drop.
+<Rules>
+
+<Rule id="FOOTER-1">**Every page of a site ends with a Footer.** What other sites float over the page is a link in it: back to top, accessibility settings, chat and feedback.</Rule>
+
+<Rule id="FOOTER-2">**Its sitemap is the navigation’s own data.** One group for each top-level section, headed by the section’s name, so the bar, the drawer and the footer never disagree.</Rule>
+
+<Rule id="FOOTER-3">**It stands on `night`, never in a field.** The `ruled` and `minimal` kinds stand on a page ground. Only a straddle Newsletter crosses its top edge.</Rule>
+
+<Rule id="FOOTER-4">**Contact links are underlined, and sitemap links aren’t.** Sitemap links stand 44 px apart. The page somebody is on has the 3 px bar at its start and is bold.</Rule>
+
+<Rule id="FOOTER-5">**The legal row comes after everything but the colophon.** It stands under a `--role-rule` line, in muted ink: the © and the legal links, and nothing people come looking for.</Rule>
+
+<Rule id="FOOTER-6">**On a phone a long sitemap folds.** With more than 24 links its groups become an [Accordion](../../disclosure/accordion/page.mdx). With 24 or fewer they stay open.</Rule>
+
+<Rule id="FOOTER-7">**Its parts reflow on their own widths.** The blocks stand three to a row from 944 px. The sitemap’s groups stand two to a row from 480 px and four from 600 px, or three beside a newsletter column.</Rule>
+
+<Rule id="FOOTER-8">**Only the imprint prints.** That is the organization, its address and contact written out, “Printed on” and the date, the © and the colophon, under a rule. A footer with a newsletter column adds the newsletter’s address.</Rule>
+
+</Rules>
+
+See also [BAND-8](../../overview/grounds/page.mdx#BAND-8) (what the night band is for), [BAND-9](../../overview/grounds/page.mdx#BAND-9) (how tall it may be) and [OVERLAY-1](../../overview/overlays/page.mdx#OVERLAY-1) (nothing floats over the page).
 
 ## API Reference
 
@@ -65,8 +85,6 @@ import { TypesFooter, TypesFooterAdditional } from './types'
 <TypesFooterAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.13 (footer; the sitemap and newsletter column per D187), §5.10.2 (module reflow) and §7.12.3 (print).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

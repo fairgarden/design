@@ -6,7 +6,9 @@ A discussion on a record: a document under review, an amendment before its vote,
 import { Comment, CommentComposer, CommentFields, CommentThread, keepUntilPosted } from '@fairgarden/design/content/comments'
 ```
 
-A thread of comments, oldest first, each with its author’s [Avatar](../../feedback/avatar/page.mdx), the time, its words and its actions; replies nest one level in on a hairline guide. The composer is a labelled multiline [Input](../../forms/input/page.mdx) and its [Button](../../actions/button/page.mdx), which is busy while the app posts and clears the box once it has.
+Each `Comment` takes its author, their [Avatar](../../feedback/avatar/page.mdx), the time, its words, its `actions` and its `replies`. The `CommentComposer` is a labeled multiline [Input](../../forms/input/page.mdx) and its [Button](../../actions/button/page.mdx), which is busy while the app posts and clears the box once it has.
+
+For what was done rather than said, use an [Activity Feed](../activity/page.mdx). For comments on particular words, put the text in an [Annotated Text](../annotated-text/page.mdx).
 
 ## A discussion
 
@@ -14,7 +16,7 @@ import { DemoCommentsDiscussion } from './demos/discussion'
 
 <DemoCommentsDiscussion.Title />
 
-Comments print without their actions or the composer, so a printed review keeps the discussion.
+A question, a reply to it, and the composer under them.
 
 <DemoCommentsDiscussion />
 
@@ -34,7 +36,7 @@ Leave the `avatar` out of every comment, and the words have the whole width. `ac
 
 ## Begun, and not posted
 
-In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under it while the form is away, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser's memory only.
+In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under it while the form is away, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser’s memory only.
 
 It follows the sending, whether or not the box is still there when the answer comes:
 
@@ -53,7 +55,7 @@ It follows the sending, whether or not the box is still there when the answer co
 
 | Your form | Pass |
 | --- | --- |
-| Has a function for its `action`, whose state is kept over the panel | `error`, and the state's `isPending` as `busy` |
+| Has a function for its `action`, whose state is kept over the panel | `error`, and the state’s `isPending` as `busy` |
 | Has a handler of its own | `error` and `busy`, or wrap what posts the words |
 | Is in a panel that forgets the `error` as it closes | Wrap what posts them: that always knows |
 
@@ -71,7 +73,7 @@ const [state, act] = useActionState(keepUntilPosted('reply-42', postReply), {})
 </Form>
 ```
 
-An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser, so keep the server's own on a form that has to post without JavaScript.
+An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser, so keep the server’s own on a form that has to post without JavaScript.
 
 **A handler that calls `form.reset()` empties the box of whatever is in it**, words typed meanwhile too. While something posts, the box leaves out a reset that would lose any, or that is for another comment; for a handler of yours it knows that by `busy`. Without `busy`, reset the form only if the box still holds what was sent. A press on a `type="reset"` button always empties the box.
 
@@ -83,7 +85,7 @@ import { DemoCommentsPlainForm } from './demos/plain-form'
 
 <DemoCommentsPlainForm.Title />
 
-With an `action`, a URL or a server action, the composer is a form the browser posts by itself, before the page's JavaScript is there or without it. The words are its `body`, or the `name` you give. The button is never off, and the box is required. The server still checks: a blank gets by the browser. Say why in `error` when it could not take them. With JavaScript the words are still in the box; without, give them back as `defaultValue`. Words typed while it posts stay.
+With an `action`, a URL or a server action, the composer is a form the browser posts by itself, before the page’s JavaScript is there or without it. The words are its `body`, or the `name` you give. The button is never off, and the box is required. The server still checks: a blank gets by the browser. Say why in `error` when it could not take them. With JavaScript the words are still in the box; without, give them back as `defaultValue`. Words typed while it posts stay.
 
 <DemoCommentsPlainForm />
 
@@ -92,6 +94,26 @@ With an `action`, a URL or a server action, the composer is a form the browser p
 With both, `onSubmit` is called in place of the action once the page has its JavaScript. In a form of your own, such as one around every server action, use `CommentFields`: the same box and button without the form. Hidden inputs, and a choice of what the comment is about, go in as `children`.
 
 The box is required there too, so the browser stops any button of that form while it is empty. Give a second one, such as Settle, `formNoValidate`. Or pass `required={false}`, and let the server say that a comment is empty.
+
+## System
+
+<Rules>
+
+<Rule id="COMMENTS-1">**A discussion is about one record, and starts with its oldest comment.** The composer comes last.</Rule>
+
+<Rule id="COMMENTS-2">**A comment says who and when, then the words.** The name is bold and the time muted. Everybody in a thread has an avatar, or nobody does: in a narrow panel nobody does, so the words keep the width.</Rule>
+
+<Rule id="COMMENTS-3">**Replies go one level in, behind a hairline, and no deeper.** An answer to a reply stays at that level.</Rule>
+
+<Rule id="COMMENTS-4">**A reply is written where it will stand.** Its form is as wide as the comment, after the replies that are there.</Rule>
+
+<Rule id="COMMENTS-5">**What somebody wrote is never lost.** A comment that is refused is still in the box, with the reason under it. In a panel that can close, every box has a `keepAs` of its own.</Rule>
+
+<Rule id="COMMENTS-6">**On paper the discussion prints without its buttons and boxes.** A comment is never split.</Rule>
+
+</Rules>
+
+See also [STATE-8](../../overview/states/page.mdx#STATE-8) (a busy control says what it is doing), [VOICE-6](../../overview/voice/page.mdx#VOICE-6) (what an error says) and [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (a form posts without its scripts).
 
 ## API Reference
 
@@ -126,8 +148,6 @@ import { TypesComments, TypesCommentsAdditional } from './types'
 <TypesCommentsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.25 (comments).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

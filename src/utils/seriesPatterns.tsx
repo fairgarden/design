@@ -14,10 +14,10 @@ import { cx } from './className'
  * foreground) and the remap turns their inks black.
  */
 
-/** A series slot of the semantic series order (§8.7): 1 solid, 2–5 patterns, 6 outline. */
+/** A series slot of the semantic series order: 1 solid, 2–5 patterns, 6 outline. */
 export type SeriesSlot = 1 | 2 | 3 | 4 | 5 | 6
 
-/** A sequential step (§8.7): screen fills secondary 4 / 6 / 8 / 11 / 12. */
+/** A sequential step: screen fills secondary 4 / 6 / 8 / 11 / 12. */
 export type SequentialStep = 1 | 2 | 3 | 4 | 5
 
 /** The primary ink: even slots, slot 6, every edge, axis and label. */
@@ -25,18 +25,17 @@ export const INK_PRIMARY = 'var(--primary12)'
 
 /**
  * The odd slots' ink, `--role-series-odd` (roles.css): `--secondary11` on a
- * light base ground or a `white` plate, `--primary12` elsewhere (§8.7)
- * [D125], so the scope picks two inks or one without a prop.
+ * light base ground or a `white` plate, `--primary12` elsewhere, so the scope picks two inks or one without a prop.
  */
 export const INK_ODD = 'var(--role-series-odd)'
 
 /** The scope's ground: slot 6's inside and every pattern tile's ground. */
 export const GROUND = 'var(--role-ground)'
 
-/** The label knockout plate (--primary1 in every scope and mode) [D150]. */
+/** The label knockout plate (--primary1 in every scope and mode). */
 export const HALO = 'var(--role-halo)'
 
-/** Screen fills of the five sequential steps (§8.7). */
+/** Screen fills of the five sequential steps. */
 export const SEQUENTIAL_FILLS: Record<SequentialStep, string> = {
   1: 'var(--secondary4)',
   2: 'var(--secondary6)',
@@ -120,7 +119,7 @@ const stepGeometry: Record<2 | 3 | 4 | 5, Geometry> = {
 export interface PatternClassNames {
   /** Every mark (hatch line, dot). */
   mark?: string
-  /** Standard 1.25 px dots, which print at 1 pt (§1.5.9). */
+  /** Standard 1.25 px dots, which print at 1 pt. */
   dot?: string
   /** The tile ground. */
   ground?: string
@@ -192,14 +191,14 @@ export interface PatternDefsProps {
   /**
    * Forces every mark into --primary12. Off, odd slots take
    * --role-series-odd, which the scope already resolves to --primary12 off
-   * the light base grounds (§8.7).
+   * the light base grounds.
    */
   oneInk: boolean
   /** Series slots whose patterns are needed (slots 1 and 6 need none). */
   slots?: readonly SeriesSlot[]
   /** Defines the sequential print patterns `step2`–`step5`. */
   steps?: boolean
-  /** Defines the map area fills `water`, `green` and `planned` (§8.10). */
+  /** Defines the map area fills `water`, `green` and `planned`. */
   map?: boolean
   /**
    * Counter-scale for a zoomed drawing, so pattern pitch keeps its screen
@@ -214,7 +213,7 @@ export interface PatternDefsProps {
  * One figure's pattern definitions, in a <defs> element: the series slots it
  * uses in their slot inks (odd --role-series-odd, even --primary12, or all
  * --primary12 in one ink), the sequential print patterns in --primary12, and
- * the map area fills (green space in the odd ink, §8.10).
+ * the map area fills (green space in the odd ink).
  */
 export function PatternDefs({
   prefix,

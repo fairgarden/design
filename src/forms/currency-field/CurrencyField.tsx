@@ -29,7 +29,7 @@ import styles from './currency-field.module.css'
  */
 
 type ColorProps = {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: PrimaryScale | null
   /** Secondary Radix scale. Never defaulted. */
   secondary?: RadixScale | null
@@ -91,7 +91,7 @@ export type CurrencyFieldProps = ColorProps & {
   className?: string
 }
 
-/** Money, typed in the locale's marks (§10.25). */
+/** Money, typed in the locale's marks. */
 export function CurrencyField(props: CurrencyFieldProps) {
   const { label, description, currency, value: valueProp, defaultValue = null, onValueChange, name, min, max, required, disabled, primary, secondary, className } = props
   const { locale } = useLocale()
@@ -173,7 +173,7 @@ export type AmountPickerProps = ColorProps &
 
 const OTHER = 'other'
 
-/** Preset amounts, an "Other" amount, and a recurring switch (§10.25). */
+/** Preset amounts, an "Other" amount, and a recurring switch. */
 export function AmountPicker(props: AmountPickerProps) {
   const { label, currency, amounts, value, onValueChange, otherLabel, name, recurring, onRecurringChange, recurringLabel, recurringStateLabels, primary, secondary, className } = props
   const { locale } = useLocale()

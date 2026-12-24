@@ -1,28 +1,40 @@
 # Types Table
 
-The API reference for an export, as `@fairgarden/docs` extracts it from TypeScript at build time: a component's props, a hook's or function's parameters and return type, and each related type in a disclosure.
+The API reference for an export, as `@fairgarden/docs` extracts it from TypeScript at build time: a component’s props, a hook’s or function’s parameters and return type, and each related type in a disclosure.
 
 ```tsx
 import { TypesTable, TypePre } from '@fairgarden/design/content/types-table'
 ```
 
-Types Table fills the engine's types factories' `TypesTable` slot: it calls `useTypes(props)` and renders the result. `TypePre` fills their `TypePre` slot, for type signatures. `createTypes` and `createMultipleTypes` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) plug in both. `@fairgarden/docs` is an optional peer dependency; install it to use Types Table. Every API reference on this site is one, including this page's.
+Types Table fills the engine’s types factories’ `TypesTable` slot: it calls `useTypes(props)` and renders the result. `TypePre` fills their `TypePre` slot, for type signatures. `createTypes` and `createMultipleTypes` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) plug in both. `@fairgarden/docs` is an optional peer dependency; install it to use Types Table. Every API reference on this site is one, including this page’s.
 
 ## Anatomy
 
-A component's table lists its props, then its data attributes and its CSS variables, each with its type, its default and its description. A hook or function lists its parameters, or the properties of its options object, and its return type. A raw type shows its formatted code. The table frame follows the design system's tables: a rule top and bottom and under the head row, hairlines between rows, labels in the muted ink. The key column is mono and never breaks; a wide table scrolls on its own, never the page.
+A component’s table lists its props, then its data attributes and its CSS variables, each with its type, its default and its description. A hook or function lists its parameters, or the properties of its options object, and its return type. A raw type shows its formatted code.
 
-Each related type, such as a namespaced `Props` or a type the export uses, is a disclosure under the table, named by the type in mono. Its content carries the type's slug as its id, so a link to `#slug` lands on it.
+Each related type, such as a namespaced `Props` or a type the export uses, is a disclosure under the table, named by the type in mono. Its content carries the type’s slug as its id, so a link to `#slug` lands on it.
 
-`TypePre` sets a signature unframed, inline in its cell, in the Code Block's syntax tiers. A long type name breaks rather than running past a narrow viewport.
+`TypePre` sets a signature unframed, inline in its cell, in the Code Block’s syntax tiers.
 
 ## Words
 
-The column heads and the labels come from `TypesTableWordsProvider`, once, in the site's layout; without it the table throws. See [Localization](../../overview/localization/page.mdx).
+The column heads and the labels come from `TypesTableWordsProvider`, once, in the site’s layout; without it the table throws. See [Localization](../../overview/localization/page.mdx).
 
-## Print
+## System
 
-Tables print in full, their rows never split, and every disclosure prints open, black on white.
+<Rules>
+
+<Rule id="TYPES-TABLE-1">**It shows one export: its own table first, then each related type folded under it.** Every type is named in mono, and a link to its `#slug` lands on it.</Rule>
+
+<Rule id="TYPES-TABLE-2">**A name never breaks, and a signature breaks anywhere.** A table that is still too wide scrolls by itself.</Rule>
+
+<Rule id="TYPES-TABLE-3">**All its rules are 1 px.** They run at the top, at the bottom and under the head, with hairlines between rows. It is lighter than a [Table](../../data/table/page.mdx), since a page has many.</Rule>
+
+<Rule id="TYPES-TABLE-4">**On paper every table prints in full, with every type open.** A row is never split.</Rule>
+
+</Rules>
+
+See also [DATA-8](../../overview/information/page.mdx#DATA-8) (rules, never stripes), [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways) and [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open).
 
 ## API Reference
 

@@ -83,7 +83,7 @@ export type ScrollAreaProps = React.ComponentPropsWithRef<'div'> & {
   kind?: ScrollAreaVariants['kind']
   /**
    * Primary Radix scale: every part (thumb, edges, focus ring). Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: ScrollAreaVariants['primary']
   /** Secondary Radix scale: unused by the scroll area. Never defaulted. */
@@ -105,7 +105,7 @@ export type ScrollAreaProps = React.ComponentPropsWithRef<'div'> & {
   maxBlockSize?: string | number
   /**
    * `true` (default): the viewport joins the tab order whenever it scrolls,
-   * so a keyboard can scroll it (§10.19). `false` keeps it out, for content
+   * so a keyboard can scroll it. `false` keeps it out, for content
    * whose own items are the focus stops and scroll themselves into view
    * (a tab list).
    */
@@ -177,7 +177,7 @@ function useOverflowState(
 /**
  * A native scroll area: the browser's own scrollbar, in the scope's thumb
  * and track colors, and a hard `--border-size-2` `--role-rule` edge on each
- * side with hidden content, never a fade [D21, D68, D207]. Content prints
+ * side with hidden content, never a fade. Content prints
  * at full height with the edges hidden. Don't nest two scroll areas on the
  * same axis.
  */

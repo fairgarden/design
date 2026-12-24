@@ -2,7 +2,7 @@
 
 Base UI Tabs for 2–6 peer panels on one page: a caps tab list with a current bar, and one panel per tab.
 
-Tabs switch between views or sections of one thing. For a package of separate documents kept together, each tab a standalone document on paper tabs, use [File Tabs](../file-tabs/page.mdx); for code files, [Code Block](../../content/code-block/page.mdx).
+For a package of separate documents kept together, each tab a standalone document on paper tabs, use [File Tabs](../file-tabs/page.mdx). For code files, use [Code Block](../../content/code-block/page.mdx).
 
 ```tsx
 import {
@@ -13,7 +13,7 @@ import {
 } from '@fairgarden/design/navigation/tabs'
 ```
 
-Tab labels are caps wayfinding: author them in sentence case and `type-label` sets the caps. The current tab takes a `--border-size-2-25` bar and weight 700; hover adds an accent underline under the label, told from the bar by its color and position, and a `filled` current cell lightens to `--role-select-hover`. A tab being pressed already has the picked tab's label, or its cell, and the bar travels to it as it is picked. Tabs never navigate between pages. In print the list is hidden and every panel prints in order under its label, so panels stay mounted. That goes for a disabled tab’s panel and for one you give `hidden` yourself, so leave out what shouldn’t print. The labels need JavaScript: until it has run, the list prints above the panels as their names. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
+Write labels in sentence case, and the style sets the capitals. Panels stay mounted so that all of them can print. That goes for a disabled tab’s panel and for one you give `hidden` yourself, so leave out what shouldn’t print. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
 
 ## Underline and segmented
 
@@ -21,7 +21,7 @@ import { DemoTabsVariants } from './demos/variants'
 
 <DemoTabsVariants.Title />
 
-`underline` is the default: tabs on a full-width baseline. Up to three tabs share the row as equal cells with wrapping labels; four to six hug their labels and scroll sideways in a Scroll Area, with its native scrollbar and a › button, whose place is kept from the first paint so it never moves the row when it shows; from 768 px of container width every row hugs its labels. `segmented` is a full-bleed bar of equal cells, and `filled` gives its current cell the selection fill. A disabled tab draws a dotted underline, but prefer removing it.
+`underline` is the default: tabs on a full-width baseline. `segmented` is a bar of equal cells across the whole width, and `filled` gives its current cell the selection fill. A disabled tab draws a dotted underline, but prefer removing it.
 
 <DemoTabsVariants phone />
 
@@ -33,7 +33,7 @@ import { DemoTabsColor } from './demos/color'
 
 <DemoTabsColor.Title />
 
-`primary` recolors labels, bar and baseline. `secondary` drives only the filled segmented cell; keep it equal to the brand strip's scale so strip and cell join. The cell's label takes the secondary's own contrast ink where it carries text on step 9 (indigo's step 1 here, 5.12:1), and `--primary12` otherwise (green, blue, orange), so every label reaches 4.5:1. Crimson, gold, pink, red, ruby and tomato carry no words on step 9, so don't fill a cell with them.
+`primary` recolors labels, bar and baseline. `secondary` drives only the filled segmented cell. Keep it equal to the brand strip’s scale, so strip and cell join. The cell’s label takes the secondary’s own contrast ink where it carries text on step 9 (indigo’s step 1 here, 5.12:1), and `--primary12` otherwise (green, blue, orange).
 
 <DemoTabsColor phone />
 
@@ -45,11 +45,31 @@ import { DemoTabsGrounds } from './demos/grounds'
 
 <DemoTabsGrounds.Title />
 
-Pass `filled` on paper and white only: deep and saturated grounds take no cell fill, and the bar and weight carry the current tab.
+The current cell is filled on `paper`. On `forest` the bar and the weight carry it.
 
 <DemoTabsGrounds phone />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="TABS-1">**Tabs are two to six views of one thing.** One shows at a time. More than six is a [Select](../../forms/select/page.mdx) or a page for each. A tab never leads to another page.</Rule>
+
+<Rule id="TABS-2">**The current tab has a 3 px bar and a bold label.** The bar lies on the baseline. Hover underlines the word itself, in the accent, so the two never look alike. A label keeps room for its bold, and the row stays put.</Rule>
+
+<Rule id="TABS-3">**Only a `segmented` cell takes a fill, on `paper` and `white`.** It keeps its bar as well. On other grounds leave `filled` out. Never fill a cell with crimson, gold, pink, red, ruby or tomato, whose step 9 carries no words.</Rule>
+
+<Rule id="TABS-4">**Up to three tabs share a narrow row, and four to six scroll.** Three are equal cells whose labels wrap. More are as wide as their labels, on one line with a scrollbar and a › button. From 768 px of its own width every `underline` row is as wide as its labels.</Rule>
+
+<Rule id="TABS-5">**On paper every panel prints, in order, under its label.** The row of tabs is left out.</Rule>
+
+<Rule id="TABS-6">**Without JavaScript every panel shows, below the row of tabs.** The row then names what follows, and takes no press.</Rule>
+
+</Rules>
+
+See also [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (tabs are in capitals, in four words or fewer), [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place) and [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways).
 
 ## API Reference
 
@@ -74,8 +94,6 @@ import { TypesTabs, TypesTabsAdditional } from './types'
 <TypesTabsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.5 (tabs) and §5.10.2 (reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

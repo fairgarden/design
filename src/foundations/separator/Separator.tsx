@@ -10,12 +10,12 @@ import { useScopeAttributes } from '../../utils/scope'
 import styles from './separator.module.css'
 
 /**
- * Separator (§9.12). `variant` names the line by role and style, within what
- * §4.2 allows a separator: solid `rule` (default, `--role-rule`) and
+ * Separator. `variant` names the line by role and style, within what
+ * a separator may be: solid `rule` (default, `--role-rule`) and
  * `hairline` (`--role-hairline`), `dotted` (relation subdivisions only),
  * `doubleHair` (totals, running headers) and `ruleDot` (the rule–dot–rule
- * thematic break). No dashed value: dashes never divide [D35]. Orientation is
- * Base UI's own prop. Color axes inherit the host's scope [D133].
+ * thematic break). No dashed value: dashes never divide. Orientation is
+ * Base UI's own prop. Color axes inherit the host's scope.
  */
 export const separator = cva(styles.base, {
   variants: {
@@ -50,7 +50,7 @@ export interface SeparatorProps extends BaseSeparator.Props, SeparatorVariants {
   variant?: SeparatorVariants['variant']
   /**
    * Primary Radix scale: the line color. Never defaulted; omitted, it
-   * inherits the host's scope [D133].
+   * inherits the host's scope.
    */
   primary?: SeparatorVariants['primary']
   /**
@@ -60,7 +60,7 @@ export interface SeparatorProps extends BaseSeparator.Props, SeparatorVariants {
   secondary?: SeparatorVariants['secondary']
 }
 
-/** The `dotted` run: true round dots as zero-length round-capped dashes (§4.8.3). */
+/** The `dotted` run: true round dots as zero-length round-capped dashes. */
 function DotRun({ orientation }: { orientation: Orientation }) {
   const vertical = orientation === 'vertical'
   return (
@@ -75,7 +75,7 @@ function DotRun({ orientation }: { orientation: Orientation }) {
   )
 }
 
-/** `ornament-rule-dot` (§4.8.2): hairline, solid dot, hairline. */
+/** `ornament-rule-dot`: hairline, solid dot, hairline. */
 function RuleDot() {
   return (
     <>
