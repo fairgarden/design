@@ -15,8 +15,9 @@ status. An email is not a live region, so the web's `role` (status,
 alert) and `render` have no email equivalent. Renders nothing without a
 status, or without a title or message.
 
-In print (alert.module.css) the bar, glyph and words print black and the
-action drops: on paper it can't be pressed.
+In print the bar, glyph and words print black. The action prints too, as
+the Button prints everywhere in an email, with its address: here it is
+always a link, where the web Alert's may be something to press, and drops.
 
 **Alert Props:**
 

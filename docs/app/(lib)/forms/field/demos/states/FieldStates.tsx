@@ -24,9 +24,9 @@ export function FieldStates() {
         <Input type="tel" />
       </Field>
       <Field invalid>
-        <FieldLabel>Postcode</FieldLabel>
+        <FieldLabel>Postal Code</FieldLabel>
         <Input defaultValue="12" chars={5} />
-        <FieldError match>Postcode is too short. Enter all 5 digits.</FieldError>
+        <FieldError match>Postal Code is too short. Enter all 5 digits.</FieldError>
       </Field>
       <Field disabled>
         <FieldLabel>Member Number</FieldLabel>

@@ -202,13 +202,24 @@ export function TimelineList(props: TimelineListProps) {
   })
 }
 
+/** The screen's words, and the paper's in their place where those are given. */
+function onScreenAndPaper(screen: React.ReactNode, paper: React.ReactNode): React.ReactNode {
+  if (paper == null) return screen
+  return (
+    <>
+      <span className={styles.onScreen}>{screen}</span>
+      <span className={styles.onPaper}>{paper}</span>
+    </>
+  )
+}
+
 /** Props for TimelineEntry: list-item props, `render`, the stage, the date key and a marker override. */
 export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
   /**
    * `planned` (default): waypoint X, and say "Planned" in the date key.
    * `past`: waypoint X; the date (or "Past") carries it, never dimmed.
    * `current`: the solid "now" dot, `aria-current="step"`, and its dated
-   * label ("Today, 22 Sep 2026") in words.
+   * label ("Today, 22 Sep 2026") in words, with a `printDate` for paper.
    */
   stage?: TimelineStage
   /**
@@ -217,6 +228,11 @@ export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
    * spine from 768 px of container.
    */
   date?: React.ReactNode
+  /**
+   * The date key on paper, in place of `date`: "As of 22 Sep 2026" for
+   * "Today, 22 Sep 2026", since a print outlives the day.
+   */
+  printDate?: React.ReactNode
   /**
    * Overrides the marker. By default the first entry draws the origin
    * circle, the last the terminal triangle (unless the timeline is
@@ -230,7 +246,7 @@ export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
  * (`TimelineTitle`, `TimelineText`). Entries never split across pages.
  */
 export function TimelineEntry(props: TimelineEntryProps) {
-  const { render, ref, className, stage = 'planned', date, marker, children, ...rest } = props
+  const { render, ref, className, stage = 'planned', date, printDate, marker, children, ...rest } = props
   return useRender({
     defaultTagName: 'li',
     render,
@@ -241,7 +257,7 @@ export function TimelineEntry(props: TimelineEntryProps) {
         className: timelineEntry({ stage, className }),
         children: (
           <>
-            {date != null ? <div className={styles.dateKey}>{date}</div> : null}
+            {date != null ? <div className={styles.dateKey}>{onScreenAndPaper(date, printDate)}</div> : null}
             <span className={styles.rail} aria-hidden="true">
               <MarkerGlyph fixed={marker} />
               <svg className={styles.spineBox} focusable="false">
@@ -326,21 +342,27 @@ export function TimelineText(props: TimelineTextProps) {
   })
 }
 
-/** Props for TimelineCaption: paragraph props and `render`. */
-export type TimelineCaptionProps = useRender.ComponentProps<'p'>
+/** Props for TimelineCaption: paragraph props, `render` and the words on paper. */
+export type TimelineCaptionProps = useRender.ComponentProps<'p'> & {
+  /**
+   * The words on paper, in place of the children: "● As of 22 Sep 2026" for
+   * "● Today, 22 Sep 2026", since a print outlives the day.
+   */
+  printText?: React.ReactNode
+}
 
 /**
  * The legend line that defines the current marker, e.g. "● Today, 22 Sep
- * 2026": `typeCaption` in `--primary12`. In print, write it as
- * "As of 22 Sep 2026".
+ * 2026": `typeCaption` in `--primary12`. Its `printText` prints in place of
+ * the children.
  */
 export function TimelineCaption(props: TimelineCaptionProps) {
-  const { render, ref, className, ...rest } = props
+  const { render, ref, className, printText, children, ...rest } = props
   return useRender({
     defaultTagName: 'p',
     render,
     ref,
-    props: mergeProps<'p'>({ className: cx(styles.caption, className) }, rest),
+    props: mergeProps<'p'>({ className: cx(styles.caption, className), children: onScreenAndPaper(children, printText) }, rest),
   })
 }
 

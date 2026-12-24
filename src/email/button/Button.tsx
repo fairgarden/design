@@ -4,10 +4,11 @@ import { Button as EmailButton, Link as EmailLink } from 'react-email'
 import type { IconName } from '../../icons/paths'
 import { emailScope } from '../../utils/email/expand'
 import { Glyph, glyphPx } from '../../utils/email/glyph'
-import { buttonPrintUrl, printOnly, urlType } from '../../utils/email/print'
+import { printOnly, urlType } from '../../utils/email/print'
 import { componentNode, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, controlPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle, type TypeRole } from '../../utils/email/type'
+import { buttonPrintUrl } from '../../utils/printUrl'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
 /** Props for Button: the link, and the variant, size and color axes of the web Button. */

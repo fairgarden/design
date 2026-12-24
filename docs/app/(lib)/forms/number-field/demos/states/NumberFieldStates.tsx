@@ -31,7 +31,7 @@ export function NumberFieldStates() {
           kind="readout"
           defaultValue={2.5}
           step={0.5}
-          suffix="litres"
+          suffix="liters"
           decrementLabel="Decrease"
           incrementLabel="Increase"
         />

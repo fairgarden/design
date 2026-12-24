@@ -1,6 +1,7 @@
 /*
  * Date fields and Calendar (§10.23) [D221]. Parts: field (the Field root),
- * trigger (the field box that opens the panel), triggerValue, placeholder,
+ * time (the Field root of a time), trigger (the field box that opens the
+ * panel), triggerValue, placeholder,
  * panelFoot (the panel's Clear), calendar, calendarHead, calendarTitle, grid,
  * weekday, day. The box takes the Input's tokens (§10.3); a day's states
  * follow §1.11.4. Colors are role variables only.
@@ -148,14 +149,21 @@
 @layer states {
   /* Hover, pressed and open: one edge, the field's own [D140, D271]. */
   @media (--fgd-hover) {
-    .trigger:not(:disabled):hover {
+    .trigger:not(:disabled, [data-invalid]):hover {
       border-color: var(--primary12);
     }
   }
 
-  .trigger:not(:disabled):active,
+  .trigger:not(:disabled, [data-invalid]):active,
   .trigger[data-popup-open] {
     border-color: var(--primary12);
+  }
+
+  /* Error: the Input's edge, --border-size-2 in --role-status, out of the padding. */
+  .trigger[data-invalid] {
+    padding-inline: calc(var(--size-px-2-5) + var(--border-size-1) - var(--border-size-2));
+    border-width: var(--border-size-2);
+    border-color: var(--role-status);
   }
 
   .trigger:focus-visible {
@@ -247,6 +255,26 @@
 
     .trigger > :first-child {
       display: none;
+    }
+
+    /* A Calendar on the page: the picked day keeps its edge. A fill would print as black as its number. */
+    .day[aria-pressed='true'] {
+      background: none;
+    }
+
+    /* With no date the frame is empty, as an Input's is; the words keep its height. */
+    .placeholder {
+      visibility: hidden;
+    }
+
+    /*
+     * So with no time, where the browser draws its own pattern: "--:--" and a
+     * glyph. data-filled comes with the scripts; before them a time that was
+     * there from the start is in the value attribute, which stays when it is
+     * cleared (data-dirty).
+     */
+    .time input:not([data-filled], [value]:not([value=''], [data-dirty])) {
+      visibility: hidden;
     }
   }
 }

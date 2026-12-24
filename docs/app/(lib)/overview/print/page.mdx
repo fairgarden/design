@@ -10,9 +10,9 @@ How every page turns into black ink on white paper: what each color, size and li
 
 <Rule id="PRINT-2">**Print is black on white, from light or dark mode alike.** One stylesheet, `print.css`, turns steps 1 to 5 of every scale white and 6 to 12 black. No module sets a color for print.</Rule>
 
-<Rule id="PRINT-3">**A module’s print block changes structure alone.** It hides, unfolds, keeps together, thins an edge or writes out an address.</Rule>
+<Rule id="PRINT-3">**A module’s print block changes structure alone.** It hides, unfolds, keeps together, thins an edge, drops a fill or writes out an address.</Rule>
 
-<Rule id="PRINT-4">**Nothing that matters is only a fill.** Browsers leave backgrounds out. Draw edges as borders or SVG strokes, and say the rest with a pattern, a glyph or a word.</Rule>
+<Rule id="PRINT-4">**Nothing that matters is only a fill, and nothing is written on a dark one.** Browsers leave backgrounds out, so draw edges as borders or SVG strokes, and say the rest with a pattern, a glyph or a word. Some people have them printed, and then a dark fill is as black as what stands on it, so drop it.</Rule>
 
 <Rule id="PRINT-5">**No word or glyph is colored by a step from 1 to 5.** It would print white on white. Light ink on a dark fill is `--role-inverse`, a label role or a contrast ink, which print black.</Rule>
 
@@ -101,7 +101,7 @@ A dashed trail prints at 0.75 pt, 3 pt on and 2.5 pt off.
 | Checkbox | A thin box, heavier and with its ✓ when chosen |
 | Radio | A thin ring, with its ● when chosen |
 | Switch, Slider | “Label: On”, “Label: 40 km” |
-| Input, Select, Combobox | The value in its frame. An empty textarea prints lines to write on |
+| Input, Select, Combobox, Date Field | The value in its frame, or an empty frame. An empty textarea prints lines to write on |
 | Badge | An outline around its word |
 | Button | Only one that goes somewhere, with its address |
 | Dialog | Printed while it is open, it prints alone: a receipt, a confirmation |
@@ -119,9 +119,9 @@ A dashed trail prints at 0.75 pt, 3 pt on and 2.5 pt off.
 | Whose words are the address | The address, once |
 | In navigation | The words alone, or nothing with its bar |
 | `mailto:`, `tel:` | The words alone, so let them be the address or the number |
-| On a Button | The address as it was written, whatever its length |
+| On a Button | The address, whatever its length |
 
-The 30 characters are counted without `https://`, `www.`, a last slash and tracking parameters, which don’t print. A Button prints its `href` untouched, so give one that will be printed a full and short address.
+An address prints without `https://`, `www.`, a last slash and tracking parameters, and the 30 characters are counted without them. A Button’s that isn’t a whole web address (`/trails`, `mailto:`) prints as it was written, so give one that will be printed a whole and short address.
 
 A QR code stands beside a printed address, never in place of it, at `--fgd-print-qr` (22 mm), drawn as inline SVG so it prints with backgrounds off.
 
@@ -131,7 +131,7 @@ A pattern that means something is ink on screen as well, so the legend on paper 
 
 - **Chart series** are solid, hatched, dotted, hatched level, cross-hatched and outlined, in that order.
 - **Steps of a scale** print empty, light dots, denser dots, heavy dots, then cross-hatched, always darker as the value grows.
-- **`print-color-adjust: exact`** goes on that one mark, where it can only be a background. Never on a ground, a control or a decoration.
+- **`print-color-adjust: exact`** goes on that one mark, where it can only be a background, such as a [Radio](../../forms/radio/page.mdx)’s ●. Never on a ground, a control’s fill or a decoration.
 - **Two patterns never touch** without a solid line between them.
 - **Decorative patterns** (speckle, dot grid, sunburst, grain, awning) drop, and nothing may be lost with them.
 
@@ -151,7 +151,7 @@ Prefer a drawing to a photo where either would explain it. Set no words in an im
 
 - **Margins** are 18 mm at the sides and 20 mm above and below. What is left on both papers is 174 mm wide and about 239 mm tall.
 - **Paragraphs** keep at least three lines together on either side of a break.
-- **No page break is forced.** A long document can start each `h2` on a new sheet: put `data-print="long-form"` on `<html>`. It counts headings that are siblings, and leaves the first where it is.
+- **No page break is forced.** A long document can start each chapter on a new sheet: put `data-print="long-form"` on `<html>`. A chapter is an `h2`, in a `section` of its own or not, and the first one on the page stays where it is. A [Section Header](../../page/section-header/page.mdx) takes its eyebrow along; for a head you write yourself, put `data-print="head"` on what holds the eyebrow and the `h2`. An `h2` in a `nav`, an `aside`, a `footer`, a [CTA Block](../../page/cta-block/page.mdx) or a [Newsletter](../../page/newsletter/page.mdx) starts no sheet, and nor does one in anything with `data-print="aside"`.
 - **At the top of the first sheet** are the [Navigation Bar](../../navigation/navigation-bar/page.mdx)’s logo, the [Breadcrumb](../../navigation/breadcrumb/page.mdx) on one line, and the page’s title.
 - **At the end** is the [Footer](../../page/footer/page.mdx)’s imprint: who, where, how to reach them, and the day it was printed.
 - **Page numbers** are the browser’s own. The system draws none.
@@ -161,6 +161,7 @@ Prefer a drawing to a photo where either would explain it. Set no words in an im
 | Test | It passes when |
 | --- | --- |
 | Print preview with backgrounds off, once from light mode and once from dark | Both are the same, and nothing is white on white |
+| The same with backgrounds on | No word and no mark is lost on a black fill |
 | The same at A4 and at Letter | No table is cut and no heading ends a sheet |
 | Every fold, tab, carousel and scroller | All of its content is there |
 | A sheet from a laser printer | Thin rules are unbroken and dots are still dots |

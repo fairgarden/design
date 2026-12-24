@@ -9,7 +9,7 @@ function Inks() {
     <>
       <Text type="h2">The year in the floodplain</Text>
       <Text>Six hundred seedlings went in on a single Saturday, and four in five have taken.</Text>
-      <Text type="caption" tone="muted">
+      <Text type="caption" muted>
         Survey by the Riverbend stewardship crew, October 2026
       </Text>
     </>

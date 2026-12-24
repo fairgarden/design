@@ -63,7 +63,7 @@ test('states shows each kind and state', async ({ page }) => {
   await expect(water.input).toHaveValue('2.5')
   await expect(water.decrease).toBeEnabled()
   await expect(water.increase).toBeEnabled()
-  await expect(water.group.getByText('litres')).toBeVisible()
+  await expect(water.group.getByText('liters')).toBeVisible()
 
   // Invalid: out of range, flagged and explained with an en dash.
   const group = field(demo, 'Group Size')
@@ -114,7 +114,7 @@ test('states steps by pointer and keyboard within the range', async ({ page }) =
   await expect(tickets.input).toHaveValue('1')
   await expect(tickets.input).toBeFocused()
 
-  // The readout steps by its half-litre step.
+  // The readout steps by its half-liter step.
   const water = field(demo, 'Water')
   await water.increase.click()
   await expect(water.input).toHaveValue('3')

@@ -200,9 +200,11 @@ export function typePrint(role: TypeRole, written: Written = {}): React.CSSPrope
 export function typeStyle(role: TypeRole, read: ((property: string) => string) & { mode?: string } & Written, muted = false): React.CSSProperties {
   const spec = typeRoles[role]
   const step = muted ? Number(read('--fgd-muted-weight-step')) : 0
+  // The muted ink is too pale for the smallest size at 400; on paper it is black.
+  const weight = muted && role === 'small' && read.mode !== 'print' ? 600 : spec.weight
   return {
     fontFamily: read(spec.family),
-    fontWeight: Math.max(spec.floor, spec.weight - step),
+    fontWeight: Math.max(spec.floor, weight - step),
     // Read through the print cascade, the role takes its print sizes.
     ...(read.mode === 'print' ? typePrint(role, read) : metrics(role, 'wide', read)),
     letterSpacing: spec.tracking ? `${spec.tracking}em` : '0',

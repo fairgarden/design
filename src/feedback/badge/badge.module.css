@@ -147,3 +147,12 @@
     padding-inline: var(--size-px-2);
   }
 }
+
+@layer print {
+  @media print {
+    /* An outline round its word: a fill would print black under black words, where the reader has the browser print them. */
+    .base {
+      background: none;
+    }
+  }
+}

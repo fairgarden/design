@@ -13,7 +13,8 @@ import postcss from 'postcss'
  */
 const src = path.join(import.meta.dirname, '../src')
 
-const HANGS = 'calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))'
+/** A sticky bar has no margin of its own to stand on a panel with: its offset says so. */
+const HANGS = /^calc\(env\(safe-area-inset-bottom, 0px\) - var\(--fgd-safe-block-end-max\)( \+ var\(--fgd-docked-panel, 0px\))?\)$/
 
 /** The most there can be, less what a bar stands on: on a panel it is not at the screen's edge [D281]. */
 const ON_ANOTHER = /^max\(0px, calc\(var\(--fgd-safe-block-end-max\) - var\(--fgd-docked-(foot|panel), 0px\)\)\)$/
@@ -48,7 +49,9 @@ const declarations = readdirSync(src, { recursive: true, encoding: 'utf8' })
 for (const [file, [offset, padding]] of Object.entries(docked)) {
   test(`${file} hangs by what isn't there yet, and is padded by the most there can be`, () => {
     const of = (rule, prop) => declarations.filter((node) => node.file === file && node.rule === rule && node.prop === prop).map((node) => node.value)
-    assert.deepEqual(of(offset, 'inset-block-end'), [HANGS])
+    const offsets = of(offset, 'inset-block-end')
+    assert.equal(offsets.length, 1, 'one offset')
+    assert.match(offsets[0], HANGS)
     // A length of the rule's own, `--toast-safe` say, is read as what it says.
     const pads = [...of(padding, 'padding-block-end'), ...of(padding, 'padding-block')].map((value) =>
       value.replace(/var\((--[a-z-]+-safe)\)/, (_, name) => {

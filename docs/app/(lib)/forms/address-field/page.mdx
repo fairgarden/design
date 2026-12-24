@@ -16,6 +16,8 @@ import { DemoAddressFieldMailing } from './demos/mailing'
 
 Each field takes its `autocomplete` token, so browsers fill it. `labels.region` and `labels.postal` can be functions of the country’s code, so their names follow it.
 
+`emptyError` says what is missing under a `required` part, given which one it is. `errors` holds what your server found, part by part.
+
 To lay out an address form of your own, `addressOrder(country)` gives the parts in rows and `addressAutocomplete` their tokens.
 
 <DemoAddressFieldMailing phone />
@@ -38,7 +40,7 @@ To lay out an address form of your own, `addressOrder(country)` gives the parts 
 
 </Rules>
 
-See also [CONTROL-10](../../overview/controls/page.mdx#CONTROL-10) (which fields may share a row), [CONTROL-5](../../overview/controls/page.mdx#CONTROL-5) (marking the few) and [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (one question, one fieldset).
+See also [CONTROL-7](../../overview/controls/page.mdx#CONTROL-7) (what an error says), [CONTROL-10](../../overview/controls/page.mdx#CONTROL-10) (which fields may share a row), [CONTROL-5](../../overview/controls/page.mdx#CONTROL-5) (marking the few) and [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (one question, one fieldset).
 
 ## API Reference
 

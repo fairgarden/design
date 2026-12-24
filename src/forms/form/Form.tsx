@@ -376,7 +376,7 @@ export function FormSummary(props: FormSummaryProps) {
 export type FormRowProps = React.ComponentPropsWithRef<'div'>
 
 /**
- * A short pair, such as city and postcode: a 2:1 row that stacks when both
+ * A short pair, such as city and postal code: a 2:1 row that stacks when both
  * fields do not fit, and always shares the row from 480 px of form width.
  */
 export function FormRow(props: FormRowProps) {

@@ -1,21 +1,23 @@
 /*
- * System custom media (§1.5.13) [D183]. Provided to every file, global or
- * module, through @csstools/postcss-global-data (postcss.config.js and
- * docs/postcss.config.mjs), beside Open Props' media.min.css. The
- * definitions are consumed at build time and emit nothing.
+ * The system's custom media: names for the media queries its stylesheets
+ * share. Every file here, global or module, knows them, and Open Props' own
+ * (media.min.css), through @csstools/postcss-global-data (postcss.config.js
+ * and docs/postcss.config.mjs).
+ *
+ * The published stylesheets hold plain queries in place of the names, so
+ * nothing here can be changed for them. This file is published as it stands,
+ * for an app that wants the names in its own CSS: give it to
+ * @csstools/postcss-global-data, with postcss-custom-media after it.
  *
  * --fgd-nav-inline-n-above: where the inline Navigation Bar replaces the
- * drawer. A build-time constant: 1024 px by default (the --lg-n-above
- * value); a site whose bar exceeds its fit budget points its PostCSS
- * global data at its own file that sets 1440 px (the --xl-n-above value).
+ * drawer, 1024 px (the --lg-n-above value).
  *
  * --fgd-panel-beside-n-above: where a Docked Panel stands beside the page and
- * no longer at the window's foot [D281]. A build-time constant too, and a fit
- * budget: 1280 px holds the App Layout's sidebar, 40 rem of text and the
- * panel. A site with a wider page sets it to 1440 px.
+ * no longer at the window's foot. 1280 px holds the App Layout's sidebar,
+ * 40 rem of text and the panel.
  *
  * --fgd-hover: a pointer that can rest on a thing without pressing it.
- * Every `:hover` rule sits inside it [D271]: a touch screen keeps `:hover`
+ * Every `:hover` rule sits inside it: a touch screen keeps `:hover`
  * on the last thing tapped, so without it a tapped control would stay lit.
  * On touch `:active` alone answers a press.
  */

@@ -431,13 +431,13 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
   - Calendar
     - Props: autoFocus, className, defaultMonth, isDateDisabled, max, min, month, nextLabel, onMonthChange, onSelect, previousLabel, primary, range, secondary, value, weekStart
   - DateField
-    - Props: className, clearLabel, defaultValue, description, disabled, isDateDisabled, label, max, min, name, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, value, weekStart
+    - Props: className, clearLabel, defaultValue, description, disabled, error, isDateDisabled, label, max, min, name, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, value, weekStart
   - DateRangeField
-    - Props: className, clearLabel, defaultValue, description, disabled, endName, isDateDisabled, label, max, min, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, startName, value, weekStart
+    - Props: className, clearLabel, defaultValue, description, disabled, endName, error, isDateDisabled, label, max, min, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, startName, value, weekStart
   - isPlainDate
     - Parameters: value
   - TimeField
-    - Props: description, label, primary, secondary
+    - Props: description, emptyError, error, label, limitError, primary, secondary
 - Types: CalendarProps, DateFieldProps, DateRange, DateRangeFieldProps, PlainDate, PlainMonth, TimeFieldProps, calendar
 
 </details>
@@ -497,7 +497,7 @@ A postal address, in the order its country writes it.
     - Additional types
 - Exports:
   - AddressField
-    - Props: className, countries, defaultValue, disabled, labels, legend, name, onValueChange, primary, required, secondary, value
+    - Props: className, countries, defaultValue, disabled, emptyError, errors, labels, legend, name, onValueChange, primary, required, secondary, value
   - addressOrder
     - Parameters: country
 - Types: Address, AddressFieldProps, AddressLabels, AddressPart, addressAutocomplete
@@ -525,9 +525,9 @@ Money typed and money chosen: a dues payment, a donation, a budget line.
     - Additional types
 - Exports:
   - AmountPicker
-    - Props: amounts, className, currency, label, name, onRecurringChange, onValueChange, otherLabel, primary, recurring, recurringLabel, recurringStateLabels, secondary, value
+    - Props: amounts, className, currency, label, name, onRecurringChange, onValueChange, otherError, otherLabel, primary, recurring, recurringLabel, recurringStateLabels, secondary, value
   - CurrencyField
-    - Props: className, currency, defaultValue, description, disabled, label, max, min, name, onValueChange, primary, required, secondary, value
+    - Props: className, currency, defaultValue, description, disabled, emptyError, error, label, limitError, max, min, name, onValueChange, primary, required, secondary, value
   - parseAmount
     - Parameters: text, locale, currency
 - Types: AmountPickerProps, CurrencyFieldProps

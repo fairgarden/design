@@ -7,6 +7,7 @@ declare const styles: {
   readonly "grid": string;
   readonly "panelFoot": string;
   readonly "placeholder": string;
+  readonly "time": string;
   readonly "trigger": string;
   readonly "triggerValue": string;
   readonly "weekday": string;

@@ -3,7 +3,7 @@ export const guide: { id: string; title: string; level: 2 | 3; body: string }[] 
   { id: 'bar-why-save-seed', title: 'Why save seed', level: 2, body: 'Seed saved from the plants that did best in our beds grows better in them next year, and it keeps the library shelves full.' },
   { id: 'bar-choosing-plants', title: 'Choosing plants', level: 2, body: 'Save from the healthiest plants, never from the first to bolt or the last to ripen.' },
   { id: 'bar-open-pollinated', title: 'Open-pollinated varieties', level: 3, body: 'Hybrids don’t come true from seed; the library’s packets say which varieties are open-pollinated.' },
-  { id: 'bar-keeping-apart', title: 'Keeping varieties apart', level: 3, body: 'Squash and corn cross with their neighbours; grow one variety a season, or bag the flowers.' },
+  { id: 'bar-keeping-apart', title: 'Keeping varieties apart', level: 3, body: 'Squash and corn cross with their neighbors; grow one variety a season, or bag the flowers.' },
   { id: 'bar-tomatoes', title: 'Tomatoes', level: 2, body: 'Tomatoes are the easiest start: every fruit holds a hundred seeds.' },
   { id: 'bar-picking-fruit', title: 'Picking the fruit', level: 3, body: 'Pick one fully ripe fruit from each of three plants.' },
   { id: 'bar-fermenting', title: 'Fermenting the seed', level: 3, body: 'Squeeze the seed and pulp into a jar with a little water and leave it three days, stirring daily.' },

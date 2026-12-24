@@ -549,12 +549,24 @@
       --button-edge: var(--border-size-1);
     }
 
+    /* The edge carries it: the ink on the fill prints black, and so would a fill, where the reader has the browser print them. */
+    .solid,
+    .solidDestructive {
+      background: none;
+    }
+
     /* A navigating text button prints like a link (§9.3). */
     .text[href] .label {
       text-decoration-line: underline;
     }
 
-    /* A navigating button prints "Label (URL)" (§7.6). */
+    /* A navigating button prints "Label (URL)" (§7.6), the address under the label where a line doesn't hold both. */
+    .base[href] {
+      flex-wrap: wrap;
+      align-content: center;
+      row-gap: var(--size-px-1);
+    }
+
     .base[href]::after {
       content: '(' attr(href) ')';
       unicode-bidi: plaintext;
@@ -564,6 +576,14 @@
       min-inline-size: 0;
       min-block-size: 0;
       translate: none;
+      /* A long one wraps rather than running off the sheet. */
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    /* Cleaned (utils/printUrl.ts). Where `render` is a function its address isn't known, and prints as written. */
+    .base[data-print-url]::after {
+      content: '(' attr(data-print-url) ')';
     }
   }
 }

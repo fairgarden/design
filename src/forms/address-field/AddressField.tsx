@@ -3,6 +3,7 @@
 import * as React from 'react'
 
 import { Field, FieldLabel } from '../field'
+import { FieldMessages, hasError, refusedControl } from '../field/messages'
 import { Fieldset, FieldsetLegend } from '../fieldset'
 import { Input } from '../input'
 import { Select } from '../select'
@@ -99,6 +100,14 @@ export type AddressFieldProps = {
   onValueChange?: (value: Address) => void
   /** The fields' names. */
   labels: AddressLabels
+  /**
+   * What your server said was wrong, each under its own field, for as long as
+   * you pass it. In a `Form` with `errors` of its own, name them there as the
+   * parts are posted, `address.city`.
+   */
+  errors?: Partial<Record<AddressPart, React.ReactNode>>
+  /** Said under a `required` part left empty, in a `Form`; given which part, `(part) => …`: "Enter the city". */
+  emptyError?: Words<[part: AddressPart]>
   /** Posts the parts as `name.country`, `name.line1` … */
   name?: string
   /** Every part but the second line and the region is required. */
@@ -113,7 +122,7 @@ export type AddressFieldProps = {
 
 /** A postal address, in its country's order. */
 export function AddressField(props: AddressFieldProps) {
-  const { legend, countries, value: valueProp, defaultValue, onValueChange, labels, name, required, disabled, primary, secondary, className } = props
+  const { legend, countries, value: valueProp, defaultValue, onValueChange, labels, errors, emptyError, name, required, disabled, primary, secondary, className } = props
   const { locale } = useLocale()
   const [own, setOwn] = React.useState<Address>(defaultValue ?? { country: countries[0] ?? '', line1: '', city: '', postal: '' })
   const value = valueProp ?? own
@@ -157,7 +166,9 @@ export function AddressField(props: AddressFieldProps) {
                 required={required === true && part !== 'line2' && part !== 'region'}
                 value={value[part] ?? ''}
                 onChange={(event) => set(part, event.currentTarget.value)}
+                {...(hasError(errors?.[part]) ? refusedControl : null)}
               />
+              <FieldMessages error={errors?.[part]} emptyError={say(emptyError, part)} />
             </Field>
           ))}
         </div>

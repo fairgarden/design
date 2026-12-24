@@ -18,6 +18,7 @@ export function CurrencyFieldGift() {
         value={amount}
         onValueChange={setAmount}
         otherLabel="Other amount"
+        otherError="Enter an amount, such as 40."
         recurring={monthly}
         onRecurringChange={setMonthly}
         recurringLabel="Give monthly"
@@ -25,7 +26,14 @@ export function CurrencyFieldGift() {
       />
       <ClientProvider locale="de-DE">
         <div lang="de">
-          <CurrencyField label="Jahresbeitrag" currency="EUR" defaultValue={1234.5} />
+          <CurrencyField
+            label="Jahresbeitrag"
+            description="Mindestens 5 €"
+            limitError="Geben Sie 5 € oder mehr ein."
+            currency="EUR"
+            min={5}
+            defaultValue={1234.5}
+          />
         </div>
       </ClientProvider>
     </div>

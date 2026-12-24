@@ -115,7 +115,7 @@ export type SelectProps<Value = string> = RootProps<Value> & {
   items?: SelectItems<Value>
   /** Custom list content (`SelectItem`, `SelectGroup`, `SelectSeparator`) instead of `items`. */
   children?: React.ReactNode
-  /** Shown in --role-muted while nothing is chosen; end it with "…". */
+  /** Shown in --role-muted while nothing is chosen; end it with "…". Not printed: the box is empty on paper. */
   placeholder?: string
   /** Class names for the trigger (the root part), added after the module's own. */
   className?: string
@@ -206,10 +206,11 @@ export function Select<Value = string>(props: SelectProps<Value>) {
     className: className ? `${iconHost} ${className}` : iconHost,
   })
 
+  const prompt = placeholder == null ? undefined : <span className={styles.placeholder}>{placeholder}</span>
   const renderValue = hasSwatch
     ? (value: Value | null) => {
         const option = options.find((candidate) => Object.is(candidate.value, value))
-        if (!option) return placeholder ?? null
+        if (!option) return prompt ?? null
         return option.swatch ? (
           <span className={styles.swatched}>
             <Swatch color={option.swatch} />
@@ -240,7 +241,7 @@ export function Select<Value = string>(props: SelectProps<Value>) {
           ) : undefined
         }
       >
-        <BaseSelect.Value className={styles.value} placeholder={placeholder}>
+        <BaseSelect.Value className={styles.value} placeholder={prompt}>
           {renderValue}
         </BaseSelect.Value>
         <BaseSelect.Icon className={styles.icon}>

@@ -2,6 +2,25 @@
 
 ## 0.1.0-alpha.10
 
+- **Breaking:** the email `Text` takes `muted` in place of `tone`. Write `muted` for `tone="muted"`, and leave out `tone="ink"` and `tone="heading"`: the type role picks the ink, the heading color for `displayXl`, `display` and `h2` and the text color for the others ([#39](https://github.com/fairgarden/design/pull/39))
+- **Breaking:** `eventTime` reads the zone from the event and writes its name, so a reader elsewhere knows whose clock it is: "7:00 – 9:00 PM ET". Put `timeZone` in the event, and leave it out of the options ([#39](https://github.com/fairgarden/design/pull/39))
+- `utils/media.css` has its definitions. Before, they were compiled away, so an app could not use `--fgd-hover`. Give the file and Open Props' `media.min.css` to `@csstools/postcss-global-data`, or write the plain queries. The widths where the package's own bar and panel change are fixed when it is built ([#39](https://github.com/fairgarden/design/pull/39))
+- `CurrencyField` no longer shows an error while somebody is still typing. An amount is checked as they leave the field or send the form, and from then on as it changes ([#39](https://github.com/fairgarden/design/pull/39))
+- `CurrencyField` and `TimeField` take an `error`, a `limitError` and an `emptyError`, `DateField` and `DateRangeField` an `error`, `AddressField` its `errors` by part and an `emptyError`, and `AmountPicker` an `otherError`. Each is shown under its control and read with it ([#39](https://github.com/fairgarden/design/pull/39))
+- A chosen `Radio` prints with its ●. Before, a browser that leaves backgrounds off paper, as most do unless told otherwise, printed it like the others ([#39](https://github.com/fairgarden/design/pull/39))
+- With backgrounds printed, the words on a solid `Button` or `Badge` and the marks of a `Radio`, a `Checkbox`, a `Stepper` and a `Calendar` no longer stand black on black ([#39](https://github.com/fairgarden/design/pull/39))
+- An empty `Select` or `DateField` prints an empty frame, not its placeholder. A textarea that comes with words prints them before the scripts have run too, not blank lines ([#39](https://github.com/fairgarden/design/pull/39))
+- `AmountPicker` shows its `label` once ([#39](https://github.com/fairgarden/design/pull/39))
+- The `SelectionBar` counts as docked at the foot of the window: a toast stands on it, and it stands on an open `DockedPanel` ([#39](https://github.com/fairgarden/design/pull/39))
+- A `Button` that goes somewhere prints its address without `https://`, `www.` or tracking parameters, at any length, under its label where a line doesn't hold both ([#39](https://github.com/fairgarden/design/pull/39))
+- `data-print="long-form"` starts a sheet at every chapter but the first, also where each `h2` is in a `section` of its own. A `SectionHeader` takes its eyebrow along, and the headings of a `CTABlock`, a `Newsletter`, a `nav`, an `aside` or a `footer` start none ([#39](https://github.com/fairgarden/design/pull/39))
+- `TimelineEntry` takes a `printDate` and `TimelineCaption` a `printText`, for what "Today" is on paper: "As of 22 Sep 2026" ([#39](https://github.com/fairgarden/design/pull/39))
+- `typeSmall` with `typeMuted` is set at weight 600, since that ink is pale on a light ground: the credits of a `Figure` and a `Map`, and a small muted `Text` in email ([#39](https://github.com/fairgarden/design/pull/39))
+- `--radius-3`, the `MembershipCard`'s corner, is 16 px, and no longer grows with the reader's text ([#39](https://github.com/fairgarden/design/pull/39))
+- `Comment`: an answer to a reply stands at that reply's level, not one further in ([#39](https://github.com/fairgarden/design/pull/39))
+- The action of an email `Alert` prints, with its address ([#39](https://github.com/fairgarden/design/pull/39))
+- The docs hold the whole design system: a System page with every rule, numbered, and a System section on each component's page with its own ([#39](https://github.com/fairgarden/design/pull/39))
+
 ## 0.1.0-alpha.9
 
 - `Tabs`: a closed panel is no longer inert in the server's HTML. Where JavaScript is off every panel shows, and now the forms and links in each can be used; before, only the open panel's could ([#34](https://github.com/fairgarden/design/pull/34))

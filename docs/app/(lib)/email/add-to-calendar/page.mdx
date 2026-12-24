@@ -10,7 +10,19 @@ The web’s menu becomes a row of small buttons, which stack below 480 px. Googl
 
 The file has to be served: a route of the app that returns `calendarFile(event)` as `text/calendar`, or an attachment linked by `cid:`. `fileHref` refuses a `data:` address.
 
-`eventTime` writes the event’s date and time as one range, in the locale and the time zone you pass.
+```ts
+// app/events/spring-work-day.ics/route.ts
+import { calendarFile } from '@fairgarden/design/data/event-calendar/calendar'
+import { event } from '../spring-work-day'
+
+export function GET() {
+  return new Response(calendarFile(event), { headers: { 'content-type': 'text/calendar; charset=utf-8' } })
+}
+```
+
+Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` itself is a client module, and a route can’t call what comes from one.
+
+`eventTime` writes the event’s date and time as one range, in the locale you pass. It is in the event’s own `timeZone` and names it: “Sunday, March 14, 2027, 7:00 – 9:00 PM ET”.
 
 ## An invitation
 
@@ -30,7 +42,7 @@ What, when and where, then the calendar row.
 
 <Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event’s date, time and place stand before the row.** Set them in a [Spec List](../spec-list/page.mdx). The buttons don’t print, so on paper those facts are all there is.</Rule>
 
-<Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event’s own zone.** A server that writes an email doesn’t know the reader’s. `eventTime` doesn’t name the zone, so add its name where readers live in several.</Rule>
+<Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event’s own zone.** A server that writes an email doesn’t know the reader’s, so the zone is named after the time. `eventTime` does both, once the event has a `timeZone`.</Rule>
 
 <Rule id="EMAIL-ADD-TO-CALENDAR-3">**The buttons stay `outline`.** They are three ways to do one thing, and the email’s one `solid` Button is for what it asks.</Rule>
 

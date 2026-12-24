@@ -80,7 +80,7 @@ The module holds more roles for single jobs, among them `typeDisplayXl`, `typeKi
 
 Sizes are clamps on `--fgd-rem`, fluid from 360 px to 1024 px; print remaps them to `pt`. `--fgd-rem` is `1rem`, so text follows the reader’s text size, except on Apple devices: there the page’s root takes the system’s body text (so iOS’s Dynamic Type reaches it), and `--fgd-rem` corrects it to 16 px at the default size, as 16/17 of iOS’s 17 px and macOS’s 13 px plus 3 px. On iOS, fields never go below 16 px, so focusing one never zooms the page. `typeMuted` colors text `--role-muted` and, on dark scopes, steps its weight down by `--fgd-muted-weight-step`, so components stay mode-blind.
 
-No text is lighter than 400, but for muted running text in a dark scope, which steps to 300. A line of small print that stands by itself, such as a footer’s legal line, is `typeSmall` at weight 600.
+No text is lighter than 400, but for muted running text in a dark scope, which steps to 300. A line of small print that stands by itself, such as a footer’s legal line, is `typeSmall` at weight 600, and so is a credit under a picture or a map: with `typeMuted`, `typeSmall` takes that weight by itself.
 
 ## Headings
 

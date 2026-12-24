@@ -37,7 +37,8 @@ export interface ParityCase {
   field?: FieldPreset
   web: () => React.ReactNode
   email: () => React.ReactNode
-  targets: { web: Target; email: Target; checks: Check[] }[]
+  /** `emailPrints`: what the web leaves out on paper, as it may be something to press, and an email prints, as it is a link. */
+  targets: { web: Target; email: Target; checks: Check[]; emailPrints?: boolean }[]
 }
 
 export type ParityCases = Record<string, ParityCase>

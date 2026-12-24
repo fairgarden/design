@@ -14,7 +14,7 @@ export function ButtonVariants() {
           <Button href="https://example.org/donate" variant="solid">
             Donate Now
           </Button>
-          <Button href="https://example.org/about">Learn More</Button>
+          <Button href="https://example.org/about">Read Our Story</Button>
           <Button href="https://example.org/trails" variant="text" icon="chevron_right" iconPosition="end">
             See All Trails
           </Button>

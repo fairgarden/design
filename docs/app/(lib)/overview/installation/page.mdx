@@ -60,7 +60,28 @@ These docs call some media queries by a name, as the package’s own source does
 | `--motionNotOK` | `(prefers-reduced-motion: reduce)` |
 | `--forcedColors` | `(forced-colors: active)` |
 
-To use the names, declare them with `@custom-media` in one file. Give that file to `@csstools/postcss-global-data`, and run `postcss-custom-media` after it. Without the first plugin a name works only in the file that declares it.
+To use the names, give PostCSS the two files that define them: the package’s own for the ones that start with `--fgd-`, and Open Props’ for the rest. `@csstools/postcss-global-data` makes them known to every stylesheet, and `postcss-custom-media`, after it, puts the query in their place.
+
+```js filename=postcss.config.mjs
+import { createRequire } from 'node:module'
+
+// The app's own folder: Next runs this file from another.
+const require = createRequire(`${process.cwd()}/package.json`)
+
+export default {
+  plugins: {
+    '@csstools/postcss-global-data': {
+      files: [
+        require.resolve('open-props/media.min.css'),
+        require.resolve('@fairgarden/design/utils/media.css'),
+      ],
+    },
+    'postcss-custom-media': {},
+  },
+}
+```
+
+Add `open-props` and the two plugins to the app’s own dependencies. The names are for the app’s CSS alone: the package’s is built already, so another width for `--fgd-nav-inline-n-above` doesn’t move the bar.
 
 ## ClientProvider
 

@@ -36,7 +36,7 @@ function add(id: string, status: Status, options: Options = {}) {
   const targets: ParityCase['targets'] = [{ web: { testId: 'alert' }, email: { testId: 'alert' }, checks: ['box', 'text'] }]
   if (title) targets.push({ web: { text: lead }, email: { text: lead }, checks: ['paint', 'type', 'box'] })
   if (body) targets.push({ web: { text: message }, email: { text: message }, checks: ['paint', 'type'] })
-  if (withAction) targets.push({ web: { role: 'button', name: action }, email: { role: 'link', name: action }, checks: ['paint', 'box'] })
+  if (withAction) targets.push({ web: { role: 'button', name: action }, email: { role: 'link', name: action }, checks: ['paint', 'box'], emailPrints: true })
   cases[id] = {
     ground,
     field,

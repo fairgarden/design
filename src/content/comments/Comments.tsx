@@ -5,7 +5,8 @@ import { useFormStatus } from 'react-dom'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
-import { dangerScale, Field, FieldError, FieldLabel } from '../../forms/field'
+import { Field, FieldError, FieldLabel } from '../../forms/field'
+import { refusedControl } from '../../forms/field/messages'
 import { Input } from '../../forms/input'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
@@ -71,7 +72,12 @@ export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> &
   children: React.ReactNode
   /** What to do with it, in a row: a Reply button, a Menu, a form that is one button. */
   actions?: React.ReactNode
-  /** Its replies: Comments, one level in. */
+  /**
+   * Its replies: Comments, in the order they were written, one level in. An
+   * answer to a reply, passed as that one's `replies`, stands right after it
+   * at the same level. To keep all of them in the order of time, pass them all
+   * here.
+   */
   replies?: React.ReactNode
   /** A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies. */
   form?: React.ReactNode
@@ -162,9 +168,6 @@ interface Asking extends CommentFieldsProps {
 
 /** What a refused answer leaves on the fields, for as long as the error is under them. */
 const REFUSED = 'data-fgd-refused'
-
-/** The box's error state. Not the Field's `invalid`: a `Form` won't be sent again over a field that has that, and only the server can say it no longer holds. */
-const refusedBox = { 'aria-invalid': true, 'data-invalid': '', secondary: dangerScale } as const
 
 /** Puts words in a box, and leaves the caret where somebody is writing if theirs are among them. */
 function putIn(box: HTMLTextAreaElement, words: string) {
@@ -317,7 +320,7 @@ function Fields(props: Asking) {
           maxLength={maxLength}
           defaultValue={start}
           required={required && !offWhenEmpty}
-          {...(refused ? refusedBox : null)}
+          {...(refused ? refusedControl : null)}
           // For a panel round it: what is written here is not lost with it.
           data-fgd-kept={keepAs === undefined ? undefined : ''}
           onChange={(event) => {

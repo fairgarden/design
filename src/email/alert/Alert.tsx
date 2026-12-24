@@ -54,8 +54,9 @@ function glyphHeight(width: 'wide' | 'narrow') {
  * alert) and `render` have no email equivalent. Renders nothing without a
  * status, or without a title or message.
  *
- * In print (alert.module.css) the bar, glyph and words print black and the
- * action drops: on paper it can't be pressed.
+ * In print the bar, glyph and words print black. The action prints too, as
+ * the Button prints everywhere in an email, with its address: here it is
+ * always a link, where the web Alert's may be something to press, and drops.
  */
 export function Alert(props: AlertProps) {
   const { status, title, action, statusLabel, primary, secondary, children } = props
@@ -89,8 +90,6 @@ export function Alert(props: AlertProps) {
     // The message's first line, at its print size.
     print: { ...glyph(print), height: typePrint('bodyUi').lineHeight },
   })
-  // The action can't be pressed on paper: it doesn't print.
-  const actionClass = scope.styles.add({ light: {}, print: { display: 'none' } })
 
   return (
     <Row>
@@ -134,7 +133,7 @@ export function Alert(props: AlertProps) {
             {hasTitle && hasMessage ? ' ' : null}
             {children}
             {hasContent(action) ? (
-              <Row className={actionClass}>
+              <Row>
                 <Column style={{ padding: 0, paddingTop: px(sizePx['2-5']) }}>{action}</Column>
               </Row>
             ) : null}

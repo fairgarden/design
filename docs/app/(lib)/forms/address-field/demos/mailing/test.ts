@@ -26,15 +26,29 @@ test('a mailing address orders its fields by country', async ({ page }) => {
   const preview = await openPreview(page)
   const order = () => preview.locator('input[autocomplete]').evaluateAll((inputs) => inputs.map((input) => input.getAttribute('autocomplete')))
 
-  await expect(preview.getByRole('textbox', { name: 'ZIP code' })).toHaveValue('12534')
+  await expect(preview.getByRole('textbox', { name: 'ZIP Code' })).toHaveValue('12534')
   expect(await order()).toEqual(['address-line1', 'address-line2', 'address-level2', 'address-level1', 'postal-code'])
 
   await preview.getByRole('combobox', { name: 'Country' }).click()
   await page.getByRole('option', { name: 'Germany' }).click()
-  await expect(preview.getByRole('textbox', { name: 'Postal code' })).toBeVisible()
+  await expect(preview.getByRole('textbox', { name: 'Postal Code' })).toBeVisible()
   expect(await order()).toEqual(['address-line1', 'address-line2', 'postal-code', 'address-level2'])
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('a part left empty says what to enter, under its own field', async ({ page }) => {
+  const preview = await openPreview(page)
+  const city = preview.getByRole('textbox', { name: 'City' })
+  await expect(city).toHaveAttribute('required')
+  await city.fill('')
+  await expect(preview.getByText('Enter a city.')).toHaveCount(0)
+  await city.press('Enter')
+  await expect(city).toHaveAttribute('aria-invalid', 'true')
+  await expect(city).toHaveAccessibleDescription('Enter a city.')
+  await expect(preview.getByRole('textbox', { name: 'ZIP Code' })).not.toHaveAttribute('aria-invalid', 'true')
+  await city.pressSequentially('H')
+  await expect(preview.getByText('Enter a city.')).toHaveCount(0)
 })
 
 test('mailing makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {

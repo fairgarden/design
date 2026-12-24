@@ -72,8 +72,9 @@ never boxed; numbers and dates use tabular figures.
 ### IndexRowsFooter
 
 The module footer: a standalone `Link` ("See all ›", `typeLabel` caps
-with its `--role-glyph` chevron). Prints "Full list (short URL)" for lists
-of more than 10 rows.
+with its `--role-glyph` chevron). On paper the link prints as any other:
+its own words, then its address where that is short. A list that prints
+only some of its rows says there where the rest are.
 
 ### IndexRowsHeader
 

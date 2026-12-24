@@ -303,6 +303,8 @@ export function CTABlock(props: CTABlockProps) {
 
   return (
     <section
+      // Its heading starts no sheet in a long-form print (utils/print.css).
+      data-print="aside"
       {...rest}
       {...scope}
       aria-labelledby={rest['aria-labelledby'] ?? headingId}

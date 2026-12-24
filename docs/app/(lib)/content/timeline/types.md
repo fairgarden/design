@@ -24,8 +24,14 @@ sides; the spine is always dashed.
 ### TimelineCaption
 
 The legend line that defines the current marker, e.g. "● Today, 22 Sep
-2026": `typeCaption` in `--primary12`. In print, write it as
-"As of 22 Sep 2026".
+2026": `typeCaption` in `--primary12`. Its `printText` prints in place of
+the children.
+
+**TimelineCaption Props:**
+
+| Prop      | Type              | Default | Description                                                                                                                         |
+| :-------- | :---------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------- |
+| printText | `React.ReactNode` | -       | The words on paper, in place of the children: "● As of 22 Sep 2026" for&#xA;"● Today, 22 Sep 2026", since a print outlives the day. |
 
 ### TimelineDateHead
 
@@ -58,11 +64,12 @@ One milestone: its date key, the spine with its marker, and the body
 
 **TimelineEntry Props:**
 
-| Prop   | Type              | Default | Description                                                                                                                                                                                                                                                    |
-| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| date   | `React.ReactNode` | -       | The date key: a `time` element (`typeData`), or a `TimelineDateStack`&#xA;in the date-block kind. Above the title at base; a column left of the&#xA;spine from 768 px of container.                                                                            |
-| marker | `TimelineMarker`  | -       | Overrides the marker. By default the first entry draws the origin&#xA;circle, the last the terminal triangle (unless the timeline is&#xA;ongoing), the rest waypoint X's, and the current entry the "now" dot.                                                 |
-| stage  | `TimelineStage`   | -       | `planned` (default): waypoint X, and say "Planned" in the date key.&#xA;`past`: waypoint X; the date (or "Past") carries it, never dimmed.&#xA;`current`: the solid "now" dot, `aria-current="step"`, and its dated&#xA;label ("Today, 22 Sep 2026") in words. |
+| Prop      | Type              | Default | Description                                                                                                                                                                                                                                                                                  |
+| :-------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| date      | `React.ReactNode` | -       | The date key: a `time` element (`typeData`), or a `TimelineDateStack`&#xA;in the date-block kind. Above the title at base; a column left of the&#xA;spine from 768 px of container.                                                                                                          |
+| marker    | `TimelineMarker`  | -       | Overrides the marker. By default the first entry draws the origin&#xA;circle, the last the terminal triangle (unless the timeline is&#xA;ongoing), the rest waypoint X's, and the current entry the "now" dot.                                                                               |
+| printDate | `React.ReactNode` | -       | The date key on paper, in place of `date`: "As of 22 Sep 2026" for&#xA;"Today, 22 Sep 2026", since a print outlives the day.                                                                                                                                                                 |
+| stage     | `TimelineStage`   | -       | `planned` (default): waypoint X, and say "Planned" in the date key.&#xA;`past`: waypoint X; the date (or "Past") carries it, never dimmed.&#xA;`current`: the solid "now" dot, `aria-current="step"`, and its dated&#xA;label ("Today, 22 Sep 2026") in words, with a `printDate` for paper. |
 
 ### TimelineList
 
@@ -129,10 +136,12 @@ type timeline = timeline;
 
 ### TimelineCaptionProps
 
-Props for TimelineCaption: paragraph props and `render`.
+Props for TimelineCaption: paragraph props, `render` and the words on paper.
 
 ```typescript
-type TimelineCaptionProps = useRender.ComponentProps<'p'>;
+type TimelineCaptionProps = React.ClassAttributes<HTMLParagraphElement> &
+  React.HTMLAttributes<HTMLParagraphElement> &
+  __type & { printText?: React.ReactNode };
 ```
 
 ### TimelineDateHeadProps
@@ -189,7 +198,12 @@ Props for TimelineEntry: list-item props, `render`, the stage, the date key and 
 ```typescript
 type TimelineEntryProps = React.ClassAttributes<HTMLLIElement> &
   React.LiHTMLAttributes<HTMLLIElement> &
-  __type & { stage?: TimelineStage; date?: React.ReactNode; marker?: TimelineMarker };
+  __type & {
+    stage?: TimelineStage;
+    date?: React.ReactNode;
+    printDate?: React.ReactNode;
+    marker?: TimelineMarker;
+  };
 ```
 
 ### TimelineKind

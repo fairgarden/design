@@ -8,6 +8,8 @@ import { AmountPicker, CurrencyField, parseAmount } from '@fairgarden/design/for
 
 `CurrencyField` is the [Input](../input/page.mdx) with the currency’s symbol, for an amount somebody types. `AmountPicker` offers set amounts first, and a currency field for any other.
 
+An amount is checked as somebody leaves the field or sends the form, and from then on as they type. `limitError` is what it says then, `emptyError` is for a `required` field left empty, and `error` for what your server found.
+
 ## A gift
 
 import { DemoCurrencyFieldGift } from './demos/gift'
@@ -28,7 +30,7 @@ The set amounts are a [Toggle Group](../../actions/toggle/page.mdx), and a recur
 
 <Rule id="CURRENCY-FIELD-2">**An amount is written the way the reader writes it.** “1,234.50” on an English page is “1.234,50” on a German one. The field puts it in that form as somebody leaves it, and sends a plain decimal.</Rule>
 
-<Rule id="CURRENCY-FIELD-3">**Say the smallest and the largest amount under the field.** “From $5 to $5,000”, as its `description`. An amount that is outside them, or can’t be read, stays as typed with an error edge, and the field has no message of its own.</Rule>
+<Rule id="CURRENCY-FIELD-3">**Say the smallest and the largest amount under the field.** “From $5 to $5,000”, as its `description`. An amount that is outside them, or can’t be read, stays as typed, with the `limitError` you give it under the field: “Enter $5 to $5,000”.</Rule>
 
 <Rule id="CURRENCY-FIELD-4">**Set amounts stand in order, and “Other” comes last.** They wrap on a narrow screen. “Other” opens a field for the amount right under them.</Rule>
 
@@ -38,7 +40,7 @@ The set amounts are a [Toggle Group](../../actions/toggle/page.mdx), and a recur
 
 </Rules>
 
-See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [CONTROL-6](../../overview/controls/page.mdx#CONTROL-6) (say what a field needs first) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (numbers follow the reader’s locale).
+See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [CONTROL-6](../../overview/controls/page.mdx#CONTROL-6) (say what a field needs first), [CONTROL-8](../../overview/controls/page.mdx#CONTROL-8) (when it is checked) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (numbers follow the reader’s locale).
 
 ## API Reference
 

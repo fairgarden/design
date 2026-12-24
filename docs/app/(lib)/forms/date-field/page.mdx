@@ -8,6 +8,8 @@ import { Calendar, DateField, DateRangeField, TimeField } from '@fairgarden/desi
 
 A date field is a [field box](../input/page.mdx) that opens a [Popover](../../overlays/popover/page.mdx) holding the `Calendar`, which picks and closes. The value is a plain ISO date (`2027-03-14`), posted by a hidden input under `name`. `clearLabel` adds the button that empties the field.
 
+`error` puts what is wrong under the field, and reads it out with it. Most often that is a date left out, since the calendar offers none that can’t be had. A `TimeField` can be typed in, so it also has a `limitError` for a time outside its `min` and `max`, and an `emptyError`.
+
 ## Dates
 
 import { DemoDateFieldDates } from './demos/dates'
@@ -38,9 +40,11 @@ In the calendar the arrows move a day (mirrored right to left) or a week, Page U
 
 <Rule id="DATE-FIELD-7">**A day is 44 px wide and high.** It is narrower only in a window under 372 px, where seven still have to fit: 42 px on a phone 360 px wide, an exception to [CONTROL-1](../../overview/controls/page.mdx#CONTROL-1).</Rule>
 
+<Rule id="DATE-FIELD-8">**On paper an empty field is an empty frame.** “Choose a date” is for the screen, and doesn’t print.</Rule>
+
 </Rules>
 
-See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale) and [POPOVER-2](../../overlays/popover/page.mdx#POPOVER-2) (what it opens in).
+See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [CONTROL-7](../../overview/controls/page.mdx#CONTROL-7) (what an error says), [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale) and [POPOVER-2](../../overlays/popover/page.mdx#POPOVER-2) (what it opens in).
 
 ## API Reference
 

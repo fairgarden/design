@@ -35,7 +35,7 @@ test('states shows the summary and field errors on an empty submit', async ({ pa
   const form = demo.locator('form')
   const email = form.getByRole('textbox', { name: 'Email Address' })
   const city = form.getByRole('textbox', { name: /^City/ })
-  const postcode = form.getByRole('textbox', { name: 'Postcode' })
+  const postcode = form.getByRole('textbox', { name: 'Postal Code' })
   const submit = form.locator('button[type="submit"]')
 
   await expect(form.getByRole('textbox')).toHaveCount(3)
@@ -57,7 +57,7 @@ test('states shows the summary and field errors on an empty submit', async ({ pa
   const emailLink = summary.getByRole('link', {
     name: 'Enter an email address, like name@example.com.',
   })
-  const postcodeLink = summary.getByRole('link', { name: 'Enter a postcode.' })
+  const postcodeLink = summary.getByRole('link', { name: 'Enter a postal code.' })
   await expect(emailLink).toHaveAttribute('href', '#form-demo-email')
   await expect(postcodeLink).toHaveAttribute('href', '#form-demo-postcode')
 
@@ -71,7 +71,7 @@ test('states shows the summary and field errors on an empty submit', async ({ pa
   await page.keyboard.press('Enter')
   await expect(email).toBeFocused()
 
-  // Pointer: the postcode link moves focus to the postcode.
+  // Pointer: the postal code link moves focus to the postal code.
   await postcodeLink.click()
   await expect(postcode).toBeFocused()
 
@@ -83,7 +83,7 @@ test('states submits from the keyboard and shows the busy form', async ({ page }
 
   const form = demo.locator('form')
   const email = form.getByRole('textbox', { name: 'Email Address' })
-  const postcode = form.getByRole('textbox', { name: 'Postcode' })
+  const postcode = form.getByRole('textbox', { name: 'Postal Code' })
   const submit = form.locator('button[type="submit"]')
 
   // One field missing: the summary counts one.
@@ -95,7 +95,7 @@ test('states submits from the keyboard and shows the busy form', async ({ page }
   await expect(summary.getByRole('link')).toHaveCount(1)
   await expect(postcode).toHaveAttribute('aria-invalid', 'true')
 
-  // Fill the postcode and submit with Enter.
+  // Fill the postal code and submit with Enter.
   await postcode.focus()
   await page.keyboard.type('AB1 2CD')
   await page.keyboard.press('Enter')

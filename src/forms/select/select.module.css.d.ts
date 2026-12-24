@@ -10,6 +10,7 @@ declare const styles: {
   readonly "itemText": string;
   readonly "list": string;
   readonly "outline": string;
+  readonly "placeholder": string;
   readonly "plate": string;
   readonly "popup": string;
   readonly "positioner": string;

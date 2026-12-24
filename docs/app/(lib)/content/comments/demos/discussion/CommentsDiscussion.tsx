@@ -18,7 +18,16 @@ export function CommentsDiscussion() {
           time={<time dateTime="2027-03-09">March 9</time>}
           actions={<Button variant="text" size="sm">Reply</Button>}
           replies={
-            <Comment avatar={<Avatar size="sm"><AvatarFallback>MO</AvatarFallback></Avatar>} author="Maya Ortiz" time={<time dateTime="2027-03-10">March 10</time>}>
+            <Comment
+              avatar={<Avatar size="sm"><AvatarFallback>MO</AvatarFallback></Avatar>}
+              author="Maya Ortiz"
+              time={<time dateTime="2027-03-10">March 10</time>}
+              replies={
+                <Comment avatar={<Avatar size="sm"><AvatarFallback>AD</AvatarFallback></Avatar>} author="Ana Díaz" time={<time dateTime="2027-03-11">March 11</time>}>
+                  <p>Then I have no objection.</p>
+                </Comment>
+              }
+            >
               <p>Yes: by video or telephone, and they count toward the quorum.</p>
             </Comment>
           }

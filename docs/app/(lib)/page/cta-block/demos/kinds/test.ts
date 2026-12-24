@@ -36,7 +36,7 @@ const blocks = [
     headline: 'Become a member and keep the gardens growing',
     actions: [
       { label: 'Join Today', href: 'https://example.org/join' },
-      { label: 'Learn More', href: 'https://example.org/membership' },
+      { label: 'See the Benefits', href: 'https://example.org/membership' },
     ],
   },
   {
@@ -45,7 +45,7 @@ const blocks = [
   },
   {
     headline: 'Request a survey of your land',
-    actions: [{ label: 'Enquire', href: 'https://example.org/survey' }],
+    actions: [{ label: 'Ask About a Survey', href: 'https://example.org/survey' }],
   },
 ]
 

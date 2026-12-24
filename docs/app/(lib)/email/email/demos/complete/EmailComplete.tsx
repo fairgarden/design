@@ -14,7 +14,7 @@ export function EmailComplete() {
       lang="en"
     >
       <Section>
-        <Text type="eyebrow" tone="muted">
+        <Text type="eyebrow" muted>
           Riverbend Land Trust
         </Text>
         <Text type="display">Spring planting is on</Text>
@@ -29,7 +29,7 @@ export function EmailComplete() {
       </Section>
       <Ground preset="night">
         <Section density="compact">
-          <Text type="small" tone="muted">
+          <Text type="small" muted>
             Riverbend Land Trust · 12 Mill Road, Riverbend, OR 97000
           </Text>
         </Section>

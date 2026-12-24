@@ -9,7 +9,7 @@ export function SectionDensity() {
     <Email preview="Sections" lang="en">
       <Section align="center">
         <Text type="display">Default</Text>
-        <Text>56 px above and below, centred.</Text>
+        <Text>56 px above and below, centered.</Text>
       </Section>
       <Ground preset="white">
         <Section density="compact" gap={2}>

@@ -48,7 +48,7 @@ test('straddle shows the royal card across the night band', async ({ page }) => 
     'type',
     'email',
   )
-  await expect(card.getByRole('textbox', { name: /Postcode/ })).toHaveAttribute(
+  await expect(card.getByRole('textbox', { name: /Postal Code/ })).toHaveAttribute(
     'autocomplete',
     'postal-code',
   )

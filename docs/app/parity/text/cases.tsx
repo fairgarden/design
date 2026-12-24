@@ -4,7 +4,7 @@ import type { TypeRole } from '@fairgarden/design/email/text'
 import typeStyles from '@fairgarden/design/utils/type.module.css'
 import type { ParityCases } from '../parity'
 
-// Every type role, in its default ink and muted, on paper and on the night band.
+// Every type role, in its own ink and muted, on paper and on the night band.
 const roles: Record<TypeRole, string> = {
   displayXl: 'typeDisplayXl',
   display: 'typeDisplay',
@@ -32,6 +32,7 @@ const roles: Record<TypeRole, string> = {
   statCompact: 'typeStatCompact',
   marquee: 'typeMarquee',
 }
+const headingRoles: readonly string[] = ['displayXl', 'display', 'h2']
 export const cases: ParityCases = {}
 for (const ground of ['paper', 'night'] as const) {
   for (const [role, className] of Object.entries(roles) as [TypeRole, string][]) {
@@ -40,12 +41,15 @@ for (const ground of ['paper', 'night'] as const) {
       cases[`${role}${muted ? '-muted' : ''}-on-${ground}`] = {
         ground,
         web: () => (
-          <p className={`${typeStyles[className as keyof typeof typeStyles]}${muted ? ` ${typeStyles.typeMuted}` : ''}`} style={{ margin: 0 }}>
+          <p
+            className={`${typeStyles[className as keyof typeof typeStyles]}${muted ? ` ${typeStyles.typeMuted}` : ''}`}
+            style={{ margin: 0, color: headingRoles.includes(role) && !muted ? 'var(--role-heading)' : undefined }}
+          >
             {text}
           </p>
         ),
         email: () => (
-          <Text type={role} as="p" tone={muted ? 'muted' : 'ink'}>
+          <Text type={role} as="p" muted={muted}>
             {text}
           </Text>
         ),

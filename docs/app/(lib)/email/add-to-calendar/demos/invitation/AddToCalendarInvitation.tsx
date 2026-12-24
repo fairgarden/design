@@ -9,6 +9,7 @@ export const event = {
   title: 'Spring work day',
   start: '2027-04-10T09:00:00-04:00',
   end: '2027-04-10T12:00:00-04:00',
+  timeZone: 'America/New_York',
   location: 'Riverside Community Garden, 40 River Road',
 }
 
@@ -24,7 +25,7 @@ export function AddToCalendarInvitation({ fileHref = 'https://example.org/events
         <Text type="h2">Spring work day</Text>
         <Text>Bring gloves; we have tools, coffee and seedlings for every plot.</Text>
         <SpecList>
-          <SpecListItem label="When">{eventTime(event, { locale: 'en-US', timeZone: 'America/New_York' })}</SpecListItem>
+          <SpecListItem label="When">{eventTime(event, { locale: 'en-US' })}</SpecListItem>
           <SpecListItem label="Where">{event.location}</SpecListItem>
         </SpecList>
         <AddToCalendar

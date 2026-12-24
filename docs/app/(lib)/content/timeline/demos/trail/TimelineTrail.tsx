@@ -26,7 +26,11 @@ export function TimelineTrail() {
             </TimelineTitle>
             <TimelineText>Controlled burns return the prairie grasses.</TimelineText>
           </TimelineEntry>
-          <TimelineEntry stage="current" date={<time dateTime="2026-09-22">Today, 22 Sep 2026</time>}>
+          <TimelineEntry
+            stage="current"
+            date={<time dateTime="2026-09-22">Today, 22 Sep 2026</time>}
+            printDate={<time dateTime="2026-09-22">As of 22 Sep 2026</time>}
+          >
             <TimelineTitle>Headwaters campaign</TimelineTitle>
             <TimelineText>Raising funds to protect the upper creek.</TimelineText>
           </TimelineEntry>
@@ -34,7 +38,7 @@ export function TimelineTrail() {
             <TimelineTitle>Trail to the ridge</TimelineTitle>
           </TimelineEntry>
         </TimelineList>
-        <TimelineCaption>● marks today, 22 Sep 2026.</TimelineCaption>
+        <TimelineCaption printText="● marks 22 Sep 2026.">● marks today, 22 Sep 2026.</TimelineCaption>
       </Timeline>
 
       <Timeline kind="date-block">

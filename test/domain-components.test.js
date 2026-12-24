@@ -7,7 +7,7 @@ import { calendarFile } from '../src/data/event-calendar/index.ts'
 import { AddressField } from '../src/forms/address-field/index.ts'
 import { parseAmount } from '../src/forms/currency-field/index.ts'
 import { addMonths, monthGrid, weekStart } from '../src/forms/date-field/dates.ts'
-import { Calendar } from '../src/forms/date-field/index.ts'
+import { Calendar, DateField, DateRangeField } from '../src/forms/date-field/index.ts'
 import { accepts, formatFileSize } from '../src/forms/file-upload/index.ts'
 import { Tree, TreeItem } from '../src/navigation/tree/index.ts'
 import { formatNumber, parseNumber } from '../src/utils/numerals.ts'
@@ -128,4 +128,23 @@ test('a calendar file escapes backslashes and folds long lines at 75 octets', ()
   // Each backslash doubled, each semicolon and comma escaped (RFC 5545 §3.3.11).
   assert.ok(unfolded.includes(String.raw`DESCRIPTION:Bring gloves\; tools at C:\\shed\, coffee — and seedlings`))
   assert.ok(unfolded.includes('Ünïcödé Ünïcödé'))
+})
+
+test('what is wrong with a date is said under it, and read with its button', () => {
+  const words = { label: 'Start', placeholder: 'Choose a date', previousLabel: 'Previous month', nextLabel: 'Next month' }
+  for (const Field of [DateField, DateRangeField]) {
+    const html = render(h(Field, { ...words, description: 'A Saturday.', error: 'Choose the first day.' }))
+    const [, described] = html.match(/<button[^>]*aria-describedby="([^"]+)"/)
+    const said = described.split(' ').map((id) => html.match(new RegExp(`id="${id}"[^>]*>(.*?)</(?:p|div)>`, 's'))[1].replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ''))
+    assert.deepEqual(said, ['A Saturday.', 'Choose the first day.'])
+    assert.doesNotMatch(render(h(Field, words)), /aria-describedby|data-invalid/)
+  }
+})
+
+test('what a server found wrong with a part of an address is marked and said there alone', () => {
+  const labels = { country: 'Country', line1: 'Street', line2: 'Apartment', city: 'City', region: 'State', postal: 'ZIP Code' }
+  const html = render(h(AddressField, { legend: 'Address', countries: ['US'], labels, errors: { postal: 'That ZIP code is in another state.' } }))
+  assert.equal(html.match(/<input[^>]*aria-invalid="true"/g).length, 1)
+  assert.match(html, /<input[^>]*autoComplete="postal-code"[^>]*>|<input[^>]*autocomplete="postal-code"[^>]*>/)
+  assert.match(html, /That ZIP code is in another state\./)
 })

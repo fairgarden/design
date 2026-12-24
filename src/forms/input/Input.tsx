@@ -135,7 +135,7 @@ interface InputOwnProps {
   /** Inline style for the box, passed through. Size the box to the expected answer with `chars`. */
   style?: React.CSSProperties
   /**
-   * The expected answer's length in characters (a 5-digit postcode: `5`).
+   * The expected answer's length in characters (a 5-digit postal code: `5`).
    * The control is that many characters of its own type wide; the box adds
    * its padding, edge and any icon, affix or toggle on top, and never grows
    * past its container. Omitted, the box fills its container.

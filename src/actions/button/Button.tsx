@@ -11,6 +11,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { buttonPrintUrl } from '../../utils/printUrl'
 import { renderHref } from '../../utils/renderHref'
 import { useScopeAttributes } from '../../utils/scope'
 import { useReleaseMark } from '../../utils/useReleaseMark'
@@ -179,9 +180,11 @@ export function Button(props: ButtonProps) {
 
   const scope = useScopeAttributes()
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
+  const href = renderHref(rest.render)
   // A navigating Button keeps link semantics: drop Base UI's role="button".
-  const linkSemantics =
-    renderHref(rest.render) != null && !('role' in rest) ? { role: undefined } : null
+  const linkSemantics = href != null && !('role' in rest) ? { role: undefined } : null
+  // Its address as it prints: the module can only write out what an attribute holds.
+  const printed = typeof href === 'string' ? { 'data-print-url': buttonPrintUrl(href) } : null
 
   // `aria-haspopup={false}` is written out as "false", which opens nothing: the module reads the attribute's presence.
   const opens = rest['aria-haspopup'] === false || rest['aria-haspopup'] === 'false' ? { 'aria-haspopup': undefined } : null
@@ -267,6 +270,7 @@ export function Button(props: ButtonProps) {
     <BaseButton
       {...rest}
       {...linkSemantics}
+      {...printed}
       {...opens}
       {...scope}
       ref={setRef}

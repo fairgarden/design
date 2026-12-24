@@ -476,6 +476,9 @@
     .box[data-checked],
     .box[data-indeterminate] {
       --checkbox-edge: var(--border-size-2-25);
+
+      /* The fill would print as black as the mark on it, where the reader has the browser print fills. */
+      background: none;
     }
 
     /* Disabled controls do not print (§10.1). */

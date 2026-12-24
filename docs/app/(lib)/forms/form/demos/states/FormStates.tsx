@@ -24,7 +24,7 @@ export function FormStates() {
   const submit = (values: Record<string, unknown>) => {
     const next: Errors = {}
     if (!values.email) next.email = 'Enter an email address, like name@example.com.'
-    if (!values.postcode) next.postcode = 'Enter a postcode.'
+    if (!values.postcode) next.postcode = 'Enter a postal code.'
     setErrors(next)
     if (Object.keys(next).length > 0) return
     setBusy(true)
@@ -55,7 +55,7 @@ export function FormStates() {
           <Input id="form-demo-city" />
         </Field>
         <Field name="postcode">
-          <FieldLabel>Postcode</FieldLabel>
+          <FieldLabel>Postal Code</FieldLabel>
           <Input id="form-demo-postcode" />
           <FieldError />
         </Field>

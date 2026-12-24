@@ -245,10 +245,13 @@ function SeeAll({ href, label, render }: SectionHeaderSeeAll) {
   })
 }
 
+/** A long-form print starts the sheet at this part, not at its heading, so the eyebrow goes along (utils/print.css). */
+const printHead = { 'data-print': 'head' }
+
 /**
  * The opener of a band or module. Keep the order eyebrow → heading → lede →
  * action; pick the eyebrow rule or the trail, never both; left-align over
- * reading content and centre only scene openers. On the night band and in
+ * reading content and center only scene openers. On the night band and in
  * fields every text resolves to `--primary12`; the eyebrow is never the
  * accent. Prints with its rules, never at the foot of a page.
  */
@@ -325,6 +328,7 @@ export function SectionHeader(props: SectionHeaderProps) {
     props: mergeProps<'div'>(
       {
         ...scope,
+        ...printHead,
         className: sectionHeader({ kind: resolvedKind, level, primary, secondary, className }),
         children: content,
       },

@@ -185,7 +185,7 @@ export function describeParity(file: string, cases: ParityCases) {
           const [onWeb, onEmail] = [await locate(web, id, target.web, true), await locate(email, id, target.email, true)]
           await expect(onWeb, `${label}: on the web`).toBeAttached()
           const visible = await onWeb.isVisible()
-          expect.soft(await onEmail.isVisible(), `${label}: shown as on the web`).toBe(visible)
+          expect.soft(await onEmail.isVisible(), `${label}: shown as on the web`).toBe(visible || target.emailPrints === true)
           if (!visible) continue
           printedTargets.push({ id, email: target.email, element: onEmail })
           const [inEmail, onTheWeb] = [await measure(email, id, target.email, true), await measure(web, id, target.web, true)]

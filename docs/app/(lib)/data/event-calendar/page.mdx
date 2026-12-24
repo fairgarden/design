@@ -14,7 +14,7 @@ import { DemoEventCalendarMonth } from './demos/month'
 
 <DemoEventCalendarMonth.Title />
 
-`renderEvent` draws an event’s content inside its link, a status or a tag beside its title. `AddToCalendar` is a [Menu](../../overlays/menu/page.mdx) offering Google Calendar, Outlook and an iCalendar file made in the browser (`calendarFile`), with every word, the services’ names too, passed in.
+`renderEvent` draws an event’s content inside its link, a status or a tag beside its title. `AddToCalendar` is a [Menu](../../overlays/menu/page.mdx) offering Google Calendar, Outlook and an iCalendar file made in the browser (`calendarFile`), with every word, the services’ names too, passed in. A route handler that serves the file imports `calendarFile` from `@fairgarden/design/data/event-calendar/calendar`, which runs on a server.
 
 <DemoEventCalendarMonth phone />
 

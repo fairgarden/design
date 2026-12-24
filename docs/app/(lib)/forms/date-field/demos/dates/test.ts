@@ -48,6 +48,24 @@ test('dates picks a day from the calendar and a range in two picks', async ({ pa
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('a date and a time print, and an empty field prints an empty frame', async ({ page }) => {
+  const preview = await openPreview(page)
+  const time = preview.getByLabel('Start time')
+  await page.emulateMedia({ media: 'print' })
+  await expect(preview.getByText('Mar 10, 2027')).toBeVisible()
+  await expect(time).toBeVisible()
+
+  await page.emulateMedia({ media: 'screen' })
+  await time.fill('')
+  await preview.getByRole('button', { name: /Renewal date/ }).click()
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(preview.getByText('Choose a date')).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+  // “Choose a date” and the browser's “--:--” are for the screen.
+  await expect(preview.getByText('Choose a date')).toBeHidden()
+  await expect(time).toBeHidden()
+})
+
 test('dates makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

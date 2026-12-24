@@ -21,7 +21,7 @@ const documents = [
       <>
         <h3 className={styles.title}>Cover letter</h3>
         <p>
-          Riverbend Community Garden asks the county’s neighbourhood fund for help building a
+          Riverbend Community Garden asks the county’s neighborhood fund for help building a
           rain-fed watering system for its forty plots.
         </p>
       </>

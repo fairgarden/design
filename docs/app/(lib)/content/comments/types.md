@@ -10,15 +10,15 @@ One comment.
 
 **Comment Props:**
 
-| Prop     | Type              | Default | Description                                                                                                                                                                                                             |
-| :------- | :---------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| actions  | `React.ReactNode` | -       | What to do with it, in a row: a Reply button, a Menu, a form that is one button.                                                                                                                                        |
-| author   | `React.ReactNode` | -       | The author's name.                                                                                                                                                                                                      |
-| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is&#xA;beside it, so it holds nothing to press. Without one the words&#xA;take its column too: give one to every comment of a thread, or to none. |
-| form     | `React.ReactNode` | -       | A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies.                                                                                                                  |
-| replies  | `React.ReactNode` | -       | Its replies: Comments, one level in.                                                                                                                                                                                    |
-| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                          |
-| children | `React.ReactNode` | -       | The comment's words.                                                                                                                                                                                                    |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                                                   |
+| :------- | :---------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| actions  | `React.ReactNode` | -       | What to do with it, in a row: a Reply button, a Menu, a form that is one button.                                                                                                                                                              |
+| author   | `React.ReactNode` | -       | The author's name.                                                                                                                                                                                                                            |
+| avatar   | `React.ReactNode` | -       | The author's Avatar. Hidden from assistive technology, since the name is&#xA;beside it, so it holds nothing to press. Without one the words&#xA;take its column too: give one to every comment of a thread, or to none.                       |
+| form     | `React.ReactNode` | -       | A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies.                                                                                                                                        |
+| replies  | `React.ReactNode` | -       | Its replies: Comments, in the order they were written, one level in. An&#xA;answer to a reply, passed as that one's `replies`, stands right after it&#xA;at the same level. To keep all of them in the order of time, pass them all&#xA;here. |
+| time     | `React.ReactNode` | -       | When, as the app words it: a `<time>` element.                                                                                                                                                                                                |
+| children | `React.ReactNode` | -       | The comment's words.                                                                                                                                                                                                                          |
 
 ### CommentComposer
 
@@ -251,7 +251,12 @@ type CommentProps = {
   children: React.ReactNode;
   /** What to do with it, in a row: a Reply button, a Menu, a form that is one button. */
   actions?: React.ReactNode;
-  /** Its replies: Comments, one level in. */
+  /**
+   * Its replies: Comments, in the order they were written, one level in. An
+   * answer to a reply, passed as that one's `replies`, stands right after it
+   * at the same level. To keep all of them in the order of time, pass them all
+   * here.
+   */
   replies?: React.ReactNode;
   /** A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies. */
   form?: React.ReactNode;

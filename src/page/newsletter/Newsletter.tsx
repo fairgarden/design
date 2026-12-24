@@ -61,7 +61,7 @@ import styles from './newsletter.module.css'
  *   ruled row's three cells (768) query it. Baseline: the field row
  *   flex-wraps and the ruled row stacks, with viewport fallbacks at
  *   --md-n-above and --lg-n-above. The Form is its own `form` container, so
- *   Email and Postcode share a row from 480 px of form width. The straddle
+ *   Email and the postal code share a row from 480 px of form width. The straddle
  *   card's width cap is a frame rule on the viewport (§5.10.2) [D163].
  */
 export const newsletter = cva(styles.base, {
@@ -116,9 +116,9 @@ export type NewsletterBandField = 'leaf' | 'amber'
 
 type HeadingLevel = 2 | 3 | 4
 
-/** The optional postcode field. */
+/** The optional postal code field. */
 export interface NewsletterPostcode {
-  /** The field's visible label: "Postcode". */
+  /** The field's visible label: "Postal Code". */
   label: React.ReactNode
   /** The label's marker: "(optional)". */
   marker?: React.ReactNode
@@ -173,7 +173,7 @@ interface NewsletterCommonProps extends Omit<
    * address, like name@example.org."
    */
   emailError: React.ReactNode
-  /** Adds a postcode field. It shares Email's row from 480 px of form width. */
+  /** Adds a postal code field. It shares Email's row from 480 px of form width. */
   postcode?: NewsletterPostcode
   /** Adds an optional consent Checkbox with this label. */
   consent?: React.ReactNode
@@ -261,6 +261,9 @@ export type NewsletterProps = (
 ) &
   NewsletterBusyProps &
   NewsletterStatusProps
+
+/** Its heading starts no sheet in a long-form print (utils/print.css). */
+const printAside = { 'data-print': 'aside' }
 
 const headingTags = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 
@@ -484,6 +487,7 @@ export function Newsletter(props: NewsletterProps) {
     props: mergeProps<'section'>(
       {
         ...scope,
+        ...printAside,
         // A section is named by its heading; the inline form's `div` is generic, so it takes no name.
         'aria-labelledby': resolvedKind === 'inline' && render == null ? undefined : headingId,
         className: newsletter({

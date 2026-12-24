@@ -19,7 +19,7 @@ export function ColumnsStacking() {
           {places.map(([place, work]) => (
             <Stack key={place} gap={1}>
               <Text type="subhead">{place}</Text>
-              <Text type="bodyUi" tone="muted">
+              <Text type="bodyUi" muted>
                 {work}
               </Text>
             </Stack>

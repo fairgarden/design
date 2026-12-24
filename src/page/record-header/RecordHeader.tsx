@@ -66,7 +66,8 @@ export function RecordHeader(props: RecordHeaderProps) {
   const scope = useScopeAttributes()
   const Heading = `h${headingLevel}` as 'h1' | 'h2'
   return (
-    <header {...rest} {...scope} className={recordHeader({ primary, secondary, className })}>
+    // A long-form print starts the sheet here, not at the heading: what stands over it goes along (utils/print.css).
+    <header data-print="head" {...rest} {...scope} className={recordHeader({ primary, secondary, className })}>
       {breadcrumb != null ? <div className={styles.breadcrumb}>{breadcrumb}</div> : null}
       <div className={styles.main}>
         {avatar != null ? <div className={styles.avatar}>{avatar}</div> : null}

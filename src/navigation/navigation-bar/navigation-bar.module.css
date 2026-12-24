@@ -447,12 +447,11 @@
     /*
      * The header prints as the §7.8 masthead's logo only: un-stuck, no
      * seam and no rule (the masthead's closing rule follows the title).
-     * The Ground's seam reads --border-size-1, zeroed here on the root.
+     * The attribute outranks the Ground's own print rule, which draws the seam.
      */
-    .base {
-      --border-size-1: 0px;
-
+    .base[data-ground] {
       min-block-size: 0;
+      border-block-width: 0;
     }
 
     .frame {

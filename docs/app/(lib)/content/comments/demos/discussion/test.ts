@@ -38,6 +38,17 @@ test('a discussion nests replies and posts a new comment', async ({ page }) => {
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('an answer to a reply stands at the reply’s level', async ({ page }) => {
+  const preview = await openPreview(page)
+  const reply = preview.getByRole('listitem').filter({ hasText: 'by video or telephone' }).last()
+  const answer = preview.getByRole('listitem').filter({ hasText: 'no objection' }).last()
+  const [first, second] = [(await reply.boundingBox())!, (await answer.boundingBox())!]
+  expect(second.x).toBeCloseTo(first.x, 0)
+  expect(second.width).toBeCloseTo(first.width, 0)
+  // It is still said to be an answer to that one.
+  await expect(reply.getByRole('listitem')).toContainText('no objection')
+})
+
 test('posting from the keyboard keeps focus on the button that posted', async ({ page }) => {
   const preview = await openPreview(page)
   const box = preview.getByRole('textbox', { name: 'Add a comment' })

@@ -50,7 +50,7 @@ test.describe('on touch', () => {
   test.use({ viewport: devices['Pixel 7'].viewport, hasTouch: true, isMobile: true })
 
   const taps: { what: string; route: string; find: (preview: Locator) => Locator; twice?: boolean }[] = [
-    { what: 'a Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Learn More' }) },
+    { what: 'a Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Read Our Story' }) },
     { what: 'a solid Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Donate Now' }) },
     { what: 'a Link', route: '/actions/link/demos/kinds', find: (demo) => demo.getByRole('link', { name: 'trail conditions' }) },
     { what: 'a field', route: '/forms/input/demos/states', find: (demo) => demo.locator('[class*="_base"]:has(> input:not([aria-invalid="true"], [data-invalid], [readonly], :disabled))').first() },
@@ -216,7 +216,7 @@ test.describe('under a pointer', () => {
 
   test('a press that leaves no state keeps a look of its own', async ({ page }) => {
     const buttons = await preview(page, '/actions/button/demos/variants')
-    const outline = buttons.getByRole('button', { name: 'Learn More' })
+    const outline = buttons.getByRole('button', { name: 'Read Our Story' })
     const ink = await value(outline, 'color')
     const pair = await press(page, outline, () => value(outline, 'background-color'))
     expect(pair.held, 'the inverse pair').toBe(ink)

@@ -220,5 +220,10 @@
     .step:not(:last-child)::after {
       border-color: currentColor;
     }
+
+    /* The fill would print as black as the mark on it, where the reader has the browser print fills. */
+    .step[data-state='done'] .marker {
+      background: none;
+    }
   }
 }

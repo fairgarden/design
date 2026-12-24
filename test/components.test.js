@@ -38,6 +38,13 @@ for (const [name, wrap] of [['an element', (element) => element], ['a lazy wrapp
   })
 }
 
+test('a Button that goes to a web address prints it cleaned, at any length, and any other as written', () => {
+  const printed = (href) => render(h(Button, { nativeButton: false, render: h('a', { href }) }, 'Give')).match(/data-print-url="([^"]*)"/)?.[1]
+  assert.equal(printed('https://www.example.org/give/to-the-river-fund/2027/?utm_source=mail'), 'example.org/give/to-the-river-fund/2027')
+  assert.equal(printed('/give'), '/give')
+  assert.equal(render(h(Button, null, 'Give')).includes('data-print-url'), false)
+})
+
 test("an ordinal Meter's value is the active stop's word", () => {
   const html = render(h(Meter, { kind: 'ordinal', value: 1, stops: ['Low', 'Medium', 'High'] }))
   assert.match(html, /aria-valuetext="Medium"/)

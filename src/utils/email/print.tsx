@@ -12,16 +12,6 @@ import type { EmailScope, Read } from './scope'
 import type { Style } from './styles'
 
 /**
- * The URL a button prints after its label, "Label (URL)", as
- * button.module.css does: cleaned (no protocol, `www.`,
- * tracking parameters or trailing slash), or as written where it isn't a
- * web address (a `mailto:`).
- */
-export function buttonPrintUrl(href: string): string {
-  return cleanUrl(href) ?? href
-}
-
-/**
  * The URL a link prints after its text, "(URL)" (utils/printUrl.ts),
  * cleaned, at any length: the web prints only URLs of up to 30 characters
  * and sends longer ones to a lettered link note the page collects, which an

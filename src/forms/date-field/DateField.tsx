@@ -5,12 +5,14 @@ import { Popover as BasePopover } from '@base-ui/react/popover'
 
 import { Button } from '../../actions/button'
 import { Icon } from '../../foundations/icon'
-import { Field, FieldDescription, FieldLabel } from '../field'
+import { dangerScale, Field, FieldDescription, FieldLabel } from '../field'
+import { FieldMessages, hasError, refusedControl } from '../field/messages'
 import { Input, inputParts } from '../input'
 import { Popover, PopoverPopup } from '../../overlays/popover'
 import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
-import type { PrimaryScale, RadixScale } from '../../utils/scales'
+import { secondaryScaleVariants, type PrimaryScale, type RadixScale } from '../../utils/scales'
+import { useScopeAttributes } from '../../utils/scope'
 import { Calendar } from './Calendar'
 import { dateFormat, toDate, type PlainDate } from './dates'
 import styles from './date-field.module.css'
@@ -29,7 +31,8 @@ import styles from './date-field.module.css'
  * - States: the trigger's `:hover` (not disabled) → the edge to --primary12
  *   (D140's field step) [D181]; `data-popup-open` → the same edge;
  *   `:focus-visible` → the ring outside the box [D45, D90]; `:disabled` →
- *   --role-muted, the dotted edge [D16].
+ *   --role-muted, the dotted edge; `data-invalid` (an `error`) → the
+ *   error edge, in the danger scale.
  * - Parts: field, trigger, triggerValue, placeholder, panelFoot.
  */
 
@@ -63,7 +66,9 @@ type FieldWords = {
   label: React.ReactNode
   /** Help under the field. */
   description?: React.ReactNode
-  /** What the box shows with no date: "Choose a date". */
+  /** What is wrong and what to do, under the field, for as long as you pass it: "Choose a date after 1 March". */
+  error?: React.ReactNode
+  /** What the box shows with no date: "Choose a date". Not printed: an empty field is an empty box on paper. */
   placeholder?: React.ReactNode
   /** A Clear button in the panel while a date is set: "Clear". Omitted, a date can't be unset. */
   clearLabel?: React.ReactNode
@@ -103,6 +108,7 @@ function Trigger({
   labelId,
   valueId,
   describedBy,
+  invalid,
   disabled,
   empty,
   children,
@@ -110,15 +116,24 @@ function Trigger({
   labelId: string
   valueId: string
   describedBy?: string
+  invalid: boolean
   disabled?: boolean
   empty: boolean
   children: React.ReactNode
 }) {
+  const scope = useScopeAttributes()
   return (
     <BasePopover.Trigger
       disabled={disabled}
       render={
-        <button type="button" className={styles.trigger} aria-labelledby={`${labelId} ${valueId}`} aria-describedby={describedBy} />
+        <button
+          type="button"
+          // An error's edge is in the danger scale, resolved here, as the Input's is.
+          {...(invalid ? { ...scope, 'data-invalid': '' } : null)}
+          className={cx(styles.trigger, invalid && secondaryScaleVariants[dangerScale])}
+          aria-labelledby={`${labelId} ${valueId}`}
+          aria-describedby={describedBy}
+        />
       }
     >
       <Icon name="calendar_today" size="inline" className={inputParts.icon} />
@@ -135,6 +150,7 @@ export function DateField(props: DateFieldProps) {
   const {
     label,
     description,
+    error,
     placeholder,
     clearLabel,
     disabled,
@@ -158,9 +174,11 @@ export function DateField(props: DateFieldProps) {
   const labelId = React.useId()
   const valueId = React.useId()
   const descriptionId = React.useId()
+  const errorId = React.useId()
+  const invalid = hasError(error)
 
   return (
-    <Field className={cx(styles.field, className)} primary={primary} secondary={secondary}>
+    <Field className={cx(styles.field, className)} invalid={invalid} primary={primary} secondary={secondary}>
       <FieldLabel nativeLabel={false} id={labelId}>
         {label}
       </FieldLabel>
@@ -168,7 +186,8 @@ export function DateField(props: DateFieldProps) {
         <Trigger
           labelId={labelId}
           valueId={valueId}
-          describedBy={description != null ? descriptionId : undefined}
+          describedBy={cx(description != null && descriptionId, invalid && errorId) || undefined}
+          invalid={invalid}
           disabled={disabled}
           empty={value == null}
         >
@@ -206,6 +225,7 @@ export function DateField(props: DateFieldProps) {
         </PopoverPopup>
       </Popover>
       {description != null ? <FieldDescription id={descriptionId}>{description}</FieldDescription> : null}
+      <FieldMessages error={error} id={errorId} />
       {name != null ? <input type="hidden" name={name} value={value ?? ''} /> : null}
     </Field>
   )
@@ -241,6 +261,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
   const {
     label,
     description,
+    error,
     placeholder,
     clearLabel,
     disabled,
@@ -265,6 +286,8 @@ export function DateRangeField(props: DateRangeFieldProps) {
   const labelId = React.useId()
   const valueId = React.useId()
   const descriptionId = React.useId()
+  const errorId = React.useId()
+  const invalid = hasError(error)
   const format = dateFormat(locale, { dateStyle: 'medium' })
 
   const shown =
@@ -285,7 +308,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
   }
 
   return (
-    <Field className={cx(styles.field, className)} primary={primary} secondary={secondary}>
+    <Field className={cx(styles.field, className)} invalid={invalid} primary={primary} secondary={secondary}>
       <FieldLabel nativeLabel={false} id={labelId}>
         {label}
       </FieldLabel>
@@ -293,7 +316,8 @@ export function DateRangeField(props: DateRangeFieldProps) {
         <Trigger
           labelId={labelId}
           valueId={valueId}
-          describedBy={description != null ? descriptionId : undefined}
+          describedBy={cx(description != null && descriptionId, invalid && errorId) || undefined}
+          invalid={invalid}
           disabled={disabled}
           empty={value.start == null}
         >
@@ -328,6 +352,7 @@ export function DateRangeField(props: DateRangeFieldProps) {
         </PopoverPopup>
       </Popover>
       {description != null ? <FieldDescription id={descriptionId}>{description}</FieldDescription> : null}
+      <FieldMessages error={error} id={errorId} />
       {startName != null ? <input type="hidden" name={startName} value={value.start ?? ''} /> : null}
       {endName != null ? <input type="hidden" name={endName} value={value.end ?? ''} /> : null}
     </Field>
@@ -341,6 +366,12 @@ export type TimeFieldProps = Omit<React.ComponentPropsWithRef<'input'>, 'type' |
     label: React.ReactNode
     /** Help under the field. */
     description?: React.ReactNode
+    /** What your server said was wrong, under the field, for as long as you pass it. */
+    error?: React.ReactNode
+    /** Said under the field, in a `Form`, for a time outside `min` to `max` or between two steps: "Choose a time from 9:00 to 17:00". */
+    limitError?: React.ReactNode
+    /** Said under a `required` field that is left empty, in a `Form`: "Choose a time". */
+    emptyError?: React.ReactNode
   }
 
 /**
@@ -349,12 +380,13 @@ export type TimeFieldProps = Omit<React.ComponentPropsWithRef<'input'>, 'type' |
  * reader's clock shows. `step` is in seconds (900 for quarter hours).
  */
 export function TimeField(props: TimeFieldProps) {
-  const { label, description, primary, secondary, className, ...rest } = props
+  const { label, description, error, limitError, emptyError, primary, secondary, className, ...rest } = props
   return (
-    <Field className={cx(styles.field, className)} primary={primary} secondary={secondary}>
+    <Field className={cx(styles.field, styles.time, className)} primary={primary} secondary={secondary}>
       <FieldLabel>{label}</FieldLabel>
-      <Input {...rest} type="time" />
+      <Input {...rest} {...(hasError(error) ? refusedControl : null)} type="time" />
       {description != null ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldMessages error={error} emptyError={emptyError} limitError={limitError} />
     </Field>
   )
 }
