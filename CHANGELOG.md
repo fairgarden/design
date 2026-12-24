@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.10
+
 ## 0.1.0-alpha.9
 
 - `Tabs`: a closed panel is no longer inert in the server's HTML. Where JavaScript is off every panel shows, and now the forms and links in each can be used; before, only the open panel's could ([#34](https://github.com/fairgarden/design/pull/34))
