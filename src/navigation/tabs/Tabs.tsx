@@ -338,6 +338,10 @@ export type TabsPanelProps = BaseTabs.Panel.Props & {
   label?: React.ReactNode
 }
 
+const neverChanges = () => () => {}
+const onceScripted = () => true
+const beforeScripts = () => false
+
 /**
  * One panel, `--size-px-5` below the list, with no border. Panels stay in
  * the DOM while hidden (`keepMounted`, default `true`) so print can show
@@ -347,10 +351,14 @@ export function TabsPanel(props: TabsPanelProps) {
   const { label, value, keepMounted = true, className, children, ...rest } = props
   const registry = React.useContext(TabsLabelsContext)
   const printLabel = label ?? registry?.labels.get(value)
+  const scripted = React.useSyncExternalStore(neverChanges, onceScripted, beforeScripts)
 
   return (
     <BaseTabs.Panel
       {...rest}
+      // Base UI makes a closed panel inert. In the server's HTML that would leave every panel
+      // but the open one dead where scripting is off and all of them show, so it starts with the scripts.
+      {...(scripted ? null : { inert: false })}
       value={value}
       keepMounted={keepMounted}
       className={resolveClassName(className, (extra) => cx(styles.panel, extra))}
