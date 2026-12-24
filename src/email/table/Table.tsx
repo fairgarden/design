@@ -15,7 +15,7 @@ import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { outlookHidden, printOnly } from '../../utils/email/print'
-import { fits, LeaderLine } from '../spec-list/leader'
+import { LeaderLine, stacks } from '../spec-list/leader'
 
 /** Props for Table: the strategy, density and color axes, and the notes below it. */
 export interface TableProps {
@@ -591,7 +591,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
         const value = styled(scope, readers, (read) => ({ ...typeStyle('bodyUi', read), color: color(read), fontVariantNumeric: data }), typeNarrow('bodyUi', readers.light))
         // A pair too long for one line stacks, label over value, where it doesn't fit: the web's flex row
         // wraps its texts around the leader, which a table can't.
-        const fit = fits(labelText == null ? undefined : { content: labelText, role: 'label' }, { content: cell.content, role: 'bodyUi' })
+        const stack = stacks(labelText == null ? undefined : { content: labelText, role: 'label' }, { content: cell.content, role: 'bodyUi' })
         const line = (
           <LeaderLine
             key={index}
@@ -599,7 +599,7 @@ function Stacked(props: ResolvedProps & { groups: GroupModel[]; columnLabels: Re
             label={labelText == null ? undefined : { content: labelText, ...label }}
             value={{ content: cell.content, ...value }}
             ink={{ light: light('--role-rule'), dark: dark('--role-rule'), print: print('--role-rule') }}
-            stack={fit === true ? undefined : fit === 'wide' ? true : 'always'}
+            stack={stack}
           />
         )
         content.push(

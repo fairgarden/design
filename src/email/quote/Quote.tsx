@@ -107,7 +107,9 @@ const markPrint = 3 * parseFloat(String(typePrint('quote').fontSize))
  * email's widths, so it is left out; the pull quote's hanging punctuation
  * shows only where the client supports it (Apple Mail); the framed glyph
  * is the display face's “ clipped to 0.75 em, which Outlook on Windows
- * shows whole. The web's `render` (the element) is not taken.
+ * shows whole. It moves above the words by the screen's width, not the
+ * frame's: below 360 px, or 480 px in a field. The web's `render` (the
+ * element) is not taken.
  */
 export function Quote(props: QuoteProps) {
   const { kind, duplicate, primary, secondary, children } = props
@@ -140,6 +142,11 @@ export function Quote(props: QuoteProps) {
         : { fontSize: px(markSize.wide), lineHeight: px(markSize.wide), height: px(0.75 * markSize.wide) }),
       color: read('--primary12'),
     })
+    // The glyph moves above the words, which take the whole frame, as the web's does in a frame under 320 px: only a
+    // field leaves it under that at 360 px (328 px less the field's padding and edge); elsewhere, below 360 px.
+    const above = scope.value.kind === 'field' ? 'narrow' : 'guard'
+    const cell = scope.styles.add({ light: {}, [above]: { display: 'block' } })
+    const words = scope.styles.add({ light: {}, [above]: { display: 'block', width: 'auto', paddingLeft: '0' } })
     return (
       <Root className={className} style={{ ...ink(light), margin: 0 }}>
         <Section
@@ -155,7 +162,7 @@ export function Quote(props: QuoteProps) {
           }}
         >
           <Row>
-            <Column style={{ padding: 0, verticalAlign: 'top' }}>
+            <Column className={cell} style={{ padding: 0, verticalAlign: 'top' }}>
               <div
                 aria-hidden="true"
                 className={scope.styles.add({
@@ -169,7 +176,7 @@ export function Quote(props: QuoteProps) {
                 {'“'}
               </div>
             </Column>
-            <Column width="100%" style={{ width: '100%', padding: 0, paddingLeft: px(sizePx[2]), verticalAlign: 'top' }}>
+            <Column width="100%" className={words} style={{ width: '100%', padding: 0, paddingLeft: px(sizePx[2]), verticalAlign: 'top' }}>
               {content}
             </Column>
           </Row>

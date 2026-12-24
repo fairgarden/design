@@ -18,9 +18,9 @@ dots are the client's dotted border (square, on a 2 px pitch, not the
 web's round ones on 3 px), and neither text wraps on a leader line: a
 table can't shrink a text around a leader. A pair too long for one line
 (a date and time, a place) stacks, label over value with no leader, where
-it doesn't fit: below 480 px, or at every width; so a long pair never
-widens the email on a phone. Inside a field every pair stacks below
-480 px, as the web does under 320 px of the list's width.
+it doesn't fit: below 360 px, below 480 px, or at every width; so a long
+pair never widens the email on a phone. Inside a field every pair stacks
+below 480 px, as the web does under 320 px of the list's width.
 
 **SpecList Props:**
 

@@ -14,7 +14,7 @@ import {
 import { px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
-import { LeaderLine, fits } from './leader'
+import { LeaderLine, stacks } from './leader'
 
 /** Props for SpecList: the color axes and the items. */
 export interface SpecListProps {
@@ -72,9 +72,9 @@ function readItems(node: React.ReactNode, items: ReadItem[] = []): ReadItem[] {
  * web's round ones on 3 px), and neither text wraps on a leader line: a
  * table can't shrink a text around a leader. A pair too long for one line
  * (a date and time, a place) stacks, label over value with no leader, where
- * it doesn't fit: below 480 px, or at every width; so a long pair never
- * widens the email on a phone. Inside a field every pair stacks below
- * 480 px, as the web does under 320 px of the list's width.
+ * it doesn't fit: below 360 px, below 480 px, or at every width; so a long
+ * pair never widens the email on a phone. Inside a field every pair stacks
+ * below 480 px, as the web does under 320 px of the list's width.
  */
 export function SpecList(props: SpecListProps) {
   const { primary, secondary, id, children } = props
@@ -109,7 +109,7 @@ export function SpecList(props: SpecListProps) {
   }
   const own = painted(scope)
   // Only a field leaves the list under 320 px at 360 px (328 px less the field's padding and edge).
-  const stack = scope.value.kind === 'field'
+  const inField = scope.value.kind === 'field'
 
   return (
     <Section id={id} style={{ width: '100%' }}>
@@ -118,7 +118,7 @@ export function SpecList(props: SpecListProps) {
         const at = elsewhere ? item.written : scope
         const { label, value, ink } = elsewhere ? painted(at) : own
         // A pair too long for one line stacks where it doesn't fit, as Table's leader rows do.
-        const fit = fits({ content: item.label, role: 'label' }, { content: item.children, role: 'bodyUi' })
+        const stack = stacks({ content: item.label, role: 'label' }, { content: item.children, role: 'bodyUi' })
         const pair = (
           <LeaderLine
             key={index}
@@ -126,7 +126,7 @@ export function SpecList(props: SpecListProps) {
             label={{ content: item.label, ...label }}
             value={{ content: item.children, ...value }}
             ink={ink}
-            stack={fit === false ? 'always' : fit === 'wide' || stack}
+            stack={inField && stack !== 'always' ? true : stack}
           />
         )
         const line = elsewhere ? (

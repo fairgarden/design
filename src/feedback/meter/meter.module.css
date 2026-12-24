@@ -372,13 +372,29 @@
   }
 
   /*
+   * On a phone (below 30em of page: 480 px at the default size) the stop
+   * labels drop their tracking and the gaps between them, as the email's do,
+   * so four stops' words (MODERATE) keep whole at 320 px [D246].
+   */
+  @container fgd-page (width < 30em) {
+    .stops {
+      column-gap: 0;
+    }
+
+    .stopLabel {
+      letter-spacing: 0;
+    }
+  }
+
+  /*
    * Below 360 px of the panel, ordinal labels turn vertical (§10.18), all
    * kept: each reads upward and hangs from its tick, so a long word never
-   * breaks mid-word in a narrow column.
+   * breaks mid-word in a narrow column. With the room to, they keep their tracking.
    */
   @container meter-panel (width < 22.5em) {
     .stopLabel {
       justify-self: center;
+      letter-spacing: var(--font-letterspacing-3);
       writing-mode: sideways-lr;
       text-align: right; /* the line's right is the top, by the tick, whichever way the text runs */
       overflow-wrap: normal;

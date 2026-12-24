@@ -7,7 +7,7 @@
  * declaration `!important` so it beats the inline style:
  *
  * - `base`: the hover rules, and the sizes below the email's width (the
- *   narrow media query);
+ *   narrow media query) and below 360 px (the stack guard's);
  * - `dark`: the dark-mode values (the OS color-scheme query, which Apple
  *   Mail, iOS Mail, Outlook for Mac and others honor), and the dark hover;
  * - `outlook`: the same dark colors under Outlook.com's dark-mode markers
@@ -29,7 +29,7 @@ import type * as React from 'react'
 
 import { mirrorStyle } from './mirror'
 import type { PrintMode } from './scope'
-import { NARROW_MEDIA } from './tokens'
+import { GUARD_MEDIA, NARROW_MEDIA } from './tokens'
 
 export type Style = React.CSSProperties
 
@@ -45,6 +45,8 @@ export interface PartStyle {
   darkHover?: Style
   /** Below the email's width. */
   narrow?: Style
+  /** Below 360 px, the stack guard: properties `narrow` doesn't set on the element. */
+  guard?: Style
   /** In print: the properties that differ from `light`, and every one `dark` sets, are written. */
   print?: Style
 }
@@ -64,8 +66,8 @@ export interface StyleSheets {
  */
 export const STYLE_LIMIT = 8000
 
-/** The media a rule is written under: the narrow layout, the dark scheme, print. */
-export const MEDIA = { narrow: NARROW_MEDIA, dark: '(prefers-color-scheme: dark)', print: 'print' } as const
+/** The media a rule is written under: the narrow layout, the stack guard, the dark scheme, print. */
+export const MEDIA = { narrow: NARROW_MEDIA, guard: GUARD_MEDIA, dark: '(prefers-color-scheme: dark)', print: 'print' } as const
 export type Media = keyof typeof MEDIA
 
 /** One rule of a sheet, without its media query: rules under the same one share it. */
@@ -283,6 +285,7 @@ export class StyleRegistry {
     const darkHover = part.hover ? changed(part.hover, part.darkHover) : undefined
     const hover = declarations(part.hover)
     const narrow = declarations(part.narrow)
+    const guard = declarations(part.guard)
     const darkRule = declarations(dark)
     const darkHoverRule = declarations(darkHover)
     const ogsc = declarations(pick(dark, textColor))
@@ -290,11 +293,15 @@ export class StyleRegistry {
     const mono = this.printed(part, dark)
     const print = this.print === 'color' ? this.printedInColor(part, dark, mono) : mono
     const printRule = declarations(print)
-    if (!hover && !narrow && !darkRule && !darkHoverRule && !printRule) return undefined
+    if (!hover && !narrow && !guard && !darkRule && !darkHoverRule && !printRule) return undefined
 
-    const name = `fg${hash([hover, narrow, darkRule, darkHoverRule, printRule].join('|'))}`
+    const name = `fg${hash([hover, narrow, darkRule, darkHoverRule, printRule, ...(guard ? [guard] : [])].join('|'))}`
     const rules = (...list: (Rule | false)[]) => list.filter((rule): rule is Rule => rule !== false)
-    const base = rules(hover !== '' && { media: null, css: `.${name}:hover{${hover}}` }, narrow !== '' && { media: 'narrow', css: `.${name}{${narrow}}` })
+    const base = rules(
+      hover !== '' && { media: null, css: `.${name}:hover{${hover}}` },
+      narrow !== '' && { media: 'narrow', css: `.${name}{${narrow}}` },
+      guard !== '' && { media: 'guard', css: `.${name}{${guard}}` }
+    )
     const darkSheet = rules(
       darkRule !== '' && { media: 'dark', css: `.${name}{${darkRule}}` },
       darkHoverRule !== '' && { media: 'dark', css: `.${name}:hover{${darkHoverRule}}` }
@@ -304,7 +311,7 @@ export class StyleRegistry {
     if (darkSheet.length > 0) this.sheets.dark.set(name, darkSheet)
     if (outlook.length > 0) this.sheets.outlook.set(name, outlook)
     if (printRule) this.sheets.print.set(name, [{ media: 'print', css: `.${name}{${printRule}}` }])
-    this.record(name, part.hover, part.narrow, dark, darkHover, print)
+    this.record(name, part.hover, part.narrow, part.guard, dark, darkHover, print)
     return name
   }
 

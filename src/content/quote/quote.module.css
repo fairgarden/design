@@ -167,8 +167,11 @@
     }
   }
 
-  /* Large text [D246]: below 20em of frame (320 px at the default size) the glyph sits above the words, as in the stack guard. */
-  @container (width < 20em) {
+  /*
+   * Large text [D246]: below 20em of frame (320 px at the default size) the glyph sits above the words, as in the
+   * stack guard. The query measures inside the frame, so its padding and outline (2 × 32 px + 2 × 2 px) come off.
+   */
+  @container (width < calc(20em - 68px)) {
     .framed > .mark {
       grid-column: 1 / -1;
       grid-row: auto;

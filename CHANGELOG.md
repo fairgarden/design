@@ -2,6 +2,10 @@
 
 ## 0.1.0-alpha.9
 
+- A framed `Quote` keeps its mark beside its words on a phone at the default text size, as its email does. The mark moves above them in a frame under 320 px, or a wider one in large text; before, it did in any frame under 388 px. In email it moves there too: on a phone inside a field, and below 360 px anywhere ([#31](https://github.com/fairgarden/design/pull/31))
+- An ordinal `Meter`'s stop labels drop their tracking and gaps on a phone, as the email's do, so a word like MODERATE no longer breaks in two at 320 px ([#31](https://github.com/fairgarden/design/pull/31))
+- An email `SpecList` or stacked `Table` pair is measured by its characters, so one that fits a phone's line keeps its leader ("Payment method", "Visa ending in 4242"). One too long for a 320 px phone stacks below 360 px only ([#31](https://github.com/fairgarden/design/pull/31))
+
 ## 0.1.0-alpha.8
 
 - Icons: `print`, `delete`, `send`, `undo`, `history`, `visibility`, `difference` and `smart_toy` join the inventory. `send` and `undo` mirror in right-to-left ([#29](https://github.com/fairgarden/design/pull/29))

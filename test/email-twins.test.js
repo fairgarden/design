@@ -18,6 +18,7 @@ import {
   MembershipCardSides,
 } from '../src/email/membership-card/index.ts'
 import { Motion, MotionTally, MotionTallyRow } from '../src/email/motion/index.ts'
+import { stacks } from '../src/email/spec-list/leader.tsx'
 import { TextDiff } from '../src/email/text-diff/index.ts'
 import { Transaction, TransactionList } from '../src/email/transaction-list/index.ts'
 
@@ -123,4 +124,14 @@ test('an email list keeps a fragment of words and a link as one item', async () 
     )
   )
   assert.equal(html.match(/<li[ >]/g)?.length, 2)
+})
+
+test('an email leader line stacks only where its label and value do not fit', () => {
+  const pair = (label, value) => stacks({ content: label, role: 'label' }, { content: value, role: 'bodyUi' })
+  assert.equal(pair('Amount', '$250.00'), false)
+  // 317 px with its leader: on one line at 360 px, as on the web, but too long for a 320 px phone.
+  assert.equal(pair('Payment method', 'Visa ending in 4242'), 'guard')
+  assert.equal(pair('Payment method', h('span', null, 'Visa ending in ', h('strong', null, 4242))), 'guard')
+  assert.equal(pair('When', 'Saturday, April 10, 9:00 AM to 12:00 PM'), true)
+  assert.equal(pair('Where', 'Riverside Community Garden, 11 Orchard Street, behind the library, by the blue gate'), 'always')
 })
