@@ -16,7 +16,9 @@ What differs from the web: the band's 45ch measure never binds at the
 email's widths, so it is left out; the pull quote's hanging punctuation
 shows only where the client supports it (Apple Mail); the framed glyph
 is the display face's “ clipped to 0.75 em, which Outlook on Windows
-shows whole. The web's `render` (the element) is not taken.
+shows whole. It moves above the words by the screen's width, not the
+frame's: below 360 px, or 480 px in a field. The web's `render` (the
+element) is not taken.
 
 **Quote Props:**
 
