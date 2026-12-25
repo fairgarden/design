@@ -73,6 +73,13 @@ export const firstSaid: Said[] = [
     answers: 'comment-notice',
   },
   {
+    id: 'comment-remote',
+    author: 'Nora Kim',
+    day: ['March 11', '2027-03-11'],
+    body: 'Does somebody who drops off the call still count?',
+    on: wordsIn('article-4', 3, 'counts toward the quorum'),
+  },
+  {
     id: 'comment-hours',
     author: 'Sam Lee',
     day: ['March 11', '2027-03-11'],

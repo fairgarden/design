@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { devices, test, expect, type Page } from '@playwright/test'
-import { selectByTouch, selectWords } from '../../../../../selecting'
+import { asChromeOnAndroid, selectByTouch, selectWords, TOUCH_TO_SEARCH } from '../../../../../selecting'
 import { wordsOverTools } from '../../../../../text-scale/checks'
 
 const route = `/preview${path
@@ -193,6 +193,32 @@ test.describe('on a phone', () => {
     await expect(page.getByText('A comment on “closes the shed”')).toBeVisible()
     await page.evaluate(() => document.getSelection()!.removeAllRanges())
     await expect(bar).toHaveCount(0)
+  })
+
+  test('in Chrome on Android it stands clear of Touch to Search, and goes without dropping', async ({ page }) => {
+    await asChromeOnAndroid(page)
+    await open(page)
+    const before = await places(page)
+    await selectByTouch(page, 'closes the shed')
+    const bar = page.getByRole('toolbar', { name: 'Selected words' }).locator('xpath=..')
+    await expect(bar).toBeVisible()
+    const under = () => bar.evaluate((element) => Math.round(window.innerHeight - element.getBoundingClientRect().bottom))
+    expect(await under()).toBe(TOUCH_TO_SEARCH)
+    expect(await places(page)).toEqual(before)
+
+    // Where it was for as long as any of it is seen, and nothing is left on the page after.
+    const seen = await bar.evaluate(async (element) => {
+      const at = new Set<number>()
+      document.getSelection()!.removeAllRanges()
+      const start = performance.now()
+      while (performance.now() - start < 1500) {
+        await new Promise(requestAnimationFrame)
+        if (getComputedStyle(element).visibility === 'visible') at.add(Math.round(window.innerHeight - element.getBoundingClientRect().bottom))
+      }
+      return [...at]
+    })
+    expect(seen).toEqual([TOUCH_TO_SEARCH])
+    expect(await page.evaluate(() => document.documentElement.style.cssText)).not.toContain('docked')
   })
 
   test('words at the very foot of the window are brought clear of the bar that comes for them', async ({ page }) => {

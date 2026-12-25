@@ -51,7 +51,7 @@ import { DemoTextDiffCommented } from './demos/commented'
 People can say something about particular words of a change:
 
 - `marks` highlights the words as a [Mark](../mark/page.mdx), under the lines that say what changed. A mark counts the characters of `rowText(row)`: the row as it is seen, with what was taken out and what was put in.
-- `asides` is a place beside each paragraph for the way to comment on it, and for how many people have.
+- `asides` is a place beside each paragraph for the way to comment on it, and under that for how many people have.
 
 A marked paragraph doesn't fold.
 
@@ -61,7 +61,9 @@ A mark can be of one version alone: something said of a paragraph before it was 
 
 [See Demo](./demos/commented/)
 
-`asides` is a list by paragraph, not a function, so a server can pass it. Every paragraph then keeps the room for one, `--fgd-text-diff-aside` wide. `rowIdPrefix` gives each paragraph an `id` to link to.
+`asides` is a list by paragraph, not a function, so a server can pass it. Put several things for one paragraph in a Fragment, the icon Button first. Every paragraph then keeps the room for one, `--fgd-text-diff-aside` wide. In an [App Layout](../../page/app-layout/page.mdx) that room is the page's margin, as far as it goes, so the words lose little of their width. From 768 px a page with an [Annotated Text](../annotated-text/page.mdx) loses none: only the buttons are past the end of the text. Where the text stands inside something else there, such as a card, set `--fgd-page-hang: 0px` on that, and the room stays inside it. `rowIdPrefix` gives each paragraph an `id` to link to.
+
+`notes` is a list by paragraph too: the comments themselves, for the column beside the page ([Every comment at once](../annotated-text/page.mdx#every-comment-at-once)).
 
 For people to comment on the words they select, put the Text Diff in an [Annotated Text](../annotated-text/page.mdx) and give it a `source`. That works in the `inline` kind only, since in `split` each side has part of a paragraph. Marks and asides work in both.
 
@@ -69,7 +71,7 @@ For people to comment on the words they select, put the Text Diff in an [Annotat
 
 ## The changes as data
 
-`diffText(before, after)` returns the comparison as rows that are `equal`, `deleted`, `inserted`, or `changed`. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, all or some of them, in place of the two texts, and nothing is compared twice. The numbers in `marks` and `asides` then count the rows you passed.
+`diffText(before, after)` returns the comparison as rows that are `equal`, `deleted`, `inserted`, or `changed`. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, all or some of them, in place of the two texts, and nothing is compared twice. The numbers in `marks`, `asides`, and `notes` then count the rows you passed.
 
 ## System
 
@@ -87,7 +89,7 @@ For people to comment on the words they select, put the Text Diff in an [Annotat
 
 <Rule id="TEXT-DIFF-6">**The versions stand side by side from 768 px of its own width.** Below that they stack, each under its name.</Rule>
 
-<Rule id="TEXT-DIFF-7">**What stands beside a paragraph has its room from the start.** The words stay where they are when the first comment comes.</Rule>
+<Rule id="TEXT-DIFF-7">**What stands beside a paragraph has its room from the start.** No line breaks anywhere else when the first comment comes. The room is the page's margin first, and only then the words'.</Rule>
 
 <Rule id="TEXT-DIFF-8">**On paper the redline prints whole, with its folds open.** Its marks print, and what stands beside the paragraphs doesn't.</Rule>
 

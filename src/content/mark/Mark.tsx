@@ -69,6 +69,8 @@ function Piece({ piece, label }: { piece: MarkPiece; label: React.ReactNode }) {
   return (
     <mark
       data-fgd-marks={marks.join(' ')}
+      // A tap on it is for the app: Chrome on Android searches for the word under any tap that nothing on the page takes.
+      tabIndex={pressable ? -1 : undefined}
       aria-details={details.length > 0 ? details.join(' ') : undefined}
       className={mark({
         current: some(marks, current),

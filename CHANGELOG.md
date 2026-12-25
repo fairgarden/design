@@ -2,6 +2,11 @@
 
 ## 0.1.0-alpha.12
 
+- In Chrome on Android, what is docked at the foot of the window stands clear of Touch to Search while words are selected: a phone's `TextToolbar`, a `DockedPanel`, a `SelectionBar`, a toast, and a bar of your own that reads `--fgd-docked-foot`. A tap on marked words no longer starts a search ([#49](https://github.com/fairgarden/design/pull/49))
+- **Breaking:** what stands beside a `TextDiff` paragraph hangs in the page's margin in an `AppLayout`, so a phone's lines are 52 px longer, and several things stand one under another. From 768 px a page with an `AnnotatedText` keeps them clear of everything else: its headings, its words, and the `TextToolbar`'s line end together, and only the buttons are past that. Give `asides` a Fragment for each paragraph, with the icon `Button` first and the count after it, and no box around them. `--fgd-text-diff-aside` is 52 px where it was 4.5 rem ([#49](https://github.com/fairgarden/design/pull/49))
+- `MarginNotes`, `MarginNote`, and `MarginNotesToggle` show every comment on an `AnnotatedText` at once, each beside its paragraph, in the last column of an `AppLayout` from 1280 px. Give them to a `TextDiff` as its `notes`, and the button to a `TextToolbar` as its `end`. A press on one that is partly covered brings it to the front ([#49](https://github.com/fairgarden/design/pull/49))
+- In an `AppLayout` with a sidebar, the contents take its place while a `DockedPanel` or every comment has their column. Before, they were covered ([#49](https://github.com/fairgarden/design/pull/49))
+
 ## 0.1.0-alpha.11
 
 - A style for [Vale](https://vale.sh) in `vale/FairGarden`: 177 rules from the U.S. GPO Style Manual and 26 of our own, most of them from the Voice page, for Markdown, MDX, and the English messages of an app. Point `Packages` at `node_modules/@fairgarden/design/vale/FairGarden` and run `vale sync` ([#47](https://github.com/fairgarden/design/pull/47))

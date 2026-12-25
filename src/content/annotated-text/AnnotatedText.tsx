@@ -7,9 +7,10 @@ import { cx } from '../../utils/className'
 import { onDockedFoot } from '../../utils/dockedFoot'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { MarkContext, type MarkContextValue } from '../mark/context'
-import { PARAGRAPH } from './attributes'
+import { NOTE, PARAGRAPH } from './attributes'
 import { bringClear } from './bringClear'
-import { TextSelectionContext, type TextSelectionValue } from './context'
+import { bringMarginNote } from './bringMarginNote'
+import { NoteGoneContext, TextSelectionContext, type TextSelectionValue } from './context'
 import { domRanges, selectedRange, selectsIn, type TextRange, type TextRangePlace } from './ranges'
 import styles from './annotated-text.module.css'
 
@@ -24,7 +25,9 @@ import styles from './annotated-text.module.css'
  *   The words held are painted by the CSS Custom Highlight API
  *   (utils/highlights.css), which leaves the page's text as it is: drawing
  *   them as `mark` would rebuild it under a live selection and lose that.
- * - States: none of its own; it gives the marks in it theirs (§12.29).
+ * - States: none of its own; it gives the marks in it theirs (§12.29), and
+ *   the notes beside it (MarginNotes.tsx): the one somebody last went into is
+ *   at the front, its words highlighted.
  * - Without scripting it is a plain `div`: the marks are in the HTML, and the
  *   way to say something is the app's control beside each paragraph.
  * - Scope: none. Container: none.
@@ -63,6 +66,12 @@ function marksAt(target: EventTarget | null): readonly string[] {
   return target.closest('mark[data-fgd-marks]')?.getAttribute('data-fgd-marks')?.split(' ') ?? []
 }
 
+/** The ids of what a pointer is on: marks, or the one a note beside the text is about, whose words then light up. */
+function pointedAt(target: EventTarget | null): readonly string[] {
+  const note = target instanceof Element ? target.closest(`[${NOTE}]`)?.getAttribute(NOTE) : null
+  return note != null ? [note] : marksAt(target)
+}
+
 /** The same set again when it holds the same ids, so nothing is drawn anew. */
 const setOf = (ids: readonly string[]) => (was: ReadonlySet<string>) => {
   if (was.size === ids.length && ids.every((id) => was.has(id))) return was
@@ -87,12 +96,16 @@ export type AnnotatedTextProps = React.ComponentPropsWithRef<'div'> & {
    * too.
    */
   held?: TextRangePlace | null
-  /** The ids of the marks being read, such as those of an open thread. */
+  /**
+   * The ids of the marks being read, such as those of an open thread. The one
+   * whose MarginNote is at the front is among them by itself.
+   */
   current?: readonly string[]
   /**
    * What a press on a mark does, with the ids of every mark under it: open
    * what was said. For a pointer only, so the same is to be reached from a
-   * link or a button beside the paragraph.
+   * link or a button beside the paragraph. While a MarginNote about one of
+   * them shows, the press brings that to the front, and this isn't called.
    */
   onMarkPress?: (ids: string[]) => void
   /**
@@ -117,6 +130,9 @@ export function AnnotatedText(props: AnnotatedTextProps) {
   const [range, setRange] = React.useState<TextRange | null>(null)
   const [over, setOver] = React.useState(NONE)
   const [down, setDown] = React.useState(NONE)
+  /** The note beside the text that is at the front: the last one somebody went into. */
+  const [note, setNote] = React.useState<string | null>(null)
+  const noteGone = React.useCallback((about: string) => setNote((was) => (was === about ? null : was)), [])
 
   const latest = React.useRef({ range, onRangeChange, held, current })
   useIsoLayoutEffect(() => {
@@ -204,6 +220,8 @@ export function AnnotatedText(props: AnnotatedTextProps) {
     const focused = (event: FocusEvent) => {
       if (!isInToolbar(event.target)) cameFrom.current = null
       else if (!isInToolbar(event.relatedTarget)) cameFrom.current = { focus: event.relatedTarget as Element | null, selected: selectionNow() }
+      const into = event.target instanceof Element ? event.target.closest(`[${NOTE}]`) : null
+      if (into && node.contains(into)) setNote(into.getAttribute(NOTE))
     }
     const key = (event: KeyboardEvent) => {
       if (event.key !== 'F10' || !event.altKey || event.defaultPrevented || !latest.current.range) return
@@ -309,8 +327,8 @@ export function AnnotatedText(props: AnnotatedTextProps) {
 
   const pressable = onMarkPress !== undefined
   const marks = React.useMemo<MarkContextValue>(
-    () => ({ current: current === undefined ? NONE : new Set(current), over, down, pressable }),
-    [current, over, down, pressable]
+    () => ({ current: current === undefined && note === null ? NONE : new Set([...(current ?? []), ...(note === null ? [] : [note])]), over, down, pressable }),
+    [current, note, over, down, pressable]
   )
   const selection = React.useMemo<TextSelectionValue>(() => ({ range, toolbar, goBack }), [range, goBack])
   const answers = pressable
@@ -319,11 +337,11 @@ export function AnnotatedText(props: AnnotatedTextProps) {
           rest.onClick?.(event)
           const ids = marksAt(event.target)
           // Not at the end of selecting some words.
-          if (ids.length > 0 && !event.defaultPrevented && !isSelecting()) onMarkPress([...ids])
+          if (ids.length > 0 && !event.defaultPrevented && !isSelecting() && !bringMarginNote(ids)) onMarkPress([...ids])
         },
         onPointerOver: (event: React.PointerEvent<HTMLDivElement>) => {
           rest.onPointerOver?.(event)
-          if (event.pointerType !== 'touch') setOver(setOf(marksAt(event.target)))
+          if (event.pointerType !== 'touch') setOver(setOf(pointedAt(event.target)))
         },
         onPointerLeave: (event: React.PointerEvent<HTMLDivElement>) => {
           rest.onPointerLeave?.(event)
@@ -348,9 +366,11 @@ export function AnnotatedText(props: AnnotatedTextProps) {
   return (
     <TextSelectionContext.Provider value={selection}>
       <MarkContext.Provider value={marks}>
-        <div {...rest} {...answers} data-fgd-panel-area={panelArea ? '' : undefined} ref={setRoot} className={cx(styles.base, className)}>
-          {children}
-        </div>
+        <NoteGoneContext.Provider value={noteGone}>
+          <div {...rest} {...answers} data-fgd-panel-area={panelArea ? '' : undefined} ref={setRoot} className={cx(styles.base, className)}>
+            {children}
+          </div>
+        </NoteGoneContext.Provider>
       </MarkContext.Provider>
     </TextSelectionContext.Provider>
   )

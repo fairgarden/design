@@ -128,11 +128,12 @@ What changes at each is on [Layout](../layout/page.mdx#breakpoints-and-columns).
 | `--fgd-safe-inline-start`, `--fgd-safe-inline-end` | The same at the sides, in the writing direction |
 | `--fgd-safe-block-end-max` | The most it can be at the foot |
 | `--fgd-docked-foot` | How tall all that is docked at the foot of the window is |
-| `--fgd-docked-panel` | A Docked Panel alone |
+| `--fgd-docked-browser` | What the browser has there itself, under everything else: Touch to Search, in Chrome on Android while words are selected |
+| `--fgd-docked-panel` | That and a Docked Panel |
 | `--fgd-docked-over` | What of it lies over the page, only where that is less: a selection bar has a place of its own at its list's end |
 
 - **The foot of the screen changes as an Android page scrolls.** A bar docked there is padded by `--fgd-safe-block-end-max` and set at `calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))`, so it moves with the browser's own strip without changing size.
-- **The three `--fgd-docked-*` ones are on the page's root while something is docked**, and not set otherwise ([TOKEN-11](#TOKEN-11)).
+- **The four `--fgd-docked-*` ones are on the page's root while something is docked**, and not set otherwise ([TOKEN-11](#TOKEN-11)).
 
 ## Times
 

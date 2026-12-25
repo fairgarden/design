@@ -132,6 +132,11 @@
     padding-inline: var(--app-layout-start) var(--app-layout-end);
   }
 
+  /* How far something can hang off the page's end: into its margin, and no further. */
+  .frame {
+    --fgd-page-hang: var(--fgd-page-safe-margin);
+  }
+
   .main {
     --fgd-page-pinned: 0px;
     --fgd-page-start: calc(var(--fgd-page-header) + var(--fgd-page-pinned) + var(--size-px-7-5));
@@ -255,6 +260,30 @@
 }
 
 @layer variants {
+  /*
+   * Beside each paragraph that people comment on are two buttons, wider than
+   * the margin. The page gives up what they lack there, all of it and not
+   * its paragraphs alone: so its headings, its words and its lines end
+   * together, the line of contents over them too, and only the buttons are
+   * past that. On a phone, which has no width to spare, the words beside the
+   * buttons do.
+   */
+  @media (--md-n-above) {
+    .frame:has([data-fgd-panel-area]) {
+      --fgd-page-hang: calc(var(--fgd-size-hit) + var(--size-px-2));
+      --app-layout-hang-room: var(--fgd-page-safe-margin);
+      --app-layout-given-up: calc(var(--fgd-page-hang) - var(--app-layout-hang-room));
+    }
+
+    .frame:has([data-fgd-panel-area]) .page {
+      max-inline-size: min(var(--fgd-page-width), calc(100% - var(--app-layout-given-up)));
+    }
+
+    .frame:has([data-fgd-panel-area]) .tocBar {
+      padding-inline-end: calc(var(--app-layout-end) + var(--app-layout-given-up));
+    }
+  }
+
   /* Over the composed Ground's own display. */
   .base {
     display: flex;
@@ -306,17 +335,51 @@
       grid-template-columns: var(--size-px-13) minmax(0, 1fr) var(--size-px-13);
     }
 
+    /*
+     * What hangs off the page has the half of the gap that a panel leaves, so
+     * none of it is covered by one. And the column has room for what was
+     * said of the text (Margin Notes), which shows only where this is set.
+     */
+    .frame:has([data-fgd-panel-area]) {
+      --app-layout-hang-room: calc(var(--fgd-page-safe-margin) / 2);
+      --fgd-margin-notes: inline-flex;
+    }
+
     /* The strip of contents still runs to the window's end, its bar still over the page. */
     .frame:has([data-fgd-panel-area]) .tocBar {
       --app-layout-strip-end: calc(var(--app-layout-end) + var(--fgd-page-safe-margin) + var(--size-px-13));
 
       margin-inline-end: calc(-1 * var(--app-layout-strip-end));
-      padding-inline-end: var(--app-layout-strip-end);
+      padding-inline-end: calc(var(--app-layout-strip-end) + var(--app-layout-given-up));
     }
 
-    /* Under a panel the contents can't be seen, so they can't be tabbed to either. */
-    .frame:has(> .panelPlace:not(:empty)) .toc {
+    /* Under a panel, or notes, the contents can't be seen, so they can't be tabbed to either. Nor can notes under a panel. */
+    .frame:has(> .panelPlace:not(:empty), [data-fgd-margin-notes]) > .toc,
+    .frame:has(> .panelPlace:not(:empty)) [data-fgd-margin-notes] {
       visibility: hidden;
+    }
+  }
+
+  /*
+   * Beside a sidebar the contents take its place for that long: whoever is
+   * reading what was said has more use for where they are in the document
+   * than for the app's other pages. The two columns are as wide as each
+   * other, so nothing else moves. The sidebar stays laid out under them, for
+   * its own scroll to be where it was.
+   */
+  @media (--xl-n-above) {
+    .withSidebar:has(> .toc:not(:empty)):has(> .panelPlace:not(:empty), [data-fgd-margin-notes]) {
+      & > .sidebar {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      & > .toc {
+        grid-area: 1 / 1;
+        margin-inline-end: var(--border-size-1);
+        padding-inline-end: var(--size-px-3);
+        visibility: visible;
+      }
     }
   }
 }

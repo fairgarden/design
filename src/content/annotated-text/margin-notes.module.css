@@ -1,0 +1,76 @@
+/*
+ * Margin Notes: what was said of a text, each beside its paragraph, in the
+ * column the App Layout keeps for a panel. Parts: notes (those of one
+ * paragraph), note, toggle (the button that shows them all). States: over,
+ * front.
+ *
+ * Placed by the paragraph and not measured, so where paragraphs are short
+ * one lies on the next. The later one is on top, since a note begins with
+ * who said it, and that stays in sight; the one somebody goes into comes to
+ * the front. Opaque and square, with the highlight's bar at its start, as
+ * the words it is about have one. Colors are role variables only.
+ */
+
+@layer base {
+  /*
+   * Shown only where there is a column for them: the App Layout says so, or
+   * an app that keeps one of its own. It begins half the margin after what
+   * hangs off the page.
+   */
+  .notes {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--fgd-page-hang, 0px) + var(--fgd-page-safe-margin, var(--fgd-space-margin)) / 2);
+    display: var(--fgd-margin-notes, none);
+    flex-direction: column;
+    gap: var(--size-px-2);
+    inline-size: var(--size-px-13);
+  }
+
+  .note {
+    position: relative;
+    z-index: 0;
+    box-sizing: border-box;
+    padding: var(--size-px-2) var(--size-px-2-5) var(--size-px-2-5);
+    border: var(--border-size-1) solid var(--role-rule);
+    border-inline-start: var(--border-size-2) solid var(--role-highlight-edge);
+    background-color: var(--role-ground);
+    overflow-wrap: break-word;
+  }
+}
+
+@layer variants {
+  /* Over the Toggle's own display. */
+  .toggle {
+    display: var(--fgd-margin-notes, none);
+  }
+}
+
+@layer states {
+  .over {
+    border-color: var(--role-highlight-edge);
+  }
+
+  /* With focus in it before the page's JavaScript is there, too. */
+  .front,
+  .note:focus-within {
+    z-index: var(--layer-1);
+    border-color: var(--role-highlight-edge);
+  }
+
+  /* Nothing would come of a press. */
+  @media (scripting: none) {
+    .toggle {
+      display: none;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    .notes,
+    .toggle {
+      display: none;
+    }
+  }
+}

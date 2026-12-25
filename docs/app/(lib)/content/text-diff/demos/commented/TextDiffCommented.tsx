@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { Button } from '@fairgarden/design/actions/button'
 import { diffText, rowText, TextDiff } from '@fairgarden/design/content/text-diff'
 import type { TextMark } from '@fairgarden/design/content/mark'
@@ -30,14 +31,17 @@ export function TextDiffCommented() {
       asides={rows.map((row, index) => {
         const here = comments.filter(({ first, last }) => first <= index && index <= last)
         const section = rowText(row, 'after').split('.', 1)[0]
-        return here.length > 0 ? (
-          <Button key={index} variant="text" size="sm" icon="comment" render={<a href={`#comment-${here[0].id}`} />} nativeButton={false} aria-label={`${here.length} comment on ${section}`}>
-            {here.length}
-          </Button>
-        ) : (
-          <Button key={index} variant="text" size="sm" iconOnly icon="add_comment" render={<a href={`#comment-on-${index + 1}`} />} nativeButton={false}>
-            Comment on {section}
-          </Button>
+        return (
+          <React.Fragment key={index}>
+            <Button variant="text" size="sm" iconOnly icon="add_comment" render={<a href={`#comment-on-${index + 1}`} />} nativeButton={false}>
+              Comment on {section}
+            </Button>
+            {here.length > 0 ? (
+              <Button variant="text" size="sm" icon="comment" render={<a href={`#comment-${here[0].id}`} />} nativeButton={false} aria-label={`${here.length} comment on ${section}`}>
+                {here.length}
+              </Button>
+            ) : null}
+          </React.Fragment>
         )
       })}
     />

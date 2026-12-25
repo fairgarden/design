@@ -144,13 +144,21 @@ export type TextDiffProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   TextDiffMarkProps & {
     /**
      * What stands beside each paragraph, at its end and by its number: a
-     * control, how many comments it has. A list and not a function, so a
-     * server can pass it. With one, every paragraph has the room, so the
-     * words stay where they are when something comes:
-     * `--fgd-text-diff-aside`, 4.5 rem unless you set it. It is no part of
-     * the text, and doesn't print.
+     * control, and under it how many comments there are. Several go in a
+     * Fragment, and stand one under another. A list and not a function, so a
+     * server can pass it. With one, every paragraph has the room, so no line
+     * breaks elsewhere when something comes: `--fgd-text-diff-aside`, 52 px
+     * unless you set it, of which an App Layout's margin holds what it can.
+     * It is no part of the text, and doesn't print.
      */
     asides?: readonly React.ReactNode[]
+    /**
+     * What was said of each paragraph, by its number, for the column beside
+     * the page: a `MarginNotes`, or nothing where nobody said anything. Pass
+     * them while somebody wants to see them all. They take no room from the
+     * words and don't print.
+     */
+    notes?: readonly React.ReactNode[]
     /** Gives each paragraph an `id` to link to: `changes` makes `changes-1` and on. */
     rowIdPrefix?: string
     /**
@@ -416,6 +424,7 @@ export function TextDiff(props: TextDiffProps) {
     marks: given = NONE,
     markLabel,
     asides,
+    notes,
     rowIdPrefix,
     source,
     kind,
@@ -441,11 +450,12 @@ export function TextDiff(props: TextDiffProps) {
     list.map(({ row, index }) => {
       const id = rowIdPrefix === undefined ? undefined : `${rowIdPrefix}-${index + 1}`
       const drawn = { row, index, split, labels, drawing }
-      if (asides === undefined) return <Row key={index} {...drawn} id={id} />
+      if (asides === undefined && notes === undefined) return <Row key={index} {...drawn} id={id} />
       return (
         <div key={index} id={id} className={styles.place}>
           <Row {...drawn} />
-          <div className={styles.aside}>{asides[index]}</div>
+          {asides === undefined ? null : <div className={styles.aside}>{asides[index]}</div>}
+          {notes?.[index]}
         </div>
       )
     })
