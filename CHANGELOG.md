@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.11
+
 ## 0.1.0-alpha.10
 
 - **Breaking:** the email `Text` takes `muted` in place of `tone`. Write `muted` for `tone="muted"`, and leave out `tone="ink"` and `tone="heading"`: the type role picks the ink, the heading color for `displayXl`, `display` and `h2` and the text color for the others ([#39](https://github.com/fairgarden/design/pull/39))
