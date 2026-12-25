@@ -42,7 +42,7 @@
 
 ## Email
 
-The email document: React Email's Html, Head and Preview around a body painted with the page ground, resolving every component inside it for each client.
+The whole email: every message starts with it, and everything else goes inside.
 
 <details>
 
@@ -53,7 +53,7 @@ The email document: React Email's Html, Head and Preview around a body painted w
   - Right to left
   - Previews
   - Printing
-  - Images
+  - System
   - API Reference
 - Exports:
   - Email
@@ -66,7 +66,7 @@ The email document: React Email's Html, Head and Preview around a body painted w
 
 ## Ground
 
-The ground scope in email: full-width bands and inset fields, whose components resolve their roles in it as they do on the web.
+The color a part of an email stands on. Everything inside takes its colors from it, as on the web.
 
 <details>
 
@@ -74,6 +74,7 @@ The ground scope in email: full-width bands and inset fields, whose components r
 
 - Sections:
   - Bands and fields
+  - System
   - API Reference
 - Exports:
   - Ground
@@ -86,14 +87,14 @@ The ground scope in email: full-width bands and inset fields, whose components r
 
 ## Section
 
-The email's column: a band's content at the email's width, inset by the page margin, its children stacked.
+The column of an email: it holds what you write, keeps the margins, and sets the space between things.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Density and gap
+  - System
   - API Reference
 - Exports:
   - Section
@@ -106,14 +107,14 @@ The email's column: a band's content at the email's width, inset by the page mar
 
 ## Stack
 
-Children one above the other with a fixed gap, for email.
+Things one above the other in an email, with the same space between them.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Gaps
+  - System
   - API Reference
 - Exports:
   - Stack
@@ -126,14 +127,14 @@ Children one above the other with a fixed gap, for email.
 
 ## Columns
 
-Equal columns side by side, stacking on a phone, for email.
+Equal columns side by side in an email, one under another on a phone.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Equal columns
+  - System
   - API Reference
 - Exports:
   - Columns
@@ -146,14 +147,14 @@ Equal columns side by side, stacking on a phone, for email.
 
 ## Inline
 
-Items at their own width in one row, for email: a row of buttons or links.
+Buttons or links side by side in an email, each at its own width.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - A row of actions
+  - System
   - API Reference
 - Exports:
   - Inline
@@ -166,19 +167,19 @@ Items at their own width in one row, for email: a row of buttons or links.
 
 ## Text
 
-Text in one of the system's type roles, for email.
+A paragraph, a heading or a small print in an email.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Type roles
   - Inks
+  - System
   - API Reference
 - Exports:
   - Text
-    - Props: align, as, children, lines, primary, runIn, secondary, style, tone, type
+    - Props: align, as, children, lines, muted, primary, runIn, secondary, style, type
 - Types: TextProps, TypeRole
 
 </details>
@@ -187,14 +188,14 @@ Text in one of the system's type roles, for email.
 
 ## List
 
-A bulleted or numbered list for email, set as the web's prose lists.
+A list with bullets or numbers in an email.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Bullets and numbers
+  - System
   - API Reference
 - Exports:
   - List
@@ -207,14 +208,14 @@ A bulleted or numbered list for email, set as the web's prose lists.
 
 ## Image
 
-A picture in an email: at its own size or filling its column, in the system's photo and round frames.
+A picture in an email, at its own size or as wide as its column.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Frames and plates
+  - System
   - API Reference
 - Exports:
   - Image
@@ -227,14 +228,14 @@ A picture in an email: at its own size or filling its column, in the system's ph
 
 ## Separator
 
-A horizontal line for email, in the web Separator's line roles.
+A line between two parts of an email.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Variants
+  - System
   - API Reference
 - Exports:
   - Separator
@@ -247,14 +248,14 @@ A horizontal line for email, in the web Separator's line roles.
 
 ## Lockup
 
-An organization's mark and name, for the head of an email or its footer.
+An organization’s logo and name, for the head of an email or its footer.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Marks and grounds
+  - System
   - API Reference
 - Exports:
   - Lockup
@@ -267,7 +268,7 @@ An organization's mark and name, for the head of an email or its footer.
 
 ## Button
 
-The Button as an email link, in the web Button's three builds, four heights and colors.
+What an email asks the reader to do, as a link that looks like the web’s Button.
 
 <details>
 
@@ -276,6 +277,7 @@ The Button as an email link, in the web Button's three builds, four heights and 
 - Sections:
   - Variants and sizes
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Button
@@ -288,7 +290,7 @@ The Button as an email link, in the web Button's three builds, four heights and 
 
 ## Link
 
-An anchor for email in the web Link's builds: inline links in running text, the standalone module link and navigation links.
+A link in an email: a word in running text, one that stands alone, or one of a list.
 
 <details>
 
@@ -296,6 +298,7 @@ An anchor for email in the web Link's builds: inline links in running text, the 
 
 - Sections:
   - Kinds
+  - System
   - API Reference
 - Exports:
   - Link
@@ -308,7 +311,7 @@ An anchor for email in the web Link's builds: inline links in running text, the 
 
 ## Badge
 
-A short static label in caps for email: a state, a category or a count, in the web Badge's builds and colors.
+A word or a number that marks something in an email: New, Confirmed, a count.
 
 <details>
 
@@ -317,6 +320,7 @@ A short static label in caps for email: a state, a category or a count, in the w
 - Sections:
   - Kinds
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Badge
@@ -329,7 +333,7 @@ A short static label in caps for email: a state, a category or a count, in the w
 
 ## Alert
 
-The inline status block for email: start bar, status glyph, word lead, message and an optional action.
+A message inside an email about something that happened or has to be put right: a payment failed, a date moved.
 
 <details>
 
@@ -338,6 +342,7 @@ The inline status block for email: start bar, status glyph, word lead, message a
 - Sections:
   - Statuses
   - With an action
+  - System
   - API Reference
 - Exports:
   - Alert
@@ -350,7 +355,7 @@ The inline status block for email: start bar, status glyph, word lead, message a
 
 ## Meter
 
-A measured value in a known range for email, drawn in ink only: a campaign toward its goal, shifts filled, a level on a scale.
+How much of something there is, out of a known whole: a campaign toward its goal, shifts filled.
 
 <details>
 
@@ -359,6 +364,7 @@ A measured value in a known range for email, drawn in ink only: a campaign towar
 - Sections:
   - Campaign progress
   - Kinds
+  - System
   - API Reference
 - Exports:
   - Meter
@@ -371,7 +377,7 @@ A measured value in a known range for email, drawn in ink only: a campaign towar
 
 ## Hero
 
-The email's opening statement and its one `h1`: wayfinding, the display title, the lede and the actions, and a captioned photo, in the web Hero's type, inks and gaps.
+How an email opens: its title, a line that says why it matters, what to do, and a photo if there is one.
 
 <details>
 
@@ -381,6 +387,7 @@ The email's opening statement and its one `h1`: wayfinding, the display title, t
   - A receipt opens
   - Split photo
   - The media hero
+  - System
   - API Reference
 - Exports:
   - Hero
@@ -393,7 +400,7 @@ The email's opening statement and its one `h1`: wayfinding, the display title, t
 
 ## Section Header
 
-The opener of an email section: the eyebrow or kicker, the heading, the lede and where to go next, in the web Section Header's builds.
+The top of a part of an email: what it is, its heading, why it matters, and where to see more.
 
 <details>
 
@@ -402,6 +409,7 @@ The opener of an email section: the eyebrow or kicker, the heading, the lede and
 - Sections:
   - Kinds
   - On grounds
+  - System
   - API Reference
 - Exports:
   - SectionHeader
@@ -414,7 +422,7 @@ The opener of an email section: the eyebrow or kicker, the heading, the lede and
 
 ## Card
 
-A story, event or appeal in a newsletter: a photo, a title link and a few lines, in the web Card's kinds, edges and rhythm.
+A story, an event or an appeal in a newsletter: a photo, a title that links, and a few lines.
 
 <details>
 
@@ -423,6 +431,7 @@ A story, event or appeal in a newsletter: a photo, a title link and a few lines,
 - Sections:
   - A newsletter digest
   - Kinds
+  - System
   - API Reference
     - Card
     - CardMedia and CardKicker
@@ -454,7 +463,7 @@ A story, event or appeal in a newsletter: a photo, a title link and a few lines,
 
 ## Quote
 
-Testimonials from the people a nonprofit serves and the donors who fund it, pull quotes, blockquotes and epigraphs, as a `figure` with a `blockquote` and a `figcaption`.
+Somebody’s own words in an email: a donor’s reason, a neighbor’s thanks, a line pulled out of the story.
 
 <details>
 
@@ -463,6 +472,7 @@ Testimonials from the people a nonprofit serves and the donors who fund it, pull
 - Sections:
   - Testimonials
   - Pull quotes, blockquotes and epigraphs
+  - System
   - API Reference
     - Quote
     - QuoteText
@@ -492,7 +502,7 @@ Testimonials from the people a nonprofit serves and the donors who fund it, pull
 
 ## Profile
 
-The people behind an email: who signs it, who to write to with a question, the author of a story and the board, in the web Profile's builds, type and inks.
+A person in an email: who signs it, who to write to, who wrote the story, who is on the board.
 
 <details>
 
@@ -501,6 +511,7 @@ The people behind an email: who signs it, who to write to with a question, the a
 - Sections:
   - Sign-off and contact
   - Bylines and the team
+  - System
   - API Reference
     - Profile
     - ProfilePortrait
@@ -541,7 +552,7 @@ The people behind an email: who signs it, who to write to with a question, the a
 
 ## Stat
 
-The stat block in email: one to four sourced impact numbers, a hero numeral on its mount, or a figure in running text.
+One to four numbers in an email that say what was achieved: meals served, trees planted, money raised.
 
 <details>
 
@@ -550,6 +561,7 @@ The stat block in email: one to four sourced impact numbers, a hero numeral on i
 - Sections:
   - Impact numbers
   - Hero and inline
+  - System
   - API Reference
     - StatBlock
     - Stat
@@ -567,14 +579,14 @@ The stat block in email: one to four sourced impact numbers, a hero numeral on i
 
 ## Spec List
 
-The leader list in email: label, a dotted leader, then the value right-aligned in tabular figures. Use it for receipt details.
+The lines of a receipt in an email: a label, a dotted line, and the value at the end.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Receipt details
+  - System
   - API Reference
     - SpecList
     - SpecListItem
@@ -592,7 +604,7 @@ The leader list in email: label, a dotted leader, then the value right-aligned i
 
 ## Spec Grid
 
-The signature spec list in email: a boxless grid of cells, each topped by a hairline at column width, with a caps label over its value. Use it for an event's when, where and cost, or a membership's details.
+The facts of an event or a membership in an email: when, where and what it costs, each under its label.
 
 <details>
 
@@ -601,7 +613,7 @@ The signature spec list in email: a boxless grid of cells, each topped by a hair
 - Sections:
   - Event details
   - On a field
-  - In print
+  - System
   - API Reference
     - SpecGrid
     - SpecGridItem
@@ -619,7 +631,7 @@ The signature spec list in email: a boxless grid of cells, each topped by a hair
 
 ## Table
 
-The three-rule data table in email: an itemized giving statement with its total, or a schedule as records.
+Rows and columns in an email: a year’s gifts with their total, or a schedule.
 
 <details>
 
@@ -628,6 +640,7 @@ The three-rule data table in email: an itemized giving statement with its total,
 - Sections:
   - Giving statement
   - Schedule as records
+  - System
   - API Reference
     - Table
     - TableCaption
@@ -660,7 +673,7 @@ The three-rule data table in email: an itemized giving statement with its total,
 
 ## Index Rows
 
-Ruled listing rows in email: upcoming events, recent stories, ranked topics and related pages, each a linked title and its meta, separated by rules.
+Things of one kind as ruled rows in an email: upcoming events, recent stories, related pages.
 
 <details>
 
@@ -669,6 +682,7 @@ Ruled listing rows in email: upcoming events, recent stories, ranked topics and 
 - Sections:
   - Coming up
   - Ranked, related and article
+  - System
   - API Reference
     - IndexRows
     - IndexRowsHeader, IndexRowsList and IndexRowsFooter
@@ -705,7 +719,7 @@ Ruled listing rows in email: upcoming events, recent stories, ranked topics and 
 
 ## CTA Block
 
-The email's one appeal: a kicker, a centered serif headline, a support line and the action pill with its arrow, on the page ground or a CTA field.
+The one appeal of an email: a small line, a large headline, a line of support and the Button.
 
 <details>
 
@@ -714,6 +728,7 @@ The email's one appeal: a kicker, a centered serif headline, a support line and 
 - Sections:
   - Kinds
   - CTA fields
+  - System
   - API Reference
 - Exports:
   - CTABlock
@@ -726,7 +741,7 @@ The email's one appeal: a kicker, a centered serif headline, a support line and 
 
 ## Footer
 
-The email's closing band: the organization, its postal address, contact, a short list of links and the legal row with manage preferences, unsubscribe and privacy.
+The end of every email: who sent it, their postal address, and how to unsubscribe.
 
 <details>
 
@@ -735,6 +750,7 @@ The email's closing band: the organization, its postal address, contact, a short
 - Sections:
   - Field guide footer
   - Minimal footer
+  - System
   - API Reference
     - Footer
     - FooterBlock
@@ -759,7 +775,7 @@ Offers an event to the reader’s calendar from an email: Google Calendar, Outlo
 <summary>Outline</summary>
 
 - Sections:
-  - An invitation
+  - System
   - API Reference
 - Exports:
   - AddToCalendar
@@ -774,14 +790,14 @@ Offers an event to the reader’s calendar from an email: Google Calendar, Outlo
 
 ## Motion
 
-A motion’s result in email: its number, title and status, its facts, and the tally.
+How a motion was decided, in an email after the meeting: what was moved, its facts and the tally.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Meeting results
+  - System
   - API Reference
     - Motion
     - MotionFacts
@@ -808,14 +824,14 @@ A motion’s result in email: its number, title and status, its facts, and the t
 
 ## Membership Card
 
-A member’s card in email, to show at the gate or print at wallet size.
+A member’s card in an email, to show at the gate or to print and cut out.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - A welcome
+  - System
   - API Reference
     - MembershipCard
     - MembershipCardPhoto
@@ -854,14 +870,14 @@ A member’s card in email, to show at the gate or print at wallet size.
 
 ## Text Diff
 
-What changed between two versions of a text, as a redline in email: an amendment in the notice that asks members to review it.
+What a proposal changes in a text, in the email that asks members to look at it.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - A proposed amendment
+  - System
   - API Reference
 - Exports:
   - TextDiff
@@ -874,14 +890,14 @@ What changed between two versions of a text, as a redline in email: an amendment
 
 ## Transaction List
 
-An account’s entries in email: a receipt, a donation’s acknowledgment, the month in a treasurer’s report.
+What came in and went out, line by line, in an email: a donor’s gifts of a year, a treasurer’s month.
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - A gift receipt
+  - System
   - API Reference
     - TransactionList
     - Transaction

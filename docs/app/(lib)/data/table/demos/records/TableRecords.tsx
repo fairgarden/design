@@ -68,7 +68,7 @@ export function TableRecords() {
         </>
       }
     >
-      <TableCaption label="Table 1" note="Lengths in kilometres; elevation gain in metres.">
+      <TableCaption label="Table 1" note="Lengths in kilometers; elevation gain in meters.">
         Trails by length
       </TableCaption>
       <TableHead>

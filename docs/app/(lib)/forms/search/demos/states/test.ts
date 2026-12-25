@@ -101,7 +101,7 @@ test('states suggests grouped matches with a status and a see-all link', async (
   )
 
   await expect(page.getByRole('status').filter({ hasText: '5 suggestions' })).toBeVisible()
-  const seeAll = page.getByRole('link', { name: "See all results for 'egret'" })
+  const seeAll = page.getByRole('link', { name: 'See all results for “egret”' })
   await expect(seeAll).toBeVisible()
   await expect(seeAll).toHaveAttribute('href', '#results-egret')
 
@@ -111,7 +111,7 @@ test('states suggests grouped matches with a status and a see-all link', async (
 
   // No match: a plain-word status, no rows.
   await field.fill('zzz')
-  await expect(page.getByText("No results for 'zzz'")).toBeVisible()
+  await expect(page.getByText('No results for “zzz”')).toBeVisible()
   await expect(page.getByRole('option')).toHaveCount(0)
 
   // Escape closes, and focus stays in the field.

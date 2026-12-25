@@ -1,6 +1,12 @@
 # Fieldset
 
-Groups controls that answer one question, such as an address or a contact preference, and every checkbox or radio group. A native `fieldset` on Base UI's Fieldset, with its legend first.
+A title over controls that answer one question together, such as an address or how to be reached. It can take a frame.
+
+import { DemoFieldsetBasic } from './demos/basic'
+
+<DemoFieldsetBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -10,7 +16,7 @@ import {
 } from '@fairgarden/design/forms/fieldset'
 ```
 
-The legend is authored in title case up to about four words. `disabled` disables the legend and every control inside it; hiding the group is usually better. Don't nest framed fieldsets, and don't frame ordinary forms: the frame is for technical or printable panels.
+Put the `FieldsetLegend` first: it names the group to assistive technology. Every group of checkboxes or radios needs one. `disabled` reaches the legend and every control inside.
 
 ## Variants and states
 
@@ -18,7 +24,9 @@ import { DemoFieldsetVariants } from './demos/variants'
 
 <DemoFieldsetVariants.Title />
 
-`text` (default) is open: the legend over a hairline rule. `outline` is the framed panel, the legend set into its `--border-size-2-25` top edge. `ledger` is the dotted frame for self-contained order and checklist forms: lay each row out inline and put a `FieldsetLeader` between the label and the control.
+- **`text`** (the default) is open: the title over a thin line.
+- **`outline`** has a frame around it.
+- **`ledger`** has a dotted frame, for rows with a control at their end. Lay each row out in a line, and put a `FieldsetLeader` between the label and the control.
 
 <DemoFieldsetVariants phone />
 
@@ -30,7 +38,7 @@ import { DemoFieldsetColor } from './demos/color'
 
 <DemoFieldsetColor.Title />
 
-Structure takes `primary` only; `secondary` is accepted and unused.
+The title and the lines take `primary`. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoFieldsetColor phone />
 
@@ -42,11 +50,33 @@ import { DemoFieldsetGrounds } from './demos/grounds'
 
 <DemoFieldsetGrounds.Title />
 
-The hairline, frame and field roles resolve per ground.
+The line, the frame and the fields inside take the colors of the ground.
 
 <DemoFieldsetGrounds phone />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="FIELDSET-1">**The legend is the question, or the name of what is asked.** “How should we reach you?”, or “Mailing Address”. Up to about four words it is in title case, and longer in sentence case.</Rule>
+
+<Rule id="FIELDSET-2">**A 3 px frame is for a technical panel or a calculator.** That is `outline`: square, in `--primary12`, with the legend set into its top edge.</Rule>
+
+<Rule id="FIELDSET-3">**A dotted frame is for an order form or a checklist.** That is `ledger`. In each row a dotted leader runs from the label to its control.</Rule>
+
+<Rule id="FIELDSET-4">**Never a frame in a frame.** A group inside a framed one is open, with its legend over a hairline.</Rule>
+
+<Rule id="FIELDSET-5">**Hide a group that doesn’t apply.** Disable it only where people need to see that it exists.</Rule>
+
+<Rule id="FIELDSET-6">**A frame’s padding shrinks with its form.** 32 px from a 1024 px window, 16 px below that, and 12 px where the form is under 360 px wide.</Rule>
+
+<Rule id="FIELDSET-7">**A group stays whole on one sheet of paper.** Its frame prints, so a `ledger` is a form to fill in by hand.</Rule>
+
+</Rules>
+
+See also [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group of checkboxes or radios has one, and an ordinary form has no frames) and [LINE-10](../../system/lines/page.mdx#LINE-10) (what a dotted frame may hold).
 
 ## API Reference
 
@@ -67,8 +97,6 @@ import { TypesFieldset, TypesFieldsetAdditional } from './types'
 <TypesFieldsetAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.2 (field, fieldset and form).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

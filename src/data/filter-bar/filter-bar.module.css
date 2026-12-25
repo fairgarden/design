@@ -58,12 +58,16 @@
    * The selection bar: the page's one bottom bar, transient [D89, D23, D75]:
    * full width, opaque on the scope's ground, ≥ 44 px, a --border-size-2
    * rule on its content side; it docks at the viewport's foot while its list
-   * is in view.
+   * is in view, on a Docked Panel that is there, and says how tall it is for
+   * a toast to stand on (utils/dockedFoot.ts).
    */
   .selection {
+    --docked-at: foot;
+    --selection-safe: max(0px, calc(var(--fgd-safe-block-end-max) - var(--fgd-docked-panel, 0px)));
+
     position: sticky;
-    /* Padded by the most the bottom safe area can be, and docked below the screen's foot by what isn't there yet [D272]. */
-    inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max));
+    /* Padded by the most the bottom safe area can be, and docked below the screen's foot by what isn't there yet; on a panel, clear of nothing. */
+    inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max) + var(--fgd-docked-panel, 0px));
     z-index: var(--layer-2);
     display: flex;
     flex-wrap: wrap;
@@ -71,8 +75,8 @@
     justify-content: space-between;
     gap: var(--size-px-2) var(--size-px-3);
     box-sizing: border-box;
-    min-block-size: calc(var(--fgd-size-hit) + var(--fgd-safe-block-end-max));
-    padding-block: var(--size-px-2) calc(var(--size-px-2) + var(--fgd-safe-block-end-max));
+    min-block-size: calc(var(--fgd-size-hit) + var(--selection-safe));
+    padding-block: var(--size-px-2) calc(var(--size-px-2) + var(--selection-safe));
     padding-inline: calc(var(--fgd-space-margin) + var(--fgd-safe-inline-start))
       calc(var(--fgd-space-margin) + var(--fgd-safe-inline-end));
     border-block-start: var(--border-size-2) solid var(--primary12);

@@ -40,14 +40,14 @@ test('bars renders a ruled bar, a countdown and two fields', async ({ page }) =>
   // A white page-ground bar with its message, one link and the dismiss.
   const notice = bars.nth(0)
   await expect(notice).toHaveAttribute('data-ground', 'white')
-  await expect(notice).toContainText('The visitor center is closed 24–26 December.')
+  await expect(notice).toContainText('The visitor center is closed December 24–26.')
   await expect(notice.getByRole('link', { name: 'See Hours' })).toHaveAttribute(
     'href',
     'https://example.org/hours',
   )
   await expect(notice.getByRole('button', { name: 'Dismiss announcement' })).toBeVisible()
 
-  // A mono countdown: boxed digits (hidden from assistive tech), a polite spoken line and the end date.
+  // A mono countdown: boxed digits (hidden from assistive tech), the time left in words and the end date.
   const countdown = bars.nth(1)
   await expect(countdown).toContainText('Registration closes in')
   await expect(countdown.getByRole('link')).toHaveCount(0)
@@ -55,7 +55,9 @@ test('bars renders a ruled bar, a countdown and two fields', async ({ page }) =>
   const time = countdown.locator('time')
   await expect(time).toHaveAttribute('datetime', '2026-12-31T17:00:00.000Z')
   await expect(time.locator('[aria-hidden="true"]')).toHaveText(/01\s*d\s*01\s*h\s*30\s*min/)
-  await expect(time.locator('[aria-live="polite"]')).toHaveText('1 d, 1 h, 30 min left')
+  await expect(time).toContainText('1 d, 1 h, 30 min left')
+  // It is read when somebody gets there, never announced as it runs down.
+  await expect(time.locator('[aria-live]')).toHaveCount(0)
   // The date is written in the page's locale.
   await expect(time).toContainText('Ends Dec 31, 2026')
 

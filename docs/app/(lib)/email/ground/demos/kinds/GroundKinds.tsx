@@ -11,9 +11,7 @@ export function GroundKinds() {
       <Section gap={5}>
         <Text type="h2">On paper</Text>
         <Ground kind="field" preset="forest">
-          <Text type="kicker" tone="heading">
-            Every dollar plants a tree
-          </Text>
+          <Text type="kicker">Every dollar plants a tree</Text>
           <Text>Your gift before June 30 is matched by the Alder Foundation.</Text>
           <Button href="https://example.org/give" variant="solid">
             Double Your Gift

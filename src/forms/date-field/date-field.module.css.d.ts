@@ -1,5 +1,6 @@
 declare const styles: {
   readonly "calendar": string;
+  readonly "calendarButton": string;
   readonly "calendarHead": string;
   readonly "calendarTitle": string;
   readonly "day": string;
@@ -7,6 +8,7 @@ declare const styles: {
   readonly "grid": string;
   readonly "panelFoot": string;
   readonly "placeholder": string;
+  readonly "time": string;
   readonly "trigger": string;
   readonly "triggerValue": string;
   readonly "weekday": string;

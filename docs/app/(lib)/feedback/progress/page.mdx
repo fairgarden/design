@@ -1,12 +1,18 @@
 # Progress
 
-A Base UI Progress for task completion: uploads, step position in a form, reading or quiz progress. It is drawn in ink only, and the value is always shown in text.
+How far along something is: an upload, the steps of a form, a quiz, a long read.
+
+import { DemoProgressBasic } from './demos/basic'
+
+<DemoProgressBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Progress } from '@fairgarden/design/feedback/progress'
 ```
 
-The label is a caps label, the value a data figure ("62%", "2 of 4"). Every part is the scope's step-12 ink on the ground, with no tinted track, so it reads on any ground. For a bounded measurement such as storage used, use a Meter instead.
+For how much of something there is, such as storage used, use a [Meter](../meter/page.mdx). For content that is still loading, use a [Skeleton](../skeleton/page.mdx).
 
 ## Kinds and states
 
@@ -14,19 +20,37 @@ import { DemoProgressKinds } from './demos/kinds'
 
 <DemoProgressKinds.Title />
 
-`bar` is the default: an outlined 8 px track with a solid indicator. `steps` draws one outlined 12 px cell per step and reads "2/4"; pass `formatValue` for "2 of 4". `ring` is a 2 px arc beside its value, and `rail` is the 2 px carousel position rail. The bar grows to a new value, at once under reduced motion; the text says it at once either way. At the maximum, the bar shows `completeLabel` ("Done") with the success glyph. `value={null}` is indeterminate: a dashed track with `indeterminateLabel` ("Loading…"), whose dashes move only when motion is allowed; show it only after one second. A failure or a limit is a status glyph plus words (`status`, `statusText`), never an indicator color swap; put a Retry button beside it.
+- **`bar`** is the default. It grows to a new value, while the text says it at once.
+- **`steps`** draws one cell for each step and reads “2/4”. Pass `formatValue` for “2 of 4”.
+- **`ring`** is an arc beside its value.
+
+At the end, `completeLabel` (“Done”) stands beside a ✓. While nobody knows how far along it is, pass `value={null}`: the track is dashed, with `indeterminateLabel` (“Loading…”). `status` and `statusText` add a shape and words, for a failure or a limit.
 
 <DemoProgressKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## Layout
+## System
 
-The label and value sit above a full-width track. Inside a `MeterPanel` (from the Meter component), label, track and value share one row once the panel is at least 768 px wide. Without a panel, the row starts at the medium breakpoint.
+<Rules>
 
-## In print
+<Rule id="PROGRESS-1">**Progress is for a task that has an end.** A button that was pressed says “Saving…” itself, and content on its way is a [Skeleton](../skeleton/page.mdx).</Rule>
 
-Progress is hidden in print, except `steps`, which prints its "2 of 4" text.
+<Rule id="PROGRESS-2">**How far it has come is always written.** “62%”, “2 of 4”. The label over it names the task.</Rule>
+
+<Rule id="PROGRESS-3">**It is ink alone.** An outlined track that shows the ground, and an indicator in `--primary12`, on any ground. Never a tinted track or a color for each task. A `ring` is too thin for an outline, so its track is a `--role-hairline` line.</Rule>
+
+<Rule id="PROGRESS-4">**A task of unknown length has a dashed track, and words that say what is happening.** “Loading…”, for one. Render it once a second has gone by, and nothing before that: it shows as soon as it is there.</Rule>
+
+<Rule id="PROGRESS-5">**The end and a failure are a glyph and a word.** “Done”, or “Upload failed” with a Retry Button beside it. The indicator never changes color.</Rule>
+
+<Rule id="PROGRESS-6">**On a phone the label and the value stand over the track.** From 768 px they stand beside it. That is the width of a [`MeterPanel`](../meter/page.mdx), or of the window where there is none.</Rule>
+
+<Rule id="PROGRESS-7">**On paper only `steps` is left, as its words.** A task under way means nothing there.</Rule>
+
+</Rules>
+
+See also [STATE-11](../../system/states/page.mdx#STATE-11) (nothing else moves by itself), [STATE-8](../../system/states/page.mdx#STATE-8) (what a busy control says) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 
@@ -35,8 +59,6 @@ import { TypesProgress } from './types'
 <TypesProgress />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.18 (progress and meter) and §8.9 (meters, scales and data progress).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

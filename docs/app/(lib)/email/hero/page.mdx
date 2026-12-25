@@ -1,12 +1,24 @@
 # Hero
 
-The email's opening statement and its one `h1`: wayfinding, the display title, the lede and the actions, and a captioned photo, in the web Hero's type, inks and gaps.
+How an email opens: its title, a line that says why it matters, what to do, and a photo if there is one.
+
+import { DemoEmailHeroBasic } from './demos/basic'
+
+<DemoEmailHeroBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Hero } from '@fairgarden/design/email/hero'
 ```
 
-Place it first in the email's first [Section](../section/page.mdx), or in a night [Ground](../ground/page.mdx) band for the media hero: the Section is the web hero's band and container. `wayfinding` given as text is set as an eyebrow; an element passes through as given. Every word comes from you: the hero has no labels of its own. What differs from the web: the split photo stacks under the text at every email width, as the web's does below 1024 px; the actions stack below 480 px, where the web wraps them as they fit; and the illustrated and technical kinds, the entry cards, the explore rail, the shaped edges and anything laid over the photo are left out.
+Place it in a [Section](../section/page.mdx), and use it once: its title is the email’s one `h1`. `wayfinding` is the small line above it. Pass it as text, or as an element of your own.
+
+What differs from the web’s [Hero](../../page/hero/page.mdx):
+
+- a photo is always under the text, never beside it;
+- the actions stack on a phone;
+- there are no `illustrated` and `technical` kinds, no entry cards and no shaped edges, and nothing lies over the photo.
 
 ## A receipt opens
 
@@ -14,7 +26,7 @@ import { DemoEmailHeroOpening } from './demos/opening'
 
 <DemoEmailHeroOpening.Title />
 
-The editorial hero, type only: the eyebrow, the display title in `--role-heading`, about 20ch, the lede, and a `solid` pill with its outline twin. Pass `transactional` when the hero carries the email's single `xl` pill.
+Words alone, with a `solid` Button and an outline one. Pass `transactional` when the hero has the email’s one `xl` Button.
 
 <DemoEmailHeroOpening />
 
@@ -26,7 +38,7 @@ import { DemoEmailHeroSplit } from './demos/split'
 
 <DemoEmailHeroSplit.Title />
 
-`kind="split"` sets the text on its ground and the photo as its own figure below it, never text on the photo. Pass an [Image](../image/page.mdx) with its `alt` and its `width` and `height` at the column's width (552 × 368), cropped to 3:2 at the source; below 480 px it is inset 8 px. With images blocked the text reads on its own and the frame keeps the alt text. In print the photo is grayscale in a thin black frame, at most 60 mm tall; a decorative photo (`alt=""`) doesn't print.
+`kind="split"` sets the photo below the text as a picture of its own. Where images are blocked, the text says everything, and the photo’s frame shows its `alt`.
 
 <DemoEmailHeroSplit />
 
@@ -38,11 +50,27 @@ import { DemoEmailHeroMedia } from './demos/media'
 
 <DemoEmailHeroMedia.Title />
 
-An editorial hero with a `photo` centres its text over the captioned photo; on the web it is the night band's hero, so set it in a night Ground.
+An editorial hero with a `photo` has its text in the middle, above the photo and its caption.
 
 <DemoEmailHeroMedia />
 
 [See Demo](./demos/media/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-HERO-1">**One Hero to an email, first in its first Section.** It has the email’s only `h1`.</Rule>
+
+<Rule id="EMAIL-HERO-2">**The Hero’s `solid` Button is the email’s one.** Its `outline` twin may stand beside it. Where a [CTA Block](../cta-block/page.mdx) closes the email, the `solid` one is there instead.</Rule>
+
+<Rule id="EMAIL-HERO-3">**An `editorial` Hero with a photo stands on the night band.** Put its Section in a `night` [Ground](../ground/page.mdx). The other heroes stay on the email’s page ground.</Rule>
+
+<Rule id="EMAIL-HERO-4">**Its photo is an Image of 552 by 368 px.** That is the column’s width at 3:2. Crop the file to that ratio, since some clients won’t.</Rule>
+
+</Rules>
+
+See also [Hero](../../page/hero/page.mdx) on the web, whose rules hold here too, [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (it reads with images off), [DRAWING-13](../../system/drawing/page.mdx#DRAWING-13) (nothing is written on a photo) and [PRINT-11](../../system/print/page.mdx#PRINT-11) (a photo prints gray, and a decorative one not at all).
 
 ## API Reference
 
@@ -51,5 +79,3 @@ import { TypesEmailHero } from './types'
 <TypesEmailHero />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.9 (hero) and D185; the web Hero is [Page › Hero](../../page/hero/page.mdx).

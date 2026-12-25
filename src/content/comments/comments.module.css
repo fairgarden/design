@@ -1,7 +1,7 @@
 /*
  * Comments (§12.25) [D228]. Parts: base (the thread), comment, withAvatar (a
  * column for it), avatar, main, head, author, time, body, actions, replies
- * (one level in, on the hairline guide), form (one with fields, under it all),
+ * (one level in and no deeper, on the hairline guide), form (one with fields, under it all),
  * composerForm, composer (the box and the button), composerActions. Colors are
  * role variables only.
  */
@@ -101,6 +101,22 @@
     margin-block-start: var(--size-px-3);
     padding-inline-start: var(--size-px-3);
     border-inline-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  /*
+   * And no deeper: an answer to a reply stands at that same level, behind the
+   * same hairline and as far from it as from the next reply. The list says
+   * whose answer it is.
+   */
+  .replies .replies {
+    margin-block-start: calc(var(--size-px-5) - var(--size-px-1));
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  /* Back out over the avatar's column of the reply it answers, and the gap beside it. */
+  .replies .withAvatar > .main > .replies {
+    margin-inline-start: calc(-1 * (var(--size-px-7) + var(--size-px-3)));
   }
 
   .form {

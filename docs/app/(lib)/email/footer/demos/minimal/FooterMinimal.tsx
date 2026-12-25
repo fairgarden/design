@@ -9,7 +9,7 @@ export function FooterMinimal() {
     <Email preview="Your gift receipt from Riverbend Land Trust" lang="en">
       <Section gap={5}>
         <Text type="h2">Thank you for your gift</Text>
-        <Text>We received your gift of $50 on 9 May 2026. Keep this email as your receipt.</Text>
+        <Text>We received your gift of $50 on May 9, 2026. Keep this email as your receipt.</Text>
       </Section>
       <Footer
         kind="minimal"

@@ -4,12 +4,12 @@ import { directionalIcons } from '../../icons/directional'
 import { iconPathsByWeight, iconTierWeights, iconViewBox, type IconName, type IconTier } from '../../icons/paths'
 import { emailScope } from './expand'
 
-/** The icon tiers' sizes (§6.10): inline 16 px, tag 20 px, block 36 px. */
+/** The icon tiers' sizes: inline 16 px, tag 20 px, block 36 px. */
 export const glyphPx: Record<IconTier, number> = { inline: 16, tag: 20, block: 36 }
 
 /**
  * A Material Symbols glyph as inline SVG, as Icon draws it: its tier's
- * calibrated rest weight [D166], filled in `currentColor`, hidden from
+ * calibrated rest weight, filled in `currentColor`, hidden from
  * assistive technology; an arrow or a chevron points the other way in
  * right-to-left text. Gmail and Outlook on Windows drop inline SVG, so no
  * email component lets a glyph carry meaning a word doesn't.

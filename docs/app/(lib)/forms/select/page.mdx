@@ -1,12 +1,20 @@
 # Select
 
-One choice from a known list of about 5–15 options: Base UI's Select, inside a `Field`. For 2–4 options that should stay visible use Radio or Toggle Group; for long or searchable lists use Combobox.
+One choice from a known list of about 5 to 15 options, which opens when it is pressed.
+
+import { DemoSelectBasic } from './demos/basic'
+
+<DemoSelectBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Select } from '@fairgarden/design/forms/select'
 ```
 
-Pass `items` (options, or titled groups) and a `placeholder` that ends in "…". Label the trigger with `<FieldLabel nativeLabel={false}>`, which focuses it without opening the popup. The popup opens `--size-px-2` below the trigger, never on hover and never as a sheet; at most 8 items show before it scrolls. For custom rows, pass `SelectItem`, `SelectGroup` and `SelectSeparator` as children.
+Pass the options as `items`, on their own or in titled groups, and a `placeholder` that ends in “…”. Put it in a [Field](../field/page.mdx), and label it with `<FieldLabel nativeLabel={false}>`. For 2 to 7 options that should stay in sight use a [Radio](../radio/page.mdx) group, and for a long list a [Combobox](../combobox/page.mdx).
+
+For rows of your own, pass `SelectItem`, `SelectGroup` and `SelectSeparator` as children.
 
 ## Variants and states
 
@@ -14,7 +22,7 @@ import { DemoSelectStates } from './demos/states'
 
 <DemoSelectStates.Title />
 
-The boxed trigger is the field box; `variant="underline"` sets the trigger over a `--border-size-2` `--role-accent` underline that hugs its content. Highlighted items take the `--primary4` soft fill and a `--border-size-2-25` start bar; the chosen item a leading ✓ and `--font-weight-6`; a disabled item stays muted and is never highlighted. An option with a `swatch` draws the product's color before its name.
+The default is a box, and `variant="underline"` a line under the value alone. Below them, options in titled groups, options with a `swatch` that shows a product’s color before its name, and a select that is invalid and one that is disabled.
 
 <DemoSelectStates />
 
@@ -26,7 +34,7 @@ import { DemoSelectColor } from './demos/color'
 
 <DemoSelectColor.Title />
 
-`primary` sets the trigger's edge, value and chevron; `secondary` the underline. While invalid, the danger scale turns the boxed edge and the underline to the error ink. The popup never inherits the trigger's scales.
+`primary` recolors the edge, the value and the chevron, and `secondary` the underline. While the field is invalid, the edge and the underline are red. The list never takes these colors.
 
 <DemoSelectColor />
 
@@ -38,7 +46,7 @@ import { DemoSelectGrounds } from './demos/grounds'
 
 <DemoSelectGrounds.Title />
 
-The trigger follows its ground; the popup renders in a portal as the `white` scope, framed by `--border-size-2` `--primary12` in both modes.
+The box follows its ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoSelectGrounds />
 
@@ -50,11 +58,35 @@ import { DemoSelectMorph } from './demos/morph'
 
 <DemoSelectMorph.Title />
 
-On by default: as the popup opens, the trigger's focus ring grows into the popup's `--border-size-2` `--primary12` frame, and the list is revealed inside it; on close the frame shrinks back onto the ring. Opened by pointer, where no ring shows, the field edge grows instead. The trigger's own styles are unchanged: the growing frame is an overlay, and it gives way to the popup's own frame the moment it lands. It opens over `--fgd-duration-expand` on `--fgd-ease-expand` and closes over `--fgd-duration-disclosure`; under reduced motion it is instant, and in forced colors and print the popup opens as usual. `morph={false}` opens and closes the popup at once; see [Outline Morph](../../foundations/outline-morph/page.mdx) for the app-wide switch. The last select sits at the foot of a tall stage: with the demo near the top of the window it opens upward, and the outline grows up.
+The list grows out of the box as it opens, and shrinks back as it closes. `morph={false}` turns that off; see [Outline Morph](../../foundations/outline-morph/page.mdx), which also says how to do it for a whole app.
+
+The last select is at the foot of a tall stage. With the demo near the top of the window it opens upward, and grows up.
 
 <DemoSelectMorph />
 
 [See Demo](./demos/morph/)
+
+## System
+
+<Rules>
+
+<Rule id="SELECT-1">**People know the options before they open the list.** Months, regions, a sort order. What they would have to search is a [Combobox](../combobox/page.mdx), and what they would compare is a [Radio](../radio/page.mdx) group.</Rule>
+
+<Rule id="SELECT-2">**The box shows the choice, and the list its whole name.** A long name ends in “…” in the box and wraps in the list.</Rule>
+
+<Rule id="SELECT-3">**The list opens at its box, never as a sheet.** 8 px from it, at least as wide, and up to 360 px wide from 768 px. Eight rows show, and then it scrolls. It never opens on hover.</Rule>
+
+<Rule id="SELECT-4">**The underlined one hugs its value.** `underline` is a 2 px accent line as wide as the words, and 3 px while the list is open. It holds a value of a form, never links to other places.</Rule>
+
+<Rule id="SELECT-5">**A swatch never stands without its color’s name.** The name is the option, and the disc only shows it.</Rule>
+
+<Rule id="SELECT-6">**An option that can’t be picked stays in the list, muted.** The highlight passes over it, by pointer and by arrow keys.</Rule>
+
+<Rule id="SELECT-7">**It prints as the value chosen, not as a list.** With none chosen it is an empty frame: the placeholder doesn’t print. A form that people fill in on paper asks with radios or checkboxes instead.</Rule>
+
+</Rules>
+
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box), [STATE-4](../../system/states/page.mdx#STATE-4) (a choice has a ✓ and is bold) and [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a list is a `white` ground of its own).
 
 ## API Reference
 
@@ -77,8 +109,6 @@ import { TypesSelect, TypesSelectAdditional } from './types'
 <TypesSelectAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.5 (select) and §10.1 (the overlay surface).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

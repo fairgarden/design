@@ -1,6 +1,12 @@
 # Table
 
-A three-rule data table in a Scroll Area: a heavy frame above and below, a header rule, hairline rows and no verticals, stripes or tints.
+The same facts about several things, in rows and columns, to compare.
+
+import { DemoTableBasic } from './demos/basic'
+
+<DemoTableBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,7 +21,9 @@ import {
 } from '@fairgarden/design/data/table'
 ```
 
-Column headers are caps labels with their units ("Length (km)"); row headers are `TableHeaderCell`s in the body. Numbers are right-aligned lining tabular figures with fixed decimals per column. Text cells wrap and are never truncated, and an empty cell shows "—", defined in the notes. The caption block ("Table 1", a title and a scope note) sits above the table, and the notes block sits below it.
+Give a column header its unit (“Length (km)”), make the first cell of each row a `TableHeaderCell`, and mark a column of numbers `numeric`.
+
+For facts about one thing use a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx), for things to open one after another [Index Rows](../../content/index-rows/page.mdx), and for cells people edit an [Editable Table](../editable-table/page.mdx). [Information design](../../system/information/page.mdx#tables) shows every line a table draws, and how to choose its `strategy` for narrow widths.
 
 ## Records, sorting and totals
 
@@ -23,7 +31,7 @@ import { DemoTableRecords } from './demos/records'
 
 <DemoTableRecords.Title />
 
-`strategy="stack"` is the default for records: below 768 px of the table's width, each row becomes a block, with its row header over a dotted leader list of header → value. A header with `sort` and `onSort` becomes a sort button that keeps the caps, shows ▲ or ▼ after the label and carries `aria-sort`. In a `numeric` column the glyph leads the label, so the label ends on its figures' edge. `TableFoot` opens with the double hairline total rule.
+`strategy="stack"` is the default, for records. Below 768 px of the table’s own width each row becomes a block: its row header, then a line for each column. A header with `sort` and `onSort` is a Button that sorts. `TableFoot` is for a total, under a double line.
 
 <DemoTableRecords phone />
 
@@ -35,7 +43,10 @@ import { DemoTableCadence } from './demos/cadence'
 
 <DemoTableCadence.Title />
 
-A body of more than 10 rows swaps the hairlines for dotted rules, with a solid rule after every fifth row, so the eye tracks in fives and the rhythm prints in black. `selected` (or a checked row Checkbox, or the row that is a link's `:target`) draws the 3 px row bar. `inactive` mutes a row, so pair it with a word. `strategy="fit"` keeps a table of up to four short columns as a table at every width.
+A body of more than ten rows takes dotted lines by itself, with a solid one after every fifth row, to help the eye across.
+
+- A row is marked when it is `selected`, when the Checkbox in its first cell is checked, or when a link went to it. `inactive` mutes one.
+- `strategy="fit"` keeps a table of up to four short columns as a table at every width.
 
 <DemoTableCadence phone />
 
@@ -47,15 +58,42 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <DemoTableMatrix.Title />
 
-`grid` draws the full matrix grid in the rule color, for matrices only: marks in cells, centered headers and a legend in the notes. `strategy="scroll"` pins the first column; once columns scroll under it, it takes the 2 px overflow edge, and `scrollCue` shows only while the table overflows. `strategy="prioritize"` hides cells marked `optional` behind a button named by `showAllLabel` and `showFewerLabel`; they always print. `density="compact"` tightens the padding and uses stronger row rules. Without the prop, a table follows the density of the Ground around it, so `density="compact"` on a Ground compacts every table inside.
+`grid` draws every line of a matrix, for marks in cells, with a legend in the notes. The other two strategies are for tables like it:
+
+- **`strategy="scroll"`** scrolls sideways and keeps the first column in place. `scrollCue` says that there is more, while there is.
+- **`strategy="prioritize"`** hides the cells marked `optional` behind a Button, named by `showAllLabel` and `showFewerLabel`.
+
+`density="compact"` tightens the rows. On a [Ground](../../foundations/ground/page.mdx) it does so for every table inside.
 
 <DemoTableMatrix phone />
 
 [See Demo](./demos/matrix/)
 
-## In print
+## System
 
-The table always prints in full, never stacked. The header row repeats on every page, rows never split, and the total prints once. Sort glyphs, row checkboxes and row bars are hidden, and every rule prints black at 0.75 pt.
+<Rules>
+
+<Rule id="TABLE-1">**A table holds data, and never lays out a page.** Every column has a header, and every row a name in its first cell, at weight 600.</Rule>
+
+<Rule id="TABLE-2">**The caption stands over it, and the notes under it.** The caption is “Table 1”, a title, and a line on what the table covers. The notes say what “—” and every mark in it mean.</Rule>
+
+<Rule id="TABLE-3">**Only a matrix has a full grid.** Its cells hold marks such as ● and ○, never sentences. Every other table has level rules alone.</Rule>
+
+<Rule id="TABLE-4">**A header that sorts keeps its caps and gains ▲ or ▼.** The glyph follows the label, except over numbers. There it leads, so the label still ends on their edge.</Rule>
+
+<Rule id="TABLE-5">**A selected row has a 3 px bar at its start.** Elsewhere that bar marks a place ([STATE-4](../../system/states/page.mdx#STATE-4)), but a row has no edge to make heavier. An inactive one is in the muted ink, with a word in the row that says so. Neither gets a fill.</Rule>
+
+<Rule id="TABLE-6">**A row somebody can press is at least 44 px tall.** `interactive` sets that, and a stronger rule between the rows.</Rule>
+
+<Rule id="TABLE-7">**In a solid field it has five rows at most.** `onSolid` dots the rules between its rows. That is the one table that may leave a page ground ([BAND-2](../../system/grounds/page.mdx#BAND-2)), since five rows read as one short fact.</Rule>
+
+<Rule id="TABLE-8">**A compact table has rows of 32 px and stronger rules.** Use it for many rows that are scanned, never to fit more columns on a phone.</Rule>
+
+<Rule id="TABLE-9">**It prints whole, as a table.** It is never stacked, and columns hidden on screen are there. The header repeats on each sheet, a row never splits, and the total prints once. Sort glyphs, checkboxes and row bars are left out.</Rule>
+
+</Rules>
+
+See also [DATA-8](../../system/information/page.mdx#DATA-8) (rules, never stripes), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end), [DATA-10](../../system/information/page.mdx#DATA-10) (no blank cells) and [LAYOUT-12](../../system/layout/page.mdx#LAYOUT-12) (density belongs to a module).
 
 ## API Reference
 
@@ -92,8 +130,6 @@ import { TypesTable, TypesTableAdditional } from './types'
 <TypesTableAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.2 (tables), §5.10.2 (reflow) and §10.19 (the scroll edge).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

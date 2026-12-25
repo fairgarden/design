@@ -72,7 +72,7 @@ export const ctaBlock = cva(styles.base, {
 
 type CTABlockVariants = VariantProps<typeof ctaBlock>
 
-/** An action: title-case label, authored [D160]; a destination prints as "Label (short URL)". */
+/** An action: title-case label, authored; a destination prints as "Label (short URL)". */
 export interface CTAAction {
   /** Verb plus object, title case: "Find a Garden". */
   label: string
@@ -82,19 +82,19 @@ export interface CTAAction {
   onClick?: (event: React.MouseEvent<HTMLElement>) => void
 }
 
-/** The saturated campaign field's presets [D177, D180]. */
+/** The saturated campaign field's presets. */
 export type CTASaturatedField = 'amber' | 'leaf' | 'clay' | 'royal' | 'brick'
 
-/** The deep field's presets: `forest`, or `royal` (the companion of tide and heather) [D177]. */
+/** The deep field's presets: `forest`, or `royal` (the companion of tide and heather). */
 export type CTADeepField = 'forest' | 'royal'
 
 interface CTABlockCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
-  /** The headline, `type-h2`, centered, ≤ 45ch and ≤ 4 lines. It names the section. */
+  /** The headline, `typeH2`, centered, ≤ 45ch and ≤ 4 lines. It names the section. */
   headline: React.ReactNode
   /** The headline's level. Default `2`. */
   headingLevel?: 2 | 3
   /**
-   * The kicker (`type-kicker`, `--role-heading`), starting ≈ 15% of the
+   * The kicker (`typeKicker`, `--role-heading`), starting ≈ 15% of the
    * column in while the headline centers.
    */
   kicker?: React.ReactNode
@@ -130,7 +130,7 @@ interface CTABlockCommonProps extends Omit<React.ComponentPropsWithRef<'section'
   patterned?: boolean
   /**
    * Primary Radix scale: text, rules, marks and the outline twin. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: CTABlockVariants['primary']
   /** Secondary Radix scale: kicker and unpatterned headline, trail, blob discs. Never defaulted. */
@@ -303,6 +303,8 @@ export function CTABlock(props: CTABlockProps) {
 
   return (
     <section
+      // Its heading starts no sheet in a long-form print (utils/print.css).
+      data-print="aside"
       {...rest}
       {...scope}
       aria-labelledby={rest['aria-labelledby'] ?? headingId}

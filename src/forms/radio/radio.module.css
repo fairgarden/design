@@ -528,6 +528,20 @@
       --radio-edge: var(--border-size-1);
     }
 
+    /*
+     * The ● alone says which one is chosen. It is a background, which a
+     * browser leaves off paper unless it is told not to. A fill round it goes:
+     * it would print as black as the ● and the words on it.
+     */
+    .indicator {
+      print-color-adjust: exact;
+    }
+
+    .pill,
+    .standard .circle[data-checked] {
+      background: none;
+    }
+
     /* Swatches print as outlined circles with their names beneath. */
     .kindSwatch .label {
       position: static;

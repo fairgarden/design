@@ -340,4 +340,18 @@
       calc(var(--type-weight, 400) - var(--fgd-muted-weight-step))
     );
   }
+
+  /* On a light ground the muted ink is under 7:1, too pale for the smallest size at 400. */
+  .typeSmall.typeMuted {
+    --type-weight: var(--font-weight-6);
+  }
+}
+
+@layer print {
+  @media print {
+    /* Muted text prints black. */
+    .typeSmall.typeMuted {
+      --type-weight: var(--font-weight-4);
+    }
+  }
 }

@@ -19,7 +19,7 @@ export function TransactionListReceipt() {
             Gift
           </Transaction>
         </TransactionList>
-        <Text tone="muted" type="caption">
+        <Text type="caption" muted>
           Riverside Community Garden is a 501(c)(3) nonprofit. No goods or services were given in return. Keep this email for your records.
         </Text>
       </Section>

@@ -19,6 +19,7 @@ export function InputGrounds() {
             <FieldLabel>Email Address</FieldLabel>
             <Input
               type="email"
+              autoComplete="email"
               placeholder="Email address…"
               butted="end"
               action={{ label: 'Sign Up', type: 'button' }}

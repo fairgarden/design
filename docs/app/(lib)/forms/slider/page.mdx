@@ -1,12 +1,18 @@
 # Slider
 
-A Base UI Slider for approximate values where relative position matters: an outlined track, an ink indicator and a tall thumb, with the value always shown in text.
+A rough value on a scale, where its place between the ends says enough: a distance, a budget, a volume.
+
+import { DemoSliderBasic } from './demos/basic'
+
+<DemoSliderBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Slider } from '@fairgarden/design/forms/slider'
 ```
 
-The label and value sit above a full-width track; `formatValue` adds a unit or a derived rate ("1M (≈24 WPM)"). Arrow keys step, Page Up and Page Down step by ten, Home and End jump to the ends. Never make a slider the only way to enter a precise value; exact values belong in a Number Field.
+The value is always shown in words beside it. `formatValue` adds a unit to it, or says what it comes to (“1M (≈24 WPM)”). The arrow keys step, Page Up and Page Down go by ten steps, and Home and End to the ends. Where the exact value matters, use a [Number Field](../number-field/page.mdx).
 
 ## States
 
@@ -14,7 +20,10 @@ import { DemoSliderStates } from './demos/states'
 
 <DemoSliderStates.Title />
 
-Hover gives the thumb a soft `--primary3` face; dragging steps its edge to 3 px, and a drag chip in the overlay face shows the value above the thumb. `stepped` adds the tick scale: 12 px major ticks with labels (`marks`, by default the ends and midpoint) and 6 px minor ticks at each `step`; labels thin to the ends and midpoint below 768 px and to the ends below 360 px. A range passes an array value and names each thumb with `thumbLabels`. Disabled draws dotted track and thumb edges and removes the indicator, but the value stays.
+- A slider with a unit.
+- One with `stepped`: a small tick at each `step`, and a larger one with a label at each of its `marks`, by default the ends and the middle.
+- A range, which takes an array as its value, and names each thumb with `thumbLabels`.
+- One that is disabled.
 
 <DemoSliderStates />
 
@@ -26,7 +35,7 @@ import { DemoSliderColor } from './demos/color'
 
 <DemoSliderColor.Title />
 
-`primary` drives every part: the track edge, indicator, thumb edge, ticks and value. `secondary` is unused.
+`primary` colors every part: the track, the thumb, the ticks and the value. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoSliderColor />
 
@@ -38,11 +47,35 @@ import { DemoSliderGrounds } from './demos/grounds'
 
 <DemoSliderGrounds.Title />
 
-The thumb face is `--role-halo`, the scope's step 1 on every ground and in both modes, ringed by its `--primary12` edge. In print the control is hidden and the slider prints as "Label: value".
+The thumb is filled with the ground’s lightest color, or its darkest in dark mode, so it stands out from the track on every ground.
 
 <DemoSliderGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="SLIDER-1">**Use it for about how much, never for an exact number.** It may stand beside a Number Field for the same value, never in place of one.</Rule>
+
+<Rule id="SLIDER-2">**The value is always there in text.** It stands at the end of the label’s row with its unit, “6 km”. While somebody drags, a chip over the thumb says it too.</Rule>
+
+<Rule id="SLIDER-3">**It is drawn in the text ink alone.** An open track with a 1 px `--role-rule` edge, filled with `--primary12` up to the thumb. The thumb is 20 × 28 px with a 2 px edge. No accent and no status color.</Rule>
+
+<Rule id="SLIDER-4">**Each thumb of a range has its own name.** “Minimum price” and “Maximum price”.</Rule>
+
+<Rule id="SLIDER-5">**Tick labels give way before they touch.** All of them show from a 768 px window, the ends and the midpoint below that, and the ends alone below 360 px. Labelled ticks are 12 px long, the others 6 px.</Rule>
+
+<Rule id="SLIDER-6">**Dragging makes the thumb’s edge 3 px.** Hover changes only its face.</Rule>
+
+<Rule id="SLIDER-7">**Disabled, it keeps its value and loses its fill.** The track and the thumb have dotted edges.</Rule>
+
+<Rule id="SLIDER-8">**It prints as its label and value.** “Walking Distance: 6 km”, without the track.</Rule>
+
+</Rules>
+
+See also [CONTROL-1](../../system/controls/page.mdx#CONTROL-1) (the size of a target), [STATE-1](../../system/states/page.mdx#STATE-1) (what hover may change) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (what only works on a screen).
 
 ## API Reference
 
@@ -55,8 +88,6 @@ import { TypesSlider, TypesSliderAdditional } from './types'
 <TypesSliderAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.10 (slider).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

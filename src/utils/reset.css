@@ -99,14 +99,16 @@
    * What is docked at the window's foot lies over the page [D281]. The page
    * scrolls what it goes to clear of it, a focused control as much as a link's
    * target, and has as much room past its end, so its last line can be read.
-   * 0 while nothing is docked: utils/dockedFoot.ts says how much there is.
+   * 0 while nothing is docked: utils/dockedFoot.ts says how much there is,
+   * --fgd-docked-cover with a toast on it, and --fgd-docked-over how much of it
+   * needs that room, where it isn't all.
    */
   :where(html) {
-    scroll-padding-block-end: var(--fgd-docked-foot, 0px);
+    scroll-padding-block-end: var(--fgd-docked-cover, var(--fgd-docked-foot, 0px));
   }
 
   :where(body) {
-    padding-block-end: var(--fgd-docked-foot, 0px);
+    padding-block-end: var(--fgd-docked-over, var(--fgd-docked-foot, 0px));
   }
 
   @media (--motionOK) {

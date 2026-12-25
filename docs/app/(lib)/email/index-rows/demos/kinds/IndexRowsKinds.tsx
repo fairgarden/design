@@ -46,14 +46,14 @@ export function IndexRowsKinds() {
               <IndexRowTitle>
                 <IndexRowTitleLink href={`${site}/stories/winter-drive`}>The winter drive fills the shelves early</IndexRowTitleLink>
               </IndexRowTitle>
-              <IndexRowMeta>News · 2 Dec 2026</IndexRowMeta>
+              <IndexRowMeta>News · Dec 2, 2026</IndexRowMeta>
               <IndexRowDek>Neighbors gave 12,400 pounds of food in three weeks, a month ahead of last year.</IndexRowDek>
             </IndexRow>
             <IndexRow>
               <IndexRowTitle>
                 <IndexRowTitleLink href={`${site}/stories/garden-beds`}>Why we rest the garden beds in winter</IndexRowTitleLink>
               </IndexRowTitle>
-              <IndexRowMeta>Garden notes · 24 Nov 2026</IndexRowMeta>
+              <IndexRowMeta>Garden notes · Nov 24, 2026</IndexRowMeta>
             </IndexRow>
           </IndexRowsList>
         </IndexRows>

@@ -17,9 +17,8 @@ import styles from './progress.module.css'
  *
  * Implementation (CSS Modules + CVA)
  * - Module: progress.module.css; CVA function `progress`.
- * - Axes: `kind` → bar | steps | ring | rail → `bar`, `steps`, `kindRing`
- *   (axis-prefixed: `ring` is also a part), `rail` (constructions per §8.9
- *   and §10.19) [D155]; `primary`, `secondary` → scales module classes (both;
+ * - Axes: `kind` → bar | steps | ring → `bar`, `steps`, `kindRing`
+ *   (axis-prefixed: `ring` is also a part; constructions per §8.9) [D155]; `primary`, `secondary` → scales module classes (both;
  *   `secondary` unused).
  * - Compound variants: none.
  * - Defaults: kind bar; color axes none [D133].
@@ -46,7 +45,6 @@ export const progress = cva(styles.base, {
       bar: styles.bar,
       steps: styles.steps,
       ring: styles.kindRing,
-      rail: styles.rail,
     },
     // Color axes: never defaulted, so an omitted prop inherits the scope [D133].
     primary: primaryScaleVariants,
@@ -57,7 +55,7 @@ export const progress = cva(styles.base, {
   },
 })
 
-/** The status part: a §1.5.4 glyph plus a word, in the status scale [D129]. */
+/** The status part: a glyph plus a word, in the status scale. */
 export const progressStatus = cva(styles.status, {
   variants: {
     status: {
@@ -80,20 +78,19 @@ export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
    * `bar` (default): an outlined 8 px track with a solid indicator; label
    * left, value right. `steps`: one outlined 12 px cell per step
    * (`max` − `min` cells), "2/4". `ring`: a 2 px arc beside its value.
-   * `rail`: the 2 px carousel position rail.
    */
   kind?: ProgressVariants['kind']
   /**
    * Primary Radix scale: track, indicator, label and value. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: ProgressVariants['primary']
   /** Secondary Radix scale: unused; status glyphs take their own scale. Never defaulted. */
   secondary?: ProgressVariants['secondary']
-  /** The label, in caps (`type-label`); author it in sentence case. */
+  /** The label, in caps (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode
   /**
-   * Formats the visible value (`type-data`): "62%", "3 of 5", "4.2 of 10
+   * Formats the visible value (`typeData`): "62%", "3 of 5", "4.2 of 10
    * GB". Default: the formatted value (a percentage) in the provider's
    * locale, or the figures "n/N" for `steps`. Pass `getAriaValueText` with
    * it to say the same words to assistive technology.

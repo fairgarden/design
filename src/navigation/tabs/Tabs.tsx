@@ -71,7 +71,7 @@ export const tabs = cva(styles.base, {
 type TabsVariants = VariantProps<typeof tabs>
 type TabValue = BaseTabs.Tab.Value
 
-/** Tab labels by value, so each panel can print its heading (§7.7). */
+/** Tab labels by value, so each panel can print its heading. */
 interface TabsLabels {
   labels: ReadonlyMap<TabValue, React.ReactNode>
   register: (value: TabValue, label: React.ReactNode) => () => void
@@ -96,8 +96,7 @@ type TabsVariantProps =
        * edge and a `--role-select-mark` label. Pass it on the light presets
        * only (paper, white); deep and saturated grounds mark the current cell
        * by the bar and weight alone. The label follows the secondary: its own
-       * contrast ink where that carries text on step 9, else `--primary12`
-       * (§1.4.7). Don't pass it with a crimson, gold, pink, red, ruby or tomato
+       * contrast ink where that carries text on step 9, else `--primary12`. Don't pass it with a crimson, gold, pink, red, ruby or tomato
        * secondary, whose step 9 carries no words. Default `false`.
        */
       filled?: boolean
@@ -108,7 +107,7 @@ export type TabsProps = Omit<BaseTabs.Root.Props, 'orientation'> &
   TabsVariantProps & {
     /**
      * Primary Radix scale: labels, bar, baseline and focus ring. Never
-     * defaulted; omitted, it inherits the scope [D133].
+     * defaulted; omitted, it inherits the scope.
      */
     primary?: TabsVariants['primary']
     /**
@@ -147,9 +146,9 @@ function useTravel(root: React.RefObject<HTMLDivElement | null>, bar: React.RefO
 }
 
 /**
- * Tabs for 2–6 peer panels on one page (§9.5): `TabsList` holding `TabsTab`s,
- * then one `TabsPanel` per tab. Labels are caps wayfinding (`type-label`),
- * authored in sentence case [D165]. Never use tabs for page-to-page
+ * Tabs for 2–6 peer panels on one page: `TabsList` holding `TabsTab`s,
+ * then one `TabsPanel` per tab. Labels are caps wayfinding (`typeLabel`),
+ * authored in sentence case. Never use tabs for page-to-page
  * navigation or sequential steps. In print the list hides and every panel
  * prints in order under its label. The root is an inline-size container, so
  * give it a width in shrink-to-fit contexts.
@@ -293,7 +292,7 @@ export type TabsTabProps = BaseTabs.Tab.Props & {
 }
 
 /**
- * One tab: an optional icon and a caps `type-label` label, at least
+ * One tab: an optional icon and a caps `typeLabel` label, at least
  * `--fgd-size-hit` tall. Inactive labels are `--role-muted` at weight 600,
  * the current label `--primary12` at 700 with the `--border-size-2-25` bar.
  * Prefer removing a tab to disabling it.
@@ -345,7 +344,7 @@ const beforeScripts = () => false
 /**
  * One panel, `--size-px-5` below the list, with no border. Panels stay in
  * the DOM while hidden (`keepMounted`, default `true`) so print can show
- * every panel in order, each under its label in `type-subhead`.
+ * every panel in order, each under its label in `typeSubhead`.
  */
 export function TabsPanel(props: TabsPanelProps) {
   const { label, value, keepMounted = true, className, children, ...rest } = props

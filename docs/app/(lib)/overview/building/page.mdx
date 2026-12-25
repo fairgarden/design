@@ -1,0 +1,194 @@
+# Building a component
+
+How a component is put together, from its folder to its tests. Read it before you add or change one here, or build a part of your own in an app by the same rules.
+
+## Rules
+
+<Rules>
+
+<Rule id="BUILD-1">**One component is one folder, one stylesheet and one CVA function.** `src/<category>/<name>/` holds `<Name>.tsx`, `<name>.module.css` and `index.ts`. It styles its own parts, never the inside of a component it uses.</Rule>
+
+<Rule id="BUILD-2">**A stylesheet reads role variables, tokens and the shared stylesheets, and nothing else.** Colors as in [COLOR-1](../../system/color/page.mdx#COLOR-1), the rest as in [TOKEN-1](../../system/tokens/page.mdx#TOKEN-1). A custom property of its own holds a size, never a color.</Rule>
+
+<Rule id="BUILD-3">**`primary`, `secondary` and `density` have no default.** [COLOR-3](../../system/color/page.mdx#COLOR-3) says why. No compound variant tests a color axis.</Rule>
+
+<Rule id="BUILD-4">**An axis has the name it has everywhere.** Look in the table before you add one. Never `intent`, `layout`, `color`, `tone`, `theme`, `mode` or `dark`.</Rule>
+
+<Rule id="BUILD-5">**A state is an attribute, never a variant.** Read what Base UI or ARIA already sets, in the `states` layer. A boolean variant is for a state that only the component knows, on an element Base UI doesn’t manage.</Rule>
+
+<Rule id="BUILD-6">**Every rule sits in its cascade layer.** Only `composes` stands outside them, at the top level, where every build tool accepts it.</Rule>
+
+<Rule id="BUILD-7">**A part reflows on its own width.** [LAYOUT-4](../../system/layout/page.mdx#LAYOUT-4) says what follows the window instead, and [LAYOUT-5](../../system/layout/page.mdx#LAYOUT-5) what has to work before a container query does. How to write one is [below](#reflow).</Rule>
+
+<Rule id="BUILD-8">**The server’s HTML is the final layout.** Nothing is measured to be placed, and nothing moves when scripts arrive. A script adds to what already works.</Rule>
+
+<Rule id="BUILD-9">**The root passes on everything.** It spreads the element’s own props, merges `ref`, appends `className` last, takes `render` where the element may change, and writes its scope’s attributes.</Rule>
+
+<Rule id="BUILD-10">**An inline style sets custom properties alone.** Set `--x` inline and give it to the real property in the stylesheet. Lint checks it.</Rule>
+
+<Rule id="BUILD-11">**The package belongs to no framework.** It imports nothing from Next, and an optional peer only where lint allows it. Navigation comes in through props.</Rule>
+
+<Rule id="BUILD-12">**A part is finished when its page, its demos and its tests are.** The list at the end of this page is what a reviewer goes through.</Rule>
+
+<Rule id="BUILD-13">**It all works in Baseline Widely available.** That is what Chrome, Edge, Firefox and Safari have all had for [30 months](https://web.dev/baseline). A newer feature is an extra: put it behind `@supports`, or use it only where nothing is lost without it. No words, state or action may depend on one.</Rule>
+
+</Rules>
+
+Every word is a prop too ([LOCALE-1](../../system/localization/page.mdx#LOCALE-1)), and every part says how it prints ([PRINT-1](../../system/print/page.mdx#PRINT-1)).
+
+## What each layer of the stack does
+
+| | Does | Never |
+| --- | --- | --- |
+| Base UI | Behavior, keys, focus, ARIA, portals, state attributes | Looks |
+| CSS Modules | Every style | A mode, a scale’s name, a literal color |
+| CVA | Turns typed props into the stylesheet’s classes | Holds a value, reads a state, gives a color a default |
+| Open Props and `--fgd-` | Every value that isn’t a color | A color |
+| The global stylesheet | Modes, grounds, roles, print’s colors | Styles a component’s part |
+
+## Files and parts
+
+```tsx filename=src/feedback/note/Note.tsx
+'use client'
+
+import * as React from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
+
+import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { useScopeAttributes } from '../../utils/scope'
+
+import styles from './note.module.css'
+
+export const note = cva(styles.base, {
+  variants: {
+    size: { sm: styles.sm, md: styles.md },
+    primary: primaryScaleVariants,
+    secondary: secondaryScaleVariants,
+  },
+  defaultVariants: { size: 'md' },
+})
+
+export type NoteProps = React.ComponentPropsWithRef<'p'> & VariantProps<typeof note>
+
+export function Note({ size, primary, secondary, className, ...rest }: NoteProps) {
+  const scope = useScopeAttributes()
+  return <p {...rest} {...scope} className={note({ size, primary, secondary, className })} />
+}
+```
+
+- **The root’s class is `base`.** Parts are named for what they are: `label`, `icon`, `indicator`, `popup`, `item`.
+- **Variant classes go on the root alone.** A part reacts through a descendant selector: `.outline .label`.
+- **A size class publishes a dimension**, such as `--button-height`, and `base` uses it.
+- **Values are camel case.** Where two axes share one, the class takes the axis’s name: `kindIcon`, `densityDefault`.
+- **Type, lines and patterns are composed** from `type.module.css`, `line.module.css` and `pattern.module.css`, never set by hand.
+- **Icons** come from [Icon](../../foundations/icon/page.mdx), as inline SVG in `currentColor`.
+- **A Base UI part’s props are the component’s props.** Extend them, and document each one you add with a comment. It becomes the page’s table.
+
+## Cascade layers
+
+`layers.css` names them once, first of all, and later ones win:
+
+| Layer | Holds |
+| --- | --- |
+| `reset` | The element reset |
+| `tokens` | Open Props and `--fgd-` values |
+| `theme` | The scales, light and dark |
+| `roles` | The role variables of each ground |
+| `base` | A component’s parts as they are |
+| `variants` | One class for each value of each axis |
+| `compounds` | Two values together |
+| `scales` | The classes of `primary` and `secondary`, so a given one wins over a variant’s own |
+| `states` | Hover, pressed, selected, disabled, focus, invalid |
+| `print` | What changes on paper |
+
+Within `states`, a press comes after the hover, so it is the one that shows.
+
+The reset hides `[hidden]` with `!important`, and among important rules the first layer wins. So a part that shows a hidden panel, as an Accordion does when scripts are off, writes that rule in `@layer reset`.
+
+## Axes
+
+| Axis | Values | For |
+| --- | --- | --- |
+| `kind` | The builds, by name: `block`, `entry` | How it is put together |
+| `variant` | `solid`, `outline`, `text`, or a look by name: `underline`, `segmented` | How loud it is |
+| `size` | A run out of `xs`, `sm`, `md`, `lg`, `xl` | The control’s height, or a mark’s size |
+| `density` | `compact`, `default`, `spacious` | The space around rows and in sections |
+| `status` | `info`, `success`, `warning`, `danger` | A meaning. It picks the secondary scale |
+| `primary`, `secondary` | Scale names | Color, never by default |
+| A boolean | A bare adjective: `iconOnly`, `framed`, `ruled` | One thing that is on or off, `false` by default |
+
+Offer only what a page needs. An axis that is always passed the same value isn’t one.
+
+## States
+
+| State | Read from | Looks as on |
+| --- | --- | --- |
+| Hover | `:hover` inside `@media (--fgd-hover)`, not while disabled or busy | [States and motion](../../system/states/page.mdx) |
+| Pressed | `:active`. For what turns on and off, `:active:not([data-released])` with `useReleaseMark` | The same page, with what a press leads into |
+| Focus | `:focus-visible`, `data-focused` in a field | [ACCESS-3](../../system/accessibility/page.mdx#ACCESS-3), the ring |
+| On, chosen, current | `data-pressed`, `data-checked`, `data-selected`, `aria-current`, `data-active` | A line, a weight or a glyph ([PRINCIPLE-2](../principles/page.mdx#PRINCIPLE-2)) |
+| Open | `data-popup-open` or `aria-expanded` on what opened it, `data-open` on what is open | The way it was pressed |
+| Highlighted by the keyboard | `data-highlighted` | A bar at the start |
+| Disabled | `data-disabled` | Muted, no fill, dotted edge, never `opacity` |
+| Invalid | `data-invalid` | A glyph and words, with the edge |
+| Busy | `aria-busy` | Its width held, its label “Saving…” |
+
+A touch browser keeps `:active` on a control for a moment after the tap. Without the release mark (`utils/useReleaseMark.ts`), a toggle you just turned on would look as if it were being turned off.
+
+Every hover needs an answer to a press, since touch has no hover. A test reads every stylesheet for it.
+
+## Reflow
+
+1. Write the narrow layout first, or one that needs no query: a wrapping row, or a grid of `auto-fit` tracks with a least width.
+2. Make the wrapper an inline-size container and name it: `container: card-grid / inline-size`. An element can’t query itself, so its parts do.
+3. Add `@container` rules over it, at the width where the content needs them. No `@supports`: a browser without them keeps the first layout.
+4. For the bar, a hero’s frame, a dialog or a page’s columns, use the custom media, such as `--md-n-above`. In an app, [write the query itself](../installation/page.mdx#media-queries-in-your-own-css).
+5. For large text, query the page. Stack a pair at `@container fgd-page (width < 22.5em)`, and a part that still fits in 320 px only at `20em`.
+
+## Color
+
+- **Read a role before a step**, and a step before anything else. Which role does which job is on [Color contract](../../system/color/page.mdx#role-variables).
+- **An action takes its scope’s action scale.** Its variant’s class sets each `--secondaryN` from the `--actionN` of the same step. A `secondary` that is passed still wins, from the `scales` layer.
+- **A part with a `status` gets its `secondary` from it.**
+- **Something that has to be light or dark** sits in a [Ground](../../foundations/ground/page.mdx) of the right `kind`. A stylesheet never says so itself.
+- **Fade between two opaque colors only.** What goes to or from no fill changes at once.
+
+## The print block
+
+Last in the stylesheet, in `@layer print`, inside `@media print`. It may:
+
+- hide what only works on a screen;
+- unfold what is closed, clipped or cut short;
+- thin an outline twin’s edge to `--border-size-1`, so rank survives;
+- keep the part whole with `break-inside: avoid`;
+- show an address or a value in words.
+
+## What its page and tests need
+
+| | Where | What |
+| --- | --- | --- |
+| Page | `docs/app/(lib)/<category>/<name>/page.mdx` | What it is in a sentence or two, a basic demo, its import, a demo for each choice, its System rules, its props |
+| Demos | `demos/<slug>/` beside it | First the simplest use, as somebody would copy it (`basic`). Then its kinds, its states, its colors, on three grounds |
+| Props | `types.ts` beside it | `createTypes` reads them from the code. `pnpm validate` in `docs/` writes the tables and the section’s index |
+| Server tests | `test/*.test.js` | What it renders without a browser. `test/props.tsx` checks that TypeScript asks for its words |
+| Browser tests | `test.ts` beside a demo | Its keys, its focus, what opens and closes, a screenshot |
+| Shared suites | `docs/app/basics`, `text-scale`, `rtl`, `states`, `print` | The basics and right-to-left suites find every demo by themselves. For large text, list the demo |
+| Email twin | `src/email/<name>/`, `docs/app/parity` | Only if messages need it ([EMAIL-1](../../system/email/page.mdx#EMAIL-1)) |
+
+Rules of its own are numbered from 1 with its folder’s name, as [BUTTON-2](../../actions/button/page.mdx#BUTTON-2) is. An email part’s start with `EMAIL-`. The one for print comes last. Don’t repeat a shared rule there. Link to its number.
+
+## Done when
+
+- The stylesheet holds no scale’s name, literal color, shadow, gradient, `opacity` or mode selector, and no px value a token has.
+- Each fill has an edge, and each lasting state changes a line, a weight or a glyph.
+- Words reach 4.5:1 and edges 3:1 on `paper`, a pastel, `forest` and a solid field, light and dark.
+- Its axes are in the table above, and no color or density has a default.
+- States come from attributes, hover sits inside `--fgd-hover`, and a press answers too.
+- It has a ring, a name, and targets of 44 px.
+- Every word is a prop, required where the part is nameless without it.
+- It works in every browser of [BUILD-13](#BUILD-13), at 320 px, at 300% text, with wide text spacing, right to left, and in forced colors.
+- Its server HTML is its final layout, and it reads with scripts off.
+- It prints from both modes, with nothing lost.
+- `ref`, `className`, `render` and the element’s own props reach the root.
+- `pnpm lint`, `pnpm test` and its browser tests pass.
+- The page, its demos and its rules say what it does now, and `CHANGELOG.md` has a line.

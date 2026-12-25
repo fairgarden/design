@@ -42,13 +42,13 @@ const glyph: Record<ConnectionStatus, Status> = { connected: 'success', attentio
 
 /** Props for Connections: `ul` props and the color axes. */
 export type ConnectionsProps = React.ComponentPropsWithRef<'ul'> & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The services connected, one to a row (§12.28). */
+/** The services connected, one to a row. */
 export function Connections(props: ConnectionsProps) {
   const { primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -74,7 +74,7 @@ export type ConnectionProps = {
   className?: string
 }
 
-/** One service and where it stands (§12.28). */
+/** One service and where it stands. */
 export function Connection(props: ConnectionProps) {
   const { name, logo, status, statusLabel, detail, actions, headingLevel = 3, className } = props
   const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4'

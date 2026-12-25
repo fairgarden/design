@@ -8,7 +8,7 @@ const presets = ['paper', 'forest', 'amber'] as const
 
 /**
  * The dot grid in --role-tint on a light ground and as the dot field on the
- * forest and amber fields [D177]: display type and one action on the dots,
+ * forest and amber fields: display type and one action on the dots,
  * any other text on a solid plate (a paper face, a light island inside a
  * field). On a white figure plate the dots take --role-hairline
  * (patternPlate).

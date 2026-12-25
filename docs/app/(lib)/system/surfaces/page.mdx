@@ -1,0 +1,119 @@
+# Surfaces
+
+What cards, plates and panels are made of, and how lines and flat color do the work that shadow does elsewhere.
+
+## Rules
+
+<Rules>
+
+<Rule id="SURFACE-1">**Nothing casts a shadow.** No glow, bevel, gloss or inner shadow, and no shadow with a hard edge. There are no elevation tokens. The table below has what to use in its place.</Rule>
+
+<Rule id="SURFACE-2">**A surface stays where it is.** It never lifts, moves or turns, under a pointer or when it is pressed. What changes on it is in [STATE-1](../states/page.mdx#STATE-1) and [STATE-3](../states/page.mdx#STATE-3).</Rule>
+
+<Rule id="SURFACE-3">**The weight of its edge ranks a surface.** 1 px for what is part of the page, 2 px for what opens over it from a control, 3 px for a dialog. On the page itself only the pieces in the table below go heavier.</Rule>
+
+<Rule id="SURFACE-4">**A container’s edge is `--role-edge`.** Ground sets it for each scope, so it is always strong enough to find. Never pick a step by eye, and never leave a face without one.</Rule>
+
+<Rule id="SURFACE-5">**A face is a ground, never a tint.** Nest a [Ground](../../foundations/ground/page.mdx) with `kind="face"`. Neighboring steps of a scale are 1.03 to 1.11:1 apart, so a tinted panel vanishes on the next screen and on paper.</Rule>
+
+<Rule id="SURFACE-6">**A soft fill is a state, never a surface.** `--primary3` to `5` say that something is hovered, highlighted or pressed, always with a line where it lasts.</Rule>
+
+<Rule id="SURFACE-7">**Two surfaces deep at most.** A field may hold a card, and a card a figure’s plate. If a third seems needed, space or a hairline should hold the parts together. A card never goes in a card ([PAGE-3](../../overview/guidelines/page.mdx#PAGE-3)).</Rule>
+
+<Rule id="SURFACE-8">**The kind of thing sets its radius.** Take it from the table below. A tighter or rounder corner isn’t a matter of taste, and two of one kind on a page never differ.</Rule>
+
+<Rule id="SURFACE-9">**An inner corner is the outer radius less the gap.** A photo 8 px inside a 20 px card has 12 px corners. Where that comes to nothing, the inner corner is square or `--radius-1`.</Rule>
+
+<Rule id="SURFACE-10">**What runs to the window’s edge is square there.** Use the `--radius-conditional-*` tokens on a card or a photograph that fills a phone’s width. They need no breakpoint.</Rule>
+
+<Rule id="SURFACE-11">**The block edge marks one family of cards to a page.** One to three featured cards have it. It never moves, grows or presses in.</Rule>
+
+<Rule id="SURFACE-12">**What lies over something hides it.** A label on a photograph or a map stands on a solid plate with an edge. No scrim, no blur, no frosted bar, no see-through card. Only the seam between two bands and the edge of a photograph are ever overlapped, never words.</Rule>
+
+<Rule id="SURFACE-13">**A halo has no edge, and never lies on a photograph.** It is 8 px of `--primary1` around a drawing, and 2 px of `--role-halo` around a label on a chart or a map.</Rule>
+
+<Rule id="SURFACE-14">**Nothing pretends to be a material.** No paper texture, torn edge, tape, clip, raised key or browser window. A device in a figure is a plain 1 px outline.</Rule>
+
+</Rules>
+
+[COLOR-4](../color/page.mdx#COLOR-4) (every fill has an edge) and [COLOR-6](../color/page.mdx#COLOR-6) (every color is opaque) hold for every surface.
+
+## In place of shadow and depth
+
+| For | Others use | Use |
+| --- | --- | --- |
+| Setting a card apart | A shadow | Space alone, or a face with a 1 px `--role-edge` |
+| Showing that a menu is over the page | A larger shadow | A `white` face with a 2 px `--primary12` edge |
+| Showing that a dialog comes first | A dimmed page | A 3 px `--primary12` edge, and a page that doesn’t answer |
+| Keeping a bar apart from what scrolls under it | Blur | A solid bar with a rule on its content side |
+| Making words readable on a photograph | A scrim | The words beside or below it, on the ground. A short label on a plate |
+| Showing a press | A button that sinks | The inverse pair, or a 2 px line |
+| Making one card stand out | A raised card | The block edge |
+| Parting a drawing from a busy ground | A drop shadow | A halo |
+
+## Edges
+
+| Surface | Edge | Radius |
+| --- | --- | --- |
+| Card or panel with a face, on a page ground | 1 px `--role-edge`, which is `--primary10` | 8 px |
+| The same in a field or the night band (a light island) | 1 px `--role-edge`, which is `--primary12` | 8 px |
+| Card with no face | None | 8 px, on its photograph |
+| Figure’s plate, technical frame | 1 px `--role-edge` | Square |
+| Field | 1 px `--primary12` | 8 px. 20 px on a [CTA Block](../../page/cta-block/page.mdx) and the [Newsletter](../../page/newsletter/page.mdx) card |
+| The page’s one framed field | 2 px `--primary12` | `--fgd-radius-feature` |
+| Menu, list, popover, preview card | 2 px `--primary12` | 8 px |
+| Tooltip | 2 px `--primary12` | 2 px |
+| Dialog | 3 px `--primary12` | 8 px. Square and without an edge as a phone’s full sheet |
+| Bar at the top of the window | 1 px `--role-rule`, under it | Square |
+| Bar or panel docked at its foot or its side | 2 px `--primary12`, on its content side | Square |
+| Framed quote, map of a place | 2 px `--primary12` | Square, 20 px |
+| A hero’s entry card, [Membership Card](../../content/membership-card/page.mdx) | 2 px `--primary12` | 8 px, 16 px |
+| Card with a block edge | 3 and 8 px `--primary12` | 20 px |
+
+A recommended or selected card is still the same surface. Its edge steps up to show the state ([States and motion](../states/page.mdx)), and the layout keeps still while it does.
+
+## Radii
+
+| Token | Value | For |
+| --- | --- | --- |
+| `--radius-0` | 0 | Tables, bands, plates, framed fieldsets, docked bars |
+| `--radius-1` | 2 px | Text fields, joined controls, tags, tooltips |
+| `--radius-2-25` | 8 px | Photographs, cards, panels, color fields, dialogs, code |
+| `--radius-2-75` | 12 px | The tabs of a [File Tabs](../../navigation/file-tabs/page.mdx) |
+| `--radius-3` | 16 px | The Membership Card, which has the shape of the one in a wallet |
+| `--radius-3-25` | 20 px | Block-edge cards, a call to action in a field, a map of a place, the card that crosses a seam |
+| `--fgd-radius-feature` | A seventh of the width, up to 64 px | The framed field |
+| `--radius-round` | A pill or a circle | Buttons, badges, chips, avatars |
+
+The rounder a surface, the louder it is. Data and technical figures are square.
+
+## Faces
+
+A face is white, or another page ground, laid on the ground around it. Its content takes its colors from the face.
+
+| Face | Preset | Where |
+| --- | --- | --- |
+| Card | `white` on a page ground, `paper` in a field or the night band | [Card](../../content/card/page.mdx) with `faced` |
+| Plate | `white` | Under a drawing, a chart or a specimen: [Figure](../../data/figure/page.mdx) with `kind="plate"` |
+| Overlay | `white`, always | [Overlay rules](../overlays/page.mdx) |
+| Sticker | `white`, as its halo | [Sticker](../../foundations/sticker/page.mdx) |
+
+- **Leave a card without a face where space does the job.** An article’s photo and title already belong together. Give it one where its parts don’t hold together by themselves, or where it stands on a pattern.
+- **A face on a page ground follows the mode.** In a field or on the night band it is a light island, and stays light.
+- **Padding is at least as large as the radius**, so that no word sits in a corner.
+
+## The block edge
+
+A featured card has an ink edge of 3 px, and of 8 px at its bottom and its end (`kind="block"` on Card). It is a border, not a shadow: ink on every ground, never gray, because a gray one would read as a shadow. It is the loudest a card can be, so use it for one to three cards of one kind, and leave the others plain. It prints with the same uneven edge.
+
+## Halos
+
+A halo is clear paper around something drawn, so the line stays readable on any ground.
+
+- **Around a sticker:** one shape around the whole drawing, 8 px out, with no sharp corners. It is a path in the asset, never a stroke, an outline or a blur.
+- **Around a label** on a chart or a map: a 2 px knockout in `--role-halo`.
+- **Around words:** an ornament or a leader stops 8 px short ([LINE-4](../lines/page.mdx#LINE-4)).
+
+## On paper
+
+Faces, fields and halos print white, and every edge prints black at its own weight. That is why a surface whose edge is missing isn’t finished: on paper it isn’t there. See [Print](../print/page.mdx).

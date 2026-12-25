@@ -1,6 +1,12 @@
 # FAQ
 
-The FAQ module: 4–15 independent questions and answers in a ruled Base UI Accordion, under a chapter-stack header.
+Questions people really ask, 4 to 15 of them, with each answer folded under its question.
+
+import { DemoFAQBasic } from './demos/basic'
+
+<DemoFAQBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -14,7 +20,7 @@ import {
 } from '@fairgarden/design/disclosure/faq'
 ```
 
-Questions are `h3` item heads in the display serif; answers are text serif within the reading measure. The first rule is the strong top under the header, and every item closes with a rule. Each question trails the disclosure glyph, which points inward when its answer is open. Several answers may be open at once, and every answer prints expanded. Don't use an FAQ for essential content or for steps, and never open items on hover.
+For reference that isn’t a question and its answer, use an [Accordion](../accordion/page.mdx). `FAQContact` is the line after the list, for somebody whose question isn’t there.
 
 ## Ruled and barred
 
@@ -22,7 +28,10 @@ import { DemoFAQVariants } from './demos/variants'
 
 <DemoFAQVariants.Title />
 
-`kind="ruled"` is the default. `barred` adds a `--border-size-2-25` bar at the start of each open item's row, a bolder line and never a fill. `kind="keyed"` leads each row with a block subject icon (`FAQItem icon`) and indents the answers; `kind="split"` puts the header in the left third of the page grid from 1024 px.
+- **`ruled`** (the default) is a list between rules, under a header in the middle.
+- **`barred`**, a prop to add to any kind, marks an open question with a bar.
+- **`keyed`** puts an icon before each question (`icon` on `FAQItem`).
+- **`split`** puts the header beside the questions from 1024 px.
 
 <DemoFAQVariants />
 
@@ -34,7 +43,7 @@ import { DemoFAQColor } from './demos/color'
 
 <DemoFAQColor.Title />
 
-`primary` recolors rules, questions, glyph and answers. `secondary` drives only the accent underlines: links inside answers and on the contact line, and a question's hover underline.
+`primary` recolors the rules, the questions, the arrows and the answers. `secondary` is only on underlines: of links, and of a question under a pointer.
 
 <DemoFAQColor />
 
@@ -46,11 +55,33 @@ import { DemoFAQGrounds } from './demos/grounds'
 
 <DemoFAQGrounds.Title />
 
-On saturated grounds keep an FAQ to five items with answers of 40 words or fewer.
+The rules, questions and arrows take each ground’s own ink.
 
 <DemoFAQGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="FAQ-1">**It is 4 to 15 questions that each stand alone.** Never the steps of a task, and never something everybody has to read.</Rule>
+
+<Rule id="FAQ-2">**Questions are in the display serif, answers in running text.** A question is an `h3`. Its answer keeps to 66 characters a line, and never runs in two columns.</Rule>
+
+<Rule id="FAQ-3">**The first rule is 2 px of ink, the rest 1 px.** One closes the list as well, as [LINE-7](../../system/lines/page.mdx#LINE-7) allows, because an open answer needs an end.</Rule>
+
+<Rule id="FAQ-4">**An open item never takes a fill.** The glyph turns. `barred` adds a 3 px ink bar at the row’s start edge, and every question keeps room for it.</Rule>
+
+<Rule id="FAQ-5">**Only a press opens an answer, and it closes no other.** Never open one on hover.</Rule>
+
+<Rule id="FAQ-6">**On a solid field it is five questions at most.** Keep the answers there to 40 words.</Rule>
+
+<Rule id="FAQ-7">**On paper every answer prints, under its own question.** The two stay on one sheet, and the glyphs and bars go.</Rule>
+
+</Rules>
+
+See also [ACCORDION-4](../accordion/page.mdx#ACCORDION-4) (the glyph for what folds), [TYPE-8](../../system/typography/page.mdx#TYPE-8) (66 characters to a line) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (answers show without JavaScript).
 
 ## API Reference
 
@@ -83,8 +114,6 @@ import { TypesFAQ, TypesFAQAdditional } from './types'
 <TypesFAQAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.5 (FAQ) and §10.13 (accordion).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

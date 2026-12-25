@@ -9,6 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
+  justify-items: start;
   gap: var(--size-px-2-5);
   min-inline-size: 0;
   padding: var(--size-px-5);
@@ -20,11 +21,4 @@
   font-family: var(--fgd-font-ui);
   font-size: var(--fgd-font-size-caption);
   font-weight: var(--font-weight-6);
-}
-
-.copy {
-  margin: 0;
-  font-family: var(--fgd-font-ui);
-  font-size: var(--fgd-font-size-body-ui);
-  line-height: var(--font-lineheight-3);
 }

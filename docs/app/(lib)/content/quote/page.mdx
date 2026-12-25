@@ -1,6 +1,12 @@
 # Quote
 
-Testimonials, pull quotes, blockquotes and epigraphs, composed as a `figure` with a `blockquote` and a `figcaption`.
+Somebody’s own words, set apart from yours: a testimonial, a line pulled out of an article, a passage from a book.
+
+import { DemoQuoteBasic } from './demos/basic'
+
+<DemoQuoteBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/quote'
 ```
 
-Quotes set in `type-quote`, the display italic, and attributions in caps sans: the name over the role, never joined by a pipe. Every part is the scope's one ink. Use curly quotes, keep testimonials to 40 words, and never fabricate or anonymize an attribution. A quote is never a heading, and quotes never go in a carousel.
+Put the words in `QuoteText`, and who said them in a `QuoteAttribution`. Type curly quotes yourself in the kinds that have marks.
 
 ## Kinds
 
@@ -20,27 +26,57 @@ import { DemoQuoteKinds } from './demos/kinds'
 
 <DemoQuoteKinds.Title />
 
-`kind` is required. `band` centers a testimonial that sits alone on its ground. `framed` draws a 2 px outline with a heavy open-quote glyph and takes an optional 40 px `QuotePortrait`. `pull` closes with a short rule and has no attribution; add `duplicate` when it repeats the article's text, which renders an `aside` hidden from assistive technology and drops it from print. `block` indents a quoted passage behind a 3 px rule; a linked `QuoteSource` holds a `Link`. `epigraph` is one or two lines of display bold italic with no marks.
+`kind` is required:
+
+| `kind` | What it is |
+| --- | --- |
+| `band` | A testimonial, large and in the middle, alone on its ground |
+| `framed` | A testimonial in a square outline, with a heavy “ and, if you have one, a small `QuotePortrait` |
+| `pull` | A line from the article itself, large, closed with a short rule. It has no attribution |
+| `block` | A quoted passage in the size of the text around it, set in behind a heavy rule. Link its `QuoteSource` with a [Link](../../actions/link/page.mdx) |
+| `epigraph` | One or two lines at the start of a chapter, in large italics, with no marks |
+
+Add `duplicate` to a `pull` that repeats words the reader finds in the article too. It becomes an `aside`.
 
 <DemoQuoteKinds />
 
 [See Demo](./demos/kinds/)
 
-## On paper, forest and clay
+## On grounds
 
 import { DemoQuoteGrounds } from './demos/grounds'
 
 <DemoQuoteGrounds.Title />
 
-Inside a deep field such as forest the frame and text turn light on their own. Saturated fields such as clay hold the band only, in their one ink.
+On a dark field, such as `forest`, the frame and the words turn light by themselves. On `clay` the band is in the field’s one ink.
 
 <DemoQuoteGrounds />
 
 [See Demo](./demos/grounds/)
 
-## Placement and print
+## System
 
-The hanging pull quote and 2-up framed testimonials are page-grid placements from 1024 px of viewport, set by the page template; the component has no container. In print the frame prints at 1.5 pt and the portrait in grayscale.
+<Rules>
+
+<Rule id="QUOTE-1">**A quote is somebody’s real words, with their real name.** Never make one up. Ask first, and write the name as they want it. Where a name could harm them, say who they are without it, “A tenant, name withheld”, and never leave the line out.</Rule>
+
+<Rule id="QUOTE-2">**A testimonial is 40 words at most.** An epigraph is one or two lines.</Rule>
+
+<Rule id="QUOTE-3">**Its words are in the display italic, except in a `block`.** A longer passage reads in the body’s type. A quote never stands in for a heading.</Rule>
+
+<Rule id="QUOTE-4">**The name is over the role, never joined to it by a pipe.** The name is in sans capitals. A quote has one ink, so place and case rank its words.</Rule>
+
+<Rule id="QUOTE-5">**A pull quote that repeats the text is there for the eye alone.** `duplicate` hides it from screen readers and leaves it out on paper. One with words of its own is read and printed.</Rule>
+
+<Rule id="QUOTE-6">**Quotes never go in a carousel.** Two framed ones may stand side by side from 1024 px of window. For more, choose.</Rule>
+
+<Rule id="QUOTE-7">**A solid field holds a `band` and no other kind.**</Rule>
+
+<Rule id="QUOTE-8">**On paper its frame is 1.5 pt, and it is never split.**</Rule>
+
+</Rules>
+
+See also [TYPE-9](../../system/typography/page.mdx#TYPE-9) (centered text is short), [TYPE-11](../../system/typography/page.mdx#TYPE-11) (curly quotes) and [TYPE-14](../../system/typography/page.mdx#TYPE-14) (rank with one ink).
 
 ## API Reference
 
@@ -74,8 +110,6 @@ import { TypesQuote, TypesQuoteAdditional } from './types'
 
 [See Types](./types.md)
 
-Specification: `DESIGN-SYSTEM.md` §12.8 (testimonial and quote).
-
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
     openGraph: {
@@ -83,7 +117,7 @@ export const metadata =
         {
           /* file://./../../../../public/content/quote/demos/grounds.png */
           url: '/content/quote/demos/grounds.png',
-          alt: 'Quote: on paper, forest and clay',
+          alt: 'Quote: on grounds',
         },
       ],
     },

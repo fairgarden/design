@@ -36,7 +36,7 @@ export function CTABlockKinds() {
         headline="Become a member and keep the gardens growing"
         support="Members fund seed, stewardship and the paths you walk."
         action={{ label: 'Join Today', href: 'https://example.org/join' }}
-        secondaryAction={{ label: 'Learn More', href: 'https://example.org/membership' }}
+        secondaryAction={{ label: 'See the Benefits', href: 'https://example.org/membership' }}
       />
       <CTABlock
         kind="saturated"
@@ -46,7 +46,7 @@ export function CTABlockKinds() {
       <CTABlock
         kind="framed"
         headline="Request a survey of your land"
-        action={{ label: 'Enquire', href: 'https://example.org/survey' }}
+        action={{ label: 'Ask About a Survey', href: 'https://example.org/survey' }}
       />
     </div>
   )

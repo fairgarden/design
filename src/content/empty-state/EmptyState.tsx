@@ -63,7 +63,7 @@ export const emptyState = cva(styles.base, {
 
 type EmptyStateVariants = VariantProps<typeof emptyState>
 
-/** The three empty-state builds (§12.16). */
+/** The three empty-state builds. */
 export type EmptyStateKind = 'framed' | 'inline' | 'illustrated'
 
 /** Props for EmptyState: `div` props, `render`, the kind, `filtered` and the color axes. */
@@ -72,7 +72,7 @@ export type EmptyStateProps = useRender.ComponentProps<'div'> & {
    * `framed` (default): a centered stack in a `line-dashed` frame (dashed
    * means provisional: a place not yet filled). `inline`: one sentence in
    * place of the content, no frame, inside dense panels. `illustrated`:
-   * framed, plus a §6.5 sticker (S size) in `EmptyStateDrawing`.
+   * framed, plus a sticker (S size) in `EmptyStateDrawing`.
    */
   kind?: EmptyStateKind
   /**
@@ -84,7 +84,7 @@ export type EmptyStateProps = useRender.ComponentProps<'div'> & {
   filtered?: boolean
   /**
    * Primary Radix scale: the frame, heading and text. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: EmptyStateVariants['primary']
   /**
@@ -145,7 +145,7 @@ export type EmptyStateDrawingProps = Omit<useRender.ComponentProps<'div'>, 'chil
   Pick<StickerProps, 'viewBox' | 'halo' | 'children'>
 
 /**
- * The drawing (`illustrated`): a §6.5 Sticker at `--fgd-size-art-s` with its
+ * The drawing (`illustrated`): a Sticker at `--fgd-size-art-s` with its
  * halo, decorative (`aria-hidden`); the spot size `--size-px-9` below
  * 360 px. Pass the asset's `viewBox`, its pre-expanded `halo` path and its
  * line art as children. The sticker brings its own `white` scope, so it
@@ -201,7 +201,7 @@ export function EmptyStateTrail(props: EmptyStateTrailProps) {
 /** Props for EmptyStateHeading: heading props and `render` (default `<h3>`). */
 export type EmptyStateHeadingProps = useRender.ComponentProps<'h3'>
 
-/** What is empty: `type-itemhead` in `--primary12`, centered. Renders `<h3>`. */
+/** What is empty: `typeItemhead` in `--primary12`, centered. Renders `<h3>`. */
 export function EmptyStateHeading(props: EmptyStateHeadingProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -216,7 +216,7 @@ export function EmptyStateHeading(props: EmptyStateHeadingProps) {
 export type EmptyStateTextProps = useRender.ComponentProps<'p'>
 
 /**
- * Why, and what to do next: `type-body-ui` in `--primary12`, at most 40ch.
+ * Why, and what to do next: `typeBodyUi` in `--primary12`, at most 40ch.
  * When a filter caused it, name the filter ("No events match 'Virtual'").
  */
 export function EmptyStateText(props: EmptyStateTextProps) {

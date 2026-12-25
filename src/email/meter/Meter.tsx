@@ -26,17 +26,17 @@ export interface MeterProps {
    * larger and pointed to. `ring`: a 2 px arc beside its value.
    */
   kind?: 'bar' | 'steps' | 'ordinal' | 'ring'
-  /** Primary Radix scale: track, indicator, ticks, stops and text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: track, indicator, ticks, stops and text. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused, so a meter never reads as a chart series. Never defaulted. */
   secondary?: RadixScale
-  /** The label, in caps (`type-label`); author it in sentence case. */
+  /** The label, in caps (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode
   /** Formats the value as Base UI's Meter does: `Intl.NumberFormat` options for `value` (a currency, say). Default: the percent of the range. */
   format?: Intl.NumberFormatOptions
   /** The locale `format` formats in. Default: the email's `lang`. */
   locale?: Intl.LocalesArgument
-  /** Formats the visible value (`type-data`): "62%", "$32,400 of $50,000". Default: the formatted value. */
+  /** Formats the visible value (`typeData`): "62%", "$32,400 of $50,000". Default: the formatted value. */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /** `ordinal` only: the stop labels in order (author them in sentence case; the caps are set). `min` becomes 0 and `max` the last index. */
   stops?: readonly string[]
@@ -135,7 +135,7 @@ function runs(fraction: number | null, threshold: number | null): Run[] {
 }
 
 /**
- * The Meter (§10.18; constructions §8.9) in email: a measured value in a
+ * The Meter in email: a measured value in a
  * known range, drawn in ink only, every part `--primary12` on the ground
  * and the value always in text — a campaign toward its goal ("$32,400 of
  * $50,000"), shifts filled, a level on an ordinal scale. Laid out as the web
@@ -516,7 +516,7 @@ function OrdinalStops(props: { stops: readonly string[]; active: number; typed: 
   )
 }
 
-/** The status: the §1.5.4 glyph in --role-status of its own status scale, then the word in type-caption --primary12. */
+/** The status: the glyph in --role-status of its own status scale, then the word in typeCaption --primary12. */
 function MeterStatusPart(props: { scope: EmailScope; status: MeterStatus; gap: boolean; children?: React.ReactNode }) {
   const { scope, status, gap, children } = props
   const { light, dark, print } = resolve(scope, componentNode(scope, { secondary: statusScales[status] }))

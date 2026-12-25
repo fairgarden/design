@@ -1,6 +1,12 @@
 # Toolbar
 
-A compact row of tools acting on one object or region: a list's count and actions, formatting controls, a context bar or the controls under a figure.
+A row of tools for one thing: a list, a figure, a document, a text that is being formatted.
+
+import { DemoToolbarBasic } from './demos/basic'
+
+<DemoToolbarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,21 +19,24 @@ import {
 } from '@fairgarden/design/navigation/toolbar'
 ```
 
-A Base UI Toolbar: one Tab stop enters it, arrow keys move within it, and it remembers the last focused item. `ToolbarButton` is a `text` Button by default, so its hover, press and focus come from the Button; disabled buttons stay focusable so their names can be read. Add a Toggle or a Menu trigger through `ToolbarItem`'s `render`, and a Link with `ToolbarLink`. Groups sit `--size-px-1` apart inside and divide with short vertical rules. The row takes the band's ground and has no face of its own. Avoid saturated fields, and never float a toolbar or stack two sticky bars.
+One Tab stop enters it, the arrow keys move within it, and it remembers where you were. `ToolbarButton` is a `text` Button. A Toggle or a Menu’s trigger goes in a `ToolbarItem`, as its `render`, and a link is a `ToolbarLink`. For words somebody has selected, use the [Text Toolbar](../text-toolbar/page.mdx).
 
-## List and figure toolbars
+## Kinds
 
 import { DemoToolbarKinds } from './demos/kinds'
 
 <DemoToolbarKinds.Title />
 
-`list` (the default) puts the mono count first and its actions at the end. `figure` spreads its groups under the figure. A toolbar reflows on its own width and never scrolls or wraps: below 768 px a `text` Button with an icon shows only its glyph, its label kept as the accessible name and shown in a tooltip, and `lowPriority` items leave the row for `ToolbarMore`, whose menu lists them again. From 768 px labels and low-priority items return and `ToolbarMore` goes. The root is an inline-size container named `toolbar`. Drag a frame's corner to watch the reflow.
+- **`list`** (the default) puts the count first and the actions at the end.
+- **`figure`** spreads its groups under a figure.
+- **`format`** is a row of icon toggles and buttons in groups, from the start.
+- **`context`** has tools at the start, a breadcrumb in the middle and a toggle at the end. With `docked` it stays at the top of the window, where it takes turns with the header.
+
+The demo has the first two. Mark the items the row can do without `lowPriority`, and list them again in the menu of `ToolbarMore`. The row answers to its own width: drag a frame’s corner to watch.
 
 <DemoToolbarKinds phone />
 
 [See Demo](./demos/kinds/)
-
-`format` is a start-aligned row of icon toggles and buttons in groups. `context` is the docked bar: pass `docked` for the top edge's one sticky bar, opaque on the band's ground with a rule on the content side; swap it with the header, never stack the two.
 
 ## On grounds
 
@@ -35,17 +44,39 @@ import { DemoToolbarGrounds } from './demos/grounds'
 
 <DemoToolbarGrounds.Title />
 
-Items keep their own roles: labels in the text ink, glyphs in the glyph role, separators and the bottom rule in the rule role.
+On every ground the labels are in the text ink, the glyphs in the accent or the ground’s one ink, and the separators and the bottom rule in the line color.
 
 <DemoToolbarGrounds phone />
 
 [See Demo](./demos/grounds/)
 
-In print the toolbar is hidden. Pass `caption` to print the state it carries as one line in its place, such as "54 items · Sorted by name".
-
 ## Outline morph
 
-The "…" overflow's menu opens with the Menu's outline morph: the button's ring, or by pointer its box, grows into the menu's frame. `ToolbarMore` takes `morph={false}`, which opens and closes the menu at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The menu of the “…” grows out of its button. `ToolbarMore` takes `morph={false}`, which opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+
+## System
+
+<Rules>
+
+<Rule id="TOOLBAR-1">**A toolbar acts on one object or region, and stands at it.** Over its list or its text, or under its figure. It never floats.</Rule>
+
+<Rule id="TOOLBAR-2">**It has no face and no frame.** The row is 48 px tall, straight on the ground of its band. Docked, it is opaque in that same ground, with a 1 px rule on its content side. Keep it off the solid fields.</Rule>
+
+<Rule id="TOOLBAR-3">**Its tools are quiet.** Each is a `text` Button with an icon and a word. Take `outline` for one whose word has to stay on a phone.</Rule>
+
+<Rule id="TOOLBAR-4">**Tools in a group stand 4 px apart.** The group reads as one control, so [LAYOUT-13](../../system/layout/page.mdx#LAYOUT-13)’s 8 px don’t apply inside it. A short rule divides two groups. It is 1 px in `--role-rule`, 20 px tall, and hides beside a Toggle that is on.</Rule>
+
+<Rule id="TOOLBAR-5">**A tool that is off can still be focused.** That way its name can be read, and somebody learns that it is there.</Rule>
+
+<Rule id="TOOLBAR-6">**Where it is narrow, icons stay and words go.** Below 768 px of its own width a word becomes a tooltip and stays the name, and what matters least goes into the “…” menu.</Rule>
+
+<Rule id="TOOLBAR-7">**It never scrolls sideways.** It wraps onto another row only on a phone in large text.</Rule>
+
+<Rule id="TOOLBAR-8">**On paper only what it had set is printed.** Pass that as `caption`: “54 items · Sorted by name”. Without one, nothing prints.</Rule>
+
+</Rules>
+
+See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at a time at the top), [OVERLAY-12](../../system/overlays/page.mdx#OVERLAY-12) (a tooltip holds only extras) and [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up).
 
 ## API Reference
 
@@ -84,8 +115,6 @@ import { TypesToolbar, TypesToolbarAdditional } from './types'
 <TypesToolbarAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.11 (toolbar), §9.12 (separators) and §5.10.2 (reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -83,7 +83,7 @@ export type SkeletonProps = useRender.ComponentProps<'span'> & {
    * seen or used until it has loaded.
    */
   children?: React.ReactNode
-  /** Primary Radix scale: the ink mixed into the ground. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the ink mixed into the ground. Never defaulted; omitted, it inherits the scope. */
   primary?: SkeletonVariants['primary']
   /** Secondary Radix scale, accepted for the shared contract; no part uses it. */
   secondary?: SkeletonVariants['secondary']

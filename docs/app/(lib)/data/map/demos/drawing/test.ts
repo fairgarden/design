@@ -262,7 +262,7 @@ test('drawing leaves the browser its own shortcuts', async ({ page }) => {
 
 test('drawing patterns keep one pitch, from the server HTML on', async ({ page, browser }) => {
   // How large each area pattern is drawn, against the drawing it fills. The pitch is a screen
-  // size (§8.10), so it depends on the frame's width: CSS measures that, not script, or the
+  // size, so it depends on the frame's width: CSS measures that, not script, or the
   // hatch would be redrawn at another density as the page hydrates.
   const pitches = (scope: Page) =>
     scope

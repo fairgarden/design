@@ -18,7 +18,7 @@ import styles from './ornament.module.css'
  * decorative (`aria-hidden`): whatever state they show is also in words.
  */
 
-/** The §4.7 marker set: origin ○, waypoint ×, terminal ▷ and current ●. */
+/** The marker set: origin ○, waypoint ×, terminal ▷ and current ●. */
 export type MarkerKind = 'origin' | 'waypoint' | 'terminal' | 'current'
 
 /** Origin and terminal sizes: on a trail (5 / 6 px) or a timeline (8 px). */
@@ -26,7 +26,7 @@ export type MarkerSize = 'trail' | 'timeline'
 
 const r = (value: number) => Math.round(value * 100) / 100
 
-/** A marker's box in px: its token size (§1.5.16). */
+/** A marker's box in px: its token size. */
 function markerPx(kind: MarkerKind, size: MarkerSize): number {
   if (kind === 'waypoint') return MARKER_PX.waypoint
   if (kind === 'current') return MARKER_PX.current
@@ -88,7 +88,7 @@ export type MarkerProps = Omit<React.SVGProps<SVGSVGElement>, 'children' | 'ref'
 }
 
 /**
- * A §4.7 marker (`marker-origin`, `marker-waypoint`, `marker-terminal`,
+ * A marker (`marker-origin`, `marker-waypoint`, `marker-terminal`,
  * `marker-current`) as its own inline SVG, drawn in `currentColor` at its
  * token size. Decorative; say the state in words.
  */
@@ -120,8 +120,8 @@ export type MarkerIndexProps = Omit<React.ComponentPropsWithRef<'span'>, 'childr
 }
 
 /**
- * `marker-index` (§4.7.5, §8.10): a 24 px numbered circle, a `--primary1`
- * face with a `--primary12` edge and a zero-padded `type-label` numeral.
+ * `marker-index`: a 24 px numbered circle, a `--primary1`
+ * face with a `--primary12` edge and a zero-padded `typeLabel` numeral.
  * Numbering runs continuously across one figure.
  */
 export function MarkerIndex(props: MarkerIndexProps) {
@@ -141,7 +141,7 @@ export type MarkerRankProps = Omit<React.ComponentPropsWithRef<'span'>, 'childre
 }
 
 /**
- * The rank numeral of a ranked list (§8.4, §12.11): `type-body-ui` data
+ * The rank numeral of a ranked list: `typeBodyUi` data
  * numerals in `--role-muted`, no period, end-aligned in a 2.5ch column.
  */
 export function MarkerRank(props: MarkerRankProps) {
@@ -153,7 +153,7 @@ export function MarkerRank(props: MarkerRankProps) {
   )
 }
 
-/** The trail library shapes built so far (§4.7.1). */
+/** The trail library shapes built so far. */
 export type TrailShape = 'short-tail' | 'entry'
 
 interface TrailPoint {
@@ -208,7 +208,7 @@ export type OrnamentTrailProps = Omit<React.SVGProps<SVGSVGElement>, 'children' 
 }
 
 /**
- * `ornament-trail` (§4.7.1): the system's signature line ornament, a
+ * `ornament-trail`: the system's signature line ornament, a
  * freehand `line-dashed` path in `--role-accent` (`--primary12` on the
  * saturated fields) from a `marker-origin` circle to a `marker-terminal`
  * triangle. The element's one ornament; decorative (`aria-hidden`).
@@ -259,31 +259,31 @@ const BLOB_PATH =
   'M136 65C135.9 78.1 130.2 93.3 120.2 104C110.3 114.8 90.6 127.1 76.3 129.5C61.9 132 46.1 125.9 34.2 118.8C22.3 111.7 9.3 100.1 4.7 87C0.2 73.9 1.4 53.6 7 40.2C12.5 26.8 25.4 12.6 38.2 6.6C51 0.5 70.1 0.7 84 3.8C97.8 7 112.4 15.2 121 25.4C129.7 35.6 136.1 51.9 136 65Z'
 const BLOB_UNDER = 'translate(68 65) rotate(8) scale(1.04) translate(-68 -65)'
 
-/** The grounds that take the mount (§6.6, §1.5.16): the page grounds and the night band. */
+/** The grounds that take the mount: the page grounds and the night band. */
 const MOUNT_TONES: ReadonlySet<Tone> = new Set<Tone>(['light-base', 'tinted', 'dark-base'])
 
 /** Props for OrnamentBlob: `span` props, the mark and the secondary override. */
 export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'children'> & {
   /**
    * The mark centred on the front disc, drawn in the text-safe ink on step 9
-   * (`currentColor` is `--role-solid-label` [D208]): a logo, a block icon or
+   * (`currentColor` is `--role-solid-label`): a logo, a block icon or
    * a stat numeral, about 42% of the disc's width (57 px).
    */
   children?: React.ReactNode
   /**
    * Secondary Radix scale: both discs (steps 9 and 7) and the mark's ink on
-   * them. Never defaulted; omitted, it inherits the scope [D133].
-   * On a pastel, `green` keeps the brand green (verified on all six, §6.6).
+   * them. Never defaulted; omitted, it inherits the scope.
+   * On a pastel, `green` keeps the brand green (verified on all six).
    */
   secondary?: RadixScale
 }
 
 /**
- * `ornament-blob` (§6.6, §1.5.16): the blob mount, a flat hand-cut disc
+ * `ornament-blob`: the blob mount, a flat hand-cut disc
  * in `--secondary9` over a larger, turned under-disc in `--secondary7`,
- * holding a centred mark in `--role-solid-label` [D208]. Once per page, at a
+ * holding a centred mark in `--role-solid-label`. Once per page, at a
  * fixed 136 × 130 px. On `forest` and the solid fields the mount is omitted
- * and the bare mark takes the scope's one ink [D14, D162]. In print the
+ * and the bare mark takes the scope's one ink. In print the
  * discs drop and the mark prints black. Decorative: the discs are
  * `aria-hidden`; give a meaningful mark its own text alternative.
  */

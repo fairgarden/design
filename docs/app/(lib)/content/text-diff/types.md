@@ -46,8 +46,7 @@ type ReturnValue = string;
 
 ### TextDiff
 
-Two versions of a text compared paragraph by paragraph and word by word
-(§12.23): a redline inline, or the two versions side by side. Long
+Two versions of a text compared paragraph by paragraph and word by word: a redline inline, or the two versions side by side. Long
 unchanged stretches can fold. `diffText` gives the same comparison as
 data.
 
@@ -66,7 +65,7 @@ data.
 | kind               | `TextDiffKind \| 'inline'`                                                                                                                                                                                                                                                                                                                         | -       | `inline` (default): one text, each deletion struck through just&#xA;before its insertion, double-underlined: a redline. `split`: the two&#xA;versions side by side, a paragraph to a row, so a reader can follow&#xA;either one; one above the other below 768 px of container.                                                                                                |
 | markLabel          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Read out before each mark, and hidden on screen: "Commented:". `null` leaves it out, where an aside says it.                                                                                                                                                                                                                                                                   |
 | marks              | `TextMark[]`                                                                                                                                                                                                                                                                                                                                       | -       | Words to highlight, such as those somebody commented on. A mark's&#xA;paragraphs are the rows of the comparison, from 0, and its `from`&#xA;and `to` count the characters of `rowText`. A marked paragraph&#xA;doesn't fold.                                                                                                                                                   |
-| primary            | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                          |
+| primary            | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                                  |
 | rowIdPrefix        | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Gives each paragraph an `id` to link to: `changes` makes `changes-1` and on.                                                                                                                                                                                                                                                                                                   |
 | rows               | `TextDiffRow[]`                                                                                                                                                                                                                                                                                                                                    | -       | -                                                                                                                                                                                                                                                                                                                                                                              |
 | secondary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: a fold's hover underline (`--role-accent`). The marks don't take it: an insertion's line is `--role-success-text`. Never defaulted.                                                                                                                                                                                                                     |
@@ -84,7 +83,7 @@ type textDiff = textDiff;
 
 ### TextDiffKind
 
-The two Text Diff builds (§12.23).
+The two Text Diff builds.
 
 ```typescript
 type TextDiffKind = 'inline' | 'split';
@@ -311,7 +310,7 @@ type TextDiffProps = (
   deletedLabel: React.ReactNode;
   /** Read out before each insertion: "Inserted:". */
   insertedLabel: React.ReactNode;
-  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'ruby'
     | 'olive'

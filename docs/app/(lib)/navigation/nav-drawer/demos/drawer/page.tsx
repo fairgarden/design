@@ -1,6 +1,6 @@
 import * as React from "react";
-import { DemoNavDrawerBasic } from ".";
+import { DemoNavDrawerSite } from ".";
 
 export default function Page() {
-  return <DemoNavDrawerBasic />;
+  return <DemoNavDrawerSite />;
 }

@@ -1,12 +1,18 @@
 # Stat
 
-The stat block in email: one to four sourced impact numbers, a hero numeral on its mount, or a figure in running text.
+One to four numbers in an email that say what was achieved: meals served, trees planted, money raised.
+
+import { DemoEmailStatBasic } from './demos/basic'
+
+<DemoEmailStatBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { StatBlock, Stat } from '@fairgarden/design/email/stat'
 ```
 
-The same three kinds, type roles and rules as the web block, resolved where the block sits. A row lays out as the web's does at the email's widths: two or four stats 2-up at 600 px (1-up when a figure runs past 5 characters), one or three 1-up, and every stat 1-up below 480 px. The hero's mount is a plain disc, since inline SVG doesn't survive Gmail or Outlook on Windows; the delta's ▲ and ▼ are drawn in borders, so they show in Gmail too.
+Give each its source. The kinds are the web [Stat](../../data/stat/page.mdx)’s. On a phone each number is on a line of its own.
 
 ## Impact numbers
 
@@ -14,7 +20,7 @@ import { DemoEmailStatImpact } from './demos/impact'
 
 <DemoEmailStatImpact.Title />
 
-Give every stat a label, a unit where one applies, and a source. Four stats set every figure compact.
+With four numbers, all are in the small size.
 
 <DemoEmailStatImpact />
 
@@ -26,11 +32,21 @@ import { DemoEmailStatHero } from './demos/hero'
 
 <DemoEmailStatHero.Title />
 
-One hero per email, on a light ground or the night band; an inline stat sits in a Text.
+`kind="hero"` sets one number large, on a disc. `kind="inline"` sets one in a [Text](../text/page.mdx).
 
 <DemoEmailStatHero />
 
 [See Demo](./demos/hero/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-STAT-1">**Two or four stats make a row, with five characters to a figure.** “3,000”, “$2.4M”. They stand two across. One or three, or a longer figure, stand under one another at every width.</Rule>
+
+</Rules>
+
+See also [Stat](../../data/stat/page.mdx) on the web, whose rules hold here too (one `hero`, and where it may stand, [STAT-5](../../data/stat/page.mdx#STAT-5) and [STAT-6](../../data/stat/page.mdx#STAT-6)), [DATA-12](../../system/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [DATA-11](../../system/information/page.mdx#DATA-11) (change is a sign, a number and what it is compared with).
 
 ## API Reference
 
@@ -49,5 +65,3 @@ import { TypesEmailStat, TypesEmailStatAdditional } from './types'
 <TypesEmailStatAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.10 (stat block) and §8.8 (stat typography); the web Stat is [Data › Stat](../../data/stat/page.mdx).

@@ -11,7 +11,7 @@ function Pair() {
       <Button href="https://example.org/donate" variant="solid">
         Donate Now
       </Button>
-      <Button href="https://example.org/about">Learn More</Button>
+      <Button href="https://example.org/about">Read Our Story</Button>
     </Inline>
   )
 }

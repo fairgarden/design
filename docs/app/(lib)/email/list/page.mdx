@@ -1,22 +1,30 @@
 # List
 
-A bulleted or numbered list for email, set as the web's prose lists.
+A list with bullets or numbers in an email.
+
+import { DemoEmailListKinds } from './demos/kinds'
+
+<DemoEmailListKinds />
+
+[See Demo](./demos/kinds/)
 
 ```tsx
 import { List } from '@fairgarden/design/email/list'
 ```
 
-Email only: on the web, lists are prose, set by the MDX map. Each child is an item: a string, or inline content with links. Items take `type-body` (or `type-body-ui` with `type="bodyUi"`) in `--primary12`, with a `--size-px-5` indent and `--size-px-1` between them.
+Each child is an item: a string, or words with links in them. `type="bodyUi"` sets the items in the UI face. On the web a list is plain prose and needs no part.
 
-## Bullets and numbers
+## System
 
-import { DemoEmailListKinds } from './demos/kinds'
+<Rules>
 
-<DemoEmailListKinds.Title />
+<Rule id="EMAIL-LIST-1">**A List holds words.** A label with its value goes in a [Spec List](../spec-list/page.mdx), and things to open go in [Index Rows](../index-rows/page.mdx).</Rule>
 
-<DemoEmailListKinds />
+<Rule id="EMAIL-LIST-2">**Number the items only where their order matters.** Steps and ranks take `number`. Everything else keeps the bullets.</Rule>
 
-[See Demo](./demos/kinds/)
+</Rules>
+
+See also [TYPE-9](../../system/typography/page.mdx#TYPE-9) (a list aligns to the start) and [TYPE-12](../../system/typography/page.mdx#TYPE-12) (a link in running text is underlined).
 
 ## API Reference
 

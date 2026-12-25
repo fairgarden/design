@@ -41,7 +41,7 @@ type SpecListVariants = VariantProps<typeof specList>
 export type SpecListProps = React.ComponentPropsWithRef<'dl'> & {
   /**
    * Primary Radix scale: labels, leaders and values. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: SpecListVariants['primary']
   /** Secondary Radix scale: unused. Never defaulted. */
@@ -57,7 +57,7 @@ export function SpecList(props: SpecListProps) {
 
 /** Props for SpecListItem: `div` props and the label. */
 export type SpecListItemProps = React.ComponentPropsWithRef<'div'> & {
-  /** The caps label (`type-label`); author it in sentence case. */
+  /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode
 }
 

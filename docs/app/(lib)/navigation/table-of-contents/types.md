@@ -6,10 +6,10 @@
 
 ### TableOfContents
 
-The page's contents \[D202, D203].
+The page's contents.
 
-`kind="list"` (default): a `nav` named by its caps heading (`type-label`)
-over an `ol` of in-page links in `type-caption`, H2s at the top level and
+`kind="list"` (default): a `nav` named by its caps heading (`typeLabel`)
+over an `ol` of in-page links in `typeCaption`, H2s at the top level and
 H3 and H4 nested on the --role-hairline guide. The section in view
 (`activeId`) takes `aria-current="location"`, the --border-size-2-25
 start-edge bar and weight 700; every entry reserves that weight's box, so
@@ -21,7 +21,7 @@ the same list in an anchored panel about a third of the viewport tall,
 scrolled inside so the section in view sits centered and marked, with
 focus on it; following an entry goes to its heading and closes the
 panel; Escape and an outside press close it and focus returns to the
-bar. The bar's ring or edge morphs into the panel's frame \[D204].
+bar. The bar's ring or edge morphs into the panel's frame.
 
 Presentational: pair it with `useActiveHeading` for scrollspy. The docs
 layout shows the list in a sticky column from --xl-n-above and the bar,
@@ -30,20 +30,20 @@ in print.
 
 **TableOfContents Props:**
 
-| Prop       | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                  |
-| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| label      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The visible heading (the bar's label) and the landmark's name: "On this page".                                                                                                                                               |
-| activeId   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The id of the section in view: its entry takes `aria-current="location"`,&#xA;and the bar names it. Pass `useActiveHeading(ids)` for scrollspy.&#xA;Omitted, no entry is marked and the bar names the first section.         |
-| items      | `TableOfContentsItem[]`                                                                                                                                                                                                                                                                                                                            | -       | The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it).                                                                                                                                      |
-| kind       | `'list' \| 'bar' \| null`                                                                                                                                                                                                                                                                                                                          | -       | `list` (default): the full list. `bar`: one line naming the section in&#xA;view, which opens the list in an anchored panel. Omitted, a host's&#xA;`TableOfContentsContext` may set it (the docs layout does).                |
-| morph      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | With `kind="bar"`: the outline morph, the bar's ring or edge growing&#xA;into the panel's frame on open and back on close \[D204]. Default&#xA;`true`; it never runs under reduced motion, in forced colors or in&#xA;print. |
-| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted \[D133].                                                                                                                                                                       |
-| renderLink | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor. Default: a plain `<a href="#id">`, which scrolls and writes the hash.                                                                                                                                    |
-| secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                                                             |
+| Prop       | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                          |
+| :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| label      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The visible heading (the bar's label) and the landmark's name: "On this page".                                                                                                                                       |
+| activeId   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The id of the section in view: its entry takes `aria-current="location"`,&#xA;and the bar names it. Pass `useActiveHeading(ids)` for scrollspy.&#xA;Omitted, no entry is marked and the bar names the first section. |
+| items      | `TableOfContentsItem[]`                                                                                                                                                                                                                                                                                                                            | -       | The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it).                                                                                                                              |
+| kind       | `'list' \| 'bar' \| null`                                                                                                                                                                                                                                                                                                                          | -       | `list` (default): the full list. `bar`: one line naming the section in&#xA;view, which opens the list in an anchored panel. Omitted, a host's&#xA;`TableOfContentsContext` may set it (the docs layout does).        |
+| morph      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | With `kind="bar"`: the outline morph, the bar's ring or edge growing&#xA;into the panel's frame on open and back on close. Default&#xA;`true`; it never runs under reduced motion, in forced colors or in&#xA;print. |
+| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted.                                                                                                                                                                       |
+| renderLink | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor. Default: a plain `<a href="#id">`, which scrolls and writes the hash.                                                                                                                            |
+| secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                                                     |
 
 ### useActiveHeading
 
-Scrollspy for a table of contents \[D202]: the id of the heading whose
+Scrollspy for a table of contents: the id of the heading whose
 section is in view, for `TableOfContents`' `activeId`. An
 IntersectionObserver watches the headings against a band from the root's
 top edge down to `line`; each time one crosses the line the hook takes
@@ -157,14 +157,14 @@ type TableOfContentsProps = {
   kind?: 'list' | 'bar' | null;
   /**
    * With `kind="bar"`: the outline morph, the bar's ring or edge growing
-   * into the panel's frame on open and back on close [D204]. Default
+   * into the panel's frame on open and back on close. Default
    * `true`; it never runs under reduced motion, in forced colors or in
    * print.
    */
   morph?: boolean;
   /** Builds each anchor. Default: a plain `<a href="#id">`, which scrolls and writes the hash. */
   renderLink?: (href: string) => ReactElement;
-  /** Override the scope's primary. Never defaulted [D133]. */
+  /** Override the scope's primary. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'

@@ -6,9 +6,8 @@
 
 ### Form
 
-A Base UI Form, one column at `--size-sm`. Base UI validates on submit,
-then re-validates failed fields as they change (§10.2 asks for blur;
-pass `validationMode="onBlur"` to a Field that should wait for it).
+A Base UI Form, one column at `--fgd-container-step`. Base UI validates on submit,
+then re-validates failed fields as they change (pass `validationMode="onBlur"` to a Field that should wait for it).
 Order: an optional `FormSummary`, fields and fieldsets, then
 `FormActions`. A closed Accordion or Collapsible panel opens when a field
 inside it fails, so the failing field can take focus.
@@ -18,7 +17,7 @@ inside it fails, so the failing field can take focus.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                             |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | busy      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | While the submission is pending: the form is `inert` and&#xA;`aria-busy`, and focus returns to where it was submitted from after,&#xA;unless the person has done something since. Give the solid submit its "-ing…" label ("Sending…"). |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: structure and inherited control roles. Never defaulted \[D133].                                                                                                                                                    |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: structure and inherited control roles. Never defaulted.                                                                                                                                                            |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: accepted, unused.                                                                                                                                                                                                |
 | className | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Extra class names, added after the module's own.                                                                                                                                                                                        |
 
@@ -26,16 +25,16 @@ inside it fails, so the failing field can take focus.
 
 The action row, `--size-px-5` below the last field. Author the solid
 submit (`size="lg"`) last: it shows first and full width at base, and
-last (rightmost) from `--md-n-above` \[D106].
+last (rightmost) from `--md-n-above`.
 
 ### FormRow
 
-A short pair, such as city and postcode: a 2:1 row that stacks when both
+A short pair, such as city and postal code: a 2:1 row that stacks when both
 fields do not fit, and always shares the row from 480 px of form width.
 
 ### FormSummary
 
-The error summary at the top of the form (§10.2): the danger Alert with
+The error summary at the top of the form: the danger Alert with
 a heading and a link to each failing field. Render it only while there
 are errors; it takes focus when it appears.
 
@@ -44,7 +43,7 @@ are errors; it takes focus when it appears.
 | Prop      | Type                 | Default | Description                                                      |
 | :-------- | :------------------- | :------ | :--------------------------------------------------------------- |
 | errors\*  | `FormSummaryError[]` | -       | The failing fields, each a link that moves focus to its control. |
-| title\*   | `React.ReactNode`    | -       | The heading, in `type-subhead`: "Fix 2 fields to continue".      |
+| title\*   | `React.ReactNode`    | -       | The heading, in `typeSubhead`: "Fix 2 fields to continue".       |
 | className | `string`             | -       | Extra class names, added after the module's own.                 |
 
 ## Additional Types
@@ -77,7 +76,7 @@ type FormProps<Values extends Record<string, unknown> = Record<string, unknown>>
    * unless the person has done something since. Give the solid submit its "-ing…" label ("Sending…").
    */
   busy?: boolean;
-  /** Primary Radix scale: structure and inherited control roles. Never defaulted [D133]. */
+  /** Primary Radix scale: structure and inherited control roles. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -163,7 +162,7 @@ Props for FormSummary.
 
 ```typescript
 type FormSummaryProps = {
-  /** The heading, in `type-subhead`: "Fix 2 fields to continue". */
+  /** The heading, in `typeSubhead`: "Fix 2 fields to continue". */
   title: React.ReactNode;
   /** The failing fields, each a link that moves focus to its control. */
   errors: FormSummaryError[];

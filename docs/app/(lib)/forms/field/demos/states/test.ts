@@ -27,7 +27,7 @@ async function openDemo(page: Page) {
     demo,
     email: demo.getByRole('textbox', { name: 'Email Address', exact: true }),
     phone: demo.getByRole('textbox', { name: 'Phone Number (optional)', exact: true }),
-    postcode: demo.getByRole('textbox', { name: 'Postcode', exact: true }),
+    postcode: demo.getByRole('textbox', { name: 'Postal Code', exact: true }),
     member: demo.getByRole('textbox', { name: 'Member Number', exact: true }),
   }
 }
@@ -55,17 +55,17 @@ test('states shows rest, optional, invalid and disabled fields', async ({ page }
   await expect(demo.getByText('*')).toHaveCount(0)
 
   // Invalid: the control is marked invalid and the error says how to fix it.
-  const error = demo.getByText('Postcode is too short. Enter all 5 digits.', { exact: true })
+  const error = demo.getByText('Postal Code is too short. Enter all 5 digits.', { exact: true })
   await expect(postcode).toHaveValue('12')
   await expect(postcode).toHaveAttribute('aria-invalid', 'true')
   await expect(error).toBeVisible()
-  await expect(postcode).toHaveAccessibleDescription(/Postcode is too short\. Enter all 5 digits\./)
+  await expect(postcode).toHaveAccessibleDescription(/Postal Code is too short\. Enter all 5 digits\./)
   // The error takes the danger (red) scale, with the ◆ glyph hidden from assistive technology.
-  const errorPart = demo.locator('[class*="secondaryRed"]', { hasText: 'Postcode is too short' })
+  const errorPart = demo.locator('[class*="secondaryRed"]', { hasText: 'Postal Code is too short' })
   await expect(errorPart).toHaveCount(1)
   await expect(errorPart.locator('svg[aria-hidden="true"]')).toHaveCount(1)
   // The field root and the control's wrapper both carry the state, so either match proves it.
-  await expect(demo.locator('[data-invalid]', { has: page.getByRole('textbox', { name: 'Postcode', exact: true }) }).first()).toBeVisible()
+  await expect(demo.locator('[data-invalid]', { has: page.getByRole('textbox', { name: 'Postal Code', exact: true }) }).first()).toBeVisible()
 
   // Disabled: the value stays readable but can't be edited; the field is marked disabled.
   await expect(member).toHaveValue('FG-2041')

@@ -53,13 +53,12 @@ const cards = new WeakMap<EmailScope['chain'], CardState>()
 
 type CardKindProps =
   | {
-      /** Editorial (default): open (bare) by default per §12.2; `faced` adds the face and edge. */
+      /** Editorial (default): open (bare) by default; `faced` adds the face and edge. */
       kind?: 'editorial'
       /**
        * Adds the face (a nested `white` Ground on a page ground, a `paper`
        * light island inside a field or the night band) and its
-       * `--role-edge` edge. Editorial only. Default `false`: the open card
-       * (§12.2).
+       * `--role-edge` edge. Editorial only. Default `false`: the open card.
        */
       faced?: boolean
       /**
@@ -71,7 +70,7 @@ type CardKindProps =
       lead?: boolean
     }
   | {
-      /** Block edge: featured cards only, one card family per email on 1–3 cards [D174]. */
+      /** Block edge: featured cards only, one card family per email on 1–3 cards. */
       kind: 'block'
       /** Not available on block cards, which always draw their block edge. */
       faced?: never
@@ -80,7 +79,7 @@ type CardKindProps =
     }
   | {
       /**
-       * Entry [D185]: compact and horizontal, a `white` face (a light
+       * Entry: compact and horizontal, a `white` face (a light
        * island on the night band) with a static `--border-size-2`
        * `--primary12` edge. A leading `CardMedia` is the 120 px square
        * image, flush to the start edge; then a `CardKicker` (the category)
@@ -97,7 +96,7 @@ type CardKindProps =
 export type CardProps = {
   /**
    * Primary Radix scale for the card and its face: text, rules and edges.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: PrimaryScale
   /**
@@ -109,7 +108,7 @@ export type CardProps = {
   /**
    * Unavailable (a sold-out event, a closed appeal): body in `--role-muted`,
    * a `line-dotted-fine` edge, the footer removed; the photo is untouched
-   * and nothing fades [D16]. As on the web, the title link keeps its own
+   * and nothing fades. As on the web, the title link keeps its own
    * `--primary12`; a title without a link turns `--role-muted`. Say why in
    * words. Default `false`.
    */
@@ -139,10 +138,10 @@ function isPart(child: React.ReactNode, part: React.ElementType): child is React
 /** `--ratio-photo` and `--ratio-widescreen` (tokens.css, Open Props). */
 const ratio = { photo: '3 / 2', widescreen: '16 / 9' } as const
 
-/** `--size-px-11`: the entry card's square image [D185]. */
+/** `--size-px-11`: the entry card's square image. */
 const entryMedia = sizePx[11]
 
-/** `--fgd-dot-fine` (tokens.css): the unavailable card's dotted edge [D16]. */
+/** `--fgd-dot-fine` (tokens.css): the unavailable card's dotted edge. */
 const dotFine = 1
 
 /** A part's inline style and its class (its dark and print values). */
@@ -216,9 +215,9 @@ interface Slot {
 }
 
 /**
- * The Card (§12.2) in email: a self-contained item among peers, in the web
+ * The Card in email: a self-contained item among peers, in the web
  * Card's kinds, face, edges, rhythm and inks, resolved in the card's own
- * scope [D148, D178]. `CardTitleLink` is its one link.
+ * scope. `CardTitleLink` is its one link.
  *
  * What email can't do: the title link's hit area doesn't stretch over the
  * card (only the title is a link, and only it takes the hover); no focus
@@ -417,7 +416,7 @@ export interface CardKickerProps {
   children?: React.ReactNode
 }
 
-/** The kicker above the title (§12.2 part `kicker`): a category in `type-label` caps in `--primary12`. */
+/** The kicker above the title: a category in `typeLabel` caps in `--primary12`. */
 export function CardKicker(props: CardKickerProps) {
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
@@ -441,7 +440,7 @@ export interface CardTitleProps {
   children?: React.ReactNode
 }
 
-/** `type-itemhead` in `--primary12` (`--role-muted` on a disabled card). Renders `<h3>`; pass `as="h2"` to fit the outline. */
+/** `typeItemhead` in `--primary12` (`--role-muted` on a disabled card). Renders `<h3>`; pass `as="h2"` to fit the outline. */
 export function CardTitle(props: CardTitleProps) {
   const { as, render, children } = props
   const scope = emailScope(props)
@@ -471,7 +470,7 @@ export function CardTitle(props: CardTitleProps) {
 /** Props for CardTitleLink: the anchor and the color axes of the web title Link. */
 export interface CardTitleLinkProps {
   href: string
-  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card [D133]. */
+  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the hover underline. Never defaulted; omitted, it inherits the card. */
   secondary?: RadixScale
@@ -482,7 +481,7 @@ export interface CardTitleLinkProps {
 }
 
 /**
- * The card's one link, inside `CardTitle`: a §9.3 title Link [D157]. No
+ * The card's one link, inside `CardTitle`: a title Link. No
  * rest underline; hover takes `--role-link-hover`, and the `--role-accent`
  * underline where that ink is `--primary12` (`--fgd-link-hover-line`),
  * where the client supports hover. Its hit area is the title only. In
@@ -526,7 +525,7 @@ export interface CardMetaProps {
   children?: React.ReactNode
 }
 
-/** Date, format, place joined by "·": `type-caption` in `--role-muted`, one weight lighter in dark scopes [D170]. */
+/** Date, format, place joined by "·": `typeCaption` in `--role-muted`, one weight lighter in dark scopes. */
 export function CardMeta(props: CardMetaProps) {
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope)
@@ -544,7 +543,7 @@ export interface CardBodyProps {
   children?: React.ReactNode
 }
 
-/** Two to four lines of `type-body-ui` in `--primary12` (`--role-muted` on a disabled card). */
+/** Two to four lines of `typeBodyUi` in `--primary12` (`--role-muted` on a disabled card). */
 export function CardBody(props: CardBodyProps) {
   const scope = emailScope(props)
   const muted = cards.get(scope.chain)?.disabled === true
@@ -565,7 +564,7 @@ export interface CardFooterProps {
 }
 
 /**
- * The action row (§12.2 part `action`): a sm outline Button or a standalone
+ * The action row: a sm outline Button or a standalone
  * Link, `--size-px-2` apart, centred in a block card. Below 480 px it
  * stacks and its links fill the row, as the web's does in a card narrower
  * than 360 px. Removed while the card is `disabled`.

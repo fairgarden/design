@@ -106,7 +106,7 @@ export type EventCalendarProps = EventCalendarMonthProps & {
   renderLink?: (href: string) => React.ReactElement<{ className?: string; children?: React.ReactNode }>
   /** The day the week starts on. Default: the locale region's. */
   weekStart?: number
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
@@ -117,7 +117,7 @@ const subscribeNever = () => () => {}
 const serverToday = (): PlainDate | null => null
 const GRID_LIMIT = 3
 
-/** A month of events (§8.20). */
+/** A month of events. */
 export function EventCalendar(props: EventCalendarProps) {
   const {
     events,
@@ -283,7 +283,7 @@ export type AddToCalendarProps = {
   variant?: 'solid' | 'outline' | 'text'
 }
 
-/** Offers an event to the reader's calendar: Google, Outlook, or a file (§8.20). */
+/** Offers an event to the reader's calendar: Google, Outlook, or a file. */
 export function AddToCalendar(props: AddToCalendarProps) {
   const { event, label, googleLabel, outlookLabel, fileLabel, fileName, variant = 'outline' } = props
   // The file takes the event's own name: no word of the component's.

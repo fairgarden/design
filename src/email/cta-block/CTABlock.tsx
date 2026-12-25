@@ -9,7 +9,7 @@ import { typeNarrow, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { Button } from '../button/Button'
 
-/** An action: title-case label, authored [D160], and where it goes. */
+/** An action: title-case label, authored, and where it goes. */
 export interface CTAAction {
   /** Verb plus object, title case: "Give to the Spring Appeal". */
   label: string
@@ -17,20 +17,20 @@ export interface CTAAction {
   href: string
 }
 
-/** The saturated campaign field's presets [D177, D180]. */
+/** The saturated campaign field's presets. */
 export type CTASaturatedField = 'amber' | 'leaf' | 'clay' | 'royal' | 'brick'
 
-/** The deep field's presets: `forest`, or `royal` (the companion of tide and heather) [D177]. */
+/** The deep field's presets: `forest`, or `royal` (the companion of tide and heather). */
 export type CTADeepField = 'forest' | 'royal'
 
 interface CTABlockCommonProps {
-  /** The headline, `type-h2`, centered, ≤ 4 lines. */
+  /** The headline, `typeH2`, centered, ≤ 4 lines. */
   headline: React.ReactNode
   /** The headline's level. Default `2`. */
   headingLevel?: 2 | 3
-  /** The kicker (`type-kicker`, `--role-heading`), starting 15% of the column in while the headline centers. */
+  /** The kicker (`typeKicker`, `--role-heading`), starting 15% of the column in while the headline centers. */
   kicker?: React.ReactNode
-  /** An optional support line, `type-body` in `--primary12`, ≤ 45ch. */
+  /** An optional support line, `typeBody` in `--primary12`, ≤ 45ch. */
   support?: React.ReactNode
   /** The primary action: the `solid` pill at `--size-px-8` with a leading arrow. */
   action: CTAAction
@@ -41,7 +41,7 @@ interface CTABlockCommonProps {
    * Always on for `sunburst` and `mission`. Default `false`.
    */
   patterned?: boolean
-  /** Primary Radix scale: text and the outline twin. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: text and the outline twin. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: kicker and unpatterned headline. Never defaulted. */
   secondary?: RadixScale
@@ -73,7 +73,7 @@ interface CTABlockDeepProps extends CTABlockCommonProps {
 /** Props for CTABlock: the kind (with its field for the field kinds), the headline and its companions, the actions and the color axes. */
 export type CTABlockProps = CTABlockPageProps | CTABlockSaturatedProps | CTABlockDeepProps
 
-/** `--size-content-2` (45ch) of the support line's `type-body`: Source Serif 4's 0 is 9 px at the email's sizes. */
+/** `--size-content-2` (45ch) of the support line's `typeBody`: Source Serif 4's 0 is 9 px at the email's sizes. */
 const supportMeasure = 405
 
 /**
@@ -98,13 +98,13 @@ function Actions({ above, children }: { above: number; children: React.ReactNode
 }
 
 /**
- * The CTA block (§11.10) in email: a donation appeal or the email's one
+ * The CTA block in email: a donation appeal or the email's one
  * closing invitation. The kicker, the centered serif headline, the support
  * line and the `solid` pill (an email Button, `lg`, with its leading arrow)
  * with an optional `outline` twin, in the web CTABlock's type, inks and
  * gaps; the saturated and deep kinds sit on their CTA field (a fixed-mode
  * Ground field, `--radius-3-25`, `--size-px-7` of padding, its edge in
- * `--role-edge`), resolved in that field's scope [D177, D178].
+ * `--role-edge`), resolved in that field's scope.
  *
  * What email can't draw is left out: the `sunburst` pattern and any other
  * `decor`, the kicker's `ornament-trail` (so `trail` is gone, and the

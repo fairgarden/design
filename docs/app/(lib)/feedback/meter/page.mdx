@@ -1,12 +1,18 @@
 # Meter
 
-A Base UI Meter for a measured value in a known range: storage used, strength, a level on an ordinal scale. Never use a meter for an unbounded value.
+How much of something there is, out of a known whole: storage used, seats taken, a password’s strength.
+
+import { DemoMeterBasic } from './demos/basic'
+
+<DemoMeterBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Meter, MeterPanel } from '@fairgarden/design/feedback/meter'
 ```
 
-Meters are ink only: track edges, indicators, cells, ticks and labels all use the scope's step-12 ink, and the track interior shows the ground. No part uses the secondary scale, so a meter never reads as a chart series. The value is always in text.
+For something under way use [Progress](../progress/page.mdx), and for a number with no upper limit a [Stat](../../data/stat/page.mdx).
 
 ## Kinds in a meter panel
 
@@ -14,17 +20,38 @@ import { DemoMeterKinds } from './demos/kinds'
 
 <DemoMeterKinds.Title />
 
-`bar` is the default: an outlined 8 px track with a solid indicator. `threshold` draws a 12 px tick across the track at a limit, and nearing or passing it is a status glyph plus words (▲ "Near limit", ◆ "Over limit"), never an indicator color swap. `steps` draws one outlined cell per unit. `ordinal` is a 1 px scale with a tick and caps label per stop (`stops`); the active stop is bold, one step larger and pointed to by an outlined triangle. `ring` is a 2 px arc beside its value.
+- **`bar`** is the default. `threshold` draws a tick across it at a limit, and `status` with `statusText` says that the value is near it or past it.
+- **`steps`** draws one cell for each unit.
+- **`ordinal`** is a scale of named levels (`stops`), with the current one pointed to.
+- **`ring`** is an arc beside its value.
 
-`MeterPanel` stacks meters and is their container: label, track and value share one row once the panel is at least 768 px wide, and stack below that. Ordinal labels wrap in narrow panels, and all of them are kept.
+`MeterPanel` stacks several meters. In a form, such as for a password’s strength, a Meter goes right under its field’s box, and its status word in the field’s description too.
 
 <DemoMeterKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## In print
+## System
 
-Linear and segmented values print as a 45° hatch inside their outline, closed by an edge at the value, with the numeral, threshold tick and status words kept. Rings and ordinal scales print as line, with the active label in bold.
+<Rules>
+
+<Rule id="METER-1">**A Meter has two known ends.** Its value lies between a least and a most, such as a disk’s size or a scale from low to extreme.</Rule>
+
+<Rule id="METER-2">**Its value is always written out.** “62%”, “3 of 5”, or the name of the stop. No bar and no ring stands without it.</Rule>
+
+<Rule id="METER-3">**It is ink alone.** The track’s edge, the indicator, the ticks and the labels are `--primary12`, and the track shows the ground. A `ring`’s track is a `--role-hairline` line. A color would read as a chart’s series.</Rule>
+
+<Rule id="METER-4">**Near or past a limit, a glyph and a word say so.** ▲ “Near limit”, ◆ “Over limit”. The indicator never changes color.</Rule>
+
+<Rule id="METER-5">**Meters below one another share a `MeterPanel`.** Their tracks then start and end on one line. From 768 px of panel, label, track and value are one row. Below that the label and the value stand over the track.</Rule>
+
+<Rule id="METER-6">**A scale keeps the label of every stop.** In a panel under 360 px they turn to read upward. None is left out.</Rule>
+
+<Rule id="METER-7">**On paper the value is a 45° hatch inside its outline.** An edge closes it at the value, and the figure, the tick and the status words stay. Rings and scales print as lines.</Rule>
+
+</Rules>
+
+See also [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a word or a number first), [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign) and [PRINT-4](../../system/print/page.mdx#PRINT-4) (nothing that matters is only a fill).
 
 ## API Reference
 
@@ -43,8 +70,6 @@ import { TypesMeter, TypesMeterAdditional } from './types'
 <TypesMeterAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.18 (progress and meter) and §8.9 (meters, scales and data progress).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

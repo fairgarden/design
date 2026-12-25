@@ -60,13 +60,6 @@
     display: flex;
   }
 
-  /* A button among links: the same words, the same size, the row's start. */
-  .action {
-    justify-content: flex-start;
-    inline-size: 100%;
-    padding-inline: 0;
-  }
-
   .preferences {
     display: flex;
     flex-direction: column;
@@ -89,8 +82,11 @@
 }
 
 @layer variants {
-  /* A button among links: the links' words, not a button's (over the Button's size type role). */
+  /* A button among links: the links' words, the same size, at the row's start, not a button's (over the Button's own). */
   .action {
+    justify-content: flex-start;
+    inline-size: 100%;
+    padding-inline: 0;
     font: inherit;
     letter-spacing: inherit;
   }

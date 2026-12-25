@@ -24,7 +24,7 @@
   gap: var(--size-px-3);
 }
 
-/* A face on a page ground draws --role-edge: --primary10 [D179]. */
+/* A face on a page ground draws --role-edge: --primary10. */
 .face {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

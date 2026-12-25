@@ -80,7 +80,7 @@ test('basic shows grouped results, the stats row and the empty status', async ({
 
   // A word with no match shows the empty status once the empty delay has passed.
   await input.fill('zzqxvjw')
-  await expect(dialog.getByText("No results for 'zzqxvjw'")).toBeVisible()
+  await expect(dialog.getByText('No results for “zzqxvjw”')).toBeVisible()
   await expect(options).toHaveCount(0)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

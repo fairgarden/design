@@ -1,12 +1,18 @@
 # Stat
 
-One to four headline numbers with meaning, each with a label, a unit and a source. The block is pure type and draws no chart; a trend belongs in a separate chart with its data table.
+One to four numbers that sum up a page: seats filled, acres kept, money raised.
+
+import { DemoStatBasic } from './demos/basic'
+
+<DemoStatBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Stat, StatBlock } from '@fairgarden/design/data/stat'
 ```
 
-Each `Stat` has a caps label above a display-serif figure in lining tabular numerals, with the unit after a no-break space at about half the figure's size. Below it come an optional qualifier, a delta and a source note reference. Write figures with locale separators and state any rounding ("15,000+", "≈ 62"). A change is shown as ▲ or ▼ plus words, never by color alone.
+Each `Stat` has a label, a figure and its unit, and can take a line about the figure, a change and a source. Write the figure as a reader would, with its separators and any rounding: “15,000+”, “≈ 62”. For how a number changed over time use a [Chart](../chart/page.mdx), and for a number between two limits a [Meter](../../feedback/meter/page.mdx).
 
 ## Stat rows
 
@@ -14,7 +20,7 @@ import { DemoStatRow } from './demos/row'
 
 <DemoStatRow.Title />
 
-A `StatBlock` row sets each stat in a rule-topped cell. With four or more stats, every figure uses the compact size at every width, so figures never resize as the row wraps. The row reflows on its own width: 1-up below 360 px; four stats 2 × 2 until 4-up from 1024 px; three stats 3-up from 1024 px (from 768 px when every figure has four characters or fewer); two stats 2-up, or 1-up below 768 px when a figure runs past five characters. It never auto-fits, which would orphan a stat.
+`StatBlock` sets several in a row, and picks the size and the columns from how many there are and how long they are.
 
 <DemoStatRow phone />
 
@@ -26,15 +32,33 @@ import { DemoStatHero } from './demos/hero'
 
 <DemoStatHero.Title />
 
-`kind="hero"` centers one numeral on the blob mount, in the secondary's step 9 over a step 7 under-disc, with the caption below. Use it once per page, and only on light grounds and night, never on forest or saturated grounds. Keep the numeral short (up to about three characters) so it fits the disc. `kind="inline"` sets one numeral in running text with its qualifier; pass a `TooltipTrigger kind="term"` as the qualifier for a defined term.
+`kind="hero"` sets one figure large, on a hand-cut disc, with its caption below. `kind="inline"` sets one in running text. For a term that needs explaining, pass a [`PopoverTrigger kind="term"`](../../overlays/popover/page.mdx#hint-and-term) as the line about the figure.
 
 <DemoStatHero phone />
 
 [See Demo](./demos/hero/)
 
-## In print
+## System
 
-Figures, labels, units, deltas and sources print black. Rows print 4-up, or 2 × 2 when a figure is long, and cells never split. The hero's mount is decoration and is hidden in print, so only its numeral remains.
+<Rules>
+
+<Rule id="STAT-1">**A block has four stats at most.** More than that is a [Table](../table/page.mdx). It has no sparkline or small chart in it.</Rule>
+
+<Rule id="STAT-2">**The figure is in the display serif, under a label in caps.** Its unit follows a no-break space at about half its size. The words under it say what it counts, and since when.</Rule>
+
+<Rule id="STAT-3">**All the figures in a block have one size.** Four stats take the compact one at every width, so none changes as the row wraps.</Rule>
+
+<Rule id="STAT-4">**A row is never left with one stat alone.** Four stand two by two, and in one row from 1024 px. Three stand in one column or in one row, and two side by side. Below 360 px every stat has a row to itself.</Rule>
+
+<Rule id="STAT-5">**A page has one `hero` stat, of about three characters.** A longer figure runs off the disc.</Rule>
+
+<Rule id="STAT-6">**The blob mount stands on a page ground or on `night`.** Never on `forest` or in a solid field. Its two discs take the ground’s own secondary, so on a pastel they have that ground’s hue.</Rule>
+
+<Rule id="STAT-7">**A row prints four across, or two where a figure is long.** A stat never splits. The mount is left out, and its figure prints alone in black.</Rule>
+
+</Rules>
+
+See also [DATA-11](../../system/information/page.mdx#DATA-11) (how to write a change), [DATA-12](../../system/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [TYPE-11](../../system/typography/page.mdx#TYPE-11) (a number and its unit).
 
 ## API Reference
 
@@ -53,8 +77,6 @@ import { TypesStat, TypesStatAdditional } from './types'
 <TypesStatAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.8 (stat typography), §12.10 (stat block) and §5.10.2 (column counts).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

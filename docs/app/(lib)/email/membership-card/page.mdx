@@ -1,6 +1,12 @@
 # Membership Card
 
-A member’s card in email, to show at the gate or print at wallet size.
+A member’s card in an email, to show at the gate or to print and cut out.
+
+import { DemoEmailMembershipCardWelcome } from './demos/welcome'
+
+<DemoEmailMembershipCardWelcome />
+
+[See Demo](./demos/welcome/)
 
 ```tsx
 import {
@@ -16,21 +22,23 @@ import {
 } from '@fairgarden/design/email/membership-card'
 ```
 
-The web card’s parts, on a face 320 px wide at the bank card’s proportions: the organization’s band over a body that places its parts as the web’s grid does, the photo at the start, the name over the facts, the code at the end. In print a face is 85.6 × 54 mm, ready to cut out.
+Its parts are the web [Membership Card](../../content/membership-card/page.mdx)’s: put in what you have, and each finds its place. On paper it is the size of a bank card, 85.6 × 54 mm.
 
-The photo and the code are images, since email shows no SVG: serve the QR code as a PNG at the app’s address, or attach it and link it by `cid:`. Mail clients block `data:` images. `MembershipCardPhoto` takes a portrait’s `src`, or initials as children.
+The photo and the code are images. Serve the QR code as a PNG from your app, or attach it and link it by `cid:`. `MembershipCardPhoto` takes a photo’s `src`, or initials as its children.
 
-## A welcome
+`MembershipCardSides` holds the front and a `MembershipCardBack`, which has the code and a `MembershipCardLink`. An email is too narrow for both, so the back is under the front. On paper they join side by side at a line to fold, where the mail app keeps print styles.
 
-import { DemoEmailMembershipCardWelcome } from './demos/welcome'
+## System
 
-<DemoEmailMembershipCardWelcome.Title />
+<Rules>
 
-`MembershipCardSides` holds the front and a `MembershipCardBack`, the code at its start, 120 px square, with `MembershipCardLink` beside it: the same address written out for whoever can’t scan. An email column can’t fit both faces at their size, so the back sits under the front. In print, where the client keeps print styles, they join side by side at a dashed fold line, as on the web.
+<Rule id="EMAIL-MEMBERSHIP-CARD-1">**The code’s address is written out beside it.** `MembershipCardLink` holds the address the code does, for whoever can’t scan it, and for a client that blocks the picture.</Rule>
 
-<DemoEmailMembershipCardWelcome />
+<Rule id="EMAIL-MEMBERSHIP-CARD-2">**A face holds what a bank card can.** A photo or a code, the name and about three facts. With more, the face grows taller than the card it is cut to be.</Rule>
 
-[See Demo](./demos/welcome/)
+</Rules>
+
+See also [Membership Card](../../content/membership-card/page.mdx) on the web, whose rules hold here too, and [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (it reads in full with images off).
 
 ## API Reference
 
@@ -77,5 +85,3 @@ import { TypesEmailMembershipCard, TypesEmailMembershipCardAdditional } from './
 <TypesEmailMembershipCardAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.27 (membership card); the web Membership Card is [Content › Membership Card](../../content/membership-card/page.mdx).

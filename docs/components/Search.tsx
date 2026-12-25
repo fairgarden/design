@@ -17,7 +17,7 @@ export function Search() {
       keyboardShortcut
       label="Search"
       closeLabel="Close search"
-      emptyText={(query) => `No results for '${query}'`}
+      emptyText={(query) => `No results for “${query}”`}
       statusText={(count, elapsed) => `Found ${count} in ${elapsed}`}
       keyLabels={{ control: 'Ctrl', escape: 'esc' }}
     />

@@ -97,7 +97,7 @@ test('states suggests, highlights and chooses from the keyboard', async ({ page 
   // Any text is valid: the empty row keeps what the user typed.
   await street.fill('')
   await page.keyboard.type('zzz')
-  await expect(page.getByText("No matches for 'zzz'")).toBeVisible()
+  await expect(page.getByText('No matches for “zzz”')).toBeVisible()
   await expect(street).toHaveValue('zzz')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
@@ -191,7 +191,7 @@ test('states shows the loading and error rows', async ({ page }) => {
       .getByRole('status')
       .filter({ hasText: "Couldn't load suggestions. Keep typing or try again." }),
   ).toBeVisible()
-  await expect(page.getByText("No matches for 'St'")).toHaveCount(0)
+  await expect(page.getByText('No matches for “St”')).toHaveCount(0)
   await expect(parish).toHaveValue('St')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

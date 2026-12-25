@@ -1,12 +1,20 @@
 # Combobox
 
-A value chosen from a filtered list, such as countries, species or members, with optional multiple selection shown as chips: Base UI's Combobox, inside a `Field`. Under about 15 options, use Select.
+A choice from a long list that somebody filters by typing: a country, a species, a member. It can take several, shown as chips.
+
+import { DemoComboboxBasic } from './demos/basic'
+
+<DemoComboboxBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Combobox } from '@fairgarden/design/forms/combobox'
 ```
 
-Options are `{ value, label }` objects, or titled groups. The box is the field box, with the ring on any focus; focus stays in the input while the arrow keys highlight rows. Label it with `<FieldLabel nativeLabel={false}>`. When nothing matches, the empty row, `emptyText`, shows instead of closing; pass a function to keep what the user typed ("No matches for 'egrit'"). While suggestions load it reads `loadingText`; a fetch failure shows the danger glyph and a message.
+Pass the options as `items`, `{ value, label }` objects or titled groups of them, and label it with `<FieldLabel nativeLabel={false}>`. Under about 15 options, use a [Select](../select/page.mdx). Where any text will do and the list only helps, use an [Autocomplete](../autocomplete/page.mdx).
+
+Say what happens when there is nothing to pick: `emptyText` when nothing matches, `loadingText` while options load, and `error` when they can’t be. `emptyText` can be a function of what was typed (“No matches for ‘egrit’”).
 
 ## Single, multiple and states
 
@@ -14,7 +22,7 @@ import { DemoComboboxStates } from './demos/states'
 
 <DemoComboboxStates.Title />
 
-The chosen item's text fills the input and a ✓ marks it in the list. `multiple` turns choices into removable chips inside the box, which grows and never scrolls sideways; Backspace in an empty input focuses the last chip and a second Backspace removes it. `onCreate` adds the "+ Add '…'" row when nothing matches exactly. Matches are marked by `--font-weight-7`, never color.
+The chosen option’s text fills the field, and a ✓ marks it in the list. Focus stays in the field while the arrow keys move through the rows. `multiple` turns choices into chips that can be taken off. `onCreate` adds a “+ Add ‘…’” row when nothing matches exactly.
 
 <DemoComboboxStates />
 
@@ -26,7 +34,7 @@ import { DemoComboboxColor } from './demos/color'
 
 <DemoComboboxColor.Title />
 
-`primary` sets the box, value, icons and chips; `secondary` is unused at rest and becomes the danger scale while invalid.
+`primary` colors the box, the value, the icons and the chips. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoComboboxColor />
 
@@ -38,7 +46,7 @@ import { DemoComboboxGrounds } from './demos/grounds'
 
 <DemoComboboxGrounds.Title />
 
-The box and its chips follow their ground; the popup renders in a portal as the `white` scope.
+The box and its chips follow their ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoComboboxGrounds />
 
@@ -46,7 +54,29 @@ The box and its chips follow their ground; the popup renders in a portal as the 
 
 ## Outline morph
 
-On by default: the box's focus ring, which shows on any focus, grows into the popup's frame as it opens and shrinks back onto the ring as it closes. Explicit opens morph (a click, the chevron, the arrow keys), and so does the first open after focus arrives, even when typing caused it. After that, opens and closes caused by typing are instant, so the list keeps up with the keys, and a list that resizes as results filter does so on its own. Typing is never delayed. `morph={false}` opens and closes the popup at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron, the arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+
+## System
+
+<Rules>
+
+<Rule id="COMBOBOX-1">**Use it for a long list of things people know by name.** Countries, species, members. That is more than about 15 options, or several to pick from many.</Rule>
+
+<Rule id="COMBOBOX-2">**Only what is listed can be chosen.** Where people may add their own, `onCreate` offers “+ Add ‘Hemlock’”. Where any words will do, use an [Autocomplete](../autocomplete/page.mdx).</Rule>
+
+<Rule id="COMBOBOX-3">**Several choices are chips inside the box.** The box grows with them and never scrolls sideways. Each × says what it removes: “Remove Oak Savanna”.</Rule>
+
+<Rule id="COMBOBOX-4">**Backspace never removes a chip in one press.** In an empty box the first press goes to the last chip, and the second takes it away.</Rule>
+
+<Rule id="COMBOBOX-5">**The list never closes in silence.** A row of its own says “Searching…”, “No matches for ‘egrit’” or what went wrong, and what was typed stays.</Rule>
+
+<Rule id="COMBOBOX-6">**From 1024 px the list may be wider than its box.** Up to 480 px, and below that window it is as wide as the box. In a window under 360 px a long chip is cut short, and keeps its ×.</Rule>
+
+<Rule id="COMBOBOX-7">**On paper several choices are words with commas between them.** The chips’ edges and × are left out.</Rule>
+
+</Rules>
+
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold) and [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box).
 
 ## API Reference
 
@@ -55,8 +85,6 @@ import { TypesCombobox } from './types'
 <TypesCombobox />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.6 (combobox and autocomplete) and §10.11 (the removable chip).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

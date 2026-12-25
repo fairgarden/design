@@ -6,9 +6,9 @@
 
 ### Card
 
-The Card (§12.2) in email: a self-contained item among peers, in the web
+The Card in email: a self-contained item among peers, in the web
 Card's kinds, face, edges, rhythm and inks, resolved in the card's own
-scope \[D148, D178]. `CardTitleLink` is its one link.
+scope. `CardTitleLink` is its one link.
 
 What email can't do: the title link's hit area doesn't stretch over the
 card (only the title is a link, and only it takes the hover); no focus
@@ -22,19 +22,19 @@ web's `render` (the element) and `--card-frame` hook are not taken.
 
 **Card Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                         |
-| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| faced     | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the face (a nested `white` Ground on a page ground, a `paper`&#xA;light island inside a field or the night band) and its&#xA;`--role-edge` edge. Editorial only. Default `false`: the open card&#xA;(§12.2).                                                                                                                   |
-| kind      | `'editorial' \| 'block' \| 'entry'`                                                                                                                                                                                                                                                                                                        | -       | Editorial (default): open (bare) by default per §12.2; `faced` adds the face and edge.                                                                                                                                                                                                                                              |
-| lead      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The single lead card of a grid. On the web it turns horizontal from&#xA;a 944 px `card-grid` (viewport fallback 1024 px) and stacks below;&#xA;an email never reaches that width, so the lead card stacks as any&#xA;card does. Editorial only. Default `false`.                                                                    |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the card and its face: text, rules and edges.&#xA;Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                  |
-| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale for the card and its face: the accents, such as&#xA;the title link's hover underline. Never defaulted; omitted, it inherits&#xA;the scope.                                                                                                                                                                    |
-| disabled  | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Unavailable (a sold-out event, a closed appeal): body in `--role-muted`,&#xA;a `line-dotted-fine` edge, the footer removed; the photo is untouched&#xA;and nothing fades \[D16]. As on the web, the title link keeps its own&#xA;`--primary12`; a title without a link turns `--role-muted`. Say why in&#xA;words. Default `false`. |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The parts, in order: `CardMedia`, `CardKicker`, `CardTitle`, `CardMeta`, `CardBody`, `CardFooter`; plain children are fine.                                                                                                                                                                                                         |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                  |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| faced     | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the face (a nested `white` Ground on a page ground, a `paper`&#xA;light island inside a field or the night band) and its&#xA;`--role-edge` edge. Editorial only. Default `false`: the open card.                                                                                                                        |
+| kind      | `'editorial' \| 'block' \| 'entry'`                                                                                                                                                                                                                                                                                                        | -       | Editorial (default): open (bare) by default; `faced` adds the face and edge.                                                                                                                                                                                                                                                 |
+| lead      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The single lead card of a grid. On the web it turns horizontal from&#xA;a 944 px `card-grid` (viewport fallback 1024 px) and stacks below;&#xA;an email never reaches that width, so the lead card stacks as any&#xA;card does. Editorial only. Default `false`.                                                             |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the card and its face: text, rules and edges.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                   |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale for the card and its face: the accents, such as&#xA;the title link's hover underline. Never defaulted; omitted, it inherits&#xA;the scope.                                                                                                                                                             |
+| disabled  | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Unavailable (a sold-out event, a closed appeal): body in `--role-muted`,&#xA;a `line-dotted-fine` edge, the footer removed; the photo is untouched&#xA;and nothing fades. As on the web, the title link keeps its own&#xA;`--primary12`; a title without a link turns `--role-muted`. Say why in&#xA;words. Default `false`. |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The parts, in order: `CardMedia`, `CardKicker`, `CardTitle`, `CardMeta`, `CardBody`, `CardFooter`; plain children are fine.                                                                                                                                                                                                  |
 
 ### CardBody
 
-Two to four lines of `type-body-ui` in `--primary12` (`--role-muted` on a disabled card).
+Two to four lines of `typeBodyUi` in `--primary12` (`--role-muted` on a disabled card).
 
 **CardBody Props:**
 
@@ -44,7 +44,7 @@ Two to four lines of `type-body-ui` in `--primary12` (`--role-muted` on a disabl
 
 ### CardFooter
 
-The action row (§12.2 part `action`): a sm outline Button or a standalone
+The action row: a sm outline Button or a standalone
 Link, `--size-px-2` apart, centred in a block card. Below 480 px it
 stacks and its links fill the row, as the web's does in a card narrower
 than 360 px. Removed while the card is `disabled`.
@@ -57,7 +57,7 @@ than 360 px. Removed while the card is `disabled`.
 
 ### CardKicker
 
-The kicker above the title (§12.2 part `kicker`): a category in `type-label` caps in `--primary12`.
+The kicker above the title: a category in `typeLabel` caps in `--primary12`.
 
 **CardKicker Props:**
 
@@ -80,7 +80,7 @@ is not kept: the Card lays the photo out as a row of its own.
 
 ### CardMeta
 
-Date, format, place joined by "·": `type-caption` in `--role-muted`, one weight lighter in dark scopes \[D170].
+Date, format, place joined by "·": `typeCaption` in `--role-muted`, one weight lighter in dark scopes.
 
 **CardMeta Props:**
 
@@ -90,7 +90,7 @@ Date, format, place joined by "·": `type-caption` in `--role-muted`, one weight
 
 ### CardTitle
 
-`type-itemhead` in `--primary12` (`--role-muted` on a disabled card). Renders `<h3>`; pass `as="h2"` to fit the outline.
+`typeItemhead` in `--primary12` (`--role-muted` on a disabled card). Renders `<h3>`; pass `as="h2"` to fit the outline.
 
 **CardTitle Props:**
 
@@ -102,7 +102,7 @@ Date, format, place joined by "·": `type-caption` in `--role-muted`, one weight
 
 ### CardTitleLink
 
-The card's one link, inside `CardTitle`: a §9.3 title Link \[D157]. No
+The card's one link, inside `CardTitle`: a title Link. No
 rest underline; hover takes `--role-link-hover`, and the `--role-accent`
 underline where that ink is `--primary12` (`--fgd-link-hover-line`),
 where the client supports hover. Its hit area is the title only. In
@@ -113,7 +113,7 @@ print it is followed by its URL, as the email Link's is.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                 |
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------ |
 | href\*    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                           |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card \[D133]. |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card.         |
 | rel       | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                           |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the hover underline. Never defaulted; omitted, it inherits the card. |
 | target    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The link's `target`. Default `_blank` (React Email's).                                      |
@@ -185,7 +185,7 @@ type CardProps = (
 ) & {
   /**
    * Primary Radix scale for the card and its face: text, rules and edges.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?:
     | 'olive'
@@ -247,7 +247,7 @@ type CardProps = (
   /**
    * Unavailable (a sold-out event, a closed appeal): body in `--role-muted`,
    * a `line-dotted-fine` edge, the footer removed; the photo is untouched
-   * and nothing fades [D16]. As on the web, the title link keeps its own
+   * and nothing fades. As on the web, the title link keeps its own
    * `--primary12`; a title without a link turns `--role-muted`. Say why in
    * words. Default `false`.
    */
@@ -264,7 +264,7 @@ Props for CardTitleLink: the anchor and the color axes of the web title Link.
 ```typescript
 type CardTitleLinkProps = {
   href: string;
-  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card [D133]. */
+  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card. */
   primary?:
     | 'olive'
     | 'sage'

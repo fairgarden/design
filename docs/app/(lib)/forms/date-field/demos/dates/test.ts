@@ -25,8 +25,9 @@ test('dates picks a day from the calendar and a range in two picks', async ({ pa
   page.on('pageerror', (error) => pageErrors.push(error))
   const preview = await openPreview(page)
 
-  const renewal = preview.getByRole('button', { name: 'Renewal date Mar 10, 2027' })
-  await renewal.click()
+  const renewal = preview.getByRole('textbox', { name: 'Renewal date' })
+  await expect(renewal).toHaveValue('Mar 10, 2027')
+  await preview.getByRole('button', { name: 'Choose a date' }).first().click()
   const panel = page.getByRole('dialog', { name: 'Renewal date' })
   await expect(panel.getByRole('grid', { name: 'March 2027' })).toBeVisible()
   // The picked day has focus; the arrow moves a day.
@@ -35,17 +36,71 @@ test('dates picks a day from the calendar and a range in two picks', async ({ pa
   await expect(panel.getByRole('button', { name: 'Thursday, March 11, 2027' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(panel).toBeHidden()
-  await expect(preview.getByRole('button', { name: 'Renewal date Mar 11, 2027' })).toBeVisible()
+  await expect(renewal).toHaveValue('Mar 11, 2027')
+  await expect(preview.locator('input[name="renewal"]')).toHaveValue('2027-03-11')
 
-  await preview.getByRole('button', { name: /^Event dates/ }).click()
+  await preview.getByRole('button', { name: /^Event Dates/ }).click()
   const range = page.getByRole('dialog', { name: 'Event dates' })
   await range.getByRole('button', { name: 'Wednesday, March 10, 2027' }).click()
   await range.getByRole('button', { name: 'Friday, March 12, 2027' }).click()
   await expect(range).toBeHidden()
-  await expect(preview.getByRole('button', { name: /^Event dates Mar 10\s*–\s*12, 2027$/ })).toBeVisible()
+  await expect(preview.getByRole('button', { name: /^Event Dates Mar 10\s*–\s*12, 2027$/ })).toBeVisible()
 
   await expect(preview.getByLabel('Start time')).toHaveValue('19:00')
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('a date typed is written out as it was understood, and one that is none stays, marked', async ({ page }) => {
+  const preview = await openPreview(page)
+  const renewal = preview.getByRole('textbox', { name: 'Renewal date' })
+  const sent = preview.locator('input[name="renewal"]')
+  await renewal.fill('4/3/27')
+  await expect(sent).toHaveValue('2027-04-03')
+  await renewal.blur()
+  await expect(renewal).toHaveValue('Apr 3, 2027')
+
+  // Before the first day there is: refused where it stands, and said, but not while it is typed.
+  const wrong = preview.getByText('Enter a date in 2027 or later')
+  await renewal.fill('4/3/25')
+  await expect(wrong).toBeHidden()
+  await renewal.blur()
+  await expect(wrong).toBeVisible()
+  await expect(renewal).toHaveValue('4/3/25')
+  await expect(renewal).toHaveAttribute('aria-invalid', 'true')
+  await expect(sent).toHaveValue('')
+  await renewal.fill('April 3')
+  await renewal.blur()
+  await expect(wrong).toBeHidden()
+  await expect(renewal).toHaveValue('Apr 3, 2027')
+
+  // The calendar opens where the date is, and a day picked puts what was wrong right.
+  await renewal.fill('April 33')
+  await preview.getByRole('button', { name: 'Choose a date' }).first().click()
+  const panel = page.getByRole('dialog', { name: 'Renewal date' })
+  // With no date to open at, the nearest month to today that has a day to pick.
+  await expect(panel.getByRole('grid', { name: /2027$/ })).toBeVisible()
+  await panel.getByRole('button', { name: / 10, 2027$/ }).click()
+  await expect(wrong).toBeHidden()
+  await expect(sent).toHaveValue(/^2027-\d\d-10$/)
+})
+
+test('a date and a time print, and an empty field prints an empty frame', async ({ page }) => {
+  const preview = await openPreview(page)
+  const time = preview.getByLabel('Start time')
+  await page.emulateMedia({ media: 'print' })
+  await expect(preview.getByRole('textbox', { name: 'Renewal date' })).toHaveValue('Mar 10, 2027')
+  await expect(preview.getByRole('textbox', { name: 'Renewal date' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Choose a date' })).toHaveCount(0)
+  await expect(time).toBeVisible()
+
+  await page.emulateMedia({ media: 'screen' })
+  await time.fill('')
+  await preview.getByRole('button', { name: 'Choose a date' }).first().click()
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(preview.getByRole('textbox', { name: 'Renewal date' })).toHaveValue('')
+  await page.emulateMedia({ media: 'print' })
+  // The browser's “--:--” is for the screen.
+  await expect(time).toBeHidden()
 })
 
 test('dates makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {

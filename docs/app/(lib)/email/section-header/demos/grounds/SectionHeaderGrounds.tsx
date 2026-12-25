@@ -12,7 +12,7 @@ export function SectionHeaderGrounds() {
           <SectionHeader
             eyebrow="Upcoming"
             heading="Bird walk at Heron Bend"
-            lede="Saturday 9 May, 7 am, from the Mill Road gate."
+            lede="Saturday, May 9, 7 am, from the Mill Road gate."
             seeAll={{ href: 'https://example.org/events', label: 'All events' }}
           />
         </Section>
@@ -24,7 +24,7 @@ export function SectionHeaderGrounds() {
       </Section>
       <Ground preset="night">
         <Section>
-          <SectionHeader eyebrow="Members" heading="The annual meeting" lede="Join us at the Grange Hall on 14 June." />
+          <SectionHeader eyebrow="Members" heading="The annual meeting" lede="Join us at the Grange Hall on June 14." />
         </Section>
       </Ground>
     </Email>

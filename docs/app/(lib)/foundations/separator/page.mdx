@@ -1,12 +1,18 @@
 # Separator
 
-A line that divides content and is announced to assistive technology, built on Base UI's Separator.
+A line that divides content and is announced to assistive technology, built on Base UI’s Separator.
+
+import { DemoSeparatorBasic } from './demos/basic'
+
+<DemoSeparatorBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Separator } from '@fairgarden/design/foundations/separator'
 ```
 
-Use it where the grouping would otherwise be unclear. Typographic separators (· • | ›) are text, not this component.
+Typographic separators (· • | ›) are text, not this component. Put a no-break space before one, so that no line starts with it, and hide it from a screen reader where it is only for looks. Between two bands of a page, use a [Section Divider](../../page/section-divider/page.mdx).
 
 ## Variants and orientation
 
@@ -14,7 +20,13 @@ import { DemoSeparatorVariants } from './demos/variants'
 
 <DemoSeparatorVariants.Title />
 
-`rule` (the default) is a boundary a reader must find, in `--role-rule`. `hairline` is for places where whitespace and type also carry the structure. `dotted` marks a relation inside a solid-bounded group, `doubleHair` a total or running header, and `ruleDot` a thematic break. There is no dashed variant: dashes never divide. `orientation` is Base UI's own prop.
+- **`rule`** (the default) is a solid line.
+- **`hairline`** is a fainter one.
+- **`dotted`** is a row of round dots.
+- **`doubleHair`** is two hairlines.
+- **`ruleDot`** is a line with a dot in its middle.
+
+`orientation="vertical"` stands it up, between things in a row.
 
 <DemoSeparatorVariants />
 
@@ -26,7 +38,7 @@ import { DemoSeparatorColor } from './demos/color'
 
 <DemoSeparatorColor.Title />
 
-Rules and hairlines are primary roles, so `primary` recolors them. `secondary` is accepted for consistency, but no separator part draws in an accent.
+`primary` recolors the line. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoSeparatorColor />
 
@@ -42,6 +54,30 @@ import { DemoSeparatorGrounds } from './demos/grounds'
 
 [See Demo](./demos/grounds/)
 
+## System
+
+<Rules>
+
+<Rule id="SEPARATOR-1">**Use it where space and a heading don’t already show the division.** It is announced as a separator, so a line that is only for looks is a border instead.</Rule>
+
+<Rule id="SEPARATOR-2">**`rule` is a division people have to find, `hairline` one that space already shows.** On a solid field take `rule`.</Rule>
+
+<Rule id="SEPARATOR-3">**`dotted` goes only inside a group that a solid line bounds.** It says that the parts are related, never where the group ends.</Rule>
+
+<Rule id="SEPARATOR-4">**`doubleHair` is for a total or a running head.** It is two 1 px lines, 3 px apart.</Rule>
+
+<Rule id="SEPARATOR-5">**`ruleDot` is a pause in a long text.** It is centered, 35% of the column wide and 240 px at most, and horizontal only. Once to a band.</Rule>
+
+<Rule id="SEPARATOR-6">**Every variant is drawn in 1 px lines.** A more important division takes another variant, never a thicker line.</Rule>
+
+<Rule id="SEPARATOR-7">**A vertical one goes when the groups beside it stack.** Leave it out there, or turn it into a horizontal one.</Rule>
+
+<Rule id="SEPARATOR-8">**On paper it never starts or ends a sheet.** It prints black at 0.75 pt, and stays with what it divides.</Rule>
+
+</Rules>
+
+See also [LINE-1](../../system/lines/page.mdx#LINE-1) (dashes never divide), [LINE-7](../../system/lines/page.mdx#LINE-7) (rows are parted by a rule, never by boxes) and [COLOR-9](../../system/color/page.mdx#COLOR-9) (a boundary somebody has to find reaches 3:1).
+
 ## API Reference
 
 import { TypesSeparator } from './types'
@@ -50,8 +86,6 @@ import { TypesSeparator } from './types'
 
 [See Types](./types.md)
 
-Specification: `DESIGN-SYSTEM.md` §9.12 (separator) and §4.2 (line semantics).
-
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
     openGraph: {
@@ -59,7 +93,7 @@ export const metadata =
         {
           /* file://./../../../../public/foundations/separator/demos/grounds.png */
           url: '/foundations/separator/demos/grounds.png',
-          alt: 'Separator: on paper, forest and leaf',
+          alt: 'Separator: on grounds',
         },
       ],
     },

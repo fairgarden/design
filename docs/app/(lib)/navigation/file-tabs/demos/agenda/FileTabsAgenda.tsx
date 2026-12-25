@@ -104,7 +104,7 @@ export function FileTabsAgenda() {
           {cover === 'agenda' ? (
             <>
               <h3 className={styles.title}>Garden committee, March meeting</h3>
-              <p className={styles.muted}>Tuesday 10 March, 7 pm, in the Riverbend tool shed</p>
+              <p className={styles.muted}>Tuesday, March 10, 7 pm, in the Riverbend tool shed</p>
               <ol className={styles.list}>
                 <li>Welcome and apologies</li>
                 <li>{link("Treasurer's report")}</li>

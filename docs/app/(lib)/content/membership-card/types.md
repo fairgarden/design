@@ -6,7 +6,7 @@
 
 ### MembershipCard
 
-A member's card, printed at wallet size (§12.27).
+A member's card, printed at wallet size.
 
 **MembershipCard Props:**
 
@@ -14,20 +14,20 @@ A member's card, printed at wallet size (§12.27).
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------ |
 | logo           | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Its mark, before the name.                        |
 | organization\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The organization's name, in the band.             |
-| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].     |
+| primary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.             |
 | secondary      | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the band. Never defaulted. |
 | children\*     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The body: the parts below, in any order.          |
 | className      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                 |
 
 ### MembershipCardBack
 
-A card's back: the code at its start, its parts beside it (§12.27).
+A card's back: the code at its start, its parts beside it.
 
 **MembershipCardBack Props:**
 
 | Prop       | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                  |
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------- |
-| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                |
+| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                        |
 | secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                                      |
 | children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. |
 | className  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                            |
@@ -104,7 +104,7 @@ The member's photo: an Avatar, at the body's start.
 
 ### MembershipCardSides
 
-A two-sided card: front and back side by side, joined in print at a fold line (§12.27).
+A two-sided card: front and back side by side, joined in print at a fold line.
 
 **MembershipCardSides Props:**
 
@@ -128,7 +128,7 @@ Props for MembershipCardBack: its parts, and the color axes.
 type MembershipCardBackProps = {
   /** The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'
@@ -232,7 +232,7 @@ type MembershipCardProps = {
   logo?: React.ReactNode;
   /** The body: the parts below, in any order. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

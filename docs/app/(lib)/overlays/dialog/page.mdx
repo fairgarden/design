@@ -1,6 +1,12 @@
 # Dialog
 
-A modal panel for a focused sub-task: a titled top bar, a scrolling body and an action bar, framed and never dimmed.
+One task over the page, to finish or leave before going on: rename a trail, invite a member, edit a record.
+
+import { DemoDialogBasic } from './demos/basic'
+
+<DemoDialogBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -17,21 +23,25 @@ import {
 } from '@fairgarden/design/overlays/dialog'
 ```
 
-The panel renders in a portal as a `white` scope that follows the page mode, whatever the trigger's ground. Its `--border-size-2-25` frame carries the boundary in both modes; there is no tinted backdrop, so the page stays visible, inert and scroll-locked. Below 768 px the panel is a full-screen sheet with the actions docked at its foot, clear of the device's gesture bar; from 768 px it is centered. The panel grows out of its trigger by the [Outline Morph](../../foundations/outline-morph/page.mdx) and shrinks back onto it on close: the trigger's ring or edge becomes the panel's frame, or, on phones, runs off the screen's edges as the sheet fills it. A dialog that something else opens takes that control as its `source` ([Alert Dialog](../alert-dialog/page.mdx) shows how). Without the morph (`morph={false}`, reduced motion, neither a trigger nor a `source` to grow from, or the solid cover from 768 px) it opens and closes at once. Focus moves to the first field in the body. An open dialog prints alone.
+For something that stays open beside the page use a [Docked Panel](../docked-panel/page.mdx), and for a question before something is destroyed an [Alert Dialog](../alert-dialog/page.mdx). A small thing about one control goes in a [Popover](../popover/page.mdx).
 
-Use a dialog for a short form or a detail view, never for marketing or exit-intent prompts. Put the `solid` action first, then its outline twin. A destructive action (Delete, Remove, Discard) takes Button `destructive` and is red.
+Put the [Buttons](../../actions/button/page.mdx) in `DialogActions`. `DialogClose` is the X, and with an action as its `render` it closes the dialog as well.
+
+A [Form](../../forms/form/page.mdx) goes in the body. Its submit stands outside it, in the actions, so tie the two with `id` and `form`. Close the dialog in `onFormSubmit`, which only runs once every field is right.
 
 ## A focused task
 
-import { DemoDialogBasic } from './demos/basic'
+import { DemoDialogRename } from './demos/rename'
 
-<DemoDialogBasic.Title />
+<DemoDialogRename.Title />
 
-The top bar holds an optional eyebrow, the title (the dialog's accessible name) and the close X. `DialogClose` also closes from an action: pass the action Button as `render`.
+The top bar has an optional line above the title, the title, which is also the dialog’s name, and the X. The body scrolls when it is long, and the actions stay in reach.
 
-<DemoDialogBasic />
+With `disablePointerDismissal`, a press beside the dialog doesn’t close it. This one keeps the new name in the app, so after Escape or the X it is still there. Cancel lets it go.
 
-[See Demo](./demos/basic/)
+<DemoDialogRename />
+
+[See Demo](./demos/rename/)
 
 ## Wide, with a solid cover
 
@@ -39,11 +49,39 @@ import { DemoDialogCover } from './demos/cover'
 
 <DemoDialogCover.Title />
 
-`wide` sets the detail-view width. `cover` names the page ground's partner preset (paper → forest, white → night); from 768 px it renders as a fully opaque Ground that hides the page, never a tint. When the body overflows, a rule marks each edge with hidden content.
+`wide` is for a record or a long form. `cover` hides the page behind the dialog, from 768 px, in a solid color that suits the page’s ground: here `forest`. When the body scrolls, a rule marks the edge that has more behind it.
 
 <DemoDialogCover />
 
 [See Demo](./demos/cover/)
+
+## Outline morph
+
+The panel grows out of its trigger by the [Outline Morph](../../foundations/outline-morph/page.mdx), and shrinks back onto it. A dialog that something else opens takes that control as its `source`; [Alert Dialog](../alert-dialog/page.mdx#opened-by-something-else) shows how. With neither, with `morph={false}`, or over a `cover` from 768 px, it opens and closes at once.
+
+## System
+
+<Rules>
+
+<Rule id="DIALOG-1">**It holds one short form, or the details of one thing.** What people will link to, print or read at length has a page.</Rule>
+
+<Rule id="DIALOG-2">**Its bar has the title first and one X at the end.** An eyebrow over the title may say what it belongs to, and drops out below 360 px.</Rule>
+
+<Rule id="DIALOG-3">**The `solid` action comes first, then its outline twin.** They are at the foot, in one row from 768 px and stacked below it, each as wide as its label.</Rule>
+
+<Rule id="DIALOG-4">**It is 30 units wide, or 66 characters with `wide`.** 30 units are 480 px, and more in larger text. `wide` is for details to read or compare. At least 40 px stay free on every side.</Rule>
+
+<Rule id="DIALOG-5">**A cover is the companion field of the page’s ground.** `companionField(preset)` returns it, and [Grounds and banding](../../system/grounds/page.mdx#what-a-solid-field-holds) lists all eight. No other ground is a cover.</Rule>
+
+<Rule id="DIALOG-6">**Below 768 px it is a sheet that fills the screen.** Square and without a frame, with a 3 px rule under its bar. The actions stay at its foot, clear of the phone’s own bars.</Rule>
+
+<Rule id="DIALOG-7">**An open dialog prints alone, at its full length.** The page behind it and the cover are left out.</Rule>
+
+<Rule id="DIALOG-8">**A press outside or Escape never throws away what somebody typed.** With a form in it, a dialog takes `disablePointerDismissal`. Escape keeps the words for when it opens again, or does nothing once a field has changed. The X and Cancel always close it.</Rule>
+
+</Rules>
+
+See also [OVERLAY-6](../../system/overlays/page.mdx#OVERLAY-6) (opened because somebody asked), [OVERLAY-9](../../system/overlays/page.mdx#OVERLAY-9) (the page is never dimmed), [OVERLAY-13](../../system/overlays/page.mdx#OVERLAY-13) (two deep at most) and [BUTTON-4](../../actions/button/page.mdx#BUTTON-4) (a destructive action is red).
 
 ## API Reference
 
@@ -83,15 +121,13 @@ import { TypesDialog, TypesDialogAdditional } from './types'
 
 [See Types](./types.md)
 
-Specification: `DESIGN-SYSTEM.md` §10.14 (dialog), §10.1 (the overlay surface and backdrop) and §1.3.2 (no scrims).
-
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
     openGraph: {
       images: [
         {
-          /* file://./../../../../public/overlays/dialog/demos/basic.png */
-          url: '/overlays/dialog/demos/basic.png',
+          /* file://./../../../../public/overlays/dialog/demos/rename.png */
+          url: '/overlays/dialog/demos/rename.png',
           alt: 'Dialog: a focused task',
         },
       ],

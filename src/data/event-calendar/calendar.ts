@@ -1,7 +1,8 @@
 /*
- * An event offered to a calendar (§8.20): as an iCalendar file and as links
+ * An event offered to a calendar: as an iCalendar file and as links
  * that open Google Calendar's and Outlook's new-event forms. Plain functions,
- * so the web's AddToCalendar and the email's share them.
+ * so the web's AddToCalendar and the email's share them. This module has no
+ * 'use client', so a route handler can import it and answer with the file.
  */
 
 /** An event to add to a calendar. */
@@ -12,6 +13,8 @@ export interface CalendarEntry {
   start: string
   /** Its end, likewise. */
   end: string
+  /** The zone it takes place in, by its IANA name (`America/New_York`): `eventTime` writes the time there, and names it. */
+  timeZone?: string
   location?: string
   description?: string
   /** A stable id for the calendar file. Default: from the title and start. */
@@ -95,19 +98,30 @@ export function calendarLinks(event: CalendarEntry): { google: string; outlook: 
   return { google: google.toString(), outlook: outlook.toString() }
 }
 
+/** The parts of a date in each style; `dateStyle` itself can't be asked for with a zone's name. */
+const dateParts = {
+  full: { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' },
+  long: { year: 'numeric', month: 'long', day: 'numeric' },
+  medium: { year: 'numeric', month: 'short', day: 'numeric' },
+} as const
+
 /**
  * When the event is, as one range in the locale ("Sunday, March 14, 2027,
- * 7:00 – 9:00 PM"), in its own time zone: a server that writes an email or
- * a page for any reader has no reader's zone to go by.
+ * 7:00 – 9:00 PM ET"), in its own time zone and with the zone's name: a
+ * server that writes an email or a page for any reader has no reader's zone
+ * to go by, and a reader elsewhere has to know whose clock it is. The name is
+ * the locale's own ("New York Time" in British English).
  */
 export function eventTime(
-  event: Pick<CalendarEntry, 'start' | 'end'>,
-  options: { locale: string; timeZone: string; dateStyle?: 'full' | 'long' | 'medium' },
+  event: Pick<CalendarEntry, 'start' | 'end'> & Required<Pick<CalendarEntry, 'timeZone'>>,
+  options: { locale: string; dateStyle?: 'full' | 'long' | 'medium' },
 ): string {
   const format = new Intl.DateTimeFormat(options.locale, {
-    dateStyle: options.dateStyle ?? 'full',
-    timeStyle: 'short',
-    timeZone: options.timeZone,
+    ...dateParts[options.dateStyle ?? 'full'],
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: event.timeZone,
+    timeZoneName: 'shortGeneric',
   })
   return format.formatRange(new Date(event.start), new Date(event.end))
 }

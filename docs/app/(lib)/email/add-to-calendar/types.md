@@ -6,7 +6,7 @@
 
 ### AddToCalendar
 
-Add to Calendar (§8.20) in email: the web's menu of choices as a row of
+Add to Calendar in email: the web's menu of choices as a row of
 small buttons, which stack below 480 px: Google Calendar and Outlook,
 which open their new-event forms, and the calendar file every other app
 opens. The file has to be served (the app's route, or attached and linked
@@ -31,15 +31,17 @@ event.
 ### eventTime
 
 When the event is, as one range in the locale ("Sunday, March 14, 2027,
-7:00 – 9:00 PM"), in its own time zone: a server that writes an email or
-a page for any reader has no reader's zone to go by.
+7:00 – 9:00 PM ET"), in its own time zone and with the zone's name: a
+server that writes an email or a page for any reader has no reader's zone
+to go by, and a reader elsewhere has to know whose clock it is. The name is
+the locale's own ("New York Time" in British English).
 
 **Parameters:**
 
-| Parameter | Type                                                                             | Default | Description |
-| :-------- | :------------------------------------------------------------------------------- | :------ | :---------- |
-| event     | `Pick<CalendarEntry, 'start' \| 'end'>`                                          | -       | -           |
-| options   | `{ locale: string; timeZone: string; dateStyle?: 'full' \| 'long' \| 'medium' }` | -       | -           |
+| Parameter | Type                                                           | Default | Description |
+| :-------- | :------------------------------------------------------------- | :------ | :---------- |
+| event     | `{ start: string; end: string; timeZone: string }`             | -       | -           |
+| options   | `{ locale: string; dateStyle?: 'full' \| 'long' \| 'medium' }` | -       | -           |
 
 **Return Value:**
 
@@ -81,6 +83,8 @@ type CalendarEntry = {
   start: string;
   /** Its end, likewise. */
   end: string;
+  /** The zone it takes place in, by its IANA name (`America/New_York`): `eventTime` writes the time there, and names it. */
+  timeZone?: string;
   location?: string;
   description?: string;
   /** A stable id for the calendar file. Default: from the title and start. */

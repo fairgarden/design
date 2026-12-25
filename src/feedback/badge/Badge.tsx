@@ -80,7 +80,7 @@ type BadgeVariants = VariantProps<typeof badge>
 export type BadgeStatus = Status
 
 /**
- * Scales with no step-9 text ink in a light scope (§1.4.7): a solid pill on
+ * Scales with no step-9 text ink in a light scope: a solid pill on
  * them takes the static fill (`variant="static"`: `--secondary4`,
  * `--secondary11` edge, `--primary12` label) instead.
  */
@@ -93,7 +93,7 @@ const staticFillScales: ReadonlySet<RadixScale> = new Set<RadixScale>([
   'tomato',
 ])
 
-/** The sticker's face scope: a nested paper face [D144]. */
+/** The sticker's face scope: a nested paper face. */
 const STICKER_PRESET: PageGroundPreset = 'paper'
 
 type BadgeKindProps =
@@ -104,7 +104,7 @@ type BadgeKindProps =
        * its edge and a contrast-ink label; on a scale with no step-9 text ink
        * (pink, red, crimson, gold, ruby, tomato) it takes the static fill.
        * `static`: the static fill, a `--secondary4` fill with a
-       * `--secondary11` edge and a `--primary12` label (§10.11). `sticker`: a
+       * `--secondary11` edge and a `--primary12` label. `sticker`: a
        * nested paper face with a ring and bold caps, the same on every
        * ground; one per module.
        */
@@ -115,7 +115,7 @@ type BadgeKindProps =
   | {
       variant?: never
       /**
-       * The status badge: a §1.5.4 glyph plus the word (children), on the
+       * The status badge: a glyph plus the word (children), on the
        * status fill with a status edge. Sets `secondary` to the status scale.
        */
       status: BadgeStatus
@@ -124,7 +124,7 @@ type BadgeKindProps =
   | {
       variant?: never
       status?: never
-      /** A count: a numeral in `type-data` in an outline pill at least 20 px wide. */
+      /** A count: a numeral in `typeData` in an outline pill at least 20 px wide. */
       numeric: true
     }
 
@@ -133,7 +133,7 @@ export type BadgeProps = useRender.ComponentProps<'span'> &
   BadgeKindProps & {
     /**
      * Primary Radix scale: the outline, sticker and count inks. Never
-     * defaulted; omitted, it inherits the scope [D133].
+     * defaulted; omitted, it inherits the scope.
      */
     primary?: BadgeVariants['primary']
     /**
@@ -150,8 +150,8 @@ export type BadgeProps = useRender.ComponentProps<'span'> &
   }
 
 /**
- * A static label in caps (`type-label`, authored in sentence case; badges
- * keep caps [D160]), 24 px tall, `--radius-round`. Use one badge per item,
+ * A static label in caps (`typeLabel`, authored in sentence case; badges
+ * keep caps), 24 px tall, `--radius-round`. Use one badge per item,
  * two at most. On saturated grounds use the outline badge: they take no
  * accent fills. Fills drop in print; edges and words print black.
  */

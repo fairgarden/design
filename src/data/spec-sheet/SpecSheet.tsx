@@ -82,19 +82,19 @@ export const specSheet = cva(styles.base, {
 
 type SpecSheetVariants = Omit<VariantProps<typeof specSheet>, 'figured'>
 
-/** The reference-page identity block [D188]: portrait, common name and secondary name. */
+/** The reference-page identity block: portrait, common name and secondary name. */
 export interface SpecSheetIdentity {
-  /** A §10.12 Avatar at one of its fixed steps (e.g. `size="xl"`, 128 px). */
+  /** An Avatar at one of its fixed steps (e.g. `size="xl"`, 128 px). */
   portrait?: React.ReactNode
-  /** The common name, `type-itemhead` in `--primary12`. */
+  /** The common name, `typeItemhead` in `--primary12`. */
   commonName: React.ReactNode
-  /** The secondary (scientific) name, `type-secondary-name` in italic. */
+  /** The secondary (scientific) name, `typeSecondaryName` in italic. */
   secondaryName?: React.ReactNode
 }
 
-/** The optional "More Details" disclosure (§10.13). */
+/** The optional "More Details" disclosure. */
 export interface SpecSheetMore {
-  /** The trigger label, title case: "More Details" [D160]. */
+  /** The trigger label, title case: "More Details". */
   label: React.ReactNode
   /** The label while open, e.g. "Fewer Details". Omitted, `label` stays. */
   openLabel?: React.ReactNode
@@ -106,24 +106,24 @@ type HeadingLevel = 2 | 3 | 4
 
 interface SpecSheetCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
   /**
-   * The section head: the chapter-stack H2 ("At a Glance") in `type-h2`
+   * The section head: the chapter-stack H2 ("At a Glance") in `typeH2`
    * and `--role-heading`; `headingLevel` 3 or 4 sets it as a module head
-   * in `type-itemhead` and `--primary12`.
+   * in `typeItemhead` and `--primary12`.
    */
   heading?: React.ReactNode
   /** The heading level. Default `2`. */
   headingLevel?: HeadingLevel
-  /** Reference pages: the identity block above the sheet, heading the reading column [D188]. */
+  /** Reference pages: the identity block above the sheet, heading the reading column. */
   identity?: SpecSheetIdentity
-  /** The lead, `type-lead` (§3.5 Recipe C). Beside the grid with `split`. */
+  /** The lead, `typeLead`. Beside the grid with `split`. */
   lead?: React.ReactNode
   /**
-   * The provenance line, `type-small`: "Text adapted from *The Hedgerow
+   * The provenance line, `typeSmall`: "Text adapted from *The Hedgerow
    * Bird Almanac*". Set book titles in `<cite>`; a linked title takes the
    * body link's underline.
    */
   provenance?: React.ReactNode
-  /** An optional figure (a §8.5 Figure). From 1024 px of the sheet it sits beside the grid (5 / 7). */
+  /** An optional figure (a Figure). From 1024 px of the sheet it sits beside the grid (5 / 7). */
   figure?: React.ReactNode
   /** Accessible name for the grid when no `heading` labels it. */
   label?: string
@@ -131,7 +131,7 @@ interface SpecSheetCommonProps extends Omit<React.ComponentPropsWithRef<'section
   more?: SpecSheetMore
   /**
    * Primary Radix scale: rules, labels, values, frames and focus rings.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: SpecSheetVariants['primary']
   /** Secondary Radix scale: only a linked provenance title's underline. Never defaulted. */
@@ -148,7 +148,7 @@ interface SpecSheetGlanceProps extends SpecSheetCommonProps {
    */
   kind?: 'glance'
   /**
-   * The At a Glance split, on reference pages [D188]: from `--lg-n-above`
+   * The At a Glance split, on reference pages: from `--lg-n-above`
    * the lead and provenance take the first half of the reading span and the
    * grid the second, staying 2-up; below, the lead stacks above the grid.
    * Default `false`.

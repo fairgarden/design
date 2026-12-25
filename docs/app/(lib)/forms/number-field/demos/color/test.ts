@@ -56,12 +56,12 @@ test('color sets each field on its primary scale', async ({ page }) => {
   await page.keyboard.press('ArrowDown')
   await expect(plum).toHaveValue('4')
 
-  // Slate amount: the slate primary scale, a € prefix and no step cells.
+  // Slate amount: the slate primary scale, a km suffix and no step cells.
   const slate = preview.getByRole('textbox', { name: 'Primary Slate' })
   const slateGroup = slate.locator('xpath=ancestor::*[@role="group"][1]')
   await expect(slate).toHaveValue('25')
   await expectScale(slate, 'primary', 'slate')
-  await expect(slateGroup.getByText('€')).toBeVisible()
+  await expect(slateGroup.getByText('km')).toBeVisible()
   await expect(slateGroup.getByRole('button')).toHaveCount(0)
 
   // At rest neither field is invalid, so no secondary (danger) scale applies.

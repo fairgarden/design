@@ -23,6 +23,8 @@ declare const styles: {
   readonly "markerTerminal": string;
   readonly "markerWaypoint": string;
   readonly "meta": string;
+  readonly "onPaper": string;
+  readonly "onScreen": string;
   readonly "ongoing": string;
   readonly "past": string;
   readonly "planned": string;

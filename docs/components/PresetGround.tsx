@@ -6,9 +6,9 @@ import type {
 } from '@fairgarden/design/foundations/ground'
 
 /*
- * Demo helper: renders a preset sample in the kind that preset belongs to
- * [D178]: a field preset as `kind="field"`, `night` as its band, and a page
- * ground as a `kind="face"` panel. Demos that compare one component across
+ * Demo helper: renders a preset sample in the kind that preset belongs to:
+ * a field preset as `kind="field"`, `night` as its band, and a page ground
+ * as a `kind="face"` panel. Demos that compare one component across
  * grounds map over a preset list with it. The field list is restated here,
  * not imported, so server-rendered demos never call into the client module.
  */

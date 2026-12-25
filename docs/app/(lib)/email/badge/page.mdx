@@ -1,12 +1,18 @@
 # Badge
 
-A short static label in caps for email: a state, a category or a count, in the web Badge's builds and colors.
+A word or a number that marks something in an email: New, Confirmed, a count.
+
+import { DemoEmailBadgeBasic } from './demos/basic'
+
+<DemoEmailBadgeBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Badge } from '@fairgarden/design/email/badge'
 ```
 
-A badge is 24 px tall and fully round, authored in sentence case and set in caps, three words at most. It sits inline in text, centred on the line, and resolves its colors where it sits, as on the web. The status glyph is inline SVG, which Gmail and Outlook on Windows drop, so the word carries the status; Outlook on Windows also squares the pill. The web's `render` prop has no email equivalent.
+It sits in a line of text. Write it in sentence case, and the capitals are set for you. Its variants and colors are the web [Badge](../../feedback/badge/page.mdx)’s.
 
 ## Kinds
 
@@ -14,7 +20,12 @@ import { DemoEmailBadgeKinds } from './demos/kinds'
 
 <DemoEmailBadgeKinds.Title />
 
-The outline badge is the default. `solid` fills with the secondary's step 9; on a scale with no step-9 text ink (pink, red, crimson, gold, ruby, tomato) it takes the static fill. `static` is the step-4 fill with a step-11 edge. `sticker` is a nested paper face with bold caps, the same on every ground. `status` adds a §1.5.4 glyph on the status fill; `numeric` is a count in `type-data`.
+- **No `variant`** is an outline.
+- **`solid`** is filled with a strong color. On a color no text reads on (pink, red, crimson, gold, ruby, tomato) it takes the soft fill of `static`.
+- **`static`** is filled with a soft color.
+- **`sticker`** has a light face of its own, the same on every ground.
+- **`status`** draws the status’s shape before the word.
+- **`numeric`** sets a count in mono figures.
 
 <DemoEmailBadgeKinds />
 
@@ -26,11 +37,23 @@ import { DemoEmailBadgeGrounds } from './demos/grounds'
 
 <DemoEmailBadgeGrounds.Title />
 
-The badge resolves its roles where it sits, as on the web: on leaf, a solid ground with one ink, the solid pill becomes the ink pill; the sticker stays a light paper face on the fields and the night band.
+A badge takes the colors of its ground, as on the web. On `leaf`, a solid field with one ink, the solid badge becomes the ink pill. The sticker stays light everywhere.
 
 <DemoEmailBadgeGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-BADGE-1">**A status Badge says its status without the glyph.** “Paid”, “Past due”, “Sold out”. Gmail and Outlook on Windows don’t draw the glyph, and what is left is the word on its fill.</Rule>
+
+<Rule id="EMAIL-BADGE-2">**Nothing depends on the round ends.** Outlook on Windows draws the pill square. Tell one Badge from another by its words.</Rule>
+
+</Rules>
+
+See also [Badge](../../feedback/badge/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 
@@ -39,5 +62,3 @@ import { TypesEmailBadge } from './types'
 <TypesEmailBadge />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.11 (badge), §1.5.4 (status glyphs), D144 and D160; the web Badge is [Feedback › Badge](../../feedback/badge/page.mdx).

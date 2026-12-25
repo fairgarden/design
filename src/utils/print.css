@@ -168,8 +168,25 @@
       widows: 3;
     }
 
-    /* Long-form documents start each H2 on a new page [D168]; a page-template flag, never a prop. */
-    :root[data-print='long-form'] h2:not(:first-of-type) {
+    /*
+     * A long document can start each chapter on a new sheet: put
+     * data-print="long-form" on <html>. It is the page's flag, never a prop.
+     * A chapter is an h2 with another one before it on the page, wherever
+     * each of them stands, so the first stays where it is. A head that holds
+     * its h2 under an eyebrow (data-print="head", as SectionHeader has it)
+     * starts the sheet whole. What stands beside the text has headings that
+     * are no chapters: a nav, an aside, a footer, or a block that says so
+     * (data-print="aside", as CTABlock and Newsletter do).
+     */
+    :root[data-print='long-form']
+      :is(main, body:not(:has(main)))
+      :is(h2, :has(h2:not(:is(nav, aside, footer, [data-print='aside']) *))):not(nav, aside, footer, [data-print='aside'])
+      ~ :is(h2, [data-print='head']:has(h2)),
+    :root[data-print='long-form']
+      :is(main, body:not(:has(main)))
+      :is(h2, :has(h2:not(:is(nav, aside, footer, [data-print='aside']) *))):not(nav, aside, footer, [data-print='aside'])
+      ~ *
+      :is(h2, [data-print='head']:has(h2)):not([data-print='head'] *, :is(nav, aside, footer, [data-print='aside']) *) {
       break-before: page;
     }
   }

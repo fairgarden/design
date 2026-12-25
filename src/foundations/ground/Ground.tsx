@@ -82,7 +82,7 @@ export type Density = 'compact' | 'default' | 'spacious'
 interface GroundCommonProps {
   /**
    * Override the preset's primary. Inside tinted or solid scopes, only a
-   * pairing that §2's matrix verifies [D128].
+   * pairing whose contrast is checked.
    */
   primary?: PrimaryScale
   /** Override the preset's secondary. */
@@ -97,7 +97,7 @@ interface GroundBandProps {
   /**
    * `band` (default): a full-bleed section or the page root, drawing its
    * `--role-seam` rule top and bottom (visible only on the night band in
-   * dark mode [D179]). `field`: an inset, fixed-mode surface with a radius
+   * dark mode). `field`: an inset, fixed-mode surface with a radius
    * and a `--primary12` edge. `face`: a nested card face, plate or panel.
    */
   kind?: 'band'
@@ -105,7 +105,7 @@ interface GroundBandProps {
    * A page ground (`paper` default, `white`, or one pastel per page:
    * `tide`, `meadow`, `pollen`, `apricot`, `rose`, `heather`), which follows
    * the page mode; or `night`, always dark, for the footer and the media hero
-   * only [D176, D177].
+   * only.
    */
   preset?: BandPreset
   framed?: never
@@ -115,13 +115,13 @@ interface GroundBandProps {
 interface GroundFieldProps {
   kind: 'field'
   /**
-   * A field [D177]: `forest`, `royal`, `brick` (always dark) or `leaf`,
+   * A field: `forest`, `royal`, `brick` (always dark) or `leaf`,
    * `amber`, `clay`, `pink` (always light). Required.
    */
   preset: FieldPreset
   /**
    * The one framed feature field per page: `--fgd-radius-feature` and a
-   * `--border-size-2` `--primary12` edge [D95]. Default `false`.
+   * `--border-size-2` `--primary12` edge. Default `false`.
    */
   framed?: boolean
   onMedia?: never
@@ -132,7 +132,7 @@ interface GroundFaceProps {
   /**
    * A page ground as a card face, plate or panel (`paper` default). On a
    * page ground it follows the mode; inside a field or the night band it is
-   * a light island [D149, D179].
+   * a light island.
    */
   preset?: PageGroundPreset
   framed?: never
@@ -141,16 +141,16 @@ interface GroundFaceProps {
 
 interface GroundMediaFaceProps {
   kind: 'face'
-  /** `night` as a face: only the `onMedia` Button's dark face (§1.11.10). */
+  /** `night` as a face: only the `onMedia` Button's dark face. */
   preset: 'night'
-  /** Declares the face as the `onMedia` Button's; required with `night` [D178]. */
+  /** Declares the face as the `onMedia` Button's; required with `night`. */
   onMedia: true
   framed?: never
 }
 
 /**
  * Props for Ground: `section` props, `render`, the kind and its preset, the
- * scale overrides and the density. A discriminated union on `kind` [D178]:
+ * scale overrides and the density. A discriminated union on `kind`:
  * a field preset outside `kind="field"`, `night` as a field, `night` as a
  * face other than `onMedia`, and deferred or retired presets are type
  * errors. Page grounds always follow the mode, so a pastel can never be a
@@ -161,12 +161,12 @@ export type GroundProps = useRender.ComponentProps<'section'> &
   (GroundBandProps | GroundFieldProps | GroundFaceProps | GroundMediaFaceProps)
 
 /**
- * The ground scope component (§1.11.5). Writes data-ground, data-tone and
+ * The ground scope component. Writes data-ground, data-tone and
  * data-scheme (and data-theme where the scope fixes its mode or is a light
- * island [D149]), adds the scale classes for the preset's defaults or the
+ * island), adds the scale classes for the preset's defaults or the
  * overrides, paints `--role-ground`, publishes `--role-edge`, draws the
  * seam on bands and the edge on fields, and provides the scope to
- * descendants through React context [D148, D178].
+ * descendants through React context.
  */
 export const Ground = React.forwardRef<HTMLElement, GroundProps>(
   function Ground(props, forwardedRef) {

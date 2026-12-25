@@ -61,7 +61,7 @@ import styles from './newsletter.module.css'
  *   ruled row's three cells (768) query it. Baseline: the field row
  *   flex-wraps and the ruled row stacks, with viewport fallbacks at
  *   --md-n-above and --lg-n-above. The Form is its own `form` container, so
- *   Email and Postcode share a row from 480 px of form width. The straddle
+ *   Email and the postal code share a row from 480 px of form width. The straddle
  *   card's width cap is a frame rule on the viewport (§5.10.2) [D163].
  */
 export const newsletter = cva(styles.base, {
@@ -89,7 +89,7 @@ export const newsletter = cva(styles.base, {
   },
 })
 
-/** The status part (§1.5.4): success (green) or a server-failure warning (amber). */
+/** The status part: success (green) or a server-failure warning (amber). */
 export const newsletterStatus = cva(styles.status, {
   variants: {
     status: {
@@ -111,14 +111,14 @@ export interface NewsletterValues {
   consent?: boolean
 }
 
-/** The campaign fields a `band` newsletter may sit in [D177, D180]. */
+/** The campaign fields a `band` newsletter may sit in. */
 export type NewsletterBandField = 'leaf' | 'amber'
 
 type HeadingLevel = 2 | 3 | 4
 
-/** The optional postcode field. */
+/** The optional postal code field. */
 export interface NewsletterPostcode {
-  /** The field's visible label: "Postcode". */
+  /** The field's visible label: "Postal Code". */
   label: React.ReactNode
   /** The label's marker: "(optional)". */
   marker?: React.ReactNode
@@ -151,20 +151,20 @@ interface NewsletterCommonProps extends Omit<
   'children' | 'onSubmit'
 > {
   /**
-   * The heading: `type-itemhead` (inline, straddle, ruled) or `type-h2`
+   * The heading: `typeItemhead` (inline, straddle, ruled) or `typeH2`
    * in `--role-heading` (band). It names the section.
    */
   heading: React.ReactNode
   /** The heading level. Default `2`. */
   headingLevel?: HeadingLevel
-  /** A one-line pitch, `type-body-ui`, ≤ 2 lines. */
+  /** A one-line pitch, `typeBodyUi`, ≤ 2 lines. */
   pitch?: React.ReactNode
   /**
-   * The legal or consent line, `type-small` at weight 600; links are Links,
+   * The legal or consent line, `typeSmall` at weight 600; links are Links,
    * underlined at rest.
    */
   legal?: React.ReactNode
-  /** The email field's visible label: "Email Address" (title case [D160]). */
+  /** The email field's visible label: "Email Address" (title case). */
   emailLabel: React.ReactNode
   /** A placeholder: an example only, never the label; end it with "…". */
   emailPlaceholder?: string
@@ -173,7 +173,7 @@ interface NewsletterCommonProps extends Omit<
    * address, like name@example.org."
    */
   emailError: React.ReactNode
-  /** Adds a postcode field. It shares Email's row from 480 px of form width. */
+  /** Adds a postal code field. It shares Email's row from 480 px of form width. */
   postcode?: NewsletterPostcode
   /** Adds an optional consent Checkbox with this label. */
   consent?: React.ReactNode
@@ -192,7 +192,7 @@ interface NewsletterCommonProps extends Omit<
   printUrl: string
   /** What the print says before `printUrl`: "Subscribe at". */
   printLabel: React.ReactNode
-  /** Primary Radix scale: text, field edges and focus rings. Never defaulted [D133]. */
+  /** Primary Radix scale: text, field edges and focus rings. Never defaulted. */
   primary?: NewsletterVariants['primary']
   /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
   secondary?: NewsletterVariants['secondary']
@@ -225,7 +225,7 @@ interface NewsletterStraddleProps extends NewsletterCommonProps {
   /**
    * Reference and editorial pages: from `--lg-n-above` the card aligns to
    * the reading column's start edge and widens to the reading measure;
-   * scene pages keep `--size-sm`, centered [D187]. Default `false`.
+   * scene pages keep `--fgd-container-step`, centered. Default `false`.
    */
   reading?: boolean
   field?: never
@@ -261,6 +261,9 @@ export type NewsletterProps = (
 ) &
   NewsletterBusyProps &
   NewsletterStatusProps
+
+/** Its heading starts no sheet in a long-form print (utils/print.css). */
+const printAside = { 'data-print': 'aside' }
 
 const headingTags = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 
@@ -484,6 +487,7 @@ export function Newsletter(props: NewsletterProps) {
     props: mergeProps<'section'>(
       {
         ...scope,
+        ...printAside,
         // A section is named by its heading; the inline form's `div` is generic, so it takes no name.
         'aria-labelledby': resolvedKind === 'inline' && render == null ? undefined : headingId,
         className: newsletter({

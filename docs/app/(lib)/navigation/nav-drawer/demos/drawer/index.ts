@@ -1,7 +1,7 @@
 import { createDemo } from '@/functions/createDemo';
-import { NavDrawerBasic } from './NavDrawerBasic';
+import { NavDrawerSite } from './NavDrawerSite';
 
-export const DemoNavDrawerBasic = createDemo(import.meta.url, NavDrawerBasic, {
+export const DemoNavDrawerSite = createDemo(import.meta.url, NavDrawerSite, {
   name: 'The drawer',
   slug: 'drawer',
 });

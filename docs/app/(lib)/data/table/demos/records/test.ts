@@ -34,7 +34,7 @@ test('records shows the trails with a caption, total and notes', async ({ page }
   const caption = table.locator('caption')
   await expect(caption).toContainText('Table 1')
   await expect(caption).toContainText('Trails by length')
-  await expect(caption).toContainText('Lengths in kilometres; elevation gain in metres.')
+  await expect(caption).toContainText('Lengths in kilometers; elevation gain in meters.')
 
   // Column headers carry scope and the units; the sortable ones are buttons.
   const headers = table.getByRole('columnheader')

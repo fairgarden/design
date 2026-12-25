@@ -1,12 +1,18 @@
 # Button
 
-The Button as an email link, in the web Button's three builds, four heights and colors.
+What an email asks the reader to do, as a link that looks like the web’s Button.
+
+import { DemoEmailButtonBasic } from './demos/basic'
+
+<DemoEmailButtonBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Button } from '@fairgarden/design/email/button'
 ```
 
-Every email button is a link: pass `href`. Labels are a verb and an object, authored in title case. Hover takes the web Button's hover where the client supports it; an email has no disabled or busy buttons.
+Every email button is a link, so `href` is required. For a link in a sentence, use [Link](../link/page.mdx). For several in a row, put them in an [Inline](../inline/page.mdx).
 
 ## Variants and sizes
 
@@ -14,7 +20,9 @@ import { DemoEmailButtonVariants } from './demos/variants'
 
 <DemoEmailButtonVariants.Title />
 
-`outline` is the default; `solid` is the email's primary action; `text` carries a trailing glyph. Sizes run `sm` (32 px), `md` (40 px, default), `lg` (48 px) and `xl` (56 px, the email's single transactional action). `icon` adds one functional glyph as inline SVG, which Gmail and Outlook on Windows drop, so the label carries the action on its own.
+- **`variant`**: `outline` (the default); `solid`, for the email’s main action; `text`, the quietest.
+- **`size`**: `sm` (32 px), `md` (40 px, the default), `lg` (48 px) and `xl` (56 px, for the one action an email exists for, such as paying).
+- **`icon`** adds one glyph.
 
 <DemoEmailButtonVariants />
 
@@ -26,11 +34,25 @@ import { DemoEmailButtonGrounds } from './demos/grounds'
 
 <DemoEmailButtonGrounds.Title />
 
-The button resolves its roles where it sits, as on the web: on forest the action stays amber; on leaf, a solid ground with one ink, it becomes the ink pill; on the night band the outline takes the dark map in both modes.
+A button takes the colors of its ground, as on the web. On `forest` the action stays amber. On `leaf`, a solid field with one ink, it becomes the ink pill. On the night band the outline is light, whatever the reader’s mode.
 
 <DemoEmailButtonGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-BUTTON-1">**A Button goes to the page where the thing is done.** Its label names that thing, “Renew Your Membership”, since nothing is signed, voted on or paid in the email itself.</Rule>
+
+<Rule id="EMAIL-BUTTON-2">**One `xl` Button to an email, for a transaction.** It is then the email’s `solid` one. A newsletter’s main action is `lg`, and what stands beside a story is `sm`.</Rule>
+
+<Rule id="EMAIL-BUTTON-3">**A label never leans on its icon.** There is no `iconOnly` in an email: Gmail and Outlook on Windows don’t draw the glyph.</Rule>
+
+</Rules>
+
+See also [Button](../../actions/button/page.mdx) on the web, whose rules hold here too, [EMAIL-7](../../system/email/page.mdx#EMAIL-7) (an email asks for one thing) and [EMAIL-13](../../system/email/page.mdx#EMAIL-13) (a printed Button has its address after its label).
 
 ## API Reference
 
@@ -39,5 +61,3 @@ import { TypesEmailButton } from './types'
 <TypesEmailButton />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.2 (button) and D192 (destructive actions); the web Button is [Actions › Button](../../actions/button/page.mdx).

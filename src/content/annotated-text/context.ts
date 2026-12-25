@@ -4,7 +4,7 @@ import * as React from 'react'
 
 import type { TextRange } from './ranges'
 
-/** What an Annotated Text tells the Text Toolbar in it (§9.20). */
+/** What an Annotated Text tells the Text Toolbar in it. */
 export interface TextSelectionValue {
   /** The words selected, kept while the toolbar is used. */
   range: TextRange | null

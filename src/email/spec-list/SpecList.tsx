@@ -18,7 +18,7 @@ import { LeaderLine, stacks } from './leader'
 
 /** Props for SpecList: the color axes and the items. */
 export interface SpecListProps {
-  /** Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused. Never defaulted. */
   secondary?: RadixScale
@@ -29,7 +29,7 @@ export interface SpecListProps {
 
 /** Props for SpecListItem: the label and the value. */
 export interface SpecListItemProps {
-  /** The caps label (`type-label`); author it in sentence case. */
+  /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode
   /** The value, in lining tabular figures. */
   children?: React.ReactNode
@@ -60,11 +60,11 @@ function readItems(node: React.ReactNode, items: ReadItem[] = []): ReadItem[] {
 }
 
 /**
- * The leader list (§8.3; the §12.7 leader sheet) in email: label, a dotted
+ * The leader list (the leader sheet) in email: label, a dotted
  * leader, then the value right-aligned in tabular figures; receipt details,
- * prices, dimensions. Labels are `type-label` in `--role-muted` (one weight
- * lighter in dark scopes [D170]), the leader `--role-rule`, values
- * `--primary12`, resolved where the list sits [D148].
+ * prices, dimensions. Labels are `typeLabel` in `--role-muted` (one weight
+ * lighter in dark scopes), the leader `--role-rule`, values
+ * `--primary12`, resolved where the list sits.
  *
  * Each pair is its own row of cells, so each leader starts at its own label
  * and ends at its own value, on the label's baseline. Unlike the web, the

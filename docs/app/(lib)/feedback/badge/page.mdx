@@ -1,12 +1,18 @@
 # Badge
 
-A short static label, a state or a count, in a 24 px pill with caps. Never a button, and never more than three words.
+A word or a number that marks something: New, Members only, a count, a status.
+
+import { DemoBadgeBasic } from './demos/basic'
+
+<DemoBadgeBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Badge } from '@fairgarden/design/feedback/badge'
 ```
 
-Badges keep caps: author the label in sentence case and `type-label` sets the caps. Every fill has an edge, so a badge keeps its shape in print, where fills drop and edges and words print black. Use one badge per item, two at most.
+Write it in sentence case; `typeLabel` sets the capitals. For the topic something belongs to, use a [Tag](../tag/page.mdx), and for a value that can be taken off, a [Chip](../../actions/chip/page.mdx).
 
 ## Outline, pill, static fill, sticker, status and count
 
@@ -14,7 +20,12 @@ import { DemoBadgeVariants } from './demos/variants'
 
 <DemoBadgeVariants.Title />
 
-With no `variant` the badge is the outline form. `variant="solid"` is the pill: a step-9 fill with its edge and a label in the text ink on that fill, the scale's own contrast ink where it carries text there and `--primary12` otherwise (on green, 5.17:1). `variant="static"` is the static fill: a step-4 fill of the secondary with its step-11 edge and a `--primary12` label, which a solid pill on pink, red, crimson, gold, ruby or tomato takes too. `variant="sticker"` is a nested light face with a ring and bold caps, the same on every ground; use one per module. `status` draws the status glyph plus the word on the status fill. `numeric` sets a count in the data face.
+- **No `variant`** is the outline form.
+- **`variant="solid"`** is filled with a strong color, for the one that should be seen first.
+- **`variant="static"`** is filled with a soft one.
+- **`variant="sticker"`** has a white face and a ring of its own, and looks the same on every ground.
+- **`status`** draws the status’s shape before the word.
+- **`numeric`** sets a count in mono figures.
 
 <DemoBadgeVariants />
 
@@ -26,7 +37,7 @@ import { DemoBadgeColor } from './demos/color'
 
 <DemoBadgeColor.Title />
 
-`secondary` is the pill's accent or taxonomy scale; on crimson, gold, pink, red, ruby and tomato, which carry no text on step 9, the pill takes the static fill instead. `status` sets `secondary` to its status scale (info indigo, success green, warning amber, danger red) unless you pass one. `primary` inks the outline, sticker and count.
+`secondary` is the badge’s own color: an accent, or its topic’s. `status` picks it by itself (info indigo, success green, warning amber, danger red), unless you pass one. `primary` recolors the outline, the sticker and the count. On crimson, gold, pink, red, ruby and tomato no text reads on the strong fill, so there a solid badge takes the soft one.
 
 <DemoBadgeColor />
 
@@ -38,11 +49,33 @@ import { DemoBadgeGrounds } from './demos/grounds'
 
 <DemoBadgeGrounds.Title />
 
-Saturated grounds take no accent fills: use the outline badge there.
+The status fill is soft on `paper` in light mode. On `forest` there is none, and the badge is an outline.
 
 <DemoBadgeGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="BADGE-1">**A Badge says something and does nothing.** It is never pressed. A topic is a [Tag](../tag/page.mdx), a value to take off a [Chip](../../actions/chip/page.mdx), and a filter a [Toggle](../../actions/toggle/page.mdx).</Rule>
+
+<Rule id="BADGE-2">**Three words at most.** “New”, “Members only”. Anything longer is a line of text.</Rule>
+
+<Rule id="BADGE-3">**One to an item, and two at most.** A `sticker` comes once to a module.</Rule>
+
+<Rule id="BADGE-4">**Every kind is the same pill.** It is 24 px tall with a 1.5 px edge, filled or not.</Rule>
+
+<Rule id="BADGE-5">**A state is a `status`, never a color of your choice.** It brings its glyph and its scale. `solid` is for an accent or a topic’s color.</Rule>
+
+<Rule id="BADGE-6">**On a solid field use the outline.** Accent fills don’t show there, and a `solid` one turns into the ink pill.</Rule>
+
+<Rule id="BADGE-7">**On paper a Badge is an outline around its word.** The fill drops, so the word has to say it all.</Rule>
+
+</Rules>
+
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [COLOR-10](../../system/color/page.mdx#COLOR-10) (words on a solid fill) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what takes capitals).
 
 ## API Reference
 
@@ -61,8 +94,6 @@ import { TypesBadge, TypesBadgeAdditional } from './types'
 <TypesBadgeAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.11 (badge, tag and chip) and §1.5.4 (status).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

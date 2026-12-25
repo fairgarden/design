@@ -1,12 +1,18 @@
 # Motion
 
-A motion as the minutes record it, with what was moved, by whom, its status and its tally, and the ballot a member votes on.
+A motion of a meeting: what was moved, by whom, how it was decided, and the ballot a member votes on.
+
+import { DemoMotionBasic } from './demos/basic'
+
+<DemoMotionBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Ballot, Motion, MotionFact, MotionFacts, MotionTally, MotionTallyRow } from '@fairgarden/design/content/motion'
 ```
 
-The `Motion` holds its head: reference, what was moved and its status. What follows is composed in any order: `MotionFacts`, a `MotionTally` of `MotionTallyRow`s, and the text. The status is a [Badge](../../feedback/badge/page.mdx) with its word: adopted success, failed danger, the rest info. The tally is a bar per choice, labelled and counted, so the result never rests on a bar’s length. An amendment’s text goes in as a [Text Diff](../text-diff/page.mdx).
+`Motion` takes its `number`, what was moved and its `status`, a [Badge](../../feedback/badge/page.mdx) with your word for it. What follows goes in any order: `MotionFacts`, a `MotionTally` of `MotionTallyRow`s, the text, and the `Ballot`, a [Fieldset](../../forms/fieldset/page.mdx) of [Radios](../../forms/radio/page.mdx) and a [Button](../../actions/button/page.mdx). For what the text changes, put a [Text Diff](../text-diff/page.mdx) in it.
 
 ## An amendment
 
@@ -14,11 +20,33 @@ import { DemoMotionAmendment } from './demos/amendment'
 
 <DemoMotionAmendment.Title />
 
-Each motion is its own `Motion` under its number, between hairlines. The `Ballot` goes inside the motion it votes on: a [Fieldset](../../forms/fieldset/page.mdx) of [Radios](../../forms/radio/page.mdx) and a [Button](../../actions/button/page.mdx). Once the vote is cast, it says so as a status instead of asking again.
+An amendment as it was adopted, with its tally and its text, and then the next motion, with a member’s ballot in it.
 
 <DemoMotionAmendment />
 
 [See Demo](./demos/amendment/)
+
+## System
+
+<Rules>
+
+<Rule id="MOTION-1">**A motion is stated in the words that were moved.** “That the garden add a second compost site.” They are its heading, under its number.</Rule>
+
+<Rule id="MOTION-2">**Where it stands is a Badge with a word.** Adopted is the success status and failed the danger one. Pending, withdrawn and tabled are plain information.</Rule>
+
+<Rule id="MOTION-3">**A result is a word and a count for each choice, then a bar.** Nobody has to read a length. Under them, say what the motion needed: “Two-thirds of votes cast”.</Rule>
+
+<Rule id="MOTION-4">**A motion that changes a text shows the change.** It goes in as a [Text Diff](../text-diff/page.mdx), not as a description of it.</Rule>
+
+<Rule id="MOTION-5">**Every motion stands alone, between two 1 px rules.** Its ballot is inside it, never in a form for several.</Rule>
+
+<Rule id="MOTION-6">**A vote that was cast is said, not asked for again.** “You voted: Yes” takes the Button’s place, and the choices can’t be changed.</Rule>
+
+<Rule id="MOTION-7">**On paper a motion is never split, and its bars print solid.** The ballot prints without its Button.</Rule>
+
+</Rules>
+
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a number first) and [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (one question, one fieldset).
 
 ## API Reference
 
@@ -53,8 +81,6 @@ import { TypesMotion, TypesMotionAdditional } from './types'
 <TypesMotionAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.26 (motion and ballot).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

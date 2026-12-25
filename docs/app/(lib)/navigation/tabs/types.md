@@ -6,9 +6,9 @@
 
 ### Tabs
 
-Tabs for 2–6 peer panels on one page (§9.5): `TabsList` holding `TabsTab`s,
-then one `TabsPanel` per tab. Labels are caps wayfinding (`type-label`),
-authored in sentence case \[D165]. Never use tabs for page-to-page
+Tabs for 2–6 peer panels on one page: `TabsList` holding `TabsTab`s,
+then one `TabsPanel` per tab. Labels are caps wayfinding (`typeLabel`),
+authored in sentence case. Never use tabs for page-to-page
 navigation or sequential steps. In print the list hides and every panel
 prints in order under its label. The root is an inline-size container, so
 give it a width in shrink-to-fit contexts.
@@ -18,7 +18,7 @@ give it a width in shrink-to-fit contexts.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                          |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | filled    | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Only with `segmented`.                                                                                                                                                                                                                                               |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: labels, bar, baseline and focus ring. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                              |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: labels, bar, baseline and focus ring. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                      |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only the segmented current cell under `filled`,&#xA;whose label takes the scale's own contrast ink where it carries text&#xA;(indigo's `--indigo1`), else `--primary12`. Keep it equal to the brand&#xA;strip's scale so strip and cell join. |
 | variant   | `'underline' \| 'segmented'`                                                                                                                                                                                                                                                                                                                       | -       | `underline` (default): tabs on a full-width `--role-rule` baseline; the current tab's bar is as wide as its label.                                                                                                                                                   |
 
@@ -40,7 +40,7 @@ or a Select.
 
 One panel, `--size-px-5` below the list, with no border. Panels stay in
 the DOM while hidden (`keepMounted`, default `true`) so print can show
-every panel in order, each under its label in `type-subhead`.
+every panel in order, each under its label in `typeSubhead`.
 
 **TabsPanel Props:**
 
@@ -50,7 +50,7 @@ every panel in order, each under its label in `type-subhead`.
 
 ### TabsTab
 
-One tab: an optional icon and a caps `type-label` label, at least
+One tab: an optional icon and a caps `typeLabel` label, at least
 `--fgd-size-hit` tall. Inactive labels are `--role-muted` at weight 600,
 the current label `--primary12` at 700 with the `--border-size-2-25` bar.
 Prefer removing a tab to disabling it.
@@ -95,7 +95,7 @@ type TabsProps = (
 ) & {
   /**
    * Primary Radix scale: labels, bar, baseline and focus ring. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'

@@ -21,7 +21,7 @@ export function MenuActions() {
   return (
     <div className={styles.stack}>
       <div className={styles.row}>
-        <span className={styles.object}>Field note, 12 May</span>
+        <span className={styles.object}>Field note, May 12</span>
         <Menu>
           <MenuTrigger iconOnly icon="more_horiz">
             Note Actions

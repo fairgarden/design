@@ -54,19 +54,20 @@ export type RecordHeaderProps = Omit<React.ComponentPropsWithRef<'header'>, 'tit
   actions?: React.ReactNode
   /** Its sections: a Tabs list, under a rule. */
   tabs?: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: RecordHeaderVariants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: RecordHeaderVariants['secondary']
 }
 
-/** The top of a record's page (§11.18). */
+/** The top of a record's page. */
 export function RecordHeader(props: RecordHeaderProps) {
   const { title, headingLevel = 1, eyebrow, breadcrumb, avatar, status, facts, actions, tabs, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
   const Heading = `h${headingLevel}` as 'h1' | 'h2'
   return (
-    <header {...rest} {...scope} className={recordHeader({ primary, secondary, className })}>
+    // A long-form print starts the sheet here, not at the heading: what stands over it goes along (utils/print.css).
+    <header data-print="head" {...rest} {...scope} className={recordHeader({ primary, secondary, className })}>
       {breadcrumb != null ? <div className={styles.breadcrumb}>{breadcrumb}</div> : null}
       <div className={styles.main}>
         {avatar != null ? <div className={styles.avatar}>{avatar}</div> : null}

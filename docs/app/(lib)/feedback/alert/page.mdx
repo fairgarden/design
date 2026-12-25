@@ -1,12 +1,18 @@
 # Alert
 
-The inline status block: a start bar, a status glyph, a word lead, the message and an optional action, on the page ground with no fill.
+A message in the page about something that happened or has to be put right: saved, failed, out of date.
+
+import { DemoAlertBasic } from './demos/basic'
+
+<DemoAlertBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Alert } from '@fairgarden/design/feedback/alert'
 ```
 
-`status` is required; without it, or without any words, nothing renders. The glyph's accessible name is the status in words, so status is never shape or color alone. `role` is `status` (polite), or `alert` for `danger`.
+`status` is required, and `statusLabel` says it in a word for assistive technology, such as “Error”. Without a status or any words, nothing renders. It is read out when it appears: politely, or at once for `danger`. For a message about something just done, that goes away by itself, use a [Toast](../toast/page.mdx).
 
 ## Statuses
 
@@ -14,7 +20,7 @@ import { DemoAlertStatuses } from './demos/statuses'
 
 <DemoAlertStatuses.Title />
 
-Each status has its own shape and scale: info ○ indigo, success ● green, warning ▲ amber, danger ◆ red. `title` is the run-in lead; `action` is normally a Retry Button.
+Each status has a shape and a color of its own: info ○ indigo, success ● green, warning ▲ amber, danger ◆ red. `title` is the bold start of the message, and `action` one thing to do about it, such as Retry.
 
 <DemoAlertStatuses />
 
@@ -26,7 +32,7 @@ import { DemoAlertColor } from './demos/color'
 
 <DemoAlertColor.Title />
 
-The status computes the secondary scale; an explicit `secondary` overrides it. `primary` sets the text ink.
+The status picks the secondary color, and a `secondary` you pass replaces it. `primary` recolors the text.
 
 <DemoAlertColor />
 
@@ -42,6 +48,26 @@ import { DemoAlertGrounds } from './demos/grounds'
 
 [See Demo](./demos/grounds/)
 
+## System
+
+<Rules>
+
+<Rule id="ALERT-1">**An Alert stays for as long as what it says is true.** What passes by itself is a [Toast](../toast/page.mdx). What is wrong with one answer is said under its [Field](../../forms/field/page.mdx).</Rule>
+
+<Rule id="ALERT-2">**The lead says what happened, and the message what to do.** “Couldn’t load the trails.” runs into the next sentence. It has one action at most, an `outline` Button such as “Retry”.</Rule>
+
+<Rule id="ALERT-3">**It has a 3 px bar at its start, and no box.** The bar and the glyph take the status color. The words keep the text’s ink.</Rule>
+
+<Rule id="ALERT-4">**Only `danger` interrupts.** It is read out at once, and the other three wait for a pause. A `danger` that doesn’t stop anybody takes `role="status"`.</Rule>
+
+<Rule id="ALERT-5">**It is as wide as its place.** In large text on a phone the words run under the glyph instead of beside it.</Rule>
+
+<Rule id="ALERT-6">**On paper it keeps its words and loses its action.** The bar and the glyph print black, and an Alert is never split between two sheets.</Rule>
+
+</Rules>
+
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [VOICE-6](../../system/voice/page.mdx#VOICE-6) (an error says how to fix it) and [OVERLAY-14](../../system/overlays/page.mdx#OVERLAY-14) (what is wrong is said in its place).
+
 ## API Reference
 
 import { TypesAlert } from './types'
@@ -49,8 +75,6 @@ import { TypesAlert } from './types'
 <TypesAlert />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.20 (alert) and §1.5.4 (status).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -1,6 +1,6 @@
 /*
  * Select (§10.5). CVA function `select`. Parts: `base` (the trigger),
- * `value`, `icon` (the chevron), `swatch` (with `swatchRing`), `popup`,
+ * `value`, `placeholder` (its words, for print), `icon` (the chevron), `swatch` (with `swatchRing`), `popup`,
  * `list`, `item`, `itemText`, `itemIndicator`, `group`, `groupLabel`,
  * `separator`; `positioner` places the popup on --layer-4 (with the modals), and `edge` /
  * `edgeLine` draw the disabled `line-dotted-fine` edge as true dots
@@ -66,6 +66,12 @@
     overflow: hidden;
     color: inherit;
     white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .placeholder {
+    display: block;
+    overflow: hidden;
     text-overflow: ellipsis;
   }
 
@@ -373,8 +379,7 @@
 
   /* Read-only: the box is removed; a --border-size-1 --role-rule bottom rule remains. */
   .base[data-readonly] {
-    border-width: 0 0 var(--border-size-1);
-    border-color: var(--role-rule);
+    border-width: 0;
     border-radius: var(--radius-0);
     background: none;
   }
@@ -421,6 +426,11 @@
     /* The chosen value prints in its frame; the chevron is interaction only. */
     .icon {
       display: none;
+    }
+
+    /* A placeholder isn't a value: with nothing chosen the frame is empty, and the words keep its height and width. */
+    .placeholder {
+      visibility: hidden;
     }
 
     .positioner {

@@ -27,7 +27,7 @@ export function ComboboxColor() {
           defaultValue={[towns[1]]}
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
           removeLabel={(label) => `Remove ${label}`}
         />
       </Field>
@@ -39,7 +39,7 @@ export function ComboboxColor() {
           placeholder="Choose a town…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
     </div>

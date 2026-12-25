@@ -4,6 +4,8 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
+import { useMergedRef } from '../../utils/assignRef'
+import { useDockedFoot } from '../../utils/dockedFoot'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { say, type Words } from '../../utils/words'
@@ -14,9 +16,10 @@ import styles from './filter-bar.module.css'
  * to do with the rows picked from it. The filter bar sits above a Table or
  * an Editable Table (§8.2, §8.15): a saved view (a Select), the filters in
  * force as removable Chips (§9.6), an "Add filter" Menu (§10.16), Clear, and
- * the count of what matches, said as a status. The selection bar is the one
- * bar the page may dock at its foot, and only while rows are picked [D89]:
- * full width, opaque, ≥ 44 px, its rule on its content side.
+ * the count of what matches, said as a status. The selection bar docks at
+ * the page's foot, and only while rows are picked: full width, opaque,
+ * ≥ 44 px, its rule on its content side. It stands on a Docked Panel, and a
+ * toast stands on it.
  *
  * Implementation (CSS Modules + CVA)
  * - Module: filter-bar.module.css; CVA functions `filterBar`, `selectionBar`.
@@ -64,13 +67,13 @@ export type FilterBarProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'
     add?: React.ReactNode
     /** What matches, said as a status when it changes: "24 members". */
     summary?: React.ReactNode
-    /** Primary Radix scale. Never defaulted [D133]. */
+    /** Primary Radix scale. Never defaulted. */
     primary?: Variants['primary']
     /** Secondary Radix scale. Never defaulted. */
     secondary?: Variants['secondary']
   }
 
-/** The filters above a list (§8.17). */
+/** The filters above a list. */
 export function FilterBar(props: FilterBarProps) {
   const { label, views, children, add, summary, onClear, clearLabel, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -134,16 +137,19 @@ export type SelectionBarProps = Omit<React.ComponentPropsWithRef<'div'>, 'childr
   onClear: () => void
   /** The unpick button's words: "Clear selection". */
   clearLabel: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The bar docked at the page's foot while rows are picked (§8.17). */
+/** The bar docked at the page's foot while rows are picked. */
 export function SelectionBar(props: SelectionBarProps) {
-  const { count, countLabel, actions, onClear, clearLabel, primary, secondary, className, ...rest } = props
+  const { count, countLabel, actions, onClear, clearLabel, primary, secondary, className, ref, ...rest } = props
   const scope = useScopeAttributes()
+  const bar = React.useRef<HTMLDivElement | null>(null)
+  const setBar = useMergedRef(ref, bar)
+  useDockedFoot(bar, 'bar', count > 0)
   // The count is said whenever it changes; the bar itself appears and goes.
   const status = (
     <p className={styles.count} role="status">
@@ -152,7 +158,7 @@ export function SelectionBar(props: SelectionBarProps) {
   )
   if (count <= 0) return <div className={styles.announcer}>{status}</div>
   return (
-    <div {...rest} {...scope} className={selectionBar({ primary, secondary, className })}>
+    <div {...rest} {...scope} ref={setBar} className={selectionBar({ primary, secondary, className })}>
       {status}
       <div className={styles.selectionActions}>
         {actions}

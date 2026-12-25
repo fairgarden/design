@@ -1,6 +1,12 @@
 # Card Grid
 
-A grid of 3–24 peer cards to browse, with an optional header, filter bar, result count and "See all" footer.
+Things of one kind to browse by their pictures: articles, plants, products, 3 to 24 of them.
+
+import { DemoCardGridBasic } from './demos/basic'
+
+<DemoCardGridBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,7 +19,9 @@ import {
 } from '@fairgarden/design/content/card-grid'
 ```
 
-Each `CardGridItem` holds one `Card`. The root is the `card-grid` container: the columns follow its width, not the viewport, so a grid in a side column reflows as it would on a phone. Without container-query support the list falls back to auto-fit columns at the card minimum. Don't use a card grid for ranked or dated items (use Index Rows or Timeline), don't mix card kinds, and never scroll it sideways.
+Each `CardGridItem` holds one [Card](../card/page.mdx). Around the grid you can put a header, filters, a count and a “See all”. For things that are ranked or picked by their words, use [Index Rows](../index-rows/page.mdx), and for things in order of time a [Timeline](../timeline/page.mdx).
+
+Bare cards take the grid’s `primary` and `secondary`. A card with a face has colors of its own, so pass them to it as well.
 
 ## Editorial and compact
 
@@ -21,7 +29,13 @@ import { DemoCardGridKinds } from './demos/kinds'
 
 <DemoCardGridKinds.Title />
 
-`kind` is required. `editorial` and `block` grids run 1 column below 608 px of container, 2 from 608 and 3 from 944; `compact` grids 1 below 360, 2 below 704 and 4 from 704. `lead` puts one lead card across the grid, with Index Rows after it. The footer's "See all" is the standalone Link. Faced cards pad by the same container. `header` renders the §11.8 section header in the header slot: pass SectionHeader props (the grid is then labelled by its heading) or any node, such as a `SectionHeader` element. `CardGridHeader` still takes children for a hand-built header.
+`kind` is required:
+
+- **`editorial`** and **`block`** hold the cards of that kind.
+- **`compact`** holds smaller ones.
+- **`lead`** puts one large card across the grid, with Index Rows after it.
+
+`header` takes the props of a [Section Header](../../page/section-header/page.mdx), whose heading then names the grid, or a header of your own. `CardGridHeader` is for one built by hand. The “See all” in the footer is a standalone [Link](../../actions/link/page.mdx).
 
 <DemoCardGridKinds phone />
 
@@ -33,15 +47,33 @@ import { DemoCardGridFiltered } from './demos/filtered'
 
 <DemoCardGridFiltered.Title />
 
-`CardGridToolbar` holds filter chips and sort; it is hidden in print. `CardGridCount` is a polite live region, so keep it mounted and change its text. When a filter leaves nothing, render an `EmptyState` with `filtered` in place of the list, name the filter and offer "Clear Filters".
+`CardGridToolbar` holds the filter chips and the sort. `CardGridCount` says how many there are, and is read out when that changes. When a filter leaves nothing, an [Empty State](../empty-state/page.mdx) with `filtered` takes the list’s place.
 
 <DemoCardGridFiltered phone />
 
 [See Demo](./demos/filtered/)
 
-## Color and print
+## System
 
-`primary` colors the count and footer link; `secondary` only the footer link's underline and chevron. Bare cards inherit both. Faced cards open their own face, so pass `primary` and `secondary` to each faced card too. In print the grid runs 2-up with each row whole, and the filter bar is dropped.
+<Rules>
+
+<Rule id="CARD-GRID-1">**It holds 3 to 24 cards of one kind.** Never mix two kinds in one grid.</Rule>
+
+<Rule id="CARD-GRID-2">**Its own width sets the number of columns, never the window’s.** Editorial and block cards: 1 below 608 px, 2 from there, 3 from 944 px. Compact ones: 1 below 360 px, 2 from there, 4 from 704 px. It never scrolls sideways.</Rule>
+
+<Rule id="CARD-GRID-3">**The cards of a row are equally tall, and their actions line up.** A short card has its room above the actions.</Rule>
+
+<Rule id="CARD-GRID-4">**A grid has one lead card at most.** It comes first and takes the whole width. The other items stand under it as [Index Rows](../index-rows/page.mdx), not as cards.</Rule>
+
+<Rule id="CARD-GRID-5">**A filtered grid says how many cards are left.** The count is there from the start and only its words change, so that a screen reader says them.</Rule>
+
+<Rule id="CARD-GRID-6">**The way to the rest is one link after the last card.** It is a standalone Link that names what it opens, never a Button. The grid stops on a full row before it.</Rule>
+
+<Rule id="CARD-GRID-7">**On paper it is two cards to a row, each row whole.** The filters are left out, and the count stays.</Rule>
+
+</Rules>
+
+See also [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) (the gutter equals the margin), [LAYOUT-4](../../system/layout/page.mdx#LAYOUT-4) (a module answers to its container) and [MODULE-3](../../system/modules/page.mdx#MODULE-3) (the title is a card’s one link).
 
 ## API Reference
 
@@ -76,8 +108,6 @@ import { TypesCardGrid, TypesCardGridAdditional } from './types'
 <TypesCardGridAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.3 (card grid) and §5.10.2 (module reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

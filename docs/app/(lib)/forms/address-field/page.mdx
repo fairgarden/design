@@ -1,24 +1,42 @@
 # Address Field
 
-A postal address, in the order its country writes it.
+A postal address, in the parts and the order its country writes them.
+
+import { DemoAddressFieldMailing } from './demos/mailing'
+
+<DemoAddressFieldMailing phone />
+
+[See Demo](./demos/mailing/)
 
 ```tsx
 import { AddressField, addressAutocomplete, addressOrder, type Address } from '@fairgarden/design/forms/address-field'
 ```
 
-A [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx), its names from Intl in the page’s language, and the address’s fields in that country’s order: the postal code before the city in most of Europe, largest to smallest in Japan, Korea and China, no region in the United Kingdom.
+It is a [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx) and the fields that country’s addresses have. Give it the `countries` you offer, as their codes, and a name for each field in `labels`. Every part but the second line and the region is required when you pass `required`.
 
-## A mailing address
+Each field takes its `autocomplete` token, so browsers fill it in. `labels.region` and `labels.postal` can be functions of the country’s code, so that they say “State” or “Province”, “ZIP code” or “Postal code”.
 
-import { DemoAddressFieldMailing } from './demos/mailing'
+`emptyError` says what is missing under a required part, and is given which part it is. `errors` holds what your server found, part by part.
 
-<DemoAddressFieldMailing.Title />
+To lay out an address form of your own, `addressOrder(country)` returns the parts in rows, and `addressAutocomplete` their tokens.
 
-Each field takes its `autocomplete` token, so browsers fill it. To lay out an address form of your own, `addressOrder(country)` gives the parts in rows and `addressAutocomplete` their tokens. The region’s and postal code’s names can follow the country, from a function given its code: “State” and “ZIP code”, “Province” and “Postal code”.
+## System
 
-<DemoAddressFieldMailing phone />
+<Rules>
 
-[See Demo](./demos/mailing/)
+<Rule id="ADDRESS-FIELD-1">**The country comes first, and the rest follows its order.** The postal code stands before the city in most of Europe. In Japan, Korea and China an address goes from its largest part to its smallest, and in the United Kingdom it has no region.</Rule>
+
+<Rule id="ADDRESS-FIELD-2">**The region and the postal code have the names that country uses.** “State” and “ZIP Code” in the United States, “Province” and “Postal Code” in Canada.</Rule>
+
+<Rule id="ADDRESS-FIELD-3">**The second line and the region are never required.** Many addresses have neither. Put “(optional)” in the second line’s label.</Rule>
+
+<Rule id="ADDRESS-FIELD-4">**Countries are named in the page’s language, and sorted by it.** The names come from the browser, so there is no list of them to translate.</Rule>
+
+<Rule id="ADDRESS-FIELD-5">**City, region and postal code share a line from 480 px.** That is the width of the fieldset, not the window. Below it every field has a line of its own.</Rule>
+
+</Rules>
+
+See also [CONTROL-7](../../system/controls/page.mdx#CONTROL-7) (what an error says), [CONTROL-10](../../system/controls/page.mdx#CONTROL-10) (which fields may share a row), [CONTROL-5](../../system/controls/page.mdx#CONTROL-5) (marking the few) and [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (one question, one fieldset).
 
 ## API Reference
 
@@ -33,8 +51,6 @@ import { TypesAddressField, TypesAddressFieldAdditional } from './types'
 <TypesAddressFieldAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.26 (address field).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

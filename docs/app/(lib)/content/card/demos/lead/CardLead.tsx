@@ -42,7 +42,7 @@ export function CardLead() {
           <CardTitle>
             <CardTitleLink href="#lead">Owl prowl</CardTitleLink>
           </CardTitle>
-          <CardMeta>Sat 12 Oct · North kiosk</CardMeta>
+          <CardMeta>Sat, Oct 12 · North kiosk</CardMeta>
           <CardBody>A short walk after dark.</CardBody>
           <CardFooter>
             <Button size="sm">Get Tickets</Button>
@@ -52,7 +52,7 @@ export function CardLead() {
           <CardTitle>
             <CardTitleLink href="#lead">Seed library open house</CardTitleLink>
           </CardTitle>
-          <CardMeta>Sun 13 Oct · Barn</CardMeta>
+          <CardMeta>Sun, Oct 13 · Barn</CardMeta>
           <CardBody>
             Bring seed from your garden, take seed home, and learn to clean and store what you
             saved this year.

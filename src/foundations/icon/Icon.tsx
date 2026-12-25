@@ -17,7 +17,7 @@ import styles from './icon.module.css'
 export type { IconName, IconTier }
 
 /**
- * Icon classes (§6.10) [D166]. `size` is the Material Symbols tier:
+ * Icon classes. `size` is the Material Symbols tier:
  * `inline` 16 px (`--size-px-3`), `tag` 20 px (`--size-px-4`), `block` 36 px
  * (`--fgd-size-icon-block`). The icon has no color axes: it is filled in
  * `currentColor` and takes its part's ink role.
@@ -40,7 +40,7 @@ export const icon = cva(styles.base, {
 })
 
 /**
- * Which weight instance an icon draws (§10.1 icon states) [D166]:
+ * Which weight instance an icon draws:
  * - `rest`: the tier's calibrated weight;
  * - `emphasis`: the next stroke tier's weight at the same size, pinned;
  * - `interactive`: rest, swapping to emphasis while an `iconHost` ancestor
@@ -54,7 +54,7 @@ export type IconProps = Omit<
   'children' | 'color' | 'fill' | 'size'
 > &
   VariantProps<typeof icon> & {
-    /** The §6.10 inventory name (Material Symbols Rounded). */
+    /** The inventory name (Material Symbols Rounded). */
     name: IconName
     /**
      * Accessible name. Omit it for an icon beside a visible label or inside
@@ -76,7 +76,7 @@ export type IconProps = Omit<
  * (FILL 0) at its tier's calibrated weight. The one FILL 1 instance,
  * `circle`, is a selection mark only and must always travel with a second
  * cue (a bar, a weight change, an edge change or a word): state is never
- * shown by fill alone [D166].
+ * shown by fill alone.
  */
 export function Icon({
   name,

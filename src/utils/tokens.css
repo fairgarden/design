@@ -100,11 +100,16 @@
     --fgd-marker-waypoint: 9px;
     --fgd-marker-current: 10px;
 
-    /* Radii (§1.5.11): Open Props --radius-1 (2 px) and --radius-round plus these steps. */
+    /*
+     * Radii: Open Props' --radius-1 (2 px) and --radius-round plus these
+     * steps. --radius-3 is Open Props' own 16 px, which it writes as 1rem: in
+     * px here, so a corner doesn't grow with the reader's text.
+     */
     --radius-0: 0;
     --radius-2-25: 8px;
     /* File Tabs' folder tabs, shaped as paper tabs (the source's 12 px tab radius); frames keep --radius-2-25. */
     --radius-2-75: 12px;
+    --radius-3: 16px;
     --radius-3-25: 20px;
     /* ≈ 1/7 of the frame's width, max 64 px; the frame's parent is its container. */
     --fgd-radius-feature: min(calc(100cqi / 7), var(--size-px-9));

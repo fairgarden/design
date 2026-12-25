@@ -42,13 +42,13 @@ export type TagProps = useRender.ComponentProps<'span'> & {
   /**
    * The topic's subject symbol, Material Symbols Rounded at the tag tier
    * (20 px, FILL 0): an inventory name, or a registered subject symbol's
-   * SVG element, which the tag sizes and fills in `currentColor` [D166].
+   * SVG element, which the tag sizes and fills in `currentColor`.
    * It carries the tag's only color, `--role-accent`.
    */
   icon?: IconName | React.ReactElement
   /**
    * Primary Radix scale: the label ink and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: TagVariants['primary']
   /**
@@ -59,8 +59,8 @@ export type TagProps = useRender.ComponentProps<'span'> & {
 }
 
 /**
- * A topic tag: an icon plus a caps label (`type-label` at weight 700,
- * authored in sentence case; topic tags keep caps [D160]), with no
+ * A topic tag: an icon plus a caps label (`typeLabel` at weight 700,
+ * authored in sentence case; topic tags keep caps), with no
  * container. Color sits on the icon only, never on the small label text.
  * Pass `href` to link it to its topic.
  */

@@ -1,24 +1,36 @@
 # Connections
 
-The services an organization’s apps work with, such as a payment processor, a mailing list or a calendar, and where each stands.
+The services an organization’s apps work with, such as payments, a mailing list or a calendar, and whether each one works.
+
+import { DemoConnectionsServices } from './demos/services'
+
+<DemoConnectionsServices phone />
+
+[See Demo](./demos/services/)
 
 ```tsx
 import { Connection, Connections } from '@fairgarden/design/content/connections'
 ```
 
-Each row names the service, its status (connected, needing attention, or not connected) as a status glyph with its word, never a color alone, when it last worked, and its actions.
+Each `Connection` takes the service’s `name` and `logo`, its `status` with `statusLabel`, the words for it, a line of `detail` and its `actions`. A `status` is `connected`, `attention` or `disconnected`.
 
-## Services
+## System
 
-import { DemoConnectionsServices } from './demos/services'
+<Rules>
 
-<DemoConnectionsServices.Title />
+<Rule id="CONNECTIONS-1">**A row is one service: its name, where it stands, then what to do.** The detail says when it last worked: “Last payout March 12”.</Rule>
 
-Below 480 px of the list a row’s actions drop under its name. In print the actions stay on screen.
+<Rule id="CONNECTIONS-2">**A service stands in one of three places.** It is connected, needs attention or isn’t connected. Each has its glyph, and its word beside it.</Rule>
 
-<DemoConnectionsServices phone />
+<Rule id="CONNECTIONS-3">**A row that needs attention says what happened and offers the way out.** “The list’s password changed. Reconnect to keep members in step.” Its Button may be the view’s `solid` one. Every other row’s is `outline`.</Rule>
 
-[See Demo](./demos/services/)
+<Rule id="CONNECTIONS-4">**Below 480 px of the list, a row’s actions go under its name.** From there on they stand at its end.</Rule>
+
+<Rule id="CONNECTIONS-5">**Its actions don’t print.** The name, the status and the detail do.</Rule>
+
+</Rules>
+
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [VOICE-6](../../system/voice/page.mdx#VOICE-6) (what an error says) and [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one `solid` Button to a view).
 
 ## API Reference
 
@@ -37,8 +49,6 @@ import { TypesConnections, TypesConnectionsAdditional } from './types'
 <TypesConnectionsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.28 (connections).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -1,12 +1,18 @@
 # Autocomplete
 
-Free text with suggestions, where any value is valid and suggestions help, such as addresses: Base UI's Autocomplete, inside a `Field`. Site and collection search compose it in Search.
+A text field that suggests as somebody types, and takes any value: an address, a plant’s name, a place to meet.
+
+import { DemoAutocompleteBasic } from './demos/basic'
+
+<DemoAutocompleteBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Autocomplete } from '@fairgarden/design/forms/autocomplete'
 ```
 
-Suggestions are `{ value, label? }` objects, or titled groups; a chosen suggestion only fills the input, and Enter submits the typed text. There is no ✓, because nothing stays selected. When the server filters the suggestions, pass `filter={null}` and the current `items`.
+Pass suggestions as `items`, `{ value, label? }` objects or titled groups of them. When your server does the searching, pass `filter={null}` and the current `items`. Where only a value from the list will do, use a [Combobox](../combobox/page.mdx), and to search a site or a collection, [Search](../search/page.mdx), which is built on this.
 
 ## Suggestions and states
 
@@ -14,7 +20,7 @@ import { DemoAutocompleteStates } from './demos/states'
 
 <DemoAutocompleteStates.Title />
 
-No row is highlighted until the arrow keys move; the highlighted row takes the `--primary4` soft fill and the `--border-size-2-25` start bar, and matches are marked by weight. `loading` shows `loadingText` ("Searching…") in a polite live region; `error` shows the danger glyph and a message instead of silently closing; the empty row, `emptyText`, keeps what the user typed when you pass a function of it.
+While suggestions load, `loading` shows `loadingText` (“Searching…”) and reads it out. `error` shows a message instead. `emptyText` is the row for no matches. Pass a function to repeat what was typed in it.
 
 <DemoAutocompleteStates />
 
@@ -26,7 +32,7 @@ import { DemoAutocompleteColor } from './demos/color'
 
 <DemoAutocompleteColor.Title />
 
-`primary` sets the box, value and icons; `secondary` is unused at rest and becomes the danger scale while invalid.
+`primary` colors the box, the value and the icons. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoAutocompleteColor />
 
@@ -38,7 +44,7 @@ import { DemoAutocompleteGrounds } from './demos/grounds'
 
 <DemoAutocompleteGrounds.Title />
 
-The box follows its ground; the popup renders in a portal as the `white` scope.
+The box follows its ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoAutocompleteGrounds />
 
@@ -46,7 +52,23 @@ The box follows its ground; the popup renders in a portal as the `white` scope.
 
 ## Outline morph
 
-On by default: the box's focus ring, which shows on any focus, grows into the popup's frame as it opens and shrinks back onto the ring as it closes. Explicit opens morph (the chevron with `showTrigger`, the arrow keys), and so does the first open after focus arrives, even when typing caused it. After that, opens and closes caused by typing are instant, so the list keeps up with the keys, and a list that resizes as results filter does so on its own. Typing is never delayed. `morph={false}` opens and closes the popup at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron (`showTrigger`), the arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+
+## System
+
+<Rules>
+
+<Rule id="AUTOCOMPLETE-1">**Use it where any answer is right.** An address, a title, the name of a place. Suggestions save typing, and never limit what somebody can write.</Rule>
+
+<Rule id="AUTOCOMPLETE-2">**The words in the box are the answer.** A suggestion only fills them in, and they can still be changed. No row has a ✓, because none stays chosen.</Rule>
+
+<Rule id="AUTOCOMPLETE-3">**Enter sends what somebody typed.** No suggestion is highlighted until they move to one, so Enter never swaps their words for another’s.</Rule>
+
+<Rule id="AUTOCOMPLETE-4">**The box works without its suggestions.** When none fit, or they can’t be loaded, a row in the list says so and what was typed stays: “Couldn’t load suggestions. Keep typing or try again.”</Rule>
+
+</Rules>
+
+See also [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold), [COMBOBOX-6](../combobox/page.mdx#COMBOBOX-6) (how wide the list may be) and [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box).
 
 ## API Reference
 
@@ -55,8 +77,6 @@ import { TypesAutocomplete } from './types'
 <TypesAutocomplete />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.6 (combobox and autocomplete).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

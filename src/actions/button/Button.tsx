@@ -11,6 +11,7 @@ import {
   primaryScaleVariants,
   secondaryScaleVariants,
 } from '../../utils/scales'
+import { buttonPrintUrl } from '../../utils/printUrl'
 import { renderHref } from '../../utils/renderHref'
 import { useScopeAttributes } from '../../utils/scope'
 import { useReleaseMark } from '../../utils/useReleaseMark'
@@ -18,13 +19,13 @@ import { useReleaseMark } from '../../utils/useReleaseMark'
 import styles from './button.module.css'
 
 /**
- * Button classes (§9.2, §1.11.10). `primary` and `secondary` are never
- * defaulted [D133]: the `solid` class falls back to the scope's action scale
+ * Button classes. `primary` and `secondary` are never
+ * defaulted: the `solid` class falls back to the scope's action scale
  * for `secondary`, and an explicit `secondary` wins from the scales layer.
- * `destructive` swaps in the danger roles per variant (compounds) [D192].
- * `:active` → the inverse pair (text: a heavier line) [D84]; on a button that
+ * `destructive` swaps in the danger roles per variant (compounds).
+ * `:active` → the inverse pair (text: a heavier line); on a button that
  * opens something (`aria-haspopup`) `:active` and `aria-expanded` are one
- * look instead, the hover's fill or ink with the label underlined [D271].
+ * look instead, the hover's fill or ink with the label underlined.
  */
 export const button = cva(styles.base, {
   variants: {
@@ -80,7 +81,7 @@ type ButtonCommonProps = Omit<BaseButton.Props, 'children'> & {
     /**
      * `outline` (default) is the outline twin; `solid` is the page's primary
      * action, filled with the scope's action scale; `text` is a text button
-     * whose glyph trails (§9.2).
+     * whose glyph trails.
      */
     variant?: ButtonVariants['variant']
     /**
@@ -91,14 +92,14 @@ type ButtonCommonProps = Omit<BaseButton.Props, 'children'> & {
     /**
      * Marks a destructive action (delete, remove, discard, clear): the
      * danger (red) roles replace the action and primary inks in every
-     * variant [D192]. `solid` takes the danger fill, label and edge;
+     * variant. `solid` takes the danger fill, label and edge;
      * `outline` the danger edge and label; `text` the danger label and
      * glyph. Focus and pressed are unchanged. Default `false`.
      */
     destructive?: ButtonVariants['destructive']
     /**
      * Primary Radix scale, from the primary roster: the outline edge, labels
-     * and focus ring. Never defaulted; omitted, it inherits the scope [D133].
+     * and focus ring. Never defaulted; omitted, it inherits the scope.
      */
     primary?: ButtonVariants['primary']
     /**
@@ -120,9 +121,9 @@ type LabelledButtonProps = {
    * `lg` 48 px, `xl` 56 px for the page's single transactional action.
    */
   size?: ButtonVariants['size']
-  /** One optional functional glyph (§6.10), inline tier, FILL 0. */
+  /** One optional functional glyph, inline tier, FILL 0. */
   icon?: IconName
-  /** The label: verb plus object, authored in title case [D160]. */
+  /** The label: verb plus object, authored in title case. */
   children?: React.ReactNode
 }
 
@@ -132,11 +133,11 @@ type IconOnlyButtonProps = {
    * name. Pair the button with a Tooltip. Default `false`.
    */
   iconOnly: true
-  /** Media button: place it inside a `night` Ground [D148]. */
+  /** Media button: place it inside a `night` Ground. */
   onMedia?: boolean | null
   /** `sm`, `md` (default) or `lg`: `xl` is excluded for icon-only buttons. */
   size?: Exclude<ButtonVariants['size'], 'xl'>
-  /** The glyph (§6.10). */
+  /** The glyph. */
   icon: IconName
   /** The accessible name, visually hidden. Pair the button with a Tooltip. */
   children: React.ReactNode
@@ -179,9 +180,11 @@ export function Button(props: ButtonProps) {
 
   const scope = useScopeAttributes()
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'
+  const href = renderHref(rest.render)
   // A navigating Button keeps link semantics: drop Base UI's role="button".
-  const linkSemantics =
-    renderHref(rest.render) != null && !('role' in rest) ? { role: undefined } : null
+  const linkSemantics = href != null && !('role' in rest) ? { role: undefined } : null
+  // Its address as it prints: the module can only write out what an attribute holds.
+  const printed = typeof href === 'string' ? { 'data-print-url': buttonPrintUrl(href) } : null
 
   // `aria-haspopup={false}` is written out as "false", which opens nothing: the module reads the attribute's presence.
   const opens = rest['aria-haspopup'] === false || rest['aria-haspopup'] === 'false' ? { 'aria-haspopup': undefined } : null
@@ -267,6 +270,7 @@ export function Button(props: ButtonProps) {
     <BaseButton
       {...rest}
       {...linkSemantics}
+      {...printed}
       {...opens}
       {...scope}
       ref={setRef}

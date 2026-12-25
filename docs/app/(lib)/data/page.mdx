@@ -24,7 +24,7 @@
 
 ## Table
 
-A three-rule data table in a Scroll Area: a heavy frame above and below, a header rule, hairline rows and no verticals, stripes or tints.
+The same facts about several things, in rows and columns, to compare.
 
 ![Table: records, sorting and totals](../../../public/data/table/demos/records.png)
 
@@ -36,7 +36,7 @@ A three-rule data table in a Scroll Area: a heavy frame above and below, a heade
   - Records, sorting and totals
   - The five-row cadence
   - A matrix with a pinned column
-  - In print
+  - System
   - API Reference
     - Table
     - TableCaption
@@ -67,7 +67,7 @@ A three-rule data table in a Scroll Area: a heavy frame above and below, a heade
 
 ## Scroll Area
 
-A native scroll area for bounded overflow: popup lists, dialog bodies, wide tables, carousels and removable-chip rows. Never use it for a whole page or a reading column.
+A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a row of chips.
 
 ![Scroll Area: panel, wide and rail](../../../public/data/scroll-area/demos/kinds.png)
 
@@ -78,8 +78,7 @@ A native scroll area for bounded overflow: popup lists, dialog bodies, wide tabl
 - Sections:
   - Panel, wide and rail
   - Overflow edges
-  - Removed from the Base UI Scroll Area
-  - In print
+  - System
   - API Reference
 - Exports:
   - ScrollArea
@@ -92,7 +91,7 @@ A native scroll area for bounded overflow: popup lists, dialog bodies, wide tabl
 
 ## Spec Grid
 
-The signature spec list: a boxless grid of cells, each topped by a hairline at column width, with a caps label over its value. Use it for an item's measurable attributes: a species' size and range, a product's dimensions.
+The facts about one thing, as short labels over their values: a species’ size and range, a product’s dimensions.
 
 ![Spec Grid: at a glance](../../../public/data/spec-grid/demos/glance.png)
 
@@ -101,8 +100,7 @@ The signature spec list: a boxless grid of cells, each topped by a hairline at c
 <summary>Outline</summary>
 
 - Sections:
-  - At a glance
-  - In print
+  - System
   - API Reference
     - SpecGrid
     - SpecGridItem
@@ -120,7 +118,7 @@ The signature spec list: a boxless grid of cells, each topped by a hairline at c
 
 ## Spec List
 
-A key-value list with dotted leaders: the label, a leader of true round dots, then the value right-aligned in tabular figures. Use it for prices, dimensions and printable forms.
+Labels joined to their values by a dotted line: prices, dimensions, a form to print.
 
 ![Spec List: leaders](../../../public/data/spec-list/demos/leaders.png)
 
@@ -129,8 +127,7 @@ A key-value list with dotted leaders: the label, a leader of true round dots, th
 <summary>Outline</summary>
 
 - Sections:
-  - Leaders
-  - In print
+  - System
   - API Reference
     - SpecList
     - SpecListItem
@@ -148,7 +145,7 @@ A key-value list with dotted leaders: the label, a leader of true round dots, th
 
 ## Spec Sheet
 
-An item's measurable attributes: a species' size and range, a product's dimensions, a menu item's allergens. It wraps the spec grid and the leader list with the sheet's heading, lead, provenance line, optional figure and "More Details" disclosure. The densest module: rules only, no ornament.
+Everything there is to know about one thing, on one sheet: a species, a product, a dish and its allergens.
 
 ![Spec Sheet: leader, form box and manual](../../../public/data/spec-sheet/demos/kinds.png)
 
@@ -159,7 +156,7 @@ An item's measurable attributes: a species' size and range, a product's dimensio
 - Sections:
   - At a Glance and the split
   - Leader, form box and manual
-  - Grounds and print
+  - System
   - API Reference
     - SpecSheet
     - SpecGridItem and SpecListItem
@@ -179,7 +176,7 @@ An item's measurable attributes: a species' size and range, a product's dimensio
 
 ## Figure
 
-A `figure` with its caption: the media, then a label ("Fig. 3"), a caption that says what to notice, and a credit in the same run. Text never sits on the image.
+A picture, a chart or a diagram with its caption: a number (“Fig. 3”), what to notice, and who made it.
 
 ![Figure: photo, technical figure and plate](../../../public/data/figure/demos/kinds.png)
 
@@ -190,7 +187,7 @@ A `figure` with its caption: the media, then a label ("Fig. 3"), a caption that 
 - Sections:
   - Photo, technical figure and plate
   - Side caption
-  - In print
+  - System
   - API Reference
     - Figure
     - FigureMedia
@@ -210,7 +207,7 @@ A `figure` with its caption: the media, then a label ("Fig. 3"), a caption that 
 
 ## Stat
 
-One to four headline numbers with meaning, each with a label, a unit and a source. The block is pure type and draws no chart; a trend belongs in a separate chart with its data table.
+One to four numbers that sum up a page: seats filled, acres kept, money raised.
 
 ![Stat: stat rows](../../../public/data/stat/demos/row.png)
 
@@ -221,7 +218,7 @@ One to four headline numbers with meaning, each with a label, a unit and a sourc
 - Sections:
   - Stat rows
   - Hero and inline
-  - In print
+  - System
   - API Reference
     - StatBlock
     - Stat
@@ -239,7 +236,7 @@ One to four headline numbers with meaning, each with a label, a unit and a sourc
 
 ## Chart
 
-A chart figure built with Recharts: bars, columns, lines and stacked areas in the chart's two scales plus patterns, with direct labels, a restyled tooltip and a data table.
+Numbers as a drawing: bars, columns, lines or stacked areas, with their labels on them and the same numbers as a table.
 
 ![Chart: stacked areas](../../../public/data/chart/demos/areas.png)
 
@@ -255,7 +252,7 @@ A chart figure built with Recharts: bars, columns, lines and stacked areas in th
   - Sequential steps
   - Single highlight and one ink
   - Entry animation
-  - Data table, motion and print
+  - System
   - API Reference
     - Additional types
 - Exports:
@@ -269,7 +266,7 @@ A chart figure built with Recharts: bars, columns, lines and stacked areas in th
 
 ## Map
 
-A map figure with the pan-and-zoom interactive map of v1: a caps title, an in-flow zoom toolbar, numbered index markers, a caption, and an index that lists every place.
+Where things are, with numbered markers and a list of every place beside them.
 
 ![Map: a drawn garden map](../../../public/data/map/demos/drawing.png)
 
@@ -280,7 +277,11 @@ A map figure with the pan-and-zoom interactive map of v1: a caps title, an in-fl
 - Sections:
   - A drawn map
   - A location map on PMTiles
-  - Layout and print
+  - Setting up a vector map
+    - Colors and labels
+    - Credit
+    - Its print
+  - System
   - API Reference
     - Additional types
 - Exports:
@@ -294,7 +295,7 @@ A map figure with the pan-and-zoom interactive map of v1: a caps title, an in-fl
 
 ## Editable Table
 
-A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a filter above it: a member list, a budget's lines, an event's volunteers. Light by design: one cell at a time, no formulas, no ranges.
+A table somebody keeps up to date in place: members, a budget’s lines, an event’s volunteers.
 
 ![Editable Table: a member list edited in place](../../../public/data/editable-table/demos/members.png)
 
@@ -305,6 +306,7 @@ A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a 
 - Sections:
   - Members
   - Your own table
+  - System
   - API Reference
     - EditableTable
     - EditableCell
@@ -322,7 +324,7 @@ A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a 
 
 ## Sortable List
 
-A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
+A list somebody puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
 
 ![Sortable List: an agenda](../../../public/data/sortable-list/demos/agenda.png)
 
@@ -332,6 +334,7 @@ A list a person puts in order: a meeting’s agenda, a ballot’s choices, a pag
 
 - Sections:
   - An agenda
+  - System
   - API Reference
     - SortableList
     - Additional types
@@ -346,7 +349,7 @@ A list a person puts in order: a meeting’s agenda, a ballot’s choices, a pag
 
 ## Filter Bar
 
-What a list shows, and what to do with the rows picked from it: the filters above a member or donor list, and the bar docked at the page’s foot while rows are picked.
+The filters of a long list, over it, and what to do with the rows somebody picks from it.
 
 ![Filter Bar: members](../../../public/data/filter-bar/demos/members.png)
 
@@ -356,6 +359,7 @@ What a list shows, and what to do with the rows picked from it: the filters abov
 
 - Sections:
   - Members
+  - System
   - API Reference
     - FilterBar
     - SelectionBar
@@ -373,7 +377,7 @@ What a list shows, and what to do with the rows picked from it: the filters abov
 
 ## Event Calendar
 
-A month of events and meetings, and a way to add one to the reader’s own calendar.
+A month of events and meetings, with a way to add one to the reader’s own calendar.
 
 ![Event Calendar: a month](../../../public/data/event-calendar/demos/month.png)
 
@@ -382,7 +386,7 @@ A month of events and meetings, and a way to add one to the reader’s own calen
 <summary>Outline</summary>
 
 - Sections:
-  - A month
+  - System
   - API Reference
     - EventCalendar
     - AddToCalendar
@@ -406,7 +410,7 @@ A month of events and meetings, and a way to add one to the reader’s own calen
 
 ## Pipeline
 
-People or work moving through stages, such as prospects to members or applications to decisions.
+People or work moving through stages: prospects to members, applications to decisions.
 
 ![Pipeline: recruiting](../../../public/data/pipeline/demos/recruiting.png)
 
@@ -415,7 +419,7 @@ People or work moving through stages, such as prospects to members or applicatio
 <summary>Outline</summary>
 
 - Sections:
-  - Recruiting
+  - System
   - API Reference
     - Pipeline
     - PipelineStage
@@ -433,7 +437,7 @@ People or work moving through stages, such as prospects to members or applicatio
 
 ## Ledger
 
-A budget’s lines and an account’s transactions.
+Money by the line: what a budget planned and spent, and what came in and went out of an account.
 
 ![Ledger: a budget](../../../public/data/ledger/demos/budget.png)
 
@@ -442,7 +446,7 @@ A budget’s lines and an account’s transactions.
 <summary>Outline</summary>
 
 - Sections:
-  - A budget
+  - System
   - API Reference
     - BudgetLines
     - BudgetLine

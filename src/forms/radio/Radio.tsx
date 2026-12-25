@@ -68,7 +68,7 @@ export const radio = cva(styles.base, {
 
 type RadioVariants = VariantProps<typeof radio>
 
-/** The structural build of a Radio (§10.8). */
+/** The structural build of a Radio. */
 export type RadioKind = NonNullable<RadioVariants['kind']>
 
 /** The kind a RadioGroup passes to the radios inside it. A radio's own `kind` wins. */
@@ -92,7 +92,7 @@ export type RadioProps<Value = unknown> = Omit<
   kind?: RadioVariants['kind']
   /**
    * Primary Radix scale: circle edge, labels, swatch rings and focus ring.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: RadioVariants['primary']
   /**
@@ -102,7 +102,7 @@ export type RadioProps<Value = unknown> = Omit<
   secondary?: RadioVariants['secondary']
   /** Class for the row (the `base` part). */
   className?: string
-  /** The label, authored in title case up to about four words [D160]; a swatch's color name. */
+  /** The label, authored in title case up to about four words; a swatch's color name. */
   children?: React.ReactNode
   /** Optional helper text under the label, in sentence case. */
   description?: React.ReactNode
@@ -126,7 +126,7 @@ function DisabledEdge() {
 /**
  * A Base UI Radio inside its own label row, so the whole row is the hit
  * target. Always inside a RadioGroup. Checked is a --role-select fill, an
- * 8 px ● in --role-select-mark and a 3 px edge, never fill alone [D15].
+ * 8 px ● in --role-select-mark and a 3 px edge, never fill alone.
  */
 export function Radio<Value>(props: RadioProps<Value>) {
   const {
@@ -196,7 +196,7 @@ export function Radio<Value>(props: RadioProps<Value>) {
   return inField ? <BaseField.Item render={row} /> : row
 }
 
-/** Quiz feedback status (§10.8). */
+/** Quiz feedback status. */
 export type RadioFeedbackStatus = 'success' | 'danger'
 
 /*
@@ -215,7 +215,7 @@ type RadioFeedbackVariants = VariantProps<typeof radioFeedback>
 export type RadioFeedbackProps = Omit<React.ComponentPropsWithRef<'span'>, 'color'> & {
   /** `success` for the correct answer, `danger` for a wrong pick. */
   status: RadioFeedbackStatus
-  /** Primary Radix scale: the word. Never defaulted [D133]. */
+  /** Primary Radix scale: the word. Never defaulted. */
   primary?: RadioFeedbackVariants['primary']
   /** Secondary Radix scale: the glyph. Omitted, the status scale (green or red). */
   secondary?: RadioFeedbackVariants['secondary']
@@ -224,9 +224,9 @@ export type RadioFeedbackProps = Omit<React.ComponentPropsWithRef<'span'>, 'colo
 }
 
 /**
- * Quiz feedback for a Radio's `feedback` slot: the §1.5.4 success glyph
+ * Quiz feedback for a Radio's `feedback` slot: the success glyph
  * (● with its check) or danger glyph (◆ with its ×) in --role-status,
- * always paired with a word, so fill is never the only signal [D58].
+ * always paired with a word, so fill is never the only signal.
  */
 export function RadioFeedback(props: RadioFeedbackProps) {
   const { status, primary, secondary, className, children, ...rest } = props

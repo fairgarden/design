@@ -6,7 +6,7 @@
 
 ### FilterBar
 
-The filters above a list (§8.17).
+The filters above a list.
 
 **FilterBar Props:**
 
@@ -16,7 +16,7 @@ The filters above a list (§8.17).
 | add        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Adds a filter: a Menu whose trigger reads "Add filter".            |
 | clearLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The Clear button's words: "Clear filters".                         |
 | onClear    | `(() => void)`                                                                                                                                                                                                                                                                                                                                     | -       | Removes every filter. With it, a Clear button follows the filters. |
-| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                      |
+| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                              |
 | secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                            |
 | summary    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What matches, said as a status when it changes: "24 members".      |
 | views      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A saved view: a Select of the list's views.                        |
@@ -24,7 +24,7 @@ The filters above a list (§8.17).
 
 ### SelectionBar
 
-The bar docked at the page's foot while rows are picked (§8.17).
+The bar docked at the page's foot while rows are picked.
 
 **SelectionBar Props:**
 
@@ -35,7 +35,7 @@ The bar docked at the page's foot while rows are picked (§8.17).
 | count      | `number`                                                                                                                                                                                                                                                                                                                                           | -       | How many rows are picked. At 0 the bar is gone.                     |
 | countLabel | `Words<[number]>`                                                                                                                                                                                                                                                                                                                                  | -       | The count in words: "3 selected", from a function given the count.  |
 | onClear    | `(() => void)`                                                                                                                                                                                                                                                                                                                                     | -       | Unpicks every row.                                                  |
-| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                       |
+| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                               |
 | secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                             |
 
 ## Additional Types
@@ -65,7 +65,7 @@ type FilterBarProps = (
   add?: React.ReactNode;
   /** What matches, said as a status when it changes: "24 members". */
   summary?: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -146,7 +146,7 @@ type SelectionBarProps = {
   onClear: () => void;
   /** The unpick button's words: "Clear selection". */
   clearLabel: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'

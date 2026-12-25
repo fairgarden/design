@@ -6,7 +6,7 @@
 
 ### Separator
 
-The Separator (§9.12) in email: a horizontal `--border-size-1` line in its
+The Separator in email: a horizontal `--border-size-1` line in its
 role's ink, React Email's Hr with its border overridden (the rule–dot–rule
 ornament on its Row and Columns). Hidden from assistive technology
 (`aria-hidden`, and the ornament's layout table), as an email's layout
@@ -17,7 +17,7 @@ the ornament's dot too.
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                 |
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the line color. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                               |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the line color. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                       |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale, accepted for the shared color contract. Never defaulted.                                                                                                                                                                                                                                                                             |
 | variant   | `'rule' \| 'hairline' \| 'doubleHair' \| 'ruleDot'`                                                                                                                                                                                                                                                                                        | -       | The line by role: `rule` (default) in `--role-rule`, a division the&#xA;reader must find; `hairline` in `--role-hairline`, where whitespace also&#xA;carries structure; `doubleHair` for totals; `ruleDot` for a thematic&#xA;break. (The web's `dotted` draws true round dots in SVG, which email&#xA;clients don't all show; it has no email equivalent.) |
 
@@ -37,7 +37,7 @@ type SeparatorProps = {
    * clients don't all show; it has no email equivalent.)
    */
   variant?: 'rule' | 'hairline' | 'doubleHair' | 'ruleDot';
-  /** Primary Radix scale: the line color. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the line color. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

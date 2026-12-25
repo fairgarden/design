@@ -9,7 +9,7 @@ import styles from './straddle.module.css'
 /**
  * The royal straddle card opening the night band: the seam falls between
  * its heading and first field. `reading` widens it to the reading measure
- * from 1024 px, so Email and Postcode share a row.
+ * from 1024 px, so Email and Postal Code share a row.
  */
 export function NewsletterStraddle() {
   const [reading, setReading] = React.useState(true)
@@ -36,7 +36,7 @@ export function NewsletterStraddle() {
             kind="straddle"
             grained
             reading={reading}
-            postcode={{ label: 'Postcode', marker: '(optional)' }}
+            postcode={{ label: 'Postal Code', marker: '(optional)' }}
             heading="Get the Latest Garden Stewardship News"
             printUrl="example.org/newsletter"
             submitLabel="Sign Up"

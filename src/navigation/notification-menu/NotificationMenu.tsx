@@ -67,7 +67,7 @@ export type NotificationMenuProps = Omit<PopoverProps, 'children'> &
     heading?: React.ReactNode
     /** Under the list, after a rule: "Mark all as read", a link to every notification. */
     footer?: React.ReactNode
-    /** Primary Radix scale: the bell and the count's edge. Never defaulted; omitted, it inherits the scope [D133]. */
+    /** Primary Radix scale: the bell and the count's edge. Never defaulted; omitted, it inherits the scope. */
     primary?: NotificationMenuVariants['primary']
     /** Secondary Radix scale: the count's fill. Never defaulted. */
     secondary?: NotificationMenuVariants['secondary']
@@ -78,7 +78,7 @@ export type NotificationMenuProps = Omit<PopoverProps, 'children'> &
   }
 
 /**
- * The notifications bell (§11.17): a button in the Navigation Bar's end
+ * The notifications bell: a button in the Navigation Bar's end
  * slot (`search`) with the unread count beside it, opening the list.
  * Following a notification closes it: a client-side router leaves the
  * header, and an open panel with it, as it is.

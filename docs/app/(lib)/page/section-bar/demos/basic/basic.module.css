@@ -1,0 +1,5 @@
+.page {
+  display: grid;
+  gap: var(--size-px-7);
+  padding: var(--size-px-5) var(--fgd-space-margin);
+}

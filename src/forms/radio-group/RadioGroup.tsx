@@ -66,7 +66,7 @@ export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value> & {
    * discs that wrap). Each Radio takes it as its default kind.
    */
   kind?: RadioGroupVariants['kind']
-  /** Primary Radix scale for every radio inside. Never defaulted [D133]. */
+  /** Primary Radix scale for every radio inside. Never defaulted. */
   primary?: RadioGroupVariants['primary']
   /** Secondary Radix scale for every radio inside. Never defaulted, never the danger scale. */
   secondary?: RadioGroupVariants['secondary']

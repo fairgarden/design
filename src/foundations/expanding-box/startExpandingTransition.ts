@@ -22,7 +22,7 @@ export type StartExpandingTransitionOptions = {
    * trigger (default: the root): `--fgd-outline-morph: none` there, or the
    * direction's duration token (`--fgd-duration-expand` to open,
    * `--fgd-duration-collapse` to close) resolving to 0, applies the update
-   * at once [D204].
+   * at once.
    */
   source?: Element | null
 }
@@ -41,9 +41,9 @@ function timeMs(value: string): number | null {
 /**
  * Whether the morph can run, read now: View Transitions with
  * `view-transition-class` (the pieces are styled by class); motion allowed,
- * no forced colors and not printing (as the outline morph, §9.17); the
+ * no forced colors and not printing (as the outline morph); the
  * owner's `morph` on; the shared switch `--fgd-outline-morph` not `none` on
- * the source; and the direction's duration token not 0 there [D204].
+ * the source; and the direction's duration token not 0 there.
  */
 function canMorph(options: StartExpandingTransitionOptions): boolean {
   if (options.enabled === false) return false

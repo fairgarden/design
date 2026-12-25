@@ -98,7 +98,7 @@ type CarouselVariants = VariantProps<typeof carousel>
 interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
   /** The carousel's accessible name, e.g. "Similar species". */
   label: string
-  /** The module header (§11.8), above the track. */
+  /** The module header, above the track. */
   header?: React.ReactNode
   /** The slides: `CarouselSlide`s (cards) or `CarouselPhoto`s (photos), at least four. */
   children: React.ReactNode
@@ -118,7 +118,7 @@ interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'
   printUrl?: string
   /**
    * Primary Radix scale: buttons, count, rail and thumb, and the slides'
-   * inherited primary. Never defaulted; omitted, it inherits the scope [D133].
+   * inherited primary. Never defaulted; omitted, it inherits the scope.
    */
   primary?: CarouselVariants['primary']
   /** Secondary Radix scale, passed to the slides; no carousel part uses it. Never defaulted. */
@@ -127,7 +127,7 @@ interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'
 
 interface CarouselCardsProps extends CarouselCommonProps {
   /**
-   * `cards`: §12.2 cards, 2 portrait + peek (1 + peek below 360 px of
+   * `cards`: Cards, 2 portrait + peek (1 + peek below 360 px of
    * container). `photos`: captioned figures at ≈ 88%, each photo at most
    * 480 px tall, and from 1024 px a fixed 480 px strip whose slides keep
    * their photos' own ratios.
@@ -135,7 +135,7 @@ interface CarouselCardsProps extends CarouselCommonProps {
   kind: 'cards'
   /**
    * Editorial post cards: 1 landscape slide at ≈ 85% at base, 2 + peek from
-   * 768 px, 3 + peek from 1024 px of container [D186]. Default `false`.
+   * 768 px, 3 + peek from 1024 px of container. Default `false`.
    */
   post?: boolean
 }
@@ -164,7 +164,7 @@ function slidesOf(list: HTMLElement | null): HTMLElement[] {
 /**
  * The snapport's start edge in client coordinates: the viewport's start
  * edge plus its inline-start scroll padding, where snap aligns each
- * slide's start [D207].
+ * slide's start.
  */
 function snapportStart(viewport: HTMLElement): { rtl: boolean; edge: number } {
   const style = getComputedStyle(viewport)
@@ -444,7 +444,7 @@ export type CarouselSlideProps = React.ComponentPropsWithRef<'li'> & {
   /**
    * The photo's width ÷ height (e.g. `3 / 2`). From 1024 px of container
    * the photo strip sizes the slide from it at the 480 px track height, so
-   * nothing is cropped [D186].
+   * nothing is cropped.
    */
   ratio?: number
 }
@@ -480,7 +480,7 @@ export interface CarouselPhotoProps {
 }
 
 /**
- * A photo slide: a §8.5 photo Figure with the image at its own ratio and
+ * A photo slide: a photo Figure with the image at its own ratio and
  * the caption right-flush under it.
  */
 export function CarouselPhoto(props: CarouselPhotoProps) {

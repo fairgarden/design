@@ -131,7 +131,7 @@ export type FileTabsProps = Omit<
   /** Disables every tab: `--role-muted` label plus a `line-dotted-fine` underline, no opacity. Default `false`. */
   disabled?: boolean
   /**
-   * Labels in mono (`type-data`, §3.11) instead of the UI face: for file
+   * Labels in mono (`typeData`) instead of the UI face: for file
    * names, e.g. code. Mono labels are left to right (`dir="ltr"`) on any
    * page, since file names are, while the tabs and header still mirror in
    * RTL. Code Block and Demo set it. Default `false`.
@@ -184,16 +184,16 @@ export type FileTabsProps = Omit<
   controls?: React.ReactNode
   /**
    * The busy "-ing…" label while something the header started is under way
-   * ("Switching to JS…", "Formatting…") [D84], laid over the header's end
+   * ("Switching to JS…", "Formatting…"), laid over the header's end
    * beside the controls: mono, `--role-muted`, on the `--primary1` face with
    * a `--role-rule` start edge, so it never moves or narrows the tabs. Its
    * element is a `role="status"` live region, rendered whenever `status`
    * isn't `undefined`: pass `''` while idle, so it stays mounted and its
    * changes are announced. Not for confirmations such as a copy: those are
-   * toasts (§10.17). Hidden in print.
+   * toasts. Hidden in print.
    */
   status?: React.ReactNode
-  /** Primary scale: labels, rules, the tabs' faces (the recessed --primary3, the front --primary1), focus ring. Never defaulted [D133]. */
+  /** Primary scale: labels, rules, the tabs' faces (the recessed --primary3, the front --primary1), focus ring. Never defaulted. */
   primary?: PrimaryScale
   /** Secondary scale: the hover underline (`--role-accent`). Never defaulted. */
   secondary?: RadixScale

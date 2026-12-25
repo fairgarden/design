@@ -6,7 +6,7 @@
 
 ### Profile
 
-The profile (§12.15) in email. A byline holds `ProfilePortrait`,
+The profile in email. A byline holds `ProfilePortrait`,
 `ProfileName` and `ProfileDate`; an author block `ProfilePortrait`,
 `ProfileName`, `ProfileBio`; a bio row `ProfilePortrait` and
 `ProfileDetails` (name, role, bio, links); a team `ProfileTeam` of
@@ -30,13 +30,13 @@ The web's `render` and the `div` props are not taken.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                               |
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind\*    | `ProfileKind`                                                                                                                                                                                                                                                                                                                              | -       | Required. `byline`: one line, a 32 px portrait, "By Name" and the date&#xA;after a "·". `author`: the end-of-email block, portrait → name →&#xA;description, stacked. `bio`: the 64 px portrait beside the details&#xA;(name, role, bio, links), stacked below 480 px. `team`: a grid of&#xA;square photos with names and roles, 2-up, 1-up below 480 px. |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                           |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                   |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: only the name-link and contact-link underlines (`--role-accent`). Never defaulted.                                                                                                                                                                                                                                                 |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The parts: see Profile.                                                                                                                                                                                                                                                                                                                                   |
 
 ### ProfileBio
 
-A short bio or description, 3–5 lines of `type-body-ui` in `--primary12`; prints in full.
+A short bio or description, 3–5 lines of `typeBodyUi` in `--primary12`; prints in full.
 
 **ProfileBio Props:**
 
@@ -46,7 +46,7 @@ A short bio or description, 3–5 lines of `type-body-ui` in `--primary12`; prin
 
 ### ProfileDate
 
-The byline date, after a "·" separator: `type-caption` in `--primary12`, on one line. Pass `dateTime`.
+The byline date, after a "·" separator: `typeCaption` in `--primary12`, on one line. Pass `dateTime`.
 
 **ProfileDate Props:**
 
@@ -90,8 +90,8 @@ One team member: photo → name → role, `--size-px-2` apart (`--size-px-1` mor
 
 ### ProfileName
 
-The name in `--primary12`: `type-itemhead` for the author block, bio row
-and team, `type-body-ui` at `--font-weight-6` in a byline ("By Name").
+The name in `--primary12`: `typeItemhead` for the author block, bio row
+and team, `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
 Renders `<h3>`, or `<span>` in a byline.
 
 **ProfileName Props:**
@@ -104,7 +104,7 @@ Renders `<h3>`, or `<span>` in a byline.
 
 ### ProfileNameLink
 
-The profile's one link, inside `ProfileName`: a §9.3 title Link, as the
+The profile's one link, inside `ProfileName`: a title Link, as the
 email Card's title link is. No rest underline; hover takes
 `--role-link-hover` and the `--role-accent` underline where the client
 supports hover. Its hit area is the name only. In print it is followed
@@ -115,7 +115,7 @@ by its URL.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                 |
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------ |
 | href\*    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                           |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card \[D133]. |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card.         |
 | rel       | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                           |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the hover underline. Never defaulted; omitted, it inherits the card. |
 | target    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The link's `target`. Default `_blank` (React Email's).                                      |
@@ -123,12 +123,11 @@ by its URL.
 
 ### ProfilePortrait
 
-The portrait: an Avatar (§10.12) sized by the kind (byline 32 px, author
+The portrait: an Avatar sized by the kind (byline 32 px, author
 40 px, bio 64 px), with its ring, taking the profile's `primary` and
 `secondary` unless given its own. A photo (`src`), set through the email
 Image with `radius="round"`, or the initials face: `--primary1` with
-`--primary12` caps in the UI sans at weight 700, a nested white face
-\[D144]. Blocked, a photo keeps its ring and size. Outlook on Windows
+`--primary12` caps in the UI sans at weight 700, a nested white face. Blocked, a photo keeps its ring and size. Outlook on Windows
 draws it square. In print the ring is `--border-size-1` and the photo
 grayscale.
 
@@ -145,7 +144,7 @@ grayscale.
 
 ### ProfileRole
 
-Role or affiliation: `type-label` caps in `--primary12`. Former members say so in words ("Former board chair"); never dim them.
+Role or affiliation: `typeLabel` caps in `--primary12`. Former members say so in words ("Former board chair"); never dim them.
 
 **ProfileRole Props:**
 
@@ -217,7 +216,7 @@ type ProfileDetailsProps = {
 
 ### ProfileKind
 
-The four profile builds (§12.15).
+The four profile builds.
 
 ```typescript
 type ProfileKind = 'byline' | 'author' | 'bio' | 'team';
@@ -256,7 +255,7 @@ Props for ProfileNameLink: the anchor and the color axes of the web title Link.
 ```typescript
 type ProfileNameLinkProps = {
   href: string;
-  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card [D133]. */
+  /** Primary Radix scale: the title ink. Never defaulted; omitted, it inherits the card. */
   primary?:
     | 'olive'
     | 'sage'
@@ -420,7 +419,7 @@ type ProfileProps = {
    * square photos with names and roles, 2-up, 1-up below 480 px.
    */
   kind: ProfileKind;
-  /** Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

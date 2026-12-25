@@ -44,7 +44,7 @@ tested, so the engine measures in viewport coordinates as they are.
 
 ### OutlineMorphTail
 
-The tail cap \[§9.17]: the overlay's copy of a popup's tail, rendered
+The tail cap: the overlay's copy of a popup's tail, rendered
 after `OutlineMorphFrame` in the same container so it paints above the
 frame. While the morph runs it sits on the popup's own tail (hidden
 meanwhile) and shows only on the trigger side of the frame's trigger-
@@ -107,7 +107,7 @@ The popup's attribute while an open waits for its placement (a frame or
 two, at most PLACEMENT\_FRAMES): the foundation's CSS holds the popup
 clipped away meanwhile (still focusable, as Base UI moves focus in during
 the wait), a discrete hold, so it never paints unclipped before the morph
-starts \[D196]. A timeout removes it and the popup shows at once.
+starts. A timeout removes it and the popup shows at once.
 
 ```typescript
 type OUTLINE_MORPH_PENDING_ATTRIBUTE = 'data-outline-morph-pending';

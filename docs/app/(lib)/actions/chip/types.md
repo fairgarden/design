@@ -7,7 +7,7 @@
 ### Chip
 
 A removable chip: `--size-px-7` tall, a `--border-size-1-5` `--role-rule`
-edge, the label in `type-body-ui` and the × (`close`, inline tier) in a
+edge, the label in `typeBodyUi` and the × (`close`, inline tier) in a
 `--fgd-size-hit` target with its own focus ring. In a list, focus goes on to
 the next chip's × when a focused one leaves. It prints as the word.
 
@@ -16,7 +16,7 @@ the next chip's × when a focused one leaves. It prints as the word.
 | Prop         | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                            |
 | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------- |
 | onRemove     | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)`                                                                                                                                                                                                                                                                               | -       | Called when the × is pressed. Omitted, the chip renders without its ×&#xA;(a read-only value).                                         |
-| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edge, label, × and focus rings. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                      |
+| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edge, label, × and focus rings. Never defaulted;&#xA;omitted, it inherits the scope.                              |
 | removeLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The ×'s accessible name, with the value in it: "Remove Oak Savanna".                                                                   |
 | removeRender | `ReactElement`                                                                                                                                                                                                                                                                                                                                     | -       | Replaces the × element, e.g. `<Combobox.ChipRemove />`, which then&#xA;receives the module's class, the glyph and the accessible name. |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: accepted for the shared contract; unused. Never defaulted.                                                      |
@@ -35,7 +35,7 @@ type chip = chip;
 
 The module's part classes, for a composed component that renders the
 chip on its own Base UI parts (the Combobox's `Chip` and `ChipRemove`)
-and leaves the look to this module (§1.11.1).
+and leaves the look to this module.
 
 ```typescript
 type chipParts = { base: string; label: string; remove: string; edge: string; edgeLine: string };
@@ -64,7 +64,7 @@ type ChipProps = (
   disabled?: boolean;
   /**
    * Primary Radix scale: edge, label, × and focus rings. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?:
     | 'ruby'

@@ -93,35 +93,35 @@ export const hero = cva(styles.base, {
 
 type HeroVariants = VariantProps<typeof hero>
 
-/** The four §11.9 builds: A editorial, B illustrated, C split photo, D technical. */
+/** The four builds: A editorial, B illustrated, C split photo, D technical. */
 export type HeroKind = NonNullable<HeroVariants['kind']>
 
-/** One compact entry card [D185], rendered as `Card kind="entry"`: square image, caps category, item-head link. */
+/** One compact entry card, rendered as `Card kind="entry"`: square image, caps category, item-head link. */
 export interface HeroEntry {
   /** The card's one link. */
   href: string
-  /** The category, in `type-label` caps. */
+  /** The category, in `typeLabel` caps. */
   category: React.ReactNode
-  /** The link text, in `type-itemhead`. */
+  /** The link text, in `typeItemhead`. */
   title: React.ReactNode
   /** A square image, usually an `img` with its `alt`. */
   image?: React.ReactNode
 }
 
-/** Up to three entry cards [D185]. */
+/** Up to three entry cards. */
 export type HeroEntries =
   | readonly []
   | readonly [HeroEntry]
   | readonly [HeroEntry, HeroEntry]
   | readonly [HeroEntry, HeroEntry, HeroEntry]
 
-/** The explore rail [D185]: the rotated rail label and its optional compass. */
+/** The explore rail: the rotated rail label and its optional compass. */
 export interface HeroRail {
   /** Where the rail goes, usually an in-page anchor. */
   href: string
   /** The label, e.g. "Explore the garden". */
   label: React.ReactNode
-  /** An optional compass: an icon-only §9.2 Button that scrolls with the hero, never a fixed launcher. */
+  /** An optional compass: an icon-only Button that scrolls with the hero, never a fixed launcher. */
   compass?: React.ReactNode
 }
 
@@ -132,24 +132,24 @@ export interface HeroCell {
 }
 
 type HeroCommonProps = Omit<React.ComponentPropsWithRef<'header'>, 'title' | 'children'> & {
-  /** Landing pages: the title may take `type-display-xl` from `--lg-n-above`. Default `false`. */
+  /** Landing pages: the title may take `typeDisplayXl` from `--lg-n-above`. Default `false`. */
   landing?: boolean
   /**
    * A transactional hero: the actions carry the page's single
    * `--fgd-size-control-xl` pill (pass `size="xl"` to its Button). Default `false`.
    */
   transactional?: boolean
-  /** Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default [D133]. */
+  /** Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default. */
   primary?: HeroVariants['primary']
   /** Secondary Radix scale for the hero's scope: the title, the trail and the accents. */
   secondary?: HeroVariants['secondary']
-  /** Wayfinding above the title: a §9.8 Breadcrumb, an eyebrow, a pill badge or a topic tag. */
+  /** Wayfinding above the title: a Breadcrumb, an eyebrow, a pill badge or a topic tag. */
   wayfinding?: React.ReactNode
-  /** The `h1`: `type-display`, about 20ch, in 2–3 lines. Real text, never on a photo. */
+  /** The `h1`: `typeDisplay`, about 20ch, in 2–3 lines. Real text, never on a photo. */
   title: React.ReactNode
   /** The title's `id`. */
   titleId?: string
-  /** The lede: `type-lead` in `--primary12` (a mono subtitle in `technical`). */
+  /** The lede: `typeLead` in `--primary12` (a mono subtitle in `technical`). */
   lede?: React.ReactNode
   /** The action Buttons: one `solid` pill (`size="lg"`) and at most its outline twin. */
   actions?: React.ReactNode
@@ -168,7 +168,7 @@ type HeroGroundProps =
   | {
       /**
        * The hero's band: a page ground (default: the enclosing page ground,
-       * else `paper`), or `night` as the media hero [D177].
+       * else `paper`), or `night` as the media hero.
        */
       preset?: PageGroundPreset
       edge?: never
@@ -176,10 +176,10 @@ type HeroGroundProps =
   | {
       preset: 'night'
       /**
-       * The night hero's shaped exit, light mode only [D179]: `hill`
+       * The night hero's shaped exit, light mode only: `hill`
        * (editorial and reference pages) or `fringe` (campaign pages). It
        * counts as the page's one shaped edge; with `stacked` the photo
-       * passes in front of the hill. A seam carries one device [D51], so
+       * passes in front of the hill. A seam carries one device, so
        * entry cards replace it. Omitted: the straight cut.
        */
       edge?: 'hill' | 'fringe'
@@ -188,7 +188,7 @@ type HeroGroundProps =
 type HeroPhotoProps = {
   /** A content photo figure's caption: description, then "Photo: Name"; right-flush below. */
   caption?: React.ReactNode
-  /** An icon-only `onMedia` Button over the photo's corner (the §9.2 media variant). */
+  /** An icon-only `onMedia` Button over the photo's corner (the media variant). */
   photoAction?: React.ReactNode
   /** The explore rail: an inline link under the lede at base; the rotated corner label from `--md-n-above`. */
   rail?: HeroRail
@@ -220,7 +220,7 @@ type HeroSplitProps = HeroPhotoProps & {
          * "C, stacked" for editorial and reference pages: from
          * `--lg-n-above` the text band, then the photo in the reading span
          * straddling the band edge, the hill behind it and the caption
-         * right-flush below [D185]. Default `false`.
+         * right-flush below. Default `false`.
          */
         stacked: true
         entries?: never
@@ -242,7 +242,7 @@ type HeroIllustratedProps = {
   edge?: never
   /** The sticker drawing with its halo: `--fgd-size-art-s` at base, `--fgd-size-art-l` from `--lg-n-above`. */
   drawing?: React.ReactNode
-  /** A campaign hero: the lockup and drawing sit in the page's one `leaf` or `amber` field [D177]. */
+  /** A campaign hero: the lockup and drawing sit in the page's one `leaf` or `amber` field. */
   field?: 'leaf' | 'amber'
   /** The explore rail. */
   rail?: HeroRail
@@ -309,14 +309,14 @@ type HeroAllProps = HeroCommonProps & {
 
 /** Props for HeroLockup. */
 export interface HeroLockupProps {
-  /** The caps words, in `type-lockup-caps`. */
+  /** The caps words, in `typeLockupCaps`. */
   caps: React.ReactNode
-  /** The one accent word, in `type-lockup-accent`. */
+  /** The one accent word, in `typeLockupAccent`. */
   accent: React.ReactNode
 }
 
 /**
- * The Display Lockup (§3.8) as the illustrated hero's title: caps words and
+ * The Display Lockup as the illustrated hero's title: caps words and
  * one accent word, real text in the `h1`. Pass it as `title`.
  */
 export function HeroLockup({ caps, accent }: HeroLockupProps) {
@@ -329,7 +329,7 @@ export function HeroLockup({ caps, accent }: HeroLockupProps) {
 }
 
 /**
- * The rail's descender, the one tall `ornament-trail` (§4.7.1) [D185]: an
+ * The rail's descender, the one tall `ornament-trail`: an
  * origin circle under the rail label, a freehand fall across the seam and an
  * open `marker-terminal`. Fixed art, 40 × 113 px, so it keeps to the
  * 40 px page margin; decorative.
@@ -372,7 +372,7 @@ function RailTrail() {
  *   the photo under the text in the reading span, straddling the edge.
  * - `technical` (D): the double-ruled frame, with `aside` and `cells`.
  *
- * Straddles [D185]: `entries` (up to 3) cross the bottom edge from
+ * Straddles: `entries` (up to 3) cross the bottom edge from
  * `--lg-n-above` and stack under the hero below it; the stacked photo
  * crosses it too, with the hill behind. `rail` pins the rotated label to
  * the bottom end corner, its trail crossing the seam. The hero then renders

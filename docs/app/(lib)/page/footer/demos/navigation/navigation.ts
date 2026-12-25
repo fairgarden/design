@@ -12,7 +12,7 @@ const photo =
 
 /**
  * The site's navigation, written once. The Navigation Menu builds its panels
- * from it, the drawer its groups and the footer its sitemap [D187]. A link
+ * from it, the drawer its groups and the footer its sitemap. A link
  * with its own `links` is a third tier that only the mega panels show.
  */
 export const navigation: Sitemap = [

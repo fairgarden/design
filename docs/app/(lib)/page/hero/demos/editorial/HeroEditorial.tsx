@@ -32,7 +32,7 @@ export function HeroEditorial() {
         preset="night"
         next="white"
         title="The prairie, one acre at a time"
-        lede="A reference page's media hero: the photo figure under centred text."
+        lede="A reference page's media hero: the photo figure under centered text."
         photo={<img src={photo} alt="Tallgrass prairie at dawn under a low sun" />}
         caption="Cedar Bend Prairie, Illinois. Photo: A. Rivera"
         entries={[

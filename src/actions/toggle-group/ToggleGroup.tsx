@@ -71,7 +71,7 @@ const itemVariants: Record<NonNullable<ToggleGroupVariants['variant']>, ToggleVa
 export type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Props<Value> & {
   /**
    * `outline` (default): separate text toggles. `segmented`: joined cells
-   * in one `--border-size-2` container, for 2–4 options (4+ belong in a
+   * in one `--border-size-2` container, for 2–4 options (5 or more belong in a
    * Select). `chip`: filter chips that wrap and never scroll.
    */
   variant?: ToggleGroupVariants['variant']
@@ -84,12 +84,12 @@ export type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Pr
    * turns off by itself. Default `false`.
    */
   clearable?: boolean
-  /** Primary Radix scale for the group and its toggles. Never defaulted [D133]. */
+  /** Primary Radix scale for the group and its toggles. Never defaulted. */
   primary?: ToggleGroupVariants['primary']
   /** Secondary Radix scale: the selected chips' --role-select. Never defaulted. */
   secondary?: ToggleGroupVariants['secondary']
   /**
-   * A visible group label (`type-field-label`, title case), rendered
+   * A visible group label (`typeFieldLabel`, title case), rendered
    * before the group and wired with `aria-labelledby`. It may echo the
    * value ("Size: M"). Omit it and pass `aria-label` or `aria-labelledby`
    * instead where the label lives elsewhere.

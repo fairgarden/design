@@ -6,7 +6,7 @@
 
 ### Collapsible
 
-One in-place disclosure (§10.13): a `CollapsibleTrigger` (the disclosure
+One in-place disclosure: a `CollapsibleTrigger` (the disclosure
 glyph at the inline tier plus a label) and a `CollapsiblePanel`. Use it for
 "Show more" on truncated lists and optional detail; never hide content a
 task depends on. Every panel prints expanded and the trigger is hidden, and
@@ -18,10 +18,10 @@ there is something in it" may be computed from data that changes later. Pass
 
 **Collapsible Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                    |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: label, glyph and panel text. Never defaulted;&#xA;omitted, it inherits the scope \[D133]. |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                                      |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                            |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------- |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: label, glyph and panel text. Never defaulted;&#xA;omitted, it inherits the scope. |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                              |
 
 ### CollapsiblePanel
 
@@ -44,13 +44,13 @@ alone never is.
 
 ### DisclosureGlyph
 
-The expand/collapse glyph \[D109]: two thin arrows pointing outward from
-a short center hairline when collapsed, inward when expanded (§6.10). It
+The expand/collapse glyph: two thin arrows pointing outward from
+a short center hairline when collapsed, inward when expanded. It
 reads the state from the nearest Base UI trigger's `data-panel-open`, so
 place it inside an Accordion or Collapsible trigger, or in a row that sets
 `data-panel-open` itself, and `data-press` if it is no button. A press on
-the trigger already turns it \[D271]. Each arrow turns on the spot at
-`--fgd-duration-quick` \[D273]; collapsed it is --role-muted, expanded
+the trigger already turns it. Each arrow turns on the spot at
+`--fgd-duration-quick`; collapsed it is --role-muted, expanded
 \--primary12. Decorative: the trigger carries the state (`aria-expanded`).
 
 **DisclosureGlyph Props:**
@@ -148,7 +148,7 @@ type CollapsibleTriggerProps = CollapsibleTriggerProps & { openLabel?: React.Rea
 
 ### disclosureGlyph
 
-The disclosure glyph's two tiers (§10.13).
+The disclosure glyph's two tiers.
 
 ```typescript
 type disclosureGlyph = disclosureGlyph;
@@ -158,9 +158,9 @@ type disclosureGlyph = disclosureGlyph;
 
 Add to an icon-only control whose only content is the disclosure glyph
 (the staircase or section-bar toggle): hover and press then swap the
-glyph to the next tier's weight (§10.1 icon states) \[D181]. Trigger rows
+glyph to the next tier's weight. Trigger rows
 (Accordion, FAQ, Collapsible) never take it: their glyph does not change
-on hover \[D109].
+on hover.
 
 ```typescript
 type disclosureGlyphHost = string;

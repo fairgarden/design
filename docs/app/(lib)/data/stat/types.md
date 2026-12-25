@@ -14,13 +14,13 @@ source.
 
 | Prop           | Type              | Default | Description                                                                                                                                                                |
 | :------------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| label          | `React.ReactNode` | -       | The caps label above the figure (`type-label`); author it in sentence case.                                                                                                |
+| label          | `React.ReactNode` | -       | The caps label above the figure (`typeLabel`); author it in sentence case.                                                                                                 |
 | value\*        | `React.ReactNode` | -       | The figure in lining tabular numerals, with locale separators and a&#xA;stated rounding ("67,000,000", "15,000+", "≈ 2.4 M"). A currency symbol&#xA;leads it at full size. |
 | delta          | `React.ReactNode` | -       | The change as words: "12% since 2023". Drawn after a ▲ or ▼, never color alone.                                                                                            |
 | deltaDirection | `'up' \| 'down'`  | -       | The direction of `delta`: `up` ▲ (default) or `down` ▼.                                                                                                                    |
 | deltaLabel     | `React.ReactNode` | -       | What the ▲ or ▼ says to assistive technology: "Up" or "Down".                                                                                                              |
-| qualifier      | `React.ReactNode` | -       | A qualifier ("per plot") in `type-caption`; pass a `TooltipTrigger kind="term"` for a defined term.                                                                        |
-| source         | `React.ReactNode` | -       | The source: a note reference (§8.12), in `type-small`.                                                                                                                     |
+| qualifier      | `React.ReactNode` | -       | A qualifier ("per plot") in `typeCaption`; pass a `PopoverTrigger kind="term"` for a defined term.                                                                         |
+| source         | `React.ReactNode` | -       | The source: a note reference, in `typeSmall`.                                                                                                                              |
 | unit           | `React.ReactNode` | -       | The unit, set after a no-break space at roughly half the figure's size.                                                                                                    |
 | className      | `string`          | -       | -                                                                                                                                                                          |
 
@@ -35,9 +35,9 @@ stats 2-up (1-up below 768 when a figure runs past 5 characters).
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                     |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| compact   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Sets every figure in `type-stat-compact`. Default: on for four or more&#xA;stats, at every width, so figures never change size as the row wraps.                                                                                                                                |
+| compact   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Sets every figure in `typeStatCompact`. Default: on for four or more&#xA;stats, at every width, so figures never change size as the row wraps.                                                                                                                                  |
 | kind      | `'row' \| 'hero' \| 'inline' \| null`                                                                                                                                                                                                                                                                                                              | -       | `row` (default): 1–4 rule-topped cells in a `dl`. `hero`: one numeral&#xA;on the blob mount, centered, with a caption, once per page and only on&#xA;light grounds and night (never forest or saturated grounds). `inline`:&#xA;one numeral in running text with its qualifier. |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every text and the cell rules. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                                                                                                                                                                |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every text and the cell rules. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                        |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only the hero's mount discs. Never defaulted.                                                                                                                                                                                                            |
 | id        | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                                                                                                                                                                               |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `Stat` elements: 1–4 in a row, exactly one in a hero or inline block.                                                                                                                                                                                                           |
@@ -65,13 +65,13 @@ type StatBlockProps = {
    */
   kind?: 'row' | 'hero' | 'inline' | null;
   /**
-   * Sets every figure in `type-stat-compact`. Default: on for four or more
+   * Sets every figure in `typeStatCompact`. Default: on for four or more
    * stats, at every width, so figures never change size as the row wraps.
    */
   compact?: boolean;
   /**
    * Primary Radix scale: every text and the cell rules. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?:
     | 'olive'
@@ -144,7 +144,7 @@ type StatProps = (
   | { delta: React.ReactNode; deltaLabel: React.ReactNode }
   | { delta?: undefined; deltaLabel?: React.ReactNode }
 ) & {
-  /** The caps label above the figure (`type-label`); author it in sentence case. */
+  /** The caps label above the figure (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode;
   /**
    * The figure in lining tabular numerals, with locale separators and a
@@ -154,9 +154,9 @@ type StatProps = (
   value: React.ReactNode;
   /** The unit, set after a no-break space at roughly half the figure's size. */
   unit?: React.ReactNode;
-  /** A qualifier ("per plot") in `type-caption`; pass a `TooltipTrigger kind="term"` for a defined term. */
+  /** A qualifier ("per plot") in `typeCaption`; pass a `PopoverTrigger kind="term"` for a defined term. */
   qualifier?: React.ReactNode;
-  /** The source: a note reference (§8.12), in `type-small`. */
+  /** The source: a note reference, in `typeSmall`. */
   source?: React.ReactNode;
   className?: string;
   /** The direction of `delta`: `up` ▲ (default) or `down` ▼. */

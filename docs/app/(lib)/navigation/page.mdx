@@ -24,7 +24,7 @@
 
 ## Navigation Menu
 
-The desktop site navigation on Base UI's Navigation Menu: caps bar items whose triggers open `dropdown`, `overview` or `index` panels under the bar. Inside a Navigation Bar it runs from `--fgd-nav-inline-n-above` (1024 px by default); below it the drawer takes over.
+The site’s navigation on a wide screen: items in the header’s bar, some of which open a panel of links.
 
 ![Navigation Menu: overview panels](../../../public/navigation/navigation-menu/demos/overview.png)
 
@@ -35,6 +35,7 @@ The desktop site navigation on Base UI's Navigation Menu: caps bar items whose t
 - Sections:
   - Overview panels
   - Index panels
+  - System
   - API Reference
     - NavigationMenu and NavigationMenuItem
     - NavigationMenuTrigger and NavigationMenuLink
@@ -76,7 +77,7 @@ The desktop site navigation on Base UI's Navigation Menu: caps bar items whose t
 
 ## Navigation Bar
 
-The site header on every page, as a `header` landmark. It holds a skip link first, the brand strip, an optional utility row, then the bar: the logo as a home link, the Navigation Menu, icon Buttons, the one action and, below the inline threshold, the drawer's menu Button.
+The site’s header, on every page: the logo, the navigation, search, and the one action.
 
 ![Navigation Bar: ruled, masthead and compact](../../../public/navigation/navigation-bar/demos/variants.png)
 
@@ -87,6 +88,7 @@ The site header on every page, as a `header` landmark. It holds a skip link firs
 - Sections:
   - The site header
   - Ruled, masthead and compact
+  - System
   - API Reference
     - NavigationBar
     - NavigationBarUtility and NavigationBarUtilityLink
@@ -105,7 +107,7 @@ The site header on every page, as a `header` landmark. It holds a skip link firs
 
 ## Nav Drawer
 
-Primary navigation below `--fgd-nav-inline-n-above`: a menu Button that opens a modal Dialog sheet in the header's own scope. It is the single owner of the mobile drawer; put it in the Navigation Bar's `drawer` slot, which removes it from the inline threshold.
+The site’s navigation on a phone or a tablet: a menu Button, and the sheet it opens.
 
 ![Nav Drawer: the drawer](../../../public/navigation/nav-drawer/demos/drawer.png)
 
@@ -115,6 +117,7 @@ Primary navigation below `--fgd-nav-inline-n-above`: a menu Button that opens a 
 
 - Sections:
   - The drawer
+  - System
   - API Reference
     - NavDrawer
     - NavDrawerGroup and NavDrawerLink
@@ -137,7 +140,7 @@ Primary navigation below `--fgd-nav-inline-n-above`: a menu Button that opens a 
 
 ## Breadcrumb
 
-Where the page sits in the hierarchy: one line of caps crumbs, the staircase in the section bar, or a single parent link.
+Where the page is in the site: its ancestors, each a link, and its own title.
 
 ![Breadcrumb: inline, staircase and parent](../../../public/navigation/breadcrumb/demos/kinds.png)
 
@@ -149,6 +152,7 @@ Where the page sits in the hierarchy: one line of caps crumbs, the staircase in 
   - Kinds
   - On grounds
   - Outline morph
+  - System
   - API Reference
 - Exports:
   - Breadcrumb
@@ -161,7 +165,7 @@ Where the page sits in the hierarchy: one line of caps crumbs, the staircase in 
 
 ## Pagination
 
-Moving through long paged lists: Previous and Next around the page numbers, or around a "Page 5 of 12" count.
+Moves through a long list a page at a time: Previous and Next, around the page numbers or a count.
 
 ![Pagination: numbered, compact, step, dots and more](../../../public/navigation/pagination/demos/forms.png)
 
@@ -172,6 +176,7 @@ Moving through long paged lists: Previous and Next around the page numbers, or a
 - Sections:
   - Numbered, compact, step, dots and more
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Pagination
@@ -184,9 +189,9 @@ Moving through long paged lists: Previous and Next around the page numbers, or a
 
 ## Tabs
 
-Base UI Tabs for 2–6 peer panels on one page: a caps tab list with a current bar, and one panel per tab.
+Two to six views of one thing on one page, one shown at a time.
 
-![Tabs: on paper and forest](../../../public/navigation/tabs/demos/grounds.png)
+![Tabs: on grounds](../../../public/navigation/tabs/demos/grounds.png)
 
 <details>
 
@@ -196,6 +201,7 @@ Base UI Tabs for 2–6 peer panels on one page: a caps tab list with a current b
   - Underline and segmented
   - Primary and secondary
   - On grounds
+  - System
   - API Reference
     - Tabs
     - TabsList and TabsTab
@@ -218,7 +224,7 @@ Base UI Tabs for 2–6 peer panels on one page: a caps tab list with a current b
 
 ## Toolbar
 
-A compact row of tools acting on one object or region: a list's count and actions, formatting controls, a context bar or the controls under a figure.
+A row of tools for one thing: a list, a figure, a document, a text that is being formatted.
 
 ![Toolbar: list and figure toolbars](../../../public/navigation/toolbar/demos/kinds.png)
 
@@ -227,9 +233,10 @@ A compact row of tools acting on one object or region: a list's count and action
 <summary>Outline</summary>
 
 - Sections:
-  - List and figure toolbars
+  - Kinds
   - On grounds
   - Outline morph
+  - System
   - API Reference
     - Toolbar
     - ToolbarButton
@@ -260,7 +267,7 @@ A compact row of tools acting on one object or region: a list's count and action
 
 ## File Tabs
 
-Paper-style folder tabs over a package of static documents kept together, like tabbed dividers in a binder: a grant application, a plot lease, a year of meeting minutes. Each tab is a standalone document; they share one panel, with optional controls and a busy status at the header's end.
+Folder tabs over a set of separate documents kept together, as in a binder: a grant application, a plot lease, a year of meeting minutes.
 
 ![File Tabs: agenda with attachments](../../../public/navigation/file-tabs/demos/agenda.png)
 
@@ -280,6 +287,7 @@ Paper-style folder tabs over a package of static documents kept together, like t
   - Frames
   - Disabled
   - Mono labels
+  - System
   - API Reference
     - FileTabs
     - FileTabsList
@@ -302,7 +310,7 @@ Paper-style folder tabs over a package of static documents kept together, like t
 
 ## Sidebar Nav
 
-The page tree of a documentation site: groups under caps headings, their pages on a hairline guide, and the current page marked. The same component fills the docs layout's sidebar column and its drawer.
+The pages of a handbook, a documentation site or an app, down the side: groups, their pages, and the current one marked.
 
 ![Sidebar Nav: groups and pages](../../../public/navigation/sidebar-nav/demos/groups.png)
 
@@ -311,9 +319,9 @@ The page tree of a documentation site: groups under caps headings, their pages o
 <summary>Outline</summary>
 
 - Sections:
-  - Groups and pages
   - Collapsible groups
   - In an app
+  - System
   - API Reference
     - SidebarNav
     - Additional types
@@ -328,7 +336,7 @@ The page tree of a documentation site: groups under caps headings, their pages o
 
 ## Table of Contents
 
-The page's "On this page" list: its headings as in-page links, with the section in view marked. It fills the docs layout's contents column on wide screens; below that, its compact bar names the section in view at the top of the page and opens the whole list.
+The headings of a long page as links, with the one in view marked: “On this page”.
 
 ![Table of Contents: on this page](../../../public/navigation/table-of-contents/demos/contents.png)
 
@@ -337,9 +345,9 @@ The page's "On this page" list: its headings as in-page links, with the section 
 <summary>Outline</summary>
 
 - Sections:
-  - On this page
   - The compact bar
   - Scrollspy
+  - System
   - API Reference
     - TableOfContents
     - useActiveHeading
@@ -357,7 +365,7 @@ The page's "On this page" list: its headings as in-page links, with the section 
 
 ## Account Menu
 
-Who is signed in, from every page: the avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx), opening a panel with their name, their links, the way out and how this browser shows the site.
+Who is signed in, on every page: an avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx) that opens their name, their links and the way out.
 
 ![Account Menu: the avatar button of a signed-in member](../../../public/navigation/account-menu/demos/signed-in.png)
 
@@ -367,6 +375,7 @@ Who is signed in, from every page: the avatar at the end of the [Navigation Bar]
 
 - Sections:
   - Signed in
+  - System
   - API Reference
     - AccountMenu
     - AccountMenuLinks, AccountMenuLink and AccountMenuAction
@@ -391,7 +400,7 @@ Who is signed in, from every page: the avatar at the end of the [Navigation Bar]
 
 ## Notification Menu
 
-What needs the person's attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), the unread count beside it, opening the list.
+What needs somebody’s attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), with the number of unread items beside it, that opens the list.
 
 ![Notification Menu: a bell with two unread](../../../public/navigation/notification-menu/demos/inbox.png)
 
@@ -401,6 +410,7 @@ What needs the person's attention: a bell at the end of the [Navigation Bar](../
 
 - Sections:
   - Inbox
+  - System
   - API Reference
     - NotificationMenu
     - NotificationList, NotificationItem and NotificationEmpty
@@ -420,7 +430,7 @@ What needs the person's attention: a bell at the end of the [Navigation Bar](../
 
 ## Tree
 
-Nested folders and documents, a bylaws outline of articles over sections, anything that opens level by level.
+Nested things that open level by level: folders and documents, or bylaws as articles and sections.
 
 ![Tree: documents](../../../public/navigation/tree/demos/documents.png)
 
@@ -429,7 +439,7 @@ Nested folders and documents, a bylaws outline of articles over sections, anythi
 <summary>Outline</summary>
 
 - Sections:
-  - Documents
+  - System
   - API Reference
     - Tree
     - TreeItem
@@ -447,7 +457,7 @@ Nested folders and documents, a bylaws outline of articles over sections, anythi
 
 ## Stepper
 
-Where a multi-step form stands: a membership application, an onboarding, a donation.
+Where somebody is in a form of several steps: a membership application, an onboarding, a donation.
 
 ![Stepper: a membership application](../../../public/navigation/stepper/demos/signup.png)
 
@@ -457,6 +467,7 @@ Where a multi-step form stands: a membership application, an onboarding, a donat
 
 - Sections:
   - A membership application
+  - System
   - API Reference
     - Stepper
     - StepperStep
@@ -489,7 +500,7 @@ What can be done with the words somebody has selected, such as commenting on the
   - Several
   - Over an editor
   - Without a mouse, and without JavaScript
-  - Moving an app here
+  - System
   - API Reference
     - TextToolbar
     - TextToolbarButton

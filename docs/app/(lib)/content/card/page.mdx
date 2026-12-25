@@ -1,6 +1,12 @@
 # Card
 
-A self-contained, linked item among peers, composed from semantic HTML with optional parts for media, title, meta, body and footer.
+One thing among others like it, shown with a picture or a few lines and linked to its own page.
+
+import { DemoCardBasic } from './demos/basic'
+
+<DemoCardBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,9 @@ import {
 } from '@fairgarden/design/content/card'
 ```
 
-`CardTitleLink` is the card's one primary link: its hit area stretches over the whole card, and the card draws the focus ring outside its frame. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
+Reach for a Card where a picture or a few lines help somebody choose. Where the title alone does, use [Index Rows](../index-rows/page.mdx), and for one thing’s facts a [Spec Sheet](../../data/spec-sheet/page.mdx). Several cards go in a [Card Grid](../card-grid/page.mdx).
+
+Put the title’s link in `CardTitleLink`: the whole card then goes there. In a layout that shrinks to its content, such as a flex row, give the card a width.
 
 ## Kinds
 
@@ -20,7 +28,11 @@ import { DemoCardKinds } from './demos/kinds'
 
 <DemoCardKinds.Title />
 
-Editorial cards are bare by default; `faced` adds a face and an edge. `kind="block"` is the featured block-edge card, one family per page; its 3 px and 8 px edge is drawn in `--primary12` on every ground. `kind="entry"` is the hero's compact entry card: a white face with a 2 px `--primary12` edge, the square `CardMedia` image flush to its start edge and as tall as the card, then a `CardKicker` category in caps and the title link. It stays horizontal at every width, and goes compact (a 72 px image, a smaller title) when it is narrower than 288 px, so its title keeps whole words; the Hero lays up to three of them across its bottom edge.
+| `kind` | What it is |
+| --- | --- |
+| `editorial` | The default: a photo, a title and a few lines, straight on the ground. `faced` gives it a face and an edge |
+| `block` | The featured card, everything in the middle, inside a heavy edge |
+| `entry` | A small card for a hero: a square picture, a `CardKicker` category and the title link. [Hero](../../page/hero/page.mdx) lays them across its lower edge |
 
 <DemoCardKinds phone />
 
@@ -32,7 +44,7 @@ import { DemoCardLead } from './demos/lead'
 
 <DemoCardLead.Title />
 
-`lead` makes the one lead card of a grid horizontal once its `card-grid` container reaches 944 px: the media takes 5 of 12 columns and the text the other 7, and a faced card's photo runs flush down its start edge. Below that it stacks like any card. Cards in a grid row share one height, and `CardFooter` is pinned to the bottom, so a row's actions line up. `disabled` marks an unavailable card (a sold-out product, a past event): a dotted edge, muted title and body, and no action. Say why in words, with a Badge. `CardChoice` holds an option card's Checkbox or Radio; when it's checked the edge steps to 2 px in the selection edge color.
+`lead` is the one wide card of a grid. `CardFooter` holds a card’s actions, at its foot, so those of a row of cards line up. `disabled` marks one that isn’t available, such as a sold-out product or a past event. `CardChoice` holds the Checkbox or Radio of a card that is an option.
 
 <DemoCardLead phone />
 
@@ -44,7 +56,7 @@ import { DemoCardColor } from './demos/color'
 
 <DemoCardColor.Title />
 
-`primary` and `secondary` pass through to the card's face scope, so rules, text and the title's accent re-resolve together.
+`primary` and `secondary` recolor the card’s text, its lines and the underline of its title together.
 
 <DemoCardColor phone />
 
@@ -56,11 +68,35 @@ import { DemoCardGrounds } from './demos/grounds'
 
 <DemoCardGrounds.Title />
 
-A faced card nests its own Ground: `white` on a page ground, and a `paper` light island inside a field (forest, leaf) or the night band. Its edge is that face's own edge color, so it stays visible on every ground.
+A card with a face stands on `white` on a page ground, and on `paper` inside a field (`forest`, `leaf`) or the night band. Its edge is that face’s own, so it shows on every ground.
 
 <DemoCardGrounds phone />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="CARD-1">**A card is one item, never a section or a comparison.** Space holds a section together, and things to compare go in a [Table](../../data/table/page.mdx).</Rule>
+
+<Rule id="CARD-2">**Its title is its one link, and covers the whole card.** The focus ring goes around the card. An action in it is a small `outline` Button, above that link. See [MODULE-3](../../system/modules/page.mdx#MODULE-3) for why.</Rule>
+
+<Rule id="CARD-3">**Its parts keep one order: picture, title, facts, text, actions.** Leave out what it doesn’t need. The facts are one muted line, joined by “·”, and the text is two to four lines.</Rule>
+
+<Rule id="CARD-4">**An entry card belongs to a hero, three at most.** Its square photo is as tall as the card. Under 288 px wide the photo is 72 px and the title smaller, so that its words stay whole.</Rule>
+
+<Rule id="CARD-5">**A faced card that is pressed or chosen has a 2 px edge, and nothing in it moves.** The edge is `--primary12` when pressed and `--role-select-edge` when chosen.</Rule>
+
+<Rule id="CARD-6">**A card that isn’t available has a dotted edge, muted words and no actions.** Its photo stays as it is, and a [Badge](../../feedback/badge/page.mdx) says why: “Sold out”.</Rule>
+
+<Rule id="CARD-7">**Only a `lead` or an `entry` card has its picture beside its words.** A lead does from 944 px of its grid, with 5 of 12 columns for the picture. Every other card stacks at every width.</Rule>
+
+<Rule id="CARD-8">**On paper a card is never split, and keeps its edge.** The face goes. A block edge prints at 2.25 and 4 pt.</Rule>
+
+</Rules>
+
+See also [PAGE-3](../../overview/guidelines/page.mdx#PAGE-3) (a card is one of several), [SURFACE-11](../../system/surfaces/page.mdx#SURFACE-11) (the block edge), [SURFACE-5](../../system/surfaces/page.mdx#SURFACE-5) (a face is a ground) and [TYPE-3](../../system/typography/page.mdx#TYPE-3) (an item’s name is in the serif).
 
 ## API Reference
 
@@ -99,8 +135,6 @@ import { TypesCard, TypesCardAdditional } from './types'
 <TypesCardAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.2 (card).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

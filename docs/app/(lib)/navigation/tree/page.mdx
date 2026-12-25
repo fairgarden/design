@@ -1,24 +1,44 @@
 # Tree
 
-Nested folders and documents, a bylaws outline of articles over sections, anything that opens level by level.
+Nested things that open level by level: folders and documents, or bylaws as articles and sections.
+
+import { DemoTreeDocuments } from './demos/documents'
+
+<DemoTreeDocuments />
+
+[See Demo](./demos/documents/)
 
 ```tsx
 import { Tree, TreeItem } from '@fairgarden/design/navigation/tree'
 ```
 
-An ARIA tree composed of `TreeItem`s, nested as JSX: an item holding items is a folder. Each row can end with a count or a [Badge](../../feedback/badge/page.mdx) (`end`), and its name can be a router link (`render`). Rows hang on the [Sidebar Nav](../sidebar-nav/page.mdx)’s hairline guide, a folder shows the disclosure glyph every expanding thing in the system takes, and the picked row takes the start-edge bar and weight 700. Folders holding the picked node open by default.
+Nest `TreeItem`s as JSX: an item that holds items is a folder. A row can end with a count or a [Badge](../../feedback/badge/page.mdx) (`end`), and its name can be a router’s link (`render`). The folders around the selected item start open. For the pages of a site, use a [Sidebar Nav](../sidebar-nav/page.mdx).
 
-## Documents
+The arrow keys work as in a file manager. Up and Down move through what is shown. Right opens a folder or goes into it, and Left closes it or goes to its parent, both mirrored right to left. Home and End go to the ends. Enter picks an item, or follows its link.
 
-import { DemoTreeDocuments } from './demos/documents'
+The app keeps the pick, with `selectedId` and `onSelect`. A tree without them only opens and links.
 
-<DemoTreeDocuments.Title />
+## System
 
-Up and Down move through what is shown, Right opens a folder or enters it, Left closes it or goes to its parent (both mirrored right to left), Home and End go to the ends, and Enter picks a node, following its link when it has one. A folder's rows wipe open and closed under it, as an accordion's panel does, and at once under reduced motion. A press shows the picked row's bar where the app takes the pick (`selectedId` with `onSelect`); in a tree that only opens and links, it underlines the name.
+<Rules>
 
-<DemoTreeDocuments />
+<Rule id="TREE-1">**Use it where things nest to any depth.** The pages of an app are a [Sidebar Nav](../sidebar-nav/page.mdx), three levels deep at most, and one fold is a [Collapsible](../../disclosure/collapsible/page.mdx).</Rule>
 
-[See Demo](./demos/documents/)
+<Rule id="TREE-2">**Every row says whether it opens.** A folder has the disclosure glyph and a folder icon, open or closed. A document has a page icon and no glyph. An `icon` of your own takes the icon’s place, never the glyph’s.</Rule>
+
+<Rule id="TREE-3">**A folder’s rows hang on a hairline.** Each row is 44 px tall, and each level one step in from the one above.</Rule>
+
+<Rule id="TREE-4">**The picked row is marked as a place is.** It has a 3 px bar over the guide and a bold name, as a current page has, with no check and no fill.</Rule>
+
+<Rule id="TREE-5">**Hover changes the ink of the name, never the row’s fill.** On a pastel a fill would be a band of another hue.</Rule>
+
+<Rule id="TREE-6">**A name breaks, and never pushes the tree wide.** It keeps at least 4 em of room. Past that, the count or the Badge drops to the next line, at its end.</Rule>
+
+<Rule id="TREE-7">**It prints as it is open.** This is the exception to [PRINT-6](../../system/print/page.mdx#PRINT-6), since a closed folder’s rows aren’t on the page. Open what has to be on paper with `defaultExpanded`.</Rule>
+
+</Rules>
+
+See also [ACCORDION-4](../../disclosure/accordion/page.mdx#ACCORDION-4) (the glyph for what folds), [ACCESS-2](../../system/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard) and [LOCALE-8](../../system/localization/page.mdx#LOCALE-8) (what points along the text mirrors).
 
 ## API Reference
 
@@ -37,8 +57,6 @@ import { TypesTree, TypesTreeAdditional } from './types'
 <TypesTreeAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.18 (tree).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

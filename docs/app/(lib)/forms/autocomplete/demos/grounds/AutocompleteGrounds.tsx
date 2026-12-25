@@ -31,7 +31,7 @@ export function AutocompleteGrounds() {
               icon="search"
               placeholder="River name…"
               clearLabel="Clear"
-              emptyText={(query) => `No matches for '${query}'`}
+              emptyText={(query) => `No matches for “${query}”`}
             />
           </Field>
         </PresetGround>

@@ -22,7 +22,7 @@ const renderLink = (href: string) => <NextLink href={href} />
  * (`toSidebarItems`); the same component fills the column and the drawer.
  * The current page comes from the URL, so the server HTML already marks
  * it. The table of contents is a placeholder slot (`tableOfContentsFor`)
- * until the engine's page headings are wired (§11.15, "Wiring plan").
+ * until the engine's page headings are wired.
  */
 export function DocsFrame({
   items,

@@ -16,10 +16,10 @@ import { VisuallyHidden } from '../../utils/words'
 import styles from './link.module.css'
 
 /**
- * Link (§9.3): which build (`kind`), the long-index visited mark (`index`),
+ * Link: which build (`kind`), the long-index visited mark (`index`),
  * the external mark (`external`), the list link's color-only hover (`list`)
  * and the muted ancestor ink (`muted`). Color axes inherit the scope and are
- * never defaulted [D133].
+ * never defaulted.
  */
 export const link = cva(styles.base, {
   variants: {
@@ -57,12 +57,12 @@ export interface LinkProps
    * Which build: `inline` (default) underlines in running text; `standalone`
    * is the caps module link with a trailing ›; `nav` has no rest underline
    * and marks the current page; `title` stretches over a card or list item;
-   * `noteref` and `backref` are the note call and return (§9.3).
+   * `noteref` and `backref` are the note call and return.
    */
   kind?: LinkVariants['kind']
   /**
    * Adds the screen-only visited ✓ used in long indexes, such as reference
-   * and archive lists. Default `false` [D174, D175].
+   * and archive lists. Default `false`.
    */
   index?: LinkVariants['index']
   /** Marks a link to another site: adds the arrow-open mark. Default `false`. */
@@ -78,7 +78,7 @@ export interface LinkProps
    * `--border-size-1-5` `--role-accent` underline where that ink is
    * `--primary12`. Without it, `nav` is bare navigation text (bar and
    * utility items, page numbers, toolbar links), whose hover is the
-   * `--border-size-2` `--role-accent` underline (§9.3) [D181]. Default
+   * `--border-size-2` `--role-accent` underline. Default
    * `false`.
    */
   list?: LinkVariants['list']
@@ -86,12 +86,12 @@ export interface LinkProps
    * Rests in `--role-muted` instead of `--primary12`, as a breadcrumb's
    * ancestors. Hover takes `--role-link-hover` only (the underline is added
    * where that ink is `--primary12`); with `kind="nav"` it replaces the bar
-   * item's bare-text underline (§9.3, §9.8) [D181]. Default `false`.
+   * item's bare-text underline. Default `false`.
    */
   muted?: LinkVariants['muted']
   /**
    * Primary Radix scale: the link text and focus ring. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: LinkVariants['primary']
   /**
@@ -109,7 +109,7 @@ const JOIN = '\u2060'
 const PRINT_URL_KINDS: ReadonlySet<LinkKind> = new Set<LinkKind>(['inline', 'standalone', 'title'])
 
 /**
- * The URL printed inline after the link (§7.6.1): only for absolute URLs of
+ * The URL printed inline after the link: only for absolute URLs of
  * ≤ 30 cleaned characters whose text is not already the URL. Longer URLs take
  * a lettered link note, which the page (not the Link) collects.
  */
@@ -127,7 +127,7 @@ function printedUrl(href: unknown, children: React.ReactNode): string | null {
 
 /**
  * The external mark: a long shaft with an `arrow-open` head (6 px arms at
- * ±30°, round caps) at the inline tier, drawn custom (§1.5.12, §6.10).
+ * ±30°, round caps) at the inline tier, drawn custom.
  */
 function ArrowOpenMark({ className }: { className: string }) {
   return (
@@ -145,9 +145,9 @@ function ArrowOpenMark({ className }: { className: string }) {
  * - `kind="standalone"`: caps module link with a trailing ›.
  * - `kind="nav"`: no rest underline; hover the bare-text underline; current via
  *   `aria-current="page"` or `data-active`.
- * - `kind="title"`: stretched card or list-item title link [D157].
+ * - `kind="title"`: stretched card or list-item title link.
  * - `kind="noteref"` / `kind="backref"`: note call and ↩ return, never underlined.
- * - `index`: the screen-only visited ✓ for long indexes [D174, D175].
+ * - `index`: the screen-only visited ✓ for long indexes.
  * - `external`: the arrow-open mark plus `externalLabel` for assistive technology.
  * - `list`: with `nav`, the list link's color-only hover (nav panels, footers, drawers).
  * - `muted`: the `--role-muted` ancestor ink with a color-only hover (breadcrumbs).

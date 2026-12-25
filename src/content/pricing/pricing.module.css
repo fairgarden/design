@@ -11,15 +11,16 @@
  * custom properties carry dimensions only:
  *   --pricing-gap          the tier gutter (= --fgd-space-margin) [D42]
  *   --pricing-badge-room   the room above each tier for the straddling badge
- *   --pricing-edge         the tier's edge width (1 px; 3 px recommended or
- *                          selected), which places the badge and its knockout
+ *   --pricing-edge         the tier's edge width (1 px; 2 px chosen; 3 px
+ *                          recommended), which places the badge and its knockout
  *
  * Edges (§12.9) come from the faced Card, never restyled here: its face
  * draws the rest edge at --border-size-1 in its --role-edge (--primary10 on
- * a page ground, --primary12 as a light island) [D179]. The recommended and
- * selected edges set the Card's `--card-frame` hook to --border-size-2-25, which
- * draws the outer scope's --primary12 over that edge; the unavailable edge
- * is the Card's own, from the Radio's data-disabled in its CardChoice.
+ * a page ground, --primary12 as a light island) [D179]. The recommended
+ * edge sets the Card's `--card-frame` hook to --border-size-2-25, which draws the
+ * outer scope's --primary12 over that edge. The chosen and unavailable edges
+ * are the Card's own, from the Radio's data-checked and data-disabled in its
+ * CardChoice; a chosen recommended tier keeps its frame in --role-select-edge.
  */
 
 /* Composition sits in top-level rules, outside the layers: Lightning CSS
@@ -162,7 +163,8 @@
 
   /*
    * The badge straddles the frame's top edge, centered. Its ::before is a
-   * knockout exactly as tall as the edge, in the outer ground, so the edge
+   * knockout as tall as the edge, in the outer ground, and 1 px taller on
+   * the outside, since the badge may land half a pixel low. So the edge
    * breaks --fgd-space-halo on either side of the badge (§12.9 Tokens).
    * It stacks above the Card's frame (its ::after, z-index 1, later in the
    * tier), or the recommended edge would strike through the badge word.
@@ -199,10 +201,9 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset-block-start: 50%;
+    inset-block-start: calc(50% - var(--pricing-edge) / 2 - 1px);
     inset-inline: calc(-1 * var(--fgd-space-halo));
-    block-size: var(--pricing-edge);
-    translate: 0 -50%;
+    block-size: calc(var(--pricing-edge) + 1px);
     background-color: var(--role-ground);
   }
 
@@ -475,13 +476,21 @@
     outline-offset: var(--border-size-2);
   }
 
-  /* Selected (the tier's Radio is checked): the edge steps to --border-size-2-25 in --primary12 [D15]. */
+  /*
+   * Chosen (the tier's Radio is checked): the Card's own chosen edge,
+   * --border-size-2 in --role-select-edge. A recommended tier keeps its
+   * heavier frame, in that color, so the two never look alike.
+   */
   .tier:has(.choice [data-checked]) {
+    --pricing-edge: var(--border-size-2);
+  }
+
+  .recommended:has(.choice [data-checked]) {
     --pricing-edge: var(--border-size-2-25);
   }
 
-  .tier:has(.choice [data-checked]) .frame {
-    --card-frame: var(--border-size-2-25);
+  .recommended:has(.choice [data-checked]) .frame::after {
+    border-color: var(--role-select-edge);
   }
 
   /* Unavailable (the Radio is disabled): the Card's line-dotted-fine edge, even when

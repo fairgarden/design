@@ -1,6 +1,12 @@
 # Quote
 
-Testimonials from the people a nonprofit serves and the donors who fund it, pull quotes, blockquotes and epigraphs, as a `figure` with a `blockquote` and a `figcaption`.
+Somebody’s own words in an email: a donor’s reason, a neighbor’s thanks, a line pulled out of the story.
+
+import { DemoEmailQuoteBasic } from './demos/basic'
+
+<DemoEmailQuoteBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/email/quote'
 ```
 
-The web Quote's five builds, type and rules, every part in the scope's one ink. Use curly quotes, keep testimonials to 40 words, and never fabricate or anonymize an attribution. What differs from the web: `QuotePortrait` takes a photo `src` or the initials as children, because an email can't swap in initials when a photo fails; the pull quote's hanging punctuation shows only where the client supports it; and Outlook on Windows shows the framed glyph whole and the portrait square.
+Its five kinds are the web [Quote](../../content/quote/page.mdx)’s. `QuotePortrait` takes a photo’s `src`, or initials as its children. A few mail apps, such as Apple Mail, hang a pull quote’s marks outside its edge. Outlook on Windows shows a portrait square.
 
 ## Testimonials
 
@@ -20,7 +26,7 @@ import { DemoEmailQuoteTestimonials } from './demos/testimonials'
 
 <DemoEmailQuoteTestimonials.Title />
 
-`band` centers a testimonial that sits alone on its ground. `framed` draws a 2 px outline with a heavy open-quote glyph and takes an optional 40 px `QuotePortrait`. Inside a deep field such as forest, the frame and text turn light on their own.
+`band` is a testimonial in the middle, alone on its ground. `framed` is in a square outline, with a heavy “ and an optional small portrait. On a dark field, such as `forest`, the frame and the words turn light by themselves.
 
 <DemoEmailQuoteTestimonials />
 
@@ -32,11 +38,23 @@ import { DemoEmailQuotePassages } from './demos/passages'
 
 <DemoEmailQuotePassages.Title />
 
-`pull` closes with a short rule and has no attribution; add `duplicate` when it repeats the email's text, which renders an `aside` hidden from assistive technology and from print. `block` indents a quoted passage behind a 3 px rule; a linked `QuoteSource` holds a `Link`. `epigraph` is one or two lines of display bold italic with no marks.
+- **`pull`** is a line from the email itself, large, closed with a short rule. It has no attribution. Add `duplicate` when it repeats words the reader finds in the text too, and it is left out for screen readers and on paper.
+- **`block`** is a quoted passage, set in behind a heavy rule. Link its `QuoteSource` with a `Link`.
+- **`epigraph`** is one or two lines in large italics, with no marks.
 
 <DemoEmailQuotePassages />
 
 [See Demo](./demos/passages/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-QUOTE-1">**A `band` or a `pull` quote has its marks typed in its words.** Curly ones, as the quote’s language writes them. `framed` draws one large mark of its own, and `block` and `epigraph` take none.</Rule>
+
+</Rules>
+
+See also [Quote](../../content/quote/page.mdx) on the web, whose rules hold here too (what `duplicate` is for, [QUOTE-5](../../content/quote/page.mdx#QUOTE-5)), and [EMAIL-PROFILE-2](../profile/page.mdx#EMAIL-PROFILE-2) (a portrait is a photo or initials).
 
 ## API Reference
 
@@ -69,5 +87,3 @@ import { TypesEmailQuote, TypesEmailQuoteAdditional } from './types'
 <TypesEmailQuoteAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.8 (testimonial and quote); the web Quote is [Content › Quote](../../content/quote/page.mdx).

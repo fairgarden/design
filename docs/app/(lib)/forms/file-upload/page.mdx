@@ -1,12 +1,22 @@
 # File Upload
 
-Files added to a record, such as a member’s documents, a receipt or the minutes, and the list of what is attached.
+Adds files to a record, such as a receipt, the minutes or a member’s documents, and lists what is attached.
+
+import { DemoFileUploadBasic } from './demos/basic'
+
+<DemoFileUploadBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { FileList, FileListItem, FileUpload, formatFileSize } from '@fairgarden/design/forms/file-upload'
 ```
 
-The drop zone is a dashed frame, the system’s line for what is provisional, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. Files dropped on it go to the same native input, so a plain form posts them; `onFiles` gets them either way. Where JavaScript is off the browser’s own file input takes the button’s place, for a keyboard and a screen reader too.
+`FileUpload` is a place to drop files, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. `FileList` shows the files attached so far.
+
+A plain form posts the files, dropped or picked, under `name`. In an app, `onFiles` gets them either way. `onReject` gets the dropped files that were not taken: the ones `accept` leaves out, or all after the first without `multiple`.
+
+With JavaScript off, the browser’s own file input takes the Button’s place, for a keyboard and a screen reader too.
 
 ## Attachments
 
@@ -14,11 +24,33 @@ import { DemoFileUploadAttachments } from './demos/attachments'
 
 <DemoFileUploadAttachments.Title />
 
-The list shows each file’s name (a link once uploaded), its size in the locale’s units, an upload’s [Progress](../../feedback/progress/page.mdx), an error with the danger glyph and its words, and a remove button.
+Each `FileListItem` shows a file’s name and size, and can show the [Progress](../../feedback/progress/page.mdx) of its upload, an error, and a button that removes it.
 
 <DemoFileUploadAttachments />
 
 [See Demo](./demos/attachments/)
+
+## System
+
+<Rules>
+
+<Rule id="FILE-UPLOAD-1">**There is always a button, and dropping a file is an extra.** “Choose Files”, then “or drop them here”. Nobody can drop a file from a keyboard or a phone.</Rule>
+
+<Rule id="FILE-UPLOAD-2">**Say what is accepted before anybody picks a file.** The kinds and the largest size, under the label: “PDF or image, up to 10 MB”.</Rule>
+
+<Rule id="FILE-UPLOAD-3">**The zone’s edge is dashed until a file is over it.** Dashed means that nothing is there yet. While a file is held over it, the 2 px edge is solid `--primary12` around a soft fill.</Rule>
+
+<Rule id="FILE-UPLOAD-4">**A file that is turned away is named, with the reason.** The zone ignores it without a word, so your app says which one it was and what would be taken.</Rule>
+
+<Rule id="FILE-UPLOAD-5">**Every file has a row that says how it is doing.** A Progress while it is sent, its name as a link once it is there, and the ◆ with a reason if it failed.</Rule>
+
+<Rule id="FILE-UPLOAD-6">**A remove button names its file.** “Remove receipt.pdf”. When that file goes, focus moves to the next one’s button.</Rule>
+
+<Rule id="FILE-UPLOAD-7">**On paper the list prints, and the zone doesn’t.**</Rule>
+
+</Rules>
+
+See also [CONTROL-6](../../system/controls/page.mdx#CONTROL-6) (say what a field needs first), [LINE-1](../../system/lines/page.mdx#LINE-1) (what a dashed line is for) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (it works before its scripts run).
 
 ## API Reference
 
@@ -41,8 +73,6 @@ import { TypesFileUpload, TypesFileUploadAdditional } from './types'
 <TypesFileUploadAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.24 (file upload).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

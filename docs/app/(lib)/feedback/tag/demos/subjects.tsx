@@ -1,7 +1,7 @@
 /*
  * Demo subject symbols: Material Symbols Rounded (FILL 0, Apache 2.0) path
  * data for `park` and `water_drop`. A product registers its taxonomy's
- * subject symbols in the §6.10 inventory; these stand in until it does.
+ * subject symbols in the icon inventory; these stand in until it does.
  */
 export const park = (
   <svg viewBox="0 -960 960 960">

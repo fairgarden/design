@@ -21,21 +21,21 @@ One entry: its date, what it was and its category, its amount at the end.
 
 ### TransactionList
 
-Transaction List (§8.18) in email: a receipt, a donation's
+Transaction List in email: a receipt, a donation's
 acknowledgment, the month's entries in a treasurer's report. Each entry
 its date over what it was and its category, its signed amount at the end,
 over a hairline, as on the web; dates and amounts in the email's locale.
 
 **TransactionList Props:**
 
-| Prop       | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                   |
-| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------- |
-| label\*    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The list's accessible name: "March transactions".                             |
-| currency\* | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The entries' ISO 4217 code; an entry may set its own.                         |
-| locale     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The locale dates and amounts are written in. Default: the email's `lang`.     |
-| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted; omitted, it inherits the scope \[D133]. |
-| secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale. Never defaulted.                                       |
-| children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The entries: `Transaction`s, in order.                                        |
+| Prop       | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                               |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------ |
+| label\*    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The list's accessible name: "March transactions".                         |
+| currency\* | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The entries' ISO 4217 code; an entry may set its own.                     |
+| locale     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The locale dates and amounts are written in. Default: the email's `lang`. |
+| primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted; omitted, it inherits the scope.     |
+| secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale. Never defaulted.                                   |
+| children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The entries: `Transaction`s, in order.                                    |
 
 ## Additional Types
 
@@ -53,7 +53,7 @@ type TransactionListProps = {
   locale?: string;
   /** The entries: `Transaction`s, in order. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

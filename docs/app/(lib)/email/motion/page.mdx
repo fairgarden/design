@@ -1,26 +1,30 @@
 # Motion
 
-A motion’s result in email: its number, title and status, its facts, and the tally.
+How a motion was decided, in an email after the meeting: what was moved, its facts and the tally.
+
+import { DemoEmailMotionResults } from './demos/results'
+
+<DemoEmailMotionResults />
+
+[See Demo](./demos/results/)
 
 ```tsx
 import { Motion, MotionFact, MotionFacts, MotionTally, MotionTallyRow } from '@fairgarden/design/email/motion'
 ```
 
-The same parts as the web Motion, between hairlines and 16 px apart: `MotionFacts` of `MotionFact`s wrap in a row, and `MotionTally` sets each `MotionTallyRow`’s words, count and bar in one table, so the columns line up. A bar is an outlined track filled to the count’s share of the total, and prints solid. The status badge’s glyph is SVG, which Gmail and Outlook drop: its word carries the status.
+It is made of the web [Motion](../../content/motion/page.mdx)’s parts. `MotionFacts` holds `MotionFact`s, and `MotionTally` a `MotionTallyRow` for each answer, with its count and a bar for its share. There is no Ballot: link to the page where members vote.
 
-There is no Ballot in email, since an email can’t hold a form: link the vote with a Button.
+## System
 
-## Meeting results
+<Rules>
 
-import { DemoEmailMotionResults } from './demos/results'
+<Rule id="EMAIL-MOTION-1">**An email shows a motion, and never takes a vote on it.** Link the page that has the ballot with a [Button](../button/page.mdx).</Rule>
 
-<DemoEmailMotionResults.Title />
+<Rule id="EMAIL-MOTION-2">**What it took to pass is written under the tally.** Pass `threshold`, “Passing took two-thirds of votes cast.”, so a reader sees why 30 to 24 failed.</Rule>
 
-Each motion carries its own threshold as words under its tally, so a reader sees why 30 to 24 failed.
+</Rules>
 
-<DemoEmailMotionResults />
-
-[See Demo](./demos/results/)
+See also [Motion](../../content/motion/page.mdx) on the web, whose rules hold here too, [EMAIL-4](../../system/email/page.mdx#EMAIL-4) (a status keeps its word) and [EMAIL-7](../../system/email/page.mdx#EMAIL-7) (votes happen on a page).
 
 ## API Reference
 
@@ -51,5 +55,3 @@ import { TypesEmailMotion, TypesEmailMotionAdditional } from './types'
 <TypesEmailMotionAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.26 (motion and ballot); the web Motion is [Content › Motion](../../content/motion/page.mdx).

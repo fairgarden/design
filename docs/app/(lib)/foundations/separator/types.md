@@ -15,7 +15,7 @@ text, styled by the component that sets them.
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                             |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the line color. Never defaulted; omitted, it&#xA;inherits the host's scope \[D133].                                                                                                                                                                                                                |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the line color. Never defaulted; omitted, it&#xA;inherits the host's scope.                                                                                                                                                                                                                        |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared color contract; no&#xA;separator part draws in an accent. Never defaulted.                                                                                                                                                                                               |
 | variant   | `'rule' \| 'hairline' \| 'dotted' \| 'doubleHair' \| 'ruleDot' \| null`                                                                                                                                                                                                                                                                            | -       | The line by role: `rule` (default) in `--role-rule`, a division the&#xA;reader must find; `hairline` in `--role-hairline`, where whitespace also&#xA;carries structure; `dotted` for relation subdivisions only; `doubleHair`&#xA;for totals and running headers; `ruleDot` for a thematic break&#xA;(horizontal only). |
 
@@ -23,12 +23,12 @@ text, styled by the component that sets them.
 
 ### separator
 
-Separator (§9.12). `variant` names the line by role and style, within what
-§4.2 allows a separator: solid `rule` (default, `--role-rule`) and
+Separator. `variant` names the line by role and style, within what
+a separator may be: solid `rule` (default, `--role-rule`) and
 `hairline` (`--role-hairline`), `dotted` (relation subdivisions only),
 `doubleHair` (totals, running headers) and `ruleDot` (the rule–dot–rule
-thematic break). No dashed value: dashes never divide \[D35]. Orientation is
-Base UI's own prop. Color axes inherit the host's scope \[D133].
+thematic break). No dashed value: dashes never divide. Orientation is
+Base UI's own prop. Color axes inherit the host's scope.
 
 ```typescript
 type separator = separator;
@@ -50,7 +50,7 @@ type SeparatorProps = {
   variant?: 'rule' | 'hairline' | 'dotted' | 'doubleHair' | 'ruleDot' | null;
   /**
    * Primary Radix scale: the line color. Never defaulted; omitted, it
-   * inherits the host's scope [D133].
+   * inherits the host's scope.
    */
   primary?:
     | 'ruby'

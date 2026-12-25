@@ -54,13 +54,13 @@ const money = (locale: string, currency: string, value: number, sign: Intl.Numbe
 export type BudgetLinesProps = React.ComponentPropsWithRef<'ul'> & {
   /** The list's accessible name: "Spring budget". */
   'aria-label'?: string
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: the bars. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** A budget, line by line (§8.18). */
+/** A budget, line by line. */
 export function BudgetLines(props: BudgetLinesProps) {
   const { primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -88,7 +88,7 @@ export type BudgetLineProps = {
   className?: string
 }
 
-/** One line of a budget (§8.18). */
+/** One line of a budget. */
 export function BudgetLine(props: BudgetLineProps) {
   const { label, currency, budget, actual, amountsLabel, remainingLabel, overLabel, overStatusLabel, className } = props
   const { locale } = useLocale()
@@ -126,14 +126,14 @@ export type TransactionListProps = {
   currency: string
   /** The entries: `Transaction`s, in order. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** An account's entries, in and out (§8.18). */
+/** An account's entries, in and out. */
 export function TransactionList(props: TransactionListProps) {
   const { label, currency, children, primary, secondary, className } = props
   const { locale } = useLocale()
@@ -164,7 +164,7 @@ export type TransactionProps = {
   className?: string
 }
 
-/** One entry of an account (§8.18). */
+/** One entry of an account. */
 export function Transaction(props: TransactionProps) {
   const { date, amount, currency, children, category, end, className } = props
   const list = React.useContext(TransactionListContext)

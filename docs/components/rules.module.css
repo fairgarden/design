@@ -1,0 +1,111 @@
+/*
+ * The rules on a System page and in a component's System section. The
+ * numbers share a column as wide as the longest of them; on a narrow page
+ * each stands over its rule.
+ */
+.rules {
+  composes: typeBodyUi from '../../src/utils/type.module.css';
+}
+
+.id {
+  composes: typeData from '../../src/utils/type.module.css';
+}
+
+@layer base {
+  .rules {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: var(--size-px-5);
+    margin-inline: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rule {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: var(--size-px-1) var(--size-px-5);
+    align-items: baseline;
+    padding-block: var(--size-px-2-5);
+  }
+
+  /* A rule between the rows, and none after the last. */
+  .rule + .rule {
+    border-block-start: var(--border-size-1) solid var(--role-hairline);
+  }
+
+  .id {
+    justify-self: start;
+    color: var(--role-muted);
+    text-decoration-line: none;
+    text-decoration-color: var(--role-accent);
+    text-decoration-thickness: var(--border-size-2);
+    text-underline-offset: var(--size-px-1);
+    white-space: nowrap;
+  }
+
+  .number {
+    white-space: nowrap;
+  }
+
+  .text {
+    max-inline-size: var(--fgd-measure-reading);
+  }
+
+  .text > p,
+  .text > ul {
+    margin-block: 0;
+  }
+
+  .text > * + * {
+    margin-block-start: var(--size-px-2);
+  }
+
+  .rule:first-child {
+    padding-block-start: 0;
+  }
+
+  @media (--md-n-above) {
+    .rules {
+      grid-template-columns: max-content minmax(0, 1fr);
+    }
+
+    /* A token's name stays whole. On a phone a long one has to break. */
+    .text code {
+      white-space: nowrap;
+    }
+  }
+}
+
+@layer states {
+  @media (--fgd-hover) {
+    .id:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .id:active {
+    text-decoration-line: underline;
+    text-decoration-color: var(--primary12);
+  }
+
+  .id:focus-visible {
+    outline: var(--fgd-focus-width) solid var(--primary12);
+    outline-offset: var(--fgd-focus-offset);
+  }
+
+  /* The rule a link led to: its number takes the ink and a line. */
+  .rule:target .id {
+    color: var(--primary12);
+    text-decoration-line: underline;
+  }
+}
+
+@layer print {
+  @media print {
+    .rule {
+      break-inside: avoid;
+    }
+  }
+}

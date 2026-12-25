@@ -83,7 +83,7 @@ const GREEN_KINDS = [
   'grass',
 ]
 
-/** §1.5.9 pattern geometry, CSS px: 1 px hatch at a 6 px pitch; 1.25 px dots at 6 px. */
+/** Pattern geometry, CSS px: 1 px hatch at a 6 px pitch; 1.25 px dots at 6 px. */
 const HATCH_PITCH = 6
 const DOT_PITCH = 6
 const DOT_RADIUS = 0.625
@@ -144,7 +144,7 @@ export function opaque(color: string, under: string): string {
   return `#${hex(r)}${hex(g)}${hex(b)}`
 }
 
-/** Reads the palette from the role variables in effect on `root` [D158]. */
+/** Reads the palette from the role variables in effect on `root`. */
 export function readPalette(root: Element, oneInk: boolean): Palette {
   const computed = getComputedStyle(root)
   const value = (name: string) => computed.getPropertyValue(name).trim()
@@ -174,8 +174,8 @@ export function readPalette(root: Element, oneInk: boolean): Palette {
 }
 
 /**
- * The print palette: the §1.11.6 remap (grounds, tints and the halo white;
- * every ink black), with water hatched as §8.10 prints it.
+ * The print palette: the remap (grounds, tints and the halo white;
+ * every ink black), with water hatched, as a map prints.
  */
 export function printPalette(screen: Palette): Palette {
   const white = '#ffffff'
@@ -275,7 +275,7 @@ let fontFacesCache: { key: string; value: FontFacesSpecification | undefined } |
 /**
  * Maps the basemap's font names to the files of the page's UI font
  * (--fgd-font-ui), found in the document's @font-face rules, so labels draw
- * in it [D159]. Returns `undefined` when none is readable (cross-origin
+ * in it. Returns `undefined` when none is readable (cross-origin
  * sheets, fonts not loaded): labels then use the Protomaps glyphs.
  */
 export function readFontFaces(root: Element): FontFacesSpecification | undefined {
@@ -423,7 +423,7 @@ interface LooseLayer {
   [key: string]: unknown
 }
 
-/** Strips transparency, shadows and icons, and applies the §8.10 area encodings. */
+/** Strips transparency, shadows and icons, and applies the area encodings. */
 function restyle(source: LooseLayer, p: Palette): LooseLayer | null {
   if (DROPPED_LAYERS.has(source.id)) return null
   const ids = patternIds(p)

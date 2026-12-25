@@ -155,7 +155,7 @@ test('lead card actions take the pointer while the rest of the card follows its 
 
   // Elsewhere on the card, the pointer lands on the stretched title link.
   // The stretched title link sits over the text by design, so skip the hit-target check.
-  await owl.getByText('Sat 12 Oct · North kiosk').click({ force: true })
+  await owl.getByText('Sat, Oct 12 · North kiosk').click({ force: true })
   await expect(page).toHaveURL(/#lead$/)
 
   // By keyboard, Enter on the focused title link follows it.

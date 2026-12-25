@@ -6,7 +6,7 @@
 
 ### Map
 
-A map figure (§8.10) with the pan-and-zoom interactive map of v1 \[D169]:
+A map figure with the pan-and-zoom interactive map of v1:
 a caps title, an in-flow Toolbar (zoom in, zoom out, reset view), the
 framed map with numbered index markers, the caption, and the index, an
 Accordion that is the complete non-visual route to every place.
@@ -30,16 +30,16 @@ beside its QR code.
 | markers          | `MapMarker[]`                                                                                                                                                                                                                                                                                                                                      | -       | The places, numbered in this order (01, 02 …) and listed in the index.                                                                                                                                                                                                              |
 | messages         | `MapMessages`                                                                                                                                                                                                                                                                                                                                      | -       | The map's own words, in the page's language.                                                                                                                                                                                                                                        |
 | onSelectedChange | `((id: string \| null) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called when the selection changes, from a marker or the index.                                                                                                                                                                                                                      |
-| oneInk           | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | One ink: area patterns in --primary12 (a vector map also hatches its&#xA;water). Pass it on any ground but a light base or a `white` plate&#xA;(§8.10). Default `false`.                                                                                                            |
+| oneInk           | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | One ink: area patterns in --primary12 (a vector map also hatches its&#xA;water). Pass it on any ground but a light base or a `white` plate. Default `false`.                                                                                                                        |
 | pmtiles          | `MapPmtiles`                                                                                                                                                                                                                                                                                                                                       | -       | A vector base map: a Protomaps PMTiles archive drawn by MapLibre GL JS&#xA;in the role variables. Pass `drawing` or `pmtiles`. Needs the optional&#xA;peers `maplibre-gl`, `pmtiles` and `@protomaps/basemaps`, and MapLibre's&#xA;worker URL under bundlers (`pmtiles.workerUrl`). |
-| primary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: lines, markers, labels. Never defaulted \[D133].                                                                                                                                                                                                               |
+| primary          | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: lines, markers, labels. Never defaulted.                                                                                                                                                                                                                       |
 | printFallback    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The static figure printed instead of the live base, e.g. a black-line&#xA;export at the reset extent. Without it, a drawing prints at its reset&#xA;extent, and a vector map prints a snapshot of its reset extent in the&#xA;print palette, rendered once the map settles.         |
 | qr               | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A QR code for `url` as inline SVG, printed at --fgd-print-qr beside the URL, never instead of it.                                                                                                                                                                                   |
 | routes           | `MapRoute[]`                                                                                                                                                                                                                                                                                                                                       | -       | Routes over a vector base map (a drawing draws its own with `kit.line.route`).                                                                                                                                                                                                      |
-| secondary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: odd-slot area patterns. Never defaulted \[D133].                                                                                                                                                                                                             |
+| secondary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: odd-slot area patterns. Never defaulted.                                                                                                                                                                                                                     |
 | selected         | `string \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The selected marker's id (controlled).                                                                                                                                                                                                                                              |
 | title            | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The caps title above the map, with "(DETAIL)" for crops; also the frame's accessible name.                                                                                                                                                                                          |
-| url              | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The map's URL, printed in `type-url` beside the QR code \[D168].                                                                                                                                                                                                                    |
+| url              | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The map's URL, printed in `typeUrl` beside the QR code.                                                                                                                                                                                                                             |
 
 ## Additional Types
 
@@ -76,7 +76,7 @@ type MapDrawing = {
 
 ### MapDrawingKit
 
-The §8.10 encodings a drawing uses: pattern fills and line classes, unique to this map.
+The encodings a drawing uses: pattern fills and line classes, unique to this map.
 
 ```typescript
 type MapDrawingKit = {
@@ -158,7 +158,7 @@ type MapMarker = {
 
 ### MapMarkerShape
 
-Index marker shapes (§8.10): categories are told apart by shape and index group, never by color.
+Index marker shapes: categories are told apart by shape and index group, never by color.
 
 ```typescript
 type MapMarkerShape = 'circle' | 'square' | 'diamond';
@@ -196,7 +196,7 @@ type MapMessages = {
 
 A vector base map: a Protomaps PMTiles archive (basemap schema v4 or
 later), drawn by MapLibre GL JS with a style built from the map's role
-variables at runtime \[D158].
+variables at runtime.
 
 ```typescript
 type MapPmtiles = {
@@ -291,17 +291,16 @@ type MapProps = {
    * print palette, rendered once the map settles.
    */
   printFallback?: React.ReactNode;
-  /** The map's URL, printed in `type-url` beside the QR code [D168]. */
+  /** The map's URL, printed in `typeUrl` beside the QR code. */
   url?: string;
   /** A QR code for `url` as inline SVG, printed at --fgd-print-qr beside the URL, never instead of it. */
   qr?: React.ReactNode;
   /**
    * One ink: area patterns in --primary12 (a vector map also hatches its
-   * water). Pass it on any ground but a light base or a `white` plate
-   * (§8.10). Default `false`.
+   * water). Pass it on any ground but a light base or a `white` plate. Default `false`.
    */
   oneInk?: boolean;
-  /** Primary Radix scale: lines, markers, labels. Never defaulted [D133]. */
+  /** Primary Radix scale: lines, markers, labels. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -323,7 +322,7 @@ type MapProps = {
     | 'violet'
     | 'purple'
     | null;
-  /** Secondary Radix scale: odd-slot area patterns. Never defaulted [D133]. */
+  /** Secondary Radix scale: odd-slot area patterns. Never defaulted. */
   secondary?:
     | 'ruby'
     | 'olive'
@@ -364,7 +363,7 @@ type MapProps = {
 
 ### MapRoute
 
-A route over a vector base map (§8.10): `line-dashed`, screen-size at every zoom \[I7].
+A route over a vector base map: `line-dashed`, screen-size at every zoom \[I7].
 
 ```typescript
 type MapRoute = {

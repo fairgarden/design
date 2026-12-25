@@ -1,12 +1,24 @@
 # Scroll Area
 
-A native scroll area for bounded overflow: popup lists, dialog bodies, wide tables, carousels and removable-chip rows. Never use it for a whole page or a reading column.
+A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a row of chips.
+
+import { DemoScrollAreaBasic } from './demos/basic'
+
+<DemoScrollAreaBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { ScrollArea } from '@fairgarden/design/data/scroll-area'
 ```
 
-The viewport is the browser's own scroller, and its scrollbar is the native one, colored by the scope: the thumb is the rule color, the track is the surface's own opaque color, and hovering the area steps the thumb to the heading ink. The scrollbar keeps the platform's width, and in forced colors it takes the system colors. Overflow is also shown by a hard 2 px rule on each side that has hidden content, never by a fade. The viewport is focusable whenever it scrolls; give it a `label` to make it a named region. Set `focusable={false}` when the content's own items are the focus stops and scroll themselves into view, as in a tab list.
+It scrolls as the browser does, with a scrollbar in the colors of the ground, and a rule at an edge that has more behind it. Give it a `label`, which names it for assistive technology. Set `focusable={false}` when what is inside takes the focus itself, as a list of tabs does. Never use it for a whole page or a column of reading.
+
+| `kind` | Scrolls | For |
+| --- | --- | --- |
+| `panel` (default) | Down. It is half the window tall at most, or as tall as `maxBlockSize` says | A popup’s list, a dialog’s body |
+| `wide` | Sideways, and settles on an item when it stops near one | A Table |
+| `rail` | Sideways, and always stops on an item | A carousel |
 
 ## Panel, wide and rail
 
@@ -14,7 +26,7 @@ import { DemoScrollAreaKinds } from './demos/kinds'
 
 <DemoScrollAreaKinds.Title />
 
-`panel` is the default: it scrolls vertically, always keeps its scrollbar's gutter, so content that grows or filters never moves sideways, and it caps at half the viewport height; `maxBlockSize` sets another cap, such as the space a popup's positioner reports. `wide` scrolls horizontally and snaps to its content's snap points when near one; the Table uses it. `rail` scrolls horizontally and always snaps, for carousels; pair it with Prev and Next buttons and an "n of N" count. A horizontal scrollbar takes its room in the first paint whenever the content overflows, and an overlay scrollbar takes none. With `fitContent={false}` the content keeps the viewport's width and its children overflow it, so a carousel track's slide percentages resolve against the viewport.
+With `fitContent={false}` the content is as wide as the box, and what is in it runs over. The slides of a carousel can then be a percentage of the box.
 
 <DemoScrollAreaKinds />
 
@@ -22,21 +34,37 @@ import { DemoScrollAreaKinds } from './demos/kinds'
 
 ## Overflow edges
 
-Each edge rule follows the viewport's scroll position through a scroll-driven animation, so it needs no script where the browser supports one. Elsewhere, a small effect writes `data-overflow-x-start`, `data-overflow-x-end` and `data-has-overflow-x` (or the `y` ones on a `panel`) on the root, and only there. The viewport names its scroll timeline `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). A composed component that reads it outside the root, as the Table's scroll cue does, scopes that name on its own element and sets the root's `timeline-scope` to `none`. `--scroll-area-edge-start: none` on the root hides the start edge, for a pinned column that draws its own; `--scroll-area-overscroll-x` and `--scroll-area-overscroll-y` set the viewport's scroll chaining, and `--scroll-area-scroll-padding-inline` its inline scroll padding, which insets the snapport. On `wide` and `rail` it defaults to 16 px (`--size-px-3`), the demos' item gap, so a snapped or focused item rests one gap inside the edge rule and the item before it clears the edge with no sliver showing; set it to your row's own gap or inset. The Carousel sets its start to 0 and its end to the bleed, so slides snap on the content line they rest on.
+The rule at each edge comes and goes as somebody scrolls. In browsers that can animate by scrolling it needs no script. In the others a small one sets `data-overflow-x-start`, `data-overflow-x-end` and `data-has-overflow-x` on the root, or the `y` ones on a `panel`.
 
-## Removed from the Base UI Scroll Area
+A component built on this one can set these on the root:
 
-The Scroll Area no longer wraps Base UI's. These parts, props, attributes and variables are gone:
+| Property | What it does |
+| --- | --- |
+| `--scroll-area-edge-start: none` | Hides the rule at the start, for a pinned column that draws its own |
+| `--scroll-area-overscroll-x`, `--scroll-area-overscroll-y` | Whether the page scrolls on once the box is at its end |
+| `--scroll-area-scroll-padding-inline` | How far inside the edge an item stops. On `wide` and `rail` it is 16 px (`--size-px-3`), so it clears the rule. Set it to the gap of your own row |
 
-- Parts: `ScrollArea.Scrollbar`, `ScrollArea.Thumb` and `ScrollArea.Corner`, with the module's `scrollbar`, `thumb` and `corner` classes.
-- Root props: `overflowEdgeThreshold`, `render`, and the state-function forms of `className` and `style`. The root takes plain `div` props.
-- Attributes: `data-scrolling` on every part; `data-hovering` and `data-orientation` on the scrollbar, and `data-orientation` on the thumb; `data-has-overflow-x`, `data-has-overflow-y` and `data-overflow-{x,y}-{start,end}` on the viewport, the content and the scrollbar. The root keeps its overflow attributes only where scroll-driven animations are missing.
-- CSS variables: `--scroll-area-corner-height`, `--scroll-area-corner-width`, `--scroll-area-thumb-height`, `--scroll-area-thumb-width` and `--scroll-area-overflow-{x,y}-{start,end}`, and the module's `--scroll-area-gutter` and `--scroll-area-thumb`.
-- Inline styles: the viewport's `overflow: scroll` and the content's `min-width: fit-content`, now plain module rules. The viewport's `role="presentation"` is gone too.
+To follow the scrolling from outside the root, as the Table’s hint that there is more does, use its scroll timeline: `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). Name it in `timeline-scope` on an element of yours, and set the root’s own `timeline-scope` to `none`.
 
-## In print
+## System
 
-Overflow is removed: the content prints at full height and width, and the edge rules are hidden.
+<Rules>
+
+<Rule id="SCROLL-AREA-1">**The scrollbar is the browser’s own.** Never hide it or draw another. Its thumb is `--role-rule`, and `--primary12` while the pointer is over the box.</Rule>
+
+<Rule id="SCROLL-AREA-2">**A 2 px rule marks each side that hides more.** It goes when that end is reached. Nothing fades out at an edge.</Rule>
+
+<Rule id="SCROLL-AREA-3">**A scrollbar never moves what it scrolls.** A `panel` keeps room for it from the first paint, where the browser can ([BUILD-13](../../overview/building/page.mdx#BUILD-13)), so a list that grows or is filtered stays where it is.</Rule>
+
+<Rule id="SCROLL-AREA-4">**A box that scrolls can be focused, and has a name.** The arrow keys then scroll it. One with nothing to scroll is no stop for Tab.</Rule>
+
+<Rule id="SCROLL-AREA-5">**A `rail` has Prev and Next Buttons and a count.** “3 of 8” says how much there is, which a swipe alone doesn’t.</Rule>
+
+<Rule id="SCROLL-AREA-6">**On paper it is opened out.** Everything in it prints, at its full height and width, with no edge rules.</Rule>
+
+</Rules>
+
+See also [LAYOUT-6](../../system/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [PRINT-6](../../system/print/page.mdx#PRINT-6) (what is folded prints open) and [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves unless the reader moved it).
 
 ## API Reference
 
@@ -45,8 +73,6 @@ import { TypesScrollArea } from './types'
 <TypesScrollArea />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.19 (scroll area) and D207 (native scrollbars).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

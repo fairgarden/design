@@ -16,17 +16,17 @@ export function FieldStates() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel>Email Address</FieldLabel>
-        <Input type="email" placeholder="Email address…" />
+        <Input type="email" autoComplete="email" placeholder="Email address…" />
         <FieldDescription>We send one trail report a month.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel marker="(optional)">Phone Number</FieldLabel>
-        <Input type="tel" />
+        <Input type="tel" autoComplete="tel" />
       </Field>
       <Field invalid>
-        <FieldLabel>Postcode</FieldLabel>
+        <FieldLabel>Postal Code</FieldLabel>
         <Input defaultValue="12" chars={5} />
-        <FieldError match>Postcode is too short. Enter all 5 digits.</FieldError>
+        <FieldError match>Postal Code is too short. Enter all 5 digits.</FieldError>
       </Field>
       <Field disabled>
         <FieldLabel>Member Number</FieldLabel>

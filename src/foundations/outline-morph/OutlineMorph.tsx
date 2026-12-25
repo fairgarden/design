@@ -184,7 +184,7 @@ export type OutlineMorphTailProps = {
 }
 
 /**
- * The tail cap [§9.17]: the overlay's copy of a popup's tail, rendered
+ * The tail cap: the overlay's copy of a popup's tail, rendered
  * after `OutlineMorphFrame` in the same container so it paints above the
  * frame. While the morph runs it sits on the popup's own tail (hidden
  * meanwhile) and shows only on the trigger side of the frame's trigger-

@@ -64,7 +64,7 @@ export const indexRows = cva(styles.base, {
 
 type IndexRowsVariants = VariantProps<typeof indexRows>
 
-/** The four listing builds (§12.11). */
+/** The four listing builds. */
 export type IndexRowsKind = 'ranked' | 'related' | 'event' | 'article'
 
 const IndexRowsContext = React.createContext<IndexRowsKind>('article')
@@ -82,7 +82,7 @@ export type IndexRowsProps = useRender.ComponentProps<'section'> & {
   kind: IndexRowsKind
   /**
    * Primary Radix scale: titles, keys, rules, bars and glyphs. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: IndexRowsVariants['primary']
   /**
@@ -93,7 +93,7 @@ export type IndexRowsProps = useRender.ComponentProps<'section'> & {
 }
 
 /**
- * The index module: an optional `IndexRowsHeader` (the §11.8 eyebrow and
+ * The index module: an optional `IndexRowsHeader` (the eyebrow and
  * hairline, plus any Tabs), the `IndexRowsList` of `IndexRow`s and an
  * optional `IndexRowsFooter` ("See all ›"). Rows are separated by rules,
  * never boxed; numbers and dates use tabular figures.
@@ -120,8 +120,8 @@ export function IndexRows(props: IndexRowsProps) {
 export type IndexRowsHeaderProps = useRender.ComponentProps<'header'>
 
 /**
- * The module header slot: the §11.8 section header (eyebrow + `--role-hairline`
- * rule) and, where needed, "Upcoming / Past" Tabs (§9.5). Stays with the
+ * The module header slot: the section header (eyebrow + `--role-hairline`
+ * rule) and, where needed, "Upcoming / Past" Tabs. Stays with the
  * first row in print.
  */
 export function IndexRowsHeader(props: IndexRowsHeaderProps) {
@@ -155,7 +155,7 @@ export type IndexRowProps = useRender.ComponentProps<'li'> & {
   rank?: React.ReactNode
   /**
    * Event rows: the date key, e.g. `<time dateTime="2026-07-01">01 / 07</time>`;
-   * `type-data`. Above the title below 768 px of container, a left column from 768.
+   * `typeData`. Above the title below 768 px of container, a left column from 768.
    */
   date?: React.ReactNode
   /** Related rows: a thumbnail `img` (empty alt), `--fgd-size-thumb` square, dropped in print. */
@@ -203,8 +203,8 @@ export function IndexRow(props: IndexRowProps) {
 export type IndexRowTitleProps = useRender.ComponentProps<'h3'>
 
 /**
- * The row's title: `type-itemhead` for article and event rows,
- * `type-body-ui` at `--font-weight-6` for ranked and related rows. Wrap an
+ * The row's title: `typeItemhead` for article and event rows,
+ * `typeBodyUi` at `--font-weight-6` for ranked and related rows. Wrap an
  * `IndexRowTitleLink` inside, and follow it with an `IndexRowCount` in
  * ranked lists.
  */
@@ -224,10 +224,10 @@ export function IndexRowTitle(props: IndexRowTitleProps) {
 export type IndexRowTitleLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * The row's one link, inside `IndexRowTitle`: a §9.3 title Link whose hit
+ * The row's one link, inside `IndexRowTitle`: a title Link whose hit
  * area stretches over the row, its key column included. Anything else to
  * press in the row (a link in the meta, a Button, a Collapsible) sits above
- * that area and stays a stop of its own (§12.1). Pass `aria-current="page"` (or `"true"` for
+ * that area and stays a stop of its own. Pass `aria-current="page"` (or `"true"` for
  * the active filter row) to mark the current row. `index` adds the visited ✓
  * for long indexes.
  */
@@ -239,7 +239,7 @@ export function IndexRowTitleLink(props: IndexRowTitleLinkProps) {
 /** Props for IndexRowCount: `span` props and `render`. */
 export type IndexRowCountProps = useRender.ComponentProps<'span'>
 
-/** The ranked label's count, "(29)": `type-body-ui` in `--role-muted`, after the title. */
+/** The ranked label's count, "(29)": `typeBodyUi` in `--role-muted`, after the title. */
 export function IndexRowCount(props: IndexRowCountProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -254,8 +254,8 @@ export function IndexRowCount(props: IndexRowCountProps) {
 export type IndexRowMetaProps = useRender.ComponentProps<'p'>
 
 /**
- * The meta line in `--role-muted`: `type-label` caps for article rows,
- * `type-caption` otherwise. Past rows say "Past" here; never dim them. From
+ * The meta line in `--role-muted`: `typeLabel` caps for article rows,
+ * `typeCaption` otherwise. Past rows say "Past" here; never dim them. From
  * 1024 px of container an article row's meta moves to a right-aligned column.
  */
 export function IndexRowMeta(props: IndexRowMetaProps) {
@@ -276,7 +276,7 @@ export function IndexRowMeta(props: IndexRowMetaProps) {
 export type IndexRowDekProps = useRender.ComponentProps<'p'>
 
 /**
- * An optional one- or two-line dek under an article title: `type-body-ui`
+ * An optional one- or two-line dek under an article title: `typeBodyUi`
  * in `--primary12`. A paragraph, so it holds words and what sits among them
  * (links, `bdi`, `time`). For anything that is a block of its own (a list, a
  * `<details>`, a Collapsible, another paragraph) pass `render={<div />}`: a
@@ -304,10 +304,10 @@ export type IndexRowDisclosureProps = Omit<BaseCollapsible.Root.Props, 'title' |
 }
 
 /**
- * An expandable event row (§10.13): the title is the trigger, inside an
+ * An expandable event row: the title is the trigger, inside an
  * `h3`, with the disclosure glyph; the details (body, "Host" /
  * "Entrance" pairs, a sm Button) sit in the panel. Collapsed titles are
- * `--role-muted` and grow to `type-h2` in `--primary12` when open. Rows
+ * `--role-muted` and grow to `typeH2` in `--primary12` when open. Rows
  * print expanded, glyphs hidden.
  */
 export function IndexRowDisclosure(props: IndexRowDisclosureProps) {
@@ -338,9 +338,10 @@ export function IndexRowDisclosure(props: IndexRowDisclosureProps) {
 export type IndexRowsFooterProps = useRender.ComponentProps<'div'>
 
 /**
- * The module footer: a standalone `Link` ("See all ›", `type-label` caps
- * with its `--role-glyph` chevron). Prints "Full list (short URL)" for lists
- * of more than 10 rows (§7.6).
+ * The module footer: a standalone `Link` ("See all ›", `typeLabel` caps
+ * with its `--role-glyph` chevron). On paper the link prints as any other:
+ * its own words, then its address where that is short. A list that prints
+ * only some of its rows says there where the rest are.
  */
 export function IndexRowsFooter(props: IndexRowsFooterProps) {
   const { render, ref, className, ...rest } = props

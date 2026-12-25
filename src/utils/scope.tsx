@@ -52,7 +52,7 @@ export function useScope(): ScopeValue {
 
 /**
  * Spread onto every component root so `roles.css` re-resolves the `--role-*`
- * aliases with that root's own `--primary*` / `--secondary*` [D148].
+ * aliases with that root's own `--primary*` / `--secondary*`.
  */
 export function useScopeAttributes(): ScopeAttributes {
   return toScopeAttributes(useContext(GroundContext))

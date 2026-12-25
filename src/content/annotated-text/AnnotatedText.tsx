@@ -104,7 +104,7 @@ export type AnnotatedTextProps = React.ComponentPropsWithRef<'div'> & {
 }
 
 /**
- * The region round texts people comment on (§12.30): Text Diffs with a
+ * The region round texts people comment on: Text Diffs with a
  * `source`, or your own elements with `textSource` and `textParagraph`. Put a
  * `TextToolbar` first in it for what can be done with selected words.
  */

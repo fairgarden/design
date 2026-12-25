@@ -51,9 +51,9 @@ test('trail marks its stages in words and attributes', async ({ page }) => {
   // Dates are machine-readable time elements; "Planned" is said in words.
   await expect(entry('The first 40 acres').locator('time')).toHaveAttribute('datetime', '1987')
   await expect(entry('The meadow comes back').locator('time')).toHaveAttribute('datetime', '2004')
-  const today = entry('Headwaters campaign').locator('time')
+  const today = entry('Headwaters campaign').locator('time').filter({ visible: true })
   await expect(today).toHaveAttribute('datetime', '2026-09-22')
-  await expect(today).toHaveText('Today, 22 Sep 2026')
+  await expect(today).toHaveText('Today, Sept 22, 2026')
   await expect(entry('Trail to the ridge')).toContainText('2028 · Planned')
   await expect(entry('Trail to the ridge').locator('time')).toHaveCount(0)
 
@@ -74,9 +74,9 @@ test('trail marks its stages in words and attributes', async ({ page }) => {
     expect(exposed, 'no marker or spine SVG is exposed to assistive tech').toBe(0)
   }
   // The caption defines "now" in words, after the list.
-  const caption = preview.getByText('● marks today, 22 Sep 2026.', { exact: true })
+  const caption = preview.getByText('● marks today, Sept 22, 2026.', { exact: true })
   await expect(caption).toBeVisible()
-  await expect(caption.evaluate((el) => el.tagName)).resolves.toBe('P')
+  await expect(caption.evaluate((el) => el.closest('p') !== null)).resolves.toBe(true)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
@@ -154,6 +154,16 @@ test('trail entries are as tall as their words, with the spine from marker to ma
     expect(entry).toBeCloseTo(body, 0)
     expect(spine).toBeGreaterThan(entry / 2)
   }
+})
+
+test('trail prints the day in place of “Today”', async ({ page }) => {
+  const preview = await open(page)
+  const trail = preview.getByRole('list').first()
+  await expect(trail.getByText('As of Sept 22, 2026')).toBeHidden()
+  await page.emulateMedia({ media: 'print' })
+  await expect(trail.getByText('As of Sept 22, 2026')).toBeVisible()
+  await expect(preview.getByText('● marks Sept 22, 2026.')).toBeVisible()
+  await expect(preview.getByText(/today/i).filter({ visible: true })).toHaveCount(0)
 })
 
 test('trail makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {

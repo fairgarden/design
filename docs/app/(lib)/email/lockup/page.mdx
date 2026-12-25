@@ -1,22 +1,30 @@
 # Lockup
 
-An organization's mark and name, for the head of an email or its footer.
+An organization’s logo and name, for the head of an email or its footer.
+
+import { DemoEmailLockupGrounds } from './demos/grounds'
+
+<DemoEmailLockupGrounds />
+
+[See Demo](./demos/grounds/)
 
 ```tsx
 import { Lockup } from '@fairgarden/design/email/lockup'
 ```
 
-Email only: on the web the lockup is the header's own. The mark is a square image drawn for a light ground, 40 px (`--fgd-size-logo`), on a round plate: the ground in a light scope, the scope's light ink in a dark one, so the art always sits on light. The name beside it takes `type-kicker`, `--size-px-2-5` away. The mark's `alt` is empty unless you give one, since the name says the same; with images blocked, the name reads alone. Without a `logo`, the name stands alone.
+The logo is on a round plate, 40 px, with the name beside it. Without a `logo`, the name stands alone. On the web this is part of the [Navigation Bar](../../navigation/navigation-bar/page.mdx).
 
-## Marks and grounds
+## System
 
-import { DemoEmailLockupGrounds } from './demos/grounds'
+<Rules>
 
-<DemoEmailLockupGrounds.Title />
+<Rule id="EMAIL-LOCKUP-1">**The mark is the one drawn for a light ground.** Square, and 80 px or more in the file. Its plate keeps it on light in dark mode and on the night band, so a second one is never needed.</Rule>
 
-<DemoEmailLockupGrounds />
+<Rule id="EMAIL-LOCKUP-2">**The mark’s `alt` stays empty.** The name beside it says the same. With images blocked, the name reads alone.</Rule>
 
-[See Demo](./demos/grounds/)
+</Rules>
+
+See also [VOICE-11](../../system/voice/page.mdx#VOICE-11) (a decorative picture has an empty `alt`) and [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (no words in a picture, so never a logo with the name drawn in it).
 
 ## API Reference
 

@@ -53,7 +53,7 @@ export type MarkProps = React.ComponentPropsWithRef<'mark'> & {
   ends?: boolean
 }
 
-/** Highlighted words (§12.29). For words given by a range, see MarkedText and `splitMarks`. */
+/** Highlighted words. For words given by a range, see MarkedText and `splitMarks`. */
 export function Mark(props: MarkProps) {
   const { current, starts, ends, className, ...rest } = props
   return <mark {...rest} className={mark({ current, starts, ends, className })} />
@@ -103,7 +103,7 @@ export type MarkedTextProps = TextPlace & {
   markLabel: React.ReactNode
 }
 
-/** A text with its marks (§12.29): the words alone, for the element they go in. */
+/** A text with its marks: the words alone, for the element they go in. */
 export function MarkedText(props: MarkedTextProps) {
   const { text, marks, markLabel, paragraph, offset, length } = props
   return (

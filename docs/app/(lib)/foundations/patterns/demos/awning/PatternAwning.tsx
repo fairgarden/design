@@ -6,7 +6,7 @@ import styles from './awning.module.css'
 /**
  * The awning: 24 px stripes of the ground and --role-tint, starting at the
  * content edge. One per page, carrying display type and one action; on a
- * campaign field it is tone-on-tone [D177].
+ * campaign field it is tone-on-tone.
  */
 export function PatternAwning() {
   return (

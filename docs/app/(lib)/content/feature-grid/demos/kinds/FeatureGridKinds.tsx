@@ -13,7 +13,7 @@ import styles from './kinds.module.css'
 const ways = [
   { icon: 'search', title: 'Find a trail', body: 'Search 40 preserves by distance, terrain and dogs allowed.' },
   { icon: 'download', title: 'Take the map', body: 'Download printable maps that work without a signal.' },
-  { icon: 'help', title: 'Ask a steward', body: 'Our stewards answer questions within two days.' },
+  { icon: 'send', title: 'Write to a steward', body: 'Our stewards answer questions within two days.' },
 ] as const
 
 const steps = [

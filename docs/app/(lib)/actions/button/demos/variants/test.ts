@@ -35,7 +35,7 @@ test('variants shows the three variants, four sizes, icon, icon-only and disable
 
   // Variants (CSS Module local names, stable across builds).
   await expect(preview.getByRole('button', { name: 'Donate Now' })).toHaveClass(/solid/)
-  await expect(preview.getByRole('button', { name: 'Learn More' })).toHaveClass(/outline/)
+  await expect(preview.getByRole('button', { name: 'Read Our Story' })).toHaveClass(/outline/)
   await expect(preview.getByRole('button', { name: 'See All Trails' })).toHaveClass(/(__|_)text(__|_|\s|$)/)
   // The text button's chevron trails the label and stays out of the name.
   await expect(preview.getByRole('button', { name: 'See All Trails', exact: true })).toBeVisible()
@@ -66,7 +66,7 @@ test('variants counts presses by pointer and keyboard, and the disabled button i
   await preview.getByRole('button', { name: 'Donate Now' }).click()
   await expect(status).toHaveText('Clicked 1 time')
 
-  const learn = preview.getByRole('button', { name: 'Learn More' })
+  const learn = preview.getByRole('button', { name: 'Read Our Story' })
   await learn.focus()
   await page.keyboard.press('Enter')
   await expect(status).toHaveText('Clicked 2 times')

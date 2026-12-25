@@ -18,7 +18,7 @@ export function SpecSheetKinds() {
       <SpecSheet kind="form-box" heading="Survey Record" headingLevel={3}>
         <SpecGridItem label="Plot">B-14</SpecGridItem>
         <SpecGridItem label="Observer">A. Díaz</SpecGridItem>
-        <SpecGridItem label="Date">22 Sept 2026</SpecGridItem>
+        <SpecGridItem label="Date">Sept 22, 2026</SpecGridItem>
         <SpecGridItem label="Cover" estimated>
           60%
         </SpecGridItem>

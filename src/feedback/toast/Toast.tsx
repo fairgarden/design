@@ -9,6 +9,7 @@ import { Button } from '../../actions/button'
 import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
 import { cx } from '../../utils/className'
+import { useDockedFoot } from '../../utils/dockedFoot'
 import {
   OverlayScope,
   overlayActionClassName,
@@ -69,7 +70,7 @@ const TOAST_DURATION = 6000
 export type ToastAction = Omit<React.ComponentPropsWithoutRef<'button'>, 'className' | 'style'> & {
   /**
    * A destructive action ("Discard Notes"): the label takes the danger ink,
-   * --role-danger-text [D192]. Default `false`.
+   * --role-danger-text. Default `false`.
    */
   destructive?: boolean
 }
@@ -83,9 +84,9 @@ export interface ToastData {
 export interface ToastOptions {
   /** Reuse an id to replace a showing toast. */
   id?: string
-  /** The message's lead, in `type-body-ui` at --font-weight-6 ("3 items removed"). */
+  /** The message's lead, in `typeBodyUi` at --font-weight-6 ("3 items removed"). */
   title?: React.ReactNode
-  /** The rest of the message, in `type-body-ui`; up to 3 lines at base. */
+  /** The rest of the message, in `typeBodyUi`; up to 3 lines at base. */
   description?: React.ReactNode
   /**
    * `info` ○, `success` ●, `warning` ▲ or `danger` ◆, each with its inner
@@ -94,10 +95,10 @@ export interface ToastOptions {
    */
   status?: ToastStatus
   /**
-   * Action cells: full-height `type-button` text cells with title-case
+   * Action cells: full-height `typeButton` text cells with title-case
    * labels ("Undo", "View Order"). A toast with actions persists. While an
    * action runs, update it with `aria-busy` and an "-ing…" label ("Undoing…").
-   * A destructive action sets `destructive`, which draws its label red [D192].
+   * A destructive action sets `destructive`, which draws its label red.
    */
   actions?: ToastAction[]
   /**
@@ -129,7 +130,7 @@ function clampTimeout(timeout: number | undefined): number | undefined {
   return timeout <= 0 ? 0 : Math.max(timeout, TOAST_DURATION)
 }
 
-/** Applies the §10.17 rules: persistence, the minimum time and assertive danger. */
+/** Applies the rules: persistence, the minimum time and assertive danger. */
 function toBaseOptions(options: Omit<Partial<ToastOptions>, 'id'>, previous?: BaseToastObject) {
   const { status: statusOption, actions: actionsOption, timeout: timeoutOption, ...rest } = options
   const status = 'status' in options ? statusOption : toStatus(previous?.type)
@@ -148,7 +149,7 @@ function toBaseOptions(options: Omit<Partial<ToastOptions>, 'id'>, previous?: Ba
   }
 }
 
-/** The toast manager with the §10.17 rules applied. */
+/** The toast manager with the rules applied. */
 export interface ToastManager {
   /** The toasts, newest first. */
   toasts: BaseToastObject[]
@@ -161,8 +162,8 @@ export interface ToastManager {
 }
 
 /**
- * Adds, updates and closes toasts from inside a ToastProvider, with the
- * §10.17 rules applied: warning, danger and action toasts persist, the
+ * Adds, updates and closes toasts from inside a ToastProvider, with its
+ * rules applied: warning, danger and action toasts persist, the
  * rest stay at least 6 s, and danger is announced assertively.
  */
 export function useToastManager(): ToastManager {
@@ -190,7 +191,7 @@ export interface ToastProviderProps {
   timeout?: number
   /** A manager from `Toast.createToastManager()` in @base-ui/react, to add toasts from outside React. */
   toastManager?: BaseToast.Provider.Props['toastManager']
-  /** Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default [D133]. */
+  /** Primary Radix scale inside the bar's `white` scope. Omitted, the white preset's default. */
   primary?: PrimaryScale
   /** Secondary Radix scale inside the bar. Omitted, the white preset's default. */
   secondary?: RadixScale
@@ -211,7 +212,8 @@ export interface ToastProviderProps {
  * at the bottom viewport edge on --layer-5, a `white` scope with a
  * --border-size-2 --primary12 top rule, content aligned to
  * --fgd-container-content. One toast shows at a time; a queue count
- * (`queueText`) shows while more wait. The page reserves no space for it.
+ * (`queueText`) shows while more wait. The page scrolls what takes focus clear
+ * of it, and has room past its end for one that stays.
  */
 export function ToastProvider(props: ToastProviderProps) {
   const { children, timeout, toastManager, ...viewport } = props
@@ -222,13 +224,13 @@ export function ToastProvider(props: ToastProviderProps) {
       toastManager={toastManager}
     >
       {children}
-      <ToastViewport {...viewport} />
+      <ToastViewport {...viewport} persists={timeout === 0} />
     </BaseToast.Provider>
   )
 }
 
-function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 'toastManager'>) {
-  const { primary, secondary, label, closeLabel, statusLabels, queueText, container } = props
+function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 'toastManager'> & { persists: boolean }) {
+  const { persists, primary, secondary, label, closeLabel, statusLabels, queueText, container } = props
   const { toasts } = BaseToast.useToastManager<ToastData>()
   const scales = overlayScales(primary, secondary)
   const hasToasts = toasts.length > 0
@@ -270,6 +272,7 @@ function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 
               toast={item}
               position={queued.indexOf(item) + 1}
               total={queued.length}
+              passing={(item.timeout ?? (persists ? 0 : TOAST_DURATION)) !== 0}
               closeLabel={closeLabel}
               statusLabels={statusLabels}
               queueText={queueText}
@@ -282,7 +285,7 @@ function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 
 }
 
 function ToastItem(
-  props: { toast: BaseToastObject; position: number; total: number } & Pick<
+  props: { toast: BaseToastObject; position: number; total: number; /** Goes by itself. */ passing: boolean } & Pick<
     ToastProviderProps,
     'closeLabel' | 'statusLabels' | 'queueText'
   >
@@ -291,15 +294,19 @@ function ToastItem(
     toast: item,
     position,
     total,
+    passing,
     closeLabel,
     statusLabels,
     queueText = `${position}/${total}`,
   } = props
   const status = toStatus(item.type)
   const actions = item.data?.actions ?? []
+  const bar = React.useRef<HTMLDivElement | null>(null)
+  // One that waits in the queue isn't drawn, and so has no height.
+  useDockedFoot(bar, 'toast', item.transitionStatus !== 'ending', passing)
 
   return (
-    <BaseToast.Root toast={item} className={toast()}>
+    <BaseToast.Root ref={bar} toast={item} className={toast()}>
       {status ? (
         <StatusGlyph
           {...overlayAttributes}
@@ -334,7 +341,7 @@ function ToastItem(
   )
 }
 
-/** An action cell: holds its rest width while busy and ignores presses then [D84]. */
+/** An action cell: holds its rest width while busy and ignores presses then. */
 function ToastActionCell(props: ToastAction) {
   const { onClick, disabled, destructive, ...rest } = props
   const busy = rest['aria-busy'] === true || rest['aria-busy'] === 'true'

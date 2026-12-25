@@ -75,16 +75,16 @@ export const sectionDivider = cva(styles.base, {
 
 type SectionDividerVariants = VariantProps<typeof sectionDivider>
 
-/** The seven §11.2 builds. */
+/** The seven builds. */
 export type SectionDividerKind = NonNullable<SectionDividerVariants['kind']>
 
-/** The pause ornament: `line-dotted`, `ornament-rule-dot` or `ornament-rule-star` (§4.8.2). */
+/** The pause ornament: `line-dotted`, `ornament-rule-dot` or `ornament-rule-star`. */
 export type SectionDividerOrnament = NonNullable<SectionDividerVariants['ornament']>
 
 type SectionDividerCommonProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
   /**
    * Primary Radix scale: the rule, dots and ticks. Never defaulted;
-   * omitted, it inherits the lower band's scope [D133].
+   * omitted, it inherits the lower band's scope.
    */
   primary?: SectionDividerVariants['primary']
   /**
@@ -100,10 +100,10 @@ type SectionDividerKindProps =
        * `straight` (default): the hard cut; no element renders, the ground
        * change is the seam. `seam`: the same-ground `--role-rule` seam.
        * `page-seam`: the hairline between two different page grounds, in
-       * the lower band's `--role-hairline`, in both modes [D179]. `hill`:
+       * the lower band's `--role-hairline`, in both modes. `hill`:
        * the hill on the night media hero's lower seam, light mode
-       * only [D189]. `fringe`: the hatched fringe on the night band's edge,
-       * light mode only [D172]. `chrome`: a header or footer chrome rule.
+       * only. `fringe`: the hatched fringe on the night band's edge,
+       * light mode only. `chrome`: a header or footer chrome rule.
        * `pause`: an ornamental pause inside one band.
        */
       kind?: 'straight' | 'seam' | 'page-seam' | 'hill' | 'fringe'
@@ -113,8 +113,8 @@ type SectionDividerKindProps =
   | {
       kind: 'chrome'
       /**
-       * The heavy chrome option (§4.3): `--border-size-2` in `--primary12`,
-       * for technical pages only [D174]. Default `false`.
+       * The heavy chrome option: `--border-size-2` in `--primary12`,
+       * for technical pages only. Default `false`.
        */
       heavy?: boolean
       ornament?: never
@@ -132,7 +132,7 @@ type SectionDividerKindProps =
 /** Props for SectionDivider: `div` props, the kind with its options, and the color axes. */
 export type SectionDividerProps = SectionDividerCommonProps & SectionDividerKindProps
 
-/** A centered run of true round dots (§4.8.3), drawn in SVG so it prints. */
+/** A centered run of true round dots, drawn in SVG so it prints. */
 function DotRun() {
   return (
     <span className={styles.run}>
@@ -183,17 +183,16 @@ function Ornament({ ornament }: { ornament: SectionDividerOrnament }) {
 /**
  * The seam between two bands, or a pause inside one. Render a band seam
  * (`seam`, `page-seam`, `hill`, `fringe`) as the first child of the lower
- * band's `<Ground kind="band">`, whose block padding is `--fgd-space-section`
- * (§11.1): the divider takes that band's colors and sits on its top edge.
+ * band's `<Ground kind="band">`, whose block padding is `--fgd-space-section`: the divider takes that band's colors and sits on its top edge.
  *
  * A shaped edge sits only where tone separates the seam: the night band
- * against a page ground in light mode [D179]. On a dark page it drops for
+ * against a page ground in light mode. On a dark page it drops for
  * the night band's straight `--primary12` seam, and in print and forced
  * colors for a straight rule. Use one shaped edge per page at most.
  * - `hill`: first child of the page-ground band under the `night` media
  *   hero. The lower ground rises into the hero as one asymmetric curve,
  *   4.6% of the width clamped 12–64 px, cresting at 0.667 of the width; no
- *   rule runs under it [D189]. The amplitude joins the band's top padding.
+ *   rule runs under it. The amplitude joins the band's top padding.
  * - `fringe`: first child of the `night` footer (ticks in the night band's
  *   ink), or of the page-ground band under the `night` media hero (ticks in
  *   that band's ink), hanging from the seam.

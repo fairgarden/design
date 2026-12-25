@@ -1,14 +1,20 @@
 # Section Bar
 
-The page's one sticky bar on deep content: where you are, and a jump to any section. It swaps with the header and the two never stack.
+A bar for a long page of a site, which stays in sight: where you are, and a jump to any of its sections.
+
+import { DemoSectionBarBasic } from './demos/basic'
+
+<DemoSectionBarBasic frame="scroll" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SectionBar } from '@fairgarden/design/page/section-bar'
 ```
 
-A Base UI Toolbar in a `nav` named "In this section", on the page ground of the band it covers, with a hairline bottom rule and no shadow. It stays one line, at least 44 px tall. Pass `items` (the ancestors, root first), `current` (the page) and `sections` (each section's element `id` and label, in order). The bar follows the section in view by itself; pass `activeSection` to control it.
+Pass `items`, the ancestors, the root first; `current`, the page; and `sections`, each section’s element `id` and label, in order. The bar follows the section in view by itself, unless you pass `activeSection`. Documentation uses the contents of a [Docs Layout](../docs-layout/page.mdx) instead, and an app’s page those of an [App Layout](../app-layout/page.mdx).
 
-**Docking.** Pass `onDockChange` and feed its value back into `docked`. The bar docks when a sentinel at its in-flow position leaves the top of the viewport. On upward scroll the page shell brings the header back in its place, and on downward scroll the bar returns. Give the page's sections a `scroll-margin-top` of the bar's height so a jump lands clear of it.
+**Staying in sight.** The bar reports when its own place leaves the top of the window, through `onDockChange`. Pass that value back as `docked`, and it docks there. It can take turns with the site’s header: scrolling up brings the header back, and scrolling down the bar. Give the page’s sections a `scroll-margin-block-start` of the bar’s height, so a jump stops clear of it ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)).
 
 ## Section bar
 
@@ -16,7 +22,7 @@ import { DemoSectionBarSection } from './demos/section'
 
 <DemoSectionBarSection.Title />
 
-Below 768 px the disclosure glyph opens the staircase breadcrumb, the caps title follows the section in view and "Jump to" opens the list. From 768 px the inline breadcrumb (the Breadcrumb's staircase kind, its crumbs part of the toolbar) takes their place: it collapses the middle into a "…" menu past four levels (six from 1024 px), truncates long crumbs and sets the current crumb in bold as the title. The Jump label names the section in view, announced politely once per change. The Jump panel is a 320 px list of links: Tab moves through them and Escape closes it. Following one closes the panel and moves focus to that section's heading. `capped` adds the green top rule.
+On a phone the bar names the section in view. Its glyph opens the breadcrumb as rows, and “Jump to” opens the list of sections. From 768 px the breadcrumb is in the bar itself, with the page’s title in bold, and a long one folds its middle into “…”. `capped` adds a rule at the top.
 
 <DemoSectionBarSection frame="scroll" />
 
@@ -28,7 +34,9 @@ import { DemoSectionBarTabs } from './demos/tabs'
 
 <DemoSectionBarTabs.Title />
 
-With `kind="tabs"` and 6 or fewer sections, from 1024 px equal cells of at least 160 px replace the breadcrumb and Jump to. The cell in view carries `aria-current="location"`, a 3 px bar and bold weight. A click scrolls to the section and writes its hash. `toTop` adds the square cell back to the top at the start, named by its `label`, part of the docked bar, so nothing floats; it moves focus to the skip link's target. With more than 6 sections the bar stays a section bar. The bar follows the viewport, not its container, so these demos run in a frame that is its own viewport: the strip shows once the frame is 1024 px wide, and "Full page" opens it at the window's width.
+`kind="tabs"` puts the sections themselves in the bar. A click scrolls to the section and puts it in the address. `toTop` adds a button at the start that goes back to the top, named by its `label`.
+
+The bar follows the window, so these demos run in a frame that is its own window. The tabs show once the frame is 1024 px wide, and “Full page” opens it at the window’s width.
 
 <DemoSectionBarTabs frame="scroll" />
 
@@ -40,7 +48,7 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 <DemoSectionBarGuide.Title />
 
-`kind="guide"` takes an optional `search` at the start (an Autocomplete, capped at 240 px, from 768 px), centres the breadcrumb, and ends on Jump to and an optional `listen` jump. That is a standalone link with a count badge, and it moves focus to the recordings heading.
+`kind="guide"` has room for a `search` at its start, from 768 px, with the breadcrumb in the middle. It ends on “Jump to” and an optional `listen` link to the page’s recordings, with their number.
 
 <DemoSectionBarGuide frame="scroll" />
 
@@ -48,7 +56,29 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 ## Outline morph
 
-The Jump to panel opens with the outline morph: the trigger's ring, or by pointer its box, grows into the panel's frame and shrinks back as it closes. The breadcrumb's "…" menu takes the Menu's. `morph={false}` opens and closes them at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+“Jump to” and the breadcrumb’s “…” grow out of their buttons, and shrink back as they close. `morph={false}` opens and closes them at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+
+## System
+
+<Rules>
+
+<Rule id="SECTION-BAR-1">**It takes turns with the header.** Scrolling down shows the bar and scrolling up the header, in one quick cut. The two never stack.</Rule>
+
+<Rule id="SECTION-BAR-2">**It is one line, at least 44 px tall.** It stands on the page ground of the band it covers, with a 1 px `--role-rule` line under it. `capped` adds a 2 px one over it in `--secondary9`, a thinner cousin of the header’s brand strip.</Rule>
+
+<Rule id="SECTION-BAR-3">**It always names the section in view.** On a phone the title says it, from 768 px the Jump to label. A screen reader hears it there, never as an announcement while somebody reads.</Rule>
+
+<Rule id="SECTION-BAR-4">**Going to a section moves focus to its heading.** The panel closes behind it. Escape closes the panel too, and leaves the page where it was.</Rule>
+
+<Rule id="SECTION-BAR-5">**Tabs are for six sections or fewer, from 1024 px.** Each cell is as wide as the next, and 160 px at least. With more sections, or on a narrower window, the bar is the ordinary one.</Rule>
+
+<Rule id="SECTION-BAR-6">**What helps with the page is part of the bar.** Search, the jump to the recordings and the cell back to the top stand in it, so none of them floats.</Rule>
+
+<Rule id="SECTION-BAR-7">**It never prints.** The headings on the page do its work there.</Rule>
+
+</Rules>
+
+See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [STATE-4](../../system/states/page.mdx#STATE-4) (selected is a choice, and current is a place) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (what follows from reading isn’t announced).
 
 ## API Reference
 
@@ -57,8 +87,6 @@ import { TypesSectionBar } from './types'
 <TypesSectionBar />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.7 (sticky section bar) and D183, D184 (sticky thresholds; the desktop bar, tab strip and guide bar).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

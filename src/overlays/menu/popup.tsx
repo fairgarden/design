@@ -24,7 +24,7 @@ import styles from './menu.module.css'
  * wraps `MenuPopupFrame` as MenuPopup.
  */
 
-/** Menu classes (§9.7): the popup. Shared by Context Menu and Menubar. */
+/** Menu classes: the popup. Shared by Context Menu and Menubar. */
 export const menu = cva(styles.base, {
   variants: {
     // Color axes: never defaulted [D133]; the popup computes the overlay preset's defaults.
@@ -41,7 +41,7 @@ type PositionerProps = BaseMenu.Positioner.Props
 export type MenuPopupProps = BaseMenu.Popup.Props & {
   /**
    * Primary Radix scale inside the popup's `white` scope. Omitted, the
-   * white preset's default: the popup never takes the trigger's scales [D133].
+   * white preset's default: the popup never takes the trigger's scales.
    */
   primary?: MenuVariants['primary']
   /** Secondary Radix scale inside the popup. It drives nothing but a destructive item's fallback. */
@@ -67,7 +67,7 @@ export type MenuPopupProps = BaseMenu.Popup.Props & {
  * positioner; any prop left undefined falls through to Base UI's own
  * defaults (the end side for submenus, the pointer for context menus).
  * Inside a Menu with the outline morph, the popup is its target and the
- * frame renders beside it [D204].
+ * frame renders beside it.
  */
 export function MenuPopupFrame(
   props: MenuPopupProps & { placement?: Pick<MenuPopupProps, 'align' | 'sideOffset'> }

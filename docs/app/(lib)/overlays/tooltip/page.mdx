@@ -1,6 +1,12 @@
 # Tooltip
 
-A Base UI Tooltip that names an icon-only control or gives a brief, non-essential hint, on the overlay scope's face.
+The name of an icon-only control, for whoever points at it or reaches it by keyboard.
+
+import { DemoTooltipBasic } from './demos/basic'
+
+<DemoTooltipBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,19 +18,19 @@ import {
 } from '@fairgarden/design/overlays/tooltip'
 ```
 
-It opens on hover after 500 ms (`--fgd-delay-tooltip`) and on keyboard focus, appears instantly with no fade, stays open while the pointer moves onto it, and Esc dismisses it. The popup is one short line of caption text in a `--border-size-2` frame, at most 280 px wide. Touch screens never show it, and it never prints, so never put links, actions or required information in a tooltip.
+Touch screens never show it, and it never prints, so an icon has to be plain without it. What explains something goes in a [Popover](../popover/page.mdx#hint-and-term), which a press opens: from a “?” beside a label, or from a term in the text.
 
-## Label, hint and term
+## Several side by side
 
-import { DemoTooltipVariants } from './demos/variants'
+import { DemoTooltipNeighbors } from './demos/neighbors'
 
-<DemoTooltipVariants.Title />
+<DemoTooltipNeighbors.Title />
 
-`kind="label"` (default) wraps your control through `render`; its text equals the control's accessible name. `kind="hint"` draws the Material `help` glyph beside a label, with the children as its hidden name. `kind="term"` underlines a term in `line-dotted-fine`; its definition must also exist as a footnote. A `TooltipProvider` lets neighbors open at once.
+Put the controls that stand together in one `TooltipProvider`. The first tooltip opens after a short wait, and once one is open its neighbors open at once.
 
-<DemoTooltipVariants />
+<DemoTooltipNeighbors />
 
-[See Demo](./demos/variants/)
+[See Demo](./demos/neighbors/)
 
 ## One tooltip for many controls
 
@@ -32,7 +38,7 @@ import { DemoTooltipShared } from './demos/shared'
 
 <DemoTooltipShared.Title />
 
-Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`, wherever it is. A trigger's `payload` is what the tooltip needs to say its words: its children are then a function.
+Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`. A trigger’s `payload` is what the tooltip needs to say its words. The tooltip’s children are then a function of it.
 
 <DemoTooltipShared />
 
@@ -44,7 +50,7 @@ import { DemoTooltipColor } from './demos/color'
 
 <DemoTooltipColor.Title />
 
-The popup is a portaled overlay scope: it takes only the props passed to `TooltipPopup` and never inherits the trigger's scales.
+The tooltip has a face of its own, so it takes only the props passed to `TooltipPopup`, never the trigger’s colors.
 
 <DemoTooltipColor />
 
@@ -59,6 +65,24 @@ import { DemoTooltipGrounds } from './demos/grounds'
 <DemoTooltipGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="TOOLTIP-1">**It names an icon, and does nothing else.** Never a hint, an instruction, an error or a link. What explains something opens on a press, in a [Popover](../popover/page.mdx).</Rule>
+
+<Rule id="TOOLTIP-2">**An icon’s tooltip is its accessible name, word for word.** What is seen and what is read out are the same.</Rule>
+
+<Rule id="TOOLTIP-3">**One line is best, and three are the most.** It is caption text, in a box up to 280 px wide.</Rule>
+
+<Rule id="TOOLTIP-4">**It waits 500 ms for a pointer, and not at all for the keyboard.** Beside one that is open there is no wait either. It stays while the pointer moves onto it.</Rule>
+
+<Rule id="TOOLTIP-5">**An icon has to be plain without its tooltip.** On touch there is none. If the icon alone could be misread, give its button a visible label.</Rule>
+
+</Rules>
+
+See also [OVERLAY-12](../../system/overlays/page.mdx#OVERLAY-12) (it holds only extras), [OVERLAY-10](../../system/overlays/page.mdx#OVERLAY-10) (it appears at once) and [ACCESS-4](../../system/accessibility/page.mdx#ACCESS-4) (every control has a name).
 
 ## API Reference
 
@@ -88,16 +112,14 @@ import { TypesTooltip, TypesTooltipAdditional } from './types'
 
 [See Types](./types.md)
 
-Specification: `DESIGN-SYSTEM.md` §10.16 (tooltip) and §10.1 (the overlay surface).
-
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
     openGraph: {
       images: [
         {
-          /* file://./../../../../public/overlays/tooltip/demos/variants.png */
-          url: '/overlays/tooltip/demos/variants.png',
-          alt: 'Tooltip: label, hint and term',
+          /* file://./../../../../public/overlays/tooltip/demos/neighbors.png */
+          url: '/overlays/tooltip/demos/neighbors.png',
+          alt: 'Tooltip: several side by side',
         },
       ],
     },

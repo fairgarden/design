@@ -242,8 +242,8 @@
   /*
    * Straddle card (§5.6.2): a royal field at --radius-conditional-3-25
    * (square where a phone runs it edge to edge), padding --size-px-4 (the
-   * nominal radius). The column width at base; --size-sm, centered, from
-   * --md-n-above. It rises across the seam of the band it opens, sits above
+   * nominal radius). The column width at base; --fgd-container-step,
+   * centered, from --md-n-above. It rises across the seam of the band it opens, sits above
    * both grounds, and keeps --size-px-8-5 before the lower band's content.
    *
    * The rise is fixed, in CSS, so it is in the first paint [D201]: the
@@ -279,7 +279,7 @@
 
   @media (--md-n-above) {
     .straddle .card {
-      max-inline-size: var(--size-sm);
+      max-inline-size: var(--fgd-container-step);
     }
   }
 
@@ -327,8 +327,8 @@
   /*
    * Reading pages [D187]: from --lg-n-above the card aligns to the reading
    * column's start edge and widens to the reading measure, lifting the
-   * --size-sm cap, so Email and Postcode share a row (the Form's own 480 px
-   * rule). Scene pages keep --size-sm, centered.
+   * --fgd-container-step cap, so Email and Postcode share a row (the Form's
+   * own 480 px rule). Scene pages keep it, centered.
    */
   @media (--lg-n-above) {
     .reading {

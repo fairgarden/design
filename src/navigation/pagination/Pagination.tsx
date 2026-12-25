@@ -69,7 +69,7 @@ export const pagination = cva(styles.base, {
 export type PaginationVariants = VariantProps<typeof pagination>
 export type PaginationKind = NonNullable<PaginationVariants['kind']>
 
-/** The items on the current page, for the printed state line (§7.12.1). */
+/** The items on the current page, for the printed state line. */
 export interface PaginationItems {
   /** The first item's position on this page, e.g. 41. */
   first: number
@@ -95,7 +95,7 @@ interface PaginationCommonProps
   renderLink?: (href: string) => React.ReactElement
   /**
    * Primary Radix scale: numerals, labels, the current bar and the focus
-   * ring. Never defaulted; omitted, it inherits the scope [D133].
+   * ring. Never defaulted; omitted, it inherits the scope.
    */
   primary?: PaginationVariants['primary']
   /** Secondary Radix scale: the Previous and Next arrows on light grounds. Never defaulted. */
@@ -105,19 +105,18 @@ interface PaginationCommonProps
 interface PaginationStepProps {
   /**
    * The Previous label: "Previous", authored in sentence case; the CSS sets
-   * the caps [D165]. On the step pager it is the ‹ button's accessible name.
+   * the caps. On the step pager it is the ‹ button's accessible name.
    */
   previousLabel: React.ReactNode
   /**
-   * The Next label: "Next", authored in sentence case; the CSS sets the caps
-   * [D165]. On the step pager it is the › button's accessible name.
+   * The Next label: "Next", authored in sentence case; the CSS sets the caps. On the step pager it is the › button's accessible name.
    */
   nextLabel: React.ReactNode
 }
 
 type PaginationFullListProps =
   | {
-      /** The full list's URL, printed after the state line per §7.6 ("Full list (example.org/birds)"). */
+      /** The full list's URL, printed after the state line ("Full list (example.org/birds)"). */
       fullListHref: string | undefined
       /** The printed link's words: "Full list". */
       fullListLabel: React.ReactNode
@@ -188,7 +187,7 @@ type PaginationFormProps =
       items: PaginationItems
       /** The count: "Showing 20 of 54", from a function given both. */
       statusText: (shown: number, total: number) => React.ReactNode
-      /** The Button's label, "Show More", authored in title case [D160]. */
+      /** The Button's label, "Show More", authored in title case. */
       moreLabel: React.ReactNode
       onPageChange?: never
       pageLabel?: (page: number) => React.ReactNode
@@ -199,7 +198,7 @@ type PaginationFormProps =
 /** Props for Pagination: `nav` props, the page, the count, the form and how it moves, and the color axes. */
 export type PaginationProps = PaginationCommonProps & PaginationFormProps
 
-/** More dots than this and the dots form falls back to the plain step pager (§9.9). */
+/** More dots than this and the dots form falls back to the plain step pager. */
 const MAX_DOTS = 8
 
 /** The pages one tier shows: first, last, the current page and its siblings, with a fixed slot count. */
@@ -304,10 +303,10 @@ function StepButton({
 /**
  * The pager's `nav`. `numbered` and `compact`: Previous at the
  * start, the page numbers (or the "Page 5 of 12" status) centered, Next at
- * the end; Previous and Next are `type-label` caps with Material Symbols
+ * the end; Previous and Next are `typeLabel` caps with Material Symbols
  * `chevron_left` / `chevron_right` at the inline tier; page numerals are
- * mono at `type-label` size with tabular figures, so a changing count never
- * shifts the row [D165, D174, D175]. The current page is unlinked, bold and
+ * mono at `typeLabel` size with tabular figures, so a changing count never
+ * shifts the row. The current page is unlinked, bold and
  * barred. `step` and `dots`: icon-only ‹ › circles around a mono "3 of 12"
  * (plus up to 8 dots). `more`: "Showing 20 of 54" over a "Show More"
  * Button. At the ends a control is omitted and its space kept, never

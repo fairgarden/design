@@ -239,7 +239,7 @@ export function MapCanvas(props: MapCanvasProps) {
 
   const routesKey = JSON.stringify(routes)
 
-  /** The style inputs as they stand now, read from the role variables in effect [D158]. */
+  /** The style inputs as they stand now, read from the role variables in effect. */
   const readInput = React.useCallback((): StyleInput | null => {
     const root = rootRef.current
     if (!root) return null

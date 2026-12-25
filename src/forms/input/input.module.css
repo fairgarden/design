@@ -364,13 +364,12 @@
     display: block;
   }
 
-  /* Read-only: the box is removed; a --border-size-1 --role-rule bottom rule remains. */
+  /* Read-only: no box and no rule, which would be the underline variant's; the value stands under its label. */
   .base:has(.control[readonly]) {
     --input-padding: 0px;
     --input-radius: var(--radius-0);
 
-    border-width: 0 0 var(--border-size-1);
-    border-color: var(--role-rule);
+    border-width: 0;
     background: none;
   }
 
@@ -404,12 +403,16 @@
       font-size: 0;
     }
 
-    /* An empty textarea prints as at least 4 ruled lines (§10.3). */
-    .multiline:has(.control:not([data-filled])) .control {
+    /*
+     * An empty textarea prints as at least 4 ruled lines. data-filled comes
+     * with the scripts; before them words that were there from the start are
+     * the element's own, and they stay when it is cleared (data-dirty).
+     */
+    .multiline:has(.control:is(:empty, [data-dirty]):not([data-filled])) .control {
       display: none;
     }
 
-    .multiline:has(.control:not([data-filled])) .ruled {
+    .multiline:has(.control:is(:empty, [data-dirty]):not([data-filled])) .ruled {
       display: grid;
     }
 

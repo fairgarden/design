@@ -15,7 +15,7 @@ export function ButtonVariants() {
           Donate Now
         </Button>
         <Button variant="outline" onClick={count}>
-          Learn More
+          Read Our Story
         </Button>
         <Button variant="text" icon="chevron_right" iconPosition="end" onClick={count}>
           See All Trails

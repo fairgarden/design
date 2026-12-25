@@ -1,12 +1,20 @@
 # Number Field
 
-Quantities, amounts and measurements where stepping helps: Base UI's NumberField, inside a `Field`. Codes that only look like numbers, such as postcodes and phone numbers, are Input; approximate values across a range use Slider.
+A quantity somebody can type or step up and down: people, meters, copies.
+
+import { DemoNumberFieldBasic } from './demos/basic'
+
+<DemoNumberFieldBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { NumberField } from '@fairgarden/design/forms/number-field'
 ```
 
-The value uses tabular figures, so it never jitters while stepping. Show units on screen and in print: `suffix` follows the value with a no-break space, in the muted ink. At the minimum or maximum the matching step cell is disabled; out-of-range errors read "Enter 1–12", with an en dash.
+Give it a `suffix` for the unit, and words for its − and + in `decrementLabel` and `incrementLabel`.
+
+Codes that only look like numbers, such as postal codes and phone numbers, are an [Input](../input/page.mdx). Money is a [Currency Field](../currency-field/page.mdx), and a rough value across a range a [Slider](../slider/page.mdx).
 
 ## Kinds and states
 
@@ -14,7 +22,11 @@ import { DemoNumberFieldStates } from './demos/states'
 
 <DemoNumberFieldStates.Title />
 
-`stepper` (default) joins square − and + cells to the input, divided by rules, with one `--radius-1` outer radius; holding a cell takes the inverse pair. `decrementLabel` and `incrementLabel` name the cells. `amount` drops the steppers and sets the value in the display serif. `readout` puts circular − / + buttons around a large mono value, for dashboards. `label` with `scrub` makes the label a scrub area for fine pointers. Steppers suit ranges of up to about 20 steps.
+- **`stepper`** (the default) has − and + joined to the box.
+- **`amount`** has no buttons, and sets the value in the display serif.
+- **`readout`** has round − and + around a large value.
+
+With a `label` and `scrub`, a mouse can also be dragged along the label to change the value.
 
 <DemoNumberFieldStates />
 
@@ -26,7 +38,7 @@ import { DemoNumberFieldColor } from './demos/color'
 
 <DemoNumberFieldColor.Title />
 
-`primary` sets the group edge, dividers, glyphs and value. `secondary` is unused at rest and becomes the danger scale while the Field is invalid.
+`primary` recolors the edge, the lines, the glyphs and the value. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoNumberFieldColor />
 
@@ -38,11 +50,35 @@ import { DemoNumberFieldGrounds } from './demos/grounds'
 
 <DemoNumberFieldGrounds.Title />
 
-On forest the same roles resolve to the dark scale: light glyphs, the deep rule, and a light held cell.
+On `forest` the glyphs are light, and the lines and a held button take the dark scale’s colors.
 
 <DemoNumberFieldGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="NUMBER-FIELD-1">**Step a quantity, type a code.** A head count or a weight is a Number Field. A postal code or a phone number is an Input, though it is all digits.</Rule>
+
+<Rule id="NUMBER-FIELD-2">**About 20 steps from end to end are the most.** Past that typing is quicker: use `amount`, which has none.</Rule>
+
+<Rule id="NUMBER-FIELD-3">**− comes first and + comes last, joined to the box.** Square 48 px cells with a 1 px rule between them and the value, at every width.</Rule>
+
+<Rule id="NUMBER-FIELD-4">**The unit is always in view.** It follows the value in muted ink, on the same line: “12 kg”. It prints too.</Rule>
+
+<Rule id="NUMBER-FIELD-5">**The value stays still while it changes.** Its figures are all equally wide, so the digits beside the one that changes don’t move.</Rule>
+
+<Rule id="NUMBER-FIELD-6">**At its limit a step is disabled, and an error gives the range.** “Enter 1–12”, with an en dash.</Rule>
+
+<Rule id="NUMBER-FIELD-7">**`readout` is for one number on a dashboard.** The value is large and in mono, with its unit as a caption under it. In a window under 360 px its buttons go under it.</Rule>
+
+<Rule id="NUMBER-FIELD-8">**The − and + don’t print.** The value and its unit do, in their frame.</Rule>
+
+</Rules>
+
+See also [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box), [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up) and [STATE-5](../../system/states/page.mdx#STATE-5) (how a disabled cell looks).
 
 ## API Reference
 
@@ -51,8 +87,6 @@ import { TypesNumberField } from './types'
 <TypesNumberField />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.4 (number field), with the stepper confirmed in D174.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

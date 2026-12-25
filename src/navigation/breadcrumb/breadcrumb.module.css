@@ -104,12 +104,8 @@
     min-inline-size: 0;
   }
 
-  /* --fgd-size-hit tall in the flow (§9.8 States: the ring is hit-tall on the
-     parent link), like the nav crumbs, so no hit area hangs outside the nav
-     and a clipping host never scrolls. */
   .parentLink {
     max-inline-size: 100%;
-    min-block-size: var(--fgd-size-hit);
   }
 
   /* The label may shrink to the link's room, so the parent's name truncates there in any parent, container or not. */
@@ -373,6 +369,16 @@
     .inLg {
       display: flex;
     }
+  }
+}
+
+@layer compounds {
+  /* --fgd-size-hit tall in the flow (§9.8 States: the ring is hit-tall on the
+     parent link), like the nav crumbs, so no hit area hangs outside the nav
+     and a clipping host never scrolls. Over the text Button's own height,
+     which is set in `variants`. */
+  .parentLink {
+    min-block-size: var(--fgd-size-hit);
   }
 }
 

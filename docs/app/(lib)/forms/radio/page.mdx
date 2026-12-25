@@ -1,15 +1,21 @@
 # Radio
 
-A Base UI Radio in its own label row, always inside a Radio Group, for one choice from 2–7 visible options, quiz answers included.
+One answer out of a few that are all in sight, two to seven of them.
+
+import { DemoRadioBasic } from './demos/basic'
+
+<DemoRadioBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Radio, RadioFeedback } from '@fairgarden/design/forms/radio'
 import { RadioGroup } from '@fairgarden/design/forms/radio-group'
 ```
 
-The whole row is the hit target. Checked is a `--role-select` fill, an 8 px ● in `--role-select-mark` and a 3 px `--role-select-edge`. Arrow keys move the selection and Tab leaves the group. With eight or more options use a Select; to switch views use a Toggle Group or Tabs.
+Radios always stand in a `RadioGroup`, with a [Fieldset](../fieldset/page.mdx) or a label that asks the question. The whole row can be pressed. The arrow keys move the choice, and Tab leaves the group. With eight or more options use a [Select](../select/page.mdx), and to switch views a [Toggle Group](../../actions/toggle/page.mdx) or [Tabs](../../navigation/tabs/page.mdx).
 
-Where JavaScript is off the browser’s own radio takes the drawn one’s place. A pointer can use it, sees it change, and the form posts it; a keyboard and a screen reader cannot reach it yet.
+With JavaScript off, the browser’s own radio takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet.
 
 ## States and quiz feedback
 
@@ -17,7 +23,7 @@ import { DemoRadioStates } from './demos/states'
 
 <DemoRadioStates.Title />
 
-Hover gives an unchecked circle a soft `--primary3` fill where soft fills apply, lightens a checked circle or pill to `--role-select-hover` and underlines the label in the accent; edges never change on hover. A disabled radio or group draws dotted edges and muted labels, never dimmed; say "(unavailable)" where the reason matters. `feedback` takes a `RadioFeedback`: the success glyph with "Correct" or the danger glyph with "Not quite", always a glyph plus a word.
+A group with one option that can’t be picked, a group that is disabled as a whole, and a quiz. A quiz shows a `RadioFeedback` as its `feedback` once there is an answer.
 
 <DemoRadioStates />
 
@@ -29,7 +35,8 @@ import { DemoRadioKinds } from './demos/kinds'
 
 <DemoRadioKinds.Title />
 
-`kind="pill"` stacks 48 px option pills; the checked pill fills with `--role-select`, takes a 2 px edge and gains a leading ●, and hover steps its edge to `--primary12`. Pills always stack. `kind="swatch"` shows a 32 px disc whose color is content (`swatch`); the chosen disc gains a 3 px ring outside a ground gap and a knockout ● that reads on any color. The swatch's name is its accessible label and prints beneath it; let the legend echo the choice ("Color: Moss").
+- **`kind="pill"`** puts each option in a frame, one under another.
+- **`kind="swatch"`** shows a color as a disc (`swatch`), and its name is the label.
 
 <DemoRadioKinds />
 
@@ -41,7 +48,7 @@ import { DemoRadioColor } from './demos/color'
 
 <DemoRadioColor.Title />
 
-`secondary` drives the checked fill, dot and edge; `primary` the circles, labels, swatch rings and focus ring. Neither is defaulted, and the secondary never becomes the danger scale.
+`secondary` recolors the chosen circle, and `primary` the empty circles, the labels and the focus ring. Without either, a radio takes the colors of its ground. An error never recolors the choice.
 
 <DemoRadioColor />
 
@@ -53,11 +60,37 @@ import { DemoRadioGrounds } from './demos/grounds'
 
 <DemoRadioGrounds.Title />
 
-On paper the selection is green; on forest and the saturated grounds it is the inverse pair, for option pills too.
+On `paper` the choice is green. On `forest` it is filled with the ground’s light ink, for pills too.
 
 <DemoRadioGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="RADIO-1">**One answer from two to seven, all in view.** The answers are worth seeing beside each other. A yes or no is a [Checkbox](../checkbox/page.mdx).</Rule>
+
+<Rule id="RADIO-2">**Start with an answer only where a wrong one costs nothing.** Standard post, a sort order. Leave the group empty where the answer is personal, is paid for, agrees to something or is a vote, since many people never change what is chosen for them.</Rule>
+
+<Rule id="RADIO-3">**Chosen is a fill, an 8 px ● and a 3 px edge.** The others are a 2 px `--primary12` ring around the ground.</Rule>
+
+<Rule id="RADIO-4">**Option pills always stack.** They are 48 px tall and have words to read. The chosen one is filled, with a ● before its words and a 2 px edge.</Rule>
+
+<Rule id="RADIO-5">**A swatch always has its color’s name.** It is read out, and printed under the disc. The legend repeats the one chosen: “Color: Moss”.</Rule>
+
+<Rule id="RADIO-6">**The chosen swatch has a 3 px ring and a ●.** The ring stands off the disc, and the ● has a face of its own, so both can be seen on any color.</Rule>
+
+<Rule id="RADIO-7">**Feedback in a quiz is a glyph and a word.** “Correct” or “Not quite”, beside the answer and only once it is given.</Rule>
+
+<Rule id="RADIO-8">**Two or three short options may share a row.** They do from 768 px of their group. Four or more always stack.</Rule>
+
+<Rule id="RADIO-9">**On paper a radio is a thin ring, with a ● if it is chosen.** A disabled one is left out.</Rule>
+
+</Rules>
+
+See also [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground), [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group’s error goes under its legend).
 
 ## API Reference
 
@@ -80,8 +113,6 @@ import { TypesRadio, TypesRadioAdditional } from './types'
 <TypesRadioAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.8 (radio group) and §10.1 (the selected fill).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

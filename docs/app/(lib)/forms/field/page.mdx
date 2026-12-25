@@ -1,6 +1,12 @@
 # Field
 
-Wires every control's label, description and error: a Base UI Field.Root whose label, control, description and error stack in that order.
+The label, the help and the error of one question, wired to its control.
+
+import { DemoFieldBasic } from './demos/basic'
+
+<DemoFieldBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,9 +17,13 @@ import {
 } from '@fairgarden/design/forms/field'
 ```
 
-Labels are authored in title case up to about four words and sentence case beyond; helper text is sentence case. Put "(optional)" in the label with `marker`, never an asterisk alone. Give `FieldError` its own words: without them it shows the browser's message, in the browser's language rather than the page's. While Base UI reports the field invalid, the Field passes the danger scale to its error and, through context, to its text-entry or select control; value controls keep their own secondary. For a Select or Combobox, label the trigger with `<FieldLabel nativeLabel={false}>`.
+Put any control of these pages inside, one to a Field: an [Input](../input/page.mdx), a [Select](../select/page.mdx), a [Combobox](../combobox/page.mdx). Assistive technology then reads the label, the description and the error with it.
 
-Base UI validates on submit and then re-validates a failed field as it changes. To show a server error, pass `invalid` to the Field and `match` to its `FieldError`.
+- Say “(optional)” in the label, with `marker`.
+- Give `FieldError` words of its own. Without them it shows the browser’s message, in the browser’s language rather than the page’s.
+- Label a Select or a Combobox with `<FieldLabel nativeLabel={false}>`.
+
+A field is checked when the form is sent, and one that failed again as it changes. To show what your server found, pass `invalid` to the Field and `match` to its `FieldError`.
 
 ## States
 
@@ -21,7 +31,7 @@ import { DemoFieldStates } from './demos/states'
 
 <DemoFieldStates.Title />
 
-A rest field with a description, an optional field, an invalid field (the danger ◆ plus a message that says how to fix it) and a disabled field, whose label and value take the muted ink and whose edge turns dotted.
+A field with a description, one that is optional, one that is invalid and one that is disabled.
 
 <DemoFieldStates />
 
@@ -33,7 +43,7 @@ import { DemoFieldColor } from './demos/color'
 
 <DemoFieldColor.Title />
 
-`primary` sets the label and, by inheritance, the control's edge, value and ring. `secondary` is unused at rest: while the field is invalid the danger scale replaces it.
+`primary` recolors the label, and with it the control’s edge, value and focus ring. While the field is invalid, red replaces `secondary` on the error and on a text field or a select. A Checkbox, Radio, Switch or Slider keeps its own color.
 
 <DemoFieldColor />
 
@@ -45,11 +55,31 @@ import { DemoFieldGrounds } from './demos/grounds'
 
 <DemoFieldGrounds.Title />
 
-Fields stay open on every ground: the rule, muted and status roles resolve per ground, so the same markup reads on paper and on forest.
+The same markup reads on `paper` and on `forest`: the edges, the muted text and the error take the colors of the ground.
 
 <DemoFieldGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="FIELD-1">**A Field asks for one thing.** It ties the label, the help and the error to its control, so all of them are read out with it. What several controls ask together is a [Fieldset](../fieldset/page.mdx).</Rule>
+
+<Rule id="FIELD-2">**Label, control, help, error, always in that order.** 8 px under the label, 4 px over the help and the error. An error joins the help and never takes its place.</Rule>
+
+<Rule id="FIELD-3">**The marker is part of the label.** “(optional)” comes after its words and has their ink, so it is read out with them.</Rule>
+
+<Rule id="FIELD-4">**In an error only the edge and the ◆ change color.** The label, the value and the message keep the text ink, and the message is semibold.</Rule>
+
+<Rule id="FIELD-5">**A disabled field mutes its label and its value.** The edge is dotted. Its help says why it can’t be changed: “Assigned when your membership starts.”</Rule>
+
+<Rule id="FIELD-6">**A Field stays whole on one sheet of paper.** Its label, value, help and error all print.</Rule>
+
+</Rules>
+
+See also [CONTROL-3](../../system/controls/page.mdx#CONTROL-3) (a label people can see), [CONTROL-4](../../system/controls/page.mdx#CONTROL-4) (how it is worded), [CONTROL-7](../../system/controls/page.mdx#CONTROL-7) (an error says what to do) and [STATE-7](../../system/states/page.mdx#STATE-7) (how an error looks).
 
 ## API Reference
 
@@ -74,8 +104,6 @@ import { TypesField, TypesFieldAdditional } from './types'
 <TypesFieldAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.1 (the field box and state grammar) and §10.2 (field, fieldset and form).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

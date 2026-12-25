@@ -71,7 +71,7 @@ export const sticker = cva(styles.base, {
 
 type StickerVariants = VariantProps<typeof sticker>
 
-/** The two native sticker sizes (§6.2): S 152 px, L 312 px. */
+/** The two native sticker sizes: S 152 px, L 312 px. */
 export type StickerSize = 's' | 'l'
 
 /** Props for Sticker: `span` props, `render`, the art, the size, `bare` and the color axes. */
@@ -105,19 +105,18 @@ export type StickerProps = Omit<useRender.ComponentProps<'span'>, 'children'> & 
   bare?: boolean
   /**
    * Primary Radix scale: the halo's `--primary1` (the sticker's own scope),
-   * or, when bare, the host's. Override only with a pairing §2 verifies
-   * [D128]. Never defaulted.
+   * or, when bare, the host's. Override only with a pairing whose contrast is checked. Never defaulted.
    */
   primary?: StickerVariants['primary']
   /**
    * Secondary Radix scale: the line's `--role-heading` (step 12). Override
-   * only with a verified pairing [D128]. Never defaulted.
+   * only with a verified pairing. Never defaulted.
    */
   secondary?: StickerVariants['secondary']
 }
 
 /**
- * A §6.5 sticker: pass the asset's `viewBox`, its pre-expanded `halo` path
+ * A sticker: pass the asset's `viewBox`, its pre-expanded `halo` path
  * and its line art as children. It declares its own `white` scope, so the
  * same asset looks identical on every ground within a mode: a face that
  * follows the page mode on a page ground, a light island inside a field or
@@ -187,7 +186,7 @@ export type StickerDetailProps = Omit<React.SVGProps<SVGGElement>, 'ref'>
 /**
  * Interior lines, one stroke step lighter than the silhouette
  * (`--border-size-2` at S, `--border-size-2-25` at L): at most two weights per
- * drawing, depth by weight, never tone (§6.2).
+ * drawing, depth by weight, never tone.
  */
 export function StickerDetail(props: StickerDetailProps) {
   const { className, ...rest } = props

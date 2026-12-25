@@ -1,6 +1,12 @@
 # Profile
 
-People and organizations: bylines, author blocks, bio rows and team grids, with Avatar portraits.
+A person or an organization: who wrote an article, who is on the team, who runs a garden.
+
+import { DemoProfileBasic } from './demos/basic'
+
+<DemoProfileBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,7 +17,7 @@ import {
 } from '@fairgarden/design/content/profile'
 ```
 
-Names set in the serif and roles in caps sans. Use real portraits or initials, never generic silhouettes, and never overlay a name on a photo. `ProfileNameLink` links the whole profile (or team member) through a title Link, and the item draws the focus ring; social links in `ProfileLinks` stay separate tab stops. Former members say so in words, never by dimming. Species use the card and testimonials use Quote.
+Compose it of a portrait, a name and what there is to say. `ProfileNameLink` links the whole profile, and the links in `ProfileLinks` still work by themselves. For a species use a [Card](../card/page.mdx), and for what somebody said a [Quote](../quote/page.mdx).
 
 ## Byline, author block and bio row
 
@@ -19,7 +25,11 @@ import { DemoProfileKinds } from './demos/kinds'
 
 <DemoProfileKinds.Title />
 
-`kind` is required and sets the portrait's Avatar size: 32 px in a byline (with "By Name" and the date joined by "·"), 40 px in an author block, 64 px in a bio row, stepping to 128 px from 768 px of container. The bio row keeps the portrait beside the text, even on phones, and stacks below 360 px of container. Avatars keep their own ring and initials face on every ground.
+`kind` is required:
+
+- **`byline`** is one line: “By”, the name and the date.
+- **`author`** stacks the portrait, the name and a few lines, at the end of an article.
+- **`bio`** has the portrait beside the words.
 
 <DemoProfileKinds phone />
 
@@ -31,11 +41,35 @@ import { DemoProfileTeamDemo } from './demos/team'
 
 <DemoProfileTeamDemo.Title />
 
-`ProfileTeam` lays out `ProfileMember`s with square `ProfileTeamPhoto`s in a hairline frame: 1-up below 360 px of container, 2-up from 360, 4-up from 768 and up to 5 from 1024. On saturated grounds use only an author block or a single bio row. Team grids print 3-up, photos in grayscale.
+`ProfileTeam` lays out `ProfileMember`s, each with a square `ProfileTeamPhoto`.
 
 <DemoProfileTeamDemo phone />
 
 [See Demo](./demos/team/)
+
+## System
+
+<Rules>
+
+<Rule id="PROFILE-1">**A portrait is a real photo, or initials.** Never a generic silhouette, and never a name written on a photo.</Rule>
+
+<Rule id="PROFILE-2">**A name is in the serif, and a role in sans capitals.** In a byline the name is sans too, in bold, since it runs with the line.</Rule>
+
+<Rule id="PROFILE-3">**The kind sets the portrait’s size.** It is 32 px in a byline, 40 px for an author and 64 px in a bio row, which steps to 128 px from 768 px of its own width.</Rule>
+
+<Rule id="PROFILE-4">**Somebody who has left is said to have, in a word.** “Former treasurer”. Never dim them.</Rule>
+
+<Rule id="PROFILE-5">**A solid field holds one author or one bio, never a team.**</Rule>
+
+<Rule id="PROFILE-6">**A bio’s portrait stays beside its words, down to 360 px.** Below that it stands above them.</Rule>
+
+<Rule id="PROFILE-7">**A team is one to a row below 360 px, then two, four from 768 px and up to five from 1024 px.** Its photos are square, in a hairline frame.</Rule>
+
+<Rule id="PROFILE-8">**On paper a team is three to a row, with gray photos.** Nobody is split across sheets.</Rule>
+
+</Rules>
+
+See also [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item), [DRAWING-13](../../system/drawing/page.mdx#DRAWING-13) (a photo is shown as it was taken) and [VOICE-13](../../system/voice/page.mdx#VOICE-13) (put people first).
 
 ## API Reference
 
@@ -80,8 +114,6 @@ import { TypesProfile, TypesProfileAdditional } from './types'
 <TypesProfileAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.15 (profile and team) and §10.12 (avatar).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

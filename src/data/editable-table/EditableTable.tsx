@@ -105,9 +105,9 @@ export type EditableTableProps<Row> = EditableTableFilterProps & {
   cancelLabel: React.ReactNode
   /** The sheet's close button's accessible name: "Close". */
   closeLabel: React.ReactNode
-  /** The Table's density (§8.2). */
+  /** The Table's density. */
   density?: 'compact' | 'default'
-  /** Primary Radix scale, for the Table. Never defaulted [D133]. */
+  /** Primary Radix scale, for the Table. Never defaulted. */
   primary?: PrimaryScale | null
   /** Secondary Radix scale, for the Table. Never defaulted. */
   secondary?: RadixScale | null
@@ -181,7 +181,7 @@ export type EditableCellProps = {
 }
 
 /**
- * One cell edited in place (§8.15), inside a TableCell: a button showing its
+ * One cell edited in place, inside a TableCell: a button showing its
  * value, and while editing an Input laid over the cell, the value held unseen
  * under it so the column keeps its width. Enter or leaving saves, Escape cancels, a
  * value it can't take stays open and invalid; focus returns to the button, unless it has
@@ -270,7 +270,7 @@ export function EditableCell(props: EditableCellProps) {
 }
 
 /**
- * A light editable table (§8.15): the Table with its cells edited in place
+ * A light editable table: the Table with its cells edited in place
  * on a wide screen, each row in a sheet on a phone, and an optional filter.
  */
 export function EditableTable<Row>(props: EditableTableProps<Row>) {
@@ -297,6 +297,8 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
   const filterId = React.useId()
   const [query, setQuery] = React.useState('')
   const [sheet, setSheet] = React.useState<string | null>(null)
+  /** Whether a field of the open sheet has changed. */
+  const edited = React.useRef(false)
 
   const needle = query.trim().toLocaleLowerCase(locale)
   const shown = needle === '' ? rows : rows.filter((row) => haystack(columns, row, locale).toLocaleLowerCase(locale).includes(needle))
@@ -393,7 +395,10 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
                           size="sm"
                           icon="edit"
                           className={styles.rowEdit}
-                          onClick={() => setSheet(rowKey)}
+                          onClick={() => {
+                            edited.current = false
+                            setSheet(rowKey)
+                          }}
                         >
                           {say(editLabel, titleOf(row))}
                         </Button>
@@ -417,8 +422,12 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
       ) : null}
       <Dialog
         open={sheetRow != null}
-        onOpenChange={(open) => {
-          if (!open) setSheet(null)
+        disablePointerDismissal
+        onOpenChange={(open, details) => {
+          if (open) return
+          // Nothing keeps what was typed, so Escape never throws it away. The X and Cancel do.
+          if (details.reason === 'escape-key' && edited.current) details.cancel()
+          else setSheet(null)
         }}
       >
         {sheetRow != null ? (
@@ -430,6 +439,9 @@ export function EditableTable<Row>(props: EditableTableProps<Row>) {
             saveLabel={saveLabel}
             cancelLabel={cancelLabel}
             closeLabel={closeLabel}
+            onEdit={() => {
+              edited.current = true
+            }}
             onSave={(next) => {
               onRowChange(next, sheetRow)
               setSheet(null)
@@ -450,6 +462,7 @@ function RowSheet<Row>({
   saveLabel,
   cancelLabel,
   closeLabel,
+  onEdit,
   onSave,
 }: {
   row: Row
@@ -459,6 +472,8 @@ function RowSheet<Row>({
   saveLabel: React.ReactNode
   cancelLabel: React.ReactNode
   closeLabel: React.ReactNode
+  /** A field has changed. */
+  onEdit: () => void
   onSave: (next: Row) => void
 }) {
   const formId = React.useId()
@@ -503,7 +518,10 @@ function RowSheet<Row>({
                 <Checkbox
                   key={column.key}
                   checked={values[column.key] === true}
-                  onCheckedChange={(checked) => setValues((was) => ({ ...was, [column.key]: checked === true }))}
+                  onCheckedChange={(checked) => {
+                    onEdit()
+                    setValues((was) => ({ ...was, [column.key]: checked === true }))
+                  }}
                 >
                   {fieldLabel(column)}
                 </Checkbox>
@@ -517,7 +535,9 @@ function RowSheet<Row>({
                     items={editor.options}
                     value={text(values[column.key])}
                     onValueChange={(next) => {
-                      if (next != null) setValues((was) => ({ ...was, [column.key]: next }))
+                      if (next == null) return
+                      onEdit()
+                      setValues((was) => ({ ...was, [column.key]: next }))
                     }}
                   />
                 </Field>
@@ -531,9 +551,10 @@ function RowSheet<Row>({
                   inputMode={editor === 'number' ? 'decimal' : undefined}
                   required={column.required}
                   value={drafts[column.key] ?? ''}
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                    onEdit()
                     setDrafts((was) => ({ ...was, [column.key]: event.target.value }))
-                  }
+                  }}
                 />
               </Field>
             )
@@ -541,10 +562,10 @@ function RowSheet<Row>({
         </form>
       </DialogBody>
       <DialogActions>
-        <DialogClose render={<Button variant="outline">{cancelLabel}</Button>} />
         <Button variant="solid" type="submit" form={formId}>
           {saveLabel}
         </Button>
+        <DialogClose render={<Button variant="outline">{cancelLabel}</Button>} />
       </DialogActions>
     </DialogPopup>
   )

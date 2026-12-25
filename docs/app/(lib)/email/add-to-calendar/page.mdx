@@ -2,25 +2,47 @@
 
 Offers an event to the reader’s calendar from an email: Google Calendar, Outlook, or the calendar file.
 
-```tsx
-import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
-```
-
-The web’s menu becomes a row of small buttons, which stack below 480 px: Google Calendar and Outlook open their new-event forms, and the calendar file opens in every other app. The file has to be served: an app’s route that returns `calendarFile(event)` as `text/calendar`, or an attachment linked by `cid:`. Mail clients block a `data:` address, so `fileHref` refuses one.
-
-Put the event’s date, time and place above it in a Spec List. `eventTime` writes the range in the locale and in the event’s own time zone, since a server that writes the email has no reader’s zone to go by. The row doesn’t print: a page can’t add to a calendar, and the facts above it carry the event.
-
-## An invitation
-
 import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
-
-<DemoEmailAddToCalendarInvitation.Title />
-
-What, when and where, then the calendar row.
 
 <DemoEmailAddToCalendarInvitation />
 
 [See Demo](./demos/invitation/)
+
+```tsx
+import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
+```
+
+The web’s menu becomes a row of small Buttons, one under another on a phone. Google Calendar and Outlook open their own form for a new event, and the calendar file opens in every other app.
+
+Serve the file from a route of your app that returns `calendarFile(event)` as `text/calendar`, or link it as an attachment with `cid:`. `fileHref` refuses a `data:` address.
+
+```ts
+// app/events/spring-work-day.ics/route.ts
+import { calendarFile } from '@fairgarden/design/data/event-calendar/calendar'
+import { event } from '../spring-work-day'
+
+export function GET() {
+  return new Response(calendarFile(event), { headers: { 'content-type': 'text/calendar; charset=utf-8' } })
+}
+```
+
+Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` is a client module, which a route can’t call.
+
+`eventTime` writes the event’s date and time as one range, in the locale you pass. The time is in the event’s own `timeZone`, and says so: “Sunday, March 14, 2027, 7:00 – 9:00 PM ET”.
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event’s date, time and place stand before the row.** Set them in a [Spec Grid](../spec-grid/page.mdx). The buttons don’t print, so on paper those facts are all there is.</Rule>
+
+<Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event’s own zone.** A server that writes an email doesn’t know the reader’s, so the zone is named after the time. `eventTime` does both, once the event has a `timeZone`.</Rule>
+
+<Rule id="EMAIL-ADD-TO-CALENDAR-3">**The buttons stay `outline`.** They are three ways to do one thing, and the email’s one `solid` Button is for what it asks.</Rule>
+
+</Rules>
+
+See also [Add to Calendar](../../data/event-calendar/page.mdx) on the web, whose rules hold here too, [EMAIL-8](../../system/email/page.mdx#EMAIL-8) (every address is whole) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (what only works on a screen is left out).
 
 ## API Reference
 
@@ -29,5 +51,3 @@ import { TypesEmailAddToCalendar } from './types'
 <TypesEmailAddToCalendar />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.20 (event calendar); the web Add to Calendar is [Data › Event Calendar](../../data/event-calendar/page.mdx).

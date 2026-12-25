@@ -26,7 +26,7 @@ const minimum = sizePx[5]
 
 /**
  * A label, a dotted leader in `ink` (light, dark and print) and a right-aligned value on one
- * baseline (§8.3): a React Email Row whose leader Column takes the width
+ * baseline: a React Email Row whose leader Column takes the width
  * the texts leave. Email clients have no masks, so the leader is a dotted
  * border, the client's square dots on a 2 px pitch, not the web's round
  * ones on 3 px. A table can't shrink a text around a leader, so neither

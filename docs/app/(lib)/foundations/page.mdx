@@ -17,7 +17,7 @@
 
 ## Ground
 
-The ground scope: paints one of the 16 presets as a band, a field or a face, publishes its primary, secondary and action scales and its container edge, and tells every component inside it which role map to use.
+The color a part of the page stands on. It paints one of the 16 presets as a band, a field or a face, and every component inside takes its colors from it.
 
 ![Ground: the eight page grounds, in both modes](../../../public/foundations/ground/demos/page-grounds.png)
 
@@ -29,7 +29,9 @@ The ground scope: paints one of the 16 presets as a band, a field or a face, pub
   - Page grounds
   - Fields
   - Kinds
+  - Companion fields
   - Overrides
+  - System
   - API Reference
 - Exports:
   - companionField
@@ -44,7 +46,7 @@ The ground scope: paints one of the 16 presets as a band, a field or a face, pub
 
 ## Icon
 
-A Material Symbols Rounded UI icon, drawn as inline SVG and filled in `currentColor`, so it takes the ink of the part it sits in.
+A Material Symbols Rounded UI icon, drawn as inline SVG in `currentColor`, so it takes the ink of the part it sits in.
 
 ![Icon: the inventory](../../../public/foundations/icon/demos/inventory.png)
 
@@ -53,11 +55,11 @@ A Material Symbols Rounded UI icon, drawn as inline SVG and filled in `currentCo
 <summary>Outline</summary>
 
 - Sections:
-  - Size tiers
   - Weights
   - Hover and press
   - The inventory
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Icon
@@ -70,9 +72,9 @@ A Material Symbols Rounded UI icon, drawn as inline SVG and filled in `currentCo
 
 ## Separator
 
-A line that divides content and is announced to assistive technology, built on Base UI's Separator.
+A line that divides content and is announced to assistive technology, built on Base UI’s Separator.
 
-![Separator: on paper, forest and leaf](../../../public/foundations/separator/demos/grounds.png)
+![Separator: on grounds](../../../public/foundations/separator/demos/grounds.png)
 
 <details>
 
@@ -82,6 +84,7 @@ A line that divides content and is announced to assistive technology, built on B
   - Variants and orientation
   - Primary scale
   - On grounds
+  - System
   - API Reference
 - Exports:
   - Separator
@@ -94,9 +97,9 @@ A line that divides content and is announced to assistive technology, built on B
 
 ## Sticker
 
-Hand art with a die-cut halo: an 8 px face around the drawing's silhouette that lifts it off any ground without a shadow, a tint or a blur.
+A small hand drawing with a white cut-out edge around it, like a die-cut sticker, which stands out on any ground.
 
-![Sticker: on paper, rose, forest and leaf](../../../public/foundations/sticker/demos/grounds.png)
+![Sticker: on grounds](../../../public/foundations/sticker/demos/grounds.png)
 
 <details>
 
@@ -104,7 +107,8 @@ Hand art with a die-cut halo: an 8 px face around the drawing's silhouette that 
 
 - Sections:
   - Sizes and the bare variant
-  - On paper, rose, forest and leaf
+  - On grounds
+  - System
   - API Reference
     - Sticker
     - StickerDetail
@@ -121,7 +125,7 @@ Hand art with a die-cut halo: an 8 px face around the drawing's silhouette that 
 
 ## Patterns
 
-Textures and fills as shared CSS classes, drawn in SVG and colored only by the scope's role variables, so they follow the ground and the page mode on their own.
+Textures and fills as shared CSS classes. They take the colors of the ground they are on, in light and dark mode.
 
 ![Patterns: sunburst band](../../../public/foundations/patterns/demos/sunburst.png)
 
@@ -138,7 +142,7 @@ Textures and fills as shared CSS classes, drawn in SVG and colored only by the s
   - Hatched fringe
   - Hatch and dot screen
   - Trail and markers
-  - Rules
+  - System
 
 </details>
 
@@ -146,7 +150,7 @@ Textures and fills as shared CSS classes, drawn in SVG and colored only by the s
 
 ## Expanding Box
 
-A frame that morphs from one box into another with View Transitions: a field-like trigger grows into its panel and shrinks back. The header search dialog is built on it.
+A box that grows into another one: a trigger that looks like a field becomes the panel it opens, and shrinks back as it closes.
 
 ![Expanding Box: the morph](../../../public/foundations/expanding-box/demos/morph.png)
 
@@ -155,10 +159,10 @@ A frame that morphs from one box into another with View Transitions: a field-lik
 <summary>Outline</summary>
 
 - Sections:
-  - How the morph works
   - The morph
-  - Two pairs and the primary scale
   - Reduced motion and fallbacks
+  - How the morph works
+  - System
   - API Reference
     - ExpandingBox
     - ExpandingBoxMain and ExpandingBoxExtra
@@ -180,7 +184,7 @@ A frame that morphs from one box into another with View Transitions: a field-lik
 
 ## Outline Morph
 
-A trigger's focus ring grows into its popup's frame as the popup opens, and shrinks back onto the ring as it closes. It is on by default in every component where a focusable trigger opens a framed surface: an anchored popup, a dialog or a drawer's sheet. The rule is simple: an overlay morphs from the control that opened it, or it appears at once.
+The focus ring of a trigger grows into the frame of what it opens, and shrinks back onto the trigger as that closes. It is on by default in every component that opens a framed popup, dialog or drawer.
 
 ![Outline Morph: across components](../../../public/foundations/outline-morph/demos/components.png)
 
@@ -190,13 +194,14 @@ A trigger's focus ring grows into its popup's frame as the popup opens, and shri
 
 - Sections:
   - Where it runs
+  - Where it doesn’t run
+  - Turning it off
   - How the morph works
+  - Typing
   - Dialogs and sheets
   - Tails
-  - Typing
-  - Turning it off
-  - Where it doesn't run
   - Build your own
+  - System
   - API Reference
     - useOutlineMorph
     - OutlineMorphFrame, OutlineMorphTail, OutlineMorphLayer and canOutlineMorph
@@ -219,7 +224,7 @@ A trigger's focus ring grows into its popup's frame as the popup opens, and shri
 
 ## Docs Utilities
 
-Factories for a documentation site built on `@fairgarden/docs`: demos, API tables and the MDX component map, pre-wired with the design system's Code Block, Demo and Types Table.
+Ready-made parts for a documentation site built on `@fairgarden/docs`: demos, API tables and the MDX component map, already in the design system’s look.
 
 <details>
 
@@ -231,8 +236,8 @@ Factories for a documentation site built on `@fairgarden/docs`: demos, API table
   - createMdxComponents
   - serverSourceEnhancers
   - toSidebarItems
-  - The engine's client side
-  - Print
+  - The engine’s client side
+  - System
   - API Reference
     - createDemoFactory
     - createDemoWithVariantsFactory

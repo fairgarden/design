@@ -58,6 +58,31 @@ test('members keeps the keyboard in the bar as filters go', async ({ page }) => 
   await expect(filters.getByRole('button', { name: 'Add Filter' })).toBeFocused()
 })
 
+test('the selection bar is part of what is docked at the foot, while it is held there', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 420 })
+  const preview = await openPreview(page)
+  await preview.getByRole('button', { name: 'Clear Filters' }).click()
+  const first = preview.getByRole('checkbox', { name: 'Maya Ortiz' })
+  await first.click()
+  const bar = preview.locator('[class*="_selection"]').filter({ hasText: '1 selected' }).first()
+  await expect(bar).toBeVisible()
+  const foot = () => page.evaluate(() => document.documentElement.style.getPropertyValue('--fgd-docked-foot'))
+
+  // The list goes on under the window's foot, so the bar is held there: a toast stands clear of it.
+  await first.evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 330, behavior: 'instant' }))
+  const height = await bar.evaluate((element) => (element as HTMLElement).offsetHeight)
+  await expect.poll(foot).toBe(`${height}px`)
+
+  // Past the list's end the bar is at rest in the page, and the foot is free.
+  await bar.evaluate((element) => window.scrollBy({ top: element.getBoundingClientRect().bottom - 200, behavior: 'instant' }))
+  await expect.poll(foot).toBe('')
+
+  await first.evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 330, behavior: 'instant' }))
+  await expect.poll(foot).toBe(`${height}px`)
+  await preview.getByRole('button', { name: 'Clear Selection' }).click()
+  await expect.poll(foot).toBe('')
+})
+
 test('members makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

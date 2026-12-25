@@ -126,14 +126,14 @@ export type TableOfContentsProps = Omit<React.ComponentPropsWithRef<'nav'>, 'chi
     kind?: TableOfContentsVariants['kind']
     /**
      * With `kind="bar"`: the outline morph, the bar's ring or edge growing
-     * into the panel's frame on open and back on close [D204]. Default
+     * into the panel's frame on open and back on close. Default
      * `true`; it never runs under reduced motion, in forced colors or in
      * print.
      */
     morph?: boolean
     /** Builds each anchor. Default: a plain `<a href="#id">`, which scrolls and writes the hash. */
     renderLink?: (href: string) => React.ReactElement
-    /** Override the scope's primary. Never defaulted [D133]. */
+    /** Override the scope's primary. Never defaulted. */
     primary?: TableOfContentsVariants['primary']
     /** Override the scope's secondary. Never defaulted. */
     secondary?: TableOfContentsVariants['secondary']
@@ -231,10 +231,10 @@ function ContentsList(props: ContentsListProps) {
 }
 
 /**
- * The page's contents [D202, D203].
+ * The page's contents.
  *
- * `kind="list"` (default): a `nav` named by its caps heading (`type-label`)
- * over an `ol` of in-page links in `type-caption`, H2s at the top level and
+ * `kind="list"` (default): a `nav` named by its caps heading (`typeLabel`)
+ * over an `ol` of in-page links in `typeCaption`, H2s at the top level and
  * H3 and H4 nested on the --role-hairline guide. The section in view
  * (`activeId`) takes `aria-current="location"`, the --border-size-2-25
  * start-edge bar and weight 700; every entry reserves that weight's box, so
@@ -246,7 +246,7 @@ function ContentsList(props: ContentsListProps) {
  * scrolled inside so the section in view sits centered and marked, with
  * focus on it; following an entry goes to its heading and closes the
  * panel; Escape and an outside press close it and focus returns to the
- * bar. The bar's ring or edge morphs into the panel's frame [D204].
+ * bar. The bar's ring or edge morphs into the panel's frame.
  *
  * Presentational: pair it with `useActiveHeading` for scrollspy. The docs
  * layout shows the list in a sticky column from --xl-n-above and the bar,
@@ -391,10 +391,6 @@ function ContentsBar(props: ContentsBarProps) {
           </BasePopover.Positioner>
         </BasePopover.Portal>
       </BasePopover.Root>
-      {/* The section in view, announced politely once per change, as the Section Bar's Jump label [D184]. */}
-      <span className={styles.visuallyHidden} aria-live="polite" aria-atomic="true">
-        {current.title}
-      </span>
     </div>
   )
 }

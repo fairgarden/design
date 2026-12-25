@@ -82,7 +82,7 @@ export const input = cva(styles.base, {
 /**
  * The module's part classes, for composed components that build a field box
  * around another Base UI control (Search's Autocomplete input) and leave the
- * box's parts to this module (§1.11.1).
+ * box's parts to this module.
  */
 export const inputParts = {
   control: styles.control,
@@ -97,11 +97,11 @@ export const inputParts = {
 
 type InputVariants = VariantProps<typeof input>
 
-/** The butted action cell (§10.3): a solid Button joined to the box's end. */
+/** The butted action cell: a solid Button joined to the box's end. */
 export type InputAction = InputActionOwnProps &
   (
     | {
-        /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…" [D84]. */
+        /** Busy: the cell is inert and reads `busyLabel`; an icon-only cell shows "…". */
         busy: boolean | undefined
         /** The "-ing…" wording while busy: "Sending…". */
         busyLabel: React.ReactNode
@@ -111,8 +111,8 @@ export type InputAction = InputActionOwnProps &
 
 interface InputActionOwnProps {
   /**
-   * The action's accessible name, and its visible `type-button` label from
-   * `--md-n-above` when `labelled`. Title case, no tracking [D160].
+   * The action's accessible name, and its visible `typeButton` label from
+   * `--md-n-above` when `labelled`. Title case, no tracking.
    */
   label: React.ReactNode
   /**
@@ -135,7 +135,7 @@ interface InputOwnProps {
   /** Inline style for the box, passed through. Size the box to the expected answer with `chars`. */
   style?: React.CSSProperties
   /**
-   * The expected answer's length in characters (a 5-digit postcode: `5`).
+   * The expected answer's length in characters (a 5-digit postal code: `5`).
    * The control is that many characters of its own type wide; the box adds
    * its padding, edge and any icon, affix or toggle on top, and never grows
    * past its container. Omitted, the box fills its container.
@@ -143,7 +143,7 @@ interface InputOwnProps {
   chars?: number
   /**
    * Primary Radix scale: box edge, value, placeholder, icon and focus ring.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: InputVariants['primary']
   /**
@@ -151,7 +151,7 @@ interface InputOwnProps {
    * the danger scale (the error edge).
    */
   secondary?: InputVariants['secondary']
-  /** A leading icon: Material Symbols Rounded, inline tier (§6.10). */
+  /** A leading icon: Material Symbols Rounded, inline tier. */
   icon?: IconName
   /** A prefix unit inside the box, in --role-muted ("$"). */
   prefix?: React.ReactNode
@@ -168,7 +168,7 @@ type SingleLineProps = {
   | {
       /**
        * Password fields: adds a text toggle in `revealLabels`, never an eye
-       * icon alone (§10.3).
+       * icon alone.
        */
       reveal: boolean | undefined
       /** The toggle's two labels: "Show" and "Hide". */
@@ -183,7 +183,7 @@ interface MultilineProps {
   /** Visible lines. Default 3 (the minimum). */
   rows?: number
   /**
-   * Shows a `type-data` count against this soft limit; over it, the count
+   * Shows a `typeData` count against this soft limit; over it, the count
    * turns --primary12 with the danger ◆. Validate the limit in the Field.
    */
   limit?: number
@@ -195,7 +195,7 @@ type LabelInsideProps =
   | {
       /** The `--fgd-size-control-xl` box with the label inside. Default `false`. */
       labelInside: true
-      /** The label drawn inside the box, title case [D160]. Required with `labelInside`. */
+      /** The label drawn inside the box, title case. Required with `labelInside`. */
       label: React.ReactNode
     }
   | { labelInside?: false; label?: never }
@@ -213,9 +213,9 @@ type NotLabelInside = { labelInside?: false; label?: never }
 type NotButted = { butted?: never; action?: never }
 
 type OutlineSingleProps = {
-  /** `outline` (default) is the §10.1 field box; `underline` a lone bottom rule. */
+  /** `outline` (default) is the field box; `underline` a lone bottom rule. */
   variant?: 'outline'
-  /** The box face becomes a nested `white` scope; patterned grounds only (§10.1). */
+  /** The box face becomes a nested `white` scope; patterned grounds only. */
   plate?: boolean
 } & SingleLineProps &
   LabelInsideProps &

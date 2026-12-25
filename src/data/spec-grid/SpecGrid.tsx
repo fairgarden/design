@@ -58,7 +58,7 @@ type SpecGridVariants = VariantProps<typeof specGrid>
 export type SpecGridProps = React.ComponentPropsWithRef<'div'> & {
   /**
    * Primary Radix scale: rules, labels, icons and values. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: SpecGridVariants['primary']
   /** Secondary Radix scale: unused; the sheet carries no accents. Never defaulted. */
@@ -85,7 +85,7 @@ export function SpecGrid(props: SpecGridProps) {
 
 /** Props for SpecGridItem: `div` props, the label, an optional icon and the estimate flag. */
 export type SpecGridItemProps = React.ComponentPropsWithRef<'div'> & {
-  /** The caps label (`type-label`); author it in sentence case. */
+  /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode
   /**
    * A decorative data icon before the label (Material Symbols Rounded,
@@ -97,7 +97,7 @@ export type SpecGridItemProps = React.ComponentPropsWithRef<'div'> & {
 }
 
 /**
- * One spec cell: icon and caps label on line 1, the value (`type-body-ui`)
+ * One spec cell: icon and caps label on line 1, the value (`typeBodyUi`)
  * below, flush under the icon. Units sit outside the figure after a
  * no-break space, metric in parentheses: "28–34 cm (11–13 in)".
  */

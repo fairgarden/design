@@ -80,7 +80,7 @@ export type AutocompleteOption = {
 
 /** A titled group of suggestions. */
 export type AutocompleteOptionGroup = {
-  /** The group label, in `type-label` caps. */
+  /** The group label, in `typeLabel` caps. */
   label: string
   items: readonly AutocompleteOption[]
 }
@@ -136,9 +136,9 @@ type AutocompleteOwnProps = RootProps & {
   'aria-label'?: string
   /** Class names for the box, added after the module's own. */
   className?: string
-  /** The box face becomes a nested `white` scope; patterned grounds only (§10.1). */
+  /** The box face becomes a nested `white` scope; patterned grounds only. */
   plate?: boolean
-  /** Primary Radix scale: edge, value, icons and focus ring. Never defaulted [D133]. */
+  /** Primary Radix scale: edge, value, icons and focus ring. Never defaulted. */
   primary?: AutocompleteVariants['primary']
   /** Secondary Radix scale. Unused at rest; the danger scale while invalid. */
   secondary?: AutocompleteVariants['secondary']
@@ -343,7 +343,7 @@ export function Autocomplete(props: AutocompleteProps) {
 }
 
 /**
- * The loading row (`loadingText`, busy wording [D84]) and the fetch-failure
+ * The loading row (`loadingText`, busy wording) and the fetch-failure
  * row, in a polite live region that stays mounted.
  */
 function AutocompleteStatusRow({

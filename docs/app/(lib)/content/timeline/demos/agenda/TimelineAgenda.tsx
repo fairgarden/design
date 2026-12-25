@@ -15,7 +15,7 @@ export function TimelineAgenda() {
   return (
     <Timeline kind="agenda">
       <TimelineDay>
-        <TimelineDateHead>Saturday, 3 October</TimelineDateHead>
+        <TimelineDateHead>Saturday, October 3</TimelineDateHead>
         <TimelineScope>All times are Eastern.</TimelineScope>
         <TimelineList>
           <TimelineSession>

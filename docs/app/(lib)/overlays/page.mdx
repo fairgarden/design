@@ -19,9 +19,9 @@
 
 ## Dialog
 
-A modal panel for a focused sub-task: a titled top bar, a scrolling body and an action bar, framed and never dimmed.
+One task over the page, to finish or leave before going on: rename a trail, invite a member, edit a record.
 
-![Dialog: a focused task](../../../public/overlays/dialog/demos/basic.png)
+![Dialog: a focused task](../../../public/overlays/dialog/demos/rename.png)
 
 <details>
 
@@ -30,6 +30,8 @@ A modal panel for a focused sub-task: a titled top bar, a scrolling body and an 
 - Sections:
   - A focused task
   - Wide, with a solid cover
+  - Outline morph
+  - System
   - API Reference
     - Dialog and DialogTrigger
     - DialogPopup
@@ -59,7 +61,7 @@ A modal panel for a focused sub-task: a titled top bar, a scrolling body and an 
 
 ## Alert Dialog
 
-Confirms a destructive or irreversible action: a status glyph, a question, one consequence sentence and two named actions.
+Asks before something that can’t be taken back: a question, one sentence on what will happen, and two actions with names.
 
 ![Alert Dialog: danger and warning](../../../public/overlays/alert-dialog/demos/statuses.png)
 
@@ -70,6 +72,7 @@ Confirms a destructive or irreversible action: a status glyph, a question, one c
 - Sections:
   - Danger and warning
   - Opened by something else
+  - System
   - API Reference
     - AlertDialog and AlertDialogTrigger
     - AlertDialogPopup
@@ -97,7 +100,7 @@ Confirms a destructive or irreversible action: a status glyph, a question, one c
 
 ## Popover
 
-Non-modal content anchored to a trigger: a small details panel, a definition, or the touch stand-in for a tooltip.
+A little more about something, at the control that asks for it: some details, a definition, a hint that works on touch.
 
 ![Popover: panel and definition](../../../public/overlays/popover/demos/kinds.png)
 
@@ -107,8 +110,10 @@ Non-modal content anchored to a trigger: a small details panel, a definition, or
 
 - Sections:
   - Panel and definition
+  - Hint and term
   - Across triggers
   - Tails on every side
+  - System
   - API Reference
     - Popover and PopoverTrigger
     - PopoverPopup and PopoverArrow
@@ -123,12 +128,12 @@ Non-modal content anchored to a trigger: a small details panel, a definition, or
     - Props: label, render
   - PopoverDescription
   - PopoverPopup
-    - Props: align, alignOffset, collisionPadding, container, keepMounted, kind, primary, secondary, side, sideOffset
+    - Props: align, alignOffset, anchor, collisionPadding, container, keepMounted, kind, primary, secondary, side, sideOffset
   - PopoverSource
   - PopoverTitle
   - PopoverTrigger
-    - Props: butted, children, destructive, handle, icon, iconOnly, iconPosition, onMedia, payload, primary, secondary, size, variant
-- Types: PopoverArrowProps, PopoverCloseProps, PopoverDescriptionProps, PopoverKind, PopoverPopupProps, PopoverProps, PopoverSourceProps, PopoverTitleProps, PopoverTriggerProps, popover
+    - Props: butted, children, destructive, handle, icon, iconOnly, iconPosition, kind, onMedia, payload, primary, secondary, size, variant
+- Types: PopoverArrowProps, PopoverCloseProps, PopoverDescriptionProps, PopoverKind, PopoverPopupProps, PopoverProps, PopoverSourceProps, PopoverTitleProps, PopoverTriggerKind, PopoverTriggerProps, popover, popoverTrigger
 
 </details>
 
@@ -136,7 +141,7 @@ Non-modal content anchored to a trigger: a small details panel, a definition, or
 
 ## Preview Card
 
-A hover preview of a linked page: a thumbnail, the page's title, one line of description and its domain.
+A look at the page behind a link, for whoever rests the pointer on it: a picture, the title, a line and the site it is on.
 
 ![Preview Card: a link preview](../../../public/overlays/preview-card/demos/basic.png)
 
@@ -145,8 +150,8 @@ A hover preview of a linked page: a thumbnail, the page's title, one line of des
 <summary>Outline</summary>
 
 - Sections:
-  - A link preview
   - One card for many links
+  - System
   - API Reference
     - PreviewCard and PreviewCardTrigger
     - createPreviewCardHandle
@@ -173,7 +178,7 @@ A hover preview of a linked page: a thumbnail, the page's title, one line of des
 
 ## Menu
 
-Actions on the current object, sort orders and view options, in an anchored list opened by a Button.
+The actions on a thing, a sort order or what a view shows, in a list that a Button opens.
 
 ![Menu: sort and options, on forest](../../../public/overlays/menu/demos/options.png)
 
@@ -185,6 +190,7 @@ Actions on the current object, sort orders and view options, in an anchored list
   - Action menu
   - Sort and options, on forest
   - Outline morph
+  - System
   - API Reference
     - Menu, MenuTrigger and MenuPopup
     - MenuItem
@@ -218,9 +224,9 @@ Actions on the current object, sort orders and view options, in an anchored list
 
 ## Context Menu
 
-A shortcut menu on power-user app surfaces (table rows, editors, canvases), opened by right-click, Shift+F10 or the Menu key.
+A shortcut to the actions of a thing, opened on it by right-click, Shift+F10 or the Menu key: a table’s row, an item on a canvas.
 
-![Context Menu: rows with a context menu](../../../public/overlays/context-menu/demos/basic.png)
+![Context Menu: rows with a context menu](../../../public/overlays/context-menu/demos/rows.png)
 
 <details>
 
@@ -228,6 +234,7 @@ A shortcut menu on power-user app surfaces (table rows, editors, canvases), open
 
 - Sections:
   - Rows with a context menu
+  - System
   - API Reference
     - ContextMenu and ContextMenuTrigger
     - ContextMenuPopup
@@ -256,17 +263,18 @@ A shortcut menu on power-user app surfaces (table rows, editors, canvases), open
 
 ## Menubar
 
-An application row of menus, for app screens with three or more command groups.
+A row of menus across the top of an app’s screen, for three or more groups of commands: File, Edit, View.
 
-![Menubar: an application menubar](../../../public/overlays/menubar/demos/basic.png)
+![Menubar: an application menubar](../../../public/overlays/menubar/demos/survey.png)
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - An application menubar
+  - Shortcuts, submenus and options
   - Outline morph
+  - System
   - API Reference
     - Menubar
     - MenubarMenu
@@ -284,19 +292,20 @@ An application row of menus, for app screens with three or more command groups.
 
 ## Tooltip
 
-A Base UI Tooltip that names an icon-only control or gives a brief, non-essential hint, on the overlay scope's face.
+The name of an icon-only control, for whoever points at it or reaches it by keyboard.
 
-![Tooltip: label, hint and term](../../../public/overlays/tooltip/demos/variants.png)
+![Tooltip: several side by side](../../../public/overlays/tooltip/demos/neighbors.png)
 
 <details>
 
 <summary>Outline</summary>
 
 - Sections:
-  - Label, hint and term
+  - Several side by side
   - One tooltip for many controls
   - Primary scale
   - On grounds
+  - System
   - API Reference
     - TooltipProvider and Tooltip
     - TooltipTrigger
@@ -310,8 +319,7 @@ A Base UI Tooltip that names an icon-only control or gives a brief, non-essentia
     - Props: portalProps, primary, secondary
   - TooltipProvider
   - TooltipTrigger
-    - Props: kind
-- Types: TOOLTIP_DELAY_MS, TooltipHandle, TooltipPopupProps, TooltipProps, TooltipProviderProps, TooltipTriggerKind, tooltip, tooltipTrigger
+- Types: TOOLTIP_DELAY_MS, TooltipHandle, TooltipPopupProps, TooltipProps, TooltipProviderProps, tooltip
 
 </details>
 
@@ -319,7 +327,7 @@ A Base UI Tooltip that names an icon-only control or gives a brief, non-essentia
 
 ## Search Dialog
 
-The header search for a site with a search index: a field-like trigger that grows into a modal search dialog and shrinks back. It's built on `@fairgarden/docs`: it calls the engine's `useSearch` over your sitemap and shows its results. Where a site has no index, use the Search `trigger` kind instead.
+The search of a documentation site, opened from its header or with ⌘K, over the whole page.
 
 ![Search Dialog: searching these docs](../../../public/overlays/search-dialog/demos/basic.png)
 
@@ -328,8 +336,8 @@ The header search for a site with a search index: a field-like trigger that grow
 <summary>Outline</summary>
 
 - Sections:
-  - Searching these docs
   - Results and timing
+  - System
   - API Reference
     - SearchDialog
     - Additional types
@@ -344,7 +352,7 @@ The header search for a site with a search index: a field-like trigger that grow
 
 ## Docked Panel
 
-A panel at the window's edge that leaves the page in use, such as what people said of the words somebody pressed.
+A panel at the window’s edge that leaves the page in use: comments on a text, notes on a row, the details of what somebody picked.
 
 ![Docked Panel: notes beside a list](../../../public/overlays/docked-panel/demos/notes.png)
 
@@ -353,14 +361,12 @@ A panel at the window's edge that leaves the page in use, such as what people sa
 <summary>Outline</summary>
 
 - Sections:
-  - When to use it
-  - Reviewing an amendment
   - Beside a list
+  - Reviewing an amendment
   - Where it stands
   - At the foot of the window
   - Focus and Escape
-  - Without JavaScript
-  - Moving an app here
+  - System
   - API Reference
     - DockedPanel
     - Additional types

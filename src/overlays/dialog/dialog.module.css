@@ -56,10 +56,10 @@
     color: var(--primary12);
   }
 
-  /* Centered panel: --size-sm wide, at least --size-px-7-5 from every edge, framed. */
+  /* Centered panel: --fgd-container-step wide, which grows with the text, at least --size-px-7-5 from every edge, framed. */
   @media (--md-n-above) {
     .base {
-      inline-size: min(var(--size-sm), calc(100% - 2 * var(--size-px-7-5)));
+      inline-size: min(var(--fgd-container-step), calc(100% - 2 * var(--size-px-7-5)));
       block-size: fit-content;
       max-block-size: calc(100% - 2 * var(--size-px-7-5));
       margin: auto;

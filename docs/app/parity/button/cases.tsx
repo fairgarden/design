@@ -45,15 +45,15 @@ for (const { id, ground, field } of grounds) {
       field,
       web: () => (
         <Button variant={variant} render={<a href={href} />} nativeButton={false}>
-          Learn More
+          Read Our Story
         </Button>
       ),
       email: () => (
         <EmailButton href="https://example.org" variant={variant}>
-          Learn More
+          Read Our Story
         </EmailButton>
       ),
-      targets: [{ web: { role: 'link', name: 'Learn More' }, email: { role: 'link', name: 'Learn More' }, checks: ['paint', 'hover'] }],
+      targets: [{ web: { role: 'link', name: 'Read Our Story' }, email: { role: 'link', name: 'Read Our Story' }, checks: ['paint', 'hover'] }],
     }
   }
 }

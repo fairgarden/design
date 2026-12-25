@@ -88,7 +88,7 @@ export const announcementBar = cva(styles.base, {
 
 type AnnouncementBarVariants = Omit<VariantProps<typeof announcementBar>, 'interactive'>
 
-/** The fields a full-container bar may take [D180]: never `pink`, never `royal`. */
+/** The fields a full-container bar may take: never `pink`, never `royal`. */
 export type AnnouncementField = 'forest' | 'leaf' | 'amber' | 'brick'
 
 /** The countdown: boxed digits to an end time, which print as the end date. */
@@ -108,7 +108,7 @@ export interface AnnouncementCountdown {
   /** Unit labels after the day, hour and minute cells: "d", "h" and "min". */
   units: readonly [days: string, hours: string, minutes: string]
   /**
-   * The time left, announced at most once a minute: "2 days, 4 hours and
+   * The time left, as a screen reader says it: "2 days, 4 hours and
    * 10 minutes left", from a function given it, so each unit takes its own
    * plural. Default: the cells read in order, "2 d, 4 h, 10 min".
    */
@@ -141,11 +141,11 @@ interface AnnouncementBarCommonProps extends Omit<
   children: React.ReactNode
   /**
    * The one link, after the message: underlined at rest in `--role-accent`
-   * (§9.3 body link); it prints its short URL.
+   * (a body link); it prints its short URL.
    */
   link?: { href: string; label: React.ReactNode }
   /**
-   * `standard` (default): caps `type-label`, centered. `mono`: `type-data`
+   * `standard` (default): caps `typeLabel`, centered. `mono`: `typeData`
    * caps for dated or technical notices ("CLOSED 24–26 DEC"). `dual`: the
    * caps run plus one serif caps phrase, `AnnouncementBarAccent`.
    */
@@ -155,7 +155,7 @@ interface AnnouncementBarCommonProps extends Omit<
    * two 0.75 pt rules. Default `false`: the bar is hidden in print.
    */
   record?: boolean
-  /** Boxed countdown digits; a polite live region announces at most once a minute. */
+  /** Boxed countdown digits, updated once a minute and never announced: a screen reader reads the time left in words when it gets there. */
   countdown?: AnnouncementCountdown
   /**
    * Remembers the dismissal per viewer under this key (browser storage), so
@@ -166,7 +166,7 @@ interface AnnouncementBarCommonProps extends Omit<
   onDismiss?: () => void
   /**
    * Primary Radix scale: message, digits, cells, glyph and focus ring. Never
-   * defaulted; omitted, it inherits the bar's preset [D133].
+   * defaulted; omitted, it inherits the bar's preset.
    */
   primary?: AnnouncementBarVariants['primary']
   /** Secondary Radix scale: the link underline and its hover ink. Never defaulted. */
@@ -176,7 +176,7 @@ interface AnnouncementBarCommonProps extends Omit<
 interface AnnouncementBarBarProps extends AnnouncementBarCommonProps {
   /**
    * `bar` (default): a full-bleed page-ground bar with its bottom rule.
-   * `field`: a full-container field with its `--primary12` edge [D180].
+   * `field`: a full-container field with its `--primary12` edge.
    */
   kind?: 'bar'
   /**
@@ -190,7 +190,7 @@ interface AnnouncementBarBarProps extends AnnouncementBarCommonProps {
 
 interface AnnouncementBarFieldProps extends AnnouncementBarCommonProps {
   kind: 'field'
-  /** The field: `forest` (default), `leaf`, `amber` or `brick`, counted against its ration [D177]. */
+  /** The field: `forest` (default), `leaf`, `amber` or `brick`, counted against its ration. */
   preset?: AnnouncementField
   /** A field draws its `--primary12` edge instead of the rule. */
   ruled?: false
@@ -250,8 +250,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
 
   React.useEffect(() => {
     setNow(Date.now())
-    // One update a minute: digits never flip or pulse, and the polite
-    // region announces at most once a minute.
+    // One update a minute: digits never flip or pulse.
     const timer = window.setInterval(() => setNow(Date.now()), 60000)
     return () => window.clearInterval(timer)
   }, [])
@@ -289,9 +288,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
           </span>
         ))}
       </span>
-      <span className={styles.visuallyHidden} aria-live="polite">
-        {spoken}
-      </span>
+      <span className={styles.visuallyHidden}>{spoken}</span>
       <span className={styles.endDate}>
         {endDate == null || endText == null ? endDate : say(endText, endDate)}
       </span>

@@ -85,14 +85,14 @@ export type DocsLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children
     mainId?: string
     /** The skip link's words: "Skip to main content". */
     skipLabel: React.ReactNode
-    /** Override the page ground's primary. Never defaulted [D133]. */
+    /** Override the page ground's primary. Never defaulted. */
     primary?: DocsLayoutVariants['primary']
     /** Override the page ground's secondary. Never defaulted. */
     secondary?: DocsLayoutVariants['secondary']
   }
 
 /**
- * The documentation page frame [D202, D203]. A skip link first (the
+ * The documentation page frame. A skip link first (the
  * header's Navigation Bar then renders none), the header, then up to three
  * columns inside `--fgd-container-wide`: the sidebar (`SidebarNav`, a
  * sticky 240 px column with its own scroll, from --fgd-nav-inline-n-above;
@@ -114,7 +114,7 @@ export function DocsLayout(props: DocsLayoutProps) {
 export type DocsLayoutDrawerProps = Omit<NavDrawerProps, 'nav' | 'sections' | 'children' | 'navLabel'>
 
 /**
- * The docs layout's drawer [D202]: a `NavDrawer` whose sheet shows the
+ * The docs layout's drawer: a `NavDrawer` whose sheet shows the
  * layout's `sidebar` (the same `SidebarNav`, from the same data). Put it in
  * the header's `drawer` slot: the Navigation Bar shows its menu Button
  * below --fgd-nav-inline-n-above, exactly where the sidebar column is

@@ -56,14 +56,14 @@ export type MembershipCardProps = {
   logo?: React.ReactNode
   /** The body: the parts below, in any order. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: the band. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** A member's card, printed at wallet size (§12.27). */
+/** A member's card, printed at wallet size. */
 export function MembershipCard(props: MembershipCardProps) {
   const { organization, logo, children, primary, secondary, className } = props
   const scope = useScopeAttributes()
@@ -126,14 +126,14 @@ export function MembershipCardCode({ children, className }: PartProps) {
 export type MembershipCardBackProps = {
   /** The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** A card's back: the code at its start, its parts beside it (§12.27). */
+/** A card's back: the code at its start, its parts beside it. */
 export function MembershipCardBack(props: MembershipCardBackProps) {
   const { children, primary, secondary, className } = props
   const scope = useScopeAttributes()
@@ -173,7 +173,7 @@ export type MembershipCardSidesProps = React.ComponentPropsWithRef<'div'> & {
   children: React.ReactNode
 }
 
-/** A two-sided card: front and back side by side, joined in print at a fold line (§12.27). */
+/** A two-sided card: front and back side by side, joined in print at a fold line. */
 export function MembershipCardSides({ children, className, ...rest }: MembershipCardSidesProps) {
   return (
     <div role="group" {...rest} className={cx(styles.sides, className)}>

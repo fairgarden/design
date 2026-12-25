@@ -1,6 +1,12 @@
 # Index Rows
 
-Ruled listing rows in email: upcoming events, recent stories, ranked topics and related pages, each a linked title and its meta, separated by rules.
+Things of one kind as ruled rows in an email: upcoming events, recent stories, related pages.
+
+import { DemoEmailIndexRowsBasic } from './demos/basic'
+
+<DemoEmailIndexRowsBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,7 +21,7 @@ import {
 } from '@fairgarden/design/email/index-rows'
 ```
 
-The web Index Rows' kinds, rules, type and inks, resolved in the module's own scope. Rules run from the text column to the module edge, never under the key column; rows are never boxed; dates and numbers are tabular figures. Each row has one title link, whose hit area is the title alone: an email can't stretch it over the row. Event rows don't expand (`IndexRowDisclosure`), and there are no Tabs, current-row bar or visited marks.
+Each row is a title that links, and a line of details. The kinds are the web [Index Rows](../../content/index-rows/page.mdx)’, without the current row and the visited marks. For a few stories with photos, use [Card](../card/page.mdx).
 
 ## Coming up
 
@@ -23,7 +29,7 @@ import { DemoEmailIndexRowsEvents } from './demos/events'
 
 <DemoEmailIndexRowsEvents.Title />
 
-`event` rows set a mono date key above each title, as the web does in a container under 768 px, and rule the rows in `--role-rule`. The meta line carries the place and time; past events say "Past" in words, never dimmed. In print the date moves to a left column beside a column rule, as on the web. The footer's link and its words are yours.
+`event` rows have a date over each title, and the place and time in the line under it. On paper the date moves to a column of its own.
 
 <DemoEmailIndexRowsEvents />
 
@@ -35,11 +41,27 @@ import { DemoEmailIndexRowsKinds } from './demos/kinds'
 
 <DemoEmailIndexRowsKinds.Title />
 
-`article` sets serif titles over a caps meta line and an optional dek. `ranked` puts a muted rank numeral (no period) in a narrow column, with a count after each title. `related` puts a 72 px thumbnail beside each title: pass an email `Image` with an empty `alt`, as the title names it. With images blocked the thumbnail's box holds the row; in print it drops.
+- **`article`** has a line of details in capitals and an optional sentence.
+- **`ranked`** has a place in an order, and a count after each title.
+- **`related`** has a small picture beside each title. Pass an email `Image` with an empty `alt`, since the title says what it is.
 
 <DemoEmailIndexRowsKinds />
 
 [See Demo](./demos/kinds/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-INDEX-ROWS-1">**A row links by its title alone.** The web stretches that link over the row, and an email can’t, so the title says where it goes.</Rule>
+
+<Rule id="EMAIL-INDEX-ROWS-2">**An event’s row says its date, its place and its time.** Rows don’t unfold in an email. Everything else is on the page the title opens.</Rule>
+
+<Rule id="EMAIL-INDEX-ROWS-3">**Five rows at most, then a link to all of them.** It goes in `IndexRowsFooter` and says what it opens: “See all events”.</Rule>
+
+</Rules>
+
+See also [Index Rows](../../content/index-rows/page.mdx) on the web, whose rules hold here too, and [EMAIL-9](../../system/email/page.mdx#EMAIL-9) (an email stays under 96 KB).
 
 ## API Reference
 
@@ -80,5 +102,3 @@ import { TypesEmailIndexRows, TypesEmailIndexRowsAdditional } from './types'
 <TypesEmailIndexRowsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.11 (ruled index rows) and §5.10.2 (module reflow); the web Index Rows is [Content › Index Rows](../../content/index-rows/page.mdx).

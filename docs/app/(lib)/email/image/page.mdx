@@ -1,24 +1,34 @@
 # Image
 
-A picture in an email: at its own size or filling its column, in the system's photo and round frames.
+A picture in an email, at its own size or as wide as its column.
+
+import { DemoEmailImageFrames } from './demos/frames'
+
+<DemoEmailImageFrames />
+
+[See Demo](./demos/frames/)
 
 ```tsx
 import { Image } from '@fairgarden/design/email/image'
 ```
 
-Email only: on the web a picture sits in a Figure, a Card or an Avatar. `width` and `height` are its size in px, and the attributes Outlook on Windows sizes it by; `fill` scales it with its column, never past `width`. `radius` gives it the photo frame's `--radius-2-25` corners or a circle. A logo drawn for light grounds takes `plate`: the ground behind it in a light scope, the scope's light ink in a dark one, as the docs lockup sets its mark. A Card's media takes an Image as its child.
+[Card](../card/page.mdx), [Hero](../hero/page.mdx) and [Index Rows](../index-rows/page.mdx) take an Image as theirs, and [Lockup](../lockup/page.mdx) and [Profile](../profile/page.mdx) make their own from a `src`. Give every image its size and an `alt`, since many mail apps block images until the reader asks. On the web a picture goes in a [Figure](../../data/figure/page.mdx), a [Card](../card/page.mdx) or an [Avatar](../../feedback/avatar/page.mdx).
 
-Many clients block images until the reader allows them, so `alt` is required, and every email must read without its pictures.
+`plate` puts a light ground behind art drawn for one, so that it still shows in dark mode.
 
-## Frames and plates
+## System
 
-import { DemoEmailImageFrames } from './demos/frames'
+<Rules>
 
-<DemoEmailImageFrames.Title />
+<Rule id="EMAIL-IMAGE-1">**`width` and `height` are the size it is shown at, not the file’s.** The file is twice that. Outlook on Windows sizes a picture by them, and a blocked one keeps its place by them.</Rule>
 
-<DemoEmailImageFrames />
+<Rule id="EMAIL-IMAGE-2">**A photo wider than a phone takes `fill`.** It narrows with its column, and never goes past its `width`.</Rule>
 
-[See Demo](./demos/frames/)
+<Rule id="EMAIL-IMAGE-3">**A photo has `radius="frame"`, a portrait or a logo’s mark `radius="round"`.** The default, `none`, is for art that has no frame, such as a QR code.</Rule>
+
+</Rules>
+
+See also [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (it reads in full with images off), [EMAIL-8](../../system/email/page.mdx#EMAIL-8) (every address is whole) and [VOICE-11](../../system/voice/page.mdx#VOICE-11) (every picture has an `alt`, and a decorative one’s is empty).
 
 ## API Reference
 

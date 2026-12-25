@@ -146,10 +146,9 @@
     stroke: var(--role-disabled-edge);
   }
 
-  /* The › button, centred on a one-line tab row. */
+  /* The › button. */
   .overflow {
     flex: none;
-    margin-block-start: calc((var(--fgd-size-hit) - var(--size-px-7)) / 2);
   }
 
   /*
@@ -211,6 +210,11 @@
 }
 
 @layer variants {
+  /* Centred on a one-line tab row (over the Button's own margin). */
+  .overflow {
+    margin-block-start: calc((var(--fgd-size-hit) - var(--size-px-7)) / 2);
+  }
+
   /*
    * Underline: a --border-size-1 --role-rule baseline under the tablist, at
    * least the container width; the bar covers it.

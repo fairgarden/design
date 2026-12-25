@@ -31,7 +31,7 @@ export interface TextDiffProps {
   context?: number
   /** The line in place of a left-out stretch: "12 unchanged paragraphs", from a function given the count. */
   unchangedLabel?: Words<[count: number]>
-  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the text and the rules. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused; an insertion's line is `--role-success-text`, whatever the scale. Never defaulted. */
   secondary?: RadixScale
@@ -136,7 +136,7 @@ function blocks(rows: readonly TextDiffRow[], context: number | undefined): Bloc
 }
 
 /**
- * Text Diff (§12.23) in email: a proposed amendment's redline in the notice
+ * Text Diff in email: a proposed amendment's redline in the notice
  * that asks members to review it. Deletions are struck through and
  * insertions double-underlined, in one ink, as on the web; a client that
  * drops the underline's style (Gmail) draws it single, still unlike a

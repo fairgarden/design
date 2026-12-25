@@ -86,7 +86,7 @@ export type TextToolbarProps = Omit<React.ComponentPropsWithRef<'div'>, 'childre
    * own, says so here: all the toolbar has to know of it.
    */
   active?: boolean
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
@@ -96,7 +96,7 @@ export type TextToolbarProps = Omit<React.ComponentPropsWithRef<'div'>, 'childre
 const keepSelection = (event: React.MouseEvent) => event.preventDefault()
 
 /**
- * The toolbar for selected words (§9.20), first in the AnnotatedText it acts
+ * The toolbar for selected words, first in the AnnotatedText it acts
  * on. On a wide window it stands at the top of the text, its buttons off
  * until words are selected, and then stays at the window's top as the text
  * scrolls. On a phone it comes to the window's foot once words are selected.
@@ -183,7 +183,7 @@ export type TextToolbarButtonProps = Omit<ToolbarButtonProps, 'disabled'> & {
 }
 
 /**
- * Something to do with selected words (§9.20): a ToolbarButton that is off
+ * Something to do with selected words: a ToolbarButton that is off
  * while there are none. `variant` is `outline`, so its label stays beside its
  * icon on a phone; give an icon-only one a `text`.
  */

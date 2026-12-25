@@ -12,17 +12,7 @@ import type { EmailScope, Read } from './scope'
 import type { Style } from './styles'
 
 /**
- * The URL a button prints after its label, "Label (URL)" (§7.6,
- * button.module.css): cleaned as §7.6 cleans it (no protocol, `www.`,
- * tracking parameters or trailing slash), or as written where it isn't a
- * web address (a `mailto:`).
- */
-export function buttonPrintUrl(href: string): string {
-  return cleanUrl(href) ?? href
-}
-
-/**
- * The URL a link prints after its text, "(URL)" (§7.6.1, utils/printUrl.ts),
+ * The URL a link prints after its text, "(URL)" (utils/printUrl.ts),
  * cleaned, at any length: the web prints only URLs of up to 30 characters
  * and sends longer ones to a lettered link note the page collects, which an
  * email has no place for, and a printed email may be posted as a letter,
@@ -42,7 +32,7 @@ export function linkPrintUrl(href: string, children: React.ReactNode): string | 
 }
 
 /**
- * `type-url` (utils/type.module.css), a print-only role: the mono face at
+ * `typeUrl` (utils/type.module.css), a print-only role: the mono face at
  * `--fgd-font-size-url` (8 pt), leading 1.25, breaking anywhere, even in a
  * row that doesn't wrap (a long URL prints whole). Its case is the URL's
  * own, even inside caps: a URL's path is case-sensitive.

@@ -188,6 +188,15 @@
     color: var(--primary12);
   }
 
+  /* Words for the screen alone, and for paper alone in their place. */
+  .onScreen {
+    display: contents;
+  }
+
+  .onPaper {
+    display: none;
+  }
+
   /* Viewport fallback: the key column from --md-n-above; 3 / gutter / 7 from --lg-n-above. */
   @media (--md-n-above) {
     .entry,
@@ -443,6 +452,14 @@
       stroke-width: var(--fgd-print-trail-stroke);
       stroke-dasharray: var(--fgd-print-trail-dash) var(--fgd-print-trail-gap);
       stroke-linecap: butt;
+    }
+
+    .onScreen {
+      display: none;
+    }
+
+    .onPaper {
+      display: contents;
     }
 
     .dateHead {

@@ -6,7 +6,7 @@
 
 ### companionField
 
-The companion field of a page ground \[D177], e.g. `companionField('tide')` is `royal`.
+The companion field of a page ground, e.g. `companionField('tide')` is `royal`.
 
 **Parameters:**
 
@@ -22,31 +22,31 @@ type ReturnValue = 'forest' | 'leaf' | 'amber' | 'clay' | 'pink' | 'royal' | 'br
 
 ### Ground
 
-The ground scope component (§1.11.5). Writes data-ground, data-tone and
+The ground scope component. Writes data-ground, data-tone and
 data-scheme (and data-theme where the scope fixes its mode or is a light
-island \[D149]), adds the scale classes for the preset's defaults or the
+island), adds the scale classes for the preset's defaults or the
 overrides, paints `--role-ground`, publishes `--role-edge`, draws the
 seam on bands and the edge on fields, and provides the scope to
-descendants through React context \[D148, D178].
+descendants through React context.
 
 **Ground Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                         |
-| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| action    | `'amber' \| 'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Override the scope's action scale.                                                                                                                                                                                                                                                                  |
-| density   | `Density`                                                                                                                                                                                                                                                                                                                                  | -       | Written as `data-density`; inherited by the scope, so never defaulted.                                                                                                                                                                                                                              |
-| framed    | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                                   |
-| kind      | `'band' \| 'field' \| 'face'`                                                                                                                                                                                                                                                                                                              | -       | `band` (default): a full-bleed section or the page root, drawing its&#xA;`--role-seam` rule top and bottom (visible only on the night band in&#xA;dark mode \[D179]). `field`: an inset, fixed-mode surface with a radius&#xA;and a `--primary12` edge. `face`: a nested card face, plate or panel. |
-| onMedia   | `true`                                                                                                                                                                                                                                                                                                                                     | -       | -                                                                                                                                                                                                                                                                                                   |
-| preset    | `BandPreset \| 'forest' \| 'leaf' \| 'amber' \| 'clay' \| 'pink' \| 'royal' \| 'brick' \| 'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather' \| 'night'`                                                                                                                                             | -       | A page ground (`paper` default, `white`, or one pastel per page:&#xA;`tide`, `meadow`, `pollen`, `apricot`, `rose`, `heather`), which follows&#xA;the page mode; or `night`, always dark, for the footer and the media hero&#xA;only \[D176, D177].                                                 |
-| primary   | `'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Override the preset's primary. Inside tinted or solid scopes, only a&#xA;pairing that §2's matrix verifies \[D128].                                                                                                                                                                                 |
-| secondary | `'amber' \| 'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Override the preset's secondary.                                                                                                                                                                                                                                                                    |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                 |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| action    | `'amber' \| 'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Override the scope's action scale.                                                                                                                                                                                                                                                          |
+| density   | `Density`                                                                                                                                                                                                                                                                                                                                  | -       | Written as `data-density`; inherited by the scope, so never defaulted.                                                                                                                                                                                                                      |
+| framed    | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                           |
+| kind      | `'band' \| 'field' \| 'face'`                                                                                                                                                                                                                                                                                                              | -       | `band` (default): a full-bleed section or the page root, drawing its&#xA;`--role-seam` rule top and bottom (visible only on the night band in&#xA;dark mode). `field`: an inset, fixed-mode surface with a radius&#xA;and a `--primary12` edge. `face`: a nested card face, plate or panel. |
+| onMedia   | `true`                                                                                                                                                                                                                                                                                                                                     | -       | -                                                                                                                                                                                                                                                                                           |
+| preset    | `BandPreset \| 'forest' \| 'leaf' \| 'amber' \| 'clay' \| 'pink' \| 'royal' \| 'brick' \| 'paper' \| 'white' \| 'tide' \| 'meadow' \| 'pollen' \| 'apricot' \| 'rose' \| 'heather' \| 'night'`                                                                                                                                             | -       | A page ground (`paper` default, `white`, or one pastel per page:&#xA;`tide`, `meadow`, `pollen`, `apricot`, `rose`, `heather`), which follows&#xA;the page mode; or `night`, always dark, for the footer and the media hero&#xA;only.                                                       |
+| primary   | `'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Override the preset's primary. Inside tinted or solid scopes, only a&#xA;pairing whose contrast is checked.                                                                                                                                                                                 |
+| secondary | `'amber' \| 'pink' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Override the preset's secondary.                                                                                                                                                                                                                                                            |
 
 ## Additional Types
 
 ### BandPreset
 
-The presets a full-bleed band takes: the page grounds, and `night` for the footer and the media hero \[D177].
+The presets a full-bleed band takes: the page grounds, and `night` for the footer and the media hero.
 
 ```typescript
 type BandPreset =
@@ -55,7 +55,7 @@ type BandPreset =
 
 ### companionFields
 
-Each page ground's companion field \[D177], which replaces the inverse
+Each page ground's companion field, which replaces the inverse
 pairs: the dark field for "inverse" placements and the Dialog's solid
 cover.
 
@@ -80,7 +80,7 @@ type FieldPreset = 'forest' | 'leaf' | 'amber' | 'clay' | 'pink' | 'royal' | 'br
 
 ### fieldPresets
 
-The seven fields \[D177]: inset, fixed-mode surfaces with a radius and a
+The seven fields: inset, fixed-mode surfaces with a radius and a
 `--primary12` edge, never full-bleed. `kind="field"` only.
 
 ```typescript
@@ -95,7 +95,7 @@ type ground = ground;
 
 ### GroundKind
 
-Ground's structural axis \[D178]: a full-bleed `band` (a page ground, or
+Ground's structural axis: a full-bleed `band` (a page ground, or
 the `night` band), an inset `field`, or a nested `face` (card face, plate,
 panel).
 
@@ -105,7 +105,7 @@ type GroundKind = 'band' | 'field' | 'face';
 
 ### GroundPreset
 
-Every v1 preset (§1.4.2) \[D180].
+Every v1 preset.
 
 ```typescript
 type GroundPreset =
@@ -130,7 +130,7 @@ type GroundPreset =
 ### GroundProps
 
 Props for Ground: `section` props, `render`, the kind and its preset, the
-scale overrides and the density. A discriminated union on `kind` \[D178]:
+scale overrides and the density. A discriminated union on `kind`:
 a field preset outside `kind="field"`, `night` as a field, `night` as a
 face other than `onMedia`, and deferred or retired presets are type
 errors. Page grounds always follow the mode, so a pastel can never be a
@@ -169,9 +169,9 @@ type PageGroundPreset =
 
 ### pageGroundPresets
 
-The eight page grounds \[D176]: follows-mode bands (or faces), painting the
+The eight page grounds: follows-mode bands (or faces), painting the
 same step in both modes. A page has at most one pastel, as its page
-ground, with `paper` and `white` as its secondary bands \[D179].
+ground, with `paper` and `white` as its secondary bands.
 
 ```typescript
 type pageGroundPresets = [
@@ -194,7 +194,7 @@ type PastelPreset = 'tide' | 'meadow' | 'pollen' | 'apricot' | 'rose' | 'heather
 
 ### pastelPresets
 
-The six step-3 pastel page grounds \[D176].
+The six step-3 pastel page grounds.
 
 ```typescript
 type pastelPresets = ['tide', 'meadow', 'pollen', 'apricot', 'rose', 'heather'];
@@ -202,7 +202,7 @@ type pastelPresets = ['tide', 'meadow', 'pollen', 'apricot', 'rose', 'heather'];
 
 ### presetDefaults
 
-§1.4.2: defaults primary × secondary; action. Amber is the action on every page ground \[D176].
+Defaults: primary × secondary; action. Amber is the action on every page ground.
 
 ```typescript
 type presetDefaults = Record<GroundPreset, PresetDefaults>;

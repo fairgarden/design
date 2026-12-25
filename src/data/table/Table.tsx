@@ -109,7 +109,7 @@ const ColumnContext = React.createContext<number>(-1)
 type TableStrategyProps =
   | {
       /**
-       * The responsive strategy (§8.2), one per table. `stack` (default, for
+       * The responsive strategy, one per table. `stack` (default, for
        * records): below 768 px of the table's width each row becomes a block,
        * its row header over a leader list of header → value. `fit`: ≤ 4 short
        * columns, a table at every width. `scroll`: comparison matrices; the
@@ -154,7 +154,7 @@ type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
   onSolid?: boolean
   /**
    * Primary Radix scale: every rule, text and the row bar. Never defaulted;
-   * omitted, it inherits the scope [D133].
+   * omitted, it inherits the scope.
    */
   primary?: TableVariants['primary']
   /** Secondary Radix scale: unused by the table itself. Never defaulted. */
@@ -167,7 +167,7 @@ type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
   scrollCue?: React.ReactNode
   /**
    * Notes below the table, kept in its own notes block: "Source:" and
-   * "Note:" lines in `type-small` and lettered cell notes (§8.12). Define
+   * "Note:" lines in `typeSmall` and lettered cell notes. Define
    * "—" (empty cell) here.
    */
   notes?: React.ReactNode
@@ -176,7 +176,7 @@ type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
 /**
  * A three-rule data table: a `--border-size-2` `--primary12` frame above and
  * below, a `--border-size-1` `--primary12` header rule and hairline row rules,
- * with no verticals and no zebra stripes [D83]. More than 10 body rows switch
+ * with no verticals and no zebra stripes. More than 10 body rows switch
  * to the five-row cadence. Text cells wrap and are never truncated; numbers
  * are right-aligned lining tabular figures; an empty cell shows "—".
  *
@@ -258,15 +258,15 @@ export function Table(props: TableProps) {
 
 /** Props for TableCaption: `caption` props plus the label and the scope note. */
 export type TableCaptionProps = React.ComponentPropsWithRef<'caption'> & {
-  /** The table label, e.g. "Table 2", in `type-data`. */
+  /** The table label, e.g. "Table 2", in `typeData`. */
   label?: React.ReactNode
-  /** A scope note for units or time zone, in `type-caption`. */
+  /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode
 }
 
 /**
  * The caption block above the table: label ("Table 2"), title (the
- * children, `type-subhead`) and an optional scope note. It stays in view
+ * children, `typeSubhead`) and an optional scope note. It stays in view
  * while a wide table scrolls.
  */
 export function TableCaption(props: TableCaptionProps) {
@@ -388,7 +388,7 @@ export type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
   CellCommonProps & {
     /**
      * Makes the column header a sort button: its label keeps the header's
-     * caps [D165], a ▲ or ▼ follows it (in a `numeric` column it leads, so
+     * caps, a ▲ or ▼ follows it (in a `numeric` column it leads, so
      * the label ends on its figures' edge), and `aria-sort` carries the state.
      */
     sort?: TableSort
@@ -403,9 +403,9 @@ export type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
   }
 
 /**
- * A header cell. In the head it is a column header (`type-label` caps,
+ * A header cell. In the head it is a column header (`typeLabel` caps,
  * bottom-aligned, aligned like its data; put units here, "Mass (kg)"); in
- * the body or foot it is a row header (`type-body-ui` at weight 600).
+ * the body or foot it is a row header (`typeBodyUi` at weight 600).
  */
 export function TableHeaderCell(props: TableHeaderCellProps) {
   const {
@@ -474,7 +474,7 @@ export type TableCellProps = React.ComponentPropsWithRef<'td'> &
     label?: React.ReactNode
   }
 
-/** A data cell in `type-body-ui` with lining tabular figures. Never leave one blank: write "—" and define it in the notes. */
+/** A data cell in `typeBodyUi` with lining tabular figures. Never leave one blank: write "—" and define it in the notes. */
 export function TableCell(props: TableCellProps) {
   const { numeric, optional, label, className, children, ...rest } = props
   const section = React.useContext(SectionContext)

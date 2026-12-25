@@ -21,7 +21,7 @@ export function AnnouncementBarBars() {
         aria-label="Announcement"
         dismissLabel="Dismiss announcement"
       >
-        The visitor center is closed 24–26 December.
+        The visitor center is closed December 24–26.
       </AnnouncementBar>
       <AnnouncementBar
         voice="mono"

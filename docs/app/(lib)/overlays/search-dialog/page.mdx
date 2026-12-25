@@ -1,16 +1,22 @@
 # Search Dialog
 
-The header search for a site with a search index: a field-like trigger that grows into a modal search dialog and shrinks back. It's built on `@fairgarden/docs`: it calls the engine's `useSearch` over your sitemap and shows its results. Where a site has no index, use the Search `trigger` kind instead.
+The search of a documentation site, opened from its header or with ⌘K, over the whole page.
+
+import { DemoSearchDialogBasic } from './demos/basic'
+
+<DemoSearchDialogBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SearchDialog } from '@fairgarden/design/overlays/search-dialog'
 ```
 
-Install `@fairgarden/docs` to use it. It's an optional peer dependency, and only Search Dialog, Code Block and Demo import it.
+It searches the site’s own index, which `@fairgarden/docs` builds, so install that to use it. It is an optional peer dependency. A site without such an index takes [Search](../../forms/search/page.mdx) with `kind="trigger"`.
 
-The trigger looks like a field: a magnifier, the label in `--role-muted` and, with `keyboardShortcut`, a ⌘K or Ctrl K key cap from 1024 px. The cap's box is in the server HTML, sized for "Ctrl K", and the label reserves 64 px, so neither the platform's label arriving after hydration nor the web font arriving changes the trigger's width, even where it sizes to its content, as in the Navigation Bar. Pressing it runs the expanding box's morph into the dialog. Below 768 px the dialog is the full-screen sheet, square and frameless. From 768 px it is the centered panel in the Dialog's `wide` width. Both have a "Close search" button at the end of the input row; from 1024 px, with `keyboardShortcut`, an esc key cap that closes takes its place. The page stays visible, inert and scroll-locked, with no tint.
+With `keyboardShortcut`, ⌘K or Ctrl K opens it as well. The trigger looks like a field, and grows into the dialog.
 
-SearchDialog takes the sitemap loader `useSearch` takes and builds the index when it mounts, so it's ready by the time someone opens the dialog. Each change to the input runs the engine's search, with at most five results per group. The results show under sticky group labels, with one icon per result type, matches marked by weight, and a stats row. A row is a link to the engine's URL for it (`buildResultUrl`). Choosing one closes the dialog and calls `onNavigate`, so a framework router can take over. Without `onNavigate` the link navigates natively.
+Pass the loader of your sitemap as `sitemap`. The index is built when the page loads, so it is ready by the time somebody opens the dialog. Each result is a link. Choosing one closes the dialog and calls `onNavigate`, where your router can take over. Without `onNavigate` the browser follows the link.
 
 ```tsx
 'use client'
@@ -25,7 +31,7 @@ export function HeaderSearch() {
       sitemap={() => import('./sitemap')}
       onNavigate={(href) => router.push(href)}
       closeLabel="Close search"
-      emptyText={(query) => `No results for '${query}'`}
+      emptyText={(query) => `No results for “${query}”`}
       statusText={(count, elapsed) => `Found ${count} in ${elapsed}`}
       keyboardShortcut
       keyLabels={{ control: 'Ctrl', escape: 'esc' }}
@@ -34,27 +40,43 @@ export function HeaderSearch() {
 }
 ```
 
-## Searching these docs
+The demo at the top searches these docs. Type “button” to see groups and the line of statistics, or a word with no match to see what it says then. The arrow keys move through the results, and Enter opens one. Escape, the “Close search” button or a press outside closes the dialog.
 
-import { DemoSearchDialogBasic } from './demos/basic'
-
-<DemoSearchDialogBasic.Title />
-
-This one searches these docs. Press the trigger. Focus lands in the input. Arrow keys move the highlight, which starts on the first result, and Enter goes to that page. Escape, the "Close search" button or a press outside the panel closes the dialog, and focus returns to the trigger. Type "button" to see groups and the stats row, or a word with no match to see the empty status. This demo leaves `keyboardShortcut` off, because a page has one ⌘K listener, and here it belongs to the header's search.
-
-<DemoSearchDialogBasic />
-
-[See Demo](./demos/basic/)
+That demo leaves `keyboardShortcut` off. A page has one listener for ⌘K, and here it belongs to the search in the header.
 
 ## Results and timing
 
-Before typing, the list shows the engine's default results, the site's first ten pages. Results for a new query replace the list as soon as they arrive. An empty result waits `emptyDelay` (400 ms) first, so "No results" never flashes while someone is still typing. After the dialog closes, the list goes back to the default results. The stats row reads "Found 12 in 0.4ms" and keeps its height while hidden. The empty message and the stats row are live regions, so screen readers announce them. Outside production builds, each row also shows its score (`showScores`).
+Before anything is typed, the list shows the site’s first ten pages. New results replace it as soon as they come, and an empty list waits a moment (`emptyDelay`, 400 ms), so it doesn’t flash between keys. The line of statistics (“Found 12 in 0.4ms”) and the message for no results are read out. While you develop, each row also shows its score (`showScores`).
 
-`searchOptions` passes options to `useSearch` over the defaults (`maxDefaultResults: 10`, `tolerance: 1`, `limit: 20`, `enableStemming: true`). Its `searchBy` replaces the options each query runs with, `{ groupBy: { properties: ['group'], maxResult: 5 } }`.
+`searchOptions` passes options to the engine’s search, over the defaults: `maxDefaultResults: 10`, `tolerance: 1`, `limit: 20` and `enableStemming: true`. Its `searchBy` replaces what each query runs with: `{ groupBy: { properties: ['group'], maxResult: 5 } }`.
 
-Opening takes 333 ms and closing 200 ms. Only the frame moves, and nothing fades. The input's focus ring appears in place as the box lands, never before, so it can't run ahead of the frame. A second open or close within 100 ms is ignored. Under reduced motion, in forced colors or print, in a browser without View Transitions, with `morph={false}`, or where `--fgd-outline-morph: none` applies to the trigger (the shared switch), the dialog opens and closes at once.
+Opening takes 333 ms and closing 200 ms. The dialog opens and closes at once under reduced motion, in forced colors, in a browser without View Transitions, and with `morph={false}` or `--fgd-outline-morph: none`. It is an [Expanding Box](../../foundations/expanding-box/page.mdx).
 
-In print, neither the trigger nor the dialog shows.
+## System
+
+<Rules>
+
+<Rule id="SEARCH-DIALOG-1">**A site has one, in its header, over its whole index.** What narrows the page in view is a [Filter Bar](../../data/filter-bar/page.mdx) or a [Search](../../forms/search/page.mdx) on that page.</Rule>
+
+<Rule id="SEARCH-DIALOG-2">**The trigger looks like a field, and keeps its width.** It is 40 px tall, with a magnifier, its label in muted ink and a key cap. The cap has its room before its letters are known, so nothing beside it moves as the page loads.</Rule>
+
+<Rule id="SEARCH-DIALOG-3">**One search on a page answers ⌘K.** Ctrl K does the same. The trigger shows the keys from 1024 px, so nobody has to know them already.</Rule>
+
+<Rule id="SEARCH-DIALOG-4">**The first result is highlighted from the start.** Enter goes to it, and focus never leaves the input.</Rule>
+
+<Rule id="SEARCH-DIALOG-5">**Results stand in groups, five to each at most.** A group’s label stays at the top while its rows scroll under it, and every row has an icon for the kind of thing it is.</Rule>
+
+<Rule id="SEARCH-DIALOG-6">**“No results” waits until somebody stops typing.** It comes 400 ms after the last change, as a plain sentence.</Rule>
+
+<Rule id="SEARCH-DIALOG-7">**One way to close it is always in view.** That is a “Close search” button, or an esc key cap from 1024 px where the shortcut is on.</Rule>
+
+<Rule id="SEARCH-DIALOG-8">**On a phone it keeps the page’s margin on every side.** So it has its frame and its corners there too, unlike a [Dialog](../dialog/page.mdx). From 768 px it is 66 characters wide, 24 px below the top of the window.</Rule>
+
+<Rule id="SEARCH-DIALOG-9">**None of it prints.** Neither does its trigger.</Rule>
+
+</Rules>
+
+See also [SEARCH-3](../../forms/search/page.mdx#SEARCH-3) (letters that match are bold), [SEARCH-4](../../forms/search/page.mdx#SEARCH-4) (finding nothing is no error) and [OVERLAY-9](../../system/overlays/page.mdx#OVERLAY-9) (the page behind is never dimmed).
 
 ## API Reference
 
@@ -69,8 +91,6 @@ import { TypesSearchDialog, TypesSearchDialogAdditional } from './types'
 <TypesSearchDialogAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.10 (search) [D194], with the expanding box and the Dialog's sheet (§10.14).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

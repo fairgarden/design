@@ -1,12 +1,18 @@
 # Chip
 
-The removable chip: a chosen value with its × in its own hit area. The Combobox's multiple selection and filter UIs that list the active filters share it; the filter chip that toggles a filter is the Toggle's `chip` variant.
+A value somebody has chosen, with a × that takes it off again: a filter in use, or one of several picks in a [Combobox](../../forms/combobox/page.mdx).
+
+import { DemoChipBasic } from './demos/basic'
+
+<DemoChipBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Chip } from '@fairgarden/design/actions/chip'
 ```
 
-The chip is `--size-px-7` tall with a 1.5 px `--role-rule` edge and the label in `type-body-ui`. `onRemove` adds the × (`close`, inline tier) in a 44 px target with its own focus ring; `removeLabel` names it, with the value in it ("Remove Oak Savanna"). A chip without `onRemove` shows the value alone. Sets wrap; they scroll sideways only inside a `rail` Scroll Area.
+`onRemove` adds the ×, and `removeLabel` names it, with the value in it (“Remove Oak Savanna”). Without `onRemove` the chip only shows the value. For a chip that turns a filter on and off, use a [Toggle](../toggle/page.mdx) with `variant="chip"`.
 
 ## Removable chips
 
@@ -14,7 +20,7 @@ import { DemoChipRemovable } from './demos/removable'
 
 <DemoChipRemovable.Title />
 
-Hovering the × steps the glyph to the next stroke weight; pressing fills its cell with the inverse pair. `disabled` mutes the label and ×, and draws the edge as fine dots, never a faded chip. On forest the edge and label take the field's one ink.
+The × answers the pointer by itself: heavier under it, filled while pressed. `disabled` mutes the label and the ×, and draws the edge in fine dots. On `forest` the edge and label take the field’s one ink.
 
 <DemoChipRemovable />
 
@@ -22,11 +28,27 @@ Hovering the × steps the glyph to the next stroke weight; pressing fills its ce
 
 ## Composing it
 
-A composed component that renders chips on its own Base UI parts passes them through `render` and `removeRender` (for example the Combobox's `Chip` and `ChipRemove`), or applies `chipParts` to them, so the look stays in one module.
+To put the chip’s look on parts of your own, pass them as `render` and `removeRender`, as the Combobox does with its `Chip` and `ChipRemove`. Or apply `chipParts` to them.
 
-## In print
+## System
 
-Chips print as words: the edge and × drop.
+<Rules>
+
+<Rule id="CHIP-1">**A Chip is a value somebody chose and can take off again.** What switches a filter is a [Toggle](../toggle/page.mdx), a topic is a [Tag](../../feedback/tag/page.mdx) and a state is a [Badge](../../feedback/badge/page.mdx).</Rule>
+
+<Rule id="CHIP-2">**It is a quiet pill.** 32 px tall, with a 1.5 px `--role-rule` edge, no fill and no color of its own.</Rule>
+
+<Rule id="CHIP-3">**Only the × can be pressed.** It has a 44 px target and a focus ring of its own, inside the chip. Pressing the words does nothing.</Rule>
+
+<Rule id="CHIP-4">**When a chip goes, focus moves to the next one’s ×.** For that a set stands in a list or a `group`. When the last one goes, the page says where focus goes.</Rule>
+
+<Rule id="CHIP-5">**A set wraps.** It scrolls sideways only inside a `rail` [Scroll Area](../../data/scroll-area/page.mdx). A value too long for its row ends in an ellipsis, and wraps on a phone.</Rule>
+
+<Rule id="CHIP-6">**On paper a chip is its words.** The edge and the × are left out.</Rule>
+
+</Rules>
+
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [STATE-5](../../system/states/page.mdx#STATE-5) (disabled is a dotted edge and muted ink), [ACCESS-5](../../system/accessibility/page.mdx#ACCESS-5) (a small control has a large hit area) and [DRAWING-11](../../system/drawing/page.mdx#DRAWING-11) (× takes something off a list, and never deletes it).
 
 ## API Reference
 
@@ -35,8 +57,6 @@ import { TypesChip } from './types'
 <TypesChip />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.11 (badge, tag and chip) and §9.4 (the filter chip).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -25,7 +25,7 @@ import { POPUP_CLEARANCE_PX, POPUP_OFFSET_PX } from './tokens'
  * (§10.1, §1.11.9) [D139].
  */
 
-/** The attributes every overlay root writes: a `white` scope that follows the page mode [D139]. */
+/** The attributes every overlay root writes: a `white` scope that follows the page mode. */
 export const overlayAttributes = toScopeAttributes(overlayScope)
 
 const overlayDefaults = presetDefaults[overlayScope.ground]
@@ -33,7 +33,7 @@ const overlayDefaults = presetDefaults[overlayScope.ground]
 /**
  * The popup's color axes: the explicit props, else the overlay preset's
  * defaults. Computed, never CVA defaults, so the classes mark a new scope
- * root the way Ground's do [D133].
+ * root the way Ground's do.
  */
 export function overlayScales(
   primary: PrimaryScale | null | undefined,
@@ -70,14 +70,14 @@ export function OverlayScope({ children }: { children?: React.ReactNode }) {
 }
 
 /**
- * The anchored-panel offset from the trigger, `--fgd-popup-offset` (8 px,
- * §9.1, §10.1). Base UI positions in JavaScript, so the token is restated.
+ * The anchored-panel offset from the trigger, `--fgd-popup-offset` (8 px).
+ * Base UI positions in JavaScript, so the token is restated.
  */
 export const OVERLAY_SIDE_OFFSET = POPUP_OFFSET_PX
 
 /**
  * Viewport clearance before a panel flips or shifts: `--fgd-popup-clearance`
- * (16 px, the base `--fgd-space-margin`, §10.1).
+ * (16 px, the base `--fgd-space-margin`).
  */
 export const OVERLAY_COLLISION_PADDING = POPUP_CLEARANCE_PX
 

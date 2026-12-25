@@ -15,11 +15,11 @@ every price, never mark a sale with red alone, and never hide fees.
 
 **Pricing Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kind\*    | `PricingKind`                                                                                                                                                                                                                                                                                                                                      | -       | Required. `inline`: "From $49" in running text, figure bold. `menu`: a&#xA;mono figure on its own line or at a leader row's end (§12.13). `sale`:&#xA;the struck original in `--role-muted`, the current price bold, then&#xA;"Save $300" as a word. `tiers`: 2–4 plans as faced cards, stacked, as&#xA;columns from 1024 px of container. `matrix`: rows × columns of prices&#xA;in a table, one block per row below 360 px of container. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: prices, strikes, frames and checks. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                                                                      |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the tier Radio's selection (`--role-select`) and&#xA;the badge. Never defaulted.                                                                                                                                                                                                                                                                                                                                    |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| kind\*    | `PricingKind`                                                                                                                                                                                                                                                                                                                                      | -       | Required. `inline`: "From $49" in running text, figure bold. `menu`: a&#xA;mono figure on its own line or at a leader row's end. `sale`:&#xA;the struck original in `--role-muted`, the current price bold, then&#xA;"Save $300" as a word. `tiers`: 2–4 plans as faced cards, stacked, as&#xA;columns from 1024 px of container. `matrix`: rows × columns of prices&#xA;in a table, one block per row below 360 px of container. |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: prices, strikes, frames and checks. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                     |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the tier Radio's selection (`--role-select`) and&#xA;the badge. Never defaulted.                                                                                                                                                                                                                                                                                                                           |
 
 ### PricingAction
 
@@ -29,12 +29,12 @@ or the word "Unavailable". Prints as "Label (short URL)".
 ### PricingAmount
 
 The figure, in data numerals: bold in body text (inline, sale), mono
-(menu), `type-stat-compact` in a tier.
+(menu), `typeStatCompact` in a tier.
 
 ### PricingAsOf
 
-The provenance line, "Prices as of 1 Sep 2026 (short URL)": `type-caption`
-after a tier set or matrix, on screen and in print (§12.9, P10).
+The provenance line, "Prices as of 1 Sep 2026 (short URL)": `typeCaption`
+after a tier set or matrix, on screen and in print.
 
 ### PricingCell
 
@@ -59,7 +59,7 @@ edge; its `data-disabled` marks the tier unavailable (then say
 
 ### PricingCurrency
 
-The currency sign: with the figure inline; `type-caption` beside a tier's figure.
+The currency sign: with the figure inline; `typeCaption` beside a tier's figure.
 
 ### PricingFeature
 
@@ -71,7 +71,7 @@ The feature list, in full under each tier. Omit excluded features; never strike 
 
 ### PricingMatrix
 
-The price matrix: a §8.2 table (rows by species or size × retail and
+The price matrix: a table (rows by species or size × retail and
 wholesale columns) with `--role-rule` row rules and a `line-double-hair`
 total rule above the `tfoot` (the minimum order). Author `thead`,
 `tbody` and `tfoot`; use `PricingCell` with a `label` so each value keeps
@@ -86,7 +86,7 @@ its column name when rows become blocks below 360 px of container.
 ### PricingPeriod
 
 The period or unit, e.g. "/ month", after a thin space the part adds; on
-the figure's line, `type-caption` in a tier.
+the figure's line, `typeCaption` in a tier.
 
 ### PricingPrice
 
@@ -123,7 +123,7 @@ technology. Put a `PricingPrice` inside.
 
 ### PricingSummary
 
-The one-line summary: `type-body-ui` in `--primary12`.
+The one-line summary: `typeBodyUi` in `--primary12`.
 
 ### PricingTier
 
@@ -151,7 +151,7 @@ in a `RadioGroup` and put each tier's `Radio` in its `PricingChoice`.
 
 ### PricingTierName
 
-The plan's name: `type-itemhead` in `--primary12`. Renders `<h3>`.
+The plan's name: `typeItemhead` in `--primary12`. Renders `<h3>`.
 
 ## Additional Types
 
@@ -213,7 +213,7 @@ type PricingFeaturesProps = useRender.ComponentProps<'ul'>;
 
 ### PricingKind
 
-The five pricing builds (§12.9).
+The five pricing builds.
 
 ```typescript
 type PricingKind = 'inline' | 'menu' | 'sale' | 'tiers' | 'matrix';

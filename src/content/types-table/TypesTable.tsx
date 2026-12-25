@@ -50,7 +50,7 @@ export const typesTable = cva(styles.base, {
 
 /** Props for TypesTable: what the types factories hand their `TypesTable`, plus the scales. */
 export type TypesTableProps = EngineTypesTableProps<{
-  /** Primary scale: rules, labels, type inks, focus ring. Never defaulted [D133]. */
+  /** Primary scale: rules, labels, type inks, focus ring. Never defaulted. */
   primary?: PrimaryScale
   /** Secondary scale: keyword inks in the signatures. Never defaulted. */
   secondary?: RadixScale

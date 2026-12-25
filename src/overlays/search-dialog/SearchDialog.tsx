@@ -156,7 +156,7 @@ type SearchDialogOwnProps = {
   /**
    * Primary Radix scale: frame, labels, highlighted row, focus ring. Never
    * defaulted; omitted, the trigger inherits the scope and the popup takes
-   * the `white` overlay preset's default [D133, D139].
+   * the `white` overlay preset's default.
    */
   primary?: SearchDialogVariants['primary']
   /** Secondary Radix scale. Never defaulted. */
@@ -164,10 +164,10 @@ type SearchDialogOwnProps = {
   /** On the trigger. */
   className?: string
   /**
-   * The expanding box's morph between the trigger and the dialog [D194].
+   * The expanding box's morph between the trigger and the dialog.
    * Default `true`; `false` opens and closes the dialog at once. It also
    * honours the shared switch, `--fgd-outline-morph: none` on the trigger
-   * or an ancestor, and a 0 duration token (§9.14, §9.17) [D204].
+   * or an ancestor, and a 0 duration token.
    */
   morph?: boolean
 }

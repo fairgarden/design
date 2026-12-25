@@ -18,9 +18,9 @@ searchable lists and Radio for 2–4 visible options.
 | aria-label  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Names the trigger when no visible label exists. Prefer a `FieldLabel`.                                                                                                                                                                                                                                                                                           |
 | items       | `SelectItems<Value>`                                                                                                                                                                                                                                                                                                                               | -       | The options (or titled groups). Rendered as items unless `children`&#xA;are given; always used to show the chosen option's label.                                                                                                                                                                                                                                |
 | morph       | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The outline morph: the focus ring grows into the popup's frame as it&#xA;opens and shrinks back as it closes; opened by pointer (no ring), the&#xA;field edge grows instead. Instant under reduced motion; off in forced&#xA;colors and print, and wherever `--fgd-outline-morph: none` applies.&#xA;Default `true`; `false` opens and closes the popup at once. |
-| placeholder | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Shown in --role-muted while nothing is chosen; end it with "…".                                                                                                                                                                                                                                                                                                  |
-| plate       | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The trigger's face becomes a nested `white` scope; patterned grounds only (§10.1).                                                                                                                                                                                                                                                                               |
-| primary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: trigger edge, value, chevron and focus ring. Never&#xA;defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                   |
+| placeholder | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Shown in --role-muted while nothing is chosen; end it with "…". Not printed: the box is empty on paper.                                                                                                                                                                                                                                                          |
+| plate       | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The trigger's face becomes a nested `white` scope; patterned grounds only.                                                                                                                                                                                                                                                                                       |
+| primary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: trigger edge, value, chevron and focus ring. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                           |
 | secondary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the underline variant's underline; the danger&#xA;scale while invalid.                                                                                                                                                                                                                                                                    |
 | variant     | `'outline' \| 'underline'`                                                                                                                                                                                                                                                                                                                         | -       | `outline` (default) is the boxed field; `underline` is the trigger&#xA;over a --role-accent underline that hugs its content.                                                                                                                                                                                                                                     |
 | children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Custom list content (`SelectItem`, `SelectGroup`, `SelectSeparator`) instead of `items`.                                                                                                                                                                                                                                                                         |
@@ -32,16 +32,16 @@ A titled group of items.
 
 **SelectGroup Props:**
 
-| Prop      | Type              | Default | Description                                             |
-| :-------- | :---------------- | :------ | :------------------------------------------------------ |
-| label     | `React.ReactNode` | -       | The group label, in `type-label` caps and --role-muted. |
-| className | `string`          | -       | -                                                       |
+| Prop      | Type              | Default | Description                                            |
+| :-------- | :---------------- | :------ | :----------------------------------------------------- |
+| label     | `React.ReactNode` | -       | The group label, in `typeLabel` caps and --role-muted. |
+| className | `string`          | -       | -                                                      |
 
 ### SelectItem
 
 One option: a `--fgd-size-hit` row. Highlighted rows take the `--primary4`
 soft fill and the `--border-size-2-25` start bar; the chosen row a leading ✓
-and `--font-weight-6` \[D145].
+and `--font-weight-6`.
 
 **SelectItem Props:**
 
@@ -74,7 +74,7 @@ Props for SelectGroup: Base UI Select.Group props plus its label.
 
 ```typescript
 type SelectGroupProps = {
-  /** The group label, in `type-label` caps and --role-muted. */
+  /** The group label, in `typeLabel` caps and --role-muted. */
   label: React.ReactNode;
   className?: string;
 };
@@ -118,7 +118,7 @@ A titled group of options; groups are divided by the popup's separator.
 
 ```typescript
 type SelectOptionGroup<Value = string> = {
-  /** The group label, set in `type-label` caps. */
+  /** The group label, set in `typeLabel` caps. */
   label: string;
   items: SelectOption<Value>[];
 };
@@ -139,7 +139,7 @@ type SelectProps<Value = string> = (
   items?: SelectItems<Value>;
   /** Custom list content (`SelectItem`, `SelectGroup`, `SelectSeparator`) instead of `items`. */
   children?: React.ReactNode;
-  /** Shown in --role-muted while nothing is chosen; end it with "…". */
+  /** Shown in --role-muted while nothing is chosen; end it with "…". Not printed: the box is empty on paper. */
   placeholder?: string;
   /** Class names for the trigger (the root part), added after the module's own. */
   className?: string;
@@ -147,7 +147,7 @@ type SelectProps<Value = string> = (
   'aria-label'?: string;
   /**
    * Primary Radix scale: trigger edge, value, chevron and focus ring. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?:
     | 'olive'

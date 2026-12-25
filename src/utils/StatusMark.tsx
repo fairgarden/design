@@ -17,10 +17,10 @@ export interface StatusMarkProps {
 }
 
 /**
- * A §1.5.4 status glyph beside its word, in its status scale: ● with a check
+ * A status glyph beside its word, in its status scale: ● with a check
  * in green, ▲ with ! in amber, ◆ with × in red, ○ with i in indigo, at the
  * inline tier (16 px). The word carries the meaning, the shape makes it
- * scannable in black and white, and the color is redundant [D15, D58].
+ * scannable in black and white, and the color is redundant.
  */
 export function StatusMark({ status, label = null, className }: StatusMarkProps) {
   const scope = useScopeAttributes()

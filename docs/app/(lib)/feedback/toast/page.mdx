@@ -1,20 +1,37 @@
 # Toast
 
-A brief confirmation ("3 items removed — Undo") or a non-blocking notice, docked as a full-width bar at the bottom edge.
+Word that something was done, with a way to take it back: “3 items removed”, Undo. It shows for a while in a bar at the foot of the window.
+
+import { DemoToastBasic } from './demos/basic'
+
+<DemoToastBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { ToastProvider, useToastManager } from '@fairgarden/design/feedback/toast'
 ```
 
-`ToastProvider` wraps the app and renders the bar: full width at the bottom viewport edge, a `white` scope that follows the page mode, with a `--border-size-2` `--primary12` rule on its top edge and content aligned to the page container. It never floats or stacks, and the page reserves no space for it. One toast shows at a time; while more wait, `queueText` counts them ("1 of 3"). It takes the words every toast shares: the region's `label`, the close button's `closeLabel` and what each status is called, `statusLabels`. It enters and leaves with a clip reveal from the bottom edge, never a fade, and is hidden in print.
+`ToastProvider` wraps the app and draws the bar. Put it in the root layout, once: a second one would dock its bar over the first. It takes the words every toast shares:
 
-Where something else is docked at the foot of the window, a [Docked Panel](../../overlays/docked-panel/page.mdx) or the bar of a [Text Toolbar](../../navigation/text-toolbar/page.mdx), the toast stands on that, so it never covers what somebody is about to press.
+```tsx
+<ToastProvider
+  label="Notifications"
+  closeLabel="Close"
+  statusLabels={{ info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' }}
+  queueText={(position, total) => `${position} of ${total}`}
+>
+  {children}
+</ToastProvider>
+```
 
-Mount it once, in the app shell: an app has one toast bar, so a feature or a demo never wraps its own provider, which would dock a second bar over the first. This site mounts it in its layout; the demo below and every [Code Block](../../content/code-block/page.mdx) copy confirmation use that one bar.
+`queueText` says how many toasts wait. In a server layout, put this in a client component of its own, since a function can’t be passed from the server.
 
-`useToastManager()` adds, updates and closes toasts with the rules applied. Neutral, info and success toasts close after at least 6 s, paused on hover, on focus and while the tab is hidden. Warning, danger and any toast with actions persist until acted on or dismissed, and danger is announced assertively. F6 moves focus to the bar and Esc dismisses the toast.
+`useToastManager()` then adds, updates and closes toasts from any component. Reuse an `id` to replace the toast that is showing, as copying a second [Code Block](../../content/code-block/page.mdx) does.
 
-Offer Undo instead of a confirmation dialog for reversible actions. Transient confirmations, such as a copy, go in a toast, never as inline text by the control. Errors that need fixing go inline, not in a toast.
+For a message that belongs to one part of the page, or that has to stay, use an [Alert](../alert/page.mdx).
+
+This site has the provider in its layout, and every demo here uses that one bar.
 
 ## Neutral, status and action toasts
 
@@ -22,11 +39,35 @@ import { DemoToastStatuses } from './demos/statuses'
 
 <DemoToastStatuses.Title />
 
-`status` adds the glyph in its status scale: info ○, success ●, warning ▲, danger ◆, each with its inner mark. `actions` are full-height text cells with title-case labels, divided by rules; they drop to a second row below 768 px. While an action runs, update it with `aria-busy` and an "-ing…" label. A destructive action sets `destructive: true`, which draws its label in `--role-danger-text`.
+`status` adds the status’s shape and color: info ○, success ●, warning ▲, danger ◆. `actions` are the buttons at the bar’s end. While one is at work, update the toast with `aria-busy` and a label such as “Removing…”. One that destroys something sets `destructive: true`, and its label is red.
 
 <DemoToastStatuses />
 
 [See Demo](./demos/statuses/)
+
+## System
+
+<Rules>
+
+<Rule id="TOAST-1">**What somebody needs later is never in a toast alone.** It goes by itself and doesn’t print, so that is on the page too. A toast by itself is for what is over once it is read, such as “Link copied”. It is never for marketing, such as a donation drive.</Rule>
+
+<Rule id="TOAST-2">**It says what was done, in one short sentence.** “3 items removed”. Up to three lines on a phone.</Rule>
+
+<Rule id="TOAST-3">**Undo takes the place of a question.** What can be undone is done at once, with Undo in the toast, instead of asking first in a dialog.</Rule>
+
+<Rule id="TOAST-4">**One shows at a time.** The others wait, and a count says how many there are: “1 of 3”.</Rule>
+
+<Rule id="TOAST-5">**It stays for 6 seconds at least.** The time stops while somebody points at it, focuses it or has another tab open. A warning, an error or a toast with an action stays until it is answered.</Rule>
+
+<Rule id="TOAST-6">**It never takes focus.** F6 goes to it and Escape closes it. Only `danger` is read out at once, the others wait for a pause.</Rule>
+
+<Rule id="TOAST-7">**It is a `white` bar as wide as the window.** It has a 2 px `--primary12` rule on top and square corners, and its words line up with the page’s content. What takes focus is scrolled clear of it ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)). The page has room past its end only for one that stays, so nothing moves as another goes.</Rule>
+
+<Rule id="TOAST-8">**Below 768 px its actions have a row of their own.** They are equal cells under a rule. From there on they stand between the words and the ×.</Rule>
+
+</Rules>
+
+See also [STATE-9](../../system/states/page.mdx#STATE-9) (a confirmation is a toast, not a state), [OVERLAY-14](../../system/overlays/page.mdx#OVERLAY-14) (what is wrong is said in its place) and [OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4) (what a toast stands on).
 
 ## API Reference
 
@@ -45,8 +86,6 @@ import { TypesToast, TypesToastAdditional } from './types'
 <TypesToastAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §10.17 (toast; transient confirmations, D200), §1.3.1 (docked bars, D25) and §1.5.15 (toast timing).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

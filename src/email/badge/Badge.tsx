@@ -17,7 +17,7 @@ type BadgeKindProps =
        * its edge and a contrast-ink label; on a scale with no step-9 text ink
        * (pink, red, crimson, gold, ruby, tomato) it takes the static fill.
        * `static`: the static fill, a `--secondary4` fill with a
-       * `--secondary11` edge and a `--primary12` label (§10.11). `sticker`: a
+       * `--secondary11` edge and a `--primary12` label. `sticker`: a
        * nested paper face with a ring and bold caps, the same on every
        * ground; one per module.
        */
@@ -28,7 +28,7 @@ type BadgeKindProps =
   | {
       variant?: never
       /**
-       * The status badge: a §1.5.4 glyph plus the word (children), on the
+       * The status badge: a glyph plus the word (children), on the
        * status fill with a status edge. Sets `secondary` to the status scale.
        */
       status: BadgeStatus
@@ -37,13 +37,13 @@ type BadgeKindProps =
   | {
       variant?: never
       status?: never
-      /** A count: a numeral in `type-data` in an outline pill at least 20 px wide. */
+      /** A count: a numeral in `typeData` in an outline pill at least 20 px wide. */
       numeric: true
     }
 
 /** Props for Badge: the kind (variant, status or numeric), the color axes and the label. */
 export type BadgeProps = BadgeKindProps & {
-  /** Primary Radix scale: the outline, sticker and count inks. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the outline, sticker and count inks. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the solid pill's fill (the accent or taxonomy scale). With `status`, the status scale replaces it unless passed. */
   secondary?: RadixScale
@@ -52,11 +52,11 @@ export type BadgeProps = BadgeKindProps & {
    * name the status. Default: none, since the word beside the glyph does.
    */
   statusLabel?: string
-  /** The label, authored in sentence case (badges keep caps [D160]); at most three words. */
+  /** The label, authored in sentence case (badges keep caps); at most three words. */
   children?: React.ReactNode
 }
 
-/** Scales with no step-9 text ink in a light scope (§1.4.7): a solid pill on them takes the static fill. */
+/** Scales with no step-9 text ink in a light scope: a solid pill on them takes the static fill. */
 const staticFillScales: ReadonlySet<RadixScale> = new Set<RadixScale>(['crimson', 'gold', 'pink', 'red', 'ruby', 'tomato'])
 
 // badge.module.css `.base`: --size-px-5 tall, a --border-size-1-5 edge, --radius-round.
@@ -65,7 +65,7 @@ const edge = borderPx['1-5']
 const glyphSize = sizePx[3]
 
 /**
- * The Badge (§10.11) in email: a static label in caps (`type-label`), 24 px
+ * The Badge in email: a static label in caps (`typeLabel`), 24 px
  * tall, `--radius-round`, in the web Badge's builds and colors, resolved
  * where it sits: an inline table span, centred on the line as the web's
  * inline-flex pill is, its label centred in it by a table cell.

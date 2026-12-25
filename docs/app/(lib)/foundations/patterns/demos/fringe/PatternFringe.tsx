@@ -6,7 +6,7 @@ import styles from './fringe.module.css'
  * The hatched fringe: jittered 1.5 px ticks hanging from the night band's
  * top edge, in its --primary12. A shaped edge sits only on a seam that tone
  * separates, so it shows in light mode only; in dark mode, print and forced
- * colors the band draws its straight seam rule instead [D179].
+ * colors the band draws its straight seam rule instead.
  */
 export function PatternFringe() {
   return (

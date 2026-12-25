@@ -1,12 +1,20 @@
 # Section Header
 
-The opener of an email section: the eyebrow or kicker, the heading, the lede and where to go next, in the web Section Header's builds.
+The top of a part of an email: what it is, its heading, why it matters, and where to see more.
+
+import { DemoEmailSectionHeaderBasic } from './demos/basic'
+
+<DemoEmailSectionHeaderBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SectionHeader } from '@fairgarden/design/email/section-header'
 ```
 
-Place it in a Section. The gaps between its parts are the web's visual gaps: email clients don't trim text boxes, so the email restates them as margins, and the header keeps its first and last lines' half-leading. The `trailed` kicker has no trail (dashed SVG art email clients don't all show); `anchored` and `topic` have no email build. Actions in `children` are email Buttons; they wrap as they fit.
+Place it in a [Section](../section/page.mdx). Email Buttons go in it as children. The kinds are the web [Section Header](../../page/section-header/page.mdx)’s, without `anchored` and `topic`, and `trailed` has no trail.
+
+Mail apps keep the space above and below a line of text, so the header stands a few px farther from its neighbors than on the web.
 
 ## Kinds
 
@@ -14,7 +22,12 @@ import { DemoEmailSectionHeaderKinds } from './demos/kinds'
 
 <DemoEmailSectionHeaderKinds.Title />
 
-`editorial` (default) sets the eyebrow over its hairline, `trailed` a display-serif kicker over a centred heading, `scene` centres the heading, lede and pill, and `technical` sets a mono number and a caps label over a rule. `level="module"` makes the heading an `h3` item head in the text color. `seeAll` adds the caps link with its arrow below the lede.
+- **`editorial`** (the default) has a small line in capitals over a rule, then the heading.
+- **`trailed`** has a serif line, with the heading in the middle below it.
+- **`scene`** has everything in the middle.
+- **`technical`** has a mono number and a label over a rule.
+
+`level="module"` is for a heading inside a part, an `h3`. `seeAll` adds a link with an arrow under the lede.
 
 <DemoEmailSectionHeaderKinds />
 
@@ -26,11 +39,23 @@ import { DemoEmailSectionHeaderGrounds } from './demos/grounds'
 
 <DemoEmailSectionHeaderGrounds.Title />
 
-The header resolves its inks where it sits, as on the web: on the night band and in fields every text takes the ground's ink.
+The header takes the colors of its ground, as on the web. On the night band and in fields every word is in the ground’s ink.
 
 <DemoEmailSectionHeaderGrounds />
 
 [See Demo](./demos/grounds/)
+
+## System
+
+<Rules>
+
+<Rule id="EMAIL-SECTION-HEADER-1">**One to a Section, first in it.** It sets its own gaps, so nothing goes between the eyebrow, the heading and the lede, and no Stack goes around them.</Rule>
+
+<Rule id="EMAIL-SECTION-HEADER-2">**A `module` heading comes after a `band` one.** `level="band"` is an `h2`, and `level="module"` the `h3` under it. The Hero has the `h1`.</Rule>
+
+</Rules>
+
+See also [Section Header](../../page/section-header/page.mdx) on the web, whose rules hold here too, [LINE-8](../../system/lines/page.mdx#LINE-8) (an eyebrow takes a rule or a trail, never both) and [TYPE-5](../../system/typography/page.mdx#TYPE-5) (a heading stands closer to its own text).
 
 ## API Reference
 
@@ -39,5 +64,3 @@ import { TypesEmailSectionHeader } from './types'
 <TypesEmailSectionHeader />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.8 (section header) and D100 (the eyebrow gaps); the web Section Header is [Page › Section Header](../../page/section-header/page.mdx).

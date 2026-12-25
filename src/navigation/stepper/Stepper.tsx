@@ -68,14 +68,14 @@ export type StepperProps = {
   doneLabel: React.ReactNode
   /** The steps: `StepperStep`s, in order. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale: a done step's fill. Never defaulted. */
   secondary?: Variants['secondary']
   className?: string
 }
 
-/** Where a multi-step form stands (§9.19). */
+/** Where a multi-step form stands. */
 export function Stepper(props: StepperProps) {
   const { label, current, onStepChange, positionLabel, doneLabel, children, primary, secondary, className } = props
   const { locale } = useLocale()
@@ -109,7 +109,7 @@ export type StepperStepProps = {
   className?: string
 }
 
-/** One step (§9.19). */
+/** One step. */
 export function StepperStep(props: StepperStepProps) {
   const { label, description, state: stateProp, className } = props
   const stepper = React.useContext(StepperContext)

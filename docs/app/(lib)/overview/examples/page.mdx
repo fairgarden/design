@@ -1,0 +1,76 @@
+# Example pages
+
+Four whole pages put together from the components by the rules, to copy from or to compare your own with.
+
+import { DemoSignInPage } from './demos/sign-in'
+
+<DemoSignInPage frame="scroll" />
+
+[See Demo](./demos/sign-in/)
+
+Each runs in a frame that is its own viewport, so in this column it stands as it does on a tablet. Open its full page to see it wider. The people, the amounts and the server’s answers are made up.
+
+## Signing in
+
+The first example. Send it with anything in its fields to see it refused.
+
+- **It is a step**, so the bar has the logo alone, and there is nothing to wander off to ([APP-LAYOUT-3](../../page/app-layout/page.mdx#APP-LAYOUT-3)).
+- **A password manager fills it in**, by the `autoComplete` of each field ([CONTROL-15](../../system/controls/page.mdx#CONTROL-15)).
+- **The error doesn’t say which of the two was wrong.** That would tell a stranger who has an account. The summary takes focus and links to both, and what was typed stays ([CONTROL-9](../../system/controls/page.mdx#CONTROL-9)).
+
+## A donation
+
+import { DemoDonationPage } from './demos/donation'
+
+<DemoDonationPage.Title />
+
+- **Nothing is picked beforehand**, and a gift starts at “Once” ([CURRENCY-FIELD-6](../../forms/currency-field/page.mdx#CURRENCY-FIELD-6)).
+- **The button says what pressing it does**, with the amount in it: “Give $50 a Month” ([VOICE-5](../../system/voice/page.mdx#VOICE-5)).
+- **What comes next is said at the start**: the card is entered on another page.
+- **What helps somebody decide stands beside the form** in a wide window, and under it in a narrow one. The form itself stays one column ([CONTROL-10](../../system/controls/page.mdx#CONTROL-10)).
+
+<DemoDonationPage frame="scroll" />
+
+[See Demo](./demos/donation/)
+
+## A list somebody keeps
+
+import { DemoMembersPage } from './demos/members'
+
+<DemoMembersPage.Title />
+
+- **A value is edited where it stands**, and in a sheet on a phone ([EDITABLE-TABLE-3](../../data/editable-table/page.mdx#EDITABLE-TABLE-3)).
+- **Adding somebody is the page’s next step**: its one solid Button, over the list, so it stays put as the list grows ([PAGE-6](../guidelines/page.mdx#PAGE-6)).
+- **The dialog keeps what was typed.** A press beside it doesn’t close it ([DIALOG-8](../../overlays/dialog/page.mdx#DIALOG-8)).
+- **The toast says what the list already shows**, so nothing is lost as it goes ([TOAST-1](../../feedback/toast/page.mdx#TOAST-1)).
+
+<DemoMembersPage frame="scroll" />
+
+[See Demo](./demos/members/)
+
+## Page not found
+
+import { DemoNotFoundPage } from './demos/not-found'
+
+<DemoNotFoundPage.Title />
+
+- **It keeps the site’s own bar and footer**, so somebody still knows where they are.
+- **Its title says what is wrong in words**, then come what may have happened and three places to go ([Waiting and failing](../../system/states/page.mdx#waiting-and-failing)).
+- **The code is small and last.** It is for whoever is asked about it.
+
+<DemoNotFoundPage frame="scroll" />
+
+[See Demo](./demos/not-found/)
+
+export const metadata =
+  /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({
+    openGraph: {
+      images: [
+        {
+          /* file://./../../../../public/overview/examples/demos/sign-in.png */
+          url: '/overview/examples/demos/sign-in.png',
+          alt: 'Example pages: signing in',
+        },
+      ],
+    },
+  });

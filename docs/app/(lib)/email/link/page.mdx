@@ -1,12 +1,22 @@
 # Link
 
-An anchor for email in the web Link's builds: inline links in running text, the standalone module link and navigation links.
+A link in an email: a word in running text, one that stands alone, or one of a list.
+
+import { DemoEmailLinkBasic } from './demos/basic'
+
+<DemoEmailLinkBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Link } from '@fairgarden/design/email/link'
 ```
 
-`inline` (default) takes the surrounding type and the `--role-accent` underline; `standalone` is the caps label with its ›; `nav` has no rest underline, and with `list` its hover is an ink change, for footer link lists. `external` adds the arrow-open mark; `externalLabel` names it for assistive technology, in the email's language (email has no visually hidden text: Gmail and Outlook on Windows show it). Hover takes the web's hover where the client supports it. The web's `title`, `noteref`, `backref` and visited-mark builds have no email equivalent. The › and the arrow are inline SVG, which Gmail and Outlook on Windows drop.
+- **`inline`**, the default, is underlined, in running text.
+- **`standalone`** stands alone: capitals, with a chevron after it.
+- **`nav`** has no underline at rest. Add `list` for the links of a footer.
+
+`external` adds the arrow. The web Link’s `title`, `noteref` and `backref` kinds are not here, nor its visited mark. For the email’s main action, use a [Button](../button/page.mdx).
 
 ## Kinds
 
@@ -18,6 +28,20 @@ import { DemoEmailLinkKinds } from './demos/kinds'
 
 [See Demo](./demos/kinds/)
 
+## System
+
+<Rules>
+
+<Rule id="EMAIL-LINK-1">**An `external` link’s words name the other site.** “Read the river census on the county’s site”. Gmail and Outlook on Windows draw neither the arrow nor the ›.</Rule>
+
+<Rule id="EMAIL-LINK-2">**An `external` link passes `externalLabel`.** “(external site)”, in the email’s language. It is the arrow’s own name, since an email has no hidden text to say it with.</Rule>
+
+<Rule id="EMAIL-LINK-3">**An email address or a phone number is its own link’s words.** A printed `mailto:` or `tel:` link adds nothing after them, so “Write to Maya” would lose the address.</Rule>
+
+</Rules>
+
+See also [Link](../../actions/link/page.mdx) on the web, whose rules hold here too, [TYPE-12](../../system/typography/page.mdx#TYPE-12) (a link in running text is underlined) and [EMAIL-13](../../system/email/page.mdx#EMAIL-13) (every link prints its address, whatever its length).
+
 ## API Reference
 
 import { TypesEmailLink } from './types'
@@ -25,5 +49,3 @@ import { TypesEmailLink } from './types'
 <TypesEmailLink />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.3 (link), D181; the web Link is [Actions › Link](../../actions/link/page.mdx).

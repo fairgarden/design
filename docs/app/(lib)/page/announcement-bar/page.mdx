@@ -1,12 +1,20 @@
 # Announcement Bar
 
-One short, authored site notice per page: a closure, a deadline, shipping terms, a policy change. An `aside` labelled "Announcement" with at most one link, an optional countdown and an optional dismiss button. It is not a Toast, never rotates messages and never carries form feedback.
+One short notice at the top of a site: a closure, a deadline, a change of policy.
+
+import { DemoAnnouncementBarBasic } from './demos/basic'
+
+<DemoAnnouncementBarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { AnnouncementBar } from '@fairgarden/design/page/announcement-bar'
 ```
 
-Place it full width at the top of the page; it sets its own content container. The message is up to two lines at base and one from 768 px; it is never truncated and never sticky, so it scrolls away with the page. The bar is 36 px tall for text alone and 44 px once it holds a link or the dismiss.
+Place it at the top of the page, at full width. It keeps its words inside the page’s own margins. It can carry a link, a countdown and a button that dismisses it. `storageKey` remembers that a reader dismissed it, so give each new notice a new key.
+
+To answer something a reader just did, use a [Toast](../../feedback/toast/page.mdx). For a problem on the page itself, use an [Alert](../../feedback/alert/page.mdx).
 
 ## Bars and fields
 
@@ -14,15 +22,38 @@ import { DemoAnnouncementBarBars } from './demos/bars'
 
 <DemoAnnouncementBarBars.Title />
 
-`kind="bar"` (default) is a page-ground bar (`white`, `paper` or the page's pastel through `preset`, or the surrounding ground when it names none) that always draws its bottom rule. `kind="field"` sets the notice in a full-container field (`forest` by default, `leaf`, `amber` or `brick`; never `pink` or `royal`) whose edge replaces the rule. `voice="mono"` sets dated notices in data caps, and `voice="dual"` adds one serif caps phrase through `AnnouncementBarAccent`. The countdown's boxed digits update once a minute and never flip; they fill in after the page loads. `dismissible` removes the bar at once, and `storageKey` remembers that per viewer.
+- **`kind="bar"`** (the default) stands on a page ground: the one around it, or the `preset` you name.
+- **`kind="field"`** is a strip of strong color, `forest` unless you name another.
+
+`voice="mono"` sets a dated notice in small mono capitals. `voice="dual"` adds one phrase in the serif, through `AnnouncementBarAccent`. The digits of the countdown come once the page’s scripts run.
 
 <DemoAnnouncementBarBars />
 
 [See Demo](./demos/bars/)
 
-## In print
+## System
 
-Hidden, unless `record` marks a notice that changes the page's meaning: it prints once, between two 0.75 pt rules, with its link's short URL. A countdown prints its end date ("Ends 30 Sept 2026").
+<Rules>
+
+<Rule id="ANNOUNCEMENT-BAR-1">**One announcement to a page, above everything else.** Somebody wrote it for everyone who comes. It never rotates messages, and never answers what one reader just did.</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-2">**It says one thing, with one link at most.** Two lines on a phone and one from 768 px. Shorten the words until they fit, since the bar never cuts them off.</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-3">**It scrolls away with the page.** It is never sticky, so it never takes the place of the header or the [Section Bar](../section-bar/page.mdx).</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-4">**On a page ground it always has a rule under it.** The rule is 1 px in `--role-rule`. The bar is 36 px tall for words alone, and 44 px once it has a link or a dismiss button.</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-5">**In a field it is `forest`, `leaf`, `amber` or `brick`.** Never `pink` or `royal`. The field’s own edge takes the place of the rule, and it counts as that color’s one use on the page ([BAND-6](../../system/grounds/page.mdx#BAND-6)).</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-6">**A countdown never flips or pulses.** Its digits change once a minute. A screen reader hears the time left in words when it comes to the bar, and is never interrupted by it. At zero, words such as “Sale ended” take their place.</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-7">**A dismissed notice goes at once and stays away.** Focus moves to the page’s `main`, so nobody is left on a button that is gone.</Rule>
+
+<Rule id="ANNOUNCEMENT-BAR-8">**It prints only as a `record`.** Use that for a notice that changes what the page means. It prints between two rules with its link’s address, and a countdown prints its end date: “Ends Sept 30, 2026”.</Rule>
+
+</Rules>
+
+See also [BAND-4](../../system/grounds/page.mdx#BAND-4) (strong color arrives only as a field), [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what capitals are for).
 
 ## API Reference
 
@@ -41,8 +72,6 @@ import { TypesAnnouncementBar, TypesAnnouncementBarAdditional } from './types'
 <TypesAnnouncementBarAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.4 (announcement bar; a page-ground bar or a full-container field per D180).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

@@ -4,7 +4,6 @@ import * as React from 'react'
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import { cva, type VariantProps } from 'class-variance-authority'
 
-import { Icon } from '../../foundations/icon'
 import { resolveClassName } from '../../utils/className'
 import {
   OVERLAY_COLLISION_PADDING,
@@ -18,23 +17,22 @@ import { TOOLTIP_DELAY_MS } from '../../utils/tokens'
 import styles from './tooltip.module.css'
 
 /*
- * Tooltip (§10.16): names an icon-only control, or gives a brief,
- * non-essential hint. Never links, actions or required information.
+ * Tooltip (§10.16): names an icon-only control, and nothing else. What
+ * explains something opens on a press, in a Popover (PopoverTrigger `hint`
+ * and `term`).
  *
  * Implementation (CSS Modules + CVA)
- * - Module: tooltip.module.css; CVA functions `tooltip` (the popup) and
- *   `tooltipTrigger` (the trigger's `hint` and `term` classes).
+ * - Module: tooltip.module.css; CVA function `tooltip` (the popup).
  * - Axes: popup `primary`, `secondary` → scales module classes, applied
- *   inside the popup's scope (`secondary` unused); trigger `kind` → label |
- *   hint | term (which form the trigger takes).
+ *   inside the popup's scope (`secondary` unused).
  * - Compound variants: none.
- * - Defaults: trigger kind label; color axes: none.
+ * - Defaults: color axes: none.
  * - Color fallback: the popup takes the overlay scope preset's defaults.
  * - States: popup `data-open` / `data-closed` → appears instantly, never by
  *   fade [D91]; `data-side`, `data-align` → placement; `data-instant` → no
- *   delay between neighbors in one Provider. Trigger `:focus-visible` → ring.
- * - Parts: base (the popup), text, positioner (its layer), hint, hintLabel,
- *   term. No arrow by default.
+ *   delay between neighbors in one Provider.
+ * - Parts: base (the popup), text, positioner (its layer). No arrow by
+ *   default.
  * - Scope: `base` renders in its Base UI Portal and declares the overlay
  *   scope (`white`, `page` scheme), which follows the root mode; it writes
  *   no `data-theme`, and its edge is the [D92] overlay frame, never
@@ -48,23 +46,9 @@ export const tooltip = cva(styles.base, {
   },
 })
 
-export const tooltipTrigger = cva('', {
-  variants: {
-    kind: {
-      label: '',
-      hint: styles.hint,
-      term: styles.term,
-    },
-  },
-  defaultVariants: {
-    kind: 'label',
-  },
-})
-
 type TooltipVariants = VariantProps<typeof tooltip>
-export type TooltipTriggerKind = NonNullable<VariantProps<typeof tooltipTrigger>['kind']>
 
-/** The open delay, mirroring `--fgd-delay-tooltip` (500 ms, §1.5.15) [D175]. */
+/** The open delay, mirroring `--fgd-delay-tooltip` (500 ms). */
 export { TOOLTIP_DELAY_MS }
 
 /** The open delay a TooltipProvider sets for the triggers inside it. */
@@ -94,7 +78,7 @@ export type TooltipProps<Payload = unknown> = BaseTooltip.Root.Props<Payload>
  * after 500 ms and on keyboard focus, appears instantly, stays open while the
  * pointer moves onto it, and Esc dismisses it without moving focus. Touch
  * screens never show it, so the trigger must make sense without it. It never
- * prints: definitions behind terms must also exist as footnotes.
+ * prints.
  */
 export function Tooltip<Payload = unknown>(props: TooltipProps<Payload>) {
   return <BaseTooltip.Root<Payload> {...props} />
@@ -114,48 +98,18 @@ export function createTooltipHandle<Payload = unknown>(): TooltipHandle<Payload>
   return BaseTooltip.createHandle<Payload>()
 }
 
-/** Props for TooltipTrigger: Base UI Tooltip Trigger props plus the trigger form. */
-export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload> & {
-  /**
-   * `label` (default): the trigger is your control, passed through `render`
-   * (an icon-only Button); the popup text equals its accessible name.
-   * `hint`: a Material `help` glyph at the inline tier beside a label; the
-   * children become its visually hidden accessible name. `term`: the
-   * children, underlined in `line-dotted-fine` at a 2 px offset.
-   */
-  kind?: TooltipTriggerKind
-}
+/** Props for TooltipTrigger: Base UI Tooltip Trigger props. */
+export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload>
 
 /**
- * The element the tooltip names. With `kind="label"`, pass the control as
- * `render`, e.g. `render={<Button iconOnly icon="search">Search</Button>}`.
- * The hint glyph and the term underline follow the trigger's own ground.
+ * The control the tooltip names, passed as `render`, e.g.
+ * `render={<Button iconOnly icon="search">Search</Button>}`. The popup's
+ * text is the control's accessible name.
  */
 export function TooltipTrigger<Payload = unknown>(props: TooltipTriggerProps<Payload>) {
-  const { kind = 'label', delay, className, children, ...rest } = props
+  const { delay, ...rest } = props
   const providerDelay = React.useContext(TooltipDelayContext)
-  const resolvedClassName =
-    typeof className === 'function'
-      ? (state: BaseTooltip.Trigger.State) =>
-          tooltipTrigger({ kind, className: className(state) }) || undefined
-      : tooltipTrigger({ kind, className }) || undefined
-
-  return (
-    <BaseTooltip.Trigger<Payload>
-      {...rest}
-      delay={delay ?? providerDelay ?? TOOLTIP_DELAY_MS}
-      className={resolvedClassName}
-    >
-      {kind === 'hint' ? (
-        <>
-          <Icon name="help" className={styles.hintIcon} />
-          <span className={styles.hintLabel}>{children}</span>
-        </>
-      ) : (
-        children
-      )}
-    </BaseTooltip.Trigger>
-  )
+  return <BaseTooltip.Trigger<Payload> {...rest} delay={delay ?? providerDelay ?? TOOLTIP_DELAY_MS} />
 }
 
 /** Props for TooltipPopup: Base UI Tooltip Popup props plus placement and the color axes. */
@@ -174,7 +128,7 @@ export type TooltipPopupProps = BaseTooltip.Popup.Props &
   }
 
 /**
- * The popup: one short line of `type-caption` (three at most), at most
+ * The popup: one short line of `typeCaption` (three at most), at most
  * `--fgd-size-tooltip` (280 px) wide, on the overlay scope's `--primary1` face inside a
  * `--border-size-2` `--primary12` frame with `--radius-1`. It sits
  * `--size-px-2` from the trigger (`side`, default `top`) and flips or shifts

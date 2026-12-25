@@ -20,7 +20,7 @@ export function CTABlockFields() {
           headline="Care for the land all year"
           support="$15 a month keeps a mile of trail clear."
           action={{ label: 'Give Monthly', href: 'https://example.org/monthly' }}
-          secondaryAction={{ label: 'Learn More', href: 'https://example.org/stewards' }}
+          secondaryAction={{ label: 'Meet the Stewards', href: 'https://example.org/stewards' }}
         />
       </Section>
     </Email>

@@ -1,12 +1,20 @@
 # Chart
 
-A chart figure built with Recharts: bars, columns, lines and stacked areas in the chart's two scales plus patterns, with direct labels, a restyled tooltip and a data table.
+Numbers as a drawing: bars, columns, lines or stacked areas, with their labels on them and the same numbers as a table.
+
+import { DemoChartBasic } from './demos/basic'
+
+<DemoChartBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Chart } from '@fairgarden/design/data/chart'
 ```
 
-Every fill, stroke and label is passed to Recharts as a role variable (`var(--secondary11)`, `var(--primary12)`, `var(--role-rule)`), so the chart follows the mode with no script and prints black through the remap. Series are told apart by the `pattern-series` slots, on screen as in print: slot 1 solid, then hatch 45°, dot screen, hatch 0°, crossed hatch, and slot 6 outlined ("Other"). Odd slots take `--secondary11`, even slots `--primary12`, and every shape has a `--border-size-1` `--primary12` edge. Each chart defines its patterns in its own SVG defs, with ids unique to the instance. Fills are opaque, with no gradients, shadows or fading. Recharts' accessibility layer is on: focus the chart and use the arrow keys to move the tooltip across the categories.
+Give it the rows, the categories and the series. Each series takes the next of [the series patterns](../../system/information/page.mdx#charts), so the chart reads in black on white too. It follows the ground and the mode without a script. `tableLabel` names the button that shows the table.
+
+For one or two numbers write a sentence, and for up to four that sum a page up use a [Stat](../stat/page.mdx) row. [Information design](../../system/information/page.mdx) says which form suits which data.
 
 ## Horizontal bars
 
@@ -14,7 +22,7 @@ import { DemoChartBars } from './demos/bars'
 
 <DemoChartBars.Title />
 
-`kind="bar"` (default) is the form preferred on mobile: labels at the start, 16 px bars from a shared zero line, and each value at its bar's end in `type-data`. Two or more grouped series need the custom legend, which shows 16 px swatches of the fills actually drawn. The caption is the chart's title and says what to notice; the source line follows it.
+`kind="bar"` is the default, and the one to reach for: there is room for long labels, and each value is at its bar’s end. Two or more series need the legend. The caption is the chart’s title, and the source follows it.
 
 <DemoChartBars phone />
 
@@ -26,7 +34,7 @@ import { DemoChartColumns } from './demos/columns'
 
 <DemoChartColumns.Title />
 
-`kind="column"` draws horizontal bars until its container is 1024 px wide, then columns; print always uses bars, because the printed column is narrower. The switch is a container rule on the chart's wrapper, not a width check in script. Gridlines are relations, so they are `line-dotted-fine` in `--role-rule`; the zero line stays solid.
+`kind="column"` draws bars until the chart itself is 1024 px wide, and columns from there.
 
 <DemoChartColumns phone />
 
@@ -38,7 +46,7 @@ import { DemoChartLines } from './demos/lines'
 
 <DemoChartLines.Title />
 
-Lines are `--border-size-2`, each in its slot's ink, and are told apart by point markers (● ○ ■ □ ▲), never by dashes, because dashes mean a path. Each line ends in a direct label with the series name and its last value. The cursor is a vertical `line-dotted-fine` in `--primary12`.
+Each line has a marker of its own (● ○ ■ □ ▲), in one of the chart’s two inks, and ends in a label with the series’ name and its last value.
 
 <DemoChartLines phone />
 
@@ -50,7 +58,7 @@ import { DemoChartAreas } from './demos/areas'
 
 <DemoChartAreas.Title />
 
-With more than one series, `kind="area"` always stacks, because two patterns never overlap. Each band is a slot fill edged in `--primary12` and named inside itself at the last point, on a `--role-halo` knockout. The remainder takes slot 6.
+With more than one series, `kind="area"` stacks them, and each is named inside itself. What remains takes the last slot, an outline.
 
 <DemoChartAreas phone />
 
@@ -62,7 +70,7 @@ import { DemoChartSteps } from './demos/steps'
 
 <DemoChartSteps.Title />
 
-`steps` encodes a 1–5 rating on a single-series bar or column chart. On screen each bar takes its step's fill (`--secondary4`, `6`, `8`, `11`, `12`); in print, and wherever the chart is one ink, it shows that step's pattern instead: empty, dot screens at 6 and 4 px, the heavy dot screen, then crossed hatch. Each bar carries both layers, and the print block hides the flat fill. The legend is a framed stepped bar with end labels.
+`steps` shows a rating from 1 to 5 on a bar or column chart of one series, each step darker or denser than the one before. The legend is a bar of the steps with a word at each end.
 
 <DemoChartSteps phone />
 
@@ -74,7 +82,7 @@ import { DemoChartHighlight } from './demos/highlight'
 
 <DemoChartHighlight.Title />
 
-`highlight` gives one series slot 1 and outlines the rest, the preferred form for one against the rest. The ground picks the inks: on a light base ground (`paper`, `white`) or a nested `white` plate the odd slots take `--secondary11` and step bars their flat fills; anywhere else, the pastels included, every slot turns `--primary12` and step bars show their patterns, while the patterns keep the series apart. `oneInk` forces one ink on a light base ground too.
+`highlight` fills one series and outlines the rest. A chart takes one ink or two by the ground it is on, and `oneInk` forces one.
 
 <DemoChartHighlight phone />
 
@@ -86,15 +94,35 @@ import { DemoChartAnimate } from './demos/animate'
 
 <DemoChartAnimate.Title />
 
-Charts are static by default. `animate` opts one into its entry animation: bars grow from the baseline and lines draw along their path over 200 ms (`--fgd-duration-disclosure`), never by opacity, and only when the reader's motion preference allows motion; otherwise the chart simply appears. It runs once, on entry, so the demo's Replay remounts the chart. The tooltip never animates: it moves to the active category at once.
+`animate` grows the bars from their line, or draws the lines along their path, as the chart appears. Replay in the demo mounts the chart again.
 
 <DemoChartAnimate phone />
 
 [See Demo](./demos/animate/)
 
-## Data table, motion and print
+## System
 
-Every chart ends with a "Show Data Table" Collapsible holding a §8.2 table with the same series names and units; the tooltip never shows a value the table lacks. Charts are static unless they opt into the entry animation above, and the tooltip never slides. On screen the chart fills its container's width; in print it is drawn at a fixed 174 mm (`--fgd-print-live-width`) with animation off, and a chart whose values lived only in the tooltip (lines, areas, charts without labels) prints its data table too.
+<Rules>
+
+<Rule id="CHART-1">**Every chart ends with the table of its values.** It is folded under “Show Data Table”, with the same names and units. The tooltip never shows a value the table doesn’t have.</Rule>
+
+<Rule id="CHART-2">**Bars come first, since they work on a phone.** Take `column` where there is room, `line` for change over time, and `area` for the parts of a total. Past eight categories stay with `bar`, whatever the width.</Rule>
+
+<Rule id="CHART-3">**Only grouped bars need a legend.** Bars have their values, lines their names and areas their labels on them. The legend stands above the chart, and beside it from 1024 px.</Rule>
+
+<Rule id="CHART-4">**`steps` is for a rating, and `highlight` for one against the rest.** A rating has one series, and its steps take the place of the series patterns. A highlight leaves every other series in outline.</Rule>
+
+<Rule id="CHART-5">**The part somebody points at gets heavier, and nothing else fades.** Bars take a 2 px edge and markers grow a size. That is an exception to [STATE-1](../../system/states/page.mdx#STATE-1), since a chart’s colors already mean something. A thin outline marks the category on bars, a dotted line on lines and areas.</Rule>
+
+<Rule id="CHART-6">**It works from the keyboard.** The chart takes focus, and the arrow keys move the tooltip from category to category. The tooltip jumps there and never slides.</Rule>
+
+<Rule id="CHART-7">**A chart stands still unless `animate` is set.** That is an exception to [STATE-11](../../system/states/page.mdx#STATE-11). It draws the chart once, in 200 ms, by length and never by fading, and only for readers who allow motion.</Rule>
+
+<Rule id="CHART-8">**A print is 174 mm wide, and of bars rather than columns.** Where the values were only in the tooltip, as on lines and areas, the data table prints too.</Rule>
+
+</Rules>
+
+See also [DATA-3](../../system/information/page.mdx#DATA-3) (series differ by pattern), [DATA-4](../../system/information/page.mdx#DATA-4) (how many series), [DATA-6](../../system/information/page.mdx#DATA-6) (a scale starts at zero) and [DATA-7](../../system/information/page.mdx#DATA-7) (a caption says what to notice).
 
 ## API Reference
 
@@ -107,8 +135,6 @@ import { TypesChart, TypesChartAdditional } from './types'
 <TypesChartAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.7 (charts), §1.5.16 (data encodings) and §8.2 (the data table); decisions D125 and D167.
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

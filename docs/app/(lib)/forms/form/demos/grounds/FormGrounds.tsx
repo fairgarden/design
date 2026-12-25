@@ -17,7 +17,7 @@ export function FormGrounds() {
           <Form>
             <Field>
               <FieldLabel>Email Address</FieldLabel>
-              <Input type="email" />
+              <Input type="email" autoComplete="email" />
             </Field>
             <FormActions>
               <Button type="submit" variant="solid" size="lg">

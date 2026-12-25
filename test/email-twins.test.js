@@ -5,6 +5,8 @@ import { render } from 'react-email'
 
 import { eventTime } from '../src/data/event-calendar/calendar.ts'
 import { AddToCalendar } from '../src/email/add-to-calendar/index.ts'
+import { Alert } from '../src/email/alert/index.ts'
+import { Button } from '../src/email/button/index.ts'
 import { Email } from '../src/email/email/index.ts'
 import { Ground } from '../src/email/ground/index.ts'
 import { Link } from '../src/email/link/index.ts'
@@ -19,6 +21,7 @@ import {
 } from '../src/email/membership-card/index.ts'
 import { Motion, MotionTally, MotionTallyRow } from '../src/email/motion/index.ts'
 import { stacks } from '../src/email/spec-list/leader.tsx'
+import { Text } from '../src/email/text/index.ts'
 import { TextDiff } from '../src/email/text-diff/index.ts'
 import { Transaction, TransactionList } from '../src/email/transaction-list/index.ts'
 
@@ -92,8 +95,13 @@ test('add to calendar refuses a data: file and links both calendars', async () =
 
 test('an event time is written in its own zone, whatever the server’s', () => {
   const event = { start: '2027-04-10T09:00:00-04:00', end: '2027-04-10T12:00:00-04:00' }
-  assert.match(eventTime(event, { locale: 'en-US', timeZone: 'America/New_York' }), /April 10, 2027.*9:00.*12:00/)
-  assert.match(eventTime(event, { locale: 'en-US', timeZone: 'Europe/Paris' }), /3:00.*6:00/)
+  const time = (timeZone, locale = 'en-US') => eventTime({ ...event, timeZone }, { locale })
+  assert.match(time('America/New_York'), /April 10, 2027.*9:00.*12:00/)
+  assert.match(time('Europe/Paris'), /3:00.*6:00/)
+  // With the zone's name, in the locale's words, for a reader who lives in another.
+  assert.match(time('America/New_York'), /ET$/)
+  assert.match(time('Asia/Tokyo'), /Japan Time$/)
+  assert.match(time('Asia/Tokyo', 'de'), /Japan \(Ortszeit\)$/)
 })
 
 test('the email card sizes its code by face, and writes the code’s address out', async () => {
@@ -134,4 +142,18 @@ test('an email leader line stacks only where its label and value do not fit', ()
   assert.equal(pair('Payment method', h('span', null, 'Visa ending in ', h('strong', null, 4242))), 'guard')
   assert.equal(pair('When', 'Saturday, April 10, 9:00 AM to 12:00 PM'), true)
   assert.equal(pair('Where', 'Riverside Community Garden, 11 Orchard Street, behind the library, by the blue gate'), 'always')
+})
+
+test('the action of an alert prints, with its address', async () => {
+  const action = h(Button, { href: 'https://www.example.org/account/cards?utm_source=mail' }, 'Update Card')
+  const html = await email('en', h(Alert, { status: 'danger', statusLabel: 'Error', title: 'Payment declined.', action }, 'Your gift did not go through.'))
+  assert.match(html, />\(example\.org\/account\/cards\)</)
+  for (const [, rules] of html.matchAll(/@media print\{(.*?)<\/style>/gs)) assert.doesNotMatch(rules, /display:none/)
+})
+
+test('muted small text is heavier on screen, where its ink is pale, and not on paper', async () => {
+  const html = await email('en', h(Text, { type: 'small', muted: true }, 'Photo: Ana Díaz'))
+  const [, className, weight] = html.match(/<p class="([^"]+)" style="[^"]*font-weight:(\d+)[^"]*">Photo/)
+  assert.equal(weight, '600')
+  assert.match(html, new RegExp(`@media print.*\\.${className}\\{[^}]*font-weight:400`, 's'))
 })

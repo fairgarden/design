@@ -94,13 +94,12 @@ type CardVariants = VariantProps<typeof card>
 
 type CardKindProps =
   | {
-      /** Editorial (default): open (bare) by default per §12.2; `faced` adds the face and edge. */
+      /** Editorial (default): open (bare) by default; `faced` adds the face and edge. */
       kind?: 'editorial'
       /**
        * Adds the face (a nested `white` Ground on a page ground, a `paper`
        * light island inside a field or the night band) and its
-       * `--role-edge` edge. Editorial only. Default `false`: the open card
-       * (§12.2).
+       * `--role-edge` edge. Editorial only. Default `false`: the open card.
        */
       faced?: boolean
       /**
@@ -112,7 +111,7 @@ type CardKindProps =
       lead?: boolean
     }
   | {
-      /** Block edge: featured cards only, one card family per page on 1–3 cards [D174]. */
+      /** Block edge: featured cards only, one card family per page on 1–3 cards. */
       kind: 'block'
       /** Not available on block cards, which always draw their block edge. */
       faced?: never
@@ -121,12 +120,12 @@ type CardKindProps =
     }
   | {
       /**
-       * Entry [D185]: compact and horizontal, a `white` face (a light
+       * Entry: compact and horizontal, a `white` face (a light
        * island on the night hero) with a static `--border-size-2`
        * `--primary12` edge. A leading `CardMedia` is the square image, flush
        * to the start edge and as tall as the card; then a `CardKicker`
        * (the category) and a `CardTitle` with its link. Used only as a
-       * hero's entry cards (§11.9).
+       * hero's entry cards.
        */
       kind: 'entry'
       /** Not available on entry cards, which are always faced. */
@@ -139,7 +138,7 @@ type CardKindProps =
 export type CardProps = useRender.ComponentProps<'article'> & {
   /**
    * Primary Radix scale for the card and its face: text, rules and edges.
-   * Never defaulted; omitted, it inherits the scope [D133].
+   * Never defaulted; omitted, it inherits the scope.
    */
   primary?: CardVariants['primary']
   /**
@@ -150,7 +149,7 @@ export type CardProps = useRender.ComponentProps<'article'> & {
   /**
    * Unavailable (a sold-out product, a past event): title and body in
    * `--role-muted`, a `line-dotted-fine` edge, the action removed; the photo
-   * is untouched and nothing fades [D16]. Add the status word as a Badge.
+   * is untouched and nothing fades. Add the status word as a Badge.
    * Default `false`.
    */
   disabled?: boolean
@@ -159,7 +158,7 @@ export type CardProps = useRender.ComponentProps<'article'> & {
 /**
  * The card frame. Plain children are fine (`<Card>…</Card>`); the optional
  * parts `CardMedia`, `CardKicker`, `CardTitle` (+ `CardTitleLink`),
- * `CardMeta`, `CardBody`, `CardChoice` and `CardFooter` give the §12.2
+ * `CardMeta`, `CardBody`, `CardChoice` and `CardFooter` give the
  * anatomy and rhythm. Put a
  * leading `CardMedia` first (a direct child) to run it flush to the frame.
  * In a grid row, cards share one height and the footer sits at the bottom.
@@ -267,8 +266,8 @@ export function CardMedia(props: CardMediaProps) {
 export type CardKickerProps = useRender.ComponentProps<'p'>
 
 /**
- * The kicker above the title (§12.2 part `kicker`): a topic Tag, or a
- * category in `type-label` caps in --primary12, as on the entry card.
+ * The kicker above the title (part `kicker`): a topic Tag, or a
+ * category in `typeLabel` caps in --primary12, as on the entry card.
  */
 export function CardKicker(props: CardKickerProps) {
   const { render, ref, className, ...rest } = props
@@ -283,7 +282,7 @@ export function CardKicker(props: CardKickerProps) {
 /** Props for CardTitle: heading props and `render` (default `<h3>`). */
 export type CardTitleProps = useRender.ComponentProps<'h3'>
 
-/** `type-itemhead` in --primary12. Renders `<h3>`; pass `render={<h2 />}` to fit the outline. */
+/** `typeItemhead` in --primary12. Renders `<h3>`; pass `render={<h2 />}` to fit the outline. */
 export function CardTitle(props: CardTitleProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -298,7 +297,7 @@ export function CardTitle(props: CardTitleProps) {
 export type CardTitleLinkProps = Omit<LinkProps, 'kind'>
 
 /**
- * The card's one primary link, inside `CardTitle`. A §9.3 title Link: its
+ * The card's one primary link, inside `CardTitle`. A title Link: its
  * hit area stretches over the whole card; hover, focus and press underline
  * the title; the card draws the focus ring outside its frame.
  */
@@ -310,7 +309,7 @@ export function CardTitleLink(props: CardTitleLinkProps) {
 /** Props for CardMeta: paragraph props and `render`. */
 export type CardMetaProps = useRender.ComponentProps<'p'>
 
-/** Date, format, place joined by "·": `type-caption` in --role-muted. */
+/** Date, format, place joined by "·": `typeCaption` in --role-muted. */
 export function CardMeta(props: CardMetaProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -324,7 +323,7 @@ export function CardMeta(props: CardMetaProps) {
 /** Props for CardBody: `div` props and `render`. */
 export type CardBodyProps = useRender.ComponentProps<'div'>
 
-/** Two to four lines of `type-body-ui` in --primary12. */
+/** Two to four lines of `typeBodyUi` in --primary12. */
 export function CardBody(props: CardBodyProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -339,7 +338,7 @@ export function CardBody(props: CardBodyProps) {
 export type CardChoiceProps = useRender.ComponentProps<'div'>
 
 /**
- * The option-card indicator slot (§12.2 part `choice`, §10.7): put the
+ * The option-card indicator slot (part `choice`): put the
  * card's Checkbox or Radio here. Its `data-checked` steps the faced edge to
  * `--border-size-2` in `--role-select-edge`; its `data-disabled` draws the
  * unavailable edge and mutes the title and body. Sits above the stretched
@@ -359,9 +358,9 @@ export function CardChoice(props: CardChoiceProps) {
 export type CardFooterProps = useRender.ComponentProps<'div'>
 
 /**
- * The action row (§12.2 part `action`): a sm outline Button, or a
+ * The action row (part `action`): a sm outline Button, or a
  * "READ MORE ›" standalone Link. Pinned to the card's bottom, so a grid
- * row's actions align (§12.3); sits above the stretched title link; stacks
+ * row's actions align; sits above the stretched title link; stacks
  * below 360 px of card width; removed while the card is `disabled`.
  */
 export function CardFooter(props: CardFooterProps) {

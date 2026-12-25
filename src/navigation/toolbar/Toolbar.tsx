@@ -64,7 +64,7 @@ export const toolbar = cva(styles.base, {
   },
 })
 
-/** The optional bottom rule (§9.11): `rule` governs a list or table; `hairline` where whitespace also separates. */
+/** The optional bottom rule: `rule` governs a list or table; `hairline` where whitespace also separates. */
 export const toolbarBottomRule = cva(styles.bottomRule, {
   variants: {
     variant: {
@@ -98,13 +98,13 @@ export type ToolbarProps = BaseToolbar.Root.Props &
     docked?: ToolbarVariants['docked']
     /**
      * Primary Radix scale: separators, rules, the count and the ring.
-     * Never defaulted; omitted, it inherits the band's scope [D133].
+     * Never defaulted; omitted, it inherits the band's scope.
      */
     primary?: ToolbarVariants['primary']
     /** Secondary Radix scale, accepted for the shared contract; items take their own props. */
     secondary?: ToolbarVariants['secondary']
     /**
-     * The state the toolbar carries, printed as one `type-caption` line in
+     * The state the toolbar carries, printed as one `typeCaption` line in
      * its place ("54 items · Sorted by recently accessed"); the toolbar
      * itself never prints.
      */
@@ -179,8 +179,7 @@ export function ToolbarSeparator(props: ToolbarSeparatorProps) {
 export type ToolbarItemProps = BaseToolbar.Button.Props
 
 /**
- * A roving-focus slot for a control that is not a ToolbarButton: a Toggle
- * (§9.4) or a Menu trigger (§9.7), passed as `render`. Disabled items stay
+ * A roving-focus slot for a control that is not a ToolbarButton: a Toggle or a Menu trigger, passed as `render`. Disabled items stay
  * focusable by default.
  */
 export function ToolbarItem(props: ToolbarItemProps) {
@@ -197,7 +196,7 @@ export type ToolbarButtonProps = ButtonProps & {
 }
 
 /**
- * A Button (§9.2) in the toolbar's roving focus. Defaults: `variant="text"`,
+ * A Button in the toolbar's roving focus. Defaults: `variant="text"`,
  * `size` `sm` (`md` when `iconOnly`). A `text` Button with an `icon` is
  * icon-only below 768 px of the toolbar's width, its label kept as the
  * accessible name and shown in a Tooltip; from 768 px the label returns.
@@ -253,7 +252,7 @@ export function ToolbarButton(props: ToolbarButtonProps) {
 export type ToolbarLinkProps = LinkProps
 
 /**
- * A Link (§9.3) in the toolbar's roving focus (Base UI Toolbar.Link).
+ * A Link in the toolbar's roving focus (Base UI Toolbar.Link).
  * Default `kind="nav"`: no rest underline, Link's hover and ring.
  */
 export function ToolbarLink(props: ToolbarLinkProps) {
@@ -264,7 +263,7 @@ export function ToolbarLink(props: ToolbarLinkProps) {
 /** Props for ToolbarCount: `span` props. */
 export type ToolbarCountProps = React.ComponentPropsWithRef<'span'>
 
-/** The list's count in mono `type-data`, `--primary12`, in parentheses: "Items (54)". */
+/** The list's count in mono `typeData`, `--primary12`, in parentheses: "Items (54)". */
 export function ToolbarCount(props: ToolbarCountProps) {
   const { className, ...rest } = props
   return <span {...rest} className={cx(styles.count, className)} />
@@ -278,7 +277,7 @@ export type ToolbarMoreProps = Omit<MenuPopupProps, 'children'> & {
   label: React.ReactNode
   /**
    * The outline morph: the "…" button's ring (or box) grows into the
-   * menu's frame as it opens and back as it closes [D204]. Default `true`;
+   * menu's frame as it opens and back as it closes. Default `true`;
    * `false` opens and closes the menu at once.
    */
   morph?: boolean

@@ -50,7 +50,7 @@ test.describe('on touch', () => {
   test.use({ viewport: devices['Pixel 7'].viewport, hasTouch: true, isMobile: true })
 
   const taps: { what: string; route: string; find: (preview: Locator) => Locator; twice?: boolean }[] = [
-    { what: 'a Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Learn More' }) },
+    { what: 'a Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Read Our Story' }) },
     { what: 'a solid Button', route: '/actions/button/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Donate Now' }) },
     { what: 'a Link', route: '/actions/link/demos/kinds', find: (demo) => demo.getByRole('link', { name: 'trail conditions' }) },
     { what: 'a field', route: '/forms/input/demos/states', find: (demo) => demo.locator('[class*="_base"]:has(> input:not([aria-invalid="true"], [data-invalid], [readonly], :disabled))').first() },
@@ -166,7 +166,7 @@ test.describe('under a pointer', () => {
     { what: 'a switch', route: '/forms/switch/demos/states', find: (demo) => demo.locator('label', { hasText: 'Trail Closures' }), reads: [['background-color', '[class*="_track"]'], ['border-top-color', '[class*="_track"]'], ['background-color', '[class*="_thumb"]']], both: true },
     { what: 'a fold', route: '/disclosure/accordion/demos/variants', find: (demo) => demo.getByRole('button', { name: 'Ridge trail' }), reads: [['color', 'svg'], ['rotate', '[class*="_arrow"]']], both: true },
     { what: 'a folder', route: '/navigation/tree/demos/documents', find: (demo) => demo.getByRole('treeitem', { name: 'Policies' }).locator('> div'), reads: [['rotate', '[class*="_arrow"]']], both: true },
-    { what: 'a Button that opens a dialog', route: '/overlays/dialog/demos/basic', find: (demo) => demo.locator('button', { hasText: 'Rename Trail' }).first(), reads: [['background-color'], ['color'], ['text-decoration-line', '[class*="_label"]']] },
+    { what: 'a Button that opens a dialog', route: '/overlays/dialog/demos/rename', find: (demo) => demo.locator('button', { hasText: 'Rename Trail' }).first(), reads: [['background-color'], ['color'], ['text-decoration-line', '[class*="_label"]']] },
     { what: 'a Map marker', route: '/data/map/demos/drawing', find: (demo) => demo.locator('button[class*="_marker"]').first(), reads: [['color']], both: true },
   ]
 
@@ -185,7 +185,7 @@ test.describe('under a pointer', () => {
 
   test('a day pressed is the day picked', async ({ page }) => {
     const demo = await preview(page, '/forms/date-field/demos/dates')
-    await demo.getByRole('button', { name: 'Renewal date Mar 10, 2027' }).click()
+    await demo.getByRole('button', { name: 'Choose a date' }).first().click()
     const day = page.getByRole('dialog', { name: 'Renewal date' }).getByRole('button', { name: 'Wednesday, March 17, 2027' })
     const picked = page.getByRole('dialog', { name: 'Renewal date' }).locator('[aria-pressed="true"]')
     const [ink, edge] = await Promise.all([value(picked, 'color'), value(picked, 'border-top-color')])
@@ -216,7 +216,7 @@ test.describe('under a pointer', () => {
 
   test('a press that leaves no state keeps a look of its own', async ({ page }) => {
     const buttons = await preview(page, '/actions/button/demos/variants')
-    const outline = buttons.getByRole('button', { name: 'Learn More' })
+    const outline = buttons.getByRole('button', { name: 'Read Our Story' })
     const ink = await value(outline, 'color')
     const pair = await press(page, outline, () => value(outline, 'background-color'))
     expect(pair.held, 'the inverse pair').toBe(ink)

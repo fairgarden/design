@@ -1,6 +1,12 @@
 # Notification Menu
 
-What needs the person's attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), the unread count beside it, opening the list.
+What needs somebody’s attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), with the number of unread items beside it, that opens the list.
+
+import { DemoNotificationMenuBasic } from './demos/basic'
+
+<DemoNotificationMenuBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,7 +17,7 @@ import {
 } from '@fairgarden/design/navigation/notification-menu'
 ```
 
-The count sits beside the bell, never over it, in the locale's digits; `countLabel` says it in words with the button's name. The list opens in a [Popover](../../overlays/popover/page.mdx) anchored to the bell, never as a toast or a card floating over the page. `NotificationList` is the same list on a page of its own, which a phone reaches from the panel's `footer`.
+Put it in the Navigation Bar’s `search` slot, with the icon buttons at the bar’s end. `countLabel` says the number in words, with the button’s name. The list opens in a [Popover](../../overlays/popover/page.mdx). `NotificationList` is the same list on a page of its own, and `NotificationEmpty` what to say when there is nothing.
 
 ## Inbox
 
@@ -19,11 +25,33 @@ import { DemoNotificationMenuInbox } from './demos/inbox'
 
 <DemoNotificationMenuInbox.Title />
 
-Each `NotificationItem` is a row its title links from. Unread is a heavier title, a solid dot and `unreadLabel`, read before the title; never a color alone. `footer` holds what acts on the whole list. Following a notification closes the panel, so a client-side router never leaves it open over the next page. A Button or a link among a notification’s children is pressed by itself; the rest of the row leads where its title does.
+Each `NotificationItem` is a row, and `footer` holds what acts on the whole list, such as marking all as read. Following a notification closes the panel, so it never stays open over the next page.
 
 <DemoNotificationMenuInbox />
 
 [See Demo](./demos/inbox/)
+
+## System
+
+<Rules>
+
+<Rule id="NOTIFICATION-MENU-1">**What needs attention waits behind the bell.** It never comes as a toast or a card over the page. A [Toast](../../feedback/toast/page.mdx) answers what somebody has just done.</Rule>
+
+<Rule id="NOTIFICATION-MENU-2">**The count stands beside the bell, never over it.** It is a solid pill with an edge, in the reader’s own digits. With nothing unread there is no pill.</Rule>
+
+<Rule id="NOTIFICATION-MENU-3">**A notification says what happened, then when.** One line for the first, “Maya Ortiz applied for membership”, and “2 hours ago” under it. The newest is on top.</Rule>
+
+<Rule id="NOTIFICATION-MENU-4">**Unread is a heavier title, a solid dot and a word.** `unreadLabel` is the word, which a screen reader says before the title.</Rule>
+
+<Rule id="NOTIFICATION-MENU-5">**The whole row leads where its title does.** A Button or a link among a notification’s children is pressed by itself.</Rule>
+
+<Rule id="NOTIFICATION-MENU-6">**The panel scrolls past about eight rows.** The whole inbox is a page of its own, with the same list. Link to it from the `footer`, since that is where somebody on a phone reads it.</Rule>
+
+<Rule id="NOTIFICATION-MENU-7">**On paper the bell is left out.** An inbox page prints every row.</Rule>
+
+</Rules>
+
+See also [OVERLAY-1](../../system/overlays/page.mdx#OVERLAY-1) (nothing floats over the page), [OVERLAY-14](../../system/overlays/page.mdx#OVERLAY-14) (what belongs in a toast) and [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign).
 
 ## API Reference
 
@@ -46,8 +74,6 @@ import { TypesNotificationMenu, TypesNotificationMenuAdditional } from './types'
 <TypesNotificationMenuAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §11.17 (notification menu).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

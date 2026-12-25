@@ -1,0 +1,117 @@
+# Voice
+
+How the system speaks: three registers, the patterns for labels, errors and empty states, and the words for links, pictures and people.
+
+## Rules
+
+<Rules>
+
+<Rule id="VOICE-1">**A module’s job picks its register.** Field guide for facts, data and help. Mission for editorial, forms and invitations. Punchline for one word of a [display lockup](../rules/page.mdx#words-these-pages-use).</Rule>
+
+<Rule id="VOICE-2">**One register to a module.** A spec grid never jokes, and a headline never recites data.</Rule>
+
+<Rule id="VOICE-3">**One playful word to a view, and never in a control.** It is the italic word of a display lockup. Buttons, labels, errors and data are always plain.</Rule>
+
+<Rule id="VOICE-4">**Words hold on paper and at any width.** Write “select” or “choose”, never “click”, “tap” or “swipe”. Name the section, never “above”, “below” or “on the right”, since the layout moves.</Rule>
+
+<Rule id="VOICE-5">**An action is a verb and its object.** One to three words, at most 24 characters, that name the result: “Order Pick-Up”. Never “Submit”, “OK” or “Yes”.</Rule>
+
+<Rule id="VOICE-6">**An error says how to fix it, and what happened where that isn’t plain.** No codes, no blame, no “invalid”. Where there is a way out, name it.</Rule>
+
+<Rule id="VOICE-7">**An empty state says what is empty and what to do next.** One sentence each: “No saved trails yet. Save one from any map.”</Rule>
+
+<Rule id="VOICE-8">**Destroying something names it on both buttons.** “Delete 3 Trails” beside “Keep Trails”. “Are you sure?” is never the whole question.</Rule>
+
+<Rule id="VOICE-9">**Write in sentence case, except buttons and short field labels.** Those two are written in title case. Capitals are a style the component sets, so never type them.</Rule>
+
+<Rule id="VOICE-10">**A link’s words name where it goes.** They make sense read alone: “Read the river census”, never “click here” or “read more”. Two links to one place share their words.</Rule>
+
+<Rule id="VOICE-11">**Every picture has an `alt`, and a decorative one’s is empty.** Say what it shows and why it is there, in one sentence, without “image of”.</Rule>
+
+<Rule id="VOICE-12">**What isn’t available says why, in words.** “Sold out”, “Opens in March”. A control that is only gray explains nothing.</Rule>
+
+<Rule id="VOICE-13">**Put people first, and keep idioms out.** Name a person before a condition, don’t assume a gender, and write labels a translator can take literally.</Rule>
+
+</Rules>
+
+These are the words. How they reach a component is on [Localization](../localization/page.mdx). Punctuation, numerals and the look of capitals are on [Typography](../typography/page.mdx).
+
+## Registers
+
+| Register | Where | Sounds like | Do | Don’t |
+| --- | --- | --- | --- | --- |
+| Field guide | Spec grids, tables, captions, status, help | Exact, calm, nouns first, third person, facts before adjectives | “Leaves opposite, five-lobed.” “Status: near threatened” | “This amazing tree is sadly at risk!” |
+| Mission | Heroes, articles, calls to action, forms, empty states | Warm, plain, second person, short statements, one idea to a sentence | “The garden opens at dawn. Come early.” | “Leverage community synergies” “Give now or lose your match” |
+| Punchline | The italic word of a display lockup | One twist in an otherwise plain line | “Trees worth *knowing*” | A pun on a button. Two jokes in one view |
+
+Don’t press the reader. No false deadlines, no guilt, no decline button that insults the person who picks it.
+
+## Microcopy
+
+| Pattern | Formula | Write | Never |
+| --- | --- | --- | --- |
+| Action | Verb and object | “Explore the Map” | “Submit”, “Click Here”, a bare “Learn More” |
+| Busy | The verb with “-ing” and a true ellipsis | “Saving…” | “Please wait”, a spinner |
+| Error | The fix, after what happened where that isn’t plain | “Enter a date after April 1, 2027.” “This email already has an account. Sign in instead.” | “Invalid input”, “Error 422”, “You entered…” |
+| Empty | What is empty, then the next step | “No events this week. Browse the season.” | “Nothing here!” |
+| Confirmation | Past tense, and a way back where there is one | “Trail removed.” with “Undo” | “Success!” |
+| Destructive choice | The verb and its object, twice | “Delete 3 Trails” and “Keep Trails” | “Yes” and “No” |
+| Eyebrow | One to three nouns | “Trail conditions” | A sentence, a question |
+| Unavailable | The state, then the reason | “Closed for nesting season” | A gray control with no words |
+| Field label | A noun phrase, or a question when it takes more | “Trail Name (optional)” “Which trails have you walked this year?” | A placeholder as the only label |
+| Help under a field | What to enter, as an example | “Two letters and four digits, such as RV 2041.” | Rules the reader only meets after failing |
+
+A confirmation goes in a [Toast](../../feedback/toast/page.mdx), never on the control that was pressed ([STATE-9](../states/page.mdx#STATE-9)).
+
+## Case
+
+| What | Case in the source | Set in capitals by the component |
+| --- | --- | --- |
+| Button labels, a [Menubar](../../overlays/menubar/page.mdx)’s triggers, field labels up to about four words | Title case | No |
+| Longer field labels, questions, help, errors, messages, menu items | Sentence case | No |
+| Headings, card and item titles | Sentence case | No |
+| Eyebrows, navigation, tabs, tags and the rest of [what is set in capitals](../typography/page.mdx#capitals) | Sentence case | Yes |
+
+In title case, capitalize the first word, the last word and every major one. Articles, coordinating conjunctions and prepositions of up to four letters stay lower case: “Sign Up for News”.
+
+Capitals set by a style keep the source as it was written, so a screen reader, a copy and a translation all get real words.
+
+## Links
+
+- **A link leaving the site** takes `external` on [Link](../../actions/link/page.mdx), which draws the mark. Name the mark with `externalLabel`, such as “(external site)”.
+- **Keep the verb out of running text.** Link the words that name the thing: “The river census covers 40 sites”, linked at “river census”.
+- **A file says its kind and size** after its name: “Trail map (PDF, 2 MB)”.
+- **Whether an address prints** depends on its length ([PRINT-7](../print/page.mdx#PRINT-7)), so a short one is worth making.
+
+## Pictures and captions
+
+| Picture | `alt` | On paper |
+| --- | --- | --- |
+| Decoration: spot art, patterns, a photo that only sets a mood | Empty | Left out |
+| A drawing or photo that informs | What it shows and why it is there | Prints |
+| A chart or diagram | Its point in one sentence. The figures are in its table | Prints |
+| A picture that is a link’s only content | Where the link goes | Prints |
+| A picture of text | Avoid it. Else the same words, in full | Prints |
+
+A caption says what to notice ([DATA-7](../information/page.mdx#DATA-7)), and what the picture can’t show: the name, the place, the date. The credit goes at its end, “Photo: Maya Okafor / Trail Program”, never in the `alt`.
+
+## Status words
+
+A status is one or two plain words, and the word carries it ([COLOR-13](../color/page.mdx#COLOR-13)).
+
+| Instead of | Write |
+| --- | --- |
+| “Error”, “Failed” | “Payment declined”, “Not saved” |
+| “Inactive” | “Closed today”, “Expired in May” |
+| “Pending” | “Waiting for review” |
+| “N/A” | “Not recorded” |
+| A count alone | “3 unread” |
+
+## People and plain words
+
+- **People first.** “People who use wheelchairs”, not “the disabled”. Use the words a group uses for itself.
+- **No assumed gender or family.** “They”, “parent or guardian”, “partner”.
+- **Verbs that fit everyone.** “Check the list” and “find a trail” rather than “look at” and “spot”. “See all” is fine as a label.
+- **No idioms, slang or sports terms in labels.** “Get started”, not “Hit the ground running”.
+- **Names are whole.** One field for a name, unless the law needs two, and never an example that only fits one culture.
+- **Numbers say their unit and times their zone.** “All times are Eastern.” Months are spelled out in prose.

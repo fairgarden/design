@@ -6,7 +6,7 @@
 
 ### BudgetLine
 
-One line of a budget (§8.18).
+One line of a budget.
 
 **BudgetLine Props:**
 
@@ -24,19 +24,19 @@ One line of a budget (§8.18).
 
 ### BudgetLines
 
-A budget, line by line (§8.18).
+A budget, line by line.
 
 **BudgetLines Props:**
 
 | Prop       | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                       |
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------ |
 | aria-label | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The list's accessible name: "Spring budget".      |
-| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].     |
+| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.             |
 | secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the bars. Never defaulted. |
 
 ### Transaction
 
-One entry of an account (§8.18).
+One entry of an account.
 
 **Transaction Props:**
 
@@ -52,7 +52,7 @@ One entry of an account (§8.18).
 
 ### TransactionList
 
-An account's entries, in and out (§8.18).
+An account's entries, in and out.
 
 **TransactionList Props:**
 
@@ -60,7 +60,7 @@ An account's entries, in and out (§8.18).
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------- |
 | label\*    | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The list's accessible name: "March transactions".     |
 | currency\* | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The entries' ISO 4217 code; an entry may set its own. |
-| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].         |
+| primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                 |
 | secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.               |
 | children\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The entries: `Transaction`s, in order.                |
 | className  | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                     |
@@ -182,7 +182,7 @@ type TransactionListProps = {
   currency: string;
   /** The entries: `Transaction`s, in order. */
   children: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'

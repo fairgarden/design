@@ -57,7 +57,7 @@ export const meter = cva(styles.base, {
   },
 })
 
-/** The status part: a §1.5.4 glyph plus a word, in the status scale [D129]. */
+/** The status part: a glyph plus a word, in the status scale. */
 export const meterStatus = cva(styles.status, {
   variants: {
     status: {
@@ -87,14 +87,14 @@ export type MeterProps = Omit<BaseMeter.Root.Props, 'children' | 'value'> & {
   kind?: MeterVariants['kind']
   /**
    * Primary Radix scale: track, indicator, ticks, stops and text. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: MeterVariants['primary']
   /** Secondary Radix scale: unused, so a meter never reads as a chart series. Never defaulted. */
   secondary?: MeterVariants['secondary']
-  /** The label, in caps (`type-label`); author it in sentence case. */
+  /** The label, in caps (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode
-  /** Formats the visible value (`type-data`): "62%", "4.2 of 10 GB". Default: the formatted value in the provider's locale. */
+  /** Formats the visible value (`typeData`): "62%", "4.2 of 10 GB". Default: the formatted value in the provider's locale. */
   formatValue?: (formattedValue: string, value: number) => React.ReactNode
   /**
    * `ordinal` only: the stop labels in order (author them in sentence case;

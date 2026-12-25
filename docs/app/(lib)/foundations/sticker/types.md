@@ -6,7 +6,7 @@
 
 ### Sticker
 
-A §6.5 sticker: pass the asset's `viewBox`, its pre-expanded `halo` path
+A sticker: pass the asset's `viewBox`, its pre-expanded `halo` path
 and its line art as children. It declares its own `white` scope, so the
 same asset looks identical on every ground within a mode: a face that
 follows the page mode on a page ground, a light island inside a field or
@@ -18,8 +18,8 @@ the night band. In print the halo vanishes and the line prints black.
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | bare      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The bare variant: no halo and no scope of its own; the art draws in the&#xA;host ground's `--role-heading` with open counters. Never on a&#xA;decorative pattern. Default `false`.                                                                                                             |
 | halo      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The halo layer: the asset's pre-expanded path, 8 px (`--fgd-space-halo`)&#xA;outside every part, merged into one silhouette with rounded concave&#xA;bridges and no sharp outer corners. Never a runtime stroke, outline or&#xA;blur. Filled `--primary1`; no edge, ever. Ignored with `bare`. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the halo's `--primary1` (the sticker's own scope),&#xA;or, when bare, the host's. Override only with a pairing §2 verifies&#xA;\[D128]. Never defaulted.                                                                                                                  |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the line's `--role-heading` (step 12). Override&#xA;only with a verified pairing \[D128]. Never defaulted.                                                                                                                                                              |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the halo's `--primary1` (the sticker's own scope),&#xA;or, when bare, the host's. Override only with a pairing whose contrast is checked. Never defaulted.                                                                                                                |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the line's `--role-heading` (step 12). Override&#xA;only with a verified pairing. Never defaulted.                                                                                                                                                                      |
 | size      | `StickerSize`                                                                                                                                                                                                                                                                                                                                      | -       | `s` (default): `--fgd-size-art-s`, 152 px. `l`: `--fgd-size-art-l`, 312 px.                                                                                                                                                                                                                    |
 | viewBox   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The asset's viewBox, drawn at its native size: `0 0 152 152` for S,&#xA;`0 0 312 312` for L (other aspect ratios keep the width).                                                                                                                                                              |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The line art, stroked in `--role-heading` at the silhouette weight&#xA;(`--border-size-2-25` at S, `--border-size-2-75` at L), round caps and joins, no&#xA;fill; give ink-spot parts `fill="currentColor"`, and wrap interior lines&#xA;in `StickerDetail`. No text inside the art.           |
@@ -28,7 +28,7 @@ the night band. In print the halo vanishes and the line prints black.
 
 Interior lines, one stroke step lighter than the silhouette
 (`--border-size-2` at S, `--border-size-2-25` at L): at most two weights per
-drawing, depth by weight, never tone (§6.2).
+drawing, depth by weight, never tone.
 
 ## Additional Types
 
@@ -81,8 +81,7 @@ type StickerProps = {
   bare?: boolean;
   /**
    * Primary Radix scale: the halo's `--primary1` (the sticker's own scope),
-   * or, when bare, the host's. Override only with a pairing §2 verifies
-   * [D128]. Never defaulted.
+   * or, when bare, the host's. Override only with a pairing whose contrast is checked. Never defaulted.
    */
   primary?:
     | 'ruby'
@@ -107,7 +106,7 @@ type StickerProps = {
     | null;
   /**
    * Secondary Radix scale: the line's `--role-heading` (step 12). Override
-   * only with a verified pairing [D128]. Never defaulted.
+   * only with a verified pairing. Never defaulted.
    */
   secondary?:
     | 'ruby'
@@ -147,7 +146,7 @@ type StickerProps = {
 
 ### StickerSize
 
-The two native sticker sizes (§6.2): S 152 px, L 312 px.
+The two native sticker sizes: S 152 px, L 312 px.
 
 ```typescript
 type StickerSize = 's' | 'l';

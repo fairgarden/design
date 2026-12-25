@@ -28,7 +28,7 @@ export function SectionBarGuide() {
             clearLabel="Clear search"
             hideSubmit
             items={birds}
-            emptyText={(query) => `No results for '${query}'`}
+            emptyText={(query) => `No results for “${query}”`}
           />
         }
         items={[

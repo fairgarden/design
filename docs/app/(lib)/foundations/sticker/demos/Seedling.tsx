@@ -3,7 +3,7 @@ import { StickerDetail } from '@fairgarden/design/foundations/sticker'
 /*
  * A stand-in sticker asset for the demos, drawn at the S size (152 px): a
  * seedling, with its pre-expanded halo path. Real assets come from the
- * drawing library (§6.15).
+ * drawing library.
  */
 export const seedlingViewBox = '0 0 152 152'
 

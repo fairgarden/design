@@ -47,11 +47,11 @@ test('section shows the inline breadcrumb and the live Jump label', async ({ pag
   await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Neighbor-led stewardship')
   await expect(bar.getByRole('button', { name: 'Page path' })).toBeHidden()
 
-  // The Jump label names the section in view, and the polite region announces it.
+  // The Jump label names the section in view, and nothing announces it as the page scrolls.
   const trigger = bar.getByRole('button', { name: /^Jump to/ })
   await expect(trigger).toHaveAccessibleName(`Jump to: ${sections[0]}`)
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-  await expect(bar.locator('[aria-live="polite"]')).toHaveText(sections[0])
+  await expect(bar.locator('[aria-live]')).toHaveCount(0)
 
   // One heading per section.
   for (const name of sections) {

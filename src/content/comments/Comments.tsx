@@ -5,7 +5,8 @@ import { useFormStatus } from 'react-dom'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button } from '../../actions/button'
-import { dangerScale, Field, FieldError, FieldLabel } from '../../forms/field'
+import { Field, FieldError, FieldLabel } from '../../forms/field'
+import { refusedControl } from '../../forms/field/messages'
 import { Input } from '../../forms/input'
 import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
@@ -42,13 +43,13 @@ type Variants = VariantProps<typeof commentThread>
 
 /** Props for CommentThread: `ul` props and the color axes. */
 export type CommentThreadProps = React.ComponentPropsWithRef<'ul'> & {
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']
   /** Secondary Radix scale. Never defaulted. */
   secondary?: Variants['secondary']
 }
 
-/** The comments on a record, oldest first (§12.25). */
+/** The comments on a record, oldest first. */
 export function CommentThread(props: CommentThreadProps) {
   const { primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
@@ -59,7 +60,7 @@ export function CommentThread(props: CommentThreadProps) {
 export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> & {
   /**
    * The author's Avatar. Hidden from assistive technology, since the name is
-   * beside it (§10.12), so it holds nothing to press. Without one the words
+   * beside it, so it holds nothing to press. Without one the words
    * take its column too: give one to every comment of a thread, or to none.
    */
   avatar?: React.ReactNode
@@ -71,13 +72,18 @@ export type CommentProps = Omit<React.ComponentPropsWithRef<'li'>, 'children'> &
   children: React.ReactNode
   /** What to do with it, in a row: a Reply button, a Menu, a form that is one button. */
   actions?: React.ReactNode
-  /** Its replies: Comments, one level in. */
+  /**
+   * Its replies: Comments, in the order they were written, one level in. An
+   * answer to a reply, passed as that one's `replies`, stands right after it
+   * at the same level. To keep all of them in the order of time, pass them all
+   * here.
+   */
   replies?: React.ReactNode
   /** A form with fields, as wide as the comment: to answer it, where its answer will be, after the replies. */
   form?: React.ReactNode
 }
 
-/** One comment (§12.25). */
+/** One comment. */
 export function Comment(props: CommentProps) {
   const { avatar, author, time, children, actions, replies, form, className, ...rest } = props
   const pictured = avatar != null && avatar !== false
@@ -162,9 +168,6 @@ interface Asking extends CommentFieldsProps {
 
 /** What a refused answer leaves on the fields, for as long as the error is under them. */
 const REFUSED = 'data-fgd-refused'
-
-/** The box's error state [D129]. Not the Field's `invalid`: a `Form` won't be sent again over a field that has that, and only the server can say it no longer holds. */
-const refusedBox = { 'aria-invalid': true, 'data-invalid': '', secondary: dangerScale } as const
 
 /** Puts words in a box, and leaves the caret where somebody is writing if theirs are among them. */
 function putIn(box: HTMLTextAreaElement, words: string) {
@@ -317,7 +320,7 @@ function Fields(props: Asking) {
           maxLength={maxLength}
           defaultValue={start}
           required={required && !offWhenEmpty}
-          {...(refused ? refusedBox : null)}
+          {...(refused ? refusedControl : null)}
           // For a panel round it: what is written here is not lost with it.
           data-fgd-kept={keepAs === undefined ? undefined : ''}
           onChange={(event) => {
@@ -348,7 +351,7 @@ function Fields(props: Asking) {
 }
 
 /**
- * The composer's box and button without a form of their own (§12.25), for an
+ * The composer's box and button without a form of their own, for an
  * app that has one: a `Form`, or whatever wraps its server actions. The box
  * is required, and the button is never off, so it posts before the page's
  * JavaScript is there.
@@ -426,7 +429,7 @@ function Composer(props: CommentComposerProps) {
   )
 }
 
-/** Writes a comment (§12.25). */
+/** Writes a comment. */
 export function CommentComposer(props: CommentComposerProps) {
   return <Composer key={props.keepAs} {...props} />
 }

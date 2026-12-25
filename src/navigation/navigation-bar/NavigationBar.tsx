@@ -87,9 +87,9 @@ export const navigationBar = cva(styles.base, {
 
 type NavigationBarVariants = VariantProps<typeof navigationBar>
 
-/** What the header shares with its drawer (§11.6) and utility bar. */
+/** What the header shares with its drawer and utility bar. */
 export interface NavigationBarContextValue {
-  /** The header's preset; the drawer sheet re-declares it [D97]. */
+  /** The header's preset; the drawer sheet re-declares it. */
   preset: BandPreset
   primary?: PrimaryScale
   secondary?: RadixScale
@@ -108,8 +108,8 @@ export const NavigationBarContext = React.createContext<NavigationBarContextValu
 NavigationBarContext.displayName = 'NavigationBarContext'
 
 /**
- * How the header docks [D183]:
- * - `none` (default): static; it scrolls away with the page [D174].
+ * How the header docks:
+ * - `none` (default): static; it scrolls away with the page.
  * - `pinned`: a page without a section bar; the header docks after 50vh of
  *   scroll and then stays in both directions, until its own place scrolls
  *   back into view.
@@ -128,7 +128,7 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
    * the header takes the page ground it sits in.
    */
   preset?: BandPreset
-  /** Override the preset's primary (a pairing §2 verifies). Never defaulted [D133]. */
+  /** Override the preset's primary (a pairing whose contrast is checked). Never defaulted. */
   primary?: NavigationBarVariants['primary']
   /** Override the preset's secondary. Never defaulted. */
   secondary?: NavigationBarVariants['secondary']
@@ -180,8 +180,7 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
   /**
    * `true`: the bar's content box, and the utility row's, run to
    * `--fgd-container-wide` rather than `--fgd-container-content`, aligned
-   * with a wide page frame: the docs layout's or the app layout's columns
-   * [D202]. Default `false`.
+   * with a wide page frame: the docs layout's or the app layout's columns. Default `false`.
    */
   wide?: NavigationBarVariants['wide']
   /** How the header docks. Default `none`. */
@@ -198,8 +197,7 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
  * Menu (from --fgd-nav-inline-n-above), icon Buttons, the one action and,
  * below the threshold, the drawer's menu Button. It is opaque, ruled at the
  * bottom in --role-rule, 56 px tall (64 px from --lg-n-above), and its
- * items never wrap: overflow goes to the utility row, then a "More" item
- * [D183]. It prints as the §7.8 masthead's logo only.
+ * items never wrap: overflow goes to the utility row, then a "More" item. It prints as the masthead's logo only.
  */
 export function NavigationBar(props: NavigationBarProps) {
   const {
@@ -340,7 +338,8 @@ export function NavigationBar(props: NavigationBarProps) {
       'aria-label': logoLabel,
       children: (
         <>
-          <span className={styles.logoMark}>{logo}</span>
+          {/* Bare words get an element of their own, which ends in an ellipsis where they have no room. */}
+          <span className={styles.logoMark}>{typeof logo === 'string' ? <span>{logo}</span> : logo}</span>
           {brandDrawing != null ? (
             <span className={styles.brandDrawing} aria-hidden="true">
               {brandDrawing}
@@ -421,11 +420,11 @@ export type NavigationBarUtilityProps = Omit<React.ComponentProps<'nav'>, 'child
 }
 
 /**
- * The 36 px utility row above the bar (§11.3): secondary destinations as
+ * The 36 px utility row above the bar: secondary destinations as
  * text links in a `nav` of their own, divided from the bar by a
  * --role-hairline rule, aligned to --fgd-container-content. Shown from
  * --fgd-nav-inline-n-above (below it, repeat its links in the drawer
- * footer); the compact docked header drops it [D183]. Put it in the bar's
+ * footer); the compact docked header drops it. Put it in the bar's
  * `utility` slot.
  */
 export function NavigationBarUtility(props: NavigationBarUtilityProps) {
@@ -451,8 +450,8 @@ export function NavigationBarUtility(props: NavigationBarUtilityProps) {
 export type NavigationBarUtilityLinkProps = React.ComponentProps<'a'>
 
 /**
- * A utility link: `type-label` caps, no rest underline, the bare-text
- * underline on hover [D181], a 24 px target at a 24 px pitch (the §1.5.12
+ * A utility link: `typeLabel` caps, no rest underline, the bare-text
+ * underline on hover, a 24 px target at a 24 px pitch (the
  * utility exemption). The current page (its path equals the bar's
  * `currentPath`) takes `aria-current="page"` and the --border-size-2-25 bar.
  */

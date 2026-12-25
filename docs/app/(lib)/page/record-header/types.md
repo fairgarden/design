@@ -6,7 +6,7 @@
 
 ### RecordHeader
 
-The top of a record's page (§11.18).
+The top of a record's page.
 
 **RecordHeader Props:**
 
@@ -18,7 +18,7 @@ The top of a record's page (§11.18).
 | eyebrow      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What kind of record, over the title: "Member".                                |
 | facts        | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Its key facts: `RecordHeaderFact`s.                                           |
 | headingLevel | `1 \| 2`                                                                                                                                                                                                                                                                                                                                           | -       | Its heading level. Default 1: the record header opens its page.               |
-| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                 |
+| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                         |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                       |
 | status       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Its status: a Badge, beside the title.                                        |
 | tabs         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Its sections: a Tabs list, under a rule.                                      |
@@ -82,7 +82,7 @@ type RecordHeaderProps = {
   actions?: React.ReactNode;
   /** Its sections: a Tabs list, under a rule. */
   tabs?: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'

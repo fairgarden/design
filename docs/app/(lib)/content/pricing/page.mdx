@@ -1,6 +1,12 @@
 # Pricing
 
-Honest, comparable prices: inline prices, sales, menu figures, plan tiers and wholesale matrices.
+A price, wherever one is shown: in a sentence, on sale, on a menu, or as plans to compare.
+
+import { DemoPricingBasic } from './demos/basic'
+
+<DemoPricingBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/pricing'
 ```
 
-Every price is a `data` element with a machine-readable `value`. Show the unit and period next to every price, put fees on the price line, and never mark a sale with red alone: the strike and the word "Save" carry it. Dense module: rules and edges only, no ornament.
+Every price also has its plain number as `value`, for machines to read. For many things with a price each, use a [Table](../../data/table/page.mdx) and put these prices in it.
 
 ## Inline, sale and menu prices
 
@@ -20,7 +26,13 @@ import { DemoPricingPrices } from './demos/prices'
 
 <DemoPricingPrices.Title />
 
-`kind` is required. `inline` sits in running text (pass `render={<span />}`) with the figure bold. `sale` strikes the original price in the muted ink, with a hidden `label` ("Was") for assistive technology, then the current price (`label="Now"`) and the saving as a word. `menu` sets a mono figure, with optional superscript cents, for a leader row. Author the spaces between parts in your locale's order; `PricingPeriod` adds the thin space itself.
+`kind` is required:
+
+- **`inline`** goes in running text, with the figure in bold. Pass `render={<span />}`.
+- **`sale`** strikes out the old price and shows the new one and the saving. `label` says which is which to assistive technology (“Was”, “Now”).
+- **`menu`** is a mono figure at the end of a dotted line, with small raised cents if you like.
+
+Write the spaces between the parts as your locale has them. `PricingPeriod` adds the one before “/ month” itself.
 
 <DemoPricingPrices phone />
 
@@ -32,15 +44,39 @@ import { DemoPricingTiers } from './demos/tiers'
 
 <DemoPricingTiers.Title />
 
-`tiers` holds a `PricingTierList` of two to four `PricingTier`s, each a faced card that opens a light face on every ground. `recommended` draws a 3 px frame and its `badge` ("Recommended") across the top edge; author that tier first, because tiers stack below 1024 px of container and visual order follows source order. From 1024 px they sit side by side. When the plans feed a form, wrap the list in a `RadioGroup` and put each `Radio` in its `PricingChoice`: a checked Radio steps the edge to 3 px, and a disabled one gives a dotted edge and muted text (say "Unavailable" too). `matrix` is a table with row rules and a double-hair total rule; each `PricingCell` repeats its column name when rows become blocks below 360 px of container. Close either with `PricingAsOf`.
+`tiers` holds a `PricingTierList` of `PricingTier`s, each a [Card](../card/page.mdx) with a face. `recommended` frames one, with its `badge` across the top edge. If the plans are a choice in a form, wrap the list in a `RadioGroup` and put each `Radio` in its `PricingChoice`.
+
+`matrix` is a table of prices, with a double line over the total. Each `PricingCell` repeats its column’s name for narrow widths, where the rows become blocks. Put a `PricingAsOf` under either, to say when the prices were true.
 
 <DemoPricingTiers phone />
 
 [See Demo](./demos/tiers/)
 
-## Grounds and print
+## System
 
-Light grounds are the home for tiers; inside a field, tier faces become light islands. Each tier's rest edge is its face's own edge color, so it stays visible on every ground. Saturated grounds hold a single price only. In print the recommended frame keeps 2.25 pt and other edges 0.75 pt, the badge prints as a word above its tier, and actions print their short URLs.
+<Rules>
+
+<Rule id="PRICING-1">**A price has its currency, its unit and its period beside it.** Fees are on the same line, never in a note.</Rule>
+
+<Rule id="PRICING-2">**A sale is said in words.** “Save $30” stands beside the new price, and the old one is struck through in muted ink. Red alone never marks one.</Rule>
+
+<Rule id="PRICING-3">**There are two to four tiers, and the recommended one comes first in the source.** It has a 3 px frame, and its word across the top edge. The others have the card’s own 1 px.</Rule>
+
+<Rule id="PRICING-4">**A chosen tier looks like any other chosen card.** It has a 2 px edge in `--role-select-edge`, and its Radio is on. A recommended one keeps its 3 px frame, in that color. One that can’t be had has a dotted edge and muted words, and says “Unavailable”.</Rule>
+
+<Rule id="PRICING-5">**A solid field holds a single price, never tiers.** On `forest` and the night band the tiers’ faces are light islands.</Rule>
+
+<Rule id="PRICING-6">**Tiers stand side by side from 1024 px of their own width.** Below it they stack. A matrix keeps its columns down to 360 px, then each row is a block.</Rule>
+
+<Rule id="PRICING-7">**Prices say what day they are from.** “Prices as of September 1, 2026” goes under tiers and under a matrix.</Rule>
+
+<Rule id="PRICING-8">**A tier lists what it has.** What it lacks is left out, never struck through or grayed.</Rule>
+
+<Rule id="PRICING-9">**On paper the recommended frame is 2.25 pt, a chosen edge 1.5 pt and the others 0.75 pt.** Tiers stack, none is split, and the word stands above its tier.</Rule>
+
+</Rules>
+
+See also [MODULE-6](../../system/modules/page.mdx#MODULE-6) (no ornament near a price), [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign), [STATE-4](../../system/states/page.mdx#STATE-4) (selected is a choice), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up) and [BUTTON-8](../../actions/button/page.mdx#BUTTON-8) (which Buttons print).
 
 ## API Reference
 
@@ -105,8 +141,6 @@ import { TypesPricing, TypesPricingAdditional } from './types'
 <TypesPricingAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.9 (pricing, v1 per D169) and §5.10.2 (module reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

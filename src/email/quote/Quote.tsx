@@ -21,7 +21,7 @@ import { Stack } from '../stack/Stack'
  * its ring and shows its alt text.
  */
 
-/** The five quote builds (§12.8). */
+/** The five quote builds. */
 export type QuoteKind = 'band' | 'framed' | 'pull' | 'block' | 'epigraph'
 
 interface QuoteState {
@@ -60,12 +60,11 @@ function flatten(children: React.ReactNode): React.ReactNode[] {
 
 type QuoteKindProps =
   | {
-      /** A pull quote: `type-quote` followed by a short rule, no attribution. */
+      /** A pull quote: `typeQuote` followed by a short rule, no attribution. */
       kind: 'pull'
       /**
        * The pull quote repeats text from the email: it renders as an
-       * `aside` hidden from assistive technology and is hidden in print
-       * [D174]. Default `false`.
+       * `aside` hidden from assistive technology and is hidden in print. Default `false`.
        */
       duplicate?: boolean
     }
@@ -73,7 +72,7 @@ type QuoteKindProps =
       /**
        * `band`: a centered testimonial alone on its ground. `framed`: a
        * testimonial in a `--border-size-2` outline with a heavy open-quote
-       * glyph. `block`: a quoted passage in `type-body` behind a
+       * glyph. `block`: a quoted passage in `typeBody` behind a
        * `--border-size-2-25` left rule. `epigraph`: 1–2 lines of display
        * bold italic, with no quote marks.
        */
@@ -84,7 +83,7 @@ type QuoteKindProps =
 
 /** Props for Quote: the kind (and `duplicate`) and the color axes of the web Quote. */
 export type QuoteProps = QuoteKindProps & {
-  /** Primary Radix scale: text, mark, rules, frame and attribution. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: text, mark, rules, frame and attribution. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: only a linked source's underline (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
@@ -97,7 +96,7 @@ const markSize: Responsive<number> = { wide: 3 * typeSize('quote').wide, narrow:
 const markPrint = 3 * parseFloat(String(typePrint('quote').fontSize))
 
 /**
- * The Quote (§12.8) in email: a `figure` holding `QuoteText` (the
+ * The Quote in email: a `figure` holding `QuoteText` (the
  * `blockquote`) and, for testimonials, a `QuoteAttribution` (`figcaption`)
  * with `QuoteName`, `QuoteRole`, an optional `QuotePortrait` and an
  * optional `QuoteSource`. Keep band and framed testimonials to 40 words, and
@@ -205,8 +204,8 @@ export interface QuoteTextProps {
 }
 
 /**
- * The quoted words, a `blockquote`: `type-quote` for band, framed and pull;
- * `type-body` behind the left rule for block; display bold italic for
+ * The quoted words, a `blockquote`: `typeQuote` for band, framed and pull;
+ * `typeBody` behind the left rule for block; display bold italic for
  * epigraph. Paragraphs sit `--size-px-3` apart. A pull quote closes with
  * its short rule.
  */
@@ -368,7 +367,7 @@ export interface QuoteNameProps {
   children?: React.ReactNode
 }
 
-/** The person's name: `type-label` caps in `--primary12`, on its own line. */
+/** The person's name: `typeLabel` caps in `--primary12`, on its own line. */
 export function QuoteName(props: QuoteNameProps) {
   return line(props, 'label', 'div')
 }
@@ -378,7 +377,7 @@ export interface QuoteRoleProps {
   children?: React.ReactNode
 }
 
-/** Role or affiliation under the name: `type-caption` in `--primary12`. */
+/** Role or affiliation under the name: `typeCaption` in `--primary12`. */
 export function QuoteRole(props: QuoteRoleProps) {
   return line(props, 'caption', 'div')
 }
@@ -389,7 +388,7 @@ export interface QuoteSourceProps {
   children?: React.ReactNode
 }
 
-/** The source title in a `cite` (`type-caption`, upright). */
+/** The source title in a `cite` (`typeCaption`, upright). */
 export function QuoteSource(props: QuoteSourceProps) {
   return line(props, 'caption', 'cite')
 }
@@ -427,11 +426,11 @@ export interface QuotePortraitProps {
 }
 
 /**
- * The portrait: an Avatar (§10.12) at 40 px (`md`) with its `--role-rule`
+ * The portrait: an Avatar at 40 px (`md`) with its `--role-rule`
  * ring, taking the quote's `primary` and `secondary` unless given its own.
  * A photo (`src`), set through the email Image with `radius="round"`, or
  * the initials face: `--primary1` with `--primary12` caps in the UI sans at
- * weight 700, a nested white face [D144]. Blocked, a photo keeps its ring
+ * weight 700, a nested white face. Blocked, a photo keeps its ring
  * and size. Outlook on Windows draws it square. In print the ring is
  * `--border-size-1` and the photo grayscale, as Profile's portrait prints.
  */

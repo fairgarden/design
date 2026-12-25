@@ -8,7 +8,7 @@ import { groundEmailScope, resolve, type Read } from '../../utils/email/scope'
 import { borderPx, px, radiusPx, sizePx, spaceMargin, VIEWPORT } from '../../utils/email/tokens'
 
 interface GroundCommonProps {
-  /** Override the preset's primary. Inside tinted or solid scopes, only a pairing §2's matrix verifies [D128]. */
+  /** Override the preset's primary. Inside tinted or solid scopes, only a pairing whose contrast is checked. */
   primary?: PrimaryScale
   /** Override the preset's secondary. */
   secondary?: RadixScale
@@ -22,14 +22,14 @@ interface GroundCommonProps {
 interface GroundBandProps {
   /**
    * `band` (default): a full-width section of the email, its seam drawn top
-   * and bottom (visible only on the night band in dark mode [D179]).
+   * and bottom (visible only on the night band in dark mode).
    * `field`: an inset, fixed-mode surface with a radius and a `--primary12`
    * edge, inside a Section.
    */
   kind?: 'band'
   /**
    * A page ground (`paper` default, `white`, or a pastel), which follows the
-   * mode, or `night`, always dark, for the footer [D176, D177].
+   * mode, or `night`, always dark, for the footer.
    */
   preset?: PageGroundPreset | 'night'
   framed?: never
@@ -37,9 +37,9 @@ interface GroundBandProps {
 
 interface GroundFieldProps {
   kind: 'field'
-  /** A field [D177]: `forest`, `royal`, `brick` (always dark) or `leaf`, `amber`, `clay`, `pink` (always light). */
+  /** A field: `forest`, `royal`, `brick` (always dark) or `leaf`, `amber`, `clay`, `pink` (always light). */
   preset: FieldPreset
-  /** The one framed feature field: the feature radius and a `--border-size-2` edge [D95]. Default `false`. */
+  /** The one framed feature field: the feature radius and a `--border-size-2` edge. Default `false`. */
   framed?: boolean
 }
 
@@ -52,7 +52,7 @@ function featureRadius(width: number): number {
 }
 
 /**
- * The ground scope (§1.11.5) for email: a band is a full-width table row
+ * The ground scope for email: a band is a full-width table row
  * painted with its ground; a field is an inset surface with its edge, radius
  * and `--fgd-space-margin` padding. Its components resolve their roles in
  * its scope, as on the web: on `night` an outline Button takes the dark map,

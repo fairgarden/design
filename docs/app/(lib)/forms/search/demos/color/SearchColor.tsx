@@ -19,7 +19,7 @@ export function SearchColor() {
         placeholder="Search…"
         clearLabel="Clear search"
         submitLabel="Search"
-        emptyText={(query) => `No results for '${query}'`}
+        emptyText={(query) => `No results for “${query}”`}
       />
       <Search
         kind="ruled"
@@ -28,7 +28,7 @@ export function SearchColor() {
         items={items}
         placeholder="Search…"
         clearLabel="Clear search"
-        emptyText={(query) => `No results for '${query}'`}
+        emptyText={(query) => `No results for “${query}”`}
       />
     </div>
   )

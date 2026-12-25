@@ -6,13 +6,13 @@
 
 ### Link
 
-The Link (§9.3) in email: React Email's Link in the same builds. `inline` takes
+The Link in email: React Email's Link in the same builds. `inline` takes
 the surrounding type and the `--role-accent` underline; `standalone` the
 caps label with its › ; `nav` no rest underline. Hover takes the web's
 hover inks and underlines where the client supports it.
 
 In print (link.module.css): `inline` and `standalone` print their URL in
-parentheses after the text (§7.6.1), cleaned, in `type-url`. Unlike the
+parentheses after the text, cleaned, in `typeUrl`. Unlike the
 web, which prints only URLs of up to 30 characters and leaves longer ones
 to the page's link notes, the email prints its URL whatever its length:
 an email collects no notes, and a printed email may be posted as a
@@ -26,10 +26,10 @@ lines, and a dark-mode client prints them light.
 | external      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the arrow-open mark after the text. Default `false`.                                                                                                                                                                                                          |
 | externalLabel | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The mark's accessible name, in the email's language, e.g. "(external&#xA;site)". Without it the mark is decoration. Email has no visually hidden&#xA;text (Gmail and Outlook on Windows show it), so the name is the mark's&#xA;own, read where the mark is drawn. |
 | href\*        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                  |
-| kind          | `'inline' \| 'standalone' \| 'nav'`                                                                                                                                                                                                                                                                                                        | -       | Which build: `inline` (default) underlines in running text; `standalone`&#xA;is the caps module link with a trailing ›; `nav` has no rest underline&#xA;(footer and utility links) (§9.3).                                                                         |
+| kind          | `'inline' \| 'standalone' \| 'nav'`                                                                                                                                                                                                                                                                                                        | -       | Which build: `inline` (default) underlines in running text; `standalone`&#xA;is the caps module link with a trailing ›; `nav` has no rest underline&#xA;(footer and utility links).                                                                                |
 | list          | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | With `kind="nav"`: a list link (footer lists), whose hover is `--role-link-hover` color only. Default `false`.                                                                                                                                                     |
 | muted         | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Rests in `--role-muted` instead of `--primary12`. Default `false`.                                                                                                                                                                                                 |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the link text. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                       |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the link text. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                               |
 | rel           | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                  |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the accent underline. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                      |
 | target        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                  |
@@ -47,7 +47,7 @@ type LinkProps = {
   /**
    * Which build: `inline` (default) underlines in running text; `standalone`
    * is the caps module link with a trailing ›; `nav` has no rest underline
-   * (footer and utility links) (§9.3).
+   * (footer and utility links).
    */
   kind?: 'inline' | 'standalone' | 'nav';
   /** Adds the arrow-open mark after the text. Default `false`. */
@@ -63,7 +63,7 @@ type LinkProps = {
   list?: boolean;
   /** Rests in `--role-muted` instead of `--primary12`. Default `false`. */
   muted?: boolean;
-  /** Primary Radix scale: the link text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: the link text. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

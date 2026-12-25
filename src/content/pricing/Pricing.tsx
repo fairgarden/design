@@ -35,11 +35,12 @@ import styles from './pricing.module.css'
  * - Color fallback: inherits the scope. The action Button aliases its
  *   secondary to the scope's action scale in its own `solid` class; the
  *   badge computes its own scale.
- * - States: `tier:has(choice [data-checked])` → the selected edge
- *   (--border-size-2-25 --primary12 in the outer scope, drawn by the Card's
- *   `--card-frame` hook over its --role-edge edge); `choice` is the Card's
- *   `CardChoice`, so its `data-disabled` draws the Card's line-dotted-fine
- *   unavailable edge, and the module adds --role-muted ink; the action's
+ * - States: `choice` is the Card's `CardChoice`, so its `data-checked` draws
+ *   the Card's chosen edge (--border-size-2 --role-select-edge) and its
+ *   `data-disabled` the line-dotted-fine unavailable one. A chosen
+ *   recommended tier keeps its --border-size-2-25 frame, in
+ *   --role-select-edge. The module adds --role-muted ink to an unavailable
+ *   tier; the action's
  *   hover, focus and press follow §9.2. No frame or edge hover [D181].
  * - Parts: base, price (`data`), qualifier, currency, amount, cents,
  *   period, struck, save, tierList, tier, frame (the tier's faced Card),
@@ -86,7 +87,7 @@ export const pricingTier = cva(styles.tier, {
 
 type PricingVariants = VariantProps<typeof pricing>
 
-/** The five pricing builds (§12.9). */
+/** The five pricing builds. */
 export type PricingKind = 'inline' | 'menu' | 'sale' | 'tiers' | 'matrix'
 
 interface PricingContextValue {
@@ -106,7 +107,7 @@ PricingContext.displayName = 'PricingContext'
 export type PricingProps = useRender.ComponentProps<'div'> & {
   /**
    * Required. `inline`: "From $49" in running text, figure bold. `menu`: a
-   * mono figure on its own line or at a leader row's end (§12.13). `sale`:
+   * mono figure on its own line or at a leader row's end. `sale`:
    * the struck original in `--role-muted`, the current price bold, then
    * "Save $300" as a word. `tiers`: 2–4 plans as faced cards, stacked, as
    * columns from 1024 px of container. `matrix`: rows × columns of prices
@@ -115,7 +116,7 @@ export type PricingProps = useRender.ComponentProps<'div'> & {
   kind: PricingKind
   /**
    * Primary Radix scale: prices, strikes, frames and checks. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: PricingVariants['primary']
   /**
@@ -201,7 +202,7 @@ export function PricingQualifier(props: PricingPartProps) {
   return <PricingPart {...props} own={styles.qualifier} />
 }
 
-/** The currency sign: with the figure inline; `type-caption` beside a tier's figure. */
+/** The currency sign: with the figure inline; `typeCaption` beside a tier's figure. */
 export function PricingCurrency(props: PricingPartProps) {
   const { kind } = React.useContext(PricingContext)
   return <PricingPart {...props} own={kind === 'tiers' ? styles.unitCaption : styles.currency} />
@@ -209,7 +210,7 @@ export function PricingCurrency(props: PricingPartProps) {
 
 /**
  * The figure, in data numerals: bold in body text (inline, sale), mono
- * (menu), `type-stat-compact` in a tier.
+ * (menu), `typeStatCompact` in a tier.
  */
 export function PricingAmount(props: PricingPartProps) {
   const { kind } = React.useContext(PricingContext)
@@ -225,7 +226,7 @@ export function PricingCents(props: PricingPartProps) {
 
 /**
  * The period or unit, e.g. "/ month", after a thin space the part adds; on
- * the figure's line, `type-caption` in a tier.
+ * the figure's line, `typeCaption` in a tier.
  */
 export function PricingPeriod(props: PricingPartProps) {
   const { children, ...rest } = props
@@ -373,7 +374,7 @@ export function PricingTier(props: PricingTierProps) {
 /** Props for PricingTierName: heading props and `render` (default `<h3>`). */
 export type PricingTierNameProps = useRender.ComponentProps<'h3'>
 
-/** The plan's name: `type-itemhead` in `--primary12`. Renders `<h3>`. */
+/** The plan's name: `typeItemhead` in `--primary12`. Renders `<h3>`. */
 export function PricingTierName(props: PricingTierNameProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -387,7 +388,7 @@ export function PricingTierName(props: PricingTierNameProps) {
 /** Props for PricingSummary: paragraph props and `render`. */
 export type PricingSummaryProps = useRender.ComponentProps<'p'>
 
-/** The one-line summary: `type-body-ui` in `--primary12`. */
+/** The one-line summary: `typeBodyUi` in `--primary12`. */
 export function PricingSummary(props: PricingSummaryProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -478,7 +479,7 @@ export type PricingMatrixProps = useRender.ComponentProps<'table'> & {
 }
 
 /**
- * The price matrix: a §8.2 table (rows by species or size × retail and
+ * The price matrix: a table (rows by species or size × retail and
  * wholesale columns) with `--role-rule` row rules and a `line-double-hair`
  * total rule above the `tfoot` (the minimum order). Author `thead`,
  * `tbody` and `tfoot`; use `PricingCell` with a `label` so each value keeps
@@ -534,8 +535,8 @@ export function PricingCell(props: PricingCellProps) {
 export type PricingAsOfProps = useRender.ComponentProps<'p'>
 
 /**
- * The provenance line, "Prices as of 1 Sep 2026 (short URL)": `type-caption`
- * after a tier set or matrix, on screen and in print (§12.9, P10).
+ * The provenance line, "Prices as of 1 Sep 2026 (short URL)": `typeCaption`
+ * after a tier set or matrix, on screen and in print.
  */
 export function PricingAsOf(props: PricingAsOfProps) {
   const { render, ref, className, ...rest } = props

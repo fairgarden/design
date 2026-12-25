@@ -28,11 +28,11 @@ export interface StatBlockProps {
    */
   kind?: 'row' | 'hero' | 'inline'
   /**
-   * Sets every figure in `type-stat-compact`. Default: on for four or more
+   * Sets every figure in `typeStatCompact`. Default: on for four or more
    * stats, at every width, so figures never change size as the row wraps.
    */
   compact?: boolean
-  /** Primary Radix scale: every text and the cell rules. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: every text and the cell rules. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: only the hero's mount. Never defaulted. */
   secondary?: RadixScale
@@ -56,7 +56,7 @@ type StatDeltaProps =
 export type StatProps = StatOwnProps & StatDeltaProps
 
 interface StatOwnProps {
-  /** The caps label above the figure (`type-label`); author it in sentence case. */
+  /** The caps label above the figure (`typeLabel`); author it in sentence case. */
   label?: React.ReactNode
   /**
    * The figure in lining tabular numerals, with locale separators and a
@@ -66,9 +66,9 @@ interface StatOwnProps {
   value: React.ReactNode
   /** The unit, set after a space at roughly half the figure's size. */
   unit?: React.ReactNode
-  /** A qualifier ("per plot") in `type-caption`. */
+  /** A qualifier ("per plot") in `typeCaption`. */
   qualifier?: React.ReactNode
-  /** The source: a note reference (§8.12), in `type-small`. */
+  /** The source: a note reference, in `typeSmall`. */
   source?: React.ReactNode
 }
 
@@ -242,7 +242,7 @@ function lines(stat: StatProps, ctx: Resolved, gap: number, align?: 'center') {
   return out
 }
 
-/** The figure and its unit; on the hero's mount both take `--role-solid-label` [D208]. */
+/** The figure and its unit; on the hero's mount both take `--role-solid-label`. */
 function figure(stat: StatProps, ctx: Resolved, options: { onMount?: boolean; marginTop?: number; align?: 'center' } = {}) {
   const { scope, compact } = ctx
   // The hero's numeral is always type-stat; its unit follows `compact`, as on the web.
@@ -280,7 +280,7 @@ function figure(stat: StatProps, ctx: Resolved, options: { onMount?: boolean; ma
   )
 }
 
-/** The caps label, `type-label` in `--primary12`. */
+/** The caps label, `typeLabel` in `--primary12`. */
 function label(stat: StatProps, ctx: Resolved, align?: 'center', marginTop = 0) {
   if (stat.label == null) return null
   const { style, className } = part(ctx.scope, (read) => ({ ...typeStyle('label', read), color: read('--primary12') }), ctx)
@@ -299,10 +299,10 @@ function cell(stat: StatProps, ctx: Resolved) {
 }
 
 /**
- * The stat block (§12.10; stat typography §8.8; column counts §5.10.2) in
+ * The stat block in
  * email: one to four sourced headline numbers, pure type, so it works on
  * every ground. Every text is `--primary12` and the cell rules
- * `--role-hairline`, resolved where the block sits [D148].
+ * `--role-hairline`, resolved where the block sits.
  *
  * `row` lays its cells out as the web's `stat-row` container does at the
  * email's widths: at 600 px (a 360–768 px container) two and four stats go

@@ -67,7 +67,8 @@ export type CalendarProps = {
   /** The month in view, `YYYY-MM`, controlled. */
   month?: PlainMonth
   /**
-   * The month first in view. Default: the value's, else the current one,
+   * The month first in view. Default: the value's, else the current one, or
+   * the nearest that has a day between `min` and `max`,
    * which only the browser knows: a calendar rendered on the server with
    * neither shows a placeholder month until it hydrates. A field's panel
    * opens in the browser, so it never shows; an inline calendar on a page
@@ -90,14 +91,14 @@ export type CalendarProps = {
   weekStart?: number
   /** Focus the picked day (or today) when the calendar mounts, as in a field's panel. */
   autoFocus?: boolean
-  /** Primary Radix scale: the days and the rules. Never defaulted [D133]. */
+  /** Primary Radix scale: the days and the rules. Never defaulted. */
   primary?: CalendarVariants['primary']
   /** Secondary Radix scale: the picked day's fill. Never defaulted. */
   secondary?: CalendarVariants['secondary']
   className?: string
 }
 
-/** One month of days to pick from (§10.23). */
+/** One month of days to pick from. */
 export function Calendar(props: CalendarProps) {
   const {
     value,
@@ -125,15 +126,16 @@ export function Calendar(props: CalendarProps) {
   const today = React.useSyncExternalStore(subscribeNever, todayOf, serverToday)
 
   const anchor = value ?? range?.start ?? null
+  /** A day held inside min and max: focus never leaves the days that can be reached. */
+  const clamp = (date: PlainDate) => (min != null && date < min ? min : max != null && date > max ? max : date)
   const [ownMonth, setOwnMonth] = React.useState<PlainMonth | null>(defaultMonth ?? (anchor ? monthOf(anchor) : null))
-  const month = monthProp ?? ownMonth ?? (today ? monthOf(today) : null) ?? monthOf(anchor ?? '2000-01-01')
+  // With nothing picked, the month nearest to today that has a day to pick.
+  const month = monthProp ?? ownMonth ?? (today ? monthOf(clamp(today)) : null) ?? monthOf(anchor ?? '2000-01-01')
   const setMonth = (next: PlainMonth) => {
     if (monthProp === undefined) setOwnMonth(next)
     onMonthChange?.(next)
   }
 
-  /** A day held inside min and max: focus never leaves the days that can be reached. */
-  const clamp = (date: PlainDate) => (min != null && date < min ? min : max != null && date > max ? max : date)
   const [focus, setFocus] = React.useState<PlainDate | null>(null)
   // The grid's tab stop: the focused day, else the picked one, today or the 1st, held inside min and max when that keeps it in this month.
   const candidate = focus ?? (anchor && monthOf(anchor) === month ? anchor : today && monthOf(today) === month ? today : `${month}-01`)

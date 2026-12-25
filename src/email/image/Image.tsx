@@ -43,7 +43,7 @@ export interface ImageProps {
  * clients until the reader allows them, so `alt` is required and the email
  * must read without them: the image keeps its `width` and `height`
  * attributes, so its box holds the layout, and its alt text reads as a
- * caption (`type-caption` in `--role-muted`). A plate prints white, unless
+ * caption (`typeCaption` in `--role-muted`). A plate prints white, unless
  * the email prints in color.
  */
 export function Image(props: ImageProps) {

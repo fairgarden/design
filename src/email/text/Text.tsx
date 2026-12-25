@@ -11,10 +11,10 @@ export type { TypeRole }
 
 type TextElement = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'div'
 
-/** Props for Text: the type role, the element, the ink and the scales. */
+/** Props for Text: the type role, the element, `muted` and the scales. */
 export interface TextProps {
   /**
-   * The type role (§1.5.6, utils/type.module.css): `displayXl`, `display`,
+   * The type role (utils/type.module.css): `displayXl`, `display`,
    * `h2`, `itemhead`, `kicker`, `subhead`, `lead`, `quote`, `body`
    * (default), `bodyUi`, `secondaryName`, `footnote`, `buttonLg`, `button`,
    * `buttonSm`, `fieldLabel`, `label`, `eyebrow`, `caption`, `small`,
@@ -24,20 +24,19 @@ export interface TextProps {
   /** The element. Default: `h1` for `displayXl` and `display`, `h2` for `h2`, `h3` for `itemhead` and `kicker`, else `p`. */
   as?: TextElement
   /**
-   * The ink: `ink` (`--primary12`), `heading` (`--role-heading`, the band
-   * head's ink [D60]) or `muted` (`--role-muted`, one weight lighter in
-   * dark scopes [D170]). Default: `heading` for `displayXl`, `display` and
-   * `h2`, else `ink`.
+   * Sets the text in `--role-muted`, one weight lighter in dark scopes.
+   * Without it the role picks the ink: `--role-heading` for `displayXl`,
+   * `display` and `h2`, else `--primary12`.
    */
-  tone?: 'ink' | 'heading' | 'muted'
+  muted?: boolean
   /** Text alignment. Default: the Section's. */
   align?: 'start' | 'center' | 'end'
-  /** Primary Radix scale for the ink. Omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale for the ink. Omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale (the heading ink). Omitted, it inherits the scope. */
   secondary?: RadixScale
   /**
-   * A bold lead that opens the paragraph in its own size (`type-runin`, the
+   * A bold lead that opens the paragraph in its own size (`typeRunin`, the
    * UI face at `--font-weight-7`), as "P.S." opens a postscript.
    */
   runIn?: React.ReactNode
@@ -65,14 +64,13 @@ function defaultElement(type: TypeRole): TextElement {
  * `style`.
  */
 export function Text(props: TextProps) {
-  const { type = 'body', as, tone, align, primary, secondary, runIn, lines, style } = props
+  const { type = 'body', as, muted = false, align, primary, secondary, runIn, lines, style } = props
   const scope = emailScope(props)
   const { light, dark, print } = resolve(scope, componentNode(scope, { primary, secondary }))
-  const ink = tone ?? (headingRoles.has(type) ? 'heading' : 'ink')
-  const muted = ink === 'muted'
+  const ink = muted ? '--role-muted' : headingRoles.has(type) ? '--role-heading' : '--primary12'
   const paint = (read: Read): React.CSSProperties => ({
     ...typeStyle(type, read, muted),
-    color: read(ink === 'heading' ? '--role-heading' : muted ? '--role-muted' : '--primary12'),
+    color: read(ink),
   })
   const className = scope.styles.add({ light: paint(light), dark: paint(dark), narrow: typeNarrow(type, light), print: paint(print) })
   const element = as ?? defaultElement(type)

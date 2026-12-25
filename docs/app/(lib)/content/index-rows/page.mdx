@@ -1,6 +1,12 @@
 # Index Rows
 
-Ruled listing rows for many same-kind items: articles, events, reports, ranked topics and related pages. The default listing on reading pages.
+Things of one kind as ruled rows, to read down and open: articles, events, reports, related pages.
+
+import { DemoIndexRowsBasic } from './demos/basic'
+
+<DemoIndexRowsBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/index-rows'
 ```
 
-Each row has one title Link whose hit area covers the row, its thumbnail, rank or date included; the row draws the focus ring inside its rules. Anything else to press in a row, a link in its meta or a [Button](../../actions/button/page.mdx), sits above that area and stays a stop of its own. Rules run from the text column to the module edge, never under the key column, and rows are never boxed. Numbers and dates use tabular figures. Use cards instead only when images drive the choice.
+Put the title’s link in `IndexRowTitleLink`, and the whole row can be pressed. Another link in the row, or a [Button](../../actions/button/page.mdx), still works by itself. Where pictures drive the choice, use a [Card Grid](../card-grid/page.mdx), and to compare facts a [Table](../../data/table/page.mdx).
 
 ## Ranked, related and article
 
@@ -20,9 +26,18 @@ import { DemoIndexRowsKinds } from './demos/kinds'
 
 <DemoIndexRowsKinds.Title />
 
-`kind` is required. `ranked` puts a muted rank numeral (no period) in a narrow column and expects a count or a stated ranking basis; it renders an ordered list. `related` puts a 72 px thumbnail beside each title. `article` sets serif titles over a caps meta line and an optional dek; from 1024 px of container the meta moves to a right-aligned column. Mark the current row with `aria-current` on its link, which adds the 3 px bar. `index` on the link adds the visited ✓ for long indexes.
+`kind` is required:
 
-`IndexRowDek` is a paragraph, so it holds words and what sits among them. For a block of its own, such as a list, a `<details>` or a [Collapsible](../../disclosure/collapsible/page.mdx), render it as a `div`: `<IndexRowDek render={<div />}>`.
+| `kind` | A row is |
+| --- | --- |
+| `ranked` | A place in an order, and a title with a count |
+| `related` | A small picture and a title |
+| `article` | A title over a line of details in capitals, with a sentence under it (the dek) if there is one |
+| `event` | A date and a title, which may unfold |
+
+Put `aria-current` on the link of the row somebody is on. `index` on the link marks what has been visited with a ✓, for long lists.
+
+`IndexRowDek` is a paragraph, so it holds words and what goes among them. For a block, such as a list or a [Collapsible](../../disclosure/collapsible/page.mdx), render it as a `div`: `<IndexRowDek render={<div />}>`.
 
 <DemoIndexRowsKinds phone />
 
@@ -34,11 +49,37 @@ import { DemoIndexRowsEvent } from './demos/event'
 
 <DemoIndexRowsEvent.Title />
 
-Event rows carry a mono date key, `--role-rule` rules and, from 768 px of container, a column rule between the date and the title. `IndexRowDisclosure` makes the title the trigger of a Collapsible: collapsed titles are muted, open ones grow and take the full ink, and the disclosure glyph turns inward. Past events say "Past" in words; they are never dimmed. Rows print expanded with the date column at the left.
+`IndexRowDisclosure` makes a row’s title open a [Collapsible](../../disclosure/collapsible/page.mdx) under it. The talk that has passed says so in its line of details.
 
 <DemoIndexRowsEvent phone />
 
 [See Demo](./demos/event/)
+
+## System
+
+<Rules>
+
+<Rule id="INDEX-ROWS-1">**It is for many things of one kind, picked by their words.** It is the listing to start from on a reading page. Cards are for when pictures drive the choice.</Rule>
+
+<Rule id="INDEX-ROWS-2">**Rows are parted by rules, never boxed.** A rule runs under the words to the module’s edge, and never under the date, the rank or the thumbnail. It is a hairline, or `--role-rule` between events.</Rule>
+
+<Rule id="INDEX-ROWS-3">**A linked row’s focus ring lies inside its rules.** Two rows touch, so there is no room outside.</Rule>
+
+<Rule id="INDEX-ROWS-4">**A rank is a muted numeral without a period, and says what it ranks by.** Give each row its count, or name the measure in the header: “Most visited in 2026”.</Rule>
+
+<Rule id="INDEX-ROWS-5">**What has passed says “Past”.** It is never dimmed.</Rule>
+
+<Rule id="INDEX-ROWS-6">**A folded event’s title is muted, and an open one’s is larger, in the text ink.** Its glyph turns inward too, so the ink isn’t the only sign.</Rule>
+
+<Rule id="INDEX-ROWS-7">**The row somebody is on has a 3 px bar at the start of its words.** Titles are bold already, so the bar alone says it.</Rule>
+
+<Rule id="INDEX-ROWS-8">**Dates stand over the titles until the list is 768 px wide.** From there they have a column of their own, with a rule beside it. An article’s meta moves to the end at 1024 px.</Rule>
+
+<Rule id="INDEX-ROWS-9">**On paper it is a list of words.** Thumbnails are left out, every event is open, and dates have their column. The footer’s link prints its short address, so a reader can find the rest.</Rule>
+
+</Rules>
+
+See also [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item), [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up) and [VOICE-10](../../system/voice/page.mdx#VOICE-10) (what a link says).
 
 ## API Reference
 
@@ -83,8 +124,6 @@ import { TypesIndexRows, TypesIndexRowsAdditional } from './types'
 <TypesIndexRowsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §12.11 (ruled index rows) and §5.10.2 (module reflow).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

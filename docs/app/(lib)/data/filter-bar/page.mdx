@@ -1,12 +1,27 @@
 # Filter Bar
 
-What a list shows, and what to do with the rows picked from it: the filters above a member or donor list, and the bar docked at the page’s foot while rows are picked.
+The filters of a long list, over it, and what to do with the rows somebody picks from it.
+
+import { DemoFilterBarBasic } from './demos/basic'
+
+<DemoFilterBarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { FilterBar, SelectionBar } from '@fairgarden/design/data/filter-bar'
 ```
 
-The filter bar takes a saved view (a [Select](../../forms/select/page.mdx)), the filters in force as removable [Chips](../../actions/chip/page.mdx), an “Add filter” [Menu](../../overlays/menu/page.mdx), and the count of what matches, said as a status. It sits above a [Table](../table/page.mdx) or an [Editable Table](../editable-table/page.mdx). As a filter goes, or all of them with the Clear button, focus stays in the bar: on the next filter, or on the button that adds one.
+`FilterBar` goes over a [Table](../table/page.mdx) or an [Editable Table](../editable-table/page.mdx). It takes a saved view (a [Select](../../forms/select/page.mdx)), the filters in use as [Chips](../../actions/chip/page.mdx) that can be taken off, an “Add filter” [Menu](../../overlays/menu/page.mdx), a Clear button, and the number of rows that match. What a filter does to the list is yours.
+
+| To narrow a list by | Use |
+| --- | --- |
+| Its words alone | A [Search](../../forms/search/page.mdx) over it, or an Editable Table’s own `filterLabel` |
+| One of two to four values | A [Toggle Group](../../actions/toggle/page.mdx) |
+| A few topics, where several can be on | [Filter chips](../../actions/toggle/page.mdx) |
+| Several conditions at once, or one that people save | This bar |
+
+`SelectionBar` shows at the foot of the window while rows are picked, with their number and the actions on them.
 
 ## Members
 
@@ -14,11 +29,33 @@ import { DemoFilterBarMembers } from './demos/members'
 
 <DemoFilterBarMembers.Title />
 
-The selection bar is the page’s one bottom bar, and only while rows are picked: full width, opaque, its rule on its content side, docked at the viewport’s foot while its list is in view. Its count is said whenever it changes.
+Filter the list, then pick a few of its rows to bring up the selection bar.
 
 <DemoFilterBarMembers />
 
 [See Demo](./demos/members/)
+
+## System
+
+<Rules>
+
+<Rule id="FILTER-BAR-1">**Every filter in force is a Chip in the bar.** Nothing narrows the list out of sight. A Chip says its filter in words, and its × takes it away. Clear takes them all.</Rule>
+
+<Rule id="FILTER-BAR-2">**The count always says how many match.** It stands at the end of the row, and is read out as it changes. At none, the list has an [Empty State](../../content/empty-state/page.mdx).</Rule>
+
+<Rule id="FILTER-BAR-3">**Focus stays in the bar as a filter goes.** It moves to the next Chip, or to the button that adds one.</Rule>
+
+<Rule id="FILTER-BAR-4">**The selection bar is there only while rows are picked.** It holds the number picked and what can be done with them, and goes when none are.</Rule>
+
+<Rule id="FILTER-BAR-5">**The selection bar is docked at the foot of the window.** It is opaque, on the page’s own ground, with a 2 px rule on top. It stays while its list is in view, and clears a phone’s gesture bar. It stands on an open [Docked Panel](../../overlays/docked-panel/page.mdx), and a toast stands on it.</Rule>
+
+<Rule id="FILTER-BAR-6">**On a narrow window the row wraps.** No filter in force is hidden behind a button or cut off.</Rule>
+
+<Rule id="FILTER-BAR-7">**The filters and the count print over the list.** Somebody reading the sheet needs to know what it leaves out. The view, the Menu and the selection bar don’t print.</Rule>
+
+</Rules>
+
+See also [OVERLAY-3](../../system/overlays/page.mdx#OVERLAY-3) (what the foot of the window holds), [OVERLAY-5](../../system/overlays/page.mdx#OVERLAY-5) (a docked bar) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (changes are announced once).
 
 ## API Reference
 
@@ -37,8 +74,6 @@ import { TypesFilterBar, TypesFilterBarAdditional } from './types'
 <TypesFilterBarAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.17 (filter bar).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

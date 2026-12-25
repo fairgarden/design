@@ -151,9 +151,9 @@ const PRINT_WIDTH = 658
 const DEFAULT_HEIGHT = 320
 /** Space the value axis takes when it shows under horizontal bars. */
 const AXIS_HEIGHT = 28
-/** Advance of one `type-data` character: IBM Plex Mono is 0.6 em at 14 px. */
+/** Advance of one `typeData` character: IBM Plex Mono is 0.6 em at 14 px. */
 const DATA_CHAR = 8.4
-/** Average advance of one `type-caption` character at 14 px. */
+/** Average advance of one `typeCaption` character at 14 px. */
 const TEXT_CHAR = 7.5
 /** The thinnest area band that takes a direct label. */
 const MIN_LABEL_BAND = 18
@@ -174,7 +174,7 @@ export interface ChartSeries<Key extends string = string> {
   /** The series name: direct label, legend entry, tooltip and table column head. */
   name: string
   /**
-   * The pattern slot (§8.7): 1 solid, 2 hatch 45°, 3 dot screen, 4 hatch
+   * The pattern slot: 1 solid, 2 hatch 45°, 3 dot screen, 4 hatch
    * 0°, 5 crossed hatch, 6 outline ("Other", always the remainder).
    * Default: the series' position, so the first series is the emphasis
    * series. A series keeps its slot on screen, in print and in the legend.
@@ -182,7 +182,7 @@ export interface ChartSeries<Key extends string = string> {
   slot?: SeriesSlot
 }
 
-/** A sequential encoding: each row's step, 1–5, drawn as a stepped fill (§8.7). */
+/** A sequential encoding: each row's step, 1–5, drawn as a stepped fill. */
 export interface ChartSteps<Key extends string = string> {
   /** The row field holding the step, an integer from 1 to 5. */
   key: Key
@@ -266,17 +266,17 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    * Forces one ink: every slot in --primary12 and sequential cells as
    * patterns. Not needed for the ground: the scope already draws one ink
    * everywhere but a light base (`paper`, `white`) or a nested `white`
-   * plate (§8.7). Default `false`.
+   * plate. Default `false`.
    */
   oneInk?: ChartVariants['oneInk']
   /**
    * Primary Radix scale: even slots, slot 6, edges, axes and labels. Never
-   * defaulted; omitted, it inherits the scope [D133].
+   * defaulted; omitted, it inherits the scope.
    */
   primary?: ChartVariants['primary']
   /**
    * Secondary Radix scale: odd slots and sequential steps. Keep step 11 at
-   * 3:1 on the ground (§2 pairing matrix) [D128]. Never defaulted.
+   * 3:1 on the ground. Never defaulted.
    */
   secondary?: ChartVariants['secondary']
   /** The data-table trigger label: "Show Data Table". */
@@ -286,8 +286,7 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   /**
    * Opts the chart into its entry animation: bars and columns grow and
    * lines draw by length over `--fgd-duration-disclosure`, only under
-   * `--motionOK`, never by opacity. Default `false`: charts are static
-   * [D167]. The tooltip never slides, whatever this is.
+   * `--motionOK`, never by opacity. Default `false`: charts are static. The tooltip never slides, whatever this is.
    */
   animate?: boolean
   /**
@@ -421,7 +420,7 @@ interface StepShapeProps {
 
 /**
  * A sequential bar: its flat screen fill and, as a second layer, its print
- * pattern. The print block hides the fill and shows the pattern [D126, D167].
+ * pattern. The print block hides the fill and shows the pattern.
  */
 function StepShape({ x = 0, y = 0, width = 0, height = 0, payload, prefix, stepKey }: StepShapeProps) {
   const step = stepOf(payload as DataRow | undefined, stepKey)
@@ -573,7 +572,7 @@ interface ChartTooltipProps {
 /**
  * The tooltip panel: an anchored overlay with a --border-size-2 --primary12
  * edge, the Tooltip roles (--primary1 face, --primary12 text) and values in
- * `type-data`; no shadow. It repeats the row's values in series order, the
+ * `typeData`; no shadow. It repeats the row's values in series order, the
  * same values the table holds, and never adds one.
  */
 function ChartTooltip({
@@ -1075,7 +1074,7 @@ interface DataTableProps {
 }
 
 /**
- * The data-table alternative, a §8.2 Table with the chart's series names
+ * The data-table alternative, a Table with the chart's series names
  * and units: right-aligned tabular numerals, "—" for an empty cell, the
  * five-row cadence past 10 rows. Up to four columns it fits at every width;
  * wider, it scrolls with the category column pinned.
@@ -1149,10 +1148,10 @@ function forwardArrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
 }
 
 /**
- * A chart figure (§8.7) built with Recharts [D167]. Categories are told
+ * A chart figure built with Recharts. Categories are told
  * apart by the `pattern-series` slots, on screen as in print: odd slots in
  * --secondary11, even in --primary12, slot 1 solid, slot 6 outline, every
- * shape edged in --border-size-1 --primary12 [D125]. Values are labelled
+ * shape edged in --border-size-1 --primary12. Values are labelled
  * directly; the tooltip and the keyboard accessibility layer repeat them;
  * the data table's Collapsible holds them all. The chart follows its
  * container's width on screen and prints at a fixed 174 mm, animation off.

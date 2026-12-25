@@ -6,12 +6,12 @@
 
 ### Table
 
-The Table (§8.2) in email: the three-rule data table, a `--border-size-2`
+The Table in email: the three-rule data table, a `--border-size-2`
 `--primary12` frame above and below, a `--border-size-1` `--primary12`
-header rule and hairline row rules, no verticals and no zebra \[D83]; more
+header rule and hairline row rules, no verticals and no zebra; more
 than 10 body rows take the five-row cadence; the total row opens on the
 double hair. Numbers are right-aligned lining tabular figures. Colors
-resolve where the table sits \[D148].
+resolve where the table sits.
 
 `fit` is real table markup (`caption`, `thead`, `tbody`, `tfoot`, `th
 scope`). `stack` lays each row out as a record in layout tables, which
@@ -34,17 +34,17 @@ black, the frame at `--border-size-2`, the rest at `--border-size-1`
 
 **Table Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                               |
-| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| density   | `'compact' \| 'default'`                                                                                                                                                                                                                                                                                                                   | -       | `compact`: `--size-px-2` × `--size-px-2-5` cell padding and&#xA;`--role-rule` row rules. `default` (the email's, which has no density&#xA;scope): `--size-px-2-5` × `--size-px-3`.                                                                                                                                                                                                                        |
-| grid      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The full matrix grid (`--border-size-1` `--role-rule`), for matrices only: marks in cells, centered headers.                                                                                                                                                                                                                                                                                              |
-| notes     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | Notes below the table: "Source:" and "Note:" lines in `type-small` and&#xA;lettered cell notes (§8.12). Define "—" (empty cell) here. Each child&#xA;(a string or a `p`) is one line.                                                                                                                                                                                                                     |
-| onSolid   | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The table sits on a saturated ground (≤ 5 rows, one ink): row rules&#xA;become dotted, in `--role-rule`. Longer data belongs on a nested&#xA;`white` Ground.                                                                                                                                                                                                                                              |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope \[D133].                                                                                                                                                                                                                                                                                                        |
-| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused by the table itself. Never defaulted.                                                                                                                                                                                                                                                                                                                                       |
-| strategy  | `'stack' \| 'fit'`                                                                                                                                                                                                                                                                                                                         | -       | The responsive strategy (§8.2). `stack` (default, for records): the&#xA;email's column is always under the 768 px where the web's records turn&#xA;back into a table, so each row is a block, its row header over a&#xA;leader list of header → value. `fit`: ≤ 4 short columns, a table at&#xA;every width. (The web's `scroll` and `prioritize` need scrolling and a&#xA;toggle; an email has neither.) |
-| id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                                         |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `TableCaption`, `TableHead`, `TableBody` and `TableFoot`.                                                                                                                                                                                                                                                                                                                                                 |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                                                                                                        |
+| :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| density   | `'compact' \| 'default'`                                                                                                                                                                                                                                                                                                                   | -       | `compact`: `--size-px-2` × `--size-px-2-5` cell padding and&#xA;`--role-rule` row rules. `default` (the email's, which has no density&#xA;scope): `--size-px-2-5` × `--size-px-3`.                                                                                                                                                                                                                 |
+| grid      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The full matrix grid (`--border-size-1` `--role-rule`), for matrices only: marks in cells, centered headers.                                                                                                                                                                                                                                                                                       |
+| notes     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | Notes below the table: "Source:" and "Note:" lines in `typeSmall` and&#xA;lettered cell notes. Define "—" (empty cell) here. Each child&#xA;(a string or a `p`) is one line.                                                                                                                                                                                                                       |
+| onSolid   | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The table sits on a saturated ground (≤ 5 rows, one ink): row rules&#xA;become dotted, in `--role-rule`. Longer data belongs on a nested&#xA;`white` Ground.                                                                                                                                                                                                                                       |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                         |
+| secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused by the table itself. Never defaulted.                                                                                                                                                                                                                                                                                                                                |
+| strategy  | `'stack' \| 'fit'`                                                                                                                                                                                                                                                                                                                         | -       | The responsive strategy. `stack` (default, for records): the&#xA;email's column is always under the 768 px where the web's records turn&#xA;back into a table, so each row is a block, its row header over a&#xA;leader list of header → value. `fit`: ≤ 4 short columns, a table at&#xA;every width. (The web's `scroll` and `prioritize` need scrolling and a&#xA;toggle; an email has neither.) |
+| id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                                  |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `TableCaption`, `TableHead`, `TableBody` and `TableFoot`.                                                                                                                                                                                                                                                                                                                                          |
 
 ### TableBody
 
@@ -63,15 +63,15 @@ The caption block above the table: label ("Table 2"), title (the children) and a
 
 **TableCaption Props:**
 
-| Prop     | Type              | Default | Description                                             |
-| :------- | :---------------- | :------ | :------------------------------------------------------ |
-| label    | `React.ReactNode` | -       | The table label, e.g. "Table 2", in `type-data`.        |
-| note     | `React.ReactNode` | -       | A scope note for units or time zone, in `type-caption`. |
-| children | `React.ReactNode` | -       | The title, in `type-subhead`.                           |
+| Prop     | Type              | Default | Description                                            |
+| :------- | :---------------- | :------ | :----------------------------------------------------- |
+| label    | `React.ReactNode` | -       | The table label, e.g. "Table 2", in `typeData`.        |
+| note     | `React.ReactNode` | -       | A scope note for units or time zone, in `typeCaption`. |
+| children | `React.ReactNode` | -       | The title, in `typeSubhead`.                           |
 
 ### TableCell
 
-A data cell in `type-body-ui` with lining tabular figures. Never leave one blank: write "—" and define it in the notes.
+A data cell in `typeBodyUi` with lining tabular figures. Never leave one blank: write "—" and define it in the notes.
 
 **TableCell Props:**
 
@@ -105,9 +105,9 @@ The header row group; its last row carries the header rule.
 
 ### TableHeaderCell
 
-A header cell. In the head it is a column header (`type-label` caps,
+A header cell. In the head it is a column header (`typeLabel` caps,
 bottom-aligned, aligned like its data; put units here, "Amount (USD)");
-in the body or foot it is a row header (`type-body-ui` at weight 600).
+in the body or foot it is a row header (`typeBodyUi` at weight 600).
 
 **TableHeaderCell Props:**
 
@@ -154,11 +154,11 @@ Props for TableCaption: the label, the title and the scope note.
 
 ```typescript
 type TableCaptionProps = {
-  /** The table label, e.g. "Table 2", in `type-data`. */
+  /** The table label, e.g. "Table 2", in `typeData`. */
   label?: React.ReactNode;
-  /** A scope note for units or time zone, in `type-caption`. */
+  /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode;
-  /** The title, in `type-subhead`. */
+  /** The title, in `typeSubhead`. */
   children?: React.ReactNode;
 };
 ```
@@ -218,7 +218,7 @@ Props for Table: the strategy, density and color axes, and the notes below it.
 ```typescript
 type TableProps = {
   /**
-   * The responsive strategy (§8.2). `stack` (default, for records): the
+   * The responsive strategy. `stack` (default, for records): the
    * email's column is always under the 768 px where the web's records turn
    * back into a table, so each row is a block, its row header over a
    * leader list of header → value. `fit`: ≤ 4 short columns, a table at
@@ -240,7 +240,7 @@ type TableProps = {
    * `white` Ground.
    */
   onSolid?: boolean;
-  /** Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale: every rule and text. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'
@@ -295,8 +295,8 @@ type TableProps = {
     | 'teal'
     | 'yellow';
   /**
-   * Notes below the table: "Source:" and "Note:" lines in `type-small` and
-   * lettered cell notes (§8.12). Define "—" (empty cell) here. Each child
+   * Notes below the table: "Source:" and "Note:" lines in `typeSmall` and
+   * lettered cell notes. Define "—" (empty cell) here. Each child
    * (a string or a `p`) is one line.
    */
   notes?: React.ReactNode;

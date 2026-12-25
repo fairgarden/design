@@ -34,7 +34,7 @@ export interface MembershipCardProps {
   logoAlt?: string
   /** The body: the parts below, in any order. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope [D133]. */
+  /** Primary Radix scale. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the band. Never defaulted. */
   secondary?: RadixScale
@@ -109,7 +109,7 @@ function sort(children: React.ReactNode) {
 const sides = new WeakMap<EmailScope['chain'], 'front' | 'back'>()
 
 /**
- * Membership Card (§12.27) in email: the card in the welcome or renewal
+ * Membership Card in email: the card in the welcome or renewal
  * notice, to show at the door or print. A face 320 px wide at the bank
  * card's proportions, the organization's band over the body, which places
  * its parts as the web's grid does: the photo at the start, the name over
@@ -195,7 +195,7 @@ function Body({ parts, back = false }: { parts: ReturnType<typeof sort>; back?: 
 export interface MembershipCardBackProps {
   /** The face: a `MembershipCardCode` and a `MembershipCardLink`, and anything else to say there. */
   children: React.ReactNode
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?: PrimaryScale
   /** Secondary Radix scale. Never defaulted. */
   secondary?: RadixScale
@@ -228,7 +228,7 @@ export interface MembershipCardSidesProps {
 }
 
 /**
- * A two-sided card (§12.27) in email: the front above the back, --size-px-4
+ * A two-sided card in email: the front above the back, --size-px-4
  * apart (an email column never fits both side by side at their size). In
  * print, where the client keeps print styles, they sit side by side,
  * joined at a dashed fold line, to cut out and fold as on the web.

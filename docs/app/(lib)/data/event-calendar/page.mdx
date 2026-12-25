@@ -1,24 +1,44 @@
 # Event Calendar
 
-A month of events and meetings, and a way to add one to the reader’s own calendar.
+A month of events and meetings, with a way to add one to the reader’s own calendar.
+
+import { DemoEventCalendarMonth } from './demos/month'
+
+<DemoEventCalendarMonth phone />
+
+[See Demo](./demos/month/)
 
 ```tsx
 import { AddToCalendar, EventCalendar, calendarFile } from '@fairgarden/design/data/event-calendar'
 ```
 
-From 768 px of it, a month grid, each day listing its events as links; below, the days that have events as a list, since seven columns are unreadable on a phone. Weekdays, the week’s first day, names and digits come from the locale, as in the [Date Field](../../forms/date-field/page.mdx).
+Give it the month and the events. The names, the digits and the first day of the week come from the locale, as in the [Date Field](../../forms/date-field/page.mdx). For events in order, with no need of a grid of days, use a [Timeline](../../content/timeline/page.mdx).
 
-## A month
+`renderEvent` draws what is in an event’s link, such as a status beside its title.
 
-import { DemoEventCalendarMonth } from './demos/month'
+`AddToCalendar` is a [Menu](../../overlays/menu/page.mdx) with Google Calendar, Outlook and a calendar file, and you pass every word of it. The browser makes the file. To serve one from a route, import `calendarFile` from `@fairgarden/design/data/event-calendar/calendar`, which runs on a server.
 
-<DemoEventCalendarMonth.Title />
+## System
 
-`renderEvent` draws an event’s content inside its link, a status or a tag beside its title. `AddToCalendar` is a [Menu](../../overlays/menu/page.mdx) offering Google Calendar, Outlook and an iCalendar file made in the browser (`calendarFile`), with every word, the services’ names too, passed in.
+<Rules>
 
-<DemoEventCalendarMonth phone />
+<Rule id="EVENT-CALENDAR-1">**It shows one month.** The month’s name stands between two arrow Buttons, and is read out as it changes.</Rule>
 
-[See Demo](./demos/month/)
+<Rule id="EVENT-CALENDAR-2">**Every event is a link, with its time before its title.** Its time is in the muted ink. A status is a word beside the title, never a color.</Rule>
+
+<Rule id="EVENT-CALENDAR-3">**A day holds three events, and “2 more” opens the rest.** That is a [Popover](../../overlays/popover/page.mdx) of the whole day, named by its date.</Rule>
+
+<Rule id="EVENT-CALENDAR-4">**Today is underlined.** Its number takes the text ink and a 2 px line. It never gets a fill, since the grid isn’t for picking a day.</Rule>
+
+<Rule id="EVENT-CALENDAR-5">**Below 768 px of its own width it is a list.** Only the days that have events are in it, since seven columns can’t be read on a phone.</Rule>
+
+<Rule id="EVENT-CALENDAR-6">**Adding an event is a Menu of calendars.** It offers Google Calendar, Outlook and a file for any other, and stands beside the event it adds.</Rule>
+
+<Rule id="EVENT-CALENDAR-7">**It prints as the list, without its arrows.** A sheet is narrower than the grid needs.</Rule>
+
+</Rules>
+
+See also [LOCALE-5](../../system/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale), [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a word first) and [LINE-7](../../system/lines/page.mdx#LINE-7) (rules between rows).
 
 ## API Reference
 
@@ -37,8 +57,6 @@ import { TypesEventCalendar, TypesEventCalendarAdditional } from './types'
 <TypesEventCalendarAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §8.20 (event calendar).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

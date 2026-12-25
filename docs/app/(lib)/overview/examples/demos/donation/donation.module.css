@@ -1,0 +1,37 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+/* The bands' own margins. From 1024 px what gifts paid for stands beside the form. */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-px-7-5);
+  padding-block: var(--fgd-space-section);
+  padding-inline: max(var(--fgd-space-margin), calc((100% - var(--fgd-container-content)) / 2));
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2-5);
+}
+
+.spent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-4);
+}
+
+@media (--lg-n-above) {
+  .main {
+    grid-template-columns: minmax(0, var(--fgd-container-step)) minmax(0, 1fr);
+    column-gap: var(--size-px-9);
+  }
+
+  .header {
+    grid-column: 1 / -1;
+  }
+}

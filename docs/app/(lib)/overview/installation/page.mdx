@@ -1,46 +1,71 @@
 # Installation
 
-Add the package, import the global stylesheet and the fonts once, put `DocumentHead` in `<head>` and export its `viewport`, and wrap the app in `ClientProvider`.
+Add the package, import its stylesheet and fonts, wrap the app in `ClientProvider`, and add the document head. What comes after those steps is for when you need it.
 
 ## Install
 
-The package ships source components built on Base UI, which is a peer dependency alongside React.
+The components are built on Base UI, a peer dependency alongside React. They come compiled, with their types and plain CSS.
 
 ```bash
 pnpm add @fairgarden/design @base-ui/react
 ```
 
-The rest comes with the package: the fonts (Fontsource), Recharts for [Chart](../../data/chart/page.mdx), and the Material Symbols Rounded icons, generated as per-icon SVG paths, so there is no icon font to load.
+The rest comes with the package: the fonts, Recharts for [Chart](../../data/chart/page.mdx), and the icons. Each icon is an SVG path of its own, so there is no icon font to load.
 
-## Maps
-
-[Map](../../data/map/page.mdx)'s vector base draws OpenStreetMap data from a Protomaps PMTiles archive with MapLibre GL JS. Its three libraries are optional peer dependencies: install them only in apps that pass `pmtiles` to a `Map`.
-
-```bash
-pnpm add maplibre-gl pmtiles @protomaps/basemaps
-```
-
-They load with a dynamic import when a PMTiles map mounts, so pages without one never fetch them, and MapLibre's stylesheet is not needed. Under a bundler, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` to one public directory and pass its URL as `pmtiles.workerUrl`. The only credit is "© OpenStreetMap", which the map draws below its frame. A drawn map (`drawing`) needs none of this.
+The package is in alpha, and a release may change how a part is used. Before you update, read what changed in the [changelog](https://github.com/fairgarden/design/blob/main/CHANGELOG.md).
 
 ## Global CSS and fonts
 
-Import both once, in the app shell, before any component. Components import their own CSS Modules; only these two are manual.
+Import both once, in the app’s root layout, before any component. Every component brings its own CSS; only these two are yours to import.
 
 ```tsx filename=layout.tsx
 import '@fairgarden/design/utils/global.css'
 import '@fairgarden/design/utils/fonts'
 ```
 
-- **`global.css`** declares the cascade layer order, so it has to come first: after a component, that component's layers are in the wrong order, and sizes, weights and underlines go wrong across the page. Then come the reset, the tokens, the 31 Radix scales with their light and dark values, the mode blocks, the role maps and the print remap.
-- **`fonts`** self-hosts the four families (Fraunces, Source Serif 4, Figtree and IBM Plex Mono) from Fontsource under the SIL OFL, with no font CDN. See [Typography](../typography/page.mdx).
+- **`global.css`** holds the reset, the tokens, the color scales for light and dark, the roles, and what changes in print. Import it first. It sets the order of the cascade layers, and after a component that order is wrong: sizes, weights and underlines break across the page.
+- **`fonts`** holds the four families: Fraunces, Source Serif 4, Figtree and IBM Plex Mono. They are served from your own site, under the SIL Open Font License, with no font CDN. See [Typography](../../system/typography/page.mdx).
+
+Until a font arrives, a system face of the same widths holds its lines, so nothing moves. Preload the four files the first screen needs, and the change is rarely seen. An app can only import from packages of its own, so add the fonts first, in the versions the design package has:
+
+```bash
+pnpm add @fontsource-variable/figtree @fontsource-variable/source-serif-4 @fontsource-variable/fraunces @fontsource/ibm-plex-mono
+```
+
+Importing a file gives you the address the stylesheet asks for. In some bundlers it is a string, and in Next an object with the address in it. TypeScript has to be told:
+
+```ts filename=woff2.d.ts
+declare module '*.woff2' {
+  const asset: string | { src: string }
+  export default asset
+}
+```
+
+```ts filename=fontPreloads.ts
+import { preload } from 'react-dom'
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2'
+import sourceSerif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2'
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2'
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2'
+
+/** Call it in the root layout. */
+export function preloadCoreFonts() {
+  for (const face of [figtree, sourceSerif, fraunces, plexMono]) {
+    const address = typeof face === 'string' ? face : face.src
+    preload(address, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
+  }
+}
+```
 
 ## ClientProvider
 
-`ClientProvider` gives the design system and Base UI the locale and its writing direction. Place it once, inside `<html lang>`. Numbers and dates the components format follow it. `useLocale()` reads it back. A page in a right-to-left language also says `dir` on `<html>`. For that, and for the words, which are the app's, see [Localization](../localization/page.mdx#direction).
+`ClientProvider` tells the components the locale, and with it the writing direction and how to write numbers and dates. Place it once, inside `<html lang>`. `useLocale()` reads the locale back. A page in a right-to-left language also says `dir` on `<html>`. For that, and for the words, which are the app’s, see [Localization](../../system/localization/page.mdx#direction).
 
-In Next, put `data-scroll-behavior="smooth"` on `<html>`. The reset scrolls smoothly to a part of a page, and this has Next turn that off while it goes to another.
+In Next, put `data-scroll-behavior="smooth"` on `<html>`. A link to a part of the page scrolls there smoothly, and with this Next still opens another page at its top at once.
 
 ```tsx filename=layout.tsx
+import '@fairgarden/design/utils/global.css'
+import '@fairgarden/design/utils/fonts'
 import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'
 import { DocumentHead } from '@fairgarden/design/utils/document'
 
@@ -62,11 +87,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Document head and viewport
 
-`DocumentHead` renders the page's own head tags inside `<head>`: today the `text-scale` meta, so text follows the reader's text size wherever the browser passes it on. Apple devices follow theirs through the reset, from 16 px. Put it in the root layout's `<head>`, not in the framework's metadata, which can stream into `<body>` after the page is first laid out.
+`DocumentHead` renders the page’s own head tags. Today that is the `text-scale` meta, which lets text follow the reader’s text size where the browser passes it on. Put it in the root layout’s `<head>`. The framework’s metadata can stream in after the page is first laid out, which is too late.
 
-The viewport is the framework's to write: Next always writes its own tag, so a component can't. Export `viewport` from the root layout instead: as wide as the device, at `initial-scale=1`, so a page that runs wider than the screen (an overflow in large text, say) scrolls sideways instead of zooming out, which would undo the reader's text size.
+Export `viewport` from the root layout too. A component can’t write that tag, since Next always writes its own. This one is as wide as the device and starts at its normal size. So when large text makes the page wider than the screen, it scrolls sideways. Without it the browser would zoom out, and undo the reader’s text size.
 
-To color the browser's own chrome (Safari's toolbar, the address bar of Chrome on Android), build the viewport with `documentViewport({ theme })` and one of the bright fields: `leaf`, `amber`, `clay`, `pink`, `royal` or `brick`. Each field keeps its color in light and dark mode, so the chrome does too. `themeColor(field)` gives the color alone.
+To color the browser’s own bars (Safari’s toolbar, the address bar of Chrome on Android), build the viewport with `documentViewport({ theme })` and one of the solid fields: `leaf`, `amber`, `clay`, `pink`, `royal` or `brick`. A field has the same color in light and dark mode, so the bars do too. `themeColor(field)` gives the color alone.
 
 ```tsx filename=layout.tsx
 import { documentViewport } from '@fairgarden/design/utils/document'
@@ -74,27 +99,108 @@ import { documentViewport } from '@fairgarden/design/utils/document'
 export const viewport = documentViewport({ theme: 'leaf' })
 ```
 
-The page root is a `paper` band. Wrap regions in a [Ground](../../foundations/ground/page.mdx) to change it.
+The page itself is on `paper`. Wrap a part of it in a [Ground](../../foundations/ground/page.mdx) to change that.
+
+## Use a component
+
+Import each component from its category’s path. It brings its own CSS, and works in a server component as well.
+
+```tsx filename=page.tsx
+import { Button } from '@fairgarden/design/actions/button'
+
+export default function Page() {
+  return <Button variant="solid">Donate Now</Button>
+}
+```
+
+Every component’s page opens with its smallest use, and gives its import, its choices, its own rules and its props below. [Usage guidelines](../guidelines/page.mdx) say how to put components together into a page.
 
 ## Light and dark mode
 
-The system follows the operating system by default. Mode is chosen in global CSS, never in a component (§1.11.9).
+The page follows the operating system by default. Nothing in a component chooses the mode ([COLOR-11](../../system/color/page.mdx#COLOR-11)): `<html>` does.
 
 | On `<html>` | Result |
 | --- | --- |
-| No `data-theme` | Follows the OS: under `prefers-color-scheme: dark` the dark block applies to `:root:not([data-theme="light"])` (screen only) |
+| No `data-theme` | Follows the operating system |
 | `data-theme="light"` | Forces light |
 | `data-theme="dark"` | Forces dark |
 
-Setting the attribute, and setting it before first paint, is the app shell's job. A page with no stored choice sets nothing and needs no script. Print always renders light.
+Set the attribute from the app, before the page is first painted. A page with no stored choice sets nothing and needs no script. Print is always light.
 
 ## Components never see the mode
 
-There is no mode prop, and no component module contains a `data-theme` or `prefers-color-scheme` selector. Each color is one `--{scale}{step}` variable, such as `--olive12`, that the mode blocks redefine, so a component reads the same `--primary12` in both modes and gets the right value.
-
-The eight page grounds follow the mode: `paper` and `white` turn dark, and each pastel paints its step 3, very light in light mode and near-black in dark mode. The night band and the fields write their own mode through Ground: `night`, `forest`, `royal` and `brick` stay dark, and `leaf`, `amber`, `clay` and `pink` stay light, whatever the page does.
+There is no mode prop. Each color is one variable, such as `--olive12`, which has another value in dark mode, so a component reads the same name in both. Page grounds follow the mode, and the night band and the fields keep their own: [the presets](../../system/grounds/page.mdx#the-presets) say which.
 
 > [!NOTE]
-> `useColorScheme()` reports `light` or `dark` for non-CSS consumers only, such as the Map's MapLibre canvas (which rebuilds its style from the role variables when the mode changes), embeds and the `theme-color` meta. Charts are SVG in role variables and need no script. No component uses it to choose colors.
+> `useColorScheme()` reports `light` or `dark` to code that can’t use CSS: a map’s canvas, an embed, the `theme-color` meta. No component uses it to choose colors.
 
-Full specification: `DESIGN-SYSTEM.md` §1.11.9 (light and dark mode), §1.5.5 (fonts), §8.7 (charts) and §8.10 (maps); companion guide §A and §D.
+## Packages for some components
+
+A few components stand on a package of their own. Each is an optional peer dependency, so install it only in an app that uses them.
+
+| For | Install |
+| --- | --- |
+| [Code Block](../../content/code-block/page.mdx), [Demo](../../content/demo/page.mdx), [Types Table](../../content/types-table/page.mdx), [Search Dialog](../../overlays/search-dialog/page.mdx) | `@fairgarden/docs` |
+| [Email](../../email/email/page.mdx) and everything in it | `react-email` |
+| A [Map](../../data/map/page.mdx) with `pmtiles` | `maplibre-gl`, `pmtiles`, `@protomaps/basemaps` |
+
+### Maps
+
+[Map](../../data/map/page.mdx)’s vector base draws OpenStreetMap data from a Protomaps PMTiles archive with MapLibre GL JS.
+
+```bash
+pnpm add maplibre-gl pmtiles @protomaps/basemaps
+```
+
+The three load only when a map with `pmtiles` is on the page, and MapLibre’s own stylesheet is not needed. Under a bundler, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` into one public directory, and pass the address of the first as `pmtiles.workerUrl`. The only credit is “© OpenStreetMap”, which the map draws below its frame. A drawn map (`drawing`) needs none of this.
+
+## Media queries in your own CSS
+
+These docs call some media queries by a name, as the package’s own source does. Building the package replaces the names with plain queries, so an app’s stylesheet doesn’t know them. A browser drops a block whose query it can’t read, and reports no error. In an app, write the query itself:
+
+| Name | Query |
+| --- | --- |
+| `--sm-n-above` | `(min-width: 480px)` |
+| `--md-n-above` | `(min-width: 768px)` |
+| `--lg-n-above`, `--fgd-nav-inline-n-above` | `(min-width: 1024px)` |
+| `--fgd-panel-beside-n-above` | `(min-width: 1280px)` |
+| `--xl-n-above` | `(min-width: 1440px)` |
+| `--fgd-hover` | `(hover: hover)` |
+| `--motionOK` | `(prefers-reduced-motion: no-preference)` |
+| `--motionNotOK` | `(prefers-reduced-motion: reduce)` |
+| `--forcedColors` | `(forced-colors: active)` |
+
+To use the names, give PostCSS the two files that define them: the package’s own for the names that start with `--fgd-`, and Open Props’ for the rest. `@csstools/postcss-global-data` makes them known to every stylesheet, and `postcss-custom-media`, after it, puts the query in their place.
+
+```js filename=postcss.config.mjs
+import { createRequire } from 'node:module'
+
+// The app's own folder: Next runs this file from another.
+const require = createRequire(`${process.cwd()}/package.json`)
+
+export default {
+  plugins: {
+    '@csstools/postcss-global-data': {
+      files: [
+        require.resolve('open-props/media.min.css'),
+        require.resolve('@fairgarden/design/utils/media.css'),
+      ],
+    },
+    'postcss-custom-media': {},
+  },
+}
+```
+
+Add `open-props` and the two plugins to the app’s own dependencies. The names work in the app’s CSS alone. The package is already built, so another width for `--fgd-nav-inline-n-above` doesn’t move the bar.
+
+## Browsers
+
+Everything works in the browsers that [Baseline](https://web.dev/baseline) calls *widely available*: any Chrome, Edge, Firefox or Safari of about the last two and a half years. [BUILD-13](../building/page.mdx#BUILD-13) is the rule, and [Email rules](../../system/email/page.mdx) says what holds in mail apps.
+
+Newer browsers get a few extras. Nothing is lost without them:
+
+- An [Expanding Box](../../foundations/expanding-box/page.mdx) grows into place. Elsewhere it is there at once.
+- The browser’s own search finds the words in a closed [Accordion](../../disclosure/accordion/page.mdx), [Collapsible](../../disclosure/collapsible/page.mdx) or [FAQ](../../disclosure/faq/page.mdx).
+- A panel’s [Scroll Area](../../data/scroll-area/page.mdx) keeps room for its scrollbar before it needs one.
+- An [Annotated Text](../../content/annotated-text/page.mdx) paints the words somebody is commenting on. In every browser the words also stand beside the box.
+- The gaps in a [Section Header](../../page/section-header/page.mdx) and a [Hero](../../page/hero/page.mdx) are exact. Elsewhere they are a few pixels wider.

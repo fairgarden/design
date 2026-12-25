@@ -3,7 +3,7 @@ import type * as React from 'react'
 /**
  * A vector base map: a Protomaps PMTiles archive (basemap schema v4 or
  * later), drawn by MapLibre GL JS with a style built from the map's role
- * variables at runtime [D158].
+ * variables at runtime.
  */
 export interface MapPmtiles {
   /**
@@ -46,7 +46,7 @@ export interface MapPmtiles {
   attribution?: React.ReactNode
 }
 
-/** A route over a vector base map (§8.10): `line-dashed`, screen-size at every zoom [I7]. */
+/** A route over a vector base map: `line-dashed`, screen-size at every zoom [I7]. */
 export interface MapRoute {
   /** Stable id. */
   id: string

@@ -64,7 +64,7 @@ test.describe('every page', () => {
   test('the sitemap lists every section', () => {
     // A broken route list would make the loop below pass without checking anything.
     expect(routes.length).toBeGreaterThan(90)
-    expect(sections).toEqual(expect.arrayContaining(['overview', 'forms', 'overlays', 'content', 'data', 'page']))
+    expect(sections).toEqual(expect.arrayContaining(['overview', 'system', 'forms', 'overlays', 'content', 'data', 'page']))
     expect(previews.length).toBeGreaterThan(0)
   })
 
@@ -88,7 +88,7 @@ test.describe('the frame', () => {
   // A spread of pages whose content is widest or most likely to push the frame.
   const representative = [
     '/',
-    '/overview/tokens',
+    '/system/tokens',
     '/forms/select',
     '/navigation/tabs',
     '/navigation/navigation-bar',
@@ -102,7 +102,7 @@ test.describe('the frame', () => {
     '/page/docs-layout',
   ]
   // The size-determining state that is easiest to get wrong: code windows,
-  // a scroll-snap track, a wide table, scroll areas [D201].
+  // a scroll-snap track, a wide table, scroll areas.
   const still = ['/content/code-block', '/content/carousel', '/data/table', '/data/scroll-area']
 
   for (const width of widths) {

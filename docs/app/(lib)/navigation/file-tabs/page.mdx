@@ -1,8 +1,12 @@
 # File Tabs
 
-Paper-style folder tabs over a package of static documents kept together, like tabbed dividers in a binder: a grant application, a plot lease, a year of meeting minutes. Each tab is a standalone document; they share one panel, with optional controls and a busy status at the header's end.
+Folder tabs over a set of separate documents kept together, as in a binder: a grant application, a plot lease, a year of meeting minutes.
 
-For code files, use [Code Block](../../content/code-block/page.mdx) or [Demo](../../content/demo/page.mdx): they render their headers with File Tabs.
+import { DemoFileTabsBasic } from './demos/basic'
+
+<DemoFileTabsBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,27 +17,29 @@ import {
 } from '@fairgarden/design/navigation/file-tabs'
 ```
 
-`FileTabs` holds the selection and the header's settings (`frame`, `controls`, `status`, `mono`). `FileTabsList` renders the header from them: 56 px with its rule, the tabs across its whole width under 12 px of room and standing on the rule, and the status and controls at its end. `FileTabsPanel` is the one tabpanel, labelled by the selected tab. The tabs are paper: the selected tab takes the panel's own face and opens into it, with no rule between them, and its label turns bold; the others sit recessed behind it on a slightly darker step of the same scale, each standing on the header's rule. The state reads by weight and by the joined edge, not by color alone. The selected tab's radii grow while it's pressed; each label reserves its bold width, so selecting a tab never moves the row. Hover underlines the other labels. Labels take the UI face at the caption size and are never caps; `mono` sets them in mono for file names, as Code Block and Demo do. It needs no docs engine, so it works anywhere.
+`FileTabs` holds the selection and the settings (`frame`, `controls`, `status`, `mono`). `FileTabsList` draws the header from them. `FileTabsPanel` is the one panel, named after the selected tab. All of it works without the docs engine. For code files, use [Code Block](../../content/code-block/page.mdx) or [Demo](../../content/demo/page.mdx), whose headers are File Tabs.
 
-The header is one fixed row that never wraps, so nothing that joins it later can move the page. The header opens a host: a bordered box with no padding, a `--primary1` face and no clip, such as a code block's frame, or the `FileTabs` root given a frame class, as in these demos. The host keeps the page's panel radius, `--radius-2-25`; the tabs alone take the paper-tab radius, `--radius-2-75`, and their curves leave the host's side line below its corner. The tab strip runs out over the host's side edges by their width, so there's no gap between an end tab and the edge, and the edges are drawn again over the header, so scrolled tabs and the ends of the strip's scrollbar pass under them. `frame` says which host it is: `"top"` (the default) for the top of a box with rounded corners, `"joined"` for a part below another, and `"none"` for no box at all.
+File Tabs stand at the top of a box that you give them: a border, a `--primary1` face, no padding, and nothing that clips. The end tabs reach over the box’s side edges, so no gap shows between a tab and the edge. `frame` says which box it is:
 
-In print the header hugs its labels: plain labels in a wrapping row, the selected one in bold, without the controls or status.
+- **`"top"`** (the default) is the top of a box with rounded corners.
+- **`"joined"`** is a part below another.
+- **`"none"`** is no box at all.
 
 ## Tabs or File Tabs?
 
-[Tabs](../tabs/page.mdx) switch between views or sections of one thing on a page: settings panes, the sections of an article, filtered views of one list. File Tabs hold a package of separate documents kept together, where each tab is a standalone document, drawn as paper tabs. For code files, use [Code Block](../../content/code-block/page.mdx) or [Demo](../../content/demo/page.mdx), which use File Tabs for their headers.
+[Tabs](../tabs/page.mdx) switch between views or sections of one thing: settings panes, the sections of an article, filtered views of one list. File Tabs hold separate documents, each of which could stand alone.
 
 ## Documents
 
-import { DemoFileTabsBasic } from './demos/basic'
+import { DemoFileTabsDocuments } from './demos/documents'
 
-<DemoFileTabsBasic.Title />
+<DemoFileTabsDocuments.Title />
 
-With two or more documents the header shows tabs; with one it shows the document's title as a label, and the panel is a plain region. Arrow keys move between tabs and Enter or Space selects, so moving focus never swaps the document.
+With two or more documents the header shows tabs. With one it shows the document’s title as a label, and the panel is a plain region. Arrow keys move between tabs, and Enter or Space selects one, so moving the focus never changes the document.
 
-<DemoFileTabsBasic />
+<DemoFileTabsDocuments />
 
-[See Demo](./demos/basic/)
+[See Demo](./demos/documents/)
 
 ## Deep links
 
@@ -41,7 +47,7 @@ import { DemoFileTabsLinks } from './demos/links'
 
 <DemoFileTabsLinks.Title />
 
-A tab with a `slug` is a link to `#slug`. A plain click selects the document without writing the hash or jumping the page; a modifier click (Ctrl, Cmd, Alt or Shift, from the keyboard too) opens the link elsewhere and leaves the selection alone. The scroll targets and the hash latch belong to the consumer, as this demo renders them.
+A tab with a `slug` is a link to `#slug`. A plain click selects the document, and leaves the address and the page where they are. With Ctrl, Cmd, Alt or Shift the link opens elsewhere and the selection stays, from the keyboard too. The scroll targets, and selecting the document the address names, are yours to add, as this demo does.
 
 <DemoFileTabsLinks />
 
@@ -53,7 +59,7 @@ import { DemoFileTabsAgenda } from './demos/agenda'
 
 <DemoFileTabsAgenda.Title />
 
-A cover document and its attachments in one frame: the meeting's agenda, or its minutes, above, and the documents it refers to below in `frame="joined"` tabs. A link in the cover selects that document's tab through the controlled `value` and moves focus to the tab, as the tabs pattern does, scrolling it into view; a modifier click still opens the link, and the hash selects the document on load.
+A main document with its attachments in one frame: a meeting’s agenda above, and the documents it refers to below, in `frame="joined"` tabs. A link in the agenda selects that document’s tab through `value`, scrolls it into view and moves the focus to it. With Ctrl or Cmd it still opens as a link, and an address with a hash selects its document as the page loads.
 
 <DemoFileTabsAgenda />
 
@@ -65,9 +71,22 @@ import { DemoFileTabsControls } from './demos/controls'
 
 <DemoFileTabsControls.Title />
 
-`controls` go at the header's end. A `FileTabsControl` is the one to use for a menu: render it as the Menu's trigger (`<Menu.Trigger render={<FileTabsControl />}>` from Base UI) with an `Icon` inside (the ⋮ is `more_vert` at the tag tier, `size="tag"`) and an `aria-label`. It always hangs just outside the host's end edge, whatever the number of documents, and takes no room from the tabs: an ear 20 px wide from the frame's line, from its top edge to the foot of the header's rule. Its 44 px hit area reaches out into the gutter, never over the tabs. Pointing at it or focusing it outlines the ear at once, on a soft fill; its tooltip keeps its own delay. At the top of a rounded frame the outline wraps the frame's corner: it runs along the frame's arc and end edge, so ear and corner read as one shape. A document menu holds actions such as print, download and copy link; a copy confirms with a [Toast](../../feedback/toast/page.mdx), never in the header. A `FileTabsControl` can also be a lone action, named by its `aria-label` and a Tooltip, as a nameless snippet's copy button is in [Code Block](../../content/code-block/page.mdx). With no documents at all there's no header row: the control hangs from the frame's top-end corner. Small icon Buttons, the other kind of control, sit in the header instead, beside a single document's label.
+`controls` go at the header’s end. For a menu, use a `FileTabsControl`, which hangs outside the frame:
 
-**Leave room for it.** Nothing measures the space: the host must leave `--fgd-size-file-tabs-control` (24 px) free past the frame's end, with nothing clipping it sideways, or an `overflow-clip-margin` that covers it. Where the page ends sooner than the 44 px hit area, clip the page sideways (`overflow-x: clip`) so the rest of it can't scroll the page. This site's column keeps that gutter at every width, 44 px from the medium breakpoint. In an [App Layout](../../page/app-layout/page.mdx) the page's safe margin is the room for it: there the hit area fills the margin and takes the rest of its 44 px inward, and the tabs stop short of that, so each keeps the whole of its own. Both columns below keep it: the first on the page, the second inside a column that clips, with the gutter inside its clip.
+- render it as the Menu’s trigger, `<Menu.Trigger render={<FileTabsControl />}>` from Base UI;
+- put an `Icon` in it, `more_vert` at `size="tag"`, and give it an `aria-label`.
+
+Such a menu holds what can be done with the document: print it, download it, copy its link.
+
+It can also be a single action, named by its `aria-label` and a Tooltip, as the copy button of a [Code Block](../../content/code-block/page.mdx) without a file name is. With no documents at all there is no header, and the control hangs from the frame’s top corner.
+
+**Leave room for it.** Nothing measures the space.
+
+- Keep `--fgd-size-file-tabs-control` (24 px) free past the frame’s end. Let nothing clip it there, or give what does an `overflow-clip-margin` that covers it.
+- Where the page ends sooner than the control’s 44 px hit area, clip the page sideways (`overflow-x: clip`), so the rest of it can’t make the page scroll.
+- In an [App Layout](../../page/app-layout/page.mdx) the page’s margin is the room for it. The hit area fills the margin and takes the rest of its 44 px inward, and the tabs stop short of it.
+
+Both columns below leave the room: the first stands on the page, the second inside a column that clips.
 
 <DemoFileTabsControls />
 
@@ -79,7 +98,7 @@ import { DemoFileTabsOverflow } from './demos/overflow'
 
 <DemoFileTabsOverflow.Title />
 
-Any number of documents fits. When the tabs overflow, the row scrolls sideways with the browser's own scrollbar. The header keeps its height whatever the scrollbar takes: a scrollbar that takes room hangs flush under the header's rule, over the panel's top, and one that overlays the page shows over the foot of the tabs. Either way the tabs never lift off the rule. At either end of the scroll the end tab sits flush with the frame's edge.
+Any number of documents fits: the header scrolls. A scrollbar that takes room is over the panel’s top, right under the header’s rule, and one that overlays the page is over the foot of the tabs. The tabs never lift off the rule.
 
 <DemoFileTabsOverflow />
 
@@ -91,7 +110,7 @@ import { DemoFileTabsSingle } from './demos/single'
 
 <DemoFileTabsSingle.Title />
 
-With one document, the label and the controls share the header: a row of small icon Buttons, each named by a Tooltip. Use `text` icon-only Buttons: they're quiet at rest, a glyph with no edge, like the ⋮, and pointing at one or focusing it draws its circle at once. They never hang, and the header never wraps: the label truncates with an ellipsis to leave them room. The row is aligned to the end, so a control that joins later goes first in `controls` and the ones already there stay put. A confirmation, such as a copied link, is a [Toast](../../feedback/toast/page.mdx) in the page's toast bar, never text in the header or a changed icon.
+With one document, its label and the controls share the header. Here the controls are small `text` icon-only Buttons, each named by a Tooltip. At rest each is a glyph with no edge, and its circle appears when it is pointed at or focused. The row is aligned to the end, so put a control that joins later first in `controls`, and the others stay where they are.
 
 <DemoFileTabsSingle />
 
@@ -103,7 +122,7 @@ import { DemoFileTabsStatus } from './demos/status'
 
 <DemoFileTabsStatus.Title />
 
-`status` is the busy "-ing…" label while something the header started is under way, such as "Saving…". It's laid over the header's end beside the controls, covering the end of the tabs on the frame's face rather than pushing them, so they never move. It's a live region, mounted whenever `status` is set: pass `''` while idle rather than leaving it out, so the change is announced. Confirmations don't go here: a copied link, say, shows a toast.
+`status` stands at the header’s end, beside the controls. It is read out when it changes. Pass `''` while there is nothing to say, rather than leaving it out, or the first change isn’t announced.
 
 <DemoFileTabsStatus />
 
@@ -115,7 +134,7 @@ import { DemoFileTabsFrames } from './demos/frames'
 
 <DemoFileTabsFrames.Title />
 
-`frame="joined"` puts the header in a part of the host below another, as the Agenda demo's attachments sit under its agenda, and a demo's code under its preview: the header draws the rule that joins them, and the side edges run from it. `frame="none"` is for tabs with no box around them: the strip stays inside the header, the end tabs show their own edges, and a `FileTabsControl` hangs past the header's own end.
+`frame="joined"` is for a part of the box below another, as the Agenda demo’s attachments are, or a demo’s code under its preview. The header draws the rule that joins them. `frame="none"` is for tabs with no box around them: the end tabs show their own edges, and a `FileTabsControl` hangs past the header’s end.
 
 <DemoFileTabsFrames />
 
@@ -127,7 +146,7 @@ import { DemoFileTabsDisabled } from './demos/disabled'
 
 <DemoFileTabsDisabled.Title />
 
-`disabled` holds every tab while the documents load: muted labels with a dotted underline, never dimmed. The selected tab keeps its face, shape and weight, so its muted label still reads. A disabled `FileTabsControl` stands in for the menu until it loads, in the same place and size.
+`disabled` holds every tab while the documents load: muted labels with a dotted underline. The selected tab keeps its shape, so it still reads as the selected one. A disabled `FileTabsControl` holds the menu’s place until it loads.
 
 <DemoFileTabsDisabled />
 
@@ -135,7 +154,31 @@ import { DemoFileTabsDisabled } from './demos/disabled'
 
 ## Mono labels
 
-`mono` sets the labels, and a single document's label, in mono (`type-data`) for file names, e.g. code. [Code Block](../../content/code-block/page.mdx) and [Demo](../../content/demo/page.mdx) set it; the geometry is the same in either face.
+`mono` sets the labels in the mono face, for file names. [Code Block](../../content/code-block/page.mdx) and [Demo](../../content/demo/page.mdx) set it.
+
+## System
+
+<Rules>
+
+<Rule id="FILE-TABS-1">**Each tab is a whole document, never a view or a section.** If nobody would send it or print it by itself, it belongs in [Tabs](../tabs/page.mdx).</Rule>
+
+<Rule id="FILE-TABS-2">**A label is the document’s short title, and never in capitals.** It is a title, not a way-sign, so [TYPE-6](../../system/typography/page.mdx#TYPE-6)’s capitals for tabs don’t apply. It is in the UI face at the caption size, and file names take `mono`.</Rule>
+
+<Rule id="FILE-TABS-3">**The selected tab opens into its panel.** It has the panel’s own face, a bold label and no rule at its foot. The others are recessed behind it on `--primary3`, each standing on the header’s rule. That is an exception to [SURFACE-6](../../system/surfaces/page.mdx#SURFACE-6): the fill lasts, because it says what lies behind. The joined edge and the weight carry the state, so there is no bar.</Rule>
+
+<Rule id="FILE-TABS-4">**A tab’s corner is 12 px, and its frame’s stays 8 px.** `--radius-2-75` goes on the selected tab’s top corners, and on the outer corner of the first and the last.</Rule>
+
+<Rule id="FILE-TABS-5">**The header is one row, 56 px tall, that never wraps.** Tabs that don’t fit scroll sideways, and a single title is cut short with an ellipsis. The height is fixed, an exception to [ACCESS-7](../../system/accessibility/page.mdx#ACCESS-7) and [ACCESS-8](../../system/accessibility/page.mdx#ACCESS-8), and holds one line at 300% text. A label keeps room for its bold, so selecting a tab moves nothing.</Rule>
+
+<Rule id="FILE-TABS-6">**A menu hangs outside the frame, and small Buttons stand inside it.** The ⋮ is an ear 20 px wide past the frame’s end edge, and takes no room from the tabs. Its outline shows on hover, on focus and while its menu is open.</Rule>
+
+<Rule id="FILE-TABS-7">**The header says only what is under way.** “Saving…” lies over the end of the tabs and pushes nothing. What is done, such as a copied link, is a [Toast](../../feedback/toast/page.mdx).</Rule>
+
+<Rule id="FILE-TABS-8">**On paper the header is a plain row of labels.** The selected one is bold, and its document is the one that prints: the tabs share one panel, so [PRINT-6](../../system/print/page.mdx#PRINT-6) can’t unfold the others. The controls and the status are left out.</Rule>
+
+</Rules>
+
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [LAYOUT-6](../../system/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [STATE-3](../../system/states/page.mdx#STATE-3) (pressed shows what the press will bring) and [STATE-9](../../system/states/page.mdx#STATE-9) (a confirmation is a toast).
 
 ## API Reference
 
@@ -162,8 +205,6 @@ import { TypesFileTabs, TypesFileTabsAdditional } from './types'
 <TypesFileTabsAdditional />
 
 [See Types](./types.md)
-
-Specification: `DESIGN-SYSTEM.md` §9.13 (file tabs), §9.5 (tabs) and §3.11 (mono for file names).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

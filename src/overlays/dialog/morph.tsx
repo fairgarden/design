@@ -78,7 +78,7 @@ type DialogRootProps = {
 }
 
 /**
- * A dialog root's `source` [D274]: where the panel grows from and focus goes
+ * A dialog root's `source`: where the panel grows from and focus goes
  * back to when no trigger opened it. The trigger that was pressed wins: Base
  * UI announces a press on one, with the trigger, and says nothing when the
  * app opens the dialog itself. Call it before `useOutlineMorphRoot`, whose

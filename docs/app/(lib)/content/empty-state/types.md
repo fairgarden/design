@@ -15,12 +15,12 @@ Pass `role="status"` when it replaces dynamic results (automatic with
 
 **EmptyState Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                              |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| filtered  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A filter caused it: the root becomes a polite status region&#xA;(`role="status"`), and it is not printed (print the unfiltered list, or&#xA;"No items" once). Name the filter and offer "Clear Filters". Default&#xA;`false`.                                                            |
-| kind      | `EmptyStateKind`                                                                                                                                                                                                                                                                                                                                   | -       | `framed` (default): a centered stack in a `line-dashed` frame (dashed&#xA;means provisional: a place not yet filled). `inline`: one sentence in&#xA;place of the content, no frame, inside dense panels. `illustrated`:&#xA;framed, plus a §6.5 sticker (S size) in `EmptyStateDrawing`. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the frame, heading and text. Never defaulted;&#xA;omitted, it inherits the scope \[D133].                                                                                                                                                                           |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only the trail ornament (`--role-accent`). Never&#xA;defaulted.                                                                                                                                                                                                   |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                         |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| filtered  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A filter caused it: the root becomes a polite status region&#xA;(`role="status"`), and it is not printed (print the unfiltered list, or&#xA;"No items" once). Name the filter and offer "Clear Filters". Default&#xA;`false`.                                                       |
+| kind      | `EmptyStateKind`                                                                                                                                                                                                                                                                                                                                   | -       | `framed` (default): a centered stack in a `line-dashed` frame (dashed&#xA;means provisional: a place not yet filled). `inline`: one sentence in&#xA;place of the content, no frame, inside dense panels. `illustrated`:&#xA;framed, plus a sticker (S size) in `EmptyStateDrawing`. |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the frame, heading and text. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                              |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only the trail ornament (`--role-accent`). Never&#xA;defaulted.                                                                                                                                                                                              |
 
 ### EmptyStateAction
 
@@ -29,7 +29,7 @@ page's main next step; "Clear Filters" after a filter (title case).
 
 ### EmptyStateDrawing
 
-The drawing (`illustrated`): a §6.5 Sticker at `--fgd-size-art-s` with its
+The drawing (`illustrated`): a Sticker at `--fgd-size-art-s` with its
 halo, decorative (`aria-hidden`); the spot size `--size-px-9` below
 360 px. Pass the asset's `viewBox`, its pre-expanded `halo` path and its
 line art as children. The sticker brings its own `white` scope, so it
@@ -45,11 +45,11 @@ looks the same on every ground and ignores the empty state's props.
 
 ### EmptyStateHeading
 
-What is empty: `type-itemhead` in `--primary12`, centered. Renders `<h3>`.
+What is empty: `typeItemhead` in `--primary12`, centered. Renders `<h3>`.
 
 ### EmptyStateText
 
-Why, and what to do next: `type-body-ui` in `--primary12`, at most 40ch.
+Why, and what to do next: `typeBodyUi` in `--primary12`, at most 40ch.
 When a filter caused it, name the filter ("No events match 'Virtual'").
 
 ### EmptyStateTrail
@@ -113,7 +113,7 @@ type EmptyStateHeadingProps = useRender.ComponentProps<'h3'>;
 
 ### EmptyStateKind
 
-The three empty-state builds (§12.16).
+The three empty-state builds.
 
 ```typescript
 type EmptyStateKind = 'framed' | 'inline' | 'illustrated';

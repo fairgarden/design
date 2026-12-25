@@ -9,7 +9,7 @@ export function StackGaps() {
     <Email preview="Stacks" lang="en">
       <Section gap={7}>
         <Stack gap={1}>
-          <Text type="eyebrow" tone="muted">
+          <Text type="eyebrow" muted>
             Saturday, April 18
           </Text>
           <Text type="itemhead">Spring planting</Text>

@@ -6,7 +6,7 @@
 
 ### Ballot
 
-A member's ballot on a motion (§12.26).
+A member's ballot on a motion.
 
 **Ballot Props:**
 
@@ -17,7 +17,7 @@ A member's ballot on a motion (§12.26).
 | choices\*     | `BallotChoice[]`                                                                                                                                                                                                                                                                                                                                   | -       | The choices, in order.                                                                       |
 | note          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A note under the question: "Secret ballot: your name isn't kept with your vote."             |
 | onVote\*      | `((value: string) => void \| Promise<void>)`                                                                                                                                                                                                                                                                                                       | -       | Called with the choice cast; resolve once it's recorded.                                     |
-| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                |
+| primary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                        |
 | question\*    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What is voted on: the fieldset's legend.                                                     |
 | secondary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the picked choice. Never defaulted.                                   |
 | submitLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The button's words: "Cast Vote".                                                             |
@@ -28,7 +28,7 @@ A member's ballot on a motion (§12.26).
 
 ### Motion
 
-A motion as the minutes record it (§12.26).
+A motion as the minutes record it.
 
 **Motion Props:**
 
@@ -36,7 +36,7 @@ A motion as the minutes record it (§12.26).
 | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------- |
 | headingLevel | `2 \| 3 \| 4`                                                                                                                                                                                                                                                                                                                                      | -       | The heading level of the title. Default 3.                                     |
 | number       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Its reference, over the title: "Motion 2027-04".                               |
-| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                  |
+| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                          |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the tally's bars. Never defaulted.                      |
 | status       | `MotionStatus`                                                                                                                                                                                                                                                                                                                                     | -       | Where it stands.                                                               |
 | statusLabel  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The status in words, on its Badge: "Adopted".                                  |
@@ -61,7 +61,7 @@ A motion's facts: `MotionFact`s (moved by, seconded by, date).
 
 ### MotionTally
 
-The vote, a labelled and counted bar per choice (§12.26).
+The vote, a labelled and counted bar per choice.
 
 **MotionTally Props:**
 
@@ -74,7 +74,7 @@ The vote, a labelled and counted bar per choice (§12.26).
 
 ### MotionTallyRow
 
-One choice's count (§12.26).
+One choice's count.
 
 **MotionTallyRow Props:**
 
@@ -128,7 +128,7 @@ type BallotProps = {
   /** Posts the choice under this name with a plain form. */
   name?: string;
   disabled?: boolean;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'
@@ -228,7 +228,7 @@ type MotionProps = {
   statusLabel: React.ReactNode;
   /** What follows the head: `MotionFacts`, a `MotionTally`, the text (a Text Diff). */
   children?: React.ReactNode;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'ruby'
     | 'olive'

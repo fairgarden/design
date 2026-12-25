@@ -6,7 +6,7 @@
 
 ### SortableList
 
-A list put in order by buttons or by dragging (§8.16).
+A list put in order by buttons or by dragging.
 
 **SortableList Props:**
 
@@ -20,7 +20,7 @@ A list put in order by buttons or by dragging (§8.16).
 | moveUpLabel\*   | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The Move up button's name: "Move Treasurer's report up", from a function given the item's name.              |
 | movedText\*     | `Words<[string, number, number]>`                                                                                                                                                                                                                                                                                                                  | -       | Said after a move: "Treasurer's report, 2 of 5", from a function given the name, the position and the count. |
 | onReorder\*     | `((items: Item[]) => void)`                                                                                                                                                                                                                                                                                                                        | -       | Called with the items in their new order.                                                                    |
-| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted \[D133].                                                                |
+| primary         | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale. Never defaulted.                                                                        |
 | renderItem\*    | `((item: Item, index: number) => React.ReactNode)`                                                                                                                                                                                                                                                                                                 | -       | The row's content.                                                                                           |
 | secondary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Never defaulted.                                                                      |
 | className       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                            |
@@ -57,7 +57,7 @@ type SortableListProps<Item> = {
   moveDownLabel: Words<[string]>;
   /** Said after a move: "Treasurer's report, 2 of 5", from a function given the name, the position and the count. */
   movedText: Words<[string, number, number]>;
-  /** Primary Radix scale. Never defaulted [D133]. */
+  /** Primary Radix scale. Never defaulted. */
   primary?:
     | 'olive'
     | 'sage'

@@ -109,10 +109,10 @@ test('states filters, chooses and dismisses from the keyboard', async ({ page })
   // No matches keeps what the user typed instead of closing.
   await species.fill('')
   await page.keyboard.type('egrit')
-  await expect(page.getByText("No matches for 'egrit'")).toBeVisible()
+  await expect(page.getByText('No matches for “egrit”')).toBeVisible()
   await expect(page.getByRole('option')).toHaveCount(0)
   await page.keyboard.press('Escape')
-  await expect(page.getByText("No matches for 'egrit'")).toBeHidden()
+  await expect(page.getByText('No matches for “egrit”')).toBeHidden()
   await expect(species).toBeFocused()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
@@ -197,7 +197,7 @@ test('states creates a tag that is not in the list', async ({ page }) => {
 
   const listbox = page.getByRole('listbox')
   await expect(listbox).toBeVisible()
-  const add = listbox.getByRole('option', { name: "Add 'Owl Prowl'" })
+  const add = listbox.getByRole('option', { name: 'Add “Owl Prowl”' })
   await expect(add).toBeVisible()
   await expect(listbox.getByRole('option')).toHaveCount(1)
   await page.keyboard.press('ArrowDown')
