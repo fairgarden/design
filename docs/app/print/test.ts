@@ -84,7 +84,7 @@ const sheets = async (page: Page) => {
 }
 
 test('each chapter but the first starts a sheet, wherever its heading stands', async ({ page }) => {
-  await page.goto('/overview/print')
+  await page.goto('/system/print')
   await page.locator('main').evaluate((main) => {
     main.innerHTML = `
       <nav><h2>On this page</h2></nav>

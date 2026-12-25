@@ -17,9 +17,8 @@ import styles from './progress.module.css'
  *
  * Implementation (CSS Modules + CVA)
  * - Module: progress.module.css; CVA function `progress`.
- * - Axes: `kind` → bar | steps | ring | rail → `bar`, `steps`, `kindRing`
- *   (axis-prefixed: `ring` is also a part), `rail` (constructions per §8.9
- *   and §10.19) [D155]; `primary`, `secondary` → scales module classes (both;
+ * - Axes: `kind` → bar | steps | ring → `bar`, `steps`, `kindRing`
+ *   (axis-prefixed: `ring` is also a part; constructions per §8.9) [D155]; `primary`, `secondary` → scales module classes (both;
  *   `secondary` unused).
  * - Compound variants: none.
  * - Defaults: kind bar; color axes none [D133].
@@ -46,7 +45,6 @@ export const progress = cva(styles.base, {
       bar: styles.bar,
       steps: styles.steps,
       ring: styles.kindRing,
-      rail: styles.rail,
     },
     // Color axes: never defaulted, so an omitted prop inherits the scope [D133].
     primary: primaryScaleVariants,
@@ -80,7 +78,6 @@ export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
    * `bar` (default): an outlined 8 px track with a solid indicator; label
    * left, value right. `steps`: one outlined 12 px cell per step
    * (`max` − `min` cells), "2/4". `ring`: a 2 px arc beside its value.
-   * `rail`: the 2 px carousel position rail.
    */
   kind?: ProgressVariants['kind']
   /**

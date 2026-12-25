@@ -3,7 +3,8 @@
  * Parts: positioner (the layer), base (the popup), arrow (the tail's box)
  * and tail (its drawing), tailCap (the outline morph's copy of the tail),
  * title, term (the title in the definition kind), description, source,
- * close.
+ * close; and the triggers that aren't a Button, hint (with hintIcon and the
+ * visually hidden hintLabel) and word.
  *
  * The anchored overlay surface (§10.1): the `white` scope's --primary1 face,
  * a --border-size-2 --primary12 frame in both modes, never --role-rule
@@ -28,6 +29,10 @@
 
 .term {
   composes: typeLabel from '../../utils/type.module.css';
+}
+
+.word {
+  composes: lineDottedFine from '../../utils/line.module.css';
 }
 
 .description {
@@ -119,6 +124,63 @@
 }
 
 @layer variants {
+  /* Hint: the Material `help` glyph at the inline tier in --primary12, its hit area --fgd-size-hit. */
+  .hint {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: none;
+    color: var(--primary12);
+    vertical-align: middle;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .hint::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: var(--fgd-size-hit);
+    block-size: var(--fgd-size-hit);
+    translate: -50% -50%;
+  }
+
+  .hintIcon {
+    color: inherit;
+  }
+
+  .hintLabel {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    white-space: nowrap;
+  }
+
+  /* Word: a term in running text with a `line-dotted-fine` underline in --role-rule at a 2 px offset. */
+  .word {
+    display: inline;
+    margin: 0;
+    padding: 0 0 var(--border-size-2);
+    border-width: 0;
+    border-block-end-width: var(--fgd-dot-fine);
+    border-color: var(--role-rule);
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    appearance: none;
+  }
+
   /*
    * The close X (an icon-only Button) floats to the top end, so the title
    * wraps beside its hit area. In this layer, above the Button's base
@@ -144,6 +206,30 @@
 }
 
 @layer states {
+  /*
+   * A word: its dots take the ink under a pointer. Pressed, and for as long
+   * as it is open, they are a --border-size-2 line; the padding gives up what
+   * the line gains, so the text stays where it is. A hint's glyph takes the
+   * next weight instead (`iconHost`).
+   */
+  @media (--fgd-hover) {
+    .word:hover {
+      border-block-end-color: var(--primary12);
+    }
+  }
+
+  .word:is(:active, [data-popup-open]) {
+    padding-block-end: var(--fgd-dot-fine);
+    border-block-end: var(--border-size-2) solid var(--primary12);
+  }
+
+  /* Focus on a hint or a word: the 2 px --primary12 ring at a 2 px offset, keyboard only [D45]. */
+  .hint:focus-visible,
+  .word:focus-visible {
+    outline: var(--border-size-2) solid var(--primary12);
+    outline-offset: var(--border-size-2);
+  }
+
   /*
    * Outline morph [D204] (Popover's `morph`, the default): while the
    * overlay draws the frame, the popup's own edge takes its face and its
@@ -219,9 +305,10 @@
 
 @layer print {
   @media print {
-    /* Hidden; a definition's text prints as a footnote to its term (§8). */
+    /* Hidden, with the hint that opens it; a definition's text prints as a footnote to its term, whose dots print (§8). */
     .positioner,
-    .base {
+    .base,
+    .hint {
       display: none;
     }
   }

@@ -4,39 +4,41 @@ import { useIsoLayoutEffect } from './useIsoLayoutEffect'
 
 /*
  * What stands at the window's foot, one on another: a docked panel, then a
- * bar (for selected words, or for picked rows), then a toast. Each but the
- * last says how tall it is, on the page's root, and the next stands on that:
+ * bar (for selected words, or for picked rows), then a toast. Each says how
+ * tall it is, on the page's root, and the next stands on that:
  *
  * - --fgd-docked-panel: a docked panel, for the bar over it.
- * - --fgd-docked-foot: all of it, for the toast; and for the page, which
- *   keeps what it scrolls to clear of it and has as much room past its end
- *   (reset.css).
- * - --fgd-docked-over: what of it lies over the page, where that is less. A
- *   sticky bar has a place of its own in the page, so the page needs no more
- *   room past its end for it.
+ * - --fgd-docked-foot: the panel and the bar, for the toast; and for the
+ *   page, which keeps what it scrolls to clear of them and has as much room
+ *   past its end (reset.css).
+ * - --fgd-docked-cover: all of it, for the page, while a toast is there too.
+ * - --fgd-docked-over: what of it the page needs room past its end for,
+ *   where that is less. A sticky bar has a place of its own in the page. A
+ *   toast that goes by itself gets none either: the page's end would move
+ *   under the reader as it goes.
  *
  * None is there while nothing is docked. A CSS Module can't share a
  * length this way by itself: how tall a panel is depends on what is in it.
  * Not exported from any index.
  */
 
-type Level = 'panel' | 'bar'
+type Level = 'panel' | 'bar' | 'toast'
 
 interface Docked {
   level: Level
   height: number
-  /** Whether it has a place of its own in the page: a sticky bar. */
-  inFlow: boolean
+  /** Whether the page needs no room past its end for it: a sticky bar, or a toast that goes by itself. */
+  roomless: boolean
 }
 
 const docked = new Map<HTMLElement, Docked>()
 const listeners = new Set<() => void>()
 
-/** How tall what stands at the foot is, up to a level; of what lies over the page alone, with `over`. */
+/** How tall what stands at the foot is, up to a level; of what the page needs room for alone, with `over`. */
 function heightOf(levels: Level[], over = false) {
   let total = 0
   for (const level of levels) {
-    total += Math.max(0, ...[...docked.values()].filter((one) => one.level === level && !(over && one.inFlow)).map(({ height }) => height))
+    total += Math.max(0, ...[...docked.values()].filter((one) => one.level === level && !(over && one.roomless)).map(({ height }) => height))
   }
   return total
 }
@@ -47,15 +49,17 @@ function publish(root: HTMLElement) {
     else root.style.setProperty(name, `${height}px`)
   }
   const foot = heightOf(['panel', 'bar'])
-  const over = heightOf(['panel', 'bar'], true)
+  const cover = heightOf(['panel', 'bar', 'toast'])
+  const over = heightOf(['panel', 'bar', 'toast'], true)
   say('--fgd-docked-panel', heightOf(['panel']) || null)
   say('--fgd-docked-foot', foot || null)
+  say('--fgd-docked-cover', cover === foot ? null : cover)
   say('--fgd-docked-over', over === foot ? null : over)
   for (const listener of listeners) listener()
 }
 
 /** How much of the window's foot is taken, in px. */
-export const dockedFootHeight = () => heightOf(['panel', 'bar'])
+export const dockedFootHeight = () => heightOf(['panel', 'bar', 'toast'])
 
 /** Hears of every change to that, until the function it gives back is called. */
 export function onDockedFoot(listener: () => void) {
@@ -74,9 +78,10 @@ function isStuck(node: HTMLElement, style: CSSStyleDeclaration) {
  * Says how tall an element at the foot is, for as long as it is `on` and
  * its styles have it there: they set `--docked-at: foot`, and anything else
  * where the element stands somewhere else. A sticky one counts only while it
- * is held at the foot.
+ * is held at the foot. One that is `passing`, and goes by itself, leaves the
+ * page's end as it is.
  */
-export function useDockedFoot(ref: React.RefObject<HTMLElement | null>, level: Level, on: boolean) {
+export function useDockedFoot(ref: React.RefObject<HTMLElement | null>, level: Level, on: boolean, passing = false) {
   useIsoLayoutEffect(() => {
     const node = ref.current
     if (!on || !node) return undefined
@@ -89,7 +94,7 @@ export function useDockedFoot(ref: React.RefObject<HTMLElement | null>, level: L
       const isDocked = style.getPropertyValue('--docked-at').trim() === 'foot' && (!inFlow || isStuck(node, style))
       const height = isDocked ? node.offsetHeight + lift : 0
       if (docked.get(node)?.height === height) return
-      docked.set(node, { level, height, inFlow })
+      docked.set(node, { level, height, roomless: inFlow || passing })
       publish(root)
     }
     measure()
@@ -114,5 +119,5 @@ export function useDockedFoot(ref: React.RefObject<HTMLElement | null>, level: L
       docked.delete(node)
       publish(root)
     }
-  }, [ref, level, on])
+  }, [ref, level, on, passing])
 }

@@ -43,8 +43,8 @@ export function SearchKinds() {
           onSubmit={(query) => setSubmitted(query)}
           clearLabel="Clear search"
           submitLabel="Search"
-          emptyText={(query) => `No results for '${query}'`}
-          seeAllText={(query) => `See all results for '${query}'`}
+          emptyText={(query) => `No results for “${query}”`}
+          seeAllText={(query) => `See all results for “${query}”`}
         />
         <p className={styles.label} aria-live="polite">
           {submitted ? `Searched for "${submitted}"` : 'Type "egret", then press Enter.'}
@@ -73,7 +73,7 @@ export function SearchKinds() {
             placeholder="Search…"
             clearLabel="Clear search"
             submitLabel="Search"
-            emptyText={(query) => `No results for '${query}'`}
+            emptyText={(query) => `No results for “${query}”`}
           />
           <p>Scroll this frame: the docked bar holds the top edge, alone.</p>
           <p>Herons stand still in the shallows and strike fast.</p>

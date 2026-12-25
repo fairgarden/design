@@ -127,14 +127,14 @@ test('kinds related and article lists show thumbnails, meta and deks', async ({ 
 
   const otter = rowOf(articleList, page, 'The long return of the river otter')
   await expect(otter).toHaveCount(1)
-  await expect(otter.getByText('Field notes · 12 Sep 2026', { exact: true })).toBeVisible()
+  await expect(otter.getByText('Field notes · Sept 12, 2026', { exact: true })).toBeVisible()
   await expect(
     otter.getByText('Twenty years after the last sighting, tracks on the sandbar.', { exact: true }),
   ).toBeVisible()
 
   const trees = rowOf(articleList, page, 'Why we leave the dead trees standing')
   await expect(trees).toHaveCount(1)
-  await expect(trees.getByText('Stewardship · 3 Sep 2026', { exact: true })).toBeVisible()
+  await expect(trees.getByText('Stewardship · Sept 3, 2026', { exact: true })).toBeVisible()
   // The dek is optional: the second row has only its title and meta.
   await expect(trees.locator('p')).toHaveCount(1)
 

@@ -58,8 +58,8 @@ for (const [component, routes] of byComponent) {
 /** A popup of each kind, by a demo whose first trigger opens it. */
 const popups = [
   { route: '/overlays/menu/demos/actions', width: 1280 },
-  { route: '/overlays/menubar/demos/basic', width: 1280 },
-  { route: '/overlays/dialog/demos/basic', width: 1280 },
+  { route: '/overlays/menubar/demos/survey', width: 1280 },
+  { route: '/overlays/dialog/demos/rename', width: 1280 },
   { route: '/forms/select/demos/states', width: 1280 },
   { route: '/forms/combobox/demos/states', width: 1280 },
   { route: '/navigation/nav-drawer/demos/drawer', width: 390 },

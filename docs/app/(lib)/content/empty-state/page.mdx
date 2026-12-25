@@ -1,6 +1,12 @@
 # Empty State
 
-What to show when a list, grid, search or collection has no items: what is empty, why, and what to do next.
+What stands in place of a list, a grid or a search that has nothing in it: what is missing, why, and what to do next.
+
+import { DemoEmptyStateBasic } from './demos/basic'
+
+<DemoEmptyStateBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,7 +17,7 @@ import {
 } from '@fairgarden/design/content/empty-state'
 ```
 
-Render it in place of the list or grid, and pass `role="status"` when it replaces results that change. For something that failed, use an [Alert](../../feedback/alert/page.mdx), and for something still loading a [Skeleton](../../feedback/skeleton/page.mdx).
+Render it where the list would be. When a filter or a search emptied it, set `filtered`, and it is read out as it appears. For something that failed, use an [Alert](../../feedback/alert/page.mdx), and for something still loading a [Skeleton](../../feedback/skeleton/page.mdx).
 
 ## Kinds
 
@@ -21,21 +27,21 @@ import { DemoEmptyStateKinds } from './demos/kinds'
 
 | `kind` | What it is |
 | --- | --- |
-| `framed` | The default: the message, centered in a dashed frame. `EmptyStateTrail` draws a trail over it that points down at the action |
-| `illustrated` | The same with a sticker, in `EmptyStateDrawing`. Pass the art’s `viewBox`, its halo path and its line art, and the Sticker draws them in its own light scope |
-| `inline` | One sentence in place of the content of a dense panel, with no frame |
+| `framed` | The default: the message in the middle of a dashed frame. `EmptyStateTrail` draws a trail over it that points down at the action |
+| `illustrated` | The same with a drawing, in `EmptyStateDrawing`, which takes what a [Sticker](../../foundations/sticker/page.mdx) does: a `viewBox`, a halo and its lines |
+| `inline` | One sentence, with no frame, for a dense panel |
 
 <DemoEmptyStateKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## On paper and forest
+## On grounds
 
 import { DemoEmptyStateGrounds } from './demos/grounds'
 
 <DemoEmptyStateGrounds.Title />
 
-The frame, the words and the trail take each ground’s inks. A sticker keeps its own light face. Set `filtered` where a filter caused the empty state, and it becomes a polite status region.
+The frame, the words and the trail take each ground’s inks. A drawing keeps its own light face.
 
 <DemoEmptyStateGrounds phone />
 
@@ -53,9 +59,9 @@ The frame, the words and the trail take each ground’s inks. A sticker keeps it
 
 <Rule id="EMPTY-STATE-4">**Its frame is dashed, since the place isn’t filled yet.** It is 2 px in `--role-rule`, with 8 px corners.</Rule>
 
-<Rule id="EMPTY-STATE-5">**It has a drawing or a trail, never both.** A sticker is 152 px, and 64 px in a box under 360 px. A trail ends at the action.</Rule>
+<Rule id="EMPTY-STATE-5">**It has a drawing or a trail, never both.** A sticker is 152 px, and 64 px in a box under 360 px. That one is the same drawing made smaller, an exception to [DRAWING-7](../../system/drawing/page.mdx#DRAWING-7) that leaves a small phone room for the words and the action. A trail ends at the action.</Rule>
 
-<Rule id="EMPTY-STATE-6">**Its words have the full ink.** Never set them muted to say that nothing is there.</Rule>
+<Rule id="EMPTY-STATE-6">**Its words have the text ink.** Never set them muted to say that nothing is there.</Rule>
 
 <Rule id="EMPTY-STATE-7">**The drawing is above the words, and beside them from 1024 px of its box.** Together they are 480 px wide at most.</Rule>
 
@@ -63,7 +69,7 @@ The frame, the words and the trail take each ground’s inks. A sticker keeps it
 
 </Rules>
 
-See also [VOICE-7](../../overview/voice/page.mdx#VOICE-7) (what an empty state says), [DRAWING-9](../../overview/drawing/page.mdx#DRAWING-9) (one sticker to a scene) and [LINE-1](../../overview/lines/page.mdx#LINE-1) (dashes mean that something isn’t settled).
+See also [VOICE-7](../../system/voice/page.mdx#VOICE-7) (what an empty state says), [DRAWING-9](../../system/drawing/page.mdx#DRAWING-9) (one sticker to a scene) and [LINE-1](../../system/lines/page.mdx#LINE-1) (dashes mean that something isn’t settled).
 
 ## API Reference
 

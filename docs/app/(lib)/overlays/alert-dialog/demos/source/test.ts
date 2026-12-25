@@ -51,34 +51,34 @@ async function expectFrom(frame: { x: number; y: number; width: number; height: 
 
 test('an alert grows out of the submit button that asked, and gives focus back to it', async ({ page }) => {
   const preview = await openPreview(page)
-  const submit = preview.locator('button', { hasText: 'Close Trail' })
+  const submit = preview.locator('button', { hasText: 'Send Report' })
   const frame = watchFrame(page)
   await submit.click()
-  const alert = page.getByRole('alertdialog', { name: 'Close Ridge Loop?' })
+  const alert = page.getByRole('alertdialog', { name: 'Send the survey report?' })
   await expect(alert).toBeVisible()
   await expectFrom(await frame, submit)
-  await expect(alert.getByRole('button', { name: 'Keep It Open' })).toBeFocused()
+  await expect(alert.getByRole('button', { name: 'Keep Draft' })).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(alert).toBeHidden()
   await expect(submit).toBeFocused()
 
   await submit.click()
-  await alert.getByRole('button', { name: 'Close Ridge Loop' }).click()
+  await alert.getByRole('button', { name: 'Send Report' }).click()
   await expect(alert).toBeHidden()
   await expect(submit).toBeFocused()
-  await expect(preview.getByRole('status')).toHaveText('Closed Ridge Loop.')
+  await expect(preview.getByRole('status')).toHaveText('Sent the report.')
 })
 
 for (const way of ['pointer', 'keyboard'] as const) {
   test(`an alert from a menu item grows out of the menu’s button, by ${way}`, async ({ page }) => {
     const preview = await openPreview(page)
-    const more = preview.locator('button', { hasText: 'Trail Actions' })
+    const more = preview.locator('button', { hasText: 'Report Actions' })
     if (way === 'pointer') await more.click()
     else {
       await more.focus()
       await page.keyboard.press('Enter')
     }
-    const item = page.getByRole('menuitem', { name: 'Archive…' })
+    const item = page.getByRole('menuitem', { name: 'Delete report…' })
     await expect(item).toBeVisible()
     await page.waitForTimeout(500)
     const frame = watchFrame(page)
@@ -87,10 +87,10 @@ for (const way of ['pointer', 'keyboard'] as const) {
       await page.keyboard.press('End')
       await page.keyboard.press('Enter')
     }
-    const alert = page.getByRole('alertdialog', { name: 'Archive Ridge Loop?' })
+    const alert = page.getByRole('alertdialog', { name: 'Delete the survey report?' })
     await expect(alert).toBeVisible()
     await expectFrom(await frame, more)
-    await expect(alert.getByRole('button', { name: 'Keep on the Map' })).toBeFocused()
+    await expect(alert.getByRole('button', { name: 'Keep Report' })).toBeFocused()
     await page.waitForTimeout(500)
     await page.keyboard.press('Escape')
     await expect(alert).toBeHidden()
@@ -101,9 +101,9 @@ for (const way of ['pointer', 'keyboard'] as const) {
 test('it opens at once under reduced motion, and focus still goes back', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const preview = await openPreview(page)
-  const submit = preview.locator('button', { hasText: 'Close Trail' })
+  const submit = preview.locator('button', { hasText: 'Send Report' })
   await submit.click()
-  const alert = page.getByRole('alertdialog', { name: 'Close Ridge Loop?' })
+  const alert = page.getByRole('alertdialog', { name: 'Send the survey report?' })
   await expect(alert).toBeVisible()
   await expect(page.locator('[data-running]')).toHaveCount(0)
   await page.keyboard.press('Escape')

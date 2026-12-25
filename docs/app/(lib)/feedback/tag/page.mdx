@@ -1,12 +1,18 @@
 # Tag
 
-The topic tag: a subject icon plus a caps label, with no container. It marks taxonomy and can link to its topic.
+What something is about: a small icon and a word, which can link to everything on that topic.
+
+import { DemoTagBasic } from './demos/basic'
+
+<DemoTagBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Tag } from '@fairgarden/design/feedback/tag'
 ```
 
-Write the label in sentence case, and `typeLabel` sets the caps. `icon` takes an inventory name or a registered subject symbol’s SVG, drawn at the 20 px tag tier in `currentColor`. Pass `href` to make the tag a link.
+Write the word in sentence case; `typeLabel` sets the capitals. `icon` takes the topic’s own SVG. The names in the [Icon](../../foundations/icon/page.mdx) inventory belong to the interface, and no topic takes one ([TAG-5](#TAG-5)). Pass `href` to make the tag a link. For a status or a count, use a [Badge](../badge/page.mdx).
 
 ## Plain and linked
 
@@ -24,7 +30,7 @@ import { DemoTagColor } from './demos/color'
 
 <DemoTagColor.Title />
 
-`secondary` is the taxonomy scale and colors only the icon. `primary` inks the label and focus ring.
+`secondary` is the topic’s own color, and is on the icon alone. `primary` recolors the word and the focus ring.
 
 <DemoTagColor />
 
@@ -60,7 +66,7 @@ import { DemoTagGrounds } from './demos/grounds'
 
 </Rules>
 
-See also [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (what takes capitals) and [DRAWING-11](../../overview/drawing/page.mdx#DRAWING-11) (one glyph has one meaning).
+See also [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what takes capitals) and [DRAWING-11](../../system/drawing/page.mdx#DRAWING-11) (one glyph has one meaning).
 
 ## API Reference
 

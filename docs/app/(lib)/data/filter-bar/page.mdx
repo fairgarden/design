@@ -1,12 +1,27 @@
 # Filter Bar
 
-What a list shows, and what to do with the rows picked from it: a `FilterBar` above a member or donor list, and a `SelectionBar` at the page’s foot while rows are picked. Both go with a [Table](../table/page.mdx) or an [Editable Table](../editable-table/page.mdx).
+The filters of a long list, over it, and what to do with the rows somebody picks from it.
+
+import { DemoFilterBarBasic } from './demos/basic'
+
+<DemoFilterBarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { FilterBar, SelectionBar } from '@fairgarden/design/data/filter-bar'
 ```
 
-The filter bar takes a saved view (a [Select](../../forms/select/page.mdx)), the filters in force as removable [Chips](../../actions/chip/page.mdx), an “Add filter” [Menu](../../overlays/menu/page.mdx), a Clear button and the count of what matches. What a filter does to the list is yours.
+`FilterBar` goes over a [Table](../table/page.mdx) or an [Editable Table](../editable-table/page.mdx). It takes a saved view (a [Select](../../forms/select/page.mdx)), the filters in use as [Chips](../../actions/chip/page.mdx) that can be taken off, an “Add filter” [Menu](../../overlays/menu/page.mdx), a Clear button, and the number of rows that match. What a filter does to the list is yours.
+
+| To narrow a list by | Use |
+| --- | --- |
+| Its words alone | A [Search](../../forms/search/page.mdx) over it, or an Editable Table’s own `filterLabel` |
+| One of two to four values | A [Toggle Group](../../actions/toggle/page.mdx) |
+| A few topics, where several can be on | [Filter chips](../../actions/toggle/page.mdx) |
+| Several conditions at once, or one that people save | This bar |
+
+`SelectionBar` shows at the foot of the window while rows are picked, with their number and the actions on them.
 
 ## Members
 
@@ -34,13 +49,13 @@ Filter the list, then pick a few of its rows to bring up the selection bar.
 
 <Rule id="FILTER-BAR-5">**The selection bar is docked at the foot of the window.** It is opaque, on the page’s own ground, with a 2 px rule on top. It stays while its list is in view, and clears a phone’s gesture bar. It stands on an open [Docked Panel](../../overlays/docked-panel/page.mdx), and a toast stands on it.</Rule>
 
-<Rule id="FILTER-BAR-6">**On a narrow window the row wraps.** No filter is hidden behind a button or cut off.</Rule>
+<Rule id="FILTER-BAR-6">**On a narrow window the row wraps.** No filter in force is hidden behind a button or cut off.</Rule>
 
 <Rule id="FILTER-BAR-7">**The filters and the count print over the list.** Somebody reading the sheet needs to know what it leaves out. The view, the Menu and the selection bar don’t print.</Rule>
 
 </Rules>
 
-See also [OVERLAY-3](../../overview/overlays/page.mdx#OVERLAY-3) (what the foot of the window holds), [OVERLAY-5](../../overview/overlays/page.mdx#OVERLAY-5) (a docked bar) and [ACCESS-11](../../overview/accessibility/page.mdx#ACCESS-11) (changes are announced once).
+See also [OVERLAY-3](../../system/overlays/page.mdx#OVERLAY-3) (what the foot of the window holds), [OVERLAY-5](../../system/overlays/page.mdx#OVERLAY-5) (a docked bar) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (changes are announced once).
 
 ## API Reference
 

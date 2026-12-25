@@ -1,22 +1,18 @@
 # Lockup
 
-An organization’s mark and name, for the head of an email or its footer.
+An organization’s logo and name, for the head of an email or its footer.
+
+import { DemoEmailLockupGrounds } from './demos/grounds'
+
+<DemoEmailLockupGrounds />
+
+[See Demo](./demos/grounds/)
 
 ```tsx
 import { Lockup } from '@fairgarden/design/email/lockup'
 ```
 
-It is for email only: on the web the lockup is the header’s own. The mark is shown at 40 px on a round plate, and the name in `typeKicker` 12 px from it. Without a `logo`, the name stands alone.
-
-## Marks and grounds
-
-import { DemoEmailLockupGrounds } from './demos/grounds'
-
-<DemoEmailLockupGrounds.Title />
-
-<DemoEmailLockupGrounds />
-
-[See Demo](./demos/grounds/)
+The logo is on a round plate, 40 px, with the name beside it. Without a `logo`, the name stands alone. On the web this is part of the [Navigation Bar](../../navigation/navigation-bar/page.mdx).
 
 ## System
 
@@ -28,7 +24,7 @@ import { DemoEmailLockupGrounds } from './demos/grounds'
 
 </Rules>
 
-See also [VOICE-11](../../overview/voice/page.mdx#VOICE-11) (a decorative picture has an empty `alt`) and [EMAIL-5](../../overview/email/page.mdx#EMAIL-5) (no words in a picture, so never a logo with the name drawn in it).
+See also [VOICE-11](../../system/voice/page.mdx#VOICE-11) (a decorative picture has an empty `alt`) and [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (no words in a picture, so never a logo with the name drawn in it).
 
 ## API Reference
 

@@ -24,7 +24,7 @@ One tooltip: a `TooltipTrigger` and a `TooltipPopup`. It opens on hover
 after 500 ms and on keyboard focus, appears instantly, stays open while the
 pointer moves onto it, and Esc dismisses it without moving focus. Touch
 screens never show it, so the trigger must make sense without it. It never
-prints: definitions behind terms must also exist as footnotes.
+prints.
 
 ### TooltipPopup
 
@@ -50,15 +50,9 @@ open at once while one is showing.
 
 ### TooltipTrigger
 
-The element the tooltip names. With `kind="label"`, pass the control as
-`render`, e.g. `render={<Button iconOnly icon="search">Search</Button>}`.
-The hint glyph and the term underline follow the trigger's own ground.
-
-**TooltipTrigger Props:**
-
-| Prop | Type                 | Default | Description                                                                                                                                                                                                                                                                                                                                                    |
-| :--- | :------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kind | `TooltipTriggerKind` | -       | `label` (default): the trigger is your control, passed through `render`&#xA;(an icon-only Button); the popup text equals its accessible name.&#xA;`hint`: a Material `help` glyph at the inline tier beside a label; the&#xA;children become its visually hidden accessible name. `term`: the&#xA;children, underlined in `line-dotted-fine` at a 2 px offset. |
+The control the tooltip names, passed as `render`, e.g.
+`render={<Button iconOnly icon="search">Search</Button>}`. The popup's
+text is the control's accessible name.
 
 ## Additional Types
 
@@ -163,33 +157,13 @@ Props for TooltipProvider: Base UI Tooltip Provider props.
 type TooltipProviderProps = TooltipProvider.TooltipProviderProps;
 ```
 
-### tooltipTrigger
-
-```typescript
-type tooltipTrigger = tooltipTrigger;
-```
-
-### TooltipTriggerKind
-
-```typescript
-type TooltipTriggerKind = NonNullable<'label' | 'hint' | 'term' | null | undefined>;
-```
-
-## External Types
-
-### NonNullable
-
-```typescript
-type NonNullable = 'label' | 'hint' | 'term';
-```
-
 ## Export Groups
 
-- `TooltipProvider`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `Tooltip`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `TooltipTrigger`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `TooltipPopup`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
-- `createTooltipHandle`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `tooltipTrigger`, `TooltipTriggerKind`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipProvider`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `Tooltip`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipTrigger`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `TooltipPopup`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
+- `createTooltipHandle`: `TooltipProvider`, `Tooltip`, `createTooltipHandle`, `TooltipTrigger`, `TooltipPopup`, `tooltip`, `TOOLTIP_DELAY_MS`, `TooltipProviderProps`, `TooltipProps`, `TooltipHandle`, `TooltipTriggerProps`, `TooltipPopupProps`
 
 ## Canonical Types
 

@@ -2,11 +2,17 @@
 
 Words highlighted in a text for whoever reads it: what somebody commented on, what a search found, where a link led.
 
+import { DemoMarkBasic } from './demos/basic'
+
+<DemoMarkBasic stage="block" />
+
+[See Demo](./demos/basic/)
+
 ```tsx
 import { Mark, MarkedText, splitMarks } from '@fairgarden/design/content/mark'
 ```
 
-It is the browser’s own `<mark>`, drawn with the text it is in, so a highlight is in the page’s first HTML and there without JavaScript. The words keep their own ink, and a change’s line runs on across it. A link among them takes the same ink for its line.
+It is the browser’s own `<mark>`, drawn with the text it is in, so a highlight is there from the start and without JavaScript. The words keep their own color, and so does the line that marks a change across them.
 
 ## When to use it
 
@@ -23,15 +29,15 @@ import { DemoMarkComments } from './demos/comments'
 
 <DemoMarkComments.Title />
 
-`MarkedText` takes a text and the ranges marked in it, and gives the words alone, for your own element. A mark’s `first` and `last` are paragraphs, counted from 0. Its `from` and `to` are characters into them, and all of a paragraph is marked without them. [Annotated Text](../annotated-text/page.mdx) gives you a range in that form when somebody selects words.
+`MarkedText` takes a text and the ranges marked in it, and gives the words, for an element of yours. A mark’s `first` and `last` are paragraphs, counted from 0. Its `from` and `to` are characters into them, and without them the whole of a paragraph is marked. [Annotated Text](../annotated-text/page.mdx) gives you a range in that form when somebody selects words.
 
-Marks can overlap. The text is cut wherever one begins or ends, and they never nest: each piece names every mark over it.
+Marks can overlap. The text is cut wherever one begins or ends, and each piece names every mark over it.
 
 <DemoMarkComments phone />
 
 [See Demo](./demos/comments/)
 
-A paragraph you draw in parts, with bold or a link in it, takes a `MarkedText` for each part, with the part’s `offset` and the paragraph’s `length`. `splitMarks` gives the pieces as data, for a renderer of your own. It runs on a server.
+If you draw a paragraph in parts, with bold or a link in it, give each part a `MarkedText` with its `offset` and the paragraph’s `length`. For a renderer of your own, `splitMarks` gives the pieces as data, on a server too.
 
 ## What a search found
 
@@ -39,7 +45,7 @@ import { DemoMarkSearch } from './demos/search'
 
 <DemoMarkSearch.Title />
 
-Around words you have in hand, use `Mark` itself. A plain `<mark>`, in Markdown an app renders for one, takes the same yellow, without the bars.
+Around words you have in hand, use `Mark` itself. A plain `<mark>`, such as one in Markdown that your app renders, takes the same yellow, without the bars.
 
 <DemoMarkSearch />
 
@@ -47,17 +53,17 @@ Around words you have in hand, use `Mark` itself. A plain `<mark>`, in Markdown 
 
 ## The bars at its ends
 
-The bars take their width back, so marking words moves none of them. Under forced colors the browser’s own pair for marked words takes over.
+The bars take no room, so marking words moves none of them. In forced colors the browser’s own colors for marked words are used.
 
-They are on the paragraph’s own sides, so they swap in a text that reads right to left. A few words of the other direction, such as a Latin name in Arabic, keep their bars on those sides too. Setting them apart would put them in another order than the same words unmarked.
+They are on the paragraph’s own sides, so they swap in a text that reads right to left. A few words of the other direction, such as a Latin name in Arabic, keep the bars on the paragraph’s sides too.
 
-`current` marks the one being read. In an Annotated Text you name those there, so the server’s HTML never depends on it.
+`current` marks the one being read. In an Annotated Text you name those there.
 
 ## For a screen reader
 
-Few screen readers say that words are marked, so `markLabel` is read out before each mark. It has no default. Pass `null` to leave it out.
+Few screen readers say that words are marked, so `markLabel` is read out before each mark. It is required. Pass `null` to leave it out. Around a `Mark` of your own, write that word yourself, out of sight.
 
-A mark’s `details` is the `id` of the element that says more, such as the comment. It becomes `aria-details` where the mark begins, for the readers that announce it.
+A mark’s `details` is the `id` of the element that says more, such as the comment. Screen readers that support `aria-details` offer to go there.
 
 ## On grounds
 
@@ -65,7 +71,7 @@ import { DemoMarkGrounds } from './demos/grounds'
 
 <DemoMarkGrounds.Title />
 
-The yellow is `--role-highlight`, one step of the scale in each mode, and holds on all 16 grounds. An app re-maps the scale in one place, `--highlight1` to `--highlight12`: see [Color](../../overview/color/page.mdx).
+The yellow reads on all 16 grounds, in light and dark mode. To change it for an app, set its scale in one place, `--highlight1` to `--highlight12`: see [Color contract](../../system/color/page.mdx).
 
 <DemoMarkGrounds />
 
@@ -89,7 +95,7 @@ The yellow is `--role-highlight`, one step of the scale in each mode, and holds 
 
 </Rules>
 
-See also [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign), [COLOR-12](../../overview/color/page.mdx#COLOR-12) (highlight is named for what it means) and [ANNOTATED-TEXT-2](../annotated-text/page.mdx#ANNOTATED-TEXT-2) (every paragraph has a control of its own).
+See also [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign), [COLOR-12](../../system/color/page.mdx#COLOR-12) (highlight is named for what it means) and [ANNOTATED-TEXT-2](../annotated-text/page.mdx#ANNOTATED-TEXT-2) (every paragraph has a control of its own).
 
 ## API Reference
 

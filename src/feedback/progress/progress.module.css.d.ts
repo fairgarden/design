@@ -10,7 +10,6 @@ declare const styles: {
   readonly "indicator": string;
   readonly "kindRing": string;
   readonly "label": string;
-  readonly "rail": string;
   readonly "readout": string;
   readonly "ring": string;
   readonly "ringArc": string;

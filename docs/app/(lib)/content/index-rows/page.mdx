@@ -1,6 +1,12 @@
 # Index Rows
 
-Ruled listing rows for many same-kind items: articles, events, reports, ranked topics and related pages. The default listing on reading pages.
+Things of one kind as ruled rows, to read down and open: articles, events, reports, related pages.
+
+import { DemoIndexRowsBasic } from './demos/basic'
+
+<DemoIndexRowsBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/index-rows'
 ```
 
-Put the title’s link in `IndexRowTitleLink`: it covers the whole row. A link in the meta or a [Button](../../actions/button/page.mdx) lies above it and stays a stop of its own. Where pictures drive the choice, use a [Card Grid](../card-grid/page.mdx).
+Put the title’s link in `IndexRowTitleLink`, and the whole row can be pressed. Another link in the row, or a [Button](../../actions/button/page.mdx), still works by itself. Where pictures drive the choice, use a [Card Grid](../card-grid/page.mdx), and to compare facts a [Table](../../data/table/page.mdx).
 
 ## Ranked, related and article
 
@@ -24,14 +30,14 @@ import { DemoIndexRowsKinds } from './demos/kinds'
 
 | `kind` | A row is |
 | --- | --- |
-| `ranked` | A muted rank and a title with a count, in an ordered list |
-| `related` | A 72 px thumbnail and a title |
-| `article` | A serif title over a line of meta in capitals, with a dek if there is one |
-| `event` | A date in mono and a title, which may unfold |
+| `ranked` | A place in an order, and a title with a count |
+| `related` | A small picture and a title |
+| `article` | A title over a line of details in capitals, with a sentence under it (the dek) if there is one |
+| `event` | A date and a title, which may unfold |
 
-Put `aria-current` on the link of the row somebody is on. `index` on the link adds the visited ✓, for long indexes.
+Put `aria-current` on the link of the row somebody is on. `index` on the link marks what has been visited with a ✓, for long lists.
 
-`IndexRowDek` is a paragraph, so it holds words and what sits among them. For a block of its own, such as a list, a `<details>` or a [Collapsible](../../disclosure/collapsible/page.mdx), render it as a `div`: `<IndexRowDek render={<div />}>`.
+`IndexRowDek` is a paragraph, so it holds words and what goes among them. For a block, such as a list or a [Collapsible](../../disclosure/collapsible/page.mdx), render it as a `div`: `<IndexRowDek render={<div />}>`.
 
 <DemoIndexRowsKinds phone />
 
@@ -43,7 +49,7 @@ import { DemoIndexRowsEvent } from './demos/event'
 
 <DemoIndexRowsEvent.Title />
 
-`IndexRowDisclosure` makes a row’s title the trigger of a [Collapsible](../../disclosure/collapsible/page.mdx). The talk that has passed says so in its meta.
+`IndexRowDisclosure` makes a row’s title open a [Collapsible](../../disclosure/collapsible/page.mdx) under it. The talk that has passed says so in its line of details.
 
 <DemoIndexRowsEvent phone />
 
@@ -63,7 +69,7 @@ import { DemoIndexRowsEvent } from './demos/event'
 
 <Rule id="INDEX-ROWS-5">**What has passed says “Past”.** It is never dimmed.</Rule>
 
-<Rule id="INDEX-ROWS-6">**A folded event’s title is muted, and an open one’s is larger, in the full ink.** Its glyph turns inward too, so the ink isn’t the only sign.</Rule>
+<Rule id="INDEX-ROWS-6">**A folded event’s title is muted, and an open one’s is larger, in the text ink.** Its glyph turns inward too, so the ink isn’t the only sign.</Rule>
 
 <Rule id="INDEX-ROWS-7">**The row somebody is on has a 3 px bar at the start of its words.** Titles are bold already, so the bar alone says it.</Rule>
 
@@ -73,7 +79,7 @@ import { DemoIndexRowsEvent } from './demos/event'
 
 </Rules>
 
-See also [MODULE-3](../../overview/modules/page.mdx#MODULE-3) (one link covers the whole item), [TYPE-10](../../overview/typography/page.mdx#TYPE-10) (figures line up) and [VOICE-10](../../overview/voice/page.mdx#VOICE-10) (what a link says).
+See also [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item), [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up) and [VOICE-10](../../system/voice/page.mdx#VOICE-10) (what a link says).
 
 ## API Reference
 

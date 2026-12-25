@@ -1,6 +1,12 @@
 # Navigation Menu
 
-The desktop site navigation on Base UI’s Navigation Menu: caps bar items whose triggers open `dropdown`, `overview` or `index` panels under the bar. Inside a Navigation Bar it runs from `--fgd-nav-inline-n-above` (1024 px); below it the drawer takes over.
+The site’s navigation on a wide screen: items in the header’s bar, some of which open a panel of links.
+
+import { DemoNavigationMenuBasic } from './demos/basic'
+
+<DemoNavigationMenuBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,15 +18,17 @@ import {
 } from '@fairgarden/design/navigation/navigation-menu'
 ```
 
-Triggers are buttons: they open on click, Enter, Space or ArrowDown, and under a resting mouse. Opening from the keyboard moves focus to the panel’s first link, and Escape closes it and returns focus to the trigger. Closed panels are unmounted.
+Put it in a [Navigation Bar](../navigation-bar/page.mdx), which shows it from 1024 px (`--fgd-nav-inline-n-above`). Below that the [Nav Drawer](../nav-drawer/page.mdx) takes over.
 
-Pass `currentPath`, or let the Navigation Bar pass it. A link whose path equals it is current (`aria-current="page"`). A bar item whose `section` (for a trigger) or `href` is a path prefix of it is the parent of current (`aria-current="true"`).
+An item that opens a panel is a button. It opens on a click, on Enter, Space or the down arrow, and under a mouse that rests on it. From the keyboard, focus moves to the panel’s first link, and Escape closes the panel and returns to the button.
 
-**From the navigation data.** `NavigationMenuSections` builds the items from the shared navigation data (`SitemapSection`s from `@fairgarden/design/utils/navigation`), the same object that feeds the drawer’s `sections` and the footer’s `sitemap`, so the footer mirrors the panels (see the [Footer](../../page/footer/page.mdx)’s navigation demo).
+Pass `currentPath`, or let the Navigation Bar pass it. The link to that path is marked as the current page, and so is the bar item it is under: the one whose `section` or `href` the path starts with.
+
+**From data.** `NavigationMenuSections` builds the items from the site’s navigation as data (`SitemapSection`s from `@fairgarden/design/utils/navigation`). The same object fills the drawer’s `sections` and the Footer’s `sitemap`, so all three stay in step. The [Footer](../../page/footer/page.mdx)’s navigation demo shows it.
 
 | A section with | Becomes |
 | --- | --- |
-| A `description`, a `promo` or third-tier links | An overview panel |
+| A `description`, a `promo` or a third level of links | An overview panel |
 | `panel: 'index'` | An index panel |
 | A flat list of links | A dropdown that starts with its landing page |
 | Only an `href` | A plain bar link |
@@ -31,7 +39,7 @@ import { DemoNavigationMenuOverview } from './demos/overview'
 
 <DemoNavigationMenuOverview.Title />
 
-`kind="overview"` puts its content on the 12-column grid of `--fgd-container-content`. `featured` takes the section’s landing page, a serif link with a › and a one-line description, then a hairline tier rule. The children are caps link groups, two to a row in columns 1–8 beside the optional `promo` card, or up to four without it. `search` adds one Search field, and the panel stays open while it has focus. A plain `NavigationMenuContent` is the `dropdown`.
+`kind="overview"` is a wide panel. `featured` takes the section’s own page, with a line about it. The children are groups of links beside an optional `promo` card. `search` adds a Search field, and the panel stays open while it has focus. A plain `NavigationMenuContent` is a `dropdown`.
 
 <DemoNavigationMenuOverview />
 
@@ -43,7 +51,7 @@ import { DemoNavigationMenuIndex } from './demos/index-panel'
 
 <DemoNavigationMenuIndex.Title />
 
-`kind="index"` is a nested vertical menu: `NavigationMenuCategory` rows beside the selected category’s links, with a `featuredBar` across both. One category is always selected: the one holding the current page, else the first. Categories switch on click, Enter or mouse rest. The panel starts at its trigger’s start edge, and stays inside the content container.
+`kind="index"` is a menu inside the panel: a column of `NavigationMenuCategory` rows, the selected one’s links beside it, and a `featuredBar` across both. One category is always selected: the one with the current page, or the first. Another is selected by a click, by Enter or by a mouse that rests on it.
 
 <DemoNavigationMenuIndex />
 
@@ -73,7 +81,7 @@ import { DemoNavigationMenuIndex } from './demos/index-panel'
 
 </Rules>
 
-See also [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a panel is a `white` ground of its own), [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (bar items are in capitals) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper).
+See also [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a panel is a `white` ground of its own), [TYPE-6](../../system/typography/page.mdx#TYPE-6) (bar items are in capitals) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 

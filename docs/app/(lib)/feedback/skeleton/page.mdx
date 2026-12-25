@@ -1,10 +1,18 @@
 # Skeleton
 
-The loading state of text, pictures and controls. It takes the room the content will, pulsing slowly between two colors of the ground it is on, so nothing moves when the content loads.
+What stands in for text, pictures and controls while they load. It takes the room the content will, so nothing moves when it comes.
+
+import { DemoSkeletonBasic } from './demos/basic'
+
+<DemoSkeletonBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Skeleton, SkeletonGroup, SkeletonText } from '@fairgarden/design/feedback/skeleton'
 ```
+
+Put one wherever data will go, inside the component that will hold it, and wrap what loads together in a `SkeletonGroup` with a `label`.
 
 ## Loading a list
 
@@ -24,8 +32,8 @@ import { DemoSkeletonShapes } from './demos/shapes'
 
 <DemoSkeletonShapes.Title />
 
-- **`Skeleton`** is one line of text unless told otherwise. It is as tall as a line of whatever type it is in, so give it only a `width`, in `ch`.
-- **`SkeletonText`** is a paragraph: `lines` of it, the last one shorter. Or give it words about as long as the text that is loading, and it wraps as they would at any width.
+- **`Skeleton`** is one line of text unless told otherwise. It is as tall as a line of the type it is in, so give it only a `width`, in `ch`.
+- **`SkeletonText`** is a paragraph: `lines` of it, the last one shorter. Or give it words about as long as the text that is loading, and it wraps as they would.
 - **`shape="box"`** is a picture, a chart or a map, and takes a `height`. **`shape="round"`** is a circle, or the pill of a Button.
 - **Around a control** it takes the control’s size, so put the real one inside: `<Skeleton><Input /></Skeleton>`. A control that leaves some of its row empty, such as a postal code, also takes `width="fit-content"`.
 
@@ -35,9 +43,9 @@ import { DemoSkeletonShapes } from './demos/shapes'
 
 ## Say that it is loading
 
-A skeleton says nothing to someone who can’t see it, so wrap what is loading in one `SkeletonGroup`, with a `label` that names it: “Loading your services…”. It is read out once, if loading takes longer than a second. Nothing in the group can be focused, pressed or read.
+A skeleton says nothing to someone who can’t see it. Wrap what is loading in one `SkeletonGroup`, with a `label` that names it: “Loading your services…”. It is read out once, if loading takes longer than a second. Nothing in the group can be focused, pressed or read.
 
-The group takes no part in layout. Its children are laid out as if it were not there, so it goes wherever the loaded content will.
+The group takes no part in layout, so it can go wherever the loaded content will.
 
 ## On grounds
 
@@ -45,7 +53,7 @@ import { DemoSkeletonGrounds } from './demos/grounds'
 
 <DemoSkeletonGrounds.Title />
 
-Both colors are the ground with a little of its own ink in it, so a skeleton suits whatever it is on.
+A skeleton pulses slowly between two colors, each the ground with a little of its own ink in it, so it suits whatever it is on.
 
 <DemoSkeletonGrounds />
 
@@ -73,7 +81,7 @@ Both colors are the ground with a little of its own ink in it, so a skeleton sui
 
 </Rules>
 
-See also [PAGE-9](../../overview/guidelines/page.mdx#PAGE-9) (only what is missing is a skeleton), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing a reader is looking at moves) and [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing else moves by itself).
+See also [PAGE-9](../../overview/guidelines/page.mdx#PAGE-9) (only what is missing is a skeleton), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing a reader is looking at moves) and [STATE-11](../../system/states/page.mdx#STATE-11) (nothing else moves by itself).
 
 ## API Reference
 

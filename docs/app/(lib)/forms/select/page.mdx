@@ -1,12 +1,20 @@
 # Select
 
-One choice from a known list of about 5–15 options: Base UI’s Select, inside a `Field`. For 2–4 options that should stay visible use Radio or Toggle Group; for long or searchable lists use Combobox.
+One choice from a known list of about 5 to 15 options, which opens when it is pressed.
+
+import { DemoSelectBasic } from './demos/basic'
+
+<DemoSelectBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Select } from '@fairgarden/design/forms/select'
 ```
 
-Pass `items` (options, or titled groups) and a `placeholder` that ends in “…”. Label the trigger with `<FieldLabel nativeLabel={false}>`, which focuses it without opening the popup. For custom rows, pass `SelectItem`, `SelectGroup` and `SelectSeparator` as children.
+Pass the options as `items`, on their own or in titled groups, and a `placeholder` that ends in “…”. Put it in a [Field](../field/page.mdx), and label it with `<FieldLabel nativeLabel={false}>`. For 2 to 7 options that should stay in sight use a [Radio](../radio/page.mdx) group, and for a long list a [Combobox](../combobox/page.mdx).
+
+For rows of your own, pass `SelectItem`, `SelectGroup` and `SelectSeparator` as children.
 
 ## Variants and states
 
@@ -14,7 +22,7 @@ import { DemoSelectStates } from './demos/states'
 
 <DemoSelectStates.Title />
 
-The boxed trigger is the field box, and `variant="underline"` is a line under the value alone. Then options in titled groups, options with a `swatch`, which draws the product’s color before its name, and an invalid and a disabled trigger.
+The default is a box, and `variant="underline"` a line under the value alone. Below them, options in titled groups, options with a `swatch` that shows a product’s color before its name, and a select that is invalid and one that is disabled.
 
 <DemoSelectStates />
 
@@ -26,7 +34,7 @@ import { DemoSelectColor } from './demos/color'
 
 <DemoSelectColor.Title />
 
-`primary` sets the trigger’s edge, value and chevron; `secondary` the underline. While invalid, the danger scale turns the boxed edge and the underline to the error ink. The popup never inherits the trigger’s scales.
+`primary` recolors the edge, the value and the chevron, and `secondary` the underline. While the field is invalid, the edge and the underline are red. The list never takes these colors.
 
 <DemoSelectColor />
 
@@ -38,7 +46,7 @@ import { DemoSelectGrounds } from './demos/grounds'
 
 <DemoSelectGrounds.Title />
 
-The trigger follows its ground; the popup renders in a portal as the `white` scope.
+The box follows its ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoSelectGrounds />
 
@@ -50,9 +58,9 @@ import { DemoSelectMorph } from './demos/morph'
 
 <DemoSelectMorph.Title />
 
-On by default: the trigger’s focus ring grows into the list’s frame, and back as it closes. Opened by pointer, where no ring shows, the field edge grows instead. `morph={false}` opens and closes the popup at once; see [Outline Morph](../../foundations/outline-morph/page.mdx) for the app-wide switch.
+The list grows out of the box as it opens, and shrinks back as it closes. `morph={false}` turns that off; see [Outline Morph](../../foundations/outline-morph/page.mdx), which also says how to do it for a whole app.
 
-The last select sits at the foot of a tall stage: with the demo near the top of the window it opens upward, and the outline grows up.
+The last select is at the foot of a tall stage. With the demo near the top of the window it opens upward, and grows up.
 
 <DemoSelectMorph />
 
@@ -78,7 +86,7 @@ The last select sits at the foot of a tall stage: with the demo near the top of 
 
 </Rules>
 
-See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [STATE-4](../../overview/states/page.mdx#STATE-4) (a choice has a ✓ and is bold) and [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a list is a `white` ground of its own).
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box), [STATE-4](../../system/states/page.mdx#STATE-4) (a choice has a ✓ and is bold) and [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a list is a `white` ground of its own).
 
 ## API Reference
 

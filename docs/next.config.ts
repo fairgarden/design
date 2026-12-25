@@ -25,6 +25,7 @@ const extractToIndex = {
     'app/page',
     'app/content',
     'app/data',
+    'app/system',
     'app/email',
   ],
   exclude: [],
@@ -63,6 +64,14 @@ const nextConfig: NextConfig = {
   // withDeploymentConfig defaults both of these the other way.
   trailingSlash: false,
   typescript: { ignoreBuildErrors: false },
+  // These four stood in Overview before the standards had a section of their own.
+  redirects: async () => [
+    {
+      source: '/overview/:page(color|localization|tokens|typography)',
+      destination: '/system/:page',
+      permanent: true,
+    },
+  ],
   experimental: {
     turbopackFileSystemCacheForDev: true,
     turbopackFileSystemCacheForBuild: true,

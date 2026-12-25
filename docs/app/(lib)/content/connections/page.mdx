@@ -1,24 +1,18 @@
 # Connections
 
-The services an organization’s apps work with, such as a payment processor, a mailing list or a calendar, and where each stands.
+The services an organization’s apps work with, such as payments, a mailing list or a calendar, and whether each one works.
+
+import { DemoConnectionsServices } from './demos/services'
+
+<DemoConnectionsServices phone />
+
+[See Demo](./demos/services/)
 
 ```tsx
 import { Connection, Connections } from '@fairgarden/design/content/connections'
 ```
 
-Each `Connection` takes the service’s `name` and `logo`, its `status` with the words for it, a line of `detail` and its `actions`.
-
-## Services
-
-import { DemoConnectionsServices } from './demos/services'
-
-<DemoConnectionsServices.Title />
-
-One service is connected, one needs attention and one isn’t connected.
-
-<DemoConnectionsServices phone />
-
-[See Demo](./demos/services/)
+Each `Connection` takes the service’s `name` and `logo`, its `status` with `statusLabel`, the words for it, a line of `detail` and its `actions`. A `status` is `connected`, `attention` or `disconnected`.
 
 ## System
 
@@ -36,7 +30,7 @@ One service is connected, one needs attention and one isn’t connected.
 
 </Rules>
 
-See also [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [VOICE-6](../../overview/voice/page.mdx#VOICE-6) (what an error says) and [BUTTON-1](../../actions/button/page.mdx#BUTTON-1) (one `solid` Button to a view).
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [VOICE-6](../../system/voice/page.mdx#VOICE-6) (what an error says) and [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one `solid` Button to a view).
 
 ## API Reference
 

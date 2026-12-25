@@ -1,26 +1,20 @@
 # Docked Panel
 
-A panel at the window’s edge that leaves the page in use, such as what people said of the words somebody pressed.
+A panel at the window’s edge that leaves the page in use: comments on a text, notes on a row, the details of what somebody picked.
+
+import { DemoDockedPanelBasic } from './demos/basic'
+
+<DemoDockedPanelBasic frame="scroll" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { DockedPanel } from '@fairgarden/design/overlays/docked-panel'
 ```
 
-Use it for what somebody needs beside the page for a while: comments, notes on a row, the details of what they picked. They can read, scroll and press the page while it is open. One thing to do before anything else is a [Dialog](../dialog/page.mdx), a little at the control that opened it is a [Popover](../popover/page.mdx), and word that something was done is a [Toast](../../feedback/toast/page.mdx).
+The panel is open while `open` is true, and `onOpenChange` says when somebody closes it. `title` names it, `children` scroll in it, and `actions` stay in reach under them. `closeLabel` names the X.
 
-## Reviewing an amendment
-
-import { DemoDockedPanelReview } from './demos/review'
-
-<DemoDockedPanelReview.Title />
-
-Everything for commenting on a text, in one page of an app. Select some words, or press the button beside a paragraph, and say something of them. Press marked words to read what was said. It takes an [App Layout](../../page/app-layout/page.mdx), an [Annotated Text](../../content/annotated-text/page.mdx) round three [Text Diffs](../../content/text-diff/page.mdx), a [Text Toolbar](../../navigation/text-toolbar/page.mdx) and [Comments](../../content/comments/page.mdx) in the panel.
-
-Open the full page to see it at the width of your window. What you say is kept for a day, in a cookie of yours. Turn JavaScript off, and the button beside a paragraph goes to a page with an ordinary form. Replies are under what people said, at the end of the page.
-
-<DemoDockedPanelReview frame="scroll" />
-
-[See Demo](./demos/review/)
+Use it for what somebody needs beside the page for a while. They can read, scroll and press the page while it is open. One thing to do before anything else is a [Dialog](../dialog/page.mdx), a little at the control that opened it is a [Popover](../popover/page.mdx), and word that something was done is a [Toast](../../feedback/toast/page.mdx).
 
 ## Beside a list
 
@@ -28,11 +22,25 @@ import { DemoDockedPanelNotes } from './demos/notes'
 
 <DemoDockedPanelNotes.Title />
 
-The panel is open while `open` is true, and `onOpenChange` says when somebody closes it. `title` names it, `children` scroll in it, and `actions` stay in reach under them. When it can go from one thing to another without closing, say which in `about`: it then starts over, at its top and with focus in it.
+A panel can go from one thing to another without closing. Say which one it is about in `about`, and it starts over: at its top, with the focus in it.
 
 <DemoDockedPanelNotes />
 
 [See Demo](./demos/notes/)
+
+## Reviewing an amendment
+
+import { DemoDockedPanelReview } from './demos/review'
+
+<DemoDockedPanelReview.Title />
+
+Everything for commenting on a text, on one page of an app. Select some words, or press the button beside a paragraph, and say something of them. Press marked words to read what was said. It is made of an [App Layout](../../page/app-layout/page.mdx), an [Annotated Text](../../content/annotated-text/page.mdx) around three [Text Diffs](../../content/text-diff/page.mdx), a [Text Toolbar](../../navigation/text-toolbar/page.mdx), and [Comments](../../content/comments/page.mdx) in the panel.
+
+Open the full page to see it at the width of your window. What you say is kept for a day, in a cookie of yours. With JavaScript off, the button beside a paragraph goes to a page with an ordinary form, and the replies are at the end of the page.
+
+<DemoDockedPanelReview frame="scroll" />
+
+[See Demo](./demos/review/)
 
 ## Where it stands
 
@@ -42,41 +50,37 @@ The panel is open while `open` is true, and `onOpenChange` says when somebody cl
 | From 1280 px | In the last column, beside the page | At the end side, over the page |
 | From 1440 px, on a page with contents | Over the contents, which are back once it closes | The same |
 
-An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the first paint, so opening the panel moves no word. At 1280 px that leaves 40 rem for the text. Its `panelArea={false}` gives a `wide` page all its width back, and the panel lies over the page’s end.
+An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the start, so opening the panel moves no word. At 1280 px that leaves 640 px for the text. With `panelArea={false}` a `wide` page has all its width back, and the panel lies over the page’s end.
 
-1280 px is `--fgd-panel-beside-n-above` in the package’s source. It is fixed when the package is built.
+The 1280 px are fixed when the package is built (`--fgd-panel-beside-n-above` in its source).
 
 ## At the foot of the window
 
-**The page keeps clear of it.** What a link or focus goes to is scrolled into view above the panel, and the page has as much more room at its end, so its last line can be read. An Annotated Text brings the words it is about clear of it as it opens.
+**The page keeps clear of it.** What a link or the focus goes to is scrolled into view above the panel. The page gets as much more room at its end, so its last line can be read. An Annotated Text brings the words it is about clear of the panel as it opens.
 
 **It stands on an on-screen keyboard** while somebody writes in it.
 
-A bar of your own that is docked to the foot can do the same, with two lengths on the page’s root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall everything docked there is. Neither is set while nothing is.
+A bar of your own at the foot of the window can stay clear as well. Read two lengths from the page’s root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall the panel and the package’s own bar are together. A toast stands on that. Neither is set while nothing is.
 
 ## Focus and Escape
 
-Focus goes to the panel as it opens, so a screen reader says its name and goes on from there. Pass `initialFocus="field"` when somebody asked to write, and it goes to the first text box. The panel is a landmark, `complementary`, so it can be found again from anywhere in the page. Tab goes on out of it.
+Focus goes to the panel as it opens, so a screen reader says its name and goes on from there. When somebody asked to write, pass `initialFocus="field"`, and it goes to the first text box. The panel is a landmark (`complementary`), so it can be found again from anywhere in the page. Tab leaves it for the page.
 
-As it closes, focus goes back to what opened it. Where that was a press on some words, name the control beside them in `finalFocus`.
+As it closes, focus goes back to what opened it. Where that was a press on some words, name the control beside them as `finalFocus`.
 
-Give each `CommentComposer` in a panel a [`keepAs`](../../content/comments/page.mdx#begun-and-not-posted), a name for each thing written. The words are then there when the panel opens for that again, so both Escape and the X close it.
+Give each `CommentComposer` in a panel a [`keepAs`](../../content/comments/page.mdx#begun-and-not-posted), a name for what is being written. The words are then there when the panel opens for that again, so both Escape and the X can close it.
 
-Escape does nothing over words that would be lost: typed in a text box that keeps nothing, or refused by the server and given back. The X still closes the panel. A box of your own whose words you keep can say so with `data-fgd-kept`, and Escape closes the panel over it.
-
-## Moving an app here
-
-An app with a panel of its own can delete it, with its portal, its place for each width, the code that lifts it over a toast, the empty room at the page’s end and the code that scrolls the words clear.
+Escape does nothing while words would be lost: words in a text box that keeps nothing, or that the server refused and gave back. The X still closes the panel. If you keep the words of a box of your own, say so with `data-fgd-kept`, and Escape closes the panel over it.
 
 ## System
 
 <Rules>
 
-<Rule id="DOCKED-PANEL-1">**One panel is open at a time.** Two would lie on each other. To go from one thing to the next, change what the panel is `about`. If two are open, Escape closes the one focus is in, or else the last one opened.</Rule>
+<Rule id="DOCKED-PANEL-1">**Open one panel at a time.** Two would lie on each other. To go from one thing to the next, change what the panel is `about`. Should a second one open all the same, Escape closes the one focus is in, or else the last one opened.</Rule>
 
 <Rule id="DOCKED-PANEL-2">**It stays until somebody closes it.** With the X or Escape, and never by a press beside it.</Rule>
 
-<Rule id="DOCKED-PANEL-3">**Its one edge is a 2 px rule on the page’s side.** It is square and opaque, and lies against the window’s edge: 19 rem wide at the end side, or across the foot.</Rule>
+<Rule id="DOCKED-PANEL-3">**Its one edge is a 2 px rule on the page’s side.** It is square and opaque, and lies against the window’s edge: 19 units wide at the end side, or across the foot.</Rule>
 
 <Rule id="DOCKED-PANEL-4">**Escape never throws away words somebody has begun.** They are kept for when the panel opens again. Where nothing keeps them, Escape does nothing.</Rule>
 
@@ -88,7 +92,7 @@ An app with a panel of its own can delete it, with its portal, its place for eac
 
 </Rules>
 
-See also [OVERLAY-4](../../overview/overlays/page.mdx#OVERLAY-4) (a toast stands on the panel), [OVERLAY-7](../../overview/overlays/page.mdx#OVERLAY-7) (a dialog, a panel or a popover) and [OVERLAY-11](../../overview/overlays/page.mdx#OVERLAY-11) (focus goes back).
+See also [OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4) (a toast stands on the panel), [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a dialog, a panel or a popover) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (focus goes back).
 
 ## API Reference
 

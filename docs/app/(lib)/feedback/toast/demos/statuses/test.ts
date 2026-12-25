@@ -195,6 +195,32 @@ test('statuses closes neutral and info toasts after 6 s; warning and action toas
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })
 
+test('what takes focus is scrolled clear of a toast, and one that stays gets room past the end of the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 500 })
+  await page.goto(route)
+  const preview = page.locator('.demo').first().locator('[class*="_preview"]').first()
+  const toast = (words: string) => page.getByRole('region', { name: 'Notifications' }).getByText(words)
+  const room = () => page.evaluate(() => [getComputedStyle(document.documentElement).scrollPaddingBlockEnd, getComputedStyle(document.body).paddingBlockEnd].map((length) => Number.parseFloat(length) || 0))
+
+  await preview.getByRole('button', { name: 'Save Draft' }).click()
+  await expect(toast('Draft saved')).toBeVisible()
+  // One that goes by itself: the page's end would move as it does.
+  await expect.poll(async () => (await room())[0]).toBeGreaterThanOrEqual(56)
+  expect((await room())[1]).toBe(0)
+  await page.getByRole('region', { name: 'Notifications' }).getByRole('button', { name: 'Close', includeHidden: true }).click()
+  await expect.poll(room).toEqual([0, 0])
+
+  await preview.getByRole('button', { name: 'Show Warning' }).click()
+  await expect(toast('Storm warning')).toBeVisible()
+  await expect.poll(async () => (await room())[1]).toBeGreaterThanOrEqual(56)
+  const [focused, bar] = await page.evaluate(() => {
+    const last = [...document.querySelectorAll<HTMLElement>('main a[href], main button')].filter((node) => node.offsetParent && !node.closest('[data-base-ui-portal]')).at(-1)!
+    last.focus()
+    return [last.getBoundingClientRect().bottom, document.querySelector('[class*="_viewport"][aria-label="Notifications"]')!.getBoundingClientRect().top]
+  })
+  expect(focused, 'the last link of the page stands above the bar').toBeLessThanOrEqual(bar)
+})
+
 test('statuses makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page, {
     portals: true,

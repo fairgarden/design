@@ -1,14 +1,22 @@
 # Footer
 
-The email’s closing band: the organization, its postal address, contact, a short list of links and the legal row with manage preferences, unsubscribe and privacy.
+The end of every email: who sent it, their postal address, and how to unsubscribe.
+
+import { DemoEmailFooterBasic } from './demos/basic'
+
+<DemoEmailFooterBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Footer, FooterBlock } from '@fairgarden/design/email/footer'
 ```
 
-Place it in Email as a band, after the last Section. It lays the web Footer out at the email’s widths: the blocks stacked, the brand column above the sitemap, the sitemap’s groups two across (one below 480 px), and the legal links above the ©.
+Place it in Email as a band, after the last Section. It can also hold contact, a short list of links, social links, action blocks and the sitemap.
 
-There is no newsletter form, sign-off wordmark, back to top or `ruled` kind. Social links are words, since an icon alone would show nothing in Gmail.
+What differs from the web’s [Footer](../../page/footer/page.mdx): no newsletter form, no large name at the bottom, no way back to the top and no `ruled` kind. Social links are words, since Gmail wouldn’t show an icon.
+
+A mail app can also show an unsubscribe button of its own, if the message has `List-Unsubscribe` and `List-Unsubscribe-Post` headers. No component can write those: set them where you send the email.
 
 ## Field guide footer
 
@@ -16,7 +24,7 @@ import { DemoEmailFooterGuide } from './demos/guide'
 
 <DemoEmailFooterGuide.Title />
 
-`guide` (default) sits on the night band: action blocks, then the brand, address, contact and social links, the sitemap, the legal row and the colophon.
+`guide`, the default, stands on the night band: action blocks, then the brand, the address, contact and social links, the sitemap, the legal row and a closing line.
 
 <DemoEmailFooterGuide />
 
@@ -28,7 +36,7 @@ import { DemoEmailFooterMinimal } from './demos/minimal'
 
 <DemoEmailFooterMinimal.Title />
 
-`minimal` sits on a page ground under a rule: the brand with the postal address under it, one link line, the legal row and the colophon. Unlike the web’s minimal footer, it shows `address`.
+`minimal` stands on a page ground under a rule: the brand with its postal address, one line of links, the legal row and a closing line.
 
 <DemoEmailFooterMinimal />
 
@@ -48,7 +56,7 @@ import { DemoEmailFooterMinimal } from './demos/minimal'
 
 </Rules>
 
-See also [Footer](../../page/footer/page.mdx) on the web, whose rules hold here too, [EMAIL-12](../../overview/email/page.mdx#EMAIL-12) (who sent it and where they are) and [BAND-8](../../overview/grounds/page.mdx#BAND-8) (the night band is for the footer).
+See also [Footer](../../page/footer/page.mdx) on the web, whose rules hold here too, [EMAIL-12](../../system/email/page.mdx#EMAIL-12) (who sent it and where they are) and [BAND-8](../../system/grounds/page.mdx#BAND-8) (the night band is for the footer).
 
 ## API Reference
 

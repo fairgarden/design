@@ -29,15 +29,15 @@ test('kinds chooses an option pill, never the disabled one', async ({ page }) =>
   const demo = await openDemo(page)
 
   await expect(demo.getByRole('radiogroup')).toHaveCount(2)
-  const pills = demo.getByRole('radiogroup', { name: 'How often do you hike?' })
+  const pills = demo.getByRole('radiogroup', { name: 'How often should we write?' })
   await expect(pills.getByRole('radio')).toHaveCount(4)
   const week = pills.getByRole('radio', { name: 'Every Week' })
   const month = pills.getByRole('radio', { name: 'Every Month' })
   const year = pills.getByRole('radio', { name: 'A Few Times a Year' })
-  const never = pills.getByRole('radio', { name: 'Not Yet (unavailable)' })
+  const daily = pills.getByRole('radio', { name: 'Every Day (unavailable)' })
   await expect(month).toHaveAttribute('aria-checked', 'true')
   await expect(week).toHaveAttribute('aria-checked', 'false')
-  await expect(never).toBeDisabled()
+  await expect(daily).toBeDisabled()
 
   await pills.getByText('Every Week', { exact: true }).click()
   await expect(week).toHaveAttribute('aria-checked', 'true')
@@ -49,7 +49,7 @@ test('kinds chooses an option pill, never the disabled one', async ({ page }) =>
   await expect(year).toBeFocused()
   await expect(year).toHaveAttribute('aria-checked', 'true')
   await page.keyboard.press('ArrowDown')
-  await expect(never).toHaveAttribute('aria-checked', 'false')
+  await expect(daily).toHaveAttribute('aria-checked', 'false')
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
 })

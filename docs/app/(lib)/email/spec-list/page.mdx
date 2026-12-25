@@ -1,24 +1,18 @@
 # Spec List
 
-The leader list in email: label, a dotted leader, then the value right-aligned in tabular figures. Use it for receipt details.
+The lines of a receipt in an email: a label, a dotted line, and the value at the end.
+
+import { DemoEmailSpecListReceipt } from './demos/receipt'
+
+<DemoEmailSpecListReceipt />
+
+[See Demo](./demos/receipt/)
 
 ```tsx
 import { SpecList, SpecListItem } from '@fairgarden/design/email/spec-list'
 ```
 
-On a leader line neither text wraps, since a table can’t shrink a text around a leader. A pair too long for one line, such as a date with its time or a place, stacks where it doesn’t fit, on a phone or at every width: the label over the value, with no leader. Inside a field every pair stacks below 480 px.
-
-## Receipt details
-
-import { DemoEmailSpecListReceipt } from './demos/receipt'
-
-<DemoEmailSpecListReceipt.Title />
-
-Labels are caps in the muted ink; values are lining tabular figures in the ink.
-
-<DemoEmailSpecListReceipt />
-
-[See Demo](./demos/receipt/)
+Where a label and its value don’t fit on one line, such as a date with its time, the label goes over the value and there is no dotted line. For facts such as when and where, use a [Spec Grid](../spec-grid/page.mdx).
 
 ## System
 
@@ -28,7 +22,7 @@ Labels are caps in the muted ink; values are lining tabular figures in the ink.
 
 </Rules>
 
-See also [Spec List](../../data/spec-list/page.mdx) on the web, whose rules hold here too (six pairs at most on a solid field, [SPEC-LIST-4](../../data/spec-list/page.mdx#SPEC-LIST-4)), and [TYPE-10](../../overview/typography/page.mdx#TYPE-10) (figures somebody compares line up).
+See also [Spec List](../../data/spec-list/page.mdx) on the web, whose rules hold here too (six pairs at most on a solid field, [SPEC-LIST-4](../../data/spec-list/page.mdx#SPEC-LIST-4)), and [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures somebody compares line up).
 
 ## API Reference
 

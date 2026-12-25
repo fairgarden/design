@@ -35,11 +35,12 @@ import styles from './pricing.module.css'
  * - Color fallback: inherits the scope. The action Button aliases its
  *   secondary to the scope's action scale in its own `solid` class; the
  *   badge computes its own scale.
- * - States: `tier:has(choice [data-checked])` → the selected edge
- *   (--border-size-2-25 --primary12 in the outer scope, drawn by the Card's
- *   `--card-frame` hook over its --role-edge edge); `choice` is the Card's
- *   `CardChoice`, so its `data-disabled` draws the Card's line-dotted-fine
- *   unavailable edge, and the module adds --role-muted ink; the action's
+ * - States: `choice` is the Card's `CardChoice`, so its `data-checked` draws
+ *   the Card's chosen edge (--border-size-2 --role-select-edge) and its
+ *   `data-disabled` the line-dotted-fine unavailable one. A chosen
+ *   recommended tier keeps its --border-size-2-25 frame, in
+ *   --role-select-edge. The module adds --role-muted ink to an unavailable
+ *   tier; the action's
  *   hover, focus and press follow §9.2. No frame or edge hover [D181].
  * - Parts: base, price (`data`), qualifier, currency, amount, cents,
  *   period, struck, save, tierList, tier, frame (the tier's faced Card),

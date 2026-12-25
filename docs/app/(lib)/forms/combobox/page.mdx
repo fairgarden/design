@@ -1,12 +1,20 @@
 # Combobox
 
-A value chosen from a filtered list, such as countries, species or members, with optional multiple selection shown as chips: Base UI’s Combobox, inside a `Field`. Under about 15 options, use Select.
+A choice from a long list that somebody filters by typing: a country, a species, a member. It can take several, shown as chips.
+
+import { DemoComboboxBasic } from './demos/basic'
+
+<DemoComboboxBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Combobox } from '@fairgarden/design/forms/combobox'
 ```
 
-Options are `{ value, label }` objects, or titled groups. Label it with `<FieldLabel nativeLabel={false}>`. `emptyText` is the row shown when nothing matches: pass a function to keep what the user typed in it (“No matches for ‘egrit’”). `loadingText` shows while options load, and `error` when they can’t be.
+Pass the options as `items`, `{ value, label }` objects or titled groups of them, and label it with `<FieldLabel nativeLabel={false}>`. Under about 15 options, use a [Select](../select/page.mdx). Where any text will do and the list only helps, use an [Autocomplete](../autocomplete/page.mdx).
+
+Say what happens when there is nothing to pick: `emptyText` when nothing matches, `loadingText` while options load, and `error` when they can’t be. `emptyText` can be a function of what was typed (“No matches for ‘egrit’”).
 
 ## Single, multiple and states
 
@@ -14,7 +22,7 @@ import { DemoComboboxStates } from './demos/states'
 
 <DemoComboboxStates.Title />
 
-The chosen item’s text fills the input and a ✓ marks it in the list. Focus stays in the input while the arrow keys highlight rows. `multiple` turns choices into removable chips. `onCreate` adds the “+ Add ‘…’” row when nothing matches exactly.
+The chosen option’s text fills the field, and a ✓ marks it in the list. Focus stays in the field while the arrow keys move through the rows. `multiple` turns choices into chips that can be taken off. `onCreate` adds a “+ Add ‘…’” row when nothing matches exactly.
 
 <DemoComboboxStates />
 
@@ -26,7 +34,7 @@ import { DemoComboboxColor } from './demos/color'
 
 <DemoComboboxColor.Title />
 
-`primary` sets the box, value, icons and chips; `secondary` is unused at rest and becomes the danger scale while invalid.
+`primary` colors the box, the value, the icons and the chips. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoComboboxColor />
 
@@ -38,7 +46,7 @@ import { DemoComboboxGrounds } from './demos/grounds'
 
 <DemoComboboxGrounds.Title />
 
-The box and its chips follow their ground; the popup renders in a portal as the `white` scope.
+The box and its chips follow their ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoComboboxGrounds />
 
@@ -46,7 +54,7 @@ The box and its chips follow their ground; the popup renders in a portal as the 
 
 ## Outline morph
 
-On by default: the box’s focus ring grows into the list’s frame, and back as it closes. A click, the chevron, the arrow keys and the first open after focus arrives morph. After that, opens and closes caused by typing are instant, so the list keeps up with the keys. `morph={false}` opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron, the arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -68,7 +76,7 @@ On by default: the box’s focus ring grows into the list’s frame, and back as
 
 </Rules>
 
-See also [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold) and [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box).
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold) and [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box).
 
 ## API Reference
 

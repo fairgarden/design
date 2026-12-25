@@ -391,10 +391,6 @@ function ContentsBar(props: ContentsBarProps) {
           </BasePopover.Positioner>
         </BasePopover.Portal>
       </BasePopover.Root>
-      {/* The section in view, announced politely once per change, as the Section Bar's Jump label [D184]. */}
-      <span className={styles.visuallyHidden} aria-live="polite" aria-atomic="true">
-        {current.title}
-      </span>
     </div>
   )
 }

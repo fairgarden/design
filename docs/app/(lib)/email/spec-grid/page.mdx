@@ -1,12 +1,18 @@
 # Spec Grid
 
-The signature spec list in email: a boxless grid of cells, each topped by a hairline at column width, with a caps label over its value. Use it for an event’s when, where and cost, or a membership’s details.
+The facts of an event or a membership in an email: when, where and what it costs, each under its label.
+
+import { DemoEmailSpecGridBasic } from './demos/basic'
+
+<DemoEmailSpecGridBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SpecGrid, SpecGridItem } from '@fairgarden/design/email/spec-grid'
 ```
 
-The grid has two columns in the email’s column or in a field, with a gutter equal to the page margin, and one below 480 px. On paper it has two, and a row of cells never splits.
+Two to a row, and one on a phone. For a receipt’s lines, use a [Spec List](../spec-list/page.mdx).
 
 ## Event details
 
@@ -14,7 +20,7 @@ import { DemoEmailSpecGridEvent } from './demos/event'
 
 <DemoEmailSpecGridEvent.Title />
 
-When, where and what it costs, with an address that runs to several lines. `estimated` swaps the hairline for a dotted rule and adds “≈” before the value. An `icon` before the label is decoration.
+An address can run to several lines. `estimated` marks a value that isn’t exact, with “≈” and a dotted line. An `icon` before the label is decoration.
 
 <DemoEmailSpecGridEvent />
 
@@ -26,7 +32,7 @@ import { DemoEmailSpecGridMembership } from './demos/membership'
 
 <DemoEmailSpecGridMembership.Title />
 
-On a field the rules and labels take the field’s own inks. Figures set in lining tabular numerals.
+On a field the lines and labels take the field’s own inks.
 
 <DemoEmailSpecGridMembership />
 
@@ -42,7 +48,7 @@ On a field the rules and labels take the field’s own inks. Figures set in lini
 
 </Rules>
 
-See also [Spec Grid](../../data/spec-grid/page.mdx) on the web, whose rules hold here too, and [DATA-10](../../overview/information/page.mdx#DATA-10) (an estimate has “≈” before it).
+See also [Spec Grid](../../data/spec-grid/page.mdx) on the web, whose rules hold here too, and [DATA-10](../../system/information/page.mdx#DATA-10) (an estimate has “≈” before it).
 
 ## API Reference
 

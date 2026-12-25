@@ -33,7 +33,7 @@ export function ComboboxGrounds() {
               placeholder="Add a park…"
               clearLabel="Clear"
               triggerLabel="Show options"
-              emptyText={(query) => `No matches for '${query}'`}
+              emptyText={(query) => `No matches for “${query}”`}
               removeLabel={(label) => `Remove ${label}`}
             />
           </Field>

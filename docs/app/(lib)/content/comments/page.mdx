@@ -2,11 +2,17 @@
 
 A discussion on a record: a document under review, an amendment before its vote, an application.
 
+import { DemoCommentsBasic } from './demos/basic'
+
+<DemoCommentsBasic stage="block" />
+
+[See Demo](./demos/basic/)
+
 ```tsx
 import { Comment, CommentComposer, CommentFields, CommentThread, keepUntilPosted } from '@fairgarden/design/content/comments'
 ```
 
-Each `Comment` takes its author, their [Avatar](../../feedback/avatar/page.mdx), the time, its words, its `actions` and its `replies`. The `CommentComposer` is a labeled multiline [Input](../../forms/input/page.mdx) and its [Button](../../actions/button/page.mdx), which is busy while the app posts and clears the box once it has.
+Each `Comment` takes its author, their [Avatar](../../feedback/avatar/page.mdx), the time, its words, its `actions` and its `replies`. `CommentComposer` is where a new one is written: an [Input](../../forms/input/page.mdx) of several lines and its [Button](../../actions/button/page.mdx). The Button is busy while your app posts, and the box is cleared once it has.
 
 For what was done rather than said, use an [Activity Feed](../activity/page.mdx). For comments on particular words, put the text in an [Annotated Text](../annotated-text/page.mdx).
 
@@ -28,28 +34,46 @@ import { DemoCommentsNarrow } from './demos/narrow'
 
 <DemoCommentsNarrow.Title />
 
-Leave the `avatar` out of every comment, and the words have the whole width. `actions` is a row of buttons and of forms that are one button. `form` is for one with fields: it is as wide as the comment, after the replies, where what it posts will be.
+Leave out the `avatar` of every comment, and the words have the whole width. `actions` is a row of buttons, and of forms that are only a button. A form with fields goes in `form`: it is as wide as the comment, after the replies, where what it posts will be.
 
 <DemoCommentsNarrow />
 
 [See Demo](./demos/narrow/)
 
+## An ordinary form
+
+import { DemoCommentsPlainForm } from './demos/plain-form'
+
+<DemoCommentsPlainForm.Title />
+
+With an `action`, a URL or a server action, the composer is a form that the browser posts by itself, with or without the page’s JavaScript. The words are its `body`, or the `name` you give. The box is required, and the server still checks: a blank gets by the browser.
+
+Say why in `error` when the server could not take the words. With JavaScript they are still in the box. Without, give them back as `defaultValue`. Words typed while it posts stay.
+
+<DemoCommentsPlainForm />
+
+[See Demo](./demos/plain-form/)
+
+With both, `onSubmit` takes the place of the action once the page has its JavaScript. In a form of your own, use `CommentFields`: the same box and button without the form. Hidden inputs, and a choice of what the comment is about, go in as `children`.
+
+The box is required there too, so the browser stops every button of that form while it is empty. Give a second one, such as Settle, `formNoValidate`. Or pass `required={false}`, and let the server say that a comment is empty.
+
 ## Begun, and not posted
 
-In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under it while the form is away, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser’s memory only.
+In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under that name while the panel is shut, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser’s memory only.
 
-It follows the sending, whether or not the box is still there when the answer comes:
+It follows the sending too, whether or not the box is still there when the answer comes:
 
 | What happens | The words |
 | --- | --- |
 | They are posted, and the panel closes before or after | Dropped |
 | They are refused: `onSubmit` or the `action` throws, or an `error` comes back | In the box, and kept |
 | They are refused with the panel shut | There when it opens again, before any written there since |
-| They are put right, or written on, while they post | As they are in the box now, refused or not, unless a handler of yours resets the form: see below |
+| They are changed while they post | As they are in the box now, unless a handler of yours resets the form: see below |
 | Two are refused, sent one after the other | Both, in the order they were sent |
 | Your app stops the form, to ask something first | Kept: nothing has been sent |
 
-**While words are on their way, a box that opens again under that name is empty.** Nothing in it says that they are being posted, so say it on the page where that can take long. They come back if they are refused. A request that never answers never gives them back.
+**While words are on their way, a box that opens again under that name is empty.** Nothing in it says that they are being posted, so say it on the page where that can take long. They come back if they are refused, but not if the request never answers.
 
 `CommentComposer` hears of all that by itself. `CommentFields` has to be told:
 
@@ -59,9 +83,11 @@ It follows the sending, whether or not the box is still there when the answer co
 | Has a handler of its own | `error` and `busy`, or wrap what posts the words |
 | Is in a panel that forgets the `error` as it closes | Wrap what posts them: that always knows |
 
-**Give each box a state of its own.** Two boxes that share one `busy` are both told that they are posting: what is begun in the second counts as sent with the first, and is lost if the panel closes before the answer. Where one form changes from comment to comment, the next answer takes the place of the error that said the first was refused. Wrap its action, and the first is still kept.
+**Give each box a state of its own.** Two boxes that share one `busy` are both told that they are posting. What somebody begins in the second then counts as sent with the first, and is lost if the panel closes before the answer.
 
-Submitting a form says nothing by itself, since your app can stop it. A handler that does none of this has its words offered again if the form closes as they are posted.
+Where one form changes from comment to comment, the next answer takes the place of the error that said the first was refused. Wrap its action, and the first is still kept.
+
+Submitting a form says nothing by itself, since your app can stop it. If your handler does none of this, and the form closes while the words post, they are offered again.
 
 To wrap an action:
 
@@ -73,27 +99,11 @@ const [state, act] = useActionState(keepUntilPosted('reply-42', postReply), {})
 </Form>
 ```
 
-An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser, so keep the server’s own on a form that has to post without JavaScript.
+An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser. Keep the server’s own on a form that has to post without JavaScript.
 
-**A handler that calls `form.reset()` empties the box of whatever is in it**, words typed meanwhile too. While something posts, the box leaves out a reset that would lose any, or that is for another comment; for a handler of yours it knows that by `busy`. Without `busy`, reset the form only if the box still holds what was sent. A press on a `type="reset"` button always empties the box.
+**A handler that calls `form.reset()` empties the box of whatever is in it,** words typed meanwhile too. The box stops a reset that would lose any, or that is for another comment. It knows by `busy` that something is posting. Without `busy`, reset the form only if the box still holds what was sent. A `type="reset"` button always empties the box.
 
-For a Discard button of your own, or as somebody signs out, call `forgetComment(name)`, or `forgetComment()` for all of them. Words that are being posted are forgotten too. A box that is on the page still shows what is in it, so take it away as somebody signs out.
-
-## An ordinary form
-
-import { DemoCommentsPlainForm } from './demos/plain-form'
-
-<DemoCommentsPlainForm.Title />
-
-With an `action`, a URL or a server action, the composer is a form the browser posts by itself, before the page’s JavaScript is there or without it. The words are its `body`, or the `name` you give. The button is never off, and the box is required. The server still checks: a blank gets by the browser. Say why in `error` when it could not take them. With JavaScript the words are still in the box; without, give them back as `defaultValue`. Words typed while it posts stay.
-
-<DemoCommentsPlainForm />
-
-[See Demo](./demos/plain-form/)
-
-With both, `onSubmit` is called in place of the action once the page has its JavaScript. In a form of your own, such as one around every server action, use `CommentFields`: the same box and button without the form. Hidden inputs, and a choice of what the comment is about, go in as `children`.
-
-The box is required there too, so the browser stops any button of that form while it is empty. Give a second one, such as Settle, `formNoValidate`. Or pass `required={false}`, and let the server say that a comment is empty.
+For a Discard button of your own, or as somebody signs out, call `forgetComment(name)`, or `forgetComment()` for all of them. Words that are being posted are forgotten too. A box on the page still shows what is in it, so take it away as somebody signs out.
 
 ## System
 
@@ -113,7 +123,7 @@ The box is required there too, so the browser stops any button of that form whil
 
 </Rules>
 
-See also [STATE-8](../../overview/states/page.mdx#STATE-8) (a busy control says what it is doing), [VOICE-6](../../overview/voice/page.mdx#VOICE-6) (what an error says) and [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (a form posts without its scripts).
+See also [STATE-8](../../system/states/page.mdx#STATE-8) (a busy control says what it is doing), [VOICE-6](../../system/voice/page.mdx#VOICE-6) (what an error says) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (a form posts without its scripts).
 
 ## API Reference
 

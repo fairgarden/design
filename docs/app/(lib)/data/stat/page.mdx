@@ -1,12 +1,18 @@
 # Stat
 
-One to four numbers that sum up a page, each with a label, a unit and a source. For how a number changed over time use a [Chart](../chart/page.mdx), and for a number between two limits a [Meter](../../feedback/meter/page.mdx).
+One to four numbers that sum up a page: seats filled, acres kept, money raised.
+
+import { DemoStatBasic } from './demos/basic'
+
+<DemoStatBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Stat, StatBlock } from '@fairgarden/design/data/stat'
 ```
 
-Each `Stat` has a label over a figure and its unit. Under them it takes an optional qualifier, a change and a reference to a source note. Write the figure as a reader would, with its separators and any rounding: “15,000+”, “≈ 62”.
+Each `Stat` has a label, a figure and its unit, and can take a line about the figure, a change and a source. Write the figure as a reader would, with its separators and any rounding: “15,000+”, “≈ 62”. For how a number changed over time use a [Chart](../chart/page.mdx), and for a number between two limits a [Meter](../../feedback/meter/page.mdx).
 
 ## Stat rows
 
@@ -14,7 +20,7 @@ import { DemoStatRow } from './demos/row'
 
 <DemoStatRow.Title />
 
-A `StatBlock` row sets each stat in a cell with a hairline on top. It picks the size and the columns from how many stats there are and how long they are.
+`StatBlock` sets several in a row, and picks the size and the columns from how many there are and how long they are.
 
 <DemoStatRow phone />
 
@@ -26,7 +32,7 @@ import { DemoStatHero } from './demos/hero'
 
 <DemoStatHero.Title />
 
-`kind="hero"` centers one figure on the blob mount, with its caption below. `kind="inline"` sets one figure in running text with its qualifier. Pass a `TooltipTrigger kind="term"` as the qualifier for a term that is defined.
+`kind="hero"` sets one figure large, on a hand-cut disc, with its caption below. `kind="inline"` sets one in running text. For a term that needs explaining, pass a [`PopoverTrigger kind="term"`](../../overlays/popover/page.mdx#hint-and-term) as the line about the figure.
 
 <DemoStatHero phone />
 
@@ -52,7 +58,7 @@ import { DemoStatHero } from './demos/hero'
 
 </Rules>
 
-See also [DATA-11](../../overview/information/page.mdx#DATA-11) (how to write a change), [DATA-12](../../overview/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [TYPE-11](../../overview/typography/page.mdx#TYPE-11) (a number and its unit).
+See also [DATA-11](../../system/information/page.mdx#DATA-11) (how to write a change), [DATA-12](../../system/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [TYPE-11](../../system/typography/page.mdx#TYPE-11) (a number and its unit).
 
 ## API Reference
 

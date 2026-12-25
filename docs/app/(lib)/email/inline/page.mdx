@@ -1,22 +1,18 @@
 # Inline
 
-Items at their own width in one row, for email: a row of buttons or links.
+Buttons or links side by side in an email, each at its own width.
+
+import { DemoEmailInlineActions } from './demos/actions'
+
+<DemoEmailInlineActions />
+
+[See Demo](./demos/actions/)
 
 ```tsx
 import { Inline } from '@fairgarden/design/email/inline'
 ```
 
-It is for email only: a row of table cells with `gap` between them, 12 px by default. An email table can’t wrap. `stack` sets the items under one another below 480 px, as in the second row here. For equal widths, reach for [Columns](../columns/page.mdx).
-
-## A row of actions
-
-import { DemoEmailInlineActions } from './demos/actions'
-
-<DemoEmailInlineActions.Title />
-
-<DemoEmailInlineActions />
-
-[See Demo](./demos/actions/)
+`gap` is the space between them, 12 px by default. A row in an email can’t wrap, so with more than fits a phone pass `stack`, and they go one under another below 480 px, as in the second row above. For columns of the same width, use [Columns](../columns/page.mdx). The web has no such part.
 
 ## System
 
@@ -28,7 +24,7 @@ import { DemoEmailInlineActions } from './demos/actions'
 
 </Rules>
 
-See also [EMAIL-6](../../overview/email/page.mdx#EMAIL-6) (one column that stacks on a phone) and [LAYOUT-13](../../overview/layout/page.mdx#LAYOUT-13) (two targets keep 8 px between them).
+See also [EMAIL-6](../../system/email/page.mdx#EMAIL-6) (one column that stacks on a phone) and [LAYOUT-13](../../system/layout/page.mdx#LAYOUT-13) (two targets keep 8 px between them).
 
 ## API Reference
 

@@ -1,22 +1,18 @@
 # Columns
 
-Equal columns side by side, stacking on a phone, for email.
+Equal columns side by side in an email, one under another on a phone.
+
+import { DemoEmailColumnsStacking } from './demos/stacking'
+
+<DemoEmailColumnsStacking />
+
+[See Demo](./demos/stacking/)
 
 ```tsx
 import { Columns } from '@fairgarden/design/email/columns'
 ```
 
-It is for email only: a table with a fixed layout, whose gutters are cells of their own, so every column takes the same width. Below 480 px the columns stack at full width, with the gutter as the space between them. `stack={false}` keeps the row. For things at their own width, such as Buttons, reach for [Inline](../inline/page.mdx).
-
-## Equal columns
-
-import { DemoEmailColumnsStacking } from './demos/stacking'
-
-<DemoEmailColumnsStacking.Title />
-
-<DemoEmailColumnsStacking />
-
-[See Demo](./demos/stacking/)
+Each child is a column, and all are as wide as each other. Below 480 px they stack, with the gutter as the space between them. `stack={false}` keeps the row. For things at their own width, such as Buttons, use [Inline](../inline/page.mdx). The web has no such part: there a grid does it.
 
 ## System
 
@@ -30,7 +26,7 @@ import { DemoEmailColumnsStacking } from './demos/stacking'
 
 </Rules>
 
-See also [EMAIL-6](../../overview/email/page.mdx#EMAIL-6) (one column that stacks on a phone, but not in Outlook on Windows) and [LAYOUT-3](../../overview/layout/page.mdx#LAYOUT-3) (the gutter equals the margin).
+See also [EMAIL-6](../../system/email/page.mdx#EMAIL-6) (one column that stacks on a phone, but not in Outlook on Windows) and [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) (the gutter equals the margin).
 
 ## API Reference
 

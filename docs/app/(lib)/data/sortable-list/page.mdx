@@ -1,12 +1,18 @@
 # Sortable List
 
-A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections. To sort rows by one of their values, use a [Table](../table/page.mdx) whose headers sort.
+A list somebody puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
+
+import { DemoSortableListBasic } from './demos/basic'
+
+<DemoSortableListBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SortableList } from '@fairgarden/design/data/sortable-list'
 ```
 
-It takes the rows in their order and calls back with the new one. A row’s content is yours, such as an agenda item’s title and its minutes.
+It takes the rows in their order, and calls back with the new one. What is in a row is yours, such as an agenda item’s title and its minutes. To sort rows by one of their values, use a [Table](../table/page.mdx) whose headers sort.
 
 ## An agenda
 
@@ -38,7 +44,7 @@ Move a row with its buttons, or drag it by its handle.
 
 </Rules>
 
-See also [CONTROL-1](../../overview/controls/page.mdx#CONTROL-1) (targets of 44 px), [ACCESS-2](../../overview/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard) and [ACCESS-11](../../overview/accessibility/page.mdx#ACCESS-11) (changes are announced once).
+See also [CONTROL-1](../../system/controls/page.mdx#CONTROL-1) (targets of 44 px), [ACCESS-2](../../system/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (changes are announced once).
 
 ## API Reference
 

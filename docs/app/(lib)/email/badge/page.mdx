@@ -1,12 +1,18 @@
 # Badge
 
-A short static label in caps for email: a state, a category or a count, in the web Badge’s builds and colors.
+A word or a number that marks something in an email: New, Confirmed, a count.
+
+import { DemoEmailBadgeBasic } from './demos/basic'
+
+<DemoEmailBadgeBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Badge } from '@fairgarden/design/email/badge'
 ```
 
-A badge is 24 px tall and fully round, and sits inline in text, centered on the line. Write it in sentence case: the caps are set for you.
+It sits in a line of text. Write it in sentence case, and the capitals are set for you. Its variants and colors are the web [Badge](../../feedback/badge/page.mdx)’s.
 
 ## Kinds
 
@@ -14,7 +20,12 @@ import { DemoEmailBadgeKinds } from './demos/kinds'
 
 <DemoEmailBadgeKinds.Title />
 
-The outline badge is the default. `solid` fills with the secondary’s step 9; on a scale with no step-9 text ink (pink, red, crimson, gold, ruby, tomato) it takes the static fill. `static` is the step-4 fill with a step-11 edge. `sticker` is a nested paper face with bold caps, the same on every ground. `status` adds the status glyph on the status fill; `numeric` is a count in `typeData`.
+- **No `variant`** is an outline.
+- **`solid`** is filled with a strong color. On a color no text reads on (pink, red, crimson, gold, ruby, tomato) it takes the soft fill of `static`.
+- **`static`** is filled with a soft color.
+- **`sticker`** has a light face of its own, the same on every ground.
+- **`status`** draws the status’s shape before the word.
+- **`numeric`** sets a count in mono figures.
 
 <DemoEmailBadgeKinds />
 
@@ -26,7 +37,7 @@ import { DemoEmailBadgeGrounds } from './demos/grounds'
 
 <DemoEmailBadgeGrounds.Title />
 
-The badge resolves its roles where it sits, as on the web: on leaf, a solid ground with one ink, the solid pill becomes the ink pill; the sticker stays a light paper face on the fields and the night band.
+A badge takes the colors of its ground, as on the web. On `leaf`, a solid field with one ink, the solid badge becomes the ink pill. The sticker stays light everywhere.
 
 <DemoEmailBadgeGrounds />
 
@@ -42,7 +53,7 @@ The badge resolves its roles where it sits, as on the web: on leaf, a solid grou
 
 </Rules>
 
-See also [Badge](../../feedback/badge/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [Badge](../../feedback/badge/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 

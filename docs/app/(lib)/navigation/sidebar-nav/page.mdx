@@ -1,24 +1,24 @@
 # Sidebar Nav
 
-The page tree of a documentation site: groups under caps headings, their pages on a hairline guide, and the current page marked. The same component fills the docs layout’s sidebar column and its drawer.
+The pages of a handbook, a documentation site or an app, down the side: groups, their pages, and the current one marked.
+
+import { DemoSidebarNavGroups } from './demos/groups'
+
+<DemoSidebarNavGroups />
+
+[See Demo](./demos/groups/)
 
 ```tsx
 import { SidebarNav } from '@fairgarden/design/navigation/sidebar-nav'
 ```
 
-Pass `items` as plain data, `{ title, href, items }`, so the column and the drawer render the same object. A docs site builds it from the docs engine’s sitemap with `toSidebarItems` from `@fairgarden/design/utils/docs`. Pass `currentPath` and the page whose path matches takes `aria-current="page"`. `label` names the `nav`, such as “Documentation”. Links are plain anchors unless you pass `renderLink`, such as `(href) => <NextLink href={href} />`.
+Pass `items` as plain data, `{ title, href, items }`. The [Docs Layout](../../page/docs-layout/page.mdx) and the [App Layout](../../page/app-layout/page.mdx) show the same Sidebar Nav in their column and in the drawer on small screens. A docs site builds the items from its sitemap with `toSidebarItems` from `@fairgarden/design/utils/docs`.
 
-## Groups and pages
+- `currentPath` marks the page whose path matches.
+- `label` names the navigation, such as “Documentation”.
+- `renderLink` builds each link, such as `(href) => <NextLink href={href} />`. Without it they are plain anchors.
 
-import { DemoSidebarNavGroups } from './demos/groups'
-
-<DemoSidebarNavGroups.Title />
-
-Each top-level item with `items` is a group. Its heading is a link to the group’s index page when it has an `href`. When the page loads, and whenever the current page changes, its link is scrolled into view inside the column or the drawer that holds it, never by scrolling the page.
-
-<DemoSidebarNavGroups />
-
-[See Demo](./demos/groups/)
+Each top-level item with `items` is a group. With an `href`, its title links to the group’s own page. The current page’s link is scrolled into view inside the column, when the page loads and whenever it changes, and the page itself never scrolls.
 
 ## Collapsible groups
 
@@ -26,7 +26,7 @@ import { DemoSidebarNavCollapsible } from './demos/collapsible'
 
 <DemoSidebarNavCollapsible.Title />
 
-With `collapsible`, a group with an index page keeps its heading as a link and gets a 44 px glyph toggle beside it. A group without one makes its whole heading row the toggle. Pass an item’s `defaultOpen` to say whether it starts open. `toggleLabel` names the toggle after its group (“Garden care pages”), from a function of its title.
+With `collapsible`, groups open and close. A group with a page of its own keeps its title as a link, and gets a button beside it. In a group without one, the whole title is the button. `defaultOpen` on an item says whether it starts open, and `toggleLabel` names the button after its group (“Garden care pages”).
 
 <DemoSidebarNavCollapsible />
 
@@ -38,7 +38,7 @@ import { DemoSidebarNavApp } from './demos/workspace'
 
 <DemoSidebarNavApp.Title />
 
-An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button at the top closes the column to a rail of icons. Pass it to the column’s Sidebar Nav, never the drawer’s. Keep `collapsed` in a preference the first render reads, an indicators preference in FairGarden’s apps, so the page never paints the column and then the rail.
+An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button at the top closes the column to a strip of icons. Pass `rail` to the column’s Sidebar Nav, never to the drawer’s. Keep `collapsed` where the server can read it, such as a cookie, so that the page never shows the column first and then the strip.
 
 <DemoSidebarNavApp />
 
@@ -64,7 +64,7 @@ An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button
 
 </Rules>
 
-See also [PAGE-5](../../overview/guidelines/page.mdx#PAGE-5) (the sidebar lists the app’s pages, by their titles), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves by itself), [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper).
+See also [PAGE-5](../../overview/guidelines/page.mdx#PAGE-5) (the sidebar lists the app’s pages, by their titles), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves by itself), [STATE-4](../../system/states/page.mdx#STATE-4) (current is a place) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 

@@ -1,31 +1,37 @@
 # Menubar
 
-An application row of menus, for app screens with three or more command groups.
+A row of menus across the top of an app’s screen, for three or more groups of commands: File, Edit, View.
+
+import { DemoMenubarBasic } from './demos/basic'
+
+<DemoMenubarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Menubar, MenubarMenu } from '@fairgarden/design/overlays/menubar'
 import { MenuItem } from '@fairgarden/design/overlays/menu'
 ```
 
-Each `MenubarMenu` is a trigger, whose words are its `label`, and a popup that holds the [Menu](../menu/page.mdx)’s items. `collapsedLabel` names the one trigger the bar becomes below 1024 px.
+Each `MenubarMenu` is a trigger, whose words are its `label`, and a popup that holds the [Menu](../menu/page.mdx)’s items. Below 1024 px the bar becomes one trigger, which `collapsedLabel` names. Narrow the window to see it.
 
 Actions on one thing belong in a Menu, and pages to go to in a [Navigation Menu](../../navigation/navigation-menu/page.mdx).
 
-## An application menubar
+## Shortcuts, submenus and options
 
-import { DemoMenubarBasic } from './demos/basic'
+import { DemoMenubarSurvey } from './demos/survey'
 
-<DemoMenubarBasic.Title />
+<DemoMenubarSurvey.Title />
 
-Narrow the window below 1024 px to see the collapsed “Menu”.
+The menus take everything a Menu does: a `shortcut`, a submenu, an item that destroys, and options that are on or off.
 
-<DemoMenubarBasic />
+<DemoMenubarSurvey />
 
-[See Demo](./demos/basic/)
+[See Demo](./demos/survey/)
 
 ## Outline morph
 
-On by default: pressing a trigger grows its ring (or, by pointer, its box) into the menu’s frame, and Escape, a choice or an outside press shrinks it back. Moving between menus while one is open, by pointer or arrow keys, stays instant. `morph={false}` on the Menubar, or on one `MenubarMenu`, opens and closes them at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The first menu grows out of its trigger, and shrinks back as it closes. Moving between menus while one is open is instant. `morph={false}` on the Menubar, or on one `MenubarMenu`, turns the morph off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -47,7 +53,7 @@ On by default: pressing a trigger grows its ring (or, by pointer, its box) into 
 
 </Rules>
 
-See also [MENU-3](../menu/page.mdx#MENU-3) (how an item is worded), [MENU-7](../menu/page.mdx#MENU-7) (when a menu is too long) and [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a popup is a `white` ground of its own).
+See also [MENU-3](../menu/page.mdx#MENU-3) (how an item is worded), [MENU-7](../menu/page.mdx#MENU-7) (when a menu is too long) and [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a popup is a `white` ground of its own).
 
 ## API Reference
 
@@ -72,8 +78,8 @@ export const metadata =
     openGraph: {
       images: [
         {
-          /* file://./../../../../public/overlays/menubar/demos/basic.png */
-          url: '/overlays/menubar/demos/basic.png',
+          /* file://./../../../../public/overlays/menubar/demos/survey.png */
+          url: '/overlays/menubar/demos/survey.png',
           alt: 'Menubar: an application menubar',
         },
       ],

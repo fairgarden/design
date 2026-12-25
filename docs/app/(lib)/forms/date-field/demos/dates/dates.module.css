@@ -2,5 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--size-px-5);
+  inline-size: 100%;
+  inline-size: 100%;
   max-inline-size: 40ch;
 }

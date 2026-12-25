@@ -1,6 +1,12 @@
 # Feature Grid
 
-Two to six parallel benefits or ways to take part, each a sentence or two, led by an icon, a numeral or a small drawing.
+Two to six things side by side that belong together, such as ways to take part, each with a heading and a sentence or two.
+
+import { DemoFeatureGridBasic } from './demos/basic'
+
+<DemoFeatureGridBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,7 +19,7 @@ import {
 } from '@fairgarden/design/content/feature-grid'
 ```
 
-Put a `FeatureGridLink` inside the heading to link the whole cell. For facts that can be measured, use a [Spec Sheet](../../data/spec-sheet/page.mdx).
+Each `FeatureGridCell` holds an icon, a heading and its words. Put a `FeatureGridLink` in the heading to link the whole cell. For facts that can be measured, use a [Spec Sheet](../../data/spec-sheet/page.mdx), and for things of one kind to browse a [Card Grid](../card-grid/page.mdx).
 
 ## Kinds
 
@@ -21,27 +27,27 @@ import { DemoFeatureGridKinds } from './demos/kinds'
 
 <DemoFeatureGridKinds.Title />
 
-| `kind` | What leads or holds the cells |
+| `kind` | What it looks like |
 | --- | --- |
-| `icon` | The default: a Material Symbol over each |
-| `numbered` | A numeral in a circle, such as 01, counted from the list’s order, and a rule between cells |
-| `rule-topped` | A hairline over each |
-| `framed` | One faced frame round all of them, two to a row |
+| `icon` | The default: an icon over each |
+| `numbered` | A number in a circle over each, counted from their order, and a rule between them |
+| `rule-topped` | A thin line over each |
+| `framed` | One frame around all of them, two to a row |
 | `glossary` | A small geometric drawing over a caption in capitals |
 
-`header` renders a [Section Header](../../page/section-header/page.mdx) above the cells. Pass its props, and its heading labels the grid, or pass any node. `FeatureGridHeader` takes children.
+`header` takes the props of a [Section Header](../../page/section-header/page.mdx), whose heading then names the grid, or a header of your own. `FeatureGridHeader` is for one built by hand.
 
 <DemoFeatureGridKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## On paper, forest and leaf
+## On grounds
 
 import { DemoFeatureGridGrounds } from './demos/grounds'
 
 <DemoFeatureGridGrounds.Title />
 
-The same `glossary` on three grounds. On leaf, a solid field, the drawings and the words share the one ink.
+The same `glossary` on three grounds. On `leaf`, a solid field, the drawings and the words share the one ink.
 
 <DemoFeatureGridGrounds phone />
 
@@ -57,7 +63,7 @@ The same `glossary` on three grounds. On leaf, a solid field, the drawings and t
 
 <Rule id="FEATURE-GRID-3">**One grid has one kind of leader.** Icons, numerals or drawings, never a mix.</Rule>
 
-<Rule id="FEATURE-GRID-4">**An icon is filled with the accent, and has no tile behind it.** It is 36 px. A numeral stands in an outline circle, 56 px wide.</Rule>
+<Rule id="FEATURE-GRID-4">**An icon takes the accent, and has no tile behind it.** It is 36 px. A numeral stands in an outline circle, 56 px wide.</Rule>
 
 <Rule id="FEATURE-GRID-5">**Space or a line keeps cells apart, never a box around each.** `framed` draws one frame around all of them.</Rule>
 
@@ -69,7 +75,7 @@ The same `glossary` on three grounds. On leaf, a solid field, the drawings and t
 
 </Rules>
 
-See also [SYSTEM-6](../../overview/system/page.mdx#SYSTEM-6) (the denser the information, the plainer), [BAND-7](../../overview/grounds/page.mdx#BAND-7) (what a field holds) and [MODULE-3](../../overview/modules/page.mdx#MODULE-3) (one link covers the whole item).
+See also [PRINCIPLE-6](../../overview/principles/page.mdx#PRINCIPLE-6) (the denser the information, the plainer), [BAND-7](../../system/grounds/page.mdx#BAND-7) (what a field holds) and [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item).
 
 ## API Reference
 

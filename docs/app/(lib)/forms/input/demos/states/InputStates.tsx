@@ -19,7 +19,7 @@ export function InputStates() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel>Email Address</FieldLabel>
-        <Input type="email" placeholder="Email address…" />
+        <Input type="email" autoComplete="email" placeholder="Email address…" />
       </Field>
       <Field>
         <FieldLabel>Trail Length</FieldLabel>
@@ -45,6 +45,7 @@ export function InputStates() {
         <FieldLabel>Password</FieldLabel>
         <Input
           type="password"
+          autoComplete="current-password"
           reveal
           defaultValue="marsh-lantern"
           revealLabels={['Show', 'Hide']}
@@ -54,6 +55,7 @@ export function InputStates() {
         <FieldLabel>Newsletter</FieldLabel>
         <Input
           type="email"
+          autoComplete="email"
           placeholder="Email address…"
           butted="end"
           action={{ label: 'Sign Up', labelled: true, type: 'button' }}

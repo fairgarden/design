@@ -30,7 +30,7 @@ Number figures only where the text refers to them.
 
 | Prop   | Type              | Default | Description                                                                                                                                 |
 | :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| label  | `React.ReactNode` | -       | The label, before the caption: "Fig. 3", or "Figure 001" in menus,&#xA;specimen sets and product sheets; for a crop, "Figure 001 (DETAIL)". |
+| label  | `React.ReactNode` | -       | The label, before the caption: "Fig. 3", or "Figure 001" in menus,&#xA;specimen sets and product sheets; for a crop, "Figure 001 (detail)". |
 | credit | `React.ReactNode` | -       | The credit, in the same run: "Photo: Name / Program" (`typeSmall`).                                                                         |
 
 ### FigureMedia

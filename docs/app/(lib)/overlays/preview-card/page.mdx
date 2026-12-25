@@ -1,6 +1,12 @@
 # Preview Card
 
-A hover preview of a linked page: a thumbnail, the page’s title, one line of description and its domain.
+A look at the page behind a link, for whoever rests the pointer on it: a picture, the title, a line and the site it is on.
+
+import { DemoPreviewCardBasic } from './demos/basic'
+
+<DemoPreviewCardBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,19 +21,9 @@ import {
 } from '@fairgarden/design/overlays/preview-card'
 ```
 
-The trigger is a [Link](../../actions/link/page.mdx), so it navigates and prints like any link. The card is the same panel as a [Popover](../popover/page.mdx)’s. What people need to act on, or to read on touch, goes in a Popover instead.
+The trigger is a [Link](../../actions/link/page.mdx), so it goes to its page and prints like any other. Nothing in the card can be the only way to know something, since touch never shows it. What people need to act on, or to read on touch, goes in a [Popover](../popover/page.mdx).
 
-## A link preview
-
-import { DemoPreviewCardBasic } from './demos/basic'
-
-<DemoPreviewCardBasic.Title />
-
-`PreviewCardThumb` is a 16:9 image with the nested radius; give it `alt`, or an empty `alt` when the title already names it. The title may be the card’s one link.
-
-<DemoPreviewCardBasic />
-
-[See Demo](./demos/basic/)
+`PreviewCardThumb` is a picture, 16 to 9. Give it an `alt`, or an empty one where the title already says what it shows. The title may be a link too, the only one in the card.
 
 ## One card for many links
 
@@ -54,7 +50,7 @@ const citation = createPreviewCardHandle<{ title: string; domain: string }>()
 
 <Rule id="PREVIEW-CARD-1">**It shows where a link leads, and nothing else.** A picture, the page’s title, one line about it and its domain in mono.</Rule>
 
-<Rule id="PREVIEW-CARD-2">**The link works as well without it.** Only a pointer that hovers gets the card. On touch the link goes straight to its page, which says all that the card does.</Rule>
+<Rule id="PREVIEW-CARD-2">**The link works as well without it.** A pointer that hovers gets the card, and so does the keyboard’s focus. On touch the link goes straight to its page, which says all that the card does.</Rule>
 
 <Rule id="PREVIEW-CARD-3">**It has one link at most, to the same page.** No buttons and no controls.</Rule>
 
@@ -66,7 +62,7 @@ const citation = createPreviewCardHandle<{ title: string; domain: string }>()
 
 </Rules>
 
-See also [OVERLAY-12](../../overview/overlays/page.mdx#OVERLAY-12) (nothing needed is only in a hover), [PRINT-7](../../overview/print/page.mdx#PRINT-7) (when a link prints its address) and [DRAWING-14](../../overview/drawing/page.mdx#DRAWING-14) (alt text).
+See also [OVERLAY-12](../../system/overlays/page.mdx#OVERLAY-12) (it holds only extras), [PRINT-7](../../system/print/page.mdx#PRINT-7) (when a link prints its address) and [DRAWING-14](../../system/drawing/page.mdx#DRAWING-14) (alt text).
 
 ## API Reference
 

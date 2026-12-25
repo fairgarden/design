@@ -1,6 +1,12 @@
 # Quote
 
-Testimonials, pull quotes, blockquotes and epigraphs, composed as a `figure` with a `blockquote` and a `figcaption`.
+Somebody’s own words, set apart from yours: a testimonial, a line pulled out of an article, a passage from a book.
+
+import { DemoQuoteBasic } from './demos/basic'
+
+<DemoQuoteBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/quote'
 ```
 
-Put the words in `QuoteText`, with curly quotes where the kind has marks, and who said them in a `QuoteAttribution`.
+Put the words in `QuoteText`, and who said them in a `QuoteAttribution`. Type curly quotes yourself in the kinds that have marks.
 
 ## Kinds
 
@@ -24,25 +30,25 @@ import { DemoQuoteKinds } from './demos/kinds'
 
 | `kind` | What it is |
 | --- | --- |
-| `band` | A testimonial, centered and alone on its ground |
-| `framed` | A testimonial in a square 2 px outline, with a heavy “ and, if you have one, a 40 px `QuotePortrait` |
-| `pull` | A line pulled out of the article and closed with a short rule. It has no attribution |
-| `block` | A quoted passage in the body’s type, indented behind a 3 px rule. Link its `QuoteSource` with a [Link](../../actions/link/page.mdx) |
-| `epigraph` | One or two lines in bold display italic, with no marks |
+| `band` | A testimonial, large and in the middle, alone on its ground |
+| `framed` | A testimonial in a square outline, with a heavy “ and, if you have one, a small `QuotePortrait` |
+| `pull` | A line from the article itself, large, closed with a short rule. It has no attribution |
+| `block` | A quoted passage in the size of the text around it, set in behind a heavy rule. Link its `QuoteSource` with a [Link](../../actions/link/page.mdx) |
+| `epigraph` | One or two lines at the start of a chapter, in large italics, with no marks |
 
-Add `duplicate` to a `pull` that repeats the article’s own text. It renders an `aside`.
+Add `duplicate` to a `pull` that repeats words the reader finds in the article too. It becomes an `aside`.
 
 <DemoQuoteKinds />
 
 [See Demo](./demos/kinds/)
 
-## On paper, forest and clay
+## On grounds
 
 import { DemoQuoteGrounds } from './demos/grounds'
 
 <DemoQuoteGrounds.Title />
 
-In a deep field such as forest the frame and the words turn light on their own. On clay the band is in the field’s one ink.
+On a dark field, such as `forest`, the frame and the words turn light by themselves. On `clay` the band is in the field’s one ink.
 
 <DemoQuoteGrounds />
 
@@ -52,7 +58,7 @@ In a deep field such as forest the frame and the words turn light on their own. 
 
 <Rules>
 
-<Rule id="QUOTE-1">**A quote is somebody’s real words, with their real name.** Never make one up, and never leave a testimonial anonymous.</Rule>
+<Rule id="QUOTE-1">**A quote is somebody’s real words, with their real name.** Never make one up. Ask first, and write the name as they want it. Where a name could harm them, say who they are without it, “A tenant, name withheld”, and never leave the line out.</Rule>
 
 <Rule id="QUOTE-2">**A testimonial is 40 words at most.** An epigraph is one or two lines.</Rule>
 
@@ -70,7 +76,7 @@ In a deep field such as forest the frame and the words turn light on their own. 
 
 </Rules>
 
-See also [TYPE-9](../../overview/typography/page.mdx#TYPE-9) (centered text is short), [TYPE-11](../../overview/typography/page.mdx#TYPE-11) (curly quotes) and [TYPE-14](../../overview/typography/page.mdx#TYPE-14) (rank with one ink).
+See also [TYPE-9](../../system/typography/page.mdx#TYPE-9) (centered text is short), [TYPE-11](../../system/typography/page.mdx#TYPE-11) (curly quotes) and [TYPE-14](../../system/typography/page.mdx#TYPE-14) (rank with one ink).
 
 ## API Reference
 
@@ -111,7 +117,7 @@ export const metadata =
         {
           /* file://./../../../../public/content/quote/demos/grounds.png */
           url: '/content/quote/demos/grounds.png',
-          alt: 'Quote: on paper, forest and clay',
+          alt: 'Quote: on grounds',
         },
       ],
     },

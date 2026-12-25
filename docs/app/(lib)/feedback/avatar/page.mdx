@@ -1,6 +1,12 @@
 # Avatar
 
-A Base UI Avatar for a person or organization beside a byline, comment, member list or account menu: a circular photo, seal or initials face inside a ring.
+A person or an organization as a small round picture: a photo, a seal, or their initials.
+
+import { DemoAvatarBasic } from './demos/basic'
+
+<DemoAvatarBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/feedback/avatar'
 ```
 
-`AvatarFallback` is the initials face, shown until the photo loads or if it fails. `AvatarStatus` puts a status glyph on its own disc at the frame’s bottom end, and its `label` says the state to assistive technology. To make an Avatar a link or a menu trigger, wrap it or pass `render`.
+`AvatarFallback` holds the initials, shown until the photo loads and if it never does. `AvatarStatus` adds a status at the bottom of the ring, and its `label` says it to assistive technology. To make an Avatar a link or a menu’s button, wrap it or pass `render`.
 
 ## Sizes, initials, status and groups
 
@@ -20,7 +26,7 @@ import { DemoAvatarVariants } from './demos/variants'
 
 <DemoAvatarVariants.Title />
 
-Sizes are `xs` 24, `sm` 32, `md` 40 (default), `lg` 64 and `xl` 128 px. `AvatarGroup` overlaps its avatars by a quarter and separates them with a halo ring. Pass it `total` when it stands for more people than the avatars it is given.
+The sizes are `xs` 24, `sm` 32, `md` 40 (the default), `lg` 64 and `xl` 128 px. `AvatarGroup` overlaps its avatars. When it stands for more people than it shows, pass the number as `total`.
 
 <DemoAvatarVariants />
 
@@ -32,7 +38,7 @@ import { DemoAvatarColor } from './demos/color'
 
 <DemoAvatarColor.Title />
 
-`primary` drives the ring. The initials face and the status disc are `white` faces of their own, so it doesn’t reach them.
+`primary` recolors the ring. The initials and the status stand on `white` faces of their own, so it doesn’t reach them.
 
 <DemoAvatarColor />
 
@@ -70,7 +76,7 @@ import { DemoAvatarGrounds } from './demos/grounds'
 
 </Rules>
 
-See also [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign) and [DRAWING-14](../../overview/drawing/page.mdx#DRAWING-14) (which pictures have alt text).
+See also [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign) and [DRAWING-14](../../system/drawing/page.mdx#DRAWING-14) (which pictures have alt text).
 
 ## API Reference
 

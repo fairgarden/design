@@ -15,9 +15,9 @@ import { Section } from '@fairgarden/design/email/section'
 import { SectionHeader } from '@fairgarden/design/email/section-header'
 
 const events = [
-  { date: '2027-01-17', key: 'Sat 17 Jan', title: 'Winter tree planting at Mill Road', meta: 'Mill Road Barn · 9 a.m.', href: 'https://riverside.example.org/events/tree-planting' },
-  { date: '2027-01-24', key: 'Sun 24 Jan', title: 'Seed swap and potluck', meta: 'Linden Library · 1 p.m.', href: 'https://riverside.example.org/events/seed-swap' },
-  { date: '2027-02-03', key: 'Wed 03 Feb', title: 'Volunteer orientation', meta: 'Online · 6:30 p.m.', href: 'https://riverside.example.org/events/orientation' },
+  { date: '2027-01-16', key: 'Sat, Jan 16', title: 'Winter tree planting at Mill Road', meta: 'Mill Road Barn · 9 a.m.', href: 'https://riverside.example.org/events/tree-planting' },
+  { date: '2027-01-24', key: 'Sun, Jan 24', title: 'Seed swap and potluck', meta: 'Linden Library · 1 p.m.', href: 'https://riverside.example.org/events/seed-swap' },
+  { date: '2027-02-03', key: 'Wed, Feb 3', title: 'Volunteer orientation', meta: 'Online · 6:30 p.m.', href: 'https://riverside.example.org/events/orientation' },
 ]
 
 export function IndexRowsEvents() {

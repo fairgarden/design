@@ -32,7 +32,7 @@ test('agenda groups sessions under a dated day', async ({ page }) => {
   // The day: an h3 date head and the scope caption stating the time zone once.
   const dateHead = preview.getByRole('heading', { level: 3 })
   await expect(dateHead).toHaveCount(1)
-  await expect(day.getByRole('heading', { level: 3 })).toHaveText('Saturday, 3 October')
+  await expect(day.getByRole('heading', { level: 3 })).toHaveText('Saturday, October 3')
   await expect(day.getByText('All times are Eastern.', { exact: true })).toBeVisible()
   await expect(preview.getByText(/Eastern/)).toHaveCount(1)
 

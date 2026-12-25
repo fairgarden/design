@@ -1,14 +1,20 @@
 # Input
 
-Single-line text, email, password, telephone and URL, plus multi-line text: Base UI’s Input (Field.Control) in the field box, inside a `Field`.
+One line of text, an email address, a password, a phone number or a URL, or several lines with `multiline`.
+
+import { DemoInputBasic } from './demos/basic'
+
+<DemoInputBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Input } from '@fairgarden/design/forms/input'
 ```
 
-A quantity is a [Number Field](../number-field/page.mdx), a choice is a [Select](../select/page.mdx) or a [Combobox](../combobox/page.mdx), and site search is [Search](../search/page.mdx).
+Put it in a [Field](../field/page.mdx), which gives it its label and its error. A quantity is a [Number Field](../number-field/page.mdx), money a [Currency Field](../currency-field/page.mdx), a choice a [Select](../select/page.mdx) or a [Combobox](../combobox/page.mdx), and a site’s search [Search](../search/page.mdx).
 
-Size the box to the expected answer with `chars` (`chars={5}` for a five-digit postal code): the value gets room for that many characters, and the box adds its padding and edge on top. `className` and `style` go to the box.
+Make the box as wide as the answer you expect, with `chars`: `chars={5}` for a five-digit postal code. The box adds its own padding around that. `className` and `style` go to the box.
 
 ## Variants and states
 
@@ -16,7 +22,14 @@ import { DemoInputStates } from './demos/states'
 
 <DemoInputStates.Title />
 
-`prefix`, `suffix` and `icon` adorn the box. `labelInside` draws the label in it. `variant="underline"` is a lone bottom rule for dense settings rows and printable blanks. `multiline` is the textarea, with an optional `limit` count. `reveal` adds a “Show” / “Hide” toggle to a password. `butted="end"` joins the `action` cell, which shows its label from `--md-n-above` when `labelled`. The last fields are invalid, read-only and disabled.
+- **`prefix`, `suffix` and `icon`** stand inside the box.
+- **`labelInside`** draws the label in it.
+- **`variant="underline"`** is a line under the value alone, for a dense list of settings or a blank to fill in on paper.
+- **`multiline`** takes several lines, with an optional `limit` that counts.
+- **`reveal`** adds “Show” and “Hide” to a password.
+- **`butted="end"`** joins an `action` to the box, such as a search button. With `labelled` it shows its words from 768 px.
+
+The last fields are invalid, read-only and disabled.
 
 <DemoInputStates phone />
 
@@ -28,7 +41,7 @@ import { DemoInputColor } from './demos/color'
 
 <DemoInputColor.Title />
 
-`primary` sets the edge, value, icon and ring. `secondary` is unused at rest; while the Field is invalid it becomes the danger scale. The action cell takes the scope’s action scale.
+`primary` recolors the edge, the value, the icon and the focus ring. `secondary` does nothing until the field is invalid, when it is red. A joined `action` takes the action color of the ground.
 
 <DemoInputColor phone />
 
@@ -40,7 +53,7 @@ import { DemoInputGrounds } from './demos/grounds'
 
 <DemoInputGrounds.Title />
 
-The same field on paper and forest. `plate` makes the box a nested `white` face, for a patterned ground (grain, speckle, dotgrid).
+The same field on `paper` and `forest`. On a ground with a pattern, `plate` gives the box a white face.
 
 <DemoInputGrounds phone />
 
@@ -66,7 +79,7 @@ The same field on paper and forest. `plate` makes the box a nested `white` face,
 
 </Rules>
 
-See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box, and when it has a face), [CONTROL-11](../../overview/controls/page.mdx#CONTROL-11) (a field as wide as its answer), [STATE-6](../../overview/states/page.mdx#STATE-6) (read-only) and [STATE-10](../../overview/states/page.mdx#STATE-10) (the ring on any focus).
+See also [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box, and when it has a face), [CONTROL-11](../../system/controls/page.mdx#CONTROL-11) (a field as wide as its answer), [STATE-6](../../system/states/page.mdx#STATE-6) (read-only) and [STATE-10](../../system/states/page.mdx#STATE-10) (the ring on any focus).
 
 ## API Reference
 

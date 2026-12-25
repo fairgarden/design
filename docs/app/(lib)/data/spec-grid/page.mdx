@@ -1,24 +1,20 @@
 # Spec Grid
 
-The facts about one thing, in a grid of short labels over values: a species’ size and range, a product’s dimensions. For prices and other amounts with one label each use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a full sheet with a lead and a figure a [Spec Sheet](../spec-sheet/page.mdx).
+The facts about one thing, as short labels over their values: a species’ size and range, a product’s dimensions.
+
+import { DemoSpecGridGlance } from './demos/glance'
+
+<DemoSpecGridGlance phone />
+
+[See Demo](./demos/glance/)
 
 ```tsx
 import { SpecGrid, SpecGridItem } from '@fairgarden/design/data/spec-grid'
 ```
 
-Each `SpecGridItem` has a label, its value and an optional `icon`, which is decoration and stands before the label.
+Each `SpecGridItem` has a label, its value and an optional `icon`, which is decoration. For prices and other amounts use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a whole sheet with a picture a [Spec Sheet](../spec-sheet/page.mdx).
 
-## At a glance
-
-import { DemoSpecGridGlance } from './demos/glance'
-
-<DemoSpecGridGlance.Title />
-
-One species, with its wingspan marked `estimated`. The grid answers to its own width and not the window’s, so it reflows the same in a card or beside a photo.
-
-<DemoSpecGridGlance phone />
-
-[See Demo](./demos/glance/)
+`estimated` marks a value that isn’t exact, such as the wingspan above. The grid follows its own width, so it folds the same way in a card or beside a photo.
 
 ## System
 
@@ -40,7 +36,7 @@ One species, with its wingspan marked `estimated`. The grid answers to its own w
 
 </Rules>
 
-See also [DATA-10](../../overview/information/page.mdx#DATA-10) (no blank cells), [SYSTEM-6](../../overview/system/page.mdx#SYSTEM-6) (the denser, the plainer) and [TYPE-11](../../overview/typography/page.mdx#TYPE-11) (dashes and units).
+See also [DATA-10](../../system/information/page.mdx#DATA-10) (no blank cells), [PRINCIPLE-6](../../overview/principles/page.mdx#PRINCIPLE-6) (the denser, the plainer) and [TYPE-11](../../system/typography/page.mdx#TYPE-11) (dashes and units).
 
 ## API Reference
 

@@ -1,12 +1,18 @@
 # Badge
 
-A short static label, a state or a count, in a 24 px pill with caps.
+A word or a number that marks something: New, Members only, a count, a status.
+
+import { DemoBadgeBasic } from './demos/basic'
+
+<DemoBadgeBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Badge } from '@fairgarden/design/feedback/badge'
 ```
 
-Write the label in sentence case, and `typeLabel` sets the caps.
+Write it in sentence case; `typeLabel` sets the capitals. For the topic something belongs to, use a [Tag](../tag/page.mdx), and for a value that can be taken off, a [Chip](../../actions/chip/page.mdx).
 
 ## Outline, pill, static fill, sticker, status and count
 
@@ -15,11 +21,11 @@ import { DemoBadgeVariants } from './demos/variants'
 <DemoBadgeVariants.Title />
 
 - **No `variant`** is the outline form.
-- **`variant="solid"`** is the pill: a step-9 fill with its edge. Its label takes the scale’s own contrast ink where that carries text, and `--primary12` otherwise (on green, 5.17:1).
-- **`variant="static"`** is the static fill: a step-4 fill of the secondary with its step-11 edge and a `--primary12` label.
-- **`variant="sticker"`** is a face of its own with a ring and bold caps, the same on every ground.
-- **`status`** draws the status glyph plus the word on the status fill.
-- **`numeric`** sets a count in the data face.
+- **`variant="solid"`** is filled with a strong color, for the one that should be seen first.
+- **`variant="static"`** is filled with a soft one.
+- **`variant="sticker"`** has a white face and a ring of its own, and looks the same on every ground.
+- **`status`** draws the status’s shape before the word.
+- **`numeric`** sets a count in mono figures.
 
 <DemoBadgeVariants />
 
@@ -31,7 +37,7 @@ import { DemoBadgeColor } from './demos/color'
 
 <DemoBadgeColor.Title />
 
-`secondary` is the pill’s accent or taxonomy scale; on crimson, gold, pink, red, ruby and tomato, which carry no text on step 9, the pill takes the static fill instead. `status` sets `secondary` to its status scale (info indigo, success green, warning amber, danger red) unless you pass one. `primary` inks the outline, sticker and count.
+`secondary` is the badge’s own color: an accent, or its topic’s. `status` picks it by itself (info indigo, success green, warning amber, danger red), unless you pass one. `primary` recolors the outline, the sticker and the count. On crimson, gold, pink, red, ruby and tomato no text reads on the strong fill, so there a solid badge takes the soft one.
 
 <DemoBadgeColor />
 
@@ -43,7 +49,7 @@ import { DemoBadgeGrounds } from './demos/grounds'
 
 <DemoBadgeGrounds.Title />
 
-The status fill is soft on `paper` in light mode. On `forest` it is the ground itself, so the badge reads as an outline.
+The status fill is soft on `paper` in light mode. On `forest` there is none, and the badge is an outline.
 
 <DemoBadgeGrounds />
 
@@ -69,7 +75,7 @@ The status fill is soft on `paper` in light mode. On `forest` it is the ground i
 
 </Rules>
 
-See also [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [COLOR-10](../../overview/color/page.mdx#COLOR-10) (words on a solid fill) and [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (what takes capitals).
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [COLOR-10](../../system/color/page.mdx#COLOR-10) (words on a solid fill) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what takes capitals).
 
 ## API Reference
 

@@ -10,7 +10,7 @@ const route = path
   .pop()!
   .replace(/\/\([^)]+\)/g, '')
 
-const ways = ['Find a trail', 'Take the map', 'Ask a steward']
+const ways = ['Find a trail', 'Take the map', 'Write to a steward']
 const steps = ['Pick a date', 'Bring gloves', 'Meet at the kiosk']
 const qualities = ['Quiet', 'Shaded', 'Level', 'Open daily']
 
@@ -121,7 +121,7 @@ test('kinds links each icon cell through its heading, by keyboard and pointer', 
   await page.keyboard.press('Tab')
   await expect(link('Take the map')).toBeFocused()
   await page.keyboard.press('Tab')
-  await expect(link('Ask a steward')).toBeFocused()
+  await expect(link('Write to a steward')).toBeFocused()
   await page.keyboard.press('Shift+Tab')
   await expect(link('Take the map')).toBeFocused()
   await page.keyboard.press('Enter')
@@ -130,7 +130,7 @@ test('kinds links each icon cell through its heading, by keyboard and pointer', 
   // Pointer: clicking a title link follows it too.
   await page.evaluate(() => history.replaceState(null, '', location.pathname))
   await expect(page).not.toHaveURL(/#kinds$/)
-  await link('Ask a steward').click()
+  await link('Write to a steward').click()
   await expect(page).toHaveURL(/#kinds$/)
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])

@@ -1,22 +1,18 @@
 # Stack
 
-Children one above the other with a fixed gap, for email.
+Things one above the other in an email, with the same space between them.
+
+import { DemoEmailStackGaps } from './demos/gaps'
+
+<DemoEmailStackGaps />
+
+[See Demo](./demos/gaps/)
 
 ```tsx
 import { Stack } from '@fairgarden/design/email/stack'
 ```
 
-It is for email only. A Stack puts each child in a table row, and the gap in the next row’s top padding. A [Section](../section/page.mdx) stacks its own children the same way. Empty children (`null`, `false`) take no row.
-
-## Gaps
-
-import { DemoEmailStackGaps } from './demos/gaps'
-
-<DemoEmailStackGaps.Title />
-
-<DemoEmailStackGaps />
-
-[See Demo](./demos/gaps/)
+`gap` is that space. A [Section](../section/page.mdx) stacks its own children the same way, so reach for a Stack only to group some of them closer together, or farther apart. `null` and `false` take no room. The web has no such part.
 
 ## System
 
@@ -28,7 +24,7 @@ import { DemoEmailStackGaps } from './demos/gaps'
 
 </Rules>
 
-See also [LAYOUT-8](../../overview/layout/page.mdx#LAYOUT-8) (every gap is a step of the spacing scale) and [LAYOUT-9](../../overview/layout/page.mdx#LAYOUT-9) (what belongs together stands nearer).
+See also [LAYOUT-8](../../system/layout/page.mdx#LAYOUT-8) (every gap is a step of the spacing scale) and [LAYOUT-9](../../system/layout/page.mdx#LAYOUT-9) (what belongs together stands nearer).
 
 ## API Reference
 

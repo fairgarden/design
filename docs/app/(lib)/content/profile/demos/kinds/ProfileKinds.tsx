@@ -26,7 +26,7 @@ export function ProfileKinds() {
         <ProfileName>
           By <ProfileNameLink href="#kinds">Ana Díaz</ProfileNameLink>
         </ProfileName>
-        <ProfileDate dateTime="2026-09-12">12 Sep 2026</ProfileDate>
+        <ProfileDate dateTime="2026-09-12">Sept 12, 2026</ProfileDate>
       </Profile>
 
       <Profile kind="author">

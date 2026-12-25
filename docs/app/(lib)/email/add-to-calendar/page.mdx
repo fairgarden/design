@@ -2,13 +2,19 @@
 
 Offers an event to the reader’s calendar from an email: Google Calendar, Outlook, or the calendar file.
 
+import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
+
+<DemoEmailAddToCalendarInvitation />
+
+[See Demo](./demos/invitation/)
+
 ```tsx
 import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
 ```
 
-The web’s menu becomes a row of small buttons, which stack below 480 px. Google Calendar and Outlook open their new-event forms, and the calendar file opens in every other app.
+The web’s menu becomes a row of small Buttons, one under another on a phone. Google Calendar and Outlook open their own form for a new event, and the calendar file opens in every other app.
 
-The file has to be served: a route of the app that returns `calendarFile(event)` as `text/calendar`, or an attachment linked by `cid:`. `fileHref` refuses a `data:` address.
+Serve the file from a route of your app that returns `calendarFile(event)` as `text/calendar`, or link it as an attachment with `cid:`. `fileHref` refuses a `data:` address.
 
 ```ts
 // app/events/spring-work-day.ics/route.ts
@@ -20,27 +26,15 @@ export function GET() {
 }
 ```
 
-Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` itself is a client module, and a route can’t call what comes from one.
+Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` is a client module, which a route can’t call.
 
-`eventTime` writes the event’s date and time as one range, in the locale you pass. It is in the event’s own `timeZone` and names it: “Sunday, March 14, 2027, 7:00 – 9:00 PM ET”.
-
-## An invitation
-
-import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
-
-<DemoEmailAddToCalendarInvitation.Title />
-
-What, when and where, then the calendar row.
-
-<DemoEmailAddToCalendarInvitation />
-
-[See Demo](./demos/invitation/)
+`eventTime` writes the event’s date and time as one range, in the locale you pass. The time is in the event’s own `timeZone`, and says so: “Sunday, March 14, 2027, 7:00 – 9:00 PM ET”.
 
 ## System
 
 <Rules>
 
-<Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event’s date, time and place stand before the row.** Set them in a [Spec List](../spec-list/page.mdx). The buttons don’t print, so on paper those facts are all there is.</Rule>
+<Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event’s date, time and place stand before the row.** Set them in a [Spec Grid](../spec-grid/page.mdx). The buttons don’t print, so on paper those facts are all there is.</Rule>
 
 <Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event’s own zone.** A server that writes an email doesn’t know the reader’s, so the zone is named after the time. `eventTime` does both, once the event has a `timeZone`.</Rule>
 
@@ -48,7 +42,7 @@ What, when and where, then the calendar row.
 
 </Rules>
 
-See also [Add to Calendar](../../data/event-calendar/page.mdx) on the web, whose rules hold here too, [EMAIL-8](../../overview/email/page.mdx#EMAIL-8) (every address is whole) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (what only works on a screen is left out).
+See also [Add to Calendar](../../data/event-calendar/page.mdx) on the web, whose rules hold here too, [EMAIL-8](../../system/email/page.mdx#EMAIL-8) (every address is whole) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (what only works on a screen is left out).
 
 ## API Reference
 

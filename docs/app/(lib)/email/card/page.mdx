@@ -1,6 +1,12 @@
 # Card
 
-A story, event or appeal in a newsletter: a photo, a title link and a few lines, in the web Card’s kinds, edges and rhythm.
+A story, an event or an appeal in a newsletter: a photo, a title that links, and a few lines.
+
+import { DemoEmailCardBasic } from './demos/basic'
+
+<DemoEmailCardBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,9 +19,9 @@ import {
 } from '@fairgarden/design/email/card'
 ```
 
-Put an [Image](../image/page.mdx) inside `CardMedia`, and `as="h2"` on `CardTitle` where the outline asks for it.
+Put an [Image](../image/page.mdx) inside `CardMedia`, and pass `as="h2"` to `CardTitle` where the email’s outline asks for it. For several stories without photos, use [Index Rows](../index-rows/page.mdx).
 
-What differs from the web’s layout: the footer stacks below 480 px, a `lead` card always stacks its photo over its text, and there is no `CardChoice`.
+What differs from the web’s [Card](../../content/card/page.mdx): the footer stacks on a phone, a `lead` card always has its photo over its text, and there is no `CardChoice`.
 
 ## A newsletter digest
 
@@ -23,7 +29,7 @@ import { DemoEmailCardNewsletter } from './demos/newsletter'
 
 <DemoEmailCardNewsletter.Title />
 
-A faced lead story with its photo flush to the frame, then two bare cards in Columns, which stack below 480 px.
+A lead story with a face, its photo out to the frame, and then two cards in Columns, which stack on a phone.
 
 <DemoEmailCardNewsletter />
 
@@ -35,7 +41,12 @@ import { DemoEmailCardKinds } from './demos/kinds'
 
 <DemoEmailCardKinds.Title />
 
-Editorial cards are bare by default; `faced` adds a white face and its `--role-edge` edge. `kind="block"` is the featured card, with its 3 px and 8 px `--primary12` edge. `kind="entry"` is the compact card with a 120 px square photo. `disabled` marks an unavailable card: a dotted edge, a muted body and no footer. On the night band and inside a field, a faced card is a paper light island.
+- An `editorial` card, the default, has no face. `faced` gives it one, with an edge.
+- `kind="block"` is the featured card, inside a heavy double edge.
+- `kind="entry"` is a small card with a square photo.
+- `disabled` marks one that isn’t available: a dotted edge, muted words and no footer.
+
+On the night band and inside a field, a card with a face is light.
 
 <DemoEmailCardKinds />
 
@@ -53,7 +64,7 @@ Editorial cards are bare by default; `faced` adds a white face and its `--role-e
 
 </Rules>
 
-See also [Card](../../content/card/page.mdx) on the web, whose rules hold here too, [SURFACE-11](../../overview/surfaces/page.mdx#SURFACE-11) (one family of cards has the block edge) and [VOICE-12](../../overview/voice/page.mdx#VOICE-12) (a `disabled` card says why).
+See also [Card](../../content/card/page.mdx) on the web, whose rules hold here too, [SURFACE-11](../../system/surfaces/page.mdx#SURFACE-11) (one family of cards has the block edge) and [VOICE-12](../../system/voice/page.mdx#VOICE-12) (a `disabled` card says why).
 
 ## API Reference
 

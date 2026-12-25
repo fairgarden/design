@@ -1,12 +1,18 @@
 # Stat
 
-The stat block in email: one to four sourced impact numbers, a hero numeral on its mount, or a figure in running text.
+One to four numbers in an email that say what was achieved: meals served, trees planted, money raised.
+
+import { DemoEmailStatBasic } from './demos/basic'
+
+<DemoEmailStatBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { StatBlock, Stat } from '@fairgarden/design/email/stat'
 ```
 
-It has the web block’s three kinds. Every stat stands on its own line below 480 px. The hero’s mount is a plain disc, and the ▲ and ▼ of a delta show in every client.
+Give each its source. The kinds are the web [Stat](../../data/stat/page.mdx)’s. On a phone each number is on a line of its own.
 
 ## Impact numbers
 
@@ -14,7 +20,7 @@ import { DemoEmailStatImpact } from './demos/impact'
 
 <DemoEmailStatImpact.Title />
 
-Four stats set every figure in the compact size.
+With four numbers, all are in the small size.
 
 <DemoEmailStatImpact />
 
@@ -26,7 +32,7 @@ import { DemoEmailStatHero } from './demos/hero'
 
 <DemoEmailStatHero.Title />
 
-An inline stat sits in a [Text](../text/page.mdx).
+`kind="hero"` sets one number large, on a disc. `kind="inline"` sets one in a [Text](../text/page.mdx).
 
 <DemoEmailStatHero />
 
@@ -40,7 +46,7 @@ An inline stat sits in a [Text](../text/page.mdx).
 
 </Rules>
 
-See also [Stat](../../data/stat/page.mdx) on the web, whose rules hold here too (one `hero`, and where it may stand, [STAT-5](../../data/stat/page.mdx#STAT-5) and [STAT-6](../../data/stat/page.mdx#STAT-6)), [DATA-12](../../overview/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [DATA-11](../../overview/information/page.mdx#DATA-11) (change is a sign, a number and what it is compared with).
+See also [Stat](../../data/stat/page.mdx) on the web, whose rules hold here too (one `hero`, and where it may stand, [STAT-5](../../data/stat/page.mdx#STAT-5) and [STAT-6](../../data/stat/page.mdx#STAT-6)), [DATA-12](../../system/information/page.mdx#DATA-12) (name the source, the date and the rounding) and [DATA-11](../../system/information/page.mdx#DATA-11) (change is a sign, a number and what it is compared with).
 
 ## API Reference
 

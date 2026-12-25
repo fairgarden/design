@@ -1,6 +1,12 @@
 # Membership Card
 
-A member’s card, on screen and printed at wallet size.
+A member’s card, on the screen and printed at the size of a bank card.
+
+import { DemoMembershipCardCard } from './demos/card'
+
+<DemoMembershipCardCard />
+
+[See Demo](./demos/card/)
 
 ```tsx
 import {
@@ -16,19 +22,9 @@ import {
 } from '@fairgarden/design/content/membership-card'
 ```
 
-The card is the organization’s band over a body of parts, which find their own places in whatever order they come: `MembershipCardPhoto`, `MembershipCardName`, `MembershipCardFacts` and `MembershipCardCode`. A fact can take a `date`, shown in the locale’s style.
+Put in it what you have: `MembershipCardPhoto`, `MembershipCardName`, `MembershipCardFacts` and `MembershipCardCode`. They find their own places, in whatever order they come. A fact can take a `date`, which is written in the reader’s locale.
 
-## A card
-
-import { DemoMembershipCardCard } from './demos/card'
-
-<DemoMembershipCardCard.Title />
-
-The code is the app’s: render a QR code with any library and put it in `MembershipCardCode`.
-
-<DemoMembershipCardCard />
-
-[See Demo](./demos/card/)
+The code is yours to make: render a QR code with any library, and put it in `MembershipCardCode`.
 
 ## Two-sided
 
@@ -36,7 +32,7 @@ import { DemoMembershipCardTwoSided } from './demos/two-sided'
 
 <DemoMembershipCardTwoSided.Title />
 
-`MembershipCardSides` holds a front and a `MembershipCardBack`. The back takes a `MembershipCardCode` and a `MembershipCardLink`: the address the code holds, a link on screen. Its `label` says what it is, and it shows the address without its protocol unless given its own words.
+`MembershipCardSides` holds a front and a `MembershipCardBack`. On the back go the `MembershipCardCode` and a `MembershipCardLink`, the address the code holds. Its `label` says what it is. On screen it is a link, and it shows the address unless you give it words of its own.
 
 <DemoMembershipCardTwoSided />
 
@@ -60,7 +56,7 @@ import { DemoMembershipCardTwoSided } from './demos/two-sided'
 
 </Rules>
 
-See also [COLOR-10](../../overview/color/page.mdx#COLOR-10) (words on a solid fill), [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line means) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
+See also [COLOR-10](../../system/color/page.mdx#COLOR-10) (words on a solid fill), [LINE-1](../../system/lines/page.mdx#LINE-1) (what a dashed line means) and [LOCALE-5](../../system/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
 
 ## API Reference
 

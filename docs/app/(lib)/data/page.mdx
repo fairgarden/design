@@ -24,7 +24,7 @@
 
 ## Table
 
-The same facts about several things, in rows and columns: heavy rules at its top and bottom, one under its header, hairlines between its rows. For facts about one thing use a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx), for things to open one after another [Index Rows](../../content/index-rows/page.mdx), and for cells people edit an [Editable Table](../editable-table/page.mdx).
+The same facts about several things, in rows and columns, to compare.
 
 ![Table: records, sorting and totals](../../../public/data/table/demos/records.png)
 
@@ -67,7 +67,7 @@ The same facts about several things, in rows and columns: heavy rules at its top
 
 ## Scroll Area
 
-A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a carousel or a row of removable chips. Never use it for a whole page or a column of reading.
+A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a row of chips.
 
 ![Scroll Area: panel, wide and rail](../../../public/data/scroll-area/demos/kinds.png)
 
@@ -91,7 +91,7 @@ A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide ta
 
 ## Spec Grid
 
-The facts about one thing, in a grid of short labels over values: a species’ size and range, a product’s dimensions. For prices and other amounts with one label each use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a full sheet with a lead and a figure a [Spec Sheet](../spec-sheet/page.mdx).
+The facts about one thing, as short labels over their values: a species’ size and range, a product’s dimensions.
 
 ![Spec Grid: at a glance](../../../public/data/spec-grid/demos/glance.png)
 
@@ -100,7 +100,6 @@ The facts about one thing, in a grid of short labels over values: a species’ s
 <summary>Outline</summary>
 
 - Sections:
-  - At a glance
   - System
   - API Reference
     - SpecGrid
@@ -119,7 +118,7 @@ The facts about one thing, in a grid of short labels over values: a species’ s
 
 ## Spec List
 
-A list of labels, each joined to its value by a dotted leader: prices, dimensions, a form to print. For facts of different kinds about one thing use a [Spec Grid](../spec-grid/page.mdx), and for more than one value to a label a [Table](../table/page.mdx).
+Labels joined to their values by a dotted line: prices, dimensions, a form to print.
 
 ![Spec List: leaders](../../../public/data/spec-list/demos/leaders.png)
 
@@ -128,7 +127,6 @@ A list of labels, each joined to its value by a dotted leader: prices, dimension
 <summary>Outline</summary>
 
 - Sections:
-  - Leaders
   - System
   - API Reference
     - SpecList
@@ -147,7 +145,7 @@ A list of labels, each joined to its value by a dotted leader: prices, dimension
 
 ## Spec Sheet
 
-A whole sheet of facts about one thing: a species, a product, a dish and its allergens. It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading, with a lead, a line on where the facts came from, a figure and a “More Details” fold if you give it them. For a few facts beside other content, use one of those two alone.
+Everything there is to know about one thing, on one sheet: a species, a product, a dish and its allergens.
 
 ![Spec Sheet: leader, form box and manual](../../../public/data/spec-sheet/demos/kinds.png)
 
@@ -178,7 +176,7 @@ A whole sheet of facts about one thing: a species, a product, a dish and its all
 
 ## Figure
 
-A picture, a chart or a diagram with its caption: a label (“Fig. 3”), a line that says what to notice, and a credit in the same run.
+A picture, a chart or a diagram with its caption: a number (“Fig. 3”), what to notice, and who made it.
 
 ![Figure: photo, technical figure and plate](../../../public/data/figure/demos/kinds.png)
 
@@ -209,7 +207,7 @@ A picture, a chart or a diagram with its caption: a label (“Fig. 3”), a line
 
 ## Stat
 
-One to four numbers that sum up a page, each with a label, a unit and a source. For how a number changed over time use a [Chart](../chart/page.mdx), and for a number between two limits a [Meter](../../feedback/meter/page.mdx).
+One to four numbers that sum up a page: seats filled, acres kept, money raised.
 
 ![Stat: stat rows](../../../public/data/stat/demos/row.png)
 
@@ -238,7 +236,7 @@ One to four numbers that sum up a page, each with a label, a unit and a source. 
 
 ## Chart
 
-A chart in a figure, built with Recharts: bars, columns, lines and stacked areas, with direct labels, a tooltip and a data table. For one or two numbers write a sentence, and for up to four that sum a page up use a [Stat](../stat/page.mdx) row. [Information design](../../overview/information/page.mdx#which-form) says which form suits which data.
+Numbers as a drawing: bars, columns, lines or stacked areas, with their labels on them and the same numbers as a table.
 
 ![Chart: stacked areas](../../../public/data/chart/demos/areas.png)
 
@@ -268,7 +266,7 @@ A chart in a figure, built with Recharts: bars, columns, lines and stacked areas
 
 ## Map
 
-A map in a figure: a caps title, a zoom toolbar, numbered markers, a caption, and an index that lists every place. For one address and nothing to look around at, write the address.
+Where things are, with numbered markers and a list of every place beside them.
 
 ![Map: a drawn garden map](../../../public/data/map/demos/drawing.png)
 
@@ -297,7 +295,7 @@ A map in a figure: a caps title, a zoom toolbar, numbered markers, a caption, an
 
 ## Editable Table
 
-A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a filter above it. Use it for a short list somebody keeps up to date: members, a budget’s lines, an event’s volunteers. For one record on a page of its own, use a [Form](../../forms/form/page.mdx).
+A table somebody keeps up to date in place: members, a budget’s lines, an event’s volunteers.
 
 ![Editable Table: a member list edited in place](../../../public/data/editable-table/demos/members.png)
 
@@ -326,7 +324,7 @@ A [Table](../table/page.mdx) whose cells edit in place on a wide screen, with a 
 
 ## Sortable List
 
-A list a person puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections. To sort rows by one of their values, use a [Table](../table/page.mdx) whose headers sort.
+A list somebody puts in order: a meeting’s agenda, a ballot’s choices, a page’s sections.
 
 ![Sortable List: an agenda](../../../public/data/sortable-list/demos/agenda.png)
 
@@ -351,7 +349,7 @@ A list a person puts in order: a meeting’s agenda, a ballot’s choices, a pag
 
 ## Filter Bar
 
-What a list shows, and what to do with the rows picked from it: a `FilterBar` above a member or donor list, and a `SelectionBar` at the page’s foot while rows are picked. Both go with a [Table](../table/page.mdx) or an [Editable Table](../editable-table/page.mdx).
+The filters of a long list, over it, and what to do with the rows somebody picks from it.
 
 ![Filter Bar: members](../../../public/data/filter-bar/demos/members.png)
 
@@ -379,7 +377,7 @@ What a list shows, and what to do with the rows picked from it: a `FilterBar` ab
 
 ## Event Calendar
 
-A month of events and meetings, and a way to add one to the reader’s own calendar. For what happened or will happen in order, with no need of a grid of days, use a [Timeline](../../content/timeline/page.mdx).
+A month of events and meetings, with a way to add one to the reader’s own calendar.
 
 ![Event Calendar: a month](../../../public/data/event-calendar/demos/month.png)
 
@@ -388,7 +386,6 @@ A month of events and meetings, and a way to add one to the reader’s own calen
 <summary>Outline</summary>
 
 - Sections:
-  - A month
   - System
   - API Reference
     - EventCalendar
@@ -413,7 +410,7 @@ A month of events and meetings, and a way to add one to the reader’s own calen
 
 ## Pipeline
 
-People or work moving through stages, such as prospects to members or applications to decisions. Where nobody moves things from stage to stage, a [Table](../table/page.mdx) with a status is enough.
+People or work moving through stages: prospects to members, applications to decisions.
 
 ![Pipeline: recruiting](../../../public/data/pipeline/demos/recruiting.png)
 
@@ -422,7 +419,6 @@ People or work moving through stages, such as prospects to members or applicatio
 <summary>Outline</summary>
 
 - Sections:
-  - Recruiting
   - System
   - API Reference
     - Pipeline
@@ -441,7 +437,7 @@ People or work moving through stages, such as prospects to members or applicatio
 
 ## Ledger
 
-A budget’s lines and an account’s transactions. For amounts to compare across several columns use a [Table](../table/page.mdx), and for a plain list of prices a [Spec List](../spec-list/page.mdx).
+Money by the line: what a budget planned and spent, and what came in and went out of an account.
 
 ![Ledger: a budget](../../../public/data/ledger/demos/budget.png)
 
@@ -450,7 +446,6 @@ A budget’s lines and an account’s transactions. For amounts to compare acros
 <summary>Outline</summary>
 
 - Sections:
-  - A budget
   - System
   - API Reference
     - BudgetLines

@@ -57,6 +57,8 @@
    * action cells drop to a second row of equal cells under a rule.
    */
   .base {
+    /* Says to utils/dockedFoot.ts that it stands at the window's foot. */
+    --docked-at: foot;
     --toast-clip-from: inset(100% 0 0 0);
     /* On something else it is not at the screen's edge, and keeps clear of nothing. */
     --toast-safe: max(0px, calc(var(--fgd-safe-block-end-max) - var(--fgd-docked-foot, 0px)));

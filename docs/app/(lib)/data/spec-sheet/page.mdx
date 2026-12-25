@@ -1,10 +1,18 @@
 # Spec Sheet
 
-A whole sheet of facts about one thing: a species, a product, a dish and its allergens. It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading, with a lead, a line on where the facts came from, a figure and a “More Details” fold if you give it them. For a few facts beside other content, use one of those two alone.
+Everything there is to know about one thing, on one sheet: a species, a product, a dish and its allergens.
+
+import { DemoSpecSheetBasic } from './demos/basic'
+
+<DemoSpecSheetBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SpecGridItem, SpecListItem, SpecSheet } from '@fairgarden/design/data/spec-sheet'
 ```
+
+It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading. You can add a few lines before it, a line on where the facts came from, a figure and a “More Details” fold. For a few facts beside other content, use one of those two alone.
 
 | `kind` | What it is | Holds |
 | --- | --- | --- |
@@ -13,7 +21,7 @@ import { SpecGridItem, SpecListItem, SpecSheet } from '@fairgarden/design/data/s
 | `form-box` | The grid in a ruled box | `SpecGridItem`s |
 | `manual` | A page of its own, in a double frame | Either |
 
-`heading` is the `h2` of a chapter. At `headingLevel` 3 or 4 it becomes the head of a module.
+`heading` is an `h2`. For a sheet inside a section, pass `headingLevel` 3 or 4.
 
 ## At a Glance and the split
 
@@ -21,7 +29,7 @@ import { DemoSpecSheetGlance } from './demos/glance'
 
 <DemoSpecSheetGlance.Title />
 
-On a reference page `identity` opens the sheet: the portrait, the common name and the second name in italics. `split` sets the lead beside the grid. `more` adds a “More Details” fold. A book in the provenance line is a Link around a `cite`.
+On a reference page `identity` opens the sheet, with a portrait, the common name and the second name in italics. `split` sets the first lines beside the grid. `more` adds the “More Details” fold. In the line on where the facts came from, a book is a Link around a `cite`.
 
 <DemoSpecSheetGlance phone />
 
@@ -33,7 +41,7 @@ import { DemoSpecSheetKinds } from './demos/kinds'
 
 <DemoSpecSheetKinds.Title />
 
-The leader list is no wider than the reading measure. The form box draws a ruled box around the grid, and the manual page frames all of its content in a double line. A `figure` stands beside the sheet where there is room.
+The list of `leader` is no wider than the reading column. `form-box` puts a ruled box around the grid, and `manual` a double frame around everything. A `figure` stands beside the sheet where there is room.
 
 <DemoSpecSheetKinds phone />
 
@@ -61,7 +69,7 @@ The leader list is no wider than the reading measure. The form box draws a ruled
 
 </Rules>
 
-See also [MODULE-6](../../overview/modules/page.mdx#MODULE-6) (no ornament in a spec sheet), [SYSTEM-6](../../overview/system/page.mdx#SYSTEM-6) (the denser, the plainer), [LINE-9](../../overview/lines/page.mdx#LINE-9) (one double frame to a page), [DATA-12](../../overview/information/page.mdx#DATA-12) (name the source) and [BAND-2](../../overview/grounds/page.mdx#BAND-2) (reading and data sit on a page ground).
+See also [MODULE-6](../../system/modules/page.mdx#MODULE-6) (no ornament in a spec sheet), [PRINCIPLE-6](../../overview/principles/page.mdx#PRINCIPLE-6) (the denser, the plainer), [LINE-9](../../system/lines/page.mdx#LINE-9) (one double frame to a page), [DATA-12](../../system/information/page.mdx#DATA-12) (name the source) and [BAND-2](../../system/grounds/page.mdx#BAND-2) (reading and data sit on a page ground).
 
 ## API Reference
 

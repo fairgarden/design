@@ -1,14 +1,22 @@
 # File Upload
 
-Files added to a record, such as a member’s documents, a receipt or the minutes, and the list of what is attached.
+Adds files to a record, such as a receipt, the minutes or a member’s documents, and lists what is attached.
+
+import { DemoFileUploadBasic } from './demos/basic'
+
+<DemoFileUploadBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { FileList, FileListItem, FileUpload, formatFileSize } from '@fairgarden/design/forms/file-upload'
 ```
 
-`FileUpload` is a drop zone with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker, and `FileList` the files attached so far. Files dropped on the zone go to the same native input, so a plain form posts them. `onFiles` gets them either way, and `onReject` gets those dropped that `accept` doesn’t take, or that come after the first without `multiple`.
+`FileUpload` is a place to drop files, with a [Button](../../actions/button/page.mdx) that opens the browser’s file picker. `FileList` shows the files attached so far.
 
-Where JavaScript is off the browser’s own file input takes the button’s place, for a keyboard and a screen reader too.
+A plain form posts the files, dropped or picked, under `name`. In an app, `onFiles` gets them either way. `onReject` gets the dropped files that were not taken: the ones `accept` leaves out, or all after the first without `multiple`.
+
+With JavaScript off, the browser’s own file input takes the Button’s place, for a keyboard and a screen reader too.
 
 ## Attachments
 
@@ -16,7 +24,7 @@ import { DemoFileUploadAttachments } from './demos/attachments'
 
 <DemoFileUploadAttachments.Title />
 
-The list shows each file’s name, its size in the locale’s units, an upload’s [Progress](../../feedback/progress/page.mdx), an error and a remove button.
+Each `FileListItem` shows a file’s name and size, and can show the [Progress](../../feedback/progress/page.mdx) of its upload, an error, and a button that removes it.
 
 <DemoFileUploadAttachments />
 
@@ -42,7 +50,7 @@ The list shows each file’s name, its size in the locale’s units, an upload�
 
 </Rules>
 
-See also [CONTROL-6](../../overview/controls/page.mdx#CONTROL-6) (say what a field needs first), [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line is for) and [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (it works before its scripts run).
+See also [CONTROL-6](../../system/controls/page.mdx#CONTROL-6) (say what a field needs first), [LINE-1](../../system/lines/page.mdx#LINE-1) (what a dashed line is for) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (it works before its scripts run).
 
 ## API Reference
 

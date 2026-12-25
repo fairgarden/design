@@ -225,7 +225,7 @@ interface NewsletterStraddleProps extends NewsletterCommonProps {
   /**
    * Reference and editorial pages: from `--lg-n-above` the card aligns to
    * the reading column's start edge and widens to the reading measure;
-   * scene pages keep `--size-sm`, centered. Default `false`.
+   * scene pages keep `--fgd-container-step`, centered. Default `false`.
    */
   reading?: boolean
   field?: never

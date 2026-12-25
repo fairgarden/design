@@ -394,8 +394,7 @@
 
   /* Read-only: the box is removed; a --border-size-1 --role-rule bottom rule remains. */
   .base[data-readonly] {
-    border-width: 0 0 var(--border-size-1);
-    border-color: var(--role-rule);
+    border-width: 0;
     border-radius: var(--radius-0);
     background: none;
   }

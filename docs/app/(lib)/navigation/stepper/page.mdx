@@ -1,12 +1,18 @@
 # Stepper
 
-Where a multi-step form stands: a membership application, an onboarding, a donation.
+Where somebody is in a form of several steps: a membership application, an onboarding, a donation.
+
+import { DemoStepperBasic } from './demos/basic'
+
+<DemoStepperBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Stepper, StepperStep } from '@fairgarden/design/navigation/stepper'
 ```
 
-Compose it of `StepperStep`s in order, each with its name and an optional line under it. A step’s state follows the stepper’s `current`, or its own `state`. With `onStepChange`, a done step is a button back to it. Pressed, it becomes the current one and keeps the focus. To send focus on to the step’s first question, move it as the step changes.
+Give it a `StepperStep` for each step, in order, with its name and an optional line under it. `current` says which one is open, and the others are done or to come. With `onStepChange`, a step that is done is a button that goes back to it. The button keeps the focus. To send the focus to the step’s first question instead, move it as the step changes.
 
 ## A membership application
 
@@ -14,7 +20,7 @@ import { DemoStepperSignup } from './demos/signup'
 
 <DemoStepperSignup.Title />
 
-Put it above a [Form](../../forms/form/page.mdx) with Back and Next [Buttons](../../actions/button/page.mdx). Saving a draft to come back to is the app’s: a “Save and finish later” link beside them, and the step to return to in the saved draft.
+Put it above a [Form](../../forms/form/page.mdx) with Back and Next [Buttons](../../actions/button/page.mdx). Coming back to a draft later is the app’s to do: a “Save and finish later” link beside the buttons, and the step to return to, saved with the draft.
 
 <DemoStepperSignup phone />
 
@@ -42,7 +48,7 @@ Put it above a [Form](../../forms/form/page.mdx) with Back and Next [Buttons](..
 
 </Rules>
 
-See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (a dashed line is a path) and [CONTROL-14](../../overview/controls/page.mdx#CONTROL-14) (one submit to a form, last in its source).
+See also [LINE-1](../../system/lines/page.mdx#LINE-1) (a dashed line is a path) and [CONTROL-14](../../system/controls/page.mdx#CONTROL-14) (one submit to a form, last in its source).
 
 ## API Reference
 

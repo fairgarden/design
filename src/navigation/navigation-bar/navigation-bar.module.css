@@ -207,6 +207,17 @@
     white-space: nowrap;
   }
 
+  /* Words are as tall as the reader's text, not as a drawn logo: cut to its height, large text would be a sliver of itself. */
+  .logoMark:not(:has(svg, img, picture)) {
+    block-size: auto;
+    line-height: 1.25;
+  }
+
+  .logoMark:not(:has(svg, img, picture)) > * {
+    block-size: auto;
+    line-height: inherit;
+  }
+
   /* A fine-line drawing in the logo's ink (--border-size-0-75). */
   .brandDrawing {
     display: inline-flex;

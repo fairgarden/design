@@ -1,12 +1,20 @@
 # Accordion
 
-A Base UI Accordion for long reference content scanned by heading: ruled rows, each a heading that opens its panel in place.
+Long reference content folded under its headings, one row for each, to scan and open in place.
+
+import { DemoAccordionBasic } from './demos/basic'
+
+<DemoAccordionBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Accordion, AccordionItem } from '@fairgarden/design/disclosure/accordion'
 ```
 
-For a single fold, use a [Collapsible](../collapsible/page.mdx). For questions and answers, use an [FAQ](../faq/page.mdx). `defaultValue` counts once, when the accordion first renders.
+For a single fold, use a [Collapsible](../collapsible/page.mdx). For questions and answers, use an [FAQ](../faq/page.mdx). For two to six views of one thing, use [Tabs](../../navigation/tabs/page.mdx).
+
+`defaultValue` says which rows start open. It counts once, when the accordion first renders.
 
 ## Glyphs and the strong top
 
@@ -14,7 +22,7 @@ import { DemoAccordionVariants } from './demos/variants'
 
 <DemoAccordionVariants.Title />
 
-`glyph="disclosure"` is the default, and `glyph="plusminus"` the alternate for an app. `headed` draws a heavier rule above the first item. A disabled item mutes its title and glyph, but prefer removing it.
+`glyph="disclosure"` is the default, and `glyph="plusminus"` another look for an app. `headed` draws a heavier rule above the first row. A disabled row is muted, though it is better to leave one out.
 
 <DemoAccordionVariants />
 
@@ -28,7 +36,7 @@ import { DemoAccordionForm } from './demos/form'
 
 `description` is a line under a row’s title. It is read after the title in the row’s button, and the panel is named by the title alone.
 
-A closed row opens by itself when a field inside it fails, in a `Form` and in a plain `<form>` alike, so the failing field takes focus. It opens on the browser’s `invalid` event, which `form.checkValidity()` fires as well. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
+A closed row opens by itself when a field inside it fails, so that the field can take the focus. This works in a `Form` and in a plain `<form>`. It goes by the browser’s `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
 
 <DemoAccordionForm />
 
@@ -52,7 +60,7 @@ import { DemoAccordionColor } from './demos/color'
 
 <DemoAccordionColor.Title />
 
-`primary` drives every part, and `secondary` is unused.
+`primary` recolors every part. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoAccordionColor />
 
@@ -76,19 +84,19 @@ import { DemoAccordionGrounds } from './demos/grounds'
 
 <Rule id="ACCORDION-2">**A row says what is inside before it is opened.** The title names it, and `description` adds one line where the title isn’t enough, in the caption size.</Rule>
 
-<Rule id="ACCORDION-3">**A 1 px rule lies over every row and closes the last.** The one at the end shows where an open panel ends, so this is one of the lists that [LINE-7](../../overview/lines/page.mdx#LINE-7) lets have it. Right after a heading, `headed` makes the first 2 px of ink. An open row takes no fill.</Rule>
+<Rule id="ACCORDION-3">**A 1 px rule lies over every row and closes the last.** The one at the end shows where an open panel ends, so this is one of the lists that [LINE-7](../../system/lines/page.mdx#LINE-7) lets have it. Right after a heading, `headed` makes the first 2 px of ink. An open row takes no fill.</Rule>
 
-<Rule id="ACCORDION-4">**Two arrows fold and unfold in place, and a chevron opens a popup.** The arrows point apart while closed, muted, and together while open, in the main ink. `plusminus` is the one alternate. Never use both on a page.</Rule>
+<Rule id="ACCORDION-4">**Two arrows fold and unfold in place, and a chevron opens a popup.** The arrows point apart while closed, muted, and together while open, in the text ink. `plusminus` is the one alternate. Never use both on a page.</Rule>
 
-<Rule id="ACCORDION-5">**Opening a row leaves the others open.** Take `multiple={false}` only where the rows are alternatives.</Rule>
+<Rule id="ACCORDION-5">**Opening a row leaves the others open.** Take `multiple={false}` only where the rows are alternatives. An accordion may hold another, one level deep at most.</Rule>
 
-<Rule id="ACCORDION-6">**A closed row can still be found.** Its words stay in the page, so the browser’s own search reaches them.</Rule>
+<Rule id="ACCORDION-6">**A closed row’s words stay in the page.** The browser’s own search finds them and opens the row, where the browser can search closed rows ([BUILD-13](../../overview/building/page.mdx#BUILD-13)).</Rule>
 
 <Rule id="ACCORDION-7">**It is an accordion at every width.** It never turns into tabs. The glyph stays level with the title’s first line, and a leading icon goes below 360 px.</Rule>
 
 </Rules>
 
-See also [PRINT-6](../../overview/print/page.mdx#PRINT-6) (every panel prints open, without its glyph), [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (and shows without JavaScript) and [STATE-13](../../overview/states/page.mdx#STATE-13) (how fast a panel opens).
+See also [PRINT-6](../../system/print/page.mdx#PRINT-6) (every panel prints open, without its glyph), [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (and shows without JavaScript) and [STATE-13](../../system/states/page.mdx#STATE-13) (how fast a panel opens).
 
 ## API Reference
 

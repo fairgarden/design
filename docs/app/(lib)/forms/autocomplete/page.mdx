@@ -1,12 +1,18 @@
 # Autocomplete
 
-Free text with suggestions, where any value is valid and suggestions help, such as addresses: Base UI’s Autocomplete, inside a `Field`. Site and collection search compose it in Search.
+A text field that suggests as somebody types, and takes any value: an address, a plant’s name, a place to meet.
+
+import { DemoAutocompleteBasic } from './demos/basic'
+
+<DemoAutocompleteBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Autocomplete } from '@fairgarden/design/forms/autocomplete'
 ```
 
-Suggestions are `{ value, label? }` objects, or titled groups. When the server filters them, pass `filter={null}` and the current `items`. Where only a listed value will do, use a [Combobox](../combobox/page.mdx).
+Pass suggestions as `items`, `{ value, label? }` objects or titled groups of them. When your server does the searching, pass `filter={null}` and the current `items`. Where only a value from the list will do, use a [Combobox](../combobox/page.mdx), and to search a site or a collection, [Search](../search/page.mdx), which is built on this.
 
 ## Suggestions and states
 
@@ -14,7 +20,7 @@ import { DemoAutocompleteStates } from './demos/states'
 
 <DemoAutocompleteStates.Title />
 
-`loading` shows `loadingText` (“Searching…”) in a polite live region, and `error` a message with the danger glyph. The empty row, `emptyText`, keeps what the user typed when you pass a function of it.
+While suggestions load, `loading` shows `loadingText` (“Searching…”) and reads it out. `error` shows a message instead. `emptyText` is the row for no matches. Pass a function to repeat what was typed in it.
 
 <DemoAutocompleteStates />
 
@@ -26,7 +32,7 @@ import { DemoAutocompleteColor } from './demos/color'
 
 <DemoAutocompleteColor.Title />
 
-`primary` sets the box, value and icons; `secondary` is unused at rest and becomes the danger scale while invalid.
+`primary` colors the box, the value and the icons. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoAutocompleteColor />
 
@@ -38,7 +44,7 @@ import { DemoAutocompleteGrounds } from './demos/grounds'
 
 <DemoAutocompleteGrounds.Title />
 
-The box follows its ground; the popup renders in a portal as the `white` scope.
+The box follows its ground. The list opens over the page on a `white` face, whatever the ground.
 
 <DemoAutocompleteGrounds />
 
@@ -46,7 +52,7 @@ The box follows its ground; the popup renders in a portal as the `white` scope.
 
 ## Outline morph
 
-On by default: the box’s focus ring grows into the list’s frame, and back as it closes. The chevron (`showTrigger`), the arrow keys and the first open after focus arrives morph. After that, opens and closes caused by typing are instant, so the list keeps up with the keys. `morph={false}` opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron (`showTrigger`), the arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -62,7 +68,7 @@ On by default: the box’s focus ring grows into the list’s frame, and back as
 
 </Rules>
 
-See also [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold), [COMBOBOX-6](../combobox/page.mdx#COMBOBOX-6) (how wide the list may be) and [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box).
+See also [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows), [SEARCH-3](../search/page.mdx#SEARCH-3) (letters that match are bold), [COMBOBOX-6](../combobox/page.mdx#COMBOBOX-6) (how wide the list may be) and [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box).
 
 ## API Reference
 

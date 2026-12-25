@@ -1,6 +1,12 @@
 # Navigation Bar
 
-The site header on every page, as a `header` landmark. It holds a skip link first, the brand strip, an optional utility row, then the bar: the logo as a home link, the Navigation Menu, icon Buttons, the one action and, below the inline threshold, the drawer’s menu Button.
+The site’s header, on every page: the logo, the navigation, search, and the one action.
+
+import { DemoNavigationBarBasic } from './demos/basic'
+
+<DemoNavigationBarBasic frame />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -10,10 +16,12 @@ import {
 } from '@fairgarden/design/navigation/navigation-bar'
 ```
 
-- **`logo`** is a plain home link unless you pass `renderLink`, such as `(href) => <NextLink href={href} />`, which the drawer’s bar repeats.
-- **`currentPath`** flows to the menu, the drawer and the utility links, which mark the current page and its parent by URL path.
-- **`wide`** runs the content to `--fgd-container-wide` rather than `--fgd-container-content`, to meet the columns of an [App Layout](../../page/app-layout/page.mdx) or a [Docs Layout](../../page/docs-layout/page.mdx).
-- **`skipLabel`** is `null` inside those two layouts, which render the page’s skip link themselves.
+It is a `header` landmark that starts with a skip link. Its slots, in order: the brand strip, a row of utility links, the logo, the [Navigation Menu](../navigation-menu/page.mdx), icon Buttons, the action, and on small screens the button of the [Nav Drawer](../nav-drawer/page.mdx).
+
+- **`logo`** links home. Pass `renderLink`, such as `(href) => <NextLink href={href} />`, to go through your router.
+- **`currentPath`** marks the current page, and the section it is in, in the menu, the drawer and the utility links.
+- **`wide`** makes the bar as wide as an [App Layout](../../page/app-layout/page.mdx) or a [Docs Layout](../../page/docs-layout/page.mdx), so its ends line up with their columns.
+- **`skipLabel`** is `null` inside those two layouts, which draw the page’s skip link themselves.
 
 ## The site header
 
@@ -21,7 +29,7 @@ import { DemoNavigationBarHeader } from './demos/header'
 
 <DemoNavigationBarHeader.Title />
 
-From `--fgd-nav-inline-n-above` (1024 px) the inline menu and the 36 px utility row show. Below it the [Nav Drawer](../nav-drawer/page.mdx)’s menu Button takes their place. Repeat the utility links and the action in the drawer’s footer: the bar drops the first there, and the action below 768 px. Where the items don’t fit at 1024 px, [NAVIGATION-BAR-5](#NAVIGATION-BAR-5) says which move out. This lockup drops its wordmark below about 410 px.
+From 1024 px (`--fgd-nav-inline-n-above`) the menu and the utility row show. Below that, the [Nav Drawer](../nav-drawer/page.mdx)’s menu Button takes their place. Repeat the utility links and the action at the foot of the drawer, since the bar drops the first below 1024 px and the second below 768 px. Where the items don’t fit at 1024 px, [NAVIGATION-BAR-5](#NAVIGATION-BAR-5) says which move out. This logo drops its name below about 410 px.
 
 <DemoNavigationBarHeader frame />
 
@@ -33,13 +41,15 @@ import { DemoNavigationBarVariants } from './demos/variants'
 
 <DemoNavigationBarVariants.Title />
 
-`ruled` splits the items with vertical rules. `masthead` stacks a wordmark row over the caps nav row, ruled above and below. `compact` is what a docked header looks like: the utility row and brand drawing drop, and the triggers, search and action stay.
+- **`ruled`** splits the items with vertical rules.
+- **`masthead`** puts the site’s name on a row of its own over the navigation.
+- **`compact`** drops the utility row and the brand drawing, as a docked header does.
 
 `dock` says whether it stays in sight:
 
 - **`none`** (the default) lets it scroll away with the page.
-- **`pinned`** docks it after half a window of scrolling, until its own place scrolls back into view.
-- **`swap`** takes turns with a sticky [Section Bar](../../page/section-bar/page.mdx). Pass a zero-height `sentinelRef` where the bar stands in the page. Once that passes the top of the window, scrolling up brings the header back in place of the bar, and scrolling down restores the bar. Hide the bar while `onDockChange` reports `true`.
+- **`pinned`** docks it at the top after half a window of scrolling, until its own place scrolls back into view.
+- **`swap`** takes turns with a sticky [Section Bar](../../page/section-bar/page.mdx): scrolling up brings the header back in place of the bar, and scrolling down brings the bar back. Pass a `sentinelRef` to an element of no height where the bar stands in the page, and hide the bar while `onDockChange` reports `true`.
 
 <DemoNavigationBarVariants frame />
 
@@ -61,15 +71,17 @@ import { DemoNavigationBarVariants } from './demos/variants'
 
 <Rule id="NAVIGATION-BAR-6">**Only the logo gives way.** A lockup drops its wordmark and keeps its mark, and a logo in text ends in an ellipsis. The controls keep their 44 px, so the bar never overflows.</Rule>
 
-<Rule id="NAVIGATION-BAR-7">**A phone keeps the logo, the search and the menu Button.** The menu and the utility links go into the Nav Drawer below 1024 px, the action below 768 px.</Rule>
+<Rule id="NAVIGATION-BAR-7">**A phone keeps the logo, the icon Buttons and the menu Button.** The icon Buttons are the search and the account. The menu and the utility links go into the Nav Drawer below 1024 px, the action below 768 px.</Rule>
 
 <Rule id="NAVIGATION-BAR-8">**It scrolls away with the page, unless you dock it.** Docked, it is one compact row that comes and goes in a single quick cut. It never shrinks as somebody scrolls.</Rule>
 
-<Rule id="NAVIGATION-BAR-9">**On paper only the logo prints.** It opens the first sheet, with no strip and no rule.</Rule>
+<Rule id="NAVIGATION-BAR-9">**The utility row holds links in text, and nothing else.** At 36 px it has no room for a control. A choice of language is a link to the list of languages, or a [Select](../../forms/select/page.mdx) in the drawer or the footer. News and offers go in an [Announcement Bar](../../page/announcement-bar/page.mdx).</Rule>
+
+<Rule id="NAVIGATION-BAR-10">**On paper only the logo prints.** It opens the first sheet, with no strip and no rule.</Rule>
 
 </Rules>
 
-See also [PAGE-4](../../overview/guidelines/page.mdx#PAGE-4) (the bar is the same on every page), [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at a time at the top), [LAYOUT-14](../../overview/layout/page.mdx#LAYOUT-14) (safe areas) and [ACCESS-2](../../overview/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard, with the skip link first).
+See also [PAGE-4](../../overview/guidelines/page.mdx#PAGE-4) (the header is the same on every page), [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at a time at the top), [LAYOUT-14](../../system/layout/page.mdx#LAYOUT-14) (safe areas) and [ACCESS-2](../../system/accessibility/page.mdx#ACCESS-2) (everything works from the keyboard, with the skip link first).
 
 ## API Reference
 

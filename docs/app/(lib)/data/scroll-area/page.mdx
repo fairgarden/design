@@ -1,16 +1,22 @@
 # Scroll Area
 
-A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a carousel or a row of removable chips. Never use it for a whole page or a column of reading.
+A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a row of chips.
+
+import { DemoScrollAreaBasic } from './demos/basic'
+
+<DemoScrollAreaBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { ScrollArea } from '@fairgarden/design/data/scroll-area'
 ```
 
-The scroller is the browser’s own, with its own scrollbar in the colors of the ground around it. Give it a `label` to make it a named region. Set `focusable={false}` when the content’s own items are the focus stops and scroll themselves into view, as in a list of tabs.
+It scrolls as the browser does, with a scrollbar in the colors of the ground, and a rule at an edge that has more behind it. Give it a `label`, which names it for assistive technology. Set `focusable={false}` when what is inside takes the focus itself, as a list of tabs does. Never use it for a whole page or a column of reading.
 
 | `kind` | Scrolls | For |
 | --- | --- | --- |
-| `panel` (default) | Down, half the window tall at most. `maxBlockSize` sets another limit, such as the room a popup has | A popup’s list, a dialog’s body |
+| `panel` (default) | Down. It is half the window tall at most, or as tall as `maxBlockSize` says | A popup’s list, a dialog’s body |
 | `wide` | Sideways, and settles on an item when it stops near one | A Table |
 | `rail` | Sideways, and always stops on an item | A carousel |
 
@@ -20,7 +26,7 @@ import { DemoScrollAreaKinds } from './demos/kinds'
 
 <DemoScrollAreaKinds.Title />
 
-With `fitContent={false}` the content keeps the viewport’s width and its children overflow it, so the slides of a carousel can take a percentage of the viewport.
+With `fitContent={false}` the content is as wide as the box, and what is in it runs over. The slides of a carousel can then be a percentage of the box.
 
 <DemoScrollAreaKinds />
 
@@ -28,17 +34,17 @@ With `fitContent={false}` the content keeps the viewport’s width and its child
 
 ## Overflow edges
 
-Each edge rule follows the scroll position through a scroll-driven animation, so it needs no script where the browser supports one. Elsewhere a small effect writes `data-overflow-x-start`, `data-overflow-x-end` and `data-has-overflow-x` (or the `y` ones on a `panel`) on the root, and only there.
+The rule at each edge comes and goes as somebody scrolls. In browsers that can animate by scrolling it needs no script. In the others a small one sets `data-overflow-x-start`, `data-overflow-x-end` and `data-has-overflow-x` on the root, or the `y` ones on a `panel`.
 
 A component built on this one can set these on the root:
 
 | Property | What it does |
 | --- | --- |
 | `--scroll-area-edge-start: none` | Hides the rule at the start, for a pinned column that draws its own |
-| `--scroll-area-overscroll-x`, `--scroll-area-overscroll-y` | Whether scrolling goes on to the page at the end of the box |
-| `--scroll-area-scroll-padding-inline` | How far inside the edge an item stops. On `wide` and `rail` it is 16 px (`--size-px-3`), so it clears the rule with no sliver of the item before. Set it to your row’s own gap |
+| `--scroll-area-overscroll-x`, `--scroll-area-overscroll-y` | Whether the page scrolls on once the box is at its end |
+| `--scroll-area-scroll-padding-inline` | How far inside the edge an item stops. On `wide` and `rail` it is 16 px (`--size-px-3`), so it clears the rule. Set it to the gap of your own row |
 
-The viewport names its scroll timeline `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). To read it outside the root, as the Table’s scroll cue does, scope that name on your own element and set the root’s `timeline-scope` to `none`.
+To follow the scrolling from outside the root, as the Table’s hint that there is more does, use its scroll timeline: `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). Name it in `timeline-scope` on an element of yours, and set the root’s own `timeline-scope` to `none`.
 
 ## System
 
@@ -48,7 +54,7 @@ The viewport names its scroll timeline `--scroll-area-inline` (`wide`, `rail`) o
 
 <Rule id="SCROLL-AREA-2">**A 2 px rule marks each side that hides more.** It goes when that end is reached. Nothing fades out at an edge.</Rule>
 
-<Rule id="SCROLL-AREA-3">**A scrollbar never moves what it scrolls.** A `panel` keeps room for it from the first paint, so a list that grows or is filtered stays where it is.</Rule>
+<Rule id="SCROLL-AREA-3">**A scrollbar never moves what it scrolls.** A `panel` keeps room for it from the first paint, where the browser can ([BUILD-13](../../overview/building/page.mdx#BUILD-13)), so a list that grows or is filtered stays where it is.</Rule>
 
 <Rule id="SCROLL-AREA-4">**A box that scrolls can be focused, and has a name.** The arrow keys then scroll it. One with nothing to scroll is no stop for Tab.</Rule>
 
@@ -58,7 +64,7 @@ The viewport names its scroll timeline `--scroll-area-inline` (`wide`, `rail`) o
 
 </Rules>
 
-See also [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open) and [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves unless the reader moved it).
+See also [LAYOUT-6](../../system/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [PRINT-6](../../system/print/page.mdx#PRINT-6) (what is folded prints open) and [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves unless the reader moved it).
 
 ## API Reference
 

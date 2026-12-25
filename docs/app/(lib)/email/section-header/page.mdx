@@ -1,14 +1,20 @@
 # Section Header
 
-The opener of an email section: the eyebrow or kicker, the heading, the lede and where to go next, in the web Section Header’s builds.
+The top of a part of an email: what it is, its heading, why it matters, and where to see more.
+
+import { DemoEmailSectionHeaderBasic } from './demos/basic'
+
+<DemoEmailSectionHeaderBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SectionHeader } from '@fairgarden/design/email/section-header'
 ```
 
-Place it in a Section. Actions in `children` are email Buttons, which wrap as they fit. The `trailed` kicker has no trail, and there are no `anchored` and `topic` kinds.
+Place it in a [Section](../section/page.mdx). Email Buttons go in it as children. The kinds are the web [Section Header](../../page/section-header/page.mdx)’s, without `anchored` and `topic`, and `trailed` has no trail.
 
-Email clients don’t trim the space above and below a line of text, so the header stands a few px farther from its neighbors than on the web.
+Mail apps keep the space above and below a line of text, so the header stands a few px farther from its neighbors than on the web.
 
 ## Kinds
 
@@ -16,7 +22,12 @@ import { DemoEmailSectionHeaderKinds } from './demos/kinds'
 
 <DemoEmailSectionHeaderKinds.Title />
 
-`editorial` (default) sets the eyebrow over its hairline, `trailed` a display-serif kicker over a centered heading, `scene` centers the heading, lede and pill, and `technical` sets a mono number and a caps label over a rule. `level="module"` makes the heading an `h3` item head in the text color. `seeAll` adds the caps link with its arrow below the lede.
+- **`editorial`** (the default) has a small line in capitals over a rule, then the heading.
+- **`trailed`** has a serif line, with the heading in the middle below it.
+- **`scene`** has everything in the middle.
+- **`technical`** has a mono number and a label over a rule.
+
+`level="module"` is for a heading inside a part, an `h3`. `seeAll` adds a link with an arrow under the lede.
 
 <DemoEmailSectionHeaderKinds />
 
@@ -28,7 +39,7 @@ import { DemoEmailSectionHeaderGrounds } from './demos/grounds'
 
 <DemoEmailSectionHeaderGrounds.Title />
 
-The header resolves its inks where it sits, as on the web: on the night band and in fields every text takes the ground’s ink.
+The header takes the colors of its ground, as on the web. On the night band and in fields every word is in the ground’s ink.
 
 <DemoEmailSectionHeaderGrounds />
 
@@ -44,7 +55,7 @@ The header resolves its inks where it sits, as on the web: on the night band and
 
 </Rules>
 
-See also [Section Header](../../page/section-header/page.mdx) on the web, whose rules hold here too, [LINE-8](../../overview/lines/page.mdx#LINE-8) (an eyebrow takes a rule or a trail, never both) and [TYPE-5](../../overview/typography/page.mdx#TYPE-5) (a heading stands closer to its own text).
+See also [Section Header](../../page/section-header/page.mdx) on the web, whose rules hold here too, [LINE-8](../../system/lines/page.mdx#LINE-8) (an eyebrow takes a rule or a trail, never both) and [TYPE-5](../../system/typography/page.mdx#TYPE-5) (a heading stands closer to its own text).
 
 ## API Reference
 

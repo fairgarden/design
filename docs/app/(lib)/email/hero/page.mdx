@@ -1,18 +1,24 @@
 # Hero
 
-The email’s opening statement and its one `h1`: wayfinding, the display title, the lede and the actions, and a captioned photo, in the web Hero’s type, inks and gaps.
+How an email opens: its title, a line that says why it matters, what to do, and a photo if there is one.
+
+import { DemoEmailHeroBasic } from './demos/basic'
+
+<DemoEmailHeroBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Hero } from '@fairgarden/design/email/hero'
 ```
 
-Place it in a [Section](../section/page.mdx), which is its band and its container. `wayfinding` given as text is set as an eyebrow, and an element passes through as given.
+Place it in a [Section](../section/page.mdx), and use it once: its title is the email’s one `h1`. `wayfinding` is the small line above it. Pass it as text, or as an element of your own.
 
-What differs from the web:
+What differs from the web’s [Hero](../../page/hero/page.mdx):
 
-- the split photo stands under the text at every width;
-- the actions stack below 480 px;
-- there are no `illustrated` and `technical` kinds, entry cards, explore rail or shaped edges, and nothing is laid over the photo.
+- a photo is always under the text, never beside it;
+- the actions stack on a phone;
+- there are no `illustrated` and `technical` kinds, no entry cards and no shaped edges, and nothing lies over the photo.
 
 ## A receipt opens
 
@@ -20,7 +26,7 @@ import { DemoEmailHeroOpening } from './demos/opening'
 
 <DemoEmailHeroOpening.Title />
 
-The editorial hero, type only: the eyebrow, the display title in `--role-heading`, about 20ch, the lede, and a `solid` pill with its outline twin. Pass `transactional` when the hero carries the email’s single `xl` pill.
+Words alone, with a `solid` Button and an outline one. Pass `transactional` when the hero has the email’s one `xl` Button.
 
 <DemoEmailHeroOpening />
 
@@ -32,7 +38,7 @@ import { DemoEmailHeroSplit } from './demos/split'
 
 <DemoEmailHeroSplit.Title />
 
-`kind="split"` sets the text on its ground and the photo as its own figure below it. Below 480 px the photo is inset 8 px. With images blocked, the text reads on its own and the frame keeps the `alt`.
+`kind="split"` sets the photo below the text as a picture of its own. Where images are blocked, the text says everything, and the photo’s frame shows its `alt`.
 
 <DemoEmailHeroSplit />
 
@@ -44,7 +50,7 @@ import { DemoEmailHeroMedia } from './demos/media'
 
 <DemoEmailHeroMedia.Title />
 
-An editorial hero with a `photo` centers its text above the captioned photo.
+An editorial hero with a `photo` has its text in the middle, above the photo and its caption.
 
 <DemoEmailHeroMedia />
 
@@ -64,7 +70,7 @@ An editorial hero with a `photo` centers its text above the captioned photo.
 
 </Rules>
 
-See also [Hero](../../page/hero/page.mdx) on the web, whose rules hold here too, [EMAIL-5](../../overview/email/page.mdx#EMAIL-5) (it reads with images off), [DRAWING-13](../../overview/drawing/page.mdx#DRAWING-13) (nothing is written on a photo) and [PRINT-11](../../overview/print/page.mdx#PRINT-11) (a photo prints gray, and a decorative one not at all).
+See also [Hero](../../page/hero/page.mdx) on the web, whose rules hold here too, [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (it reads with images off), [DRAWING-13](../../system/drawing/page.mdx#DRAWING-13) (nothing is written on a photo) and [PRINT-11](../../system/print/page.mdx#PRINT-11) (a photo prints gray, and a decorative one not at all).
 
 ## API Reference
 

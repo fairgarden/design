@@ -1,6 +1,12 @@
 # Account Menu
 
-Who is signed in, from every page: the avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx), opening a panel with their name, their links, the way out and how this browser shows the site.
+Who is signed in, on every page: an avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx) that opens their name, their links and the way out.
+
+import { DemoAccountMenuBasic } from './demos/basic'
+
+<DemoAccountMenuBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -13,7 +19,7 @@ import {
 } from '@fairgarden/design/navigation/account-menu'
 ```
 
-Put it in the Navigation Bar’s `search` slot, the icon buttons at the bar’s end. `avatar` takes an `AvatarImage` and its initials. Without one the person glyph stands in. Following a link closes the panel, so a client-side router never leaves it open over the next page.
+Put it in the Navigation Bar’s `search` slot, with the icon buttons at the bar’s end. `avatar` takes an `AvatarImage` and its initials. Without one, a person glyph stands in. Following a link closes the panel, so it never stays open over the next page.
 
 ## Signed in
 
@@ -21,7 +27,9 @@ import { DemoAccountMenuSignedIn } from './demos/signed-in'
 
 <DemoAccountMenuSignedIn.Title />
 
-`AccountMenuLinks` holds the person’s links as rows, then `AccountMenuAction`, a form that posts to its `action`. `AccountMenuPreferences` follows under a rule, each `AccountMenuPreference` naming its control. The app keeps the choices themselves: a language in a cookie, a theme that never reloads the page.
+`AccountMenuLinks` holds the person’s links, and `AccountMenuAction` after them is a form that posts to its `action`, such as signing out.
+
+`AccountMenuPreferences` comes last, under a rule: how this browser shows the site. Each `AccountMenuPreference` names its control. The app keeps the choices itself: a language in a cookie, a theme that never reloads the page.
 
 <DemoAccountMenuSignedIn />
 
@@ -43,7 +51,7 @@ import { DemoAccountMenuSignedIn } from './demos/signed-in'
 
 </Rules>
 
-See also [PAGE-4](../../overview/guidelines/page.mdx#PAGE-4) (the bar is the same on every page), [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (the panel is a `white` ground of its own) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (it is left out on paper).
+See also [PAGE-4](../../overview/guidelines/page.mdx#PAGE-4) (the header is the same on every page), [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (the panel is a `white` ground of its own) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 

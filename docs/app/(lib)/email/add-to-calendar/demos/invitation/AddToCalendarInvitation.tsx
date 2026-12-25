@@ -2,7 +2,7 @@ import * as React from 'react'
 import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
 import { Email } from '@fairgarden/design/email/email'
 import { Section } from '@fairgarden/design/email/section'
-import { SpecList, SpecListItem } from '@fairgarden/design/email/spec-list'
+import { SpecGrid, SpecGridItem } from '@fairgarden/design/email/spec-grid'
 import { Text } from '@fairgarden/design/email/text'
 
 export const event = {
@@ -24,10 +24,10 @@ export function AddToCalendarInvitation({ fileHref = 'https://example.org/events
       <Section gap={5}>
         <Text type="h2">Spring work day</Text>
         <Text>Bring gloves; we have tools, coffee and seedlings for every plot.</Text>
-        <SpecList>
-          <SpecListItem label="When">{eventTime(event, { locale: 'en-US' })}</SpecListItem>
-          <SpecListItem label="Where">{event.location}</SpecListItem>
-        </SpecList>
+        <SpecGrid label="Event details">
+          <SpecGridItem label="When">{eventTime(event, { locale: 'en-US' })}</SpecGridItem>
+          <SpecGridItem label="Where">{event.location}</SpecGridItem>
+        </SpecGrid>
         <AddToCalendar
           event={event}
           googleLabel="Google Calendar"

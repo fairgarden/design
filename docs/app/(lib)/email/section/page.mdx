@@ -1,24 +1,20 @@
 # Section
 
-The email’s column: a band’s content at the email’s width, inset by the page margin, its children stacked.
+The column of an email: it holds what you write, keeps the margins, and sets the space between things.
+
+import { DemoEmailSectionDensity } from './demos/density'
+
+<DemoEmailSectionDensity />
+
+[See Demo](./demos/density/)
 
 ```tsx
 import { Section } from '@fairgarden/design/email/section'
 ```
 
-It is for email only. A Section centers a column of at most 552 px, the 600 px email less a margin of 24 px at each side (16 px below 480 px). It stacks its children with `gap` between them, 16 px by default. `density` sets the space above and below: `compact` 32 px, `default` 56 px, `spacious` 80 px.
+The column is at most 552 px wide: the email’s 600 px, less a margin of 24 px at each side, or 16 px on a phone. `gap` is the space between its children, 16 px by default. `density` is the space above and below: `compact` 32 px, `default` 56 px, `spacious` 80 px.
 
-Place Sections directly in [Email](../email/page.mdx), or in a band [Ground](../ground/page.mdx).
-
-## Density and gap
-
-import { DemoEmailSectionDensity } from './demos/density'
-
-<DemoEmailSectionDensity.Title />
-
-<DemoEmailSectionDensity />
-
-[See Demo](./demos/density/)
+Place Sections directly in [Email](../email/page.mdx), or in a band [Ground](../ground/page.mdx). To group a few things closer together inside one, use a [Stack](../stack/page.mdx).
 
 ## System
 
@@ -30,7 +26,7 @@ import { DemoEmailSectionDensity } from './demos/density'
 
 </Rules>
 
-See also [EMAIL-2](../../overview/email/page.mdx#EMAIL-2) (bands are the only children of `Email`), [LAYOUT-9](../../overview/layout/page.mdx#LAYOUT-9) (what belongs together stands nearer) and [LAYOUT-2](../../overview/layout/page.mdx#LAYOUT-2) (bands reach the edges, and content never does).
+See also [EMAIL-2](../../system/email/page.mdx#EMAIL-2) (bands are the only children of `Email`), [LAYOUT-9](../../system/layout/page.mdx#LAYOUT-9) (what belongs together stands nearer) and [LAYOUT-2](../../system/layout/page.mdx#LAYOUT-2) (bands reach the edges, and content never does).
 
 ## API Reference
 

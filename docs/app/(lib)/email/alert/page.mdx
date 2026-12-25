@@ -1,12 +1,18 @@
 # Alert
 
-The inline status block for email: start bar, status glyph, word lead, message and an optional action.
+A message inside an email about something that happened or has to be put right: a payment failed, a date moved.
+
+import { DemoEmailAlertBasic } from './demos/basic'
+
+<DemoEmailAlertBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Alert } from '@fairgarden/design/email/alert'
 ```
 
-It sits on the ground: a 3 px start bar and the status glyph in the status color, and a bold lead that runs into the message. It needs a `status` and words. Without them it renders nothing.
+`status` is required, and so are the words. Without them it renders nothing. The bold start (`title`) runs into the message.
 
 ## Statuses
 
@@ -14,7 +20,7 @@ import { DemoEmailAlertStatuses } from './demos/statuses'
 
 <DemoEmailAlertStatuses.Title />
 
-`info` (○), `success` (●), `warning` (▲) and `danger` (◆) set the glyph and the status scale (indigo, green, amber, red), which colors the bar and the glyph.
+Each status has a shape and a color of its own: info ○ indigo, success ● green, warning ▲ amber, danger ◆ red.
 
 <DemoEmailAlertStatuses />
 
@@ -26,7 +32,7 @@ import { DemoEmailAlertAction } from './demos/action'
 
 <DemoEmailAlertAction.Title />
 
-`action` sits 12 px under the message.
+`action` is one thing to do about it, under the message.
 
 <DemoEmailAlertAction />
 
@@ -42,7 +48,7 @@ import { DemoEmailAlertAction } from './demos/action'
 
 </Rules>
 
-See also [Alert](../../feedback/alert/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [Alert](../../feedback/alert/page.mdx) on the web, whose rules hold here too, and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 

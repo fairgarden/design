@@ -1,12 +1,18 @@
 # Meter
 
-A Base UI Meter for a measured value in a known range: storage used, strength, a level on an ordinal scale.
+How much of something there is, out of a known whole: storage used, seats taken, a password’s strength.
+
+import { DemoMeterBasic } from './demos/basic'
+
+<DemoMeterBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Meter, MeterPanel } from '@fairgarden/design/feedback/meter'
 ```
 
-For a task under way use [Progress](../progress/page.mdx), and for a number with no upper limit a [Stat](../../data/stat/page.mdx).
+For something under way use [Progress](../progress/page.mdx), and for a number with no upper limit a [Stat](../../data/stat/page.mdx).
 
 ## Kinds in a meter panel
 
@@ -14,12 +20,12 @@ import { DemoMeterKinds } from './demos/kinds'
 
 <DemoMeterKinds.Title />
 
-- **`bar`** is the default: an outlined 8 px track with a solid indicator. `threshold` draws a 12 px tick across it at a limit, and `status` with `statusText` says that the value is near or past it.
-- **`steps`** draws one outlined 12 px cell per unit.
-- **`ordinal`** is a 1 px scale with a tick and caps label per stop (`stops`). The active stop is bold, one step larger and pointed to by an outlined triangle.
-- **`ring`** is a 2 px arc beside its value.
+- **`bar`** is the default. `threshold` draws a tick across it at a limit, and `status` with `statusText` says that the value is near it or past it.
+- **`steps`** draws one cell for each unit.
+- **`ordinal`** is a scale of named levels (`stops`), with the current one pointed to.
+- **`ring`** is an arc beside its value.
 
-`MeterPanel` stacks meters and is their container.
+`MeterPanel` stacks several meters. In a form, such as for a password’s strength, a Meter goes right under its field’s box, and its status word in the field’s description too.
 
 <DemoMeterKinds phone />
 
@@ -45,7 +51,7 @@ import { DemoMeterKinds } from './demos/kinds'
 
 </Rules>
 
-See also [DATA-1](../../overview/information/page.mdx#DATA-1) (say it in a word or a number first), [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign) and [PRINT-4](../../overview/print/page.mdx#PRINT-4) (nothing that matters is only a fill).
+See also [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a word or a number first), [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign) and [PRINT-4](../../system/print/page.mdx#PRINT-4) (nothing that matters is only a fill).
 
 ## API Reference
 

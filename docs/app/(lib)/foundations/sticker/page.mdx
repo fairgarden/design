@@ -1,12 +1,18 @@
 # Sticker
 
-Hand art with a die-cut halo: an 8 px face around the drawing’s silhouette that lifts it off any ground without a shadow, a tint or a blur.
+A small hand drawing with a white cut-out edge around it, like a die-cut sticker, which stands out on any ground.
+
+import { DemoStickerBasic } from './demos/basic'
+
+<DemoStickerBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Sticker, StickerDetail } from '@fairgarden/design/foundations/sticker'
 ```
 
-Pass the asset’s `viewBox`, its halo path and its line art. The Sticker fills the halo with the face color and strokes the art in the heading ink, at the silhouette weight. Wrap interior lines in `StickerDetail` for the lighter weight, and give ink-spot parts `fill="currentColor"`.
+Pass the drawing’s `viewBox`, the `<path>` of its cut edge (`halo`) and its lines. The Sticker fills the halo and strokes the lines in the heading ink. Wrap the lines inside the drawing in `StickerDetail`, which are lighter, and give solid spots of ink `fill="currentColor"`.
 
 For a glyph in the interface use [Icon](../icon/page.mdx), and for a drawing people have to read a [Figure](../../data/figure/page.mdx).
 
@@ -16,19 +22,19 @@ import { DemoStickerSizes } from './demos/sizes'
 
 <DemoStickerSizes.Title />
 
-The two sizes, `s` and `l`, each with its own pair of strokes. `bare` drops the halo and draws the art in the surrounding ground’s heading ink, with open counters.
+There are two sizes, `s` and `l`, each with its own pair of strokes. `bare` leaves out the halo and draws the art in the ink of the ground it is on.
 
 <DemoStickerSizes />
 
 [See Demo](./demos/sizes/)
 
-## On paper, rose, forest and leaf
+## On grounds
 
 import { DemoStickerGrounds } from './demos/grounds'
 
 <DemoStickerGrounds.Title />
 
-One asset on four grounds. A sticker is its own `white` scope, so it looks the same on each.
+One drawing on four grounds. A sticker is its own `white` face, so it looks the same on each.
 
 <DemoStickerGrounds />
 
@@ -52,7 +58,7 @@ One asset on four grounds. A sticker is its own `white` scope, so it looks the s
 
 </Rules>
 
-See also [DRAWING-9](../../overview/drawing/page.mdx#DRAWING-9) (one sticker to a scene), [DRAWING-6](../../overview/drawing/page.mdx#DRAWING-6) (no words inside a drawing) and [SURFACE-13](../../overview/surfaces/page.mdx#SURFACE-13) (never on a photograph).
+See also [DRAWING-9](../../system/drawing/page.mdx#DRAWING-9) (one sticker to a scene), [DRAWING-6](../../system/drawing/page.mdx#DRAWING-6) (hand art has no words in it) and [SURFACE-13](../../system/surfaces/page.mdx#SURFACE-13) (never on a photograph).
 
 ## API Reference
 
@@ -79,7 +85,7 @@ export const metadata =
         {
           /* file://./../../../../public/foundations/sticker/demos/grounds.png */
           url: '/foundations/sticker/demos/grounds.png',
-          alt: 'Sticker: on paper, rose, forest and leaf',
+          alt: 'Sticker: on grounds',
         },
       ],
     },

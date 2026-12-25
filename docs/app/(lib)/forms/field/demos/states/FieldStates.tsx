@@ -16,12 +16,12 @@ export function FieldStates() {
     <div className={styles.stack}>
       <Field>
         <FieldLabel>Email Address</FieldLabel>
-        <Input type="email" placeholder="Email address…" />
+        <Input type="email" autoComplete="email" placeholder="Email address…" />
         <FieldDescription>We send one trail report a month.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel marker="(optional)">Phone Number</FieldLabel>
-        <Input type="tel" />
+        <Input type="tel" autoComplete="tel" />
       </Field>
       <Field invalid>
         <FieldLabel>Postal Code</FieldLabel>

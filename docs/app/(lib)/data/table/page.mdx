@@ -1,6 +1,12 @@
 # Table
 
-The same facts about several things, in rows and columns: heavy rules at its top and bottom, one under its header, hairlines between its rows. For facts about one thing use a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx), for things to open one after another [Index Rows](../../content/index-rows/page.mdx), and for cells people edit an [Editable Table](../editable-table/page.mdx).
+The same facts about several things, in rows and columns, to compare.
+
+import { DemoTableBasic } from './demos/basic'
+
+<DemoTableBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,7 +21,9 @@ import {
 } from '@fairgarden/design/data/table'
 ```
 
-Give a column header its unit (“Length (km)”), and make the first cell of each row a `TableHeaderCell`. Mark a column of numbers `numeric`. [Information design](../../overview/information/page.mdx#tables) shows every line a table draws, and how to choose its `strategy` for narrow widths.
+Give a column header its unit (“Length (km)”), make the first cell of each row a `TableHeaderCell`, and mark a column of numbers `numeric`.
+
+For facts about one thing use a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx), for things to open one after another [Index Rows](../../content/index-rows/page.mdx), and for cells people edit an [Editable Table](../editable-table/page.mdx). [Information design](../../system/information/page.mdx#tables) shows every line a table draws, and how to choose its `strategy` for narrow widths.
 
 ## Records, sorting and totals
 
@@ -23,7 +31,7 @@ import { DemoTableRecords } from './demos/records'
 
 <DemoTableRecords.Title />
 
-`strategy="stack"` is the default, for records. Below 768 px of the table’s own width each row becomes a block: its row header, then a leader list of header and value. A header with `sort` and `onSort` becomes a Button and carries `aria-sort`. `TableFoot` opens with the double hairline over a total.
+`strategy="stack"` is the default, for records. Below 768 px of the table’s own width each row becomes a block: its row header, then a line for each column. A header with `sort` and `onSort` is a Button that sorts. `TableFoot` is for a total, under a double line.
 
 <DemoTableRecords phone />
 
@@ -35,7 +43,10 @@ import { DemoTableCadence } from './demos/cadence'
 
 <DemoTableCadence.Title />
 
-A body of more than ten rows changes its hairlines for dotted rules by itself, with a solid one after every fifth row. `selected`, a checked Checkbox in the row’s first cell, or being the target of a link marks a row. `inactive` mutes one. `strategy="fit"` keeps a table of up to four short columns as a table at every width.
+A body of more than ten rows takes dotted lines by itself, with a solid one after every fifth row, to help the eye across.
+
+- A row is marked when it is `selected`, when the Checkbox in its first cell is checked, or when a link went to it. `inactive` mutes one.
+- `strategy="fit"` keeps a table of up to four short columns as a table at every width.
 
 <DemoTableCadence phone />
 
@@ -47,12 +58,12 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <DemoTableMatrix.Title />
 
-`grid` draws the full grid of a matrix, with marks in centered cells and a legend in the notes. The other two strategies are for tables like it:
+`grid` draws every line of a matrix, for marks in cells, with a legend in the notes. The other two strategies are for tables like it:
 
-- **`strategy="scroll"`** pins the first column. A 2 px rule marks its edge once columns scroll under it, and `scrollCue` shows only while there is more to scroll to.
+- **`strategy="scroll"`** scrolls sideways and keeps the first column in place. `scrollCue` says that there is more, while there is.
 - **`strategy="prioritize"`** hides the cells marked `optional` behind a Button, named by `showAllLabel` and `showFewerLabel`.
 
-`density="compact"` tightens the padding. Without the prop a table follows the Ground around it, so `density="compact"` on a Ground makes every table inside compact.
+`density="compact"` tightens the rows. On a [Ground](../../foundations/ground/page.mdx) it does so for every table inside.
 
 <DemoTableMatrix phone />
 
@@ -70,11 +81,11 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <Rule id="TABLE-4">**A header that sorts keeps its caps and gains ▲ or ▼.** The glyph follows the label, except over numbers. There it leads, so the label still ends on their edge.</Rule>
 
-<Rule id="TABLE-5">**A selected row has a 3 px bar at its start.** An inactive one is in the muted ink, with a word in the row that says so. Neither gets a fill.</Rule>
+<Rule id="TABLE-5">**A selected row has a 3 px bar at its start.** Elsewhere that bar marks a place ([STATE-4](../../system/states/page.mdx#STATE-4)), but a row has no edge to make heavier. An inactive one is in the muted ink, with a word in the row that says so. Neither gets a fill.</Rule>
 
 <Rule id="TABLE-6">**A row somebody can press is at least 44 px tall.** `interactive` sets that, and a stronger rule between the rows.</Rule>
 
-<Rule id="TABLE-7">**In a solid field it has five rows at most.** `onSolid` dots the rules between its rows. That is the one table that may leave a page ground ([BAND-2](../../overview/grounds/page.mdx#BAND-2)), since five rows read as one short fact.</Rule>
+<Rule id="TABLE-7">**In a solid field it has five rows at most.** `onSolid` dots the rules between its rows. That is the one table that may leave a page ground ([BAND-2](../../system/grounds/page.mdx#BAND-2)), since five rows read as one short fact.</Rule>
 
 <Rule id="TABLE-8">**A compact table has rows of 32 px and stronger rules.** Use it for many rows that are scanned, never to fit more columns on a phone.</Rule>
 
@@ -82,7 +93,7 @@ import { DemoTableMatrix } from './demos/matrix'
 
 </Rules>
 
-See also [DATA-8](../../overview/information/page.mdx#DATA-8) (rules, never stripes), [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers line up at the end), [DATA-10](../../overview/information/page.mdx#DATA-10) (no blank cells) and [LAYOUT-12](../../overview/layout/page.mdx#LAYOUT-12) (density belongs to a module).
+See also [DATA-8](../../system/information/page.mdx#DATA-8) (rules, never stripes), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end), [DATA-10](../../system/information/page.mdx#DATA-10) (no blank cells) and [LAYOUT-12](../../system/layout/page.mdx#LAYOUT-12) (density belongs to a module).
 
 ## API Reference
 

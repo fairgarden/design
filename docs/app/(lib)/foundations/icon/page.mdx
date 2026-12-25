@@ -1,24 +1,20 @@
 # Icon
 
-A Material Symbols Rounded UI icon, drawn as inline SVG and filled in `currentColor`, so it takes the ink of the part it sits in.
+A Material Symbols Rounded UI icon, drawn as inline SVG in `currentColor`, so it takes the ink of the part it sits in.
+
+import { DemoIconSizes } from './demos/sizes'
+
+<DemoIconSizes />
+
+[See Demo](./demos/sizes/)
 
 ```tsx
 import { Icon } from '@fairgarden/design/foundations/icon'
 ```
 
-Icons are per-icon SVG paths generated from `@material-symbols/svg-400` to `svg-700`, so there is no icon font to load. Give an icon a `label` when it stands alone; beside a visible label or inside a named control, omit it and the icon is hidden from assistive technology.
+`name` is the glyph’s Material Symbols name, one of [the inventory](#the-inventory). Give an icon a `label` when it stands alone. Beside a visible label, or inside a control that has a name, leave the label out, and the icon is hidden from assistive technology. The paths come from `@material-symbols/svg-400` to `svg-700`, so there is no icon font to load.
 
-## Size tiers
-
-import { DemoIconSizes } from './demos/sizes'
-
-<DemoIconSizes.Title />
-
-At the default text size `inline` is 16 px, `tag` 20 px and `block` 36 px. Each tier draws the Material Symbols weight whose stroke matches its line weight.
-
-<DemoIconSizes />
-
-[See Demo](./demos/sizes/)
+At the default text size `inline` is 16 px, `tag` 20 px and `block` 36 px. A larger icon is drawn with a heavier line, to match the lines around it.
 
 ## Weights
 
@@ -26,9 +22,9 @@ import { DemoIconWeights } from './demos/weights'
 
 <DemoIconWeights.Title />
 
-`weight="emphasis"` draws the next stroke weight at the same size.
+`weight="emphasis"` draws the next heavier line at the same size.
 
-| Tier | Size | Target stroke | Rest weight | Emphasis weight |
+| `size` | At the default text size | Target stroke | Rest weight | Emphasis weight |
 | --- | --- | --- | --- | --- |
 | `inline` | 16 px | `--border-size-1-25` | 600 (1.32 px) | 700 (1.57 px) |
 | `tag` | 20 px | `--border-size-1-5` | 500 (1.42 px) | 700 (1.96 px) |
@@ -46,7 +42,7 @@ import { DemoIconHover } from './demos/hover'
 
 <DemoIconHover.Title />
 
-Give the control the `iconHost` class and the icon `weight="interactive"`. The icon swaps to its emphasis weight while the control is hovered or pressed, or has what it opens open. In a CSS module, compose the class instead:
+Give the control the `iconHost` class and the icon `weight="interactive"`. The icon then takes its heavier line while the control is hovered, pressed or has something open. In a CSS module, compose the class instead:
 
 ```css filename=close-button.module.css
 .base {
@@ -64,7 +60,47 @@ import { DemoIconInventory } from './demos/inventory'
 
 <DemoIconInventory.Title />
 
-The UI inventory, by Material Symbols name. [Drawing and icons](../../overview/drawing/page.mdx#icons) says which meanings are easy to mix up. Two more pairs: `history` opens past versions and `difference` compares two of them, `comment` is what was said of something and `add_comment` says something of it.
+The UI inventory, by Material Symbols name. Each glyph means one thing, and a new one gets its line here before it is used:
+
+| Glyph | Means |
+| --- | --- |
+| `search` | Search |
+| `arrow_forward` | Submit what was typed |
+| `arrow_upward`, `arrow_downward` | Move up, move down. `arrow_upward` is also “Back to top” |
+| `chevron_right`, `chevron_left` | Go on or into, go back |
+| `expand_more` | Opens a list or a menu |
+| `check`, `circle` | Chosen: any number of them, or one alone |
+| `add`, `remove` | One more, one less. `add` also leads a Button that adds something, and both are the signs of an Accordion’s `plusminus` |
+| `close` | Take out of view, clear, take off a list |
+| `delete` | End a thing for good |
+| `undo`, `restart_alt` | Take back the last act, put everything back as it was |
+| `menu` | The site’s menu |
+| `more_horiz` | The rest of these |
+| `more_vert` | The actions of a Code Block or a Demo, and nothing else |
+| `help` | A hint is here |
+| `edit`, `settings` | Change this, set it up |
+| `visibility` | Look without changing |
+| `history`, `difference` | Past versions, two versions compared |
+| `comment`, `add_comment` | What was said of something, say something of it |
+| `send` | Send it on, such as a message or a draft for review |
+| `print` | Print this record |
+| `download`, `upload`, `attach_file` | Take a file, give one, add one to a message |
+| `content_copy`, `link` | Copy the thing itself, copy a link to it |
+| `open_in_new` | Opens in a new tab |
+| `filter_list` | Filters |
+| `drag_indicator` | Can be dragged to another place |
+| `calendar_today`, `event` | Pick a date, something with a date |
+| `person`, `notifications` | The account, what is new |
+| `folder`, `folder_open`, `description` | A folder closed and open, a file or a page |
+| `widgets`, `deployed_code`, `format_h2`, `format_h3` | Search results: a component, an export, a section, a subsection |
+| `left_panel_close`, `left_panel_open` | Fold and unfold the sidebar |
+| `zoom_in`, `zoom_out`, `recenter` | Zoom a map, back to the start |
+| `play_arrow`, `pause` | Play, pause |
+| `mail` | The newsletter |
+| `mobile` | See it at a phone’s width |
+| `smart_toy` | An AI agent |
+
+A glyph that stands for a subject, such as a topic’s [Tag](../../feedback/tag/page.mdx), means that subject everywhere, and never takes one of these. A cell of a [Feature Grid](../../content/feature-grid/page.mdx) takes one only where its heading says what the glyph means, as `download` over “Take the map”. [Drawing and icons](../../system/drawing/page.mdx#icons) says which are easy to mix up.
 
 Glyphs that point along the inline axis (`arrow_forward`, `chevron_left`, `chevron_right`, `open_in_new`, `left_panel_close`, `left_panel_open`, `send`, `undo`) mirror in right-to-left layouts. `directional` mirrors another, or keeps one of these as it is drawn.
 
@@ -96,7 +132,7 @@ The same icon on three grounds. It follows the ground and the page mode without 
 
 <Rule id="ICON-4">**Only `circle` is a filled glyph.** It is the ● of a choice. Every other icon is an outline in every state.</Rule>
 
-<Rule id="ICON-5">**In a control it thickens under a pointer, and nothing else.** It keeps its color and its size. While the control is disabled or busy it stays as it is.</Rule>
+<Rule id="ICON-5">**In a control its line gets heavier under a pointer, and nothing else changes.** It keeps its color and its size. While the control is disabled or busy it stays as it is.</Rule>
 
 <Rule id="ICON-6">**It has no color of its own.** There is no `primary` or `secondary`: it takes the ink of the part it stands in. To change it, give that part another role.</Rule>
 
@@ -104,7 +140,7 @@ The same icon on three grounds. It follows the ground and the page mode without 
 
 </Rules>
 
-See also [DRAWING-11](../../overview/drawing/page.mdx#DRAWING-11) (one glyph has one meaning), [DRAWING-14](../../overview/drawing/page.mdx#DRAWING-14) (an icon beside a label is hidden from a screen reader) and [LOCALE-8](../../overview/localization/page.mdx#LOCALE-8) (what points along the text mirrors).
+See also [DRAWING-11](../../system/drawing/page.mdx#DRAWING-11) (one glyph has one meaning), [DRAWING-14](../../system/drawing/page.mdx#DRAWING-14) (an icon beside a label is hidden from a screen reader) and [LOCALE-8](../../system/localization/page.mdx#LOCALE-8) (what points along the text mirrors).
 
 ## API Reference
 

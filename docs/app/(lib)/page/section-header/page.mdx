@@ -1,12 +1,20 @@
 # Section Header
 
-The top of a band or a module: what kind of thing it is (the eyebrow), what it says (the heading), why it matters (the lede) and where to go next (“See all”). A page opens with a [Hero](../hero/page.mdx), and an app’s record with a [Record Header](../record-header/page.mdx).
+The top of a band or of a part of one: what it is, its heading, why it matters, and where to see more.
+
+import { DemoSectionHeaderBasic } from './demos/basic'
+
+<DemoSectionHeaderBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { SectionHeader } from '@fairgarden/design/page/section-header'
 ```
 
-`level` says whether it opens a band (the default) or a module inside one. Pass `headingId`, and name the band with it through `aria-labelledby`.
+Only the heading is needed. The rest is a small line above it (the eyebrow), a sentence below it (the lede), and a “See all” link. `level` says whether it opens a band (the default) or a module inside one. Pass `headingId`, and name the band with it through `aria-labelledby`.
+
+A page opens with a [Hero](../hero/page.mdx), and an app’s record with a [Record Header](../record-header/page.mdx).
 
 ## Kinds
 
@@ -16,9 +24,9 @@ import { DemoSectionHeaderKinds } from './demos/kinds'
 
 | `kind` | What it is |
 | --- | --- |
-| `editorial` (default) | The eyebrow over its hairline, then the heading |
-| `trailed` | A serif kicker led in by the dashed trail, the heading centered below |
-| `scene` | The heading, the lede and a pill, all centered |
+| `editorial` (default) | A small line in capitals over a rule, then the heading |
+| `trailed` | A serif line led in by the dashed trail, with the heading in the middle below it |
+| `scene` | The heading, the lede and a button, all in the middle |
 | `anchored` | A sticker drawing that sits on the heading |
 | `technical` | A mono section number and a caps label over a rule |
 | `topic` | A topic tag above the heading |
@@ -35,7 +43,7 @@ import { DemoSectionHeaderGrounds } from './demos/grounds'
 
 <DemoSectionHeaderGrounds.Title />
 
-On a page ground the heading takes the ground’s own hue at step 12, and the trail its accent. On the night band every word takes the one light ink.
+On a page ground the heading takes the darkest ink of the ground’s own hue, and the trail its accent. On the night band every word takes the one light ink.
 
 <DemoSectionHeaderGrounds />
 
@@ -47,11 +55,11 @@ On a page ground the heading takes the ground’s own hue at step 12, and the tr
 
 <Rule id="SECTION-HEADER-1">**Every band and every module opens with one.** Its parts keep their order: the eyebrow, the heading, the lede, then “See all”.</Rule>
 
-<Rule id="SECTION-HEADER-2">**The heading says something, and the eyebrow only sorts it.** “Trails” is an eyebrow, and “Walk the river before it freezes” a heading. An eyebrow is never the only heading.</Rule>
+<Rule id="SECTION-HEADER-2">**The heading says something, and the eyebrow only sorts it.** “Trails” is an eyebrow, and “Walk the river before it freezes” a heading. An eyebrow is never the only heading. A heading has one eyebrow, never two.</Rule>
 
 <Rule id="SECTION-HEADER-3">**A band’s heading is an `h2`, and a module’s an `h3`.** The first is a section head in `--role-heading`, the second an item head in `--primary12`.</Rule>
 
-<Rule id="SECTION-HEADER-4">**An eyebrow is in the text ink, never the accent.** It stands 14 px over its rule, and the heading 19 px under it. That rule is the band’s seam too, so it needs no other.</Rule>
+<Rule id="SECTION-HEADER-4">**An eyebrow is in the text ink, never the accent.** It stands 14 px over its rule, and the heading 19 px under it. Both gaps are a few pixels wider where the browser can’t trim a line to its letters ([BUILD-13](../../overview/building/page.mdx#BUILD-13)). That rule is the band’s seam too, so it needs no other.</Rule>
 
 <Rule id="SECTION-HEADER-5">**Only `trailed` and `scene` center their heading.** Every other kind starts at the band’s start edge.</Rule>
 
@@ -61,7 +69,7 @@ On a page ground the heading takes the ground’s own hue at step 12, and the tr
 
 </Rules>
 
-See also [LINE-8](../../overview/lines/page.mdx#LINE-8) (a rule or a trail, never both), [TYPE-5](../../overview/typography/page.mdx#TYPE-5) (a heading stands closer to its own text) and [BAND-1](../../overview/grounds/page.mdx#BAND-1) (a section changes by its ground or its heading).
+See also [LINE-8](../../system/lines/page.mdx#LINE-8) (a rule or a trail, never both), [TYPE-5](../../system/typography/page.mdx#TYPE-5) (a heading stands closer to its own text) and [BAND-1](../../system/grounds/page.mdx#BAND-1) (a section changes by its ground or its heading).
 
 ## API Reference
 

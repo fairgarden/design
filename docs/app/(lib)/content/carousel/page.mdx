@@ -1,12 +1,20 @@
 # Carousel
 
-Secondary items in short horizontal space: similar species, related products, photo sets. Base UI has no carousel, so it is composed from a Scroll Area in its `rail` kind (the track, whose native scrollbar is the position rail), a list of slides, Previous and Next buttons and a polite count.
+A row of cards or photos that scrolls sideways, for what is good to see but not essential: similar species, related products, a set of photos.
+
+import { DemoCarouselBasic } from './demos/basic'
+
+<DemoCarouselBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Carousel, CarouselPhoto, CarouselSlide } from '@fairgarden/design/content/carousel'
 ```
 
-The track, its slides and their scrolling need no script. The buttons, the count, and the arrow, Home and End keys on the focused track are the script’s, and nothing moves when it loads.
+It is a [Scroll Area](../../data/scroll-area/page.mdx) with Previous and Next buttons and a count. `trackLabel` names it, and `controlLabels` its buttons. It scrolls without JavaScript. The buttons, the count and the arrow, Home and End keys come once its scripts run, and nothing moves when they do.
+
+For things people have to see or compare, use a [Card Grid](../card-grid/page.mdx), where nothing is out of sight.
 
 ## Card carousels
 
@@ -14,16 +22,14 @@ import { DemoCarouselCards } from './demos/cards'
 
 <DemoCarouselCards.Title />
 
-`kind="cards"` holds `CarouselSlide`s: image or portrait cards, or with `post` the wider editorial ones. How many show follows the carousel’s own width:
+`kind="cards"` holds `CarouselSlide`s: cards with a picture, or with `post` the wider ones for articles. How many show depends on the carousel’s own width. A part of the next one always shows, so it is plain that there is more:
 
-| Width | Image and portrait cards | `post` cards |
+| Width | Cards | `post` cards |
 | --- | --- | --- |
-| Below 360 px | 1 and a peek | 1 and a peek |
-| From 360 px | 2 and a peek | 1 and a peek |
-| From 768 px | 2 and a peek | 2 and a peek |
-| From 1024 px | 2 and a peek | 3 and a peek |
-
-Without container queries the slides are percentages of the track, so the peek still holds.
+| Below 360 px | 1 and a part | 1 and a part |
+| From 360 px | 2 and a part | 1 and a part |
+| From 768 px | 2 and a part | 2 and a part |
+| From 1024 px | 2 and a part | 3 and a part |
 
 <DemoCarouselCards phone />
 
@@ -35,7 +41,7 @@ import { DemoCarouselPhotos } from './demos/photos'
 
 <DemoCarouselPhotos.Title />
 
-`kind="photos"` holds `CarouselPhoto`s, each with its caption under it. Below 1024 px a slide is about 88% of the track, and a portrait photo is as narrow as its height allows. From 1024 px the slides are a strip of one height. Give each photo its `ratio`, which the strip takes its width from.
+`kind="photos"` holds `CarouselPhoto`s, each with its caption under it. Give each photo its `ratio`. Below 1024 px a photo fills most of the width, and a portrait one is as narrow as its height allows. From 1024 px they are a strip of one height.
 
 <DemoCarouselPhotos phone />
 
@@ -63,7 +69,7 @@ import { DemoCarouselPhotos } from './demos/photos'
 
 </Rules>
 
-See also [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing moves by itself), [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways) and [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open).
+See also [STATE-11](../../system/states/page.mdx#STATE-11) (nothing moves by itself), [LAYOUT-6](../../system/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways) and [PRINT-6](../../system/print/page.mdx#PRINT-6) (what is folded prints open).
 
 ## API Reference
 

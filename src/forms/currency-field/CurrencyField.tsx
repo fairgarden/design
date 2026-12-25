@@ -4,7 +4,7 @@ import * as React from 'react'
 
 import { Toggle } from '../../actions/toggle'
 import { ToggleGroup } from '../../actions/toggle-group'
-import { Field, FieldDescription, FieldLabel } from '../field'
+import { Field, FieldDescription, FieldError, FieldLabel } from '../field'
 import { FieldMessages, hasError, refusedControl } from '../field/messages'
 import { Fieldset, FieldsetLegend } from '../fieldset'
 import { Input } from '../input'
@@ -216,6 +216,10 @@ export type AmountPickerProps = ColorProps &
     otherLabel: React.ReactNode
     /** Said under that field for an amount that can't be read or is under zero, once somebody leaves it: "Enter an amount, such as 40". */
     otherError?: React.ReactNode
+    /** What is wrong and what to do, under the amounts, for as long as you pass it: "Choose an amount". */
+    error?: React.ReactNode
+    /** The first amount's `id`, for a `FormSummary` to link to. */
+    id?: string
     /** Posts the amount under this name. */
     name?: string
     className?: string
@@ -225,12 +229,13 @@ const OTHER = 'other'
 
 /** Preset amounts, an "Other" amount, and a recurring switch. */
 export function AmountPicker(props: AmountPickerProps) {
-  const { label, currency, amounts, value, onValueChange, otherLabel, otherError, name, recurring, onRecurringChange, recurringLabel, recurringStateLabels, primary, secondary, className } = props
+  const { label, currency, amounts, value, onValueChange, otherLabel, otherError, error, id, name, recurring, onRecurringChange, recurringLabel, recurringStateLabels, primary, secondary, className } = props
   const { locale } = useLocale()
   const preset = value != null && amounts.includes(value)
   const [other, setOther] = React.useState(value != null && !preset)
   const picked = other ? OTHER : preset ? String(value) : null
   const legendId = React.useId()
+  const errorId = React.useId()
   const money = (amount: number) =>
     new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: Number.isInteger(amount) ? 0 : undefined }).format(amount)
 
@@ -240,6 +245,7 @@ export function AmountPicker(props: AmountPickerProps) {
       <ToggleGroup
         variant="chip"
         aria-labelledby={legendId}
+        aria-describedby={hasError(error) ? errorId : undefined}
         className={styles.amounts}
         value={picked == null ? [] : [picked]}
         onValueChange={(next: string[]) => {
@@ -254,13 +260,20 @@ export function AmountPicker(props: AmountPickerProps) {
           }
         }}
       >
-        {amounts.map((amount) => (
-          <Toggle key={amount} value={String(amount)}>
+        {amounts.map((amount, index) => (
+          <Toggle key={amount} id={index === 0 ? id : undefined} value={String(amount)}>
             {money(amount)}
           </Toggle>
         ))}
         <Toggle value={OTHER}>{otherLabel}</Toggle>
       </ToggleGroup>
+      {hasError(error) ? (
+        <Field>
+          <FieldError match id={errorId}>
+            {error}
+          </FieldError>
+        </Field>
+      ) : null}
       {preset ? <p className={styles.printed}>{money(value)}</p> : null}
       {other ? (
         <CurrencyField

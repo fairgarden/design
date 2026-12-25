@@ -9,6 +9,7 @@ import { Button } from '../../actions/button'
 import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
 import { cx } from '../../utils/className'
+import { useDockedFoot } from '../../utils/dockedFoot'
 import {
   OverlayScope,
   overlayActionClassName,
@@ -211,7 +212,8 @@ export interface ToastProviderProps {
  * at the bottom viewport edge on --layer-5, a `white` scope with a
  * --border-size-2 --primary12 top rule, content aligned to
  * --fgd-container-content. One toast shows at a time; a queue count
- * (`queueText`) shows while more wait. The page reserves no space for it.
+ * (`queueText`) shows while more wait. The page scrolls what takes focus clear
+ * of it, and has room past its end for one that stays.
  */
 export function ToastProvider(props: ToastProviderProps) {
   const { children, timeout, toastManager, ...viewport } = props
@@ -222,13 +224,13 @@ export function ToastProvider(props: ToastProviderProps) {
       toastManager={toastManager}
     >
       {children}
-      <ToastViewport {...viewport} />
+      <ToastViewport {...viewport} persists={timeout === 0} />
     </BaseToast.Provider>
   )
 }
 
-function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 'toastManager'>) {
-  const { primary, secondary, label, closeLabel, statusLabels, queueText, container } = props
+function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 'toastManager'> & { persists: boolean }) {
+  const { persists, primary, secondary, label, closeLabel, statusLabels, queueText, container } = props
   const { toasts } = BaseToast.useToastManager<ToastData>()
   const scales = overlayScales(primary, secondary)
   const hasToasts = toasts.length > 0
@@ -270,6 +272,7 @@ function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 
               toast={item}
               position={queued.indexOf(item) + 1}
               total={queued.length}
+              passing={(item.timeout ?? (persists ? 0 : TOAST_DURATION)) !== 0}
               closeLabel={closeLabel}
               statusLabels={statusLabels}
               queueText={queueText}
@@ -282,7 +285,7 @@ function ToastViewport(props: Omit<ToastProviderProps, 'children' | 'timeout' | 
 }
 
 function ToastItem(
-  props: { toast: BaseToastObject; position: number; total: number } & Pick<
+  props: { toast: BaseToastObject; position: number; total: number; /** Goes by itself. */ passing: boolean } & Pick<
     ToastProviderProps,
     'closeLabel' | 'statusLabels' | 'queueText'
   >
@@ -291,15 +294,19 @@ function ToastItem(
     toast: item,
     position,
     total,
+    passing,
     closeLabel,
     statusLabels,
     queueText = `${position}/${total}`,
   } = props
   const status = toStatus(item.type)
   const actions = item.data?.actions ?? []
+  const bar = React.useRef<HTMLDivElement | null>(null)
+  // One that waits in the queue isn't drawn, and so has no height.
+  useDockedFoot(bar, 'toast', item.transitionStatus !== 'ending', passing)
 
   return (
-    <BaseToast.Root toast={item} className={toast()}>
+    <BaseToast.Root ref={bar} toast={item} className={toast()}>
       {status ? (
         <StatusGlyph
           {...overlayAttributes}

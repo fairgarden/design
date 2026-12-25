@@ -1,27 +1,23 @@
 # Separator
 
-A horizontal line for email, in the web Separator’s line roles.
+A line between two parts of an email.
+
+import { DemoEmailSeparatorVariants } from './demos/variants'
+
+<DemoEmailSeparatorVariants />
+
+[See Demo](./demos/variants/)
 
 ```tsx
 import { Separator } from '@fairgarden/design/email/separator'
 ```
 
-- `rule`, the default, is a division the reader must find.
-- `hairline` is for where whitespace carries the structure too.
-- `doubleHair` is for totals.
-- `ruleDot` is for a thematic break.
+- **`rule`**, the default, is for a division the reader has to find.
+- **`hairline`** is fainter, for where the space does most of the work.
+- **`doubleHair`** is two thin lines, for totals.
+- **`ruleDot`** is a line with a dot in it, for a change of subject.
 
-Each is a border, which every client draws. There is no `dotted` variant, and no vertical one.
-
-## Variants
-
-import { DemoEmailSeparatorVariants } from './demos/variants'
-
-<DemoEmailSeparatorVariants.Title />
-
-<DemoEmailSeparatorVariants />
-
-[See Demo](./demos/variants/)
+The web [Separator](../../foundations/separator/page.mdx)’s `dotted` variant and vertical lines are not here.
 
 ## System
 
@@ -33,7 +29,7 @@ import { DemoEmailSeparatorVariants } from './demos/variants'
 
 </Rules>
 
-See also [Separator](../../foundations/separator/page.mdx) on the web, whose rules hold here too, and [LINE-1](../../overview/lines/page.mdx#LINE-1) (what divides is solid).
+See also [Separator](../../foundations/separator/page.mdx) on the web, whose rules hold here too, and [LINE-1](../../system/lines/page.mdx#LINE-1) (what divides is solid).
 
 ## API Reference
 

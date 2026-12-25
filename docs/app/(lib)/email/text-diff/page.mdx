@@ -1,26 +1,20 @@
 # Text Diff
 
-What changed between two versions of a text, as a redline in email: an amendment in the notice that asks members to review it.
+What a proposal changes in a text, in the email that asks members to look at it.
+
+import { DemoEmailTextDiffAmendment } from './demos/amendment'
+
+<DemoEmailTextDiffAmendment />
+
+[See Demo](./demos/amendment/)
 
 ```tsx
 import { TextDiff } from '@fairgarden/design/email/text-diff'
 ```
 
-It compares two texts paragraph by paragraph and word by word, as the web Text Diff does: deletions struck through, insertions double-underlined. `split` sets each paragraph’s two versions one above the other, each named, under hairlines.
+Pass the two texts, as to the web [Text Diff](../../content/text-diff/page.mdx). What was taken out is struck through, and what was put in has a double underline. `split` sets a paragraph’s two versions one above the other.
 
-`deletedLabel` and `insertedLabel` head the text as a key, each in its own mark, since an email has no hidden text to say them before each change. Gmail draws the double underline single, still unlike a strike.
-
-## A proposed amendment
-
-import { DemoEmailTextDiffAmendment } from './demos/amendment'
-
-<DemoEmailTextDiffAmendment.Title />
-
-The notice puts the redline between why it changed and the way to comment.
-
-<DemoEmailTextDiffAmendment />
-
-[See Demo](./demos/amendment/)
+`deletedLabel` and `insertedLabel` stand over the text as a key, each in its own mark, since an email can’t say them before each change. Gmail draws the double underline as a single one.
 
 ## System
 
@@ -32,7 +26,7 @@ The notice puts the redline between why it changed and the way to comment.
 
 </Rules>
 
-See also [Text Diff](../../content/text-diff/page.mdx) on the web, whose rules hold here too, and [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign).
+See also [Text Diff](../../content/text-diff/page.mdx) on the web, whose rules hold here too, and [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign).
 
 ## API Reference
 

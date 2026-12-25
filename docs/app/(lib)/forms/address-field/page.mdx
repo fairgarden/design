@@ -1,28 +1,24 @@
 # Address Field
 
-A postal address, in the order its country writes it.
+A postal address, in the parts and the order its country writes them.
+
+import { DemoAddressFieldMailing } from './demos/mailing'
+
+<DemoAddressFieldMailing phone />
+
+[See Demo](./demos/mailing/)
 
 ```tsx
 import { AddressField, addressAutocomplete, addressOrder, type Address } from '@fairgarden/design/forms/address-field'
 ```
 
-It is a [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx) and the fields that country’s addresses have. Give it the `countries` you offer, as their codes, and a name for each field.
+It is a [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx) and the fields that country’s addresses have. Give it the `countries` you offer, as their codes, and a name for each field in `labels`. Every part but the second line and the region is required when you pass `required`.
 
-## A mailing address
+Each field takes its `autocomplete` token, so browsers fill it in. `labels.region` and `labels.postal` can be functions of the country’s code, so that they say “State” or “Province”, “ZIP code” or “Postal code”.
 
-import { DemoAddressFieldMailing } from './demos/mailing'
+`emptyError` says what is missing under a required part, and is given which part it is. `errors` holds what your server found, part by part.
 
-<DemoAddressFieldMailing.Title />
-
-Each field takes its `autocomplete` token, so browsers fill it. `labels.region` and `labels.postal` can be functions of the country’s code, so their names follow it.
-
-`emptyError` says what is missing under a `required` part, given which one it is. `errors` holds what your server found, part by part.
-
-To lay out an address form of your own, `addressOrder(country)` gives the parts in rows and `addressAutocomplete` their tokens.
-
-<DemoAddressFieldMailing phone />
-
-[See Demo](./demos/mailing/)
+To lay out an address form of your own, `addressOrder(country)` returns the parts in rows, and `addressAutocomplete` their tokens.
 
 ## System
 
@@ -40,7 +36,7 @@ To lay out an address form of your own, `addressOrder(country)` gives the parts 
 
 </Rules>
 
-See also [CONTROL-7](../../overview/controls/page.mdx#CONTROL-7) (what an error says), [CONTROL-10](../../overview/controls/page.mdx#CONTROL-10) (which fields may share a row), [CONTROL-5](../../overview/controls/page.mdx#CONTROL-5) (marking the few) and [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (one question, one fieldset).
+See also [CONTROL-7](../../system/controls/page.mdx#CONTROL-7) (what an error says), [CONTROL-10](../../system/controls/page.mdx#CONTROL-10) (which fields may share a row), [CONTROL-5](../../system/controls/page.mdx#CONTROL-5) (marking the few) and [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (one question, one fieldset).
 
 ## API Reference
 

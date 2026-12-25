@@ -36,7 +36,6 @@ export function ProgressKinds() {
         status="danger"
         statusText="Upload failed. Retry"
       />
-      <Progress kind="rail" label="Gallery position" value={3} max={8} formatValue={(_formatted, value) => `${value} of 8`} />
     </div>
   )
 }

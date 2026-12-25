@@ -1,6 +1,12 @@
 # Alert Dialog
 
-Confirms a destructive or irreversible action: a status glyph, a question, one consequence sentence and two named actions.
+Asks before something that can’t be taken back: a question, one sentence on what will happen, and two actions with names.
+
+import { DemoAlertDialogBasic } from './demos/basic'
+
+<DemoAlertDialogBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,9 +21,9 @@ import {
 } from '@fairgarden/design/overlays/alert-dialog'
 ```
 
-It is the [Dialog](../dialog/page.mdx)’s panel, and opens and closes as a Dialog does. `status` is required: `danger` or `warning`. `AlertDialogCancel` is the least destructive action, and takes focus as the alert opens.
+It is the [Dialog](../dialog/page.mdx)’s panel, and opens and closes as a Dialog does. `status` is required, `danger` or `warning`, and `statusLabel` says it in a word.
 
-The confirming action is a `solid` [Button](../../actions/button/page.mdx), with `destructive` if it destroys something. While it runs, give it its “Deleting…” label and keep the alert open.
+`AlertDialogCancel` changes nothing, closes the alert, and has the focus as it opens. The other action is a `solid` [Button](../../actions/button/page.mdx), with `destructive` if it destroys something. Nothing closes the alert after it by itself, so keep `open` in your own state. While the action is at work, change its label to “Deleting…”, and close the alert once it is done.
 
 ## Danger and warning
 
@@ -35,7 +41,13 @@ import { DemoAlertDialogSource } from './demos/source'
 
 <DemoAlertDialogSource.Title />
 
-Not every alert has an `AlertDialogTrigger`: a form’s submit button may ask first, and so may a [Menu](../menu/page.mdx) item, which is gone once it is pressed. Pass `source`, a ref to the control that asked (for an item, the menu’s button). The panel grows out of it and shrinks back onto it, and focus returns to it. Give a button of your own `aria-haspopup="dialog"` and `aria-expanded`, which a trigger sets itself. If the control is hidden, disabled or gone by the time the alert closes, as a row’s own Delete button is, focus goes to the one nearest to where it stood. A dialog that has a trigger as well goes back to whichever opened it. Without a `source` such an alert opens at once. Dialog takes the same prop.
+Not every alert has an `AlertDialogTrigger`. A form’s submit button may ask first, and so may a [Menu](../menu/page.mdx) item, which is gone once it is pressed. Pass the control that asked as `source`, a ref to it; for an item, the menu’s button. The panel grows out of it, and focus returns to it. A button of your own also needs `aria-haspopup="dialog"` and `aria-expanded`, which a trigger sets itself.
+
+- If the control is hidden, disabled or gone by the time the alert closes, as a row’s own Delete button is, focus goes to the one nearest to where it stood.
+- A dialog that has a trigger as well goes back to whichever opened it.
+- Without a `source` such an alert opens at once, with no morph.
+
+Dialog takes the same prop.
 
 <DemoAlertDialogSource />
 
@@ -59,7 +71,7 @@ Not every alert has an `AlertDialogTrigger`: a form’s submit button may ask fi
 
 </Rules>
 
-See also [VOICE-8](../../overview/voice/page.mdx#VOICE-8) (both buttons name the act), [BUTTON-5](../../actions/button/page.mdx#BUTTON-5) (a destructive action is red), [OVERLAY-13](../../overview/overlays/page.mdx#OVERLAY-13) (an alert may open over a dialog) and [DIALOG-6](../dialog/page.mdx#DIALOG-6) (a sheet on a phone).
+See also [VOICE-8](../../system/voice/page.mdx#VOICE-8) (both buttons name the act), [BUTTON-4](../../actions/button/page.mdx#BUTTON-4) (a destructive action is red), [OVERLAY-13](../../system/overlays/page.mdx#OVERLAY-13) (an alert may open over a dialog) and [DIALOG-6](../dialog/page.mdx#DIALOG-6) (a sheet on a phone).
 
 ## API Reference
 

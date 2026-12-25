@@ -1,24 +1,20 @@
 # Pipeline
 
-People or work moving through stages, such as prospects to members or applications to decisions. Where nobody moves things from stage to stage, a [Table](../table/page.mdx) with a status is enough.
+People or work moving through stages: prospects to members, applications to decisions.
+
+import { DemoPipelineRecruiting } from './demos/recruiting'
+
+<DemoPipelineRecruiting phone />
+
+[See Demo](./demos/recruiting/)
 
 ```tsx
 import { Pipeline, PipelineStage } from '@fairgarden/design/data/pipeline'
 ```
 
-It is composed of `PipelineStage`s, each with its heading, its count, an optional `end` (an Add button) and its cards.
+It is made of `PipelineStage`s, each with its heading, its count, its cards and an optional `end`, such as an Add button. Where nobody moves things from stage to stage, a [Table](../table/page.mdx) with a status is enough.
 
-## Recruiting
-
-import { DemoPipelineRecruiting } from './demos/recruiting'
-
-<DemoPipelineRecruiting.Title />
-
-Cards are yours: [Index Rows](../../content/index-rows/page.mdx) or [Cards](../../content/card/page.mdx). Moving one is the app’s too, with a [Menu](../../overlays/menu/page.mdx) or a [Select](../../forms/select/page.mdx) on the card.
-
-<DemoPipelineRecruiting phone />
-
-[See Demo](./demos/recruiting/)
+The cards are yours: [Index Rows](../../content/index-rows/page.mdx) or [Cards](../../content/card/page.mdx). So is moving one, with a [Menu](../../overlays/menu/page.mdx) or a [Select](../../forms/select/page.mdx) on the card.
 
 ## System
 
@@ -30,7 +26,7 @@ Cards are yours: [Index Rows](../../content/index-rows/page.mdx) or [Cards](../.
 
 <Rule id="PIPELINE-3">**A card moves by a Menu or a Select on it.** That works from the keyboard and on a phone. Dragging may be added, and is never the only way.</Rule>
 
-<Rule id="PIPELINE-4">**Four stages stand side by side from 768 px of its own width.** Each is a quarter of the row and 240 px at least. Past four they scroll sideways, inside the Pipeline.</Rule>
+<Rule id="PIPELINE-4">**Stages stand side by side from 768 px of its own width.** Each takes at least a quarter of the row and 240 px, so four fit from 1008 px. What doesn’t fit scrolls sideways, inside the Pipeline.</Rule>
 
 <Rule id="PIPELINE-5">**Narrower than that, it shows one stage at a time.** A segmented [Toggle Group](../../actions/toggle/page.mdx) picks which, since columns are too thin on a phone.</Rule>
 
@@ -38,7 +34,7 @@ Cards are yours: [Index Rows](../../content/index-rows/page.mdx) or [Cards](../.
 
 </Rules>
 
-See also [LAYOUT-6](../../overview/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [LAYOUT-13](../../overview/layout/page.mdx#LAYOUT-13) (a whole card is one link) and [STATE-9](../../overview/states/page.mdx#STATE-9) (what was done is said in a toast).
+See also [LAYOUT-6](../../system/layout/page.mdx#LAYOUT-6) (nothing scrolls the page sideways), [LAYOUT-13](../../system/layout/page.mdx#LAYOUT-13) (a whole card is one link) and [STATE-9](../../system/states/page.mdx#STATE-9) (what was done is said in a toast).
 
 ## API Reference
 

@@ -1,5 +1,6 @@
 declare const styles: {
   readonly "calendar": string;
+  readonly "calendarButton": string;
   readonly "calendarHead": string;
   readonly "calendarTitle": string;
   readonly "day": string;

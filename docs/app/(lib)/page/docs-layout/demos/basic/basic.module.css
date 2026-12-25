@@ -1,0 +1,6 @@
+/* The title of a page, and the 12 px to the line that explains it. */
+.title {
+  composes: typeDisplay from '@fairgarden/design/utils/type.module.css';
+  margin-block-end: var(--size-px-2-5);
+  color: var(--role-heading);
+}

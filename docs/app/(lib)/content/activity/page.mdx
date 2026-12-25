@@ -2,25 +2,19 @@
 
 Who did what to a record, and when: a member’s history, a document’s versions, an amendment’s path.
 
-```tsx
-import { ActivityFeed, ActivityItem } from '@fairgarden/design/content/activity'
-```
-
-Each `ActivityItem` is a sentence: the `actor`, then what they did as its `children`. It takes the [Avatar](../../feedback/avatar/page.mdx) of whoever did it, its `time`, and what changed as its `detail`: a link, a [Text Diff](../text-diff/page.mdx), a document.
-
-For planned stages or an agenda, use a [Timeline](../timeline/page.mdx). For what people say to each other, use [Comments](../comments/page.mdx).
-
-## History
-
 import { DemoActivityFeedHistory } from './demos/history'
-
-<DemoActivityFeedHistory.Title />
-
-An amendment’s path. Nobody closed the comments, so that entry has no `actor`. Pass each time as a `<time>` element your app words.
 
 <DemoActivityFeedHistory />
 
 [See Demo](./demos/history/)
+
+```tsx
+import { ActivityFeed, ActivityItem } from '@fairgarden/design/content/activity'
+```
+
+Each `ActivityItem` is a sentence: the `actor`, then what they did as its `children`. It can take the [Avatar](../../feedback/avatar/page.mdx) of whoever did it, its `time`, as a `<time>` element in your app’s words, and what changed as its `detail`: a link, a [Text Diff](../text-diff/page.mdx), a document. Leave out the `actor` where nobody did it, as when a deadline passed.
+
+For planned stages or an agenda, use a [Timeline](../timeline/page.mdx). For what people say to each other, use [Comments](../comments/page.mdx).
 
 ## System
 
@@ -38,7 +32,7 @@ An amendment’s path. Nobody closed the comments, so that entry has no `actor`.
 
 </Rules>
 
-See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line means), [TYPE-7](../../overview/typography/page.mdx#TYPE-7) (one change makes the emphasis) and [LOCALE-5](../../overview/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
+See also [LINE-1](../../system/lines/page.mdx#LINE-1) (what a dashed line means), [TYPE-7](../../system/typography/page.mdx#TYPE-7) (one change makes the emphasis) and [LOCALE-5](../../system/localization/page.mdx#LOCALE-5) (dates follow the reader’s locale).
 
 ## API Reference
 

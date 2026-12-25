@@ -1,12 +1,18 @@
 # Progress
 
-A Base UI Progress for task completion: uploads, step position in a form, reading or quiz progress.
+How far along something is: an upload, the steps of a form, a quiz, a long read.
+
+import { DemoProgressBasic } from './demos/basic'
+
+<DemoProgressBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Progress } from '@fairgarden/design/feedback/progress'
 ```
 
-For a bounded measurement, such as storage used, use a [Meter](../meter/page.mdx) instead.
+For how much of something there is, such as storage used, use a [Meter](../meter/page.mdx). For content that is still loading, use a [Skeleton](../skeleton/page.mdx).
 
 ## Kinds and states
 
@@ -14,12 +20,11 @@ import { DemoProgressKinds } from './demos/kinds'
 
 <DemoProgressKinds.Title />
 
-- **`bar`** is the default: an outlined 8 px track with a solid indicator. It grows to a new value, while the text says it at once.
-- **`steps`** draws one outlined 12 px cell per step and reads “2/4”. Pass `formatValue` for “2 of 4”.
-- **`ring`** is a 2 px arc beside its value.
-- **`rail`** is the 2 px position rail of a carousel.
+- **`bar`** is the default. It grows to a new value, while the text says it at once.
+- **`steps`** draws one cell for each step and reads “2/4”. Pass `formatValue` for “2 of 4”.
+- **`ring`** is an arc beside its value.
 
-At the maximum, `completeLabel` (“Done”) stands beside the success glyph. `value={null}` is indeterminate: a dashed track with `indeterminateLabel` (“Loading…”). `status` and `statusText` add a glyph and words, for a failure or a limit.
+At the end, `completeLabel` (“Done”) stands beside a ✓. While nobody knows how far along it is, pass `value={null}`: the track is dashed, with `indeterminateLabel` (“Loading…”). `status` and `statusText` add a shape and words, for a failure or a limit.
 
 <DemoProgressKinds phone />
 
@@ -33,9 +38,9 @@ At the maximum, `completeLabel` (“Done”) stands beside the success glyph. `v
 
 <Rule id="PROGRESS-2">**How far it has come is always written.** “62%”, “2 of 4”. The label over it names the task.</Rule>
 
-<Rule id="PROGRESS-3">**It is ink alone.** An outlined track that shows the ground, and an indicator in `--primary12`, on any ground. Never a tinted track or a color for each task. A `ring` and a `rail` are too thin for an outline, so their track is a `--role-hairline` line.</Rule>
+<Rule id="PROGRESS-3">**It is ink alone.** An outlined track that shows the ground, and an indicator in `--primary12`, on any ground. Never a tinted track or a color for each task. A `ring` is too thin for an outline, so its track is a `--role-hairline` line.</Rule>
 
-<Rule id="PROGRESS-4">**A task of unknown length has a dashed track, after one second.** Words say what is happening, such as “Loading…”. Under a second, show nothing. The app does the waiting: a Progress shows as soon as it is rendered.</Rule>
+<Rule id="PROGRESS-4">**A task of unknown length has a dashed track, and words that say what is happening.** “Loading…”, for one. Render it once a second has gone by, and nothing before that: it shows as soon as it is there.</Rule>
 
 <Rule id="PROGRESS-5">**The end and a failure are a glyph and a word.** “Done”, or “Upload failed” with a Retry Button beside it. The indicator never changes color.</Rule>
 
@@ -45,7 +50,7 @@ At the maximum, `completeLabel` (“Done”) stands beside the success glyph. `v
 
 </Rules>
 
-See also [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing else moves by itself), [STATE-8](../../overview/states/page.mdx#STATE-8) (what a busy control says) and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [STATE-11](../../system/states/page.mdx#STATE-11) (nothing else moves by itself), [STATE-8](../../system/states/page.mdx#STATE-8) (what a busy control says) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 

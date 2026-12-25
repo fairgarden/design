@@ -1,6 +1,12 @@
 # Fieldset
 
-Groups controls that answer one question, such as an address or a contact preference, and every checkbox or radio group. A native `fieldset` on Base UI’s Fieldset, with its legend first.
+A title over controls that answer one question together, such as an address or how to be reached. It can take a frame.
+
+import { DemoFieldsetBasic } from './demos/basic'
+
+<DemoFieldsetBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -10,7 +16,7 @@ import {
 } from '@fairgarden/design/forms/fieldset'
 ```
 
-Put the `FieldsetLegend` first. `disabled` reaches the legend and every control inside.
+Put the `FieldsetLegend` first: it names the group to assistive technology. Every group of checkboxes or radios needs one. `disabled` reaches the legend and every control inside.
 
 ## Variants and states
 
@@ -18,7 +24,9 @@ import { DemoFieldsetVariants } from './demos/variants'
 
 <DemoFieldsetVariants.Title />
 
-`text` (default) is open: the legend over a hairline rule. `outline` is the framed panel. `ledger` is the dotted frame: lay each row out inline and put a `FieldsetLeader` between the label and the control.
+- **`text`** (the default) is open: the title over a thin line.
+- **`outline`** has a frame around it.
+- **`ledger`** has a dotted frame, for rows with a control at their end. Lay each row out in a line, and put a `FieldsetLeader` between the label and the control.
 
 <DemoFieldsetVariants phone />
 
@@ -30,7 +38,7 @@ import { DemoFieldsetColor } from './demos/color'
 
 <DemoFieldsetColor.Title />
 
-Structure takes `primary` only; `secondary` is accepted and unused.
+The title and the lines take `primary`. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoFieldsetColor phone />
 
@@ -42,7 +50,7 @@ import { DemoFieldsetGrounds } from './demos/grounds'
 
 <DemoFieldsetGrounds.Title />
 
-The hairline, frame and field roles resolve per ground.
+The line, the frame and the fields inside take the colors of the ground.
 
 <DemoFieldsetGrounds phone />
 
@@ -68,7 +76,7 @@ The hairline, frame and field roles resolve per ground.
 
 </Rules>
 
-See also [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (every group of checkboxes or radios has one, and an ordinary form has no frames) and [LINE-10](../../overview/lines/page.mdx#LINE-10) (what a dotted frame may hold).
+See also [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group of checkboxes or radios has one, and an ordinary form has no frames) and [LINE-10](../../system/lines/page.mdx#LINE-10) (what a dotted frame may hold).
 
 ## API Reference
 

@@ -1,6 +1,12 @@
 # Notification Menu
 
-What needs the person’s attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), the unread count beside it, opening the list.
+What needs somebody’s attention: a bell at the end of the [Navigation Bar](../navigation-bar/page.mdx), with the number of unread items beside it, that opens the list.
+
+import { DemoNotificationMenuBasic } from './demos/basic'
+
+<DemoNotificationMenuBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,7 +17,7 @@ import {
 } from '@fairgarden/design/navigation/notification-menu'
 ```
 
-Put it in the Navigation Bar’s `search` slot, the icon buttons at the bar’s end. `countLabel` says the count in words with the button’s name. The list opens in a [Popover](../../overlays/popover/page.mdx) anchored to the bell, and `NotificationList` is the same list on a page of its own.
+Put it in the Navigation Bar’s `search` slot, with the icon buttons at the bar’s end. `countLabel` says the number in words, with the button’s name. The list opens in a [Popover](../../overlays/popover/page.mdx). `NotificationList` is the same list on a page of its own, and `NotificationEmpty` what to say when there is nothing.
 
 ## Inbox
 
@@ -19,7 +25,7 @@ import { DemoNotificationMenuInbox } from './demos/inbox'
 
 <DemoNotificationMenuInbox.Title />
 
-Each `NotificationItem` is a row, and `footer` holds what acts on the whole list. Following a notification closes the panel, so a client-side router never leaves it open over the next page.
+Each `NotificationItem` is a row, and `footer` holds what acts on the whole list, such as marking all as read. Following a notification closes the panel, so it never stays open over the next page.
 
 <DemoNotificationMenuInbox />
 
@@ -45,7 +51,7 @@ Each `NotificationItem` is a row, and `footer` holds what acts on the whole list
 
 </Rules>
 
-See also [OVERLAY-1](../../overview/overlays/page.mdx#OVERLAY-1) (nothing floats over the page), [OVERLAY-14](../../overview/overlays/page.mdx#OVERLAY-14) (what belongs in a toast) and [COLOR-5](../../overview/color/page.mdx#COLOR-5) (color is never the only sign).
+See also [OVERLAY-1](../../system/overlays/page.mdx#OVERLAY-1) (nothing floats over the page), [OVERLAY-14](../../system/overlays/page.mdx#OVERLAY-14) (what belongs in a toast) and [COLOR-5](../../system/color/page.mdx#COLOR-5) (color is never the only sign).
 
 ## API Reference
 

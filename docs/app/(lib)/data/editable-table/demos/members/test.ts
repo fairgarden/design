@@ -91,9 +91,19 @@ test.describe('below 768 px of the table', () => {
     const choice = (await option.textContent())!.trim()
     await option.click()
     await expect(plot).toContainText(choice)
+    // What was typed isn't thrown away by Escape, or by a press on whatever shows beside the sheet.
+    await page.keyboard.press('Escape')
+    await page.mouse.click(2, 2)
+    await expect(sheet.getByRole('textbox', { name: 'Dues' })).toHaveValue('40')
     await sheet.getByRole('button', { name: 'Save' }).click()
     await expect(sheet).toBeHidden()
     await expect(preview.getByText('$40.00').filter({ visible: true })).toBeVisible()
+
+    // With nothing changed, Escape closes it.
+    await preview.getByRole('button', { name: 'Edit Sam Lee' }).click()
+    await expect(sheet).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(sheet).toBeHidden()
   })
 })
 

@@ -1,14 +1,20 @@
 # Search
 
-Where typing beats browsing: site and collection search on Base UI’s Autocomplete, in a `search` landmark.
+The search of a site or a collection, with suggestions as somebody types.
+
+import { DemoSearchBasic } from './demos/basic'
+
+<DemoSearchBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Search } from '@fairgarden/design/forms/search'
 ```
 
-For one value from a long known set use a [Combobox](../combobox/page.mdx), and for the header of a site with a search index the [Search Dialog](../../overlays/search-dialog/page.mdx).
+It marks itself as the page’s search for assistive technology. For one value from a known list use a [Combobox](../combobox/page.mdx), and for a search that opens over the page, from the header or a key, the [Search Dialog](../../overlays/search-dialog/page.mdx).
 
-`label` names both the field and the landmark; the placeholder (“Search the guide…”) never replaces it. `clearLabel` and `submitLabel` name the two buttons.
+`label` names the field, and the placeholder (“Search the guide…”) never takes its place. `clearLabel` and `submitLabel` name the two buttons. `status` reads out what was found (“12 results”), and `seeAllHref` adds a “See all results” link to the list.
 
 ## Kinds and states
 
@@ -16,7 +22,12 @@ import { DemoSearchKinds } from './demos/states'
 
 <DemoSearchKinds.Title />
 
-`boxed` (default) is the field with the butted submit: the icon-only 64 × 48 px cell at base, labelled from `--md-n-above` with `submitLabelled`. `ruled` sets the field between two `--border-size-2` rules. `trigger` is the header’s icon-only Button; wire it to open a Dialog sheet below `--lg-n-above` and a docked bar from it. `docked` puts the boxed field in the full-width top bar. A suggestion may have a type icon and an italic secondary name. `status` announces “12 results”, and `seeAllHref` adds the “See all results” link.
+- **`boxed`** (the default) has the submit button joined to the field. With `submitLabelled` it shows its words from 768 px.
+- **`ruled`** stands between two heavy lines.
+- **`trigger`** is an icon Button for a header. You wire what it opens: a sheet below 1024 px, and a docked bar from there.
+- **`docked`** is the field in a bar across the top of the page.
+
+A suggestion can have an icon for its kind, and a second name in italics.
 
 <DemoSearchKinds />
 
@@ -28,7 +39,7 @@ import { DemoSearchColor } from './demos/color'
 
 <DemoSearchColor.Title />
 
-Search’s own parts take `primary`; the submit takes the scope’s action scale, and the popup the `white` scope’s defaults.
+`primary` recolors the field. The submit button takes the action color of the ground, and the list opens on a `white` face with its own colors.
 
 <DemoSearchColor />
 
@@ -40,7 +51,7 @@ import { DemoSearchGrounds } from './demos/grounds'
 
 <DemoSearchGrounds.Title />
 
-The field keeps its open box on every ground; the rules are the ground’s `--primary12`.
+The field is open to its ground on every one, and the lines take the ground’s ink.
 
 <DemoSearchGrounds />
 
@@ -48,7 +59,7 @@ The field keeps its open box on every ground; the rules are the ground’s `--pr
 
 ## Outline morph
 
-On by default for the boxed, ruled and docked fields: the focus ring grows into the list’s frame, and back as it closes. The arrow keys and the first open after focus arrives morph. After that, opens and closes caused by typing are instant, so the list keeps up with the keys. `morph={false}` opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+In the boxed, ruled and docked fields the list grows out of the box as it opens, and shrinks back as it closes. The arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -60,7 +71,7 @@ On by default for the boxed, ruled and docked fields: the focus ring grows into 
 
 <Rule id="SEARCH-3">**The letters that match are bold, never colored.** They are weight 700 in the list, so they show on every ground and in print. On a page of results a hit is a [Mark](../../content/mark/page.mdx).</Rule>
 
-<Rule id="SEARCH-4">**Finding nothing is a sentence and a next step, never an error.** “No results for ‘hemlok’. Try its common name.” It is in the main ink, without a glyph.</Rule>
+<Rule id="SEARCH-4">**Finding nothing is a sentence and a next step, never an error.** “No results for ‘hemlok’. Try its common name.” It is in the text ink, without a glyph.</Rule>
 
 <Rule id="SEARCH-5">**Suggestions stand in groups, each under its label.** A rule separates one group from the next, and “See all results” is the last row, under a rule of its own.</Rule>
 
@@ -72,7 +83,7 @@ On by default for the boxed, ruled and docked fields: the focus ring grows into 
 
 </Rules>
 
-See also [CONTROL-3](../../overview/controls/page.mdx#CONTROL-3) (search may do without a label in view), [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at the top at a time) and [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows).
+See also [CONTROL-3](../../system/controls/page.mdx#CONTROL-3) (search may do without a label in view), [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top at a time) and [SELECT-3](../select/page.mdx#SELECT-3) (how a list opens and how much of it shows).
 
 ## API Reference
 

@@ -33,7 +33,7 @@ function gap(target: Locator) {
 const surfaces: { what: string; route: string; open: (page: Page, demo: Locator) => Promise<Locator>; padded: (page: Page) => Locator }[] = [
   {
     what: 'a dialog’s last action',
-    route: '/overlays/dialog/demos/basic',
+    route: '/overlays/dialog/demos/rename',
     open: async (page, demo) => {
       await demo.getByRole('button', { name: 'Rename Trail' }).click()
       return page.getByRole('dialog').getByRole('button', { name: 'Delete Trail' })

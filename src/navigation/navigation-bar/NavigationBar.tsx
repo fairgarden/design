@@ -338,7 +338,8 @@ export function NavigationBar(props: NavigationBarProps) {
       'aria-label': logoLabel,
       children: (
         <>
-          <span className={styles.logoMark}>{logo}</span>
+          {/* Bare words get an element of their own, which ends in an ellipsis where they have no room. */}
+          <span className={styles.logoMark}>{typeof logo === 'string' ? <span>{logo}</span> : logo}</span>
           {brandDrawing != null ? (
             <span className={styles.brandDrawing} aria-hidden="true">
               {brandDrawing}

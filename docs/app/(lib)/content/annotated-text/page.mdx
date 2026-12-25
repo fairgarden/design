@@ -1,22 +1,28 @@
 # Annotated Text
 
-The region round a text people say something about. It finds the words somebody selects, keeps them while they are used, and gives them to an app in a form it can store and draw again.
+A text people can say something about, word by word: a draft, an amendment, a policy under review.
+
+import { DemoAnnotatedTextBasic } from './demos/basic'
+
+<DemoAnnotatedTextBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { AnnotatedText } from '@fairgarden/design/content/annotated-text'
 ```
 
-Three parts work together, each of use without the others:
+It finds the words somebody selects, keeps them while they are used, and gives them to your app in a form it can store and draw again. It works with three others, each of use without the rest:
 
 - [Mark](../mark/page.mdx) draws the words that were commented on, from the server.
 - Annotated Text turns a selection into a range, and says which marks are being read.
 - [Text Toolbar](../../navigation/text-toolbar/page.mdx) is what somebody presses to do something with the words.
 
-A [Docked Panel](../../overlays/docked-panel/page.mdx) is where to write and to read what was said. Its page has [the whole of it in one demo](../../overlays/docked-panel/page.mdx#reviewing-an-amendment).
+- A [Docked Panel](../../overlays/docked-panel/page.mdx) is where people write, and read what was said. Its page has [the whole of it in one demo](../../overlays/docked-panel/page.mdx#reviewing-an-amendment).
 
 ## When to use it
 
-Use it where people comment on particular words: a draft, an amendment, a policy under review. For a discussion of the whole thing, [Comments](../comments/page.mdx) under it is enough.
+Use it where people comment on particular words. For a discussion of the whole thing, [Comments](../comments/page.mdx) under it is enough.
 
 ## Commenting on an amendment
 
@@ -30,7 +36,9 @@ Select some words, by mouse or by touch, and press Comment. Or press the button 
 
 [See Demo](./demos/amendment/)
 
-A Text Diff in it needs a `source`: the name the app knows the text by. While something is being written, pass its range as `held`. The browser drops a selection as focus goes to a text box, and this keeps the words painted. It uses the CSS Custom Highlight API and leaves the text as it is; a browser without that paints nothing.
+A Text Diff in it needs a `source`: the name your app knows the text by.
+
+While somebody writes, pass the range as `held`. The browser drops a selection as the focus goes to a text box, and this keeps the words painted. A browser that can’t do it paints nothing, and the text is untouched either way.
 
 ## The range
 
@@ -43,13 +51,17 @@ What you get is a `TextRange`:
 | `from`, `to` | Characters into the first, and into the last |
 | `words` | What they read, for people: a blank line between paragraphs, and without what is struck out |
 
-Characters are counted in the text **as you sent it**, so a server can take the same characters with the string’s own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as “Deleted:”, counts nothing.
+Characters are counted in the text **as you sent it**, so a server can take the same ones with the string’s own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as “Deleted:”, isn’t counted.
 
-A range stays in one text. A selection that runs on into another is cut where the first one ends. One that begins and ends outside, such as Select All, gives the whole text it goes over; where it goes over several, there is no range. Nor is there one for a selection with words of two Annotated Texts. Blanks at either end are left out, and a third click takes a paragraph whole. With Shift, that click is the browser’s own.
+A range stays in one text:
 
-A range comes once the selection has stayed as it is for a moment, and never while a mouse button, a pen or a finger is down. The words are then brought clear of the toolbar if it covers them. Where none of them are in the window, the page stays where it is. After a touch the page waits a little longer to move, since nobody can tell whether somebody still has hold of the phone’s own handles.
+- A selection that runs on into another text is cut where the first one ends.
+- One that begins and ends outside, such as Select All, gives the whole text if there is one text in it, and no range if there are several.
+- Blanks at either end are left out, and a third click takes a whole paragraph.
 
-Store the range and the `words`, and pass it back as one of the `marks`. When the text has changed since, finding the words again is the app’s to do: it knows what else it stored.
+A range comes once the selection has stayed as it is for a moment, and never while a mouse button, a pen or a finger is down. If the toolbar covers the words, they are then brought clear of it.
+
+Store the range and the `words`, and pass it back as one of the `marks`. If the text has changed since, finding the words again is your app’s to do: it knows what else it stored.
 
 ## Your own paragraphs
 
@@ -57,7 +69,7 @@ import { DemoAnnotatedTextRules } from './demos/rules'
 
 <DemoAnnotatedTextRules.Title />
 
-Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something inside a paragraph that is no part of it, such as a note’s number.
+Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something in a paragraph that is no part of the text, such as a note’s number.
 
 <DemoAnnotatedTextRules phone />
 
@@ -75,13 +87,9 @@ Outside a Text Diff, say which element holds the text and which are its paragrap
 
 ## Without a mouse, and without JavaScript
 
-With most screen readers, a selection never reaches the page. That is why every paragraph has a control of its own, and a Text Diff has a place for it, `asides`.
+With most screen readers, a selection never reaches the page. So every paragraph has a button of its own, and a Text Diff has a place for it, `asides`.
 
-Somebody who selects by keyboard, with caret browsing (F7), gets the toolbar as well. Alt+F10 goes to it and Escape goes back, with the words still selected.
-
-## Moving an app here
-
-An app that found selections by hand can delete its code for that: the listeners for a selection and for the end of one, the counting of characters, the painting of commented words and the test of what a press is over. It keeps how it stores a comment, and how it finds the words in a text that has changed.
+Somebody who selects with the keyboard, through caret browsing (F7), gets the toolbar as well. Alt+F10 goes to it and Escape goes back, with the words still selected.
 
 ## System
 
@@ -93,13 +101,13 @@ An app that found selections by hand can delete its code for that: the listeners
 
 <Rule id="ANNOTATED-TEXT-3">**Selecting words and pressing a mark are shortcuts.** What each leads to can be reached from beside the paragraph too.</Rule>
 
-<Rule id="ANNOTATED-TEXT-4">**The words somebody is writing about stay in sight.** They are painted in the text while the box is open, and stand beside the box as well.</Rule>
+<Rule id="ANNOTATED-TEXT-4">**The words somebody is writing about stay in sight.** They stand beside the box, and are painted in the text too while it is open, where the browser can ([BUILD-13](../../overview/building/page.mdx#BUILD-13)).</Rule>
 
 <Rule id="ANNOTATED-TEXT-5">**On paper the text prints with its marks, and without the toolbar.**</Rule>
 
 </Rules>
 
-See also [MARK-5](../mark/page.mdx#MARK-5) (a mark is no link or button) and [ACCESS-13](../../overview/accessibility/page.mdx#ACCESS-13) (a page works without its scripts).
+See also [MARK-5](../mark/page.mdx#MARK-5) (a mark is no link or button) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (a page works without its scripts).
 
 ## API Reference
 

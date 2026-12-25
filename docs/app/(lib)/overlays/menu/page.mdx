@@ -1,6 +1,12 @@
 # Menu
 
-Actions on the current object, sort orders and view options, in an anchored list opened by a Button.
+The actions on a thing, a sort order or what a view shows, in a list that a Button opens.
+
+import { DemoMenuBasic } from './demos/basic'
+
+<DemoMenuBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -19,7 +25,7 @@ import {
 } from '@fairgarden/design/overlays/menu'
 ```
 
-The trigger is a [Button](../../actions/button/page.mdx): an `outline` or `text` Button with a label, or an icon-only “…”. A value that a form sends is a [Select](../../forms/select/page.mdx), and pages to go to are a [Navigation Menu](../../navigation/navigation-menu/page.mdx).
+The trigger is a [Button](../../actions/button/page.mdx): an `outline` or `text` one with a label, or an icon-only “…”. A value that a form sends is a [Select](../../forms/select/page.mdx), and pages to go to are a [Navigation Menu](../../navigation/navigation-menu/page.mdx). For one or two actions, show the Buttons themselves.
 
 ## Action menu
 
@@ -27,7 +33,7 @@ import { DemoMenuActions } from './demos/actions'
 
 <DemoMenuActions.Title />
 
-Items with a glyph and a shortcut, a submenu with a disabled item in it, and a group with a `destructive` one.
+Items with a glyph and a shortcut, a submenu with an item that can’t be used, and a group with a `destructive` one.
 
 <DemoMenuActions />
 
@@ -39,7 +45,7 @@ import { DemoMenuOptions } from './demos/options'
 
 <DemoMenuOptions.Title />
 
-A radio group for the sort order and checkbox items for what is shown. On the forest ground the trigger takes forest’s roles, while the popup keeps its white scope.
+A radio group for the sort order, and checkbox items for what is shown. On `forest` the trigger takes that ground’s colors, and the menu stays on its white face.
 
 <DemoMenuOptions />
 
@@ -47,7 +53,7 @@ A radio group for the sort order and checkbox items for what is shown. On the fo
 
 ## Outline morph
 
-On by default: the trigger’s focus ring grows into the popup’s frame as it opens and shrinks back as it closes. Opened by pointer, where no ring shows, the trigger’s own edge grows instead: an `outline` Button’s edge, a `solid` Button’s box in its fill, or, for a `text` Button, the box its focus ring draws, in its ink. A menu opened on hover opens at once, and so do submenus. `morph={false}` on Menu opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The menu grows out of its trigger as it opens, and shrinks back as it closes. A menu opened by pointing at it opens at once, and so do submenus. `morph={false}` turns the morph off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -71,7 +77,7 @@ On by default: the trigger’s focus ring grows into the popup’s frame as it o
 
 </Rules>
 
-See also [STATE-4](../../overview/states/page.mdx#STATE-4) (selected and current), [BUTTON-6](../../actions/button/page.mdx#BUTTON-6) (the open trigger is underlined), [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-10](../../overview/overlays/page.mdx#OVERLAY-10) (it grows from its trigger).
+See also [STATE-4](../../system/states/page.mdx#STATE-4) (selected and current), [BUTTON-5](../../actions/button/page.mdx#BUTTON-5) (the open trigger is underlined), [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-10](../../system/overlays/page.mdx#OVERLAY-10) (it grows from its trigger).
 
 ## API Reference
 

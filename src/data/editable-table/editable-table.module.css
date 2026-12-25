@@ -130,11 +130,6 @@
     gap: var(--size-px-2);
   }
 
-  /* The Edit button belongs to stacked records only. */
-  .rowEdit {
-    display: none;
-  }
-
   .sheetFields {
     display: flex;
     flex-direction: column;
@@ -154,10 +149,6 @@
     .cellText {
       display: inline;
     }
-
-    .rowEdit {
-      display: inline-flex;
-    }
   }
 
   @container (width < 768px) {
@@ -168,10 +159,6 @@
     .cellText {
       display: inline;
     }
-
-    .rowEdit {
-      display: inline-flex;
-    }
   }
 
   @container (width >= 768px) {
@@ -179,7 +166,31 @@
       display: flex;
     }
 
-    .cellText,
+    .cellText {
+      display: none;
+    }
+  }
+}
+
+/* The Edit button belongs to stacked records only. It is a Button: a layer over the Button's own `display`, whichever stylesheet loads first. */
+@layer variants {
+  .rowEdit {
+    display: none;
+  }
+
+  @media screen and (--md-n-below) {
+    .rowEdit {
+      display: inline-flex;
+    }
+  }
+
+  @container (width < 768px) {
+    .rowEdit {
+      display: inline-flex;
+    }
+  }
+
+  @container (width >= 768px) {
     .rowEdit {
       display: none;
     }

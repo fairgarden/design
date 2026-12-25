@@ -1,13 +1,19 @@
 # Ground
 
-The ground scope in email: full-width bands and inset fields, whose components resolve their roles in it as they do on the web.
+The color a part of an email stands on. Everything inside takes its colors from it, as on the web.
+
+import { DemoEmailGroundBasic } from './demos/basic'
+
+<DemoEmailGroundBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Ground } from '@fairgarden/design/email/ground'
 ```
 
-- **A band** is as wide as the email: a page ground (`paper`, `white` or a pastel), which follows the reader’s mode, or `night`, dark in both.
-- **A field** is an inset surface with an edge, a radius and padding, the same in both modes. `forest`, `royal` and `brick` are always dark. `leaf`, `amber`, `clay` and `pink` are always light.
+- **A band** is as wide as the email. A page ground (`paper`, `white` or a pastel) follows the reader’s light or dark mode, and `night` is dark in both.
+- **A field** is a panel inside the column, with an edge and round corners, the same in both modes. `forest`, `royal` and `brick` are always dark. `leaf`, `amber`, `clay` and `pink` are always light.
 
 ## Bands and fields
 
@@ -15,7 +21,7 @@ import { DemoEmailGroundKinds } from './demos/kinds'
 
 <DemoEmailGroundKinds.Title />
 
-A Button on forest keeps the amber action; on leaf it becomes the ink pill, as on the web. The night band’s seam shows only in dark mode, where it meets a dark page ground.
+A Button on `forest` stays amber, and on `leaf` it becomes the ink pill, as on the web.
 
 <DemoEmailGroundKinds />
 
@@ -31,7 +37,7 @@ A Button on forest keeps the amber action; on leaf it becomes the ink pill, as o
 
 </Rules>
 
-See also [Ground](../../foundations/ground/page.mdx) on the web, whose rules hold here too, [BAND-5](../../overview/grounds/page.mdx#BAND-5) (two fields never touch), [BAND-7](../../overview/grounds/page.mdx#BAND-7) (a field holds a headline, a few words and one action) and [BAND-10](../../overview/grounds/page.mdx#BAND-10) (two page grounds meet at a hairline).
+See also [Ground](../../foundations/ground/page.mdx) on the web, whose rules hold here too, [BAND-5](../../system/grounds/page.mdx#BAND-5) (two fields never touch), [BAND-7](../../system/grounds/page.mdx#BAND-7) (a field holds a headline, a few words and one action) and [BAND-10](../../system/grounds/page.mdx#BAND-10) (two page grounds meet at a hairline).
 
 ## API Reference
 

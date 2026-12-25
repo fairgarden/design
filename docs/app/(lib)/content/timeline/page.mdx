@@ -1,6 +1,12 @@
 # Timeline
 
-Ordered milestones on a dashed spine, a dated agenda of sessions, or a date-block schedule.
+Things in order of time: the milestones of a project, the agenda of a day, a list of dates.
+
+import { DemoTimelineBasic } from './demos/basic'
+
+<DemoTimelineBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -12,7 +18,7 @@ import {
 } from '@fairgarden/design/content/timeline'
 ```
 
-The first and the last entry get their markers from their place in the list. For things that don’t follow on from each other, use [Index Rows](../index-rows/page.mdx), and for who did what to a record an [Activity Feed](../activity/page.mdx).
+Give it a `TimelineEntry` for each thing, with a date and a title. The first and the last get their markers by themselves. For things that don’t follow on from each other, use [Index Rows](../index-rows/page.mdx), and for who did what to a record an [Activity Feed](../activity/page.mdx).
 
 ## Trail and date block
 
@@ -20,7 +26,10 @@ import { DemoTimelineTrail } from './demos/trail'
 
 <DemoTimelineTrail.Title />
 
-`trail` is the default. The first entry draws the origin, the last the terminal, and the others waypoints; `stage="current"` draws the “now” dot and sets `aria-current="step"`. `ongoing` keeps the last entry a waypoint and puts the terminal past it. Pass `marker` to override a shape. `date-block` sets a `TimelineDateStack` (month, day, weekday) in a fixed key column with no spine. A `TimelineTitleLink` links a whole entry; anything else to press in it, a link in its text or a Collapsible, is pressed by itself.
+- **`kind="trail"`** (the default) joins the entries with a dashed line. `stage="current"` marks where things are now. `ongoing` says that the last entry isn’t the end. `marker` replaces an entry’s shape.
+- **`kind="date-block"`** has no line, and sets each date as a block, a `TimelineDateStack` of month, day and weekday.
+
+A `TimelineTitleLink` links a whole entry. A link in its text, or a Collapsible, still works by itself.
 
 For the stages of a process, which have no dates, say in `date` where each stands: “Done”, “Now”, “To come”.
 
@@ -34,7 +43,7 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 <DemoTimelineAgenda.Title />
 
-`agenda` groups sessions under `TimelineDay`s: a date head in the heading ink, a scope caption, then sessions led by the » marker in the accent. `TimelineSessionTitle` joins its `meta` with the serif’s pipe and a no-break space, so a pipe never starts a line. `TimelineMeta` says where a session stands.
+`kind="agenda"` groups sessions under `TimelineDay`s. `TimelineSessionTitle` joins a session’s title and its `meta`, such as the room, and `TimelineMeta` says where the session stands.
 
 <DemoTimelineAgenda phone />
 
@@ -48,7 +57,7 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 <Rule id="TIMELINE-2">**The spine is a dashed line at the entries’ start, and they never change sides.** It is 2 px, in the accent. A `date-block` and an `agenda` have none.</Rule>
 
-<Rule id="TIMELINE-3">**Four markers each mean one thing.** A circle starts, an X is a point on the way, a triangle ends and a solid dot is now. The words say the same: a label with the date, or a `TimelineCaption`.</Rule>
+<Rule id="TIMELINE-3">**On a trail, four markers each mean one thing.** A circle starts, an X is a point on the way, a triangle ends and a solid dot is now. The words say the same: a label with the date, or a `TimelineCaption`.</Rule>
 
 <Rule id="TIMELINE-4">**Past and planned are words, never a dimmer ink.** Their X is the same. Write “2028 · Planned”, “Past” or “Happening now”.</Rule>
 
@@ -60,11 +69,13 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 <Rule id="TIMELINE-8">**On a solid field it has six entries at most.** All of it is in the field’s one ink.</Rule>
 
-<Rule id="TIMELINE-9">**On paper every marker stays, and no entry is split.** The spine is 0.75 pt. “Today” means nothing on a sheet, which outlives the day. Give the current entry a `printDate` (“As of 22 Sep 2026”), and the caption a `printText`.</Rule>
+<Rule id="TIMELINE-9">**A session starts at a », and its facts follow its title after pipes.** “Warblers of the ravine | Walk | 9–11 a.m.” They are part of the heading, so they take the serif’s own pipe and not the middle dot of a line of facts.</Rule>
+
+<Rule id="TIMELINE-10">**On paper every marker stays, and no entry is split.** The spine is 0.75 pt. “Today” means nothing on a sheet, which outlives the day. Give the current entry a `printDate` (“As of Sept 22, 2026”), and the caption a `printText`.</Rule>
 
 </Rules>
 
-See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (what a dashed line means), [DATA-1](../../overview/information/page.mdx#DATA-1) (say it in a word first) and [MODULE-3](../../overview/modules/page.mdx#MODULE-3) (one link covers the whole item).
+See also [LINE-1](../../system/lines/page.mdx#LINE-1) (what a dashed line means), [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a word first) and [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item).
 
 ## API Reference
 

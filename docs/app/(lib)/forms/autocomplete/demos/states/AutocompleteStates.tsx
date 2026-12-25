@@ -37,7 +37,7 @@ export function AutocompleteStates() {
           items={streets}
           placeholder="Start with the number…"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
         <FieldDescription>Pick a suggestion or keep typing.</FieldDescription>
       </Field>
@@ -50,7 +50,7 @@ export function AutocompleteStates() {
           placeholder="Town or park…"
           triggerLabel="Show suggestions"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <Field>
@@ -62,7 +62,7 @@ export function AutocompleteStates() {
           onValueChange={(value) => setLoading(value.trim() !== '')}
           placeholder="Type to search…"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
           loadingText="Searching…"
         />
       </Field>
@@ -74,7 +74,7 @@ export function AutocompleteStates() {
           error="Couldn't load suggestions. Keep typing or try again."
           placeholder="Type to search…"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <Field disabled>
@@ -83,7 +83,7 @@ export function AutocompleteStates() {
           items={streets}
           defaultValue="Heron County"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
     </div>

@@ -399,6 +399,14 @@
       text-align: right; /* the line's right is the top, by the tick, whichever way the text runs */
       overflow-wrap: normal;
     }
+
+    /* The same picture where `sideways-lr` is missing (Chrome before 132, Safari before 18.4). */
+    @supports not (writing-mode: sideways-lr) {
+      .stopLabel {
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+      }
+    }
   }
 }
 

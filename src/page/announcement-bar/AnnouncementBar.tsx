@@ -108,7 +108,7 @@ export interface AnnouncementCountdown {
   /** Unit labels after the day, hour and minute cells: "d", "h" and "min". */
   units: readonly [days: string, hours: string, minutes: string]
   /**
-   * The time left, announced at most once a minute: "2 days, 4 hours and
+   * The time left, as a screen reader says it: "2 days, 4 hours and
    * 10 minutes left", from a function given it, so each unit takes its own
    * plural. Default: the cells read in order, "2 d, 4 h, 10 min".
    */
@@ -155,7 +155,7 @@ interface AnnouncementBarCommonProps extends Omit<
    * two 0.75 pt rules. Default `false`: the bar is hidden in print.
    */
   record?: boolean
-  /** Boxed countdown digits; a polite live region announces at most once a minute. */
+  /** Boxed countdown digits, updated once a minute and never announced: a screen reader reads the time left in words when it gets there. */
   countdown?: AnnouncementCountdown
   /**
    * Remembers the dismissal per viewer under this key (browser storage), so
@@ -250,8 +250,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
 
   React.useEffect(() => {
     setNow(Date.now())
-    // One update a minute: digits never flip or pulse, and the polite
-    // region announces at most once a minute.
+    // One update a minute: digits never flip or pulse.
     const timer = window.setInterval(() => setNow(Date.now()), 60000)
     return () => window.clearInterval(timer)
   }, [])
@@ -289,9 +288,7 @@ function Countdown({ countdown }: { countdown: AnnouncementCountdown }) {
           </span>
         ))}
       </span>
-      <span className={styles.visuallyHidden} aria-live="polite">
-        {spoken}
-      </span>
+      <span className={styles.visuallyHidden}>{spoken}</span>
       <span className={styles.endDate}>
         {endDate == null || endText == null ? endDate : say(endText, endDate)}
       </span>

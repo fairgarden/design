@@ -30,7 +30,7 @@ test('kinds shows every kind and state with its value in text', async ({ page })
   page.on('pageerror', (error) => pageErrors.push(error))
 
   const demo = await openDemo(page)
-  await expect(demo.getByRole('progressbar')).toHaveCount(6)
+  await expect(demo.getByRole('progressbar')).toHaveCount(5)
 
   // Bar: a percentage, in progress.
   const upload = demo.getByRole('progressbar', { name: 'Uploading trail map' })
@@ -77,15 +77,9 @@ test('kinds shows every kind and state with its value in text', async ({ page })
   await expect(photo).toHaveAccessibleDescription('Upload failed. Retry')
   await expect(photo).toContainText('Upload failed. Retry')
   // Only the failed upload is described by a status.
-  for (const name of ['Uploading trail map', 'Membership form', 'Quiz', 'Loading sightings', 'Gallery position']) {
+  for (const name of ['Uploading trail map', 'Membership form', 'Quiz', 'Loading sightings']) {
     await expect(demo.getByRole('progressbar', { name })).toHaveAccessibleDescription('')
   }
-
-  // Rail: the carousel position, "3 of 8".
-  const rail = demo.getByRole('progressbar', { name: 'Gallery position' })
-  await expect(rail).toHaveAttribute('aria-valuenow', '3')
-  await expect(rail).toHaveAttribute('aria-valuemax', '8')
-  await expect(rail).toContainText('3 of 8')
 
   // Only the failed upload carries a status until something completes.
   await expect(demo.getByText('Done', { exact: true })).toHaveCount(0)

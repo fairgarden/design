@@ -52,7 +52,7 @@ test('kinds shows the leader list, form box and manual page', async ({ page }) =
   await expect(formBox.getByRole('definition')).toHaveText([
     'B-14',
     'A. Díaz',
-    '22 Sept 2026',
+    'Sept 22, 2026',
     '≈ 60%',
   ])
 

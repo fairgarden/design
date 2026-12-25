@@ -1,24 +1,20 @@
 # Image
 
-A picture in an email: at its own size or filling its column, in the system’s photo and round frames.
+A picture in an email, at its own size or as wide as its column.
+
+import { DemoEmailImageFrames } from './demos/frames'
+
+<DemoEmailImageFrames />
+
+[See Demo](./demos/frames/)
 
 ```tsx
 import { Image } from '@fairgarden/design/email/image'
 ```
 
-It is for email only. On the web a picture sits in a [Figure](../../data/figure/page.mdx), a [Card](../../content/card/page.mdx) or an [Avatar](../../feedback/avatar/page.mdx). In an email, [Card](../card/page.mdx), [Hero](../hero/page.mdx) and [Index Rows](../index-rows/page.mdx) take an Image as theirs, and [Lockup](../lockup/page.mdx) and [Profile](../profile/page.mdx) set their own from a `src`.
+[Card](../card/page.mdx), [Hero](../hero/page.mdx) and [Index Rows](../index-rows/page.mdx) take an Image as theirs, and [Lockup](../lockup/page.mdx) and [Profile](../profile/page.mdx) make their own from a `src`. Give every image its size and an `alt`, since many mail apps block images until the reader asks. On the web a picture goes in a [Figure](../../data/figure/page.mdx), a [Card](../card/page.mdx) or an [Avatar](../../feedback/avatar/page.mdx).
 
-`plate` puts light behind art drawn for a light ground: the ground itself in a light scope, the scope’s light ink in a dark one.
-
-## Frames and plates
-
-import { DemoEmailImageFrames } from './demos/frames'
-
-<DemoEmailImageFrames.Title />
-
-<DemoEmailImageFrames />
-
-[See Demo](./demos/frames/)
+`plate` puts a light ground behind art drawn for one, so that it still shows in dark mode.
 
 ## System
 
@@ -32,7 +28,7 @@ import { DemoEmailImageFrames } from './demos/frames'
 
 </Rules>
 
-See also [EMAIL-5](../../overview/email/page.mdx#EMAIL-5) (it reads in full with images off), [EMAIL-8](../../overview/email/page.mdx#EMAIL-8) (every address is whole) and [VOICE-11](../../overview/voice/page.mdx#VOICE-11) (every picture has an `alt`, and a decorative one’s is empty).
+See also [EMAIL-5](../../system/email/page.mdx#EMAIL-5) (it reads in full with images off), [EMAIL-8](../../system/email/page.mdx#EMAIL-8) (every address is whole) and [VOICE-11](../../system/voice/page.mdx#VOICE-11) (every picture has an `alt`, and a decorative one’s is empty).
 
 ## API Reference
 

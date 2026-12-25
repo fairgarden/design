@@ -2,11 +2,22 @@
 
 What stands between two bands, or breaks up a long one: a rule, a small ornament, or the page’s one shaped edge.
 
+import { DemoSectionDividerBasic } from './demos/basic'
+
+<DemoSectionDividerBasic stage="block" />
+
+[See Demo](./demos/basic/)
+
 ```tsx
 import { SectionDivider } from '@fairgarden/design/page/section-divider'
 ```
 
-Render a band seam (`seam`, `page-seam`, `hill`, `fringe`) as the **first child of the lower band’s** `<Ground kind="band">`, whose block padding is `--fgd-space-section`. The divider takes that band’s colors and sits on its top edge. `chrome` and `pause` sit in the flow where you place them. The default, `straight`, renders nothing: the change of ground is the cut.
+Where the ground changes, the change itself is the cut, and you need no divider. For the others:
+
+- **Between two bands** (`seam`, `page-seam`, `hill`, `fringe`): put it as the **first child of the lower band**, a `<Ground kind="band">` with `--fgd-space-section` as its block padding. It takes that band’s colors and sits on its top edge.
+- **Inside a band** (`pause`, `chrome`): put it where the pause is.
+
+The default, `straight`, draws nothing.
 
 ## Seams and pauses
 
@@ -14,7 +25,7 @@ import { DemoSectionDividerSeams } from './demos/seams'
 
 <DemoSectionDividerSeams.Title />
 
-A `page-seam` between two page grounds, a `seam` between two bands on the same one, and the three kinds of `pause`: a dotted run, a rule with a dot in it, and a dot and star, the last two in the accent color.
+A `page-seam` between two page grounds, a `seam` between two bands on the same one, and the three kinds of `pause`: a dotted run, a rule with a dot in it, and a dot and star.
 
 <DemoSectionDividerSeams />
 
@@ -26,7 +37,7 @@ import { DemoSectionDividerHill } from './demos/hill'
 
 <DemoSectionDividerHill.Title />
 
-The page ground below rises into the night band as one long curve, highest at two thirds of the width. It is 4.6% of the width tall, from 12 to 64 px, and its height is added to the lower band’s top padding.
+The page ground below rises into the night band as one long curve, highest at two thirds of the width. It is taller on a wide window, from 12 to 64 px, and the lower band makes room for it by itself.
 
 <DemoSectionDividerHill />
 
@@ -38,7 +49,7 @@ import { DemoSectionDividerFringe } from './demos/fringe'
 
 <DemoSectionDividerFringe.Title />
 
-Short ticks hang from the night band’s edge: on the footer’s top edge in the night band’s ink, or under the media hero in the page ground’s. The ticks repeat at a fixed pitch and never stretch.
+Short ticks hang from the night band’s edge: at the top of the footer, or under a hero on the night ground. They keep their distance at every width.
 
 <DemoSectionDividerFringe />
 
@@ -62,7 +73,7 @@ Short ticks hang from the night band’s edge: on the footer’s top edge in the
 
 </Rules>
 
-See also [BAND-10](../../overview/grounds/page.mdx#BAND-10) (two page grounds meet at a hairline), [LINE-11](../../overview/lines/page.mdx#LINE-11) (one shaped edge to a page) and [What may meet](../../overview/grounds/page.mdx#what-may-meet).
+See also [BAND-10](../../system/grounds/page.mdx#BAND-10) (two page grounds meet at a hairline), [LINE-11](../../system/lines/page.mdx#LINE-11) (one shaped edge to a page) and [What may meet](../../system/grounds/page.mdx#what-may-meet).
 
 ## API Reference
 

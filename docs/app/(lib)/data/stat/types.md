@@ -19,7 +19,7 @@ source.
 | delta          | `React.ReactNode` | -       | The change as words: "12% since 2023". Drawn after a ▲ or ▼, never color alone.                                                                                            |
 | deltaDirection | `'up' \| 'down'`  | -       | The direction of `delta`: `up` ▲ (default) or `down` ▼.                                                                                                                    |
 | deltaLabel     | `React.ReactNode` | -       | What the ▲ or ▼ says to assistive technology: "Up" or "Down".                                                                                                              |
-| qualifier      | `React.ReactNode` | -       | A qualifier ("per plot") in `typeCaption`; pass a `TooltipTrigger kind="term"` for a defined term.                                                                         |
+| qualifier      | `React.ReactNode` | -       | A qualifier ("per plot") in `typeCaption`; pass a `PopoverTrigger kind="term"` for a defined term.                                                                         |
 | source         | `React.ReactNode` | -       | The source: a note reference, in `typeSmall`.                                                                                                                              |
 | unit           | `React.ReactNode` | -       | The unit, set after a no-break space at roughly half the figure's size.                                                                                                    |
 | className      | `string`          | -       | -                                                                                                                                                                          |
@@ -154,7 +154,7 @@ type StatProps = (
   value: React.ReactNode;
   /** The unit, set after a no-break space at roughly half the figure's size. */
   unit?: React.ReactNode;
-  /** A qualifier ("per plot") in `typeCaption`; pass a `TooltipTrigger kind="term"` for a defined term. */
+  /** A qualifier ("per plot") in `typeCaption`; pass a `PopoverTrigger kind="term"` for a defined term. */
   qualifier?: React.ReactNode;
   /** The source: a note reference, in `typeSmall`. */
   source?: React.ReactNode;

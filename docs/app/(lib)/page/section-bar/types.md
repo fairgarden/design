@@ -15,7 +15,7 @@ least `--fgd-size-hit` tall.
   "Jump to" opens the list of sections.
 - From `--md-n-above`: the inline breadcrumb (root → current, the current
   crumb at `--font-weight-7`) replaces glyph and title, and the Jump label
-  carries the section in view, announced politely once per change.
+  carries the section in view, never announced while the reader scrolls.
 - The Jump panel is a Popover of links in a `nav` named by the trigger,
   `--size-px-14` wide: Tab moves through the links, Escape closes it, and
   following a link closes it and moves focus to the section's heading.

@@ -1,6 +1,12 @@
 # Popover
 
-Non-modal content anchored to a trigger: a small details panel, a definition, or the touch stand-in for a tooltip.
+A little more about something, at the control that asks for it: some details, a definition, a hint that works on touch.
+
+import { DemoPopoverBasic } from './demos/basic'
+
+<DemoPopoverBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,9 +21,9 @@ import {
 } from '@fairgarden/design/overlays/popover'
 ```
 
-It sits below its trigger, aligned to its start edge, and flips before it would clip. `side` and `align` place it elsewhere.
+It opens below its trigger, from the trigger’s start edge, and moves to the other side where it would not fit. `side` and `align` place it elsewhere. The page behind it stays in use.
 
-A filter panel with more than two controls, or anything that needs confirmation, belongs in a [Dialog](../dialog/page.mdx), and a list of actions in a [Menu](../menu/page.mdx).
+A filter panel with more than two controls, or anything that needs confirmation, belongs in a [Dialog](../dialog/page.mdx), and a list of actions in a [Menu](../menu/page.mdx). A name for an icon is a [Tooltip](../tooltip/page.mdx).
 
 ## Panel and definition
 
@@ -25,11 +31,29 @@ import { DemoPopoverKinds } from './demos/kinds'
 
 <DemoPopoverKinds.Title />
 
-`kind="panel"` (the default) is a padded panel; put `PopoverClose` first so the title wraps beside it. `kind="definition"` sets a term, its definition and an optional `PopoverSource`. `PopoverArrow` adds the tail. Open one from the keyboard: the trigger’s ring grows into the frame, and the tail grows out of the frame’s edge as it lands, then retracts into it as the panel closes.
+- **`kind="panel"`** (the default) holds anything. Put `PopoverClose` first, so the title wraps beside it.
+- **`kind="definition"`** is a term, what it means and an optional `PopoverSource`.
+
+`PopoverArrow` adds the tail that points at the trigger.
 
 <DemoPopoverKinds />
 
 [See Demo](./demos/kinds/)
+
+## Hint and term
+
+import { DemoPopoverTriggers } from './demos/triggers'
+
+<DemoPopoverTriggers.Title />
+
+`PopoverTrigger` is a Button. Two other kinds fit in a line of text:
+
+- **`kind="hint"`** is a small “?” beside a label. Its children are what a screen reader calls it.
+- **`kind="term"`** is a word of the sentence, underlined with fine dots.
+
+<DemoPopoverTriggers />
+
+[See Demo](./demos/triggers/)
 
 ## Across triggers
 
@@ -37,7 +61,7 @@ import { DemoPopoverMorph } from './demos/morph'
 
 <DemoPopoverMorph.Title />
 
-The outline morph is on by default: the trigger’s focus ring grows into the panel’s frame as it opens and shrinks back as it closes. Opened by pointer, the trigger’s edge grows instead: an `outline` Button’s edge, a `solid` Button’s box in its fill, or, for a `text` Button, the box its focus ring draws, in its ink. `morph={false}` on Popover opens and closes the panel at once; see [Outline Morph](../../foundations/outline-morph/page.mdx). The last trigger sits at the foot of a tall stage, so with the demo near the top of the window its panel opens upward.
+The panel grows out of its trigger as it opens, and shrinks back as it closes, whatever that looks like. `morph={false}` turns that off; see [Outline Morph](../../foundations/outline-morph/page.mdx). The last trigger is at the foot of a tall stage, so with the demo near the top of the window its panel opens upward.
 
 <DemoPopoverMorph />
 
@@ -49,7 +73,7 @@ import { DemoPopoverSides } from './demos/sides'
 
 <DemoPopoverSides.Title />
 
-`side` puts the panel above, below, left or right of its trigger, and the tail sits on the edge facing it. The tail grows out of the frame’s edge on whichever side that is.
+`side` puts the panel above, below, left or right of its trigger, and the tail is on the edge facing it.
 
 <DemoPopoverSides />
 
@@ -61,7 +85,7 @@ import { DemoPopoverSides } from './demos/sides'
 
 <Rule id="POPOVER-1">**It explains one thing, or holds one or two controls.** A few sentences at most. What takes longer has a place on the page.</Rule>
 
-<Rule id="POPOVER-2">**It opens on a press, never on hover.** So it works on touch, and does there what a [Tooltip](../tooltip/page.mdx) can’t.</Rule>
+<Rule id="POPOVER-2">**It opens on a press, never on hover.** So it works on touch, where a [Tooltip](../tooltip/page.mdx) never shows. Whatever explains something is a popover, even one line behind a “?”.</Rule>
 
 <Rule id="POPOVER-3">**Nothing essential is only in a popover.** It is closed most of the time, and it never prints. Instructions, limits and errors stand on the page.</Rule>
 
@@ -69,11 +93,11 @@ import { DemoPopoverSides } from './demos/sides'
 
 <Rule id="POPOVER-5">**A tail is part of the frame.** It has the same face and the same 2 px edge, and points at the trigger from whichever side the panel is on.</Rule>
 
-<Rule id="POPOVER-6">**On paper a definition is a footnote to its term.** Write that footnote yourself, since the popover is left out.</Rule>
+<Rule id="POPOVER-6">**On paper a definition is a footnote to its term.** Write that footnote yourself, since the popover is left out. The dots under the term are printed, and say that there is one.</Rule>
 
 </Rules>
 
-See also [OVERLAY-7](../../overview/overlays/page.mdx#OVERLAY-7) (a popover, a panel or a dialog), [OVERLAY-8](../../overview/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-11](../../overview/overlays/page.mdx#OVERLAY-11) (Escape closes it, and focus goes back).
+See also [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a popover, a panel or a dialog), [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (Escape closes it, and focus goes back).
 
 ## API Reference
 

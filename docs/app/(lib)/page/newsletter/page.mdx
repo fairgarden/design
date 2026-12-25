@@ -1,12 +1,18 @@
 # Newsletter
 
-A sign-up form for a newsletter: an email address, a postal code and a consent checkbox if you need them, and a submit Button. It is a form in the footer, a card across the footer’s edge, a band or a ruled row.
+A form to sign up for a newsletter: an email address, and a postal code and a consent if you need them.
+
+import { DemoNewsletterBasic } from './demos/basic'
+
+<DemoNewsletterBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Newsletter } from '@fairgarden/design/page/newsletter'
 ```
 
-`onSubscribe` receives the values once the form validates. Set `busy` while they are sent, with `busyLabel` (“Sending…”). Then set `status`: `success` with `successTitle` (“Subscribed”) and `statusMessage`, or `warning` with a `statusMessage` for a failure on the server.
+`onSubscribe` receives the values once the form is filled in right. While they are sent, set `busy`, with `busyLabel` (“Sending…”). Then set `status`: `success`, with `successTitle` (“Subscribed”) and `statusMessage`, or `warning`, with a `statusMessage` that says what failed. `emailError` is what it says about an address that isn’t one. On paper the form is an address to type, `printUrl`.
 
 ## Inline, in the footer
 
@@ -14,7 +20,7 @@ import { DemoNewsletterInline } from './demos/inline'
 
 <DemoNewsletterInline.Title />
 
-`kind="inline"` (default): the `icon`, the heading, the pitch, and the field with its submit cell. It stays stacked in a footer column, however wide the window is.
+`kind="inline"` (the default) is the icon, a heading, a line of pitch, and the field with its button. In a footer’s column it stays stacked, however wide the window is.
 
 <DemoNewsletterInline phone />
 
@@ -26,7 +32,7 @@ import { DemoNewsletterStraddle } from './demos/straddle'
 
 <DemoNewsletterStraddle.Title />
 
-`kind="straddle"` is a card placed first in the band below: in the footer’s `straddle` slot, or in any Ground band. It rises across that band’s edge by itself, so the seam falls halfway between a one-line heading and the first field, and a line higher where the heading wraps. The band’s own content starts 56 px under the card. With `reading`, on reference and editorial pages, it lines up with the reading column’s start edge from 1024 px and is as wide as the reading measure, so the email address and the postal code share a row. `grained` adds grain and sets the fields on white plates.
+`kind="straddle"` is a card across the edge of two bands. Put it first in the lower one: in the footer’s `straddle` slot, or in any Ground band. It rises over the edge by itself, and the band’s own content starts 56 px under it. With `reading` it lines up with the reading column from 1024 px, for reference and editorial pages. `grained` adds grain, and gives the fields white plates.
 
 <DemoNewsletterStraddle phone />
 
@@ -38,7 +44,7 @@ import { DemoNewsletterBand } from './demos/band'
 
 <DemoNewsletterBand.Title />
 
-`kind="band"` sets a large headline and a pitch beside the field and its pill, on the page ground or in the campaign `field` you name. `kind="ruled"` is a row for a ruled footer: a serif prompt, the input and a square submit cell.
+`kind="band"` sets a large headline beside the field, on the page ground or in the strong color you name as `field`. `kind="ruled"` is one row, for a ruled footer: a question, the field and a square button.
 
 <DemoNewsletterBand phone />
 
@@ -52,13 +58,13 @@ import { DemoNewsletterBand } from './demos/band'
 
 <Rule id="NEWSLETTER-2">**It asks for an email address, and for little else.** A postal code and a consent checkbox at most. Over it stand a heading and a pitch of two lines at most.</Rule>
 
-<Rule id="NEWSLETTER-3">**The result takes the form’s place.** The ● glyph, “Subscribed” and a sentence replace the form, and focus moves there. It isn’t a toast ([STATE-9](../../overview/states/page.mdx#STATE-9)), since the form is finished with and the answer has to stay.</Rule>
+<Rule id="NEWSLETTER-3">**The result takes the form’s place.** The ● glyph, “Subscribed” and a sentence replace the form, and focus moves there. It isn’t a toast ([STATE-9](../../system/states/page.mdx#STATE-9)), since the form is finished with and the answer has to stay.</Rule>
 
 <Rule id="NEWSLETTER-4">**A failure is said over the submit, and the form stays.** The ▲ glyph and one sentence say what happened and what to do.</Rule>
 
 <Rule id="NEWSLETTER-5">**In the `inline` kind the submit is joined to the field.** It is a cell of 64 by 48 px at the field’s end, beside it at every width.</Rule>
 
-<Rule id="NEWSLETTER-6">**The straddle card is the page’s one `royal` field.** It is 480 px wide at most and centered, and fills the column on a phone. Only on a reading page does it take the reading measure.</Rule>
+<Rule id="NEWSLETTER-6">**The straddle card is the page’s one `royal` field.** It is as wide as a form at most and centered, and fills the column on a phone. Only on a reading page does it take the reading measure.</Rule>
 
 <Rule id="NEWSLETTER-7">**In a campaign field the band is `leaf` or `amber`.** It is then the page’s one campaign field, in one ink.</Rule>
 
@@ -68,7 +74,7 @@ import { DemoNewsletterBand } from './demos/band'
 
 </Rules>
 
-See also [BAND-5](../../overview/grounds/page.mdx#BAND-5) (the one card that may cross the footer’s edge), [CONTROL-3](../../overview/controls/page.mdx#CONTROL-3) (a label people can see), [CONTROL-7](../../overview/controls/page.mdx#CONTROL-7) (what an error says) and [STATE-8](../../overview/states/page.mdx#STATE-8) (a busy control).
+See also [BAND-5](../../system/grounds/page.mdx#BAND-5) (the one card that may cross the footer’s edge), [CONTROL-3](../../system/controls/page.mdx#CONTROL-3) (a label people can see), [CONTROL-7](../../system/controls/page.mdx#CONTROL-7) (what an error says) and [STATE-8](../../system/states/page.mdx#STATE-8) (a busy control).
 
 ## API Reference
 

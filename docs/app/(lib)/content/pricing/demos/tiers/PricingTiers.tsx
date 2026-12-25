@@ -47,12 +47,12 @@ const tiers = [
   },
 ]
 
-/** A membership tier set chosen with a Radio group, then a wholesale matrix. */
+/** A membership tier set chosen with a Radio group, none chosen for anybody, then a wholesale matrix. */
 export function PricingTiers() {
   return (
     <div className={styles.stack}>
       <Pricing kind="tiers">
-        <RadioGroup aria-label="Membership level" defaultValue="steward">
+        <RadioGroup aria-label="Membership level">
           <PricingTierList>
             {tiers.map((tier) => (
               <PricingTier
@@ -82,7 +82,7 @@ export function PricingTiers() {
             ))}
           </PricingTierList>
         </RadioGroup>
-        <PricingAsOf>Prices as of 1 Sep 2026 (hemlockravine.org/join)</PricingAsOf>
+        <PricingAsOf>Prices as of September 1, 2026 (hemlockravine.org/join)</PricingAsOf>
       </Pricing>
 
       <Pricing kind="matrix">

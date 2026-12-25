@@ -46,7 +46,7 @@ export function FormStates() {
       ) : null}
       <Field name="email">
         <FieldLabel>Email Address</FieldLabel>
-        <Input id="form-demo-email" type="email" placeholder="Email address…" />
+        <Input id="form-demo-email" type="email" autoComplete="email" placeholder="Email address…" />
         <FieldError />
       </Field>
       <FormRow>

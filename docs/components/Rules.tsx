@@ -2,7 +2,7 @@ import type * as React from 'react'
 import styles from './rules.module.css'
 
 /**
- * A list of the design system's rules, on an Overview page (the rules every
+ * A list of the design system's rules, on a System page (the rules every
  * part follows) or in a component's System section (its own). Write each
  * `Rule` on one line, so it stays readable on GitHub.
  */

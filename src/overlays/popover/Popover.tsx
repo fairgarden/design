@@ -7,6 +7,7 @@ import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Button, type ButtonProps } from '../../actions/button'
+import { Icon, iconHost } from '../../foundations/icon'
 import {
   OutlineMorphFrame,
   OutlineMorphTail,
@@ -37,17 +38,20 @@ import styles from './popover.module.css'
  * - Module: popover.module.css; CVA function `popover`.
  * - Axes: `kind` → panel | definition → `panel` (padded panel),
  *   `definition` (term, definition and source) [D155]; `primary`,
- *   `secondary` → scales module classes, applied inside the popup's scope.
+ *   `secondary` → scales module classes, applied inside the popup's scope;
+ *   the trigger's own `kind` → button | hint | term.
  * - Compound variants: none. Defaults: `kind: panel`; color axes: none.
  * - Color fallback: the popup takes the `white` preset's defaults; props
  *   apply inside it, and `secondary` drives only content accents.
  * - States: the popup opens and closes by the outline morph or at once, no
  *   reveal of its own [D205]; Arrow data-side → which edge the tail sits on;
  *   Close is an icon-only Button (§9.2 states). The trigger's
- *   data-popup-open belongs to the trigger's own module (Button).
+ *   data-popup-open belongs to the trigger's own module (Button); a word's
+ *   dots are a line while it is open, and a hint's glyph is heavier.
  * - Parts: positioner (the layer), base (the popup), arrow (the tail;
  *   rendering it is the tail form), title (`term` in the definition kind),
- *   description, source, close.
+ *   description, source, close; the trigger's hint (with hintIcon and
+ *   hintLabel) and word.
  * - Scope: the popup renders in its Base UI Portal as a nested `white`
  *   scope (`page` scheme, no data-theme) with the --border-size-2
  *   --primary12 frame [D92, D139, D156].
@@ -74,6 +78,16 @@ export const popover = cva(styles.base, {
   },
   defaultVariants: {
     kind: 'panel',
+  },
+})
+
+/** The trigger that isn't a Button: a small “?” (`hint`) or a dotted word of a text (`term`). */
+export const popoverTrigger = cva('', {
+  variants: {
+    kind: {
+      hint: cx(styles.hint, iconHost),
+      term: styles.word,
+    },
   },
 })
 
@@ -118,8 +132,18 @@ export function Popover<Payload = unknown>(props: PopoverProps<Payload>) {
   )
 }
 
-/** Props for PopoverTrigger: Button props plus Base UI's trigger options. */
+/** Which form a PopoverTrigger takes. */
+export type PopoverTriggerKind = 'button' | 'hint' | 'term'
+
+/** Props for PopoverTrigger: Button props plus its form and Base UI's trigger options. */
 export type PopoverTriggerProps = ButtonProps & {
+  /**
+   * `button` (default): a Button. `hint`: a small “?” beside a label; the
+   * children are its visually hidden name. `term`: the children, a word of
+   * the text around them, underlined in fine dots. The last two take none of
+   * the Button's own props, such as `variant`.
+   */
+  kind?: PopoverTriggerKind
   /** Associates a detached trigger with a Popover created by `Popover.createHandle`. */
   handle?: BasePopover.Trigger.Props['handle']
   /** A payload handed to the Popover's children function when this trigger opens it. */
@@ -127,11 +151,33 @@ export type PopoverTriggerProps = ButtonProps & {
 }
 
 /**
- * Opens the popover on press, never on hover. Renders a Button; its data-popup-open shows the expanded state.
+ * Opens the popover on press, never on hover, so it works on touch as well.
+ * Renders a Button, a “?” or a dotted word; its data-popup-open shows the expanded state.
  */
 export function PopoverTrigger(props: PopoverTriggerProps) {
-  const { handle, payload, ...buttonProps } = props
+  const { handle, payload, kind = 'button', ...buttonProps } = props
   const morph = React.useContext(MorphContext)
+  if (kind !== 'button') {
+    const { className, children, ...rest } = buttonProps as BasePopover.Trigger.Props
+    return (
+      <BasePopover.Trigger
+        {...rest}
+        ref={morph?.sourceRef}
+        handle={handle}
+        payload={payload}
+        className={resolveClassName(className, (extra) => popoverTrigger({ kind, className: extra }))}
+      >
+        {kind === 'hint' ? (
+          <>
+            <Icon name="help" weight="interactive" className={styles.hintIcon} />
+            <span className={styles.hintLabel}>{children}</span>
+          </>
+        ) : (
+          children
+        )}
+      </BasePopover.Trigger>
+    )
+  }
   return (
     <BasePopover.Trigger
       ref={morph?.sourceRef}
@@ -152,6 +198,8 @@ export type PopoverPopupProps = BasePopover.Popup.Props & {
   primary?: PopoverVariants['primary']
   /** Secondary Radix scale inside the popup: link underlines and other accents only. */
   secondary?: PopoverVariants['secondary']
+  /** What the panel stands at, where that is not its trigger: a field, from the button inside it. */
+  anchor?: PositionerProps['anchor']
   /** Which side of the trigger the panel sits on. Default `bottom`; it flips when there is no room. */
   side?: PositionerProps['side']
   /** Alignment to the trigger. Default `start`. */
@@ -180,6 +228,7 @@ export function PopoverPopup(props: PopoverPopupProps) {
     kind,
     primary,
     secondary,
+    anchor,
     side,
     align = 'start',
     sideOffset = OVERLAY_SIDE_OFFSET,
@@ -201,6 +250,7 @@ export function PopoverPopup(props: PopoverPopupProps) {
     <BasePopover.Portal container={container} keepMounted={keepMounted}>
       <BasePopover.Positioner
         className={styles.positioner}
+        anchor={anchor}
         side={side}
         align={align}
         sideOffset={sideOffset}

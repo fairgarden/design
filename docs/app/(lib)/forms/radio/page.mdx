@@ -1,15 +1,21 @@
 # Radio
 
-A Base UI Radio in its own label row, always inside a Radio Group, for one choice from 2–7 visible options, quiz answers included.
+One answer out of a few that are all in sight, two to seven of them.
+
+import { DemoRadioBasic } from './demos/basic'
+
+<DemoRadioBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Radio, RadioFeedback } from '@fairgarden/design/forms/radio'
 import { RadioGroup } from '@fairgarden/design/forms/radio-group'
 ```
 
-The whole row is the target. Arrow keys move the selection and Tab leaves the group. With eight or more options use a [Select](../select/page.mdx); to switch views use a [Toggle Group](../../actions/toggle/page.mdx) or [Tabs](../../navigation/tabs/page.mdx).
+Radios always stand in a `RadioGroup`, with a [Fieldset](../fieldset/page.mdx) or a label that asks the question. The whole row can be pressed. The arrow keys move the choice, and Tab leaves the group. With eight or more options use a [Select](../select/page.mdx), and to switch views a [Toggle Group](../../actions/toggle/page.mdx) or [Tabs](../../navigation/tabs/page.mdx).
 
-Where JavaScript is off the browser’s own radio takes the drawn one’s place. A pointer can use it, sees it change, and the form posts it; a keyboard and a screen reader cannot reach it yet.
+With JavaScript off, the browser’s own radio takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet.
 
 ## States and quiz feedback
 
@@ -17,7 +23,7 @@ import { DemoRadioStates } from './demos/states'
 
 <DemoRadioStates.Title />
 
-A group with one option that can’t be picked, a group that is disabled as a whole, and a quiz. `feedback` takes a `RadioFeedback`, which you show once there is an answer.
+A group with one option that can’t be picked, a group that is disabled as a whole, and a quiz. A quiz shows a `RadioFeedback` as its `feedback` once there is an answer.
 
 <DemoRadioStates />
 
@@ -29,7 +35,8 @@ import { DemoRadioKinds } from './demos/kinds'
 
 <DemoRadioKinds.Title />
 
-`kind="pill"` stacks option pills. `kind="swatch"` shows a disc whose color is content (`swatch`), and its children are the color’s name.
+- **`kind="pill"`** puts each option in a frame, one under another.
+- **`kind="swatch"`** shows a color as a disc (`swatch`), and its name is the label.
 
 <DemoRadioKinds />
 
@@ -41,7 +48,7 @@ import { DemoRadioColor } from './demos/color'
 
 <DemoRadioColor.Title />
 
-`secondary` drives the checked fill, dot and edge; `primary` the circles, labels, swatch rings and focus ring. Neither is defaulted, and the secondary never becomes the danger scale.
+`secondary` recolors the chosen circle, and `primary` the empty circles, the labels and the focus ring. Without either, a radio takes the colors of its ground. An error never recolors the choice.
 
 <DemoRadioColor />
 
@@ -53,7 +60,7 @@ import { DemoRadioGrounds } from './demos/grounds'
 
 <DemoRadioGrounds.Title />
 
-On paper the selection is green. On forest it is the inverse pair, for option pills too.
+On `paper` the choice is green. On `forest` it is filled with the ground’s light ink, for pills too.
 
 <DemoRadioGrounds />
 
@@ -65,7 +72,7 @@ On paper the selection is green. On forest it is the inverse pair, for option pi
 
 <Rule id="RADIO-1">**One answer from two to seven, all in view.** The answers are worth seeing beside each other. A yes or no is a [Checkbox](../checkbox/page.mdx).</Rule>
 
-<Rule id="RADIO-2">**The likeliest answer is chosen from the start.** Leave the group empty only where people must decide for themselves, as in a quiz.</Rule>
+<Rule id="RADIO-2">**Start with an answer only where a wrong one costs nothing.** Standard post, a sort order. Leave the group empty where the answer is personal, is paid for, agrees to something or is a vote, since many people never change what is chosen for them.</Rule>
 
 <Rule id="RADIO-3">**Chosen is a fill, an 8 px ● and a 3 px edge.** The others are a 2 px `--primary12` ring around the ground.</Rule>
 
@@ -83,7 +90,7 @@ On paper the selection is green. On forest it is the inverse pair, for option pi
 
 </Rules>
 
-See also [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground), [CONTROL-12](../../overview/controls/page.mdx#CONTROL-12) (every group has a fieldset) and [STATE-7](../../overview/states/page.mdx#STATE-7) (a group’s error goes under its legend).
+See also [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground), [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group’s error goes under its legend).
 
 ## API Reference
 

@@ -364,13 +364,12 @@
     display: block;
   }
 
-  /* Read-only: the box is removed; a --border-size-1 --role-rule bottom rule remains. */
+  /* Read-only: no box and no rule, which would be the underline variant's; the value stands under its label. */
   .base:has(.control[readonly]) {
     --input-padding: 0px;
     --input-radius: var(--radius-0);
 
-    border-width: 0 0 var(--border-size-1);
-    border-color: var(--role-rule);
+    border-width: 0;
     background: none;
   }
 

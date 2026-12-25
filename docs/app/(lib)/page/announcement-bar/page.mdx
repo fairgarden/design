@@ -1,12 +1,20 @@
 # Announcement Bar
 
-One short site notice at the top of a page: a closure, a deadline, shipping terms, a policy change. It can carry a link, a countdown and a dismiss button. To answer something a reader just did, use a [Toast](../../feedback/toast/page.mdx). For a problem on the page itself, use an [Alert](../../feedback/alert/page.mdx).
+One short notice at the top of a site: a closure, a deadline, a change of policy.
+
+import { DemoAnnouncementBarBasic } from './demos/basic'
+
+<DemoAnnouncementBarBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { AnnouncementBar } from '@fairgarden/design/page/announcement-bar'
 ```
 
-Place it full width at the top of the page. It sets its own content container. `storageKey` remembers for each viewer that the notice was dismissed, so give a new notice a new key.
+Place it at the top of the page, at full width. It keeps its words inside the page’s own margins. It can carry a link, a countdown and a button that dismisses it. `storageKey` remembers that a reader dismissed it, so give each new notice a new key.
+
+To answer something a reader just did, use a [Toast](../../feedback/toast/page.mdx). For a problem on the page itself, use an [Alert](../../feedback/alert/page.mdx).
 
 ## Bars and fields
 
@@ -14,7 +22,10 @@ import { DemoAnnouncementBarBars } from './demos/bars'
 
 <DemoAnnouncementBarBars.Title />
 
-`kind="bar"` (default) stands on a page ground: `white`, `paper` or the page’s pastel through `preset`, or the ground around it when it names none. `kind="field"` sets the notice in a field, `forest` by default. `voice="mono"` sets a dated notice in data caps, and `voice="dual"` adds one serif phrase in caps, through `AnnouncementBarAccent`. The countdown’s boxed digits fill in after the page loads.
+- **`kind="bar"`** (the default) stands on a page ground: the one around it, or the `preset` you name.
+- **`kind="field"`** is a strip of strong color, `forest` unless you name another.
+
+`voice="mono"` sets a dated notice in small mono capitals. `voice="dual"` adds one phrase in the serif, through `AnnouncementBarAccent`. The digits of the countdown come once the page’s scripts run.
 
 <DemoAnnouncementBarBars />
 
@@ -32,17 +43,17 @@ import { DemoAnnouncementBarBars } from './demos/bars'
 
 <Rule id="ANNOUNCEMENT-BAR-4">**On a page ground it always has a rule under it.** The rule is 1 px in `--role-rule`. The bar is 36 px tall for words alone, and 44 px once it has a link or a dismiss button.</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-5">**In a field it is `forest`, `leaf`, `amber` or `brick`.** Never `pink` or `royal`. The field’s own edge takes the place of the rule, and it counts as that color’s one use on the page ([BAND-6](../../overview/grounds/page.mdx#BAND-6)).</Rule>
+<Rule id="ANNOUNCEMENT-BAR-5">**In a field it is `forest`, `leaf`, `amber` or `brick`.** Never `pink` or `royal`. The field’s own edge takes the place of the rule, and it counts as that color’s one use on the page ([BAND-6](../../system/grounds/page.mdx#BAND-6)).</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-6">**A countdown never flips or pulses.** Its digits change once a minute, and that is how often a screen reader hears them. At zero, words such as “Sale ended” take their place.</Rule>
+<Rule id="ANNOUNCEMENT-BAR-6">**A countdown never flips or pulses.** Its digits change once a minute. A screen reader hears the time left in words when it comes to the bar, and is never interrupted by it. At zero, words such as “Sale ended” take their place.</Rule>
 
 <Rule id="ANNOUNCEMENT-BAR-7">**A dismissed notice goes at once and stays away.** Focus moves to the page’s `main`, so nobody is left on a button that is gone.</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-8">**It prints only as a `record`.** Use that for a notice that changes what the page means. It prints between two rules with its link’s address, and a countdown prints its end date: “Ends 30 Sept 2026”.</Rule>
+<Rule id="ANNOUNCEMENT-BAR-8">**It prints only as a `record`.** Use that for a notice that changes what the page means. It prints between two rules with its link’s address, and a countdown prints its end date: “Ends Sept 30, 2026”.</Rule>
 
 </Rules>
 
-See also [BAND-4](../../overview/grounds/page.mdx#BAND-4) (strong color arrives only as a field), [OVERLAY-2](../../overview/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window) and [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (what capitals are for).
+See also [BAND-4](../../system/grounds/page.mdx#BAND-4) (strong color arrives only as a field), [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what capitals are for).
 
 ## API Reference
 

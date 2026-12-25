@@ -1,24 +1,20 @@
 # Ledger
 
-A budget’s lines and an account’s transactions. For amounts to compare across several columns use a [Table](../table/page.mdx), and for a plain list of prices a [Spec List](../spec-list/page.mdx).
+Money by the line: what a budget planned and spent, and what came in and went out of an account.
+
+import { DemoLedgerBudget } from './demos/budget'
+
+<DemoLedgerBudget />
+
+[See Demo](./demos/budget/)
 
 ```tsx
 import { BudgetLine, BudgetLines, Transaction, TransactionList } from '@fairgarden/design/data/ledger'
 ```
 
-`BudgetLines` holds `BudgetLine`s, each with what was budgeted and what was spent. `TransactionList` holds `Transaction`s, each with any content for what it was (a link to its record), a category and an optional `end` (a receipt). Amounts and dates are written in the reader’s locale.
+`BudgetLines` holds `BudgetLine`s, each with what was budgeted and what was spent. `TransactionList` holds `Transaction`s, each with what it was for, a category and an optional `end`, such as a receipt. Amounts and dates are written in the reader’s locale.
 
-## A budget
-
-import { DemoLedgerBudget } from './demos/budget'
-
-<DemoLedgerBudget.Title />
-
-A budget with one line over, and the account it was spent from.
-
-<DemoLedgerBudget />
-
-[See Demo](./demos/budget/)
+For amounts to compare across several columns use a [Table](../table/page.mdx), and for a plain list of prices a [Spec List](../spec-list/page.mdx).
 
 ## System
 
@@ -38,7 +34,7 @@ A budget with one line over, and the account it was spent from.
 
 </Rules>
 
-See also [DATA-11](../../overview/information/page.mdx#DATA-11) (how to write a change), [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers line up at the end) and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [DATA-11](../../system/information/page.mdx#DATA-11) (how to write a change), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 

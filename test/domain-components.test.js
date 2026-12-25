@@ -6,7 +6,8 @@ import { renderToStaticMarkup as render } from 'react-dom/server'
 import { calendarFile } from '../src/data/event-calendar/index.ts'
 import { AddressField } from '../src/forms/address-field/index.ts'
 import { parseAmount } from '../src/forms/currency-field/index.ts'
-import { addMonths, monthGrid, weekStart } from '../src/forms/date-field/dates.ts'
+import { addMonths, dateFormat, monthGrid, toDate, today, weekStart } from '../src/forms/date-field/dates.ts'
+import { parseDate } from '../src/forms/date-field/parseDate.ts'
 import { Calendar, DateField, DateRangeField } from '../src/forms/date-field/index.ts'
 import { accepts, formatFileSize } from '../src/forms/file-upload/index.ts'
 import { Tree, TreeItem } from '../src/navigation/tree/index.ts'
@@ -22,6 +23,47 @@ test('plain dates: months keep their day inside the month, weeks start where the
   // March 2027 starts on a Monday: no lead day with a Monday week, six with a Sunday one.
   assert.equal(monthGrid('2027-03', 1)[0][0], '2027-03-01')
   assert.equal(monthGrid('2027-03', 0)[0][1], '2027-03-01')
+})
+
+test('a typed date reads in the order of its locale, in figures or in words', () => {
+  const same = {
+    'en-US': ['3/14/2027', '3/14/27', '3-14-2027', '03142027', '031427', '20270314', '2027-03-14', 'mar 14 2027', '14 March 2027', 'Sunday, March 14th, 2027', '14/3/2027'],
+    'en-GB': ['14/3/2027', '14 Mar 2027'],
+    'fr-FR': ['14/3/2027', '14 mars 2027'],
+    'de-DE': ['14.3.2027', '14. März 27'],
+    ja: ['2027/3/14', '2027年3月14日'],
+    'ar-EG': ['١٤/٣/٢٠٢٧', '14/3/2027'],
+  }
+  for (const [locale, all] of Object.entries(same)) for (const text of all) assert.equal(parseDate(text, locale), '2027-03-14', `${locale}: ${text}`)
+  assert.equal(parseDate('4/3/2027', 'en-US'), '2027-04-03')
+  assert.equal(parseDate('4/3/2027', 'en-GB'), '2027-03-04')
+  assert.equal(parseDate('3/14/61', 'en-US'), '1961-03-14')
+})
+
+test('what a field writes, it reads, in every calendar', () => {
+  for (const locale of ['en-US', 'de', 'fr', 'es', 'pt-BR', 'pl', 'ru', 'he', 'ar-SA', 'fa', 'hi', 'bn', 'th', 'ko', 'ja', 'zh-CN', 'vi']) {
+    for (const date of ['1961-11-02', '2026-12-31', '2027-03-14', '2028-02-29']) {
+      for (const options of [{ dateStyle: 'medium' }, { dateStyle: 'long' }, { year: 'numeric', month: 'numeric', day: 'numeric' }]) {
+        const written = dateFormat(locale, options).format(toDate(date))
+        assert.equal(parseDate(written, locale), date, `${locale}: ${written}`)
+      }
+    }
+  }
+})
+
+test('what is no date is refused, and never guessed at', () => {
+  assert.equal(parseDate('  ', 'en-US'), null)
+  for (const text of ['hello', '14', 'March 2027', '2/30/2027', '3/14/202', 'Decebmer 14, 2027', 'ju 3 2027', '1/2/3/4']) assert.equal(parseDate(text, 'en-US'), undefined, text)
+  assert.equal(parseDate('3/14/2027', 'en-US', (date) => date > '2028-01-01'), undefined)
+})
+
+test('a date without its year is one the field accepts, this year’s first', () => {
+  const now = today()
+  assert.equal(parseDate('Mar 14', 'en-US'), `${now.slice(0, 4)}-03-14`)
+  const [month, day] = ['01', '01']
+  // January 1 is past, or today: with nothing before today accepted, it is the next one.
+  const next = parseDate(`${month}/${day}`, 'en-US', (date) => date > now)
+  assert.equal(next, `${Number(now.slice(0, 4)) + 1}-01-01`)
 })
 
 test('the calendar names its month and days in the locale, and marks the picked day', () => {
@@ -130,15 +172,20 @@ test('a calendar file escapes backslashes and folds long lines at 75 octets', ()
   assert.ok(unfolded.includes('Ünïcödé Ünïcödé'))
 })
 
-test('what is wrong with a date is said under it, and read with its button', () => {
-  const words = { label: 'Start', placeholder: 'Choose a date', previousLabel: 'Previous month', nextLabel: 'Next month' }
-  for (const Field of [DateField, DateRangeField]) {
-    const html = render(h(Field, { ...words, description: 'A Saturday.', error: 'Choose the first day.' }))
-    const [, described] = html.match(/<button[^>]*aria-describedby="([^"]+)"/)
-    const said = described.split(' ').map((id) => html.match(new RegExp(`id="${id}"[^>]*>(.*?)</(?:p|div)>`, 's'))[1].replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ''))
-    assert.deepEqual(said, ['A Saturday.', 'Choose the first day.'])
-    assert.doesNotMatch(render(h(Field, words)), /aria-describedby|data-invalid/)
-  }
+test('what is wrong with a date is said under it, and marked on what takes focus', () => {
+  const words = { label: 'Start', previousLabel: 'Previous month', nextLabel: 'Next month', calendarLabel: 'Choose a date' }
+  const said = { ...words, description: 'A Saturday.', error: 'Choose the first day.' }
+  const date = render(h(DateField, said))
+  assert.match(date, /<input[^>]*aria-invalid="true"/)
+  assert.match(date, /A Saturday\..*Choose the first day\./s)
+  assert.doesNotMatch(render(h(DateField, words)), /aria-invalid="true"|data-invalid/)
+
+  // A range has no input for the Field to describe: its button names both itself, in the server's HTML too.
+  const range = render(h(DateRangeField, said))
+  const [, described] = range.match(/<button[^>]*aria-describedby="([^"]+)"/)
+  const read = described.split(' ').map((id) => range.match(new RegExp(`id="${id}"[^>]*>(.*?)</(?:p|div)>`, 's'))[1].replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ''))
+  assert.deepEqual(read, ['A Saturday.', 'Choose the first day.'])
+  assert.doesNotMatch(render(h(DateRangeField, words)), /aria-describedby|data-invalid/)
 })
 
 test('what a server found wrong with a part of an address is marked and said there alone', () => {

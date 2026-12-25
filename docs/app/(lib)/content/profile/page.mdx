@@ -1,6 +1,12 @@
 # Profile
 
-People and organizations: bylines, author blocks, bio rows and team grids, with Avatar portraits.
+A person or an organization: who wrote an article, who is on the team, who runs a garden.
+
+import { DemoProfileBasic } from './demos/basic'
+
+<DemoProfileBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -11,7 +17,7 @@ import {
 } from '@fairgarden/design/content/profile'
 ```
 
-`ProfileNameLink` links the whole profile, or a team’s member. The links in `ProfileLinks` stay stops of their own. For a species use a [Card](../card/page.mdx), and for what somebody said a [Quote](../quote/page.mdx).
+Compose it of a portrait, a name and what there is to say. `ProfileNameLink` links the whole profile, and the links in `ProfileLinks` still work by themselves. For a species use a [Card](../card/page.mdx), and for what somebody said a [Quote](../quote/page.mdx).
 
 ## Byline, author block and bio row
 
@@ -19,7 +25,11 @@ import { DemoProfileKinds } from './demos/kinds'
 
 <DemoProfileKinds.Title />
 
-`kind` is required. `byline` is one line, “By Name” and the date joined by “·”. `author` stacks the portrait, the name and a few lines. `bio` has its portrait beside the words.
+`kind` is required:
+
+- **`byline`** is one line: “By”, the name and the date.
+- **`author`** stacks the portrait, the name and a few lines, at the end of an article.
+- **`bio`** has the portrait beside the words.
 
 <DemoProfileKinds phone />
 
@@ -59,7 +69,7 @@ import { DemoProfileTeamDemo } from './demos/team'
 
 </Rules>
 
-See also [MODULE-3](../../overview/modules/page.mdx#MODULE-3) (one link covers the whole item), [DRAWING-13](../../overview/drawing/page.mdx#DRAWING-13) (a photo is shown as it was taken) and [VOICE-13](../../overview/voice/page.mdx#VOICE-13) (put people first).
+See also [MODULE-3](../../system/modules/page.mdx#MODULE-3) (one link covers the whole item), [DRAWING-13](../../system/drawing/page.mdx#DRAWING-13) (a photo is shown as it was taken) and [VOICE-13](../../system/voice/page.mdx#VOICE-13) (put people first).
 
 ## API Reference
 

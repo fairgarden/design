@@ -64,7 +64,7 @@ export function ComboboxStates() {
           placeholder="Start typing a name…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <Field>
@@ -76,7 +76,7 @@ export function ComboboxStates() {
           placeholder="Add a bird…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
           removeLabel={(label) => `Remove ${label}`}
         />
       </Field>
@@ -88,7 +88,7 @@ export function ComboboxStates() {
           placeholder="Search habitats…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <Field>
@@ -108,9 +108,9 @@ export function ComboboxStates() {
           placeholder="Add a tag…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
           removeLabel={(label) => `Remove ${label}`}
-          createText={(query) => `Add '${query}'`}
+          createText={(query) => `Add “${query}”`}
         />
       </Field>
       <Field invalid>
@@ -120,7 +120,7 @@ export function ComboboxStates() {
           placeholder="Choose a leader…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
         <FieldError match>Choose a leader from the list.</FieldError>
       </Field>
@@ -131,7 +131,7 @@ export function ComboboxStates() {
           defaultValue={species[10]}
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
     </div>

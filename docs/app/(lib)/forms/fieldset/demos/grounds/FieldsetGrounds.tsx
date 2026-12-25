@@ -17,7 +17,7 @@ export function FieldsetGrounds() {
             <FieldsetLegend>Contact</FieldsetLegend>
             <Field>
               <FieldLabel>Email Address</FieldLabel>
-              <Input type="email" />
+              <Input type="email" autoComplete="email" />
             </Field>
           </Fieldset>
           <Fieldset variant="outline">

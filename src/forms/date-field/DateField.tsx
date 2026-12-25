@@ -8,32 +8,38 @@ import { Icon } from '../../foundations/icon'
 import { dangerScale, Field, FieldDescription, FieldLabel } from '../field'
 import { FieldMessages, hasError, refusedControl } from '../field/messages'
 import { Input, inputParts } from '../input'
-import { Popover, PopoverPopup } from '../../overlays/popover'
+import { Popover, PopoverPopup, PopoverTrigger } from '../../overlays/popover'
 import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
 import { secondaryScaleVariants, type PrimaryScale, type RadixScale } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
 import { Calendar } from './Calendar'
 import { dateFormat, toDate, type PlainDate } from './dates'
+import { parseDate } from './parseDate'
 import styles from './date-field.module.css'
 
 /*
- * Date fields (§10.23) [D221]: a date, a range of dates or a time, picked in
- * the page's locale. A date field is a field box (§10.3) showing the date in
- * the locale's medium style; it opens a Popover (§10.15) holding the
- * Calendar, which picks and closes. The value is a plain ISO date, posted by
- * a hidden input under `name`. The time field is the browser's own time
- * input in the field box: on a phone it opens the system's picker.
+ * Date fields (§10.23) [D221]: a date, a range of dates or a time, in the
+ * page's locale. A date is typed in an Input (§10.3), in the locale's figures
+ * or in words, and is written in its medium style once somebody leaves the
+ * field; the button at the Input's end opens a Popover (§10.15) holding the
+ * Calendar, which picks and closes. A range is picked from the calendar
+ * alone. The value is a plain ISO date, posted by a hidden input under
+ * `name`. The time field is the browser's own time input in the field box:
+ * on a phone it opens the system's picker.
  *
  * Implementation (CSS Modules)
  * - Module: date-field.module.css; the fields take no CVA function of their
  *   own: Field carries the axes.
- * - States: the trigger's `:hover` (not disabled) → the edge to --primary12
+ * - States: a date's box is the Input's; a range's is its trigger's own:
+ *   `:hover` (not disabled) → the edge to --primary12
  *   (D140's field step) [D181]; `data-popup-open` → the same edge;
  *   `:focus-visible` → the ring outside the box [D45, D90]; `:disabled` →
  *   --role-muted, the dotted edge; `data-invalid` (an `error`) → the
  *   error edge, in the danger scale.
- * - Parts: field, trigger, triggerValue, placeholder, panelFoot.
+ * - Parts: field, box (the Input, for the panel to stand at), calendarButton,
+ *   trigger, triggerValue, placeholder, panelFoot.
  */
 
 type ColorProps = {
@@ -66,11 +72,9 @@ type FieldWords = {
   label: React.ReactNode
   /** Help under the field. */
   description?: React.ReactNode
-  /** What is wrong and what to do, under the field, for as long as you pass it: "Choose a date after 1 March". */
+  /** What is wrong and what to do, under the field, for as long as you pass it: "That day is taken. Choose another." */
   error?: React.ReactNode
-  /** What the box shows with no date: "Choose a date". Not printed: an empty field is an empty box on paper. */
-  placeholder?: React.ReactNode
-  /** A Clear button in the panel while a date is set: "Clear". Omitted, a date can't be unset. */
+  /** A Clear button in the panel while a date is set: "Clear". Without it a range can't be unset, and a date only by emptying its box. */
   clearLabel?: React.ReactNode
   disabled?: boolean
   className?: string
@@ -85,8 +89,25 @@ export type DateFieldProps = FieldWords &
     value?: PlainDate | null
     /** The date first shown, uncontrolled. */
     defaultValue?: PlainDate | null
-    /** Called with the date picked, or null when cleared. */
+    /** Called with a date once it is picked, or typed and left; null when the field is emptied. */
     onValueChange?: (value: PlainDate | null) => void
+    /** The name of the button that opens the calendar: "Choose a date". */
+    calendarLabel: React.ReactNode
+    /**
+     * Said under the field for what is no date, or for a day outside `min` to
+     * `max` or that can't be had: "Enter a date from March 1, such as
+     * 3/14/2027". It appears once somebody leaves the field or sends the form,
+     * and goes as soon as the date is right. In an ordinary form the browser
+     * says it too, if it is a string.
+     */
+    limitError?: React.ReactNode
+    /** Said under a `required` field that is left empty, in a `Form`: "Enter a date". */
+    emptyError?: React.ReactNode
+    /** Not printed: an empty field is an empty box on paper. How to write a date belongs in `description`, which stays. */
+    placeholder?: string
+    required?: boolean
+    /** What the browser may fill in: "bday" for the reader's own birthday. */
+    autoComplete?: string
     /** Posts the date under this name, as `YYYY-MM-DD`. */
     name?: string
   }
@@ -136,24 +157,29 @@ function Trigger({
         />
       }
     >
-      <Icon name="calendar_today" size="inline" className={inputParts.icon} />
       {/* Intl's range spacing differs between ICU builds (thin or plain spaces): the browser's wins. */}
       <span id={valueId} className={empty ? styles.placeholder : styles.triggerValue} suppressHydrationWarning>
         {children}
       </span>
+      <Icon name="calendar_today" size="inline" className={inputParts.icon} />
     </BasePopover.Trigger>
   )
 }
 
-/** A date, picked from a calendar. */
+/** A date, typed or picked from a calendar. */
 export function DateField(props: DateFieldProps) {
   const {
     label,
     description,
     error,
+    limitError,
+    emptyError,
     placeholder,
+    calendarLabel,
     clearLabel,
+    required,
     disabled,
+    autoComplete,
     className,
     previousLabel,
     nextLabel,
@@ -172,32 +198,82 @@ export function DateField(props: DateFieldProps) {
   const [value, setValue] = useControlled(valueProp, defaultValue, onValueChange)
   const [open, setOpen] = React.useState(false)
   const labelId = React.useId()
-  const valueId = React.useId()
-  const descriptionId = React.useId()
-  const errorId = React.useId()
-  const invalid = hasError(error)
+
+  const accepts = (date: PlainDate) => (min == null || date >= min) && (max == null || date <= max) && !isDateDisabled?.(date)
+  const written = (date: PlainDate | null) => (date == null ? '' : dateFormat(locale, { dateStyle: 'medium' }).format(toDate(date)))
+  // What is being typed, until somebody leaves the field: then it shows the date it was read as.
+  const [draft, setDraft] = React.useState<string | null>(null)
+  const shown = draft ?? written(value)
+  /** The date in the box now: null when it is empty, undefined when it holds none the field takes. */
+  const typed = draft == null ? value : parseDate(draft, locale, accepts)
+
+  /*
+   * Whether the date is right is on the input itself, and up to date with
+   * every key, so no form is sent over a wrong one; the Field shows it only
+   * once somebody has left the field or sent the form (`validationMode`), as
+   * the Currency Field does.
+   */
+  const box = React.useRef<HTMLDivElement | null>(null)
+  const control = React.useRef<HTMLInputElement | null>(null)
+  const complaint = [limitError, description, label].find((words) => typeof words === 'string' && words !== '') as string | undefined
+  const mark = (date: PlainDate | null | undefined) => control.current?.setCustomValidity(date === undefined ? (complaint ?? '✕') : '')
+  useIsoLayoutEffect(() => mark(typed))
+
+  /** Takes a date as the field's own, and writes it out. */
+  const take = (date: PlainDate | null) => {
+    // Before React draws it: the Field looks at the input as soon as its value has changed.
+    mark(date)
+    setDraft(null)
+    if (date !== value) setValue(date)
+  }
+  /** Takes what was typed. What can't be read stays as it is, marked, to be corrected. */
+  const settle = () => {
+    if (draft != null && typed !== undefined) take(typed)
+  }
 
   return (
-    <Field className={cx(styles.field, className)} invalid={invalid} primary={primary} secondary={secondary}>
-      <FieldLabel nativeLabel={false} id={labelId}>
-        {label}
-      </FieldLabel>
+    <Field className={cx(styles.field, className)} validationMode="onBlur" primary={primary} secondary={secondary}>
+      <FieldLabel id={labelId}>{label}</FieldLabel>
       <Popover open={open} onOpenChange={setOpen}>
-        <Trigger
-          labelId={labelId}
-          valueId={valueId}
-          describedBy={cx(description != null && descriptionId, invalid && errorId) || undefined}
-          invalid={invalid}
-          disabled={disabled}
-          empty={value == null}
-        >
-          {value != null ? dateFormat(locale, { dateStyle: 'medium' }).format(toDate(value)) : placeholder}
-        </Trigger>
-        <PopoverPopup align="start" aria-labelledby={labelId}>
+        <div ref={box}>
+          <Input
+            ref={control}
+            value={shown}
+            placeholder={placeholder}
+            required={required}
+            disabled={disabled}
+            autoComplete={autoComplete}
+            {...(hasError(error) ? refusedControl : null)}
+            onChange={(event) => {
+              const text = event.currentTarget.value
+              mark(parseDate(text, locale, accepts))
+              setDraft(text)
+            }}
+            onBlur={settle}
+            // Enter sends the form, with the date as it was read.
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') settle()
+            }}
+            suffix={
+              <PopoverTrigger
+                variant="text"
+                size="sm"
+                iconOnly
+                icon="calendar_today"
+                disabled={disabled}
+                aria-describedby={labelId}
+                className={styles.calendarButton}
+              >
+                {calendarLabel}
+              </PopoverTrigger>
+            }
+          />
+        </div>
+        <PopoverPopup anchor={box} align="start" aria-labelledby={labelId}>
           <Calendar
-            value={value}
+            value={typed ?? null}
             onSelect={(date) => {
-              setValue(date)
+              take(date)
               setOpen(false)
             }}
             min={min}
@@ -208,13 +284,13 @@ export function DateField(props: DateFieldProps) {
             nextLabel={nextLabel}
             autoFocus
           />
-          {clearLabel != null && value != null ? (
+          {clearLabel != null && typed != null ? (
             <div className={styles.panelFoot}>
               <Button
                 variant="text"
                 size="sm"
                 onClick={() => {
-                  setValue(null)
+                  take(null)
                   setOpen(false)
                 }}
               >
@@ -224,9 +300,9 @@ export function DateField(props: DateFieldProps) {
           ) : null}
         </PopoverPopup>
       </Popover>
-      {description != null ? <FieldDescription id={descriptionId}>{description}</FieldDescription> : null}
-      <FieldMessages error={error} id={errorId} />
-      {name != null ? <input type="hidden" name={name} value={value ?? ''} /> : null}
+      {description != null ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldMessages error={error} emptyError={emptyError} limitError={limitError} />
+      {name != null ? <input type="hidden" name={name} value={typed ?? ''} /> : null}
     </Field>
   )
 }
@@ -248,6 +324,8 @@ export type DateRangeFieldProps = FieldWords &
     defaultValue?: DateRange
     /** Called as the range changes: with its start alone, then whole. */
     onValueChange?: (value: DateRange) => void
+    /** What the box shows with no dates: "Choose the dates". Not printed: an empty field is an empty box on paper. */
+    placeholder?: React.ReactNode
     /** Posts the first day under this name. */
     startName?: string
     /** Posts the last day under this name. */

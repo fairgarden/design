@@ -1,12 +1,18 @@
 # Button
 
-The Button as an email link, in the web Button’s three builds, four heights and colors.
+What an email asks the reader to do, as a link that looks like the web’s Button.
+
+import { DemoEmailButtonBasic } from './demos/basic'
+
+<DemoEmailButtonBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Button } from '@fairgarden/design/email/button'
 ```
 
-Every email button is a link, so `href` is required. For a link in a sentence, reach for [Link](../link/page.mdx).
+Every email button is a link, so `href` is required. For a link in a sentence, use [Link](../link/page.mdx). For several in a row, put them in an [Inline](../inline/page.mdx).
 
 ## Variants and sizes
 
@@ -14,7 +20,9 @@ import { DemoEmailButtonVariants } from './demos/variants'
 
 <DemoEmailButtonVariants.Title />
 
-`outline` is the default; `solid` is the email’s primary action; `text` carries a trailing glyph. Sizes run `sm` (32 px), `md` (40 px, default), `lg` (48 px) and `xl` (56 px, the email’s single transactional action). `icon` adds one functional glyph.
+- **`variant`**: `outline` (the default); `solid`, for the email’s main action; `text`, the quietest.
+- **`size`**: `sm` (32 px), `md` (40 px, the default), `lg` (48 px) and `xl` (56 px, for the one action an email exists for, such as paying).
+- **`icon`** adds one glyph.
 
 <DemoEmailButtonVariants />
 
@@ -26,7 +34,7 @@ import { DemoEmailButtonGrounds } from './demos/grounds'
 
 <DemoEmailButtonGrounds.Title />
 
-The button resolves its roles where it sits, as on the web: on forest the action stays amber; on leaf, a solid ground with one ink, it becomes the ink pill; on the night band the outline takes the dark map in both modes.
+A button takes the colors of its ground, as on the web. On `forest` the action stays amber. On `leaf`, a solid field with one ink, it becomes the ink pill. On the night band the outline is light, whatever the reader’s mode.
 
 <DemoEmailButtonGrounds />
 
@@ -44,7 +52,7 @@ The button resolves its roles where it sits, as on the web: on forest the action
 
 </Rules>
 
-See also [Button](../../actions/button/page.mdx) on the web, whose rules hold here too, [EMAIL-7](../../overview/email/page.mdx#EMAIL-7) (an email asks for one thing) and [EMAIL-13](../../overview/email/page.mdx#EMAIL-13) (a printed Button has its address after its label).
+See also [Button](../../actions/button/page.mdx) on the web, whose rules hold here too, [EMAIL-7](../../system/email/page.mdx#EMAIL-7) (an email asks for one thing) and [EMAIL-13](../../system/email/page.mdx#EMAIL-13) (a printed Button has its address after its label).
 
 ## API Reference
 

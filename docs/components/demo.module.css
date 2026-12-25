@@ -44,6 +44,22 @@
   border-block-start: var(--border-size-1) solid var(--role-hairline);
 }
 
+/* The demo at the top of a page: a block, as the component has in a page, and the space a page puts between things. */
+.stage,
+.stageNarrow {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}
+
+.stageNarrow {
+  max-inline-size: var(--size-sm);
+}
+
+.stage > * + *,
+.stageNarrow > * + * {
+  margin-block-start: var(--size-px-3);
+}
+
 /* Print: the frame prints as the page it holds would; the link is screen-only. */
 @media print {
   .frameFoot {

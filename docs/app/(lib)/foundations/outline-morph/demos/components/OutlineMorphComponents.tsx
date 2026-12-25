@@ -49,7 +49,7 @@ export function OutlineMorphComponents() {
           placeholder="Search species…"
           clearLabel="Clear"
           triggerLabel="Show options"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <div className={styles.row}>

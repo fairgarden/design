@@ -1,12 +1,18 @@
 # Pagination
 
-Moving through long paged lists: Previous and Next around the page numbers, or around a “Page 5 of 12” count.
+Moves through a long list a page at a time: Previous and Next, around the page numbers or a count.
+
+import { DemoPaginationBasic } from './demos/basic'
+
+<DemoPaginationBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Pagination } from '@fairgarden/design/navigation/pagination'
 ```
 
-Pass the current `page`, the page `count` and `getHref`, which gives every page its own URL. `renderLink` builds each anchor, for example `(href) => <NextLink href={href} />`. While the list loads, mark its region `aria-busy`. The pager stays where it is.
+Pass the current `page`, the number of pages as `count`, and `getHref`, which gives every page an address of its own. `renderLink` builds each link, such as `(href) => <NextLink href={href} />`. While the next page of the list loads, mark the list’s region `aria-busy`. The pagination stays where it is.
 
 ## Numbered, compact, step, dots and more
 
@@ -14,13 +20,13 @@ import { DemoPaginationForms } from './demos/forms'
 
 <DemoPaginationForms.Title />
 
-- **`numbered`** (the default) shows the page numbers where they fit, and the count where they don’t. It reflows on its own width: drag the frame’s corner to watch.
+- **`numbered`** (the default) shows the page numbers where they fit, and the count where they don’t. It answers to its own width: drag the frame’s corner to watch.
 - **`compact`** is Previous and Next around “Page 5 of 12” at every width.
-- **`step`** is ‹ › circles around “3 of 12”. Pass `onPageChange` to handle the buttons, `getHref` to make them links, or both.
-- **`dots`** adds a dot for each position over the same count, up to 8. With more it is the plain step pager.
+- **`step`** is a round ‹ and › on either side of “3 of 12”. Pass `onPageChange` to handle the buttons, `getHref` to make them links, or both.
+- **`dots`** adds a dot for each page, up to 8. With more pages it is the same as `step`.
 - **`more`** is “Showing 20 of 54” over an outline “Show More” Button that links to the next page. Pass `items` for the count.
 
-The numbers are said whole: `pageLabel` and `statusText` are functions of them (“Page 5 of 12”), so a translation sets its own order. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
+`pageLabel` and `statusText` are functions of the numbers and return the whole phrase (“Page 5 of 12”), so a translation sets its own order. In a layout that shrinks to its content, such as a flex row, give the pagination a width.
 
 <DemoPaginationForms phone />
 
@@ -32,7 +38,7 @@ import { DemoPaginationGrounds } from './demos/grounds'
 
 <DemoPaginationGrounds.Title />
 
-The chevrons take the glyph role: the accent on a page ground, the text ink on a deep field.
+The chevrons take the accent on a page ground, and the text ink on a field.
 
 <DemoPaginationGrounds phone />
 
@@ -42,9 +48,9 @@ The chevrons take the glyph role: the accent on a page ground, the text ink on a
 
 <Rules>
 
-<Rule id="PAGINATION-1">**What is paged picks the form.** `numbered` for a list, `compact` past 50 pages, `step` or `dots` for a carousel or a figure, and `more` for a feed.</Rule>
+<Rule id="PAGINATION-1">**What is paged picks the form.** `numbered` for a list, `compact` past 50 pages, `step` or `dots` for what is shown one at a time, such as the views of a figure, and `more` for a feed. A [Carousel](../../content/carousel/page.mdx) brings its own.</Rule>
 
-<Rule id="PAGINATION-2">**Every page of a list has its own address.** Numbers, Previous, Next and “Show More” are links, so a page can be sent to somebody. Only a carousel or a figure steps without one.</Rule>
+<Rule id="PAGINATION-2">**Every page of a list has its own address.** Numbers, Previous, Next and “Show More” are links, so a page can be sent to somebody. Only a carousel or a figure steps without one. Never load more by itself as somebody scrolls, since nobody can cite or print what they found that way.</Rule>
 
 <Rule id="PAGINATION-3">**Page numbers are in mono, with no box.** Previous and Next are caps labels with a chevron. A count that changes never shifts the row.</Rule>
 
@@ -58,7 +64,7 @@ The chevrons take the glyph role: the accent on a page ground, the text ink on a
 
 </Rules>
 
-See also [BAND-2](../../overview/grounds/page.mdx#BAND-2) (long lists sit on a page ground), [TYPE-10](../../overview/typography/page.mdx#TYPE-10) (figures line up) and [STATE-4](../../overview/states/page.mdx#STATE-4) (current is a place).
+See also [BAND-2](../../system/grounds/page.mdx#BAND-2) (long lists sit on a page ground), [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up) and [STATE-4](../../system/states/page.mdx#STATE-4) (current is a place).
 
 ## API Reference
 

@@ -27,14 +27,14 @@ export function RadioKinds() {
     <div className={styles.stack}>
       <div className={styles.group}>
         <p id={pillsId} className={styles.legend}>
-          How often do you hike?
+          How often should we write?
         </p>
         <RadioGroup kind="pill" aria-labelledby={pillsId} defaultValue="monthly">
           <Radio value="weekly">Every Week</Radio>
           <Radio value="monthly">Every Month</Radio>
           <Radio value="yearly">A Few Times a Year</Radio>
-          <Radio value="never" disabled>
-            Not Yet (unavailable)
+          <Radio value="daily" disabled>
+            Every Day (unavailable)
           </Radio>
         </RadioGroup>
       </div>

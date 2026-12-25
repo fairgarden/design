@@ -1,7 +1,8 @@
 /*
  * Date fields and Calendar (§10.23) [D221]. Parts: field (the Field root),
- * time (the Field root of a time), trigger (the field box that opens the
- * panel), triggerValue, placeholder,
+ * time (the Field root of a time), calendarButton (in a date's Input),
+ * trigger (a range's field box, which opens the panel), triggerValue,
+ * placeholder,
  * panelFoot (the panel's Clear), calendar, calendarHead, calendarTitle, grid,
  * weekday, day. The box takes the Input's tokens (§10.3); a day's states
  * follow §1.11.4. Colors are role variables only.
@@ -244,6 +245,11 @@
   .weekday {
     font-weight: var(--font-weight-4);
   }
+
+  /* Its glyph stands as far from the edge as a Select's (over the Button's own margin). */
+  .calendarButton {
+    margin-inline-end: calc(-1 * var(--size-px-2));
+  }
 }
 
 @layer print {
@@ -253,7 +259,7 @@
       border-color: currentColor;
     }
 
-    .trigger > :first-child {
+    .trigger > :last-child {
       display: none;
     }
 

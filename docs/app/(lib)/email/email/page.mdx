@@ -1,6 +1,12 @@
 # Email
 
-The email document: React Email’s Html, Head and Preview around a body painted with the page ground, resolving every component inside it for each client.
+The whole email: every message starts with it, and everything else goes inside.
+
+import { DemoEmailComplete } from './demos/complete'
+
+<DemoEmailComplete />
+
+[See Demo](./demos/complete/)
 
 ```tsx
 import { Email } from '@fairgarden/design/email/email'
@@ -9,42 +15,34 @@ import { render } from 'react-email'
 const html = await render(<Receipt gift={gift} />)
 ```
 
-Install `react-email` beside the design system (`pnpm add react-email`). It is an optional peer, as `@fairgarden/docs` is. Render the email with React Email’s `render` wherever React renders on a server, a Next.js route handler or a server action included.
+Install `react-email` beside the design system (`pnpm add react-email`), an optional peer dependency. Render the email with React Email’s `render` wherever React runs on a server, such as a route handler or a server action.
 
-Its children are bands: [Sections](../section/page.mdx), [Grounds](../ground/page.mdx) that hold Sections, and a [Footer](../footer/page.mdx).
+Its children are bands: [Sections](../section/page.mdx), [Grounds](../ground/page.mdx) that hold Sections, and a [Footer](../footer/page.mdx). `preview` is the line an inbox shows after the subject, and `lang` the email’s language.
 
 ## How it looks the same
 
-import { DemoEmailComplete } from './demos/complete'
+Mail apps don’t know CSS variables, and read few stylesheets. So `Email` works out every color and size for each part inside it, and writes them in two places:
 
-<DemoEmailComplete.Title />
+- **On each element**, the light styles, which every mail app reads.
+- **In the head**, what an element’s own style can’t say: the dark colors, the hovers and the layout on a phone.
 
-Email clients resolve no custom properties and read few stylesheets. So `Email` resolves the role maps for every component in its tree, in the component’s own scope, as `roles.css` does on the web, and writes the result in two places:
+The four fonts load from jsDelivr, or from the `fontOrigin` you pass. The files for extended Latin letters (ő, ł, ș …) are named only when the email has such a letter, which keeps an email in English about 5 KB smaller.
 
-- **Inline**, the light styles, which every client reads. A value an element would inherit anyway from the same table cell is left out, and so is a property’s initial value where nothing above sets it.
-- **In the head**, as rules on each element’s own class, what an inline style can’t say: the dark role maps, the hover states and the layout below 480 px. The head also sets every table cell and caption in the UI face, since Outlook on Windows doesn’t carry a face into a nested table.
-
-The four webfonts load from jsDelivr’s mirror of the Fontsource packages, or from the `fontOrigin` you pass. The extended Latin faces (ő, ł, ș …) are declared only when the email’s text has such a character, so an email in English carries about 5 KB less.
-
-`Email` hands each component its scope as it expands the tree, before React renders it, because a React Server Components environment has no context. That is why [a component of your own](../../overview/email/page.mdx#a-component-of-your-own) can’t use hooks.
-
-<DemoEmailComplete />
-
-[See Demo](./demos/complete/)
+`Email` passes the ground’s colors to its parts before React renders them, since server components have no context. That is why [a component of your own](../../system/email/page.mdx#a-component-of-your-own) can’t use hooks.
 
 ## Right to left
 
-An email whose `lang` is written right to left mirrors: text aligns right, and columns, bars and chevrons turn round, and the head’s rules with them. The components are written left to right, and `Email` exchanges every left and right at the end, in your own `style` too.
+An email whose `lang` is written right to left is mirrored: its text, columns, bars and chevrons turn round, and so does your own `style`. Write everything left to right.
 
 ## Previews
 
-`preview` is the line an inbox shows after the subject. It opens the body as a hidden preheader, padded so that it doesn’t run on into the email. It opens the plain-text version too, from which clients such as Thunderbird take their preview.
+`preview` is hidden at the start of the email, with enough blank space after it that nothing else of the email joins it in the inbox. It also opens the plain-text version, which some mail apps, such as Thunderbird, take their preview from.
 
-`plainTextOptions` keeps the headings of that version in the case they were written in, where html-to-text sets them in capitals. [Preview and plain text](../../overview/email/page.mdx#preview-and-plain-text) shows how to render it.
+`plainTextOptions` keeps the headings of that version as you wrote them. Without it they are in capitals. [Preview and plain text](../../system/email/page.mdx#preview-and-plain-text) shows how to render it.
 
 ## Printing
 
-An email prints light, whatever the reader’s mode, in the print type sizes. It carries the print rules of `mono`, the default, or of `color`, and never both, which keeps it small. To post a color letter of an email sent in black and white, render it again:
+An email prints light, whatever the reader’s mode. By default it prints in black (`mono`), and with `print="color"` in color. It carries the rules of one of the two, which keeps it small. To post a color letter of an email that was sent for black and white, render it again:
 
 ```tsx
 const html = await render(<Receipt gift={gift} />)
@@ -63,7 +61,7 @@ const forColor = await render(<Receipt gift={gift} print="color" />)
 
 </Rules>
 
-See also [Email rules](../../overview/email/page.mdx) for what is true of every email, first [EMAIL-2](../../overview/email/page.mdx#EMAIL-2) (bands are the only children) and [EMAIL-10](../../overview/email/page.mdx#EMAIL-10) (a preview and a plain-text version), and [Ground](../../foundations/ground/page.mdx) for the page grounds `preset` takes.
+See also [Email rules](../../system/email/page.mdx) for what is true of every email, first [EMAIL-2](../../system/email/page.mdx#EMAIL-2) (bands are the only children) and [EMAIL-10](../../system/email/page.mdx#EMAIL-10) (a preview and a plain-text version), and [Ground](../../foundations/ground/page.mdx) for the page grounds `preset` takes.
 
 ## API Reference
 

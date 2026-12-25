@@ -1,12 +1,18 @@
 # Meter
 
-A measured value in a known range for email, drawn in ink only: a campaign toward its goal, shifts filled, a level on a scale.
+How much of something there is, out of a known whole: a campaign toward its goal, shifts filled.
+
+import { DemoEmailMeterBasic } from './demos/basic'
+
+<DemoEmailMeterBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Meter } from '@fairgarden/design/email/meter'
 ```
 
-It has the web Meter’s kinds, its label and value above a full-width track. A screen reader reads the two as text, since an email has no meter role.
+Its kinds are the web [Meter](../../feedback/meter/page.mdx)’s. The label and the value are text above it, which a screen reader reads.
 
 ## Campaign progress
 
@@ -14,7 +20,7 @@ import { DemoEmailMeterCampaign } from './demos/campaign'
 
 <DemoEmailMeterCampaign.Title />
 
-`max` is the goal. `format` takes `Intl.NumberFormat` options for the value, as the web Meter’s does, and `formatValue` shapes the readout: “$32,400 of $50,000”. `threshold` draws a 12 px tick at a milestone, such as the amount that unlocks a match.
+`max` is the goal. `format` takes the options of `Intl.NumberFormat` for the value, and `formatValue` words the whole of it: “$32,400 of $50,000”. `threshold` draws a tick at a milestone, such as the amount that unlocks a match.
 
 <DemoEmailMeterCampaign />
 
@@ -26,7 +32,10 @@ import { DemoEmailMeterKinds } from './demos/kinds'
 
 <DemoEmailMeterKinds.Title />
 
-`bar` is the default: an outlined 8 px track with a solid indicator. `steps` draws one outlined cell per unit. `ring` is a 2 px arc beside its value. `ordinal` is a 1 px scale with a tick and caps label per stop (`stops`); the active stop is bold, one step larger and pointed to.
+- **`bar`** is the default.
+- **`steps`** draws one cell for each unit.
+- **`ring`** is an arc beside its value.
+- **`ordinal`** is a scale of named levels (`stops`), with the current one pointed to.
 
 <DemoEmailMeterKinds />
 
@@ -44,7 +53,7 @@ import { DemoEmailMeterKinds } from './demos/kinds'
 
 </Rules>
 
-See also [Meter](../../feedback/meter/page.mdx) on the web, whose rules hold here too, and [DATA-1](../../overview/information/page.mdx#DATA-1) (say it in a word or a number first).
+See also [Meter](../../feedback/meter/page.mdx) on the web, whose rules hold here too, and [DATA-1](../../system/information/page.mdx#DATA-1) (say it in a word or a number first).
 
 ## API Reference
 

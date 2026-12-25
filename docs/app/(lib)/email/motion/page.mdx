@@ -1,24 +1,18 @@
 # Motion
 
-A motion’s result in email: its number, title and status, its facts, and the tally.
+How a motion was decided, in an email after the meeting: what was moved, its facts and the tally.
+
+import { DemoEmailMotionResults } from './demos/results'
+
+<DemoEmailMotionResults />
+
+[See Demo](./demos/results/)
 
 ```tsx
 import { Motion, MotionFact, MotionFacts, MotionTally, MotionTallyRow } from '@fairgarden/design/email/motion'
 ```
 
-The same parts as the web Motion, between hairlines and 16 px apart: `MotionFacts` of `MotionFact`s wrap in a row, and `MotionTally` sets each `MotionTallyRow`’s words, count and bar in one table, so the columns line up. A bar is an outlined track filled to the count’s share of the total, and prints solid. There is no Ballot.
-
-## Meeting results
-
-import { DemoEmailMotionResults } from './demos/results'
-
-<DemoEmailMotionResults.Title />
-
-One motion that passed and one that failed, each with its own threshold.
-
-<DemoEmailMotionResults />
-
-[See Demo](./demos/results/)
+It is made of the web [Motion](../../content/motion/page.mdx)’s parts. `MotionFacts` holds `MotionFact`s, and `MotionTally` a `MotionTallyRow` for each answer, with its count and a bar for its share. There is no Ballot: link to the page where members vote.
 
 ## System
 
@@ -30,7 +24,7 @@ One motion that passed and one that failed, each with its own threshold.
 
 </Rules>
 
-See also [Motion](../../content/motion/page.mdx) on the web, whose rules hold here too, [EMAIL-4](../../overview/email/page.mdx#EMAIL-4) (a status keeps its word) and [EMAIL-7](../../overview/email/page.mdx#EMAIL-7) (votes happen on a page).
+See also [Motion](../../content/motion/page.mdx) on the web, whose rules hold here too, [EMAIL-4](../../system/email/page.mdx#EMAIL-4) (a status keeps its word) and [EMAIL-7](../../system/email/page.mdx#EMAIL-7) (votes happen on a page).
 
 ## API Reference
 

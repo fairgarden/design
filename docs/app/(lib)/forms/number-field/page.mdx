@@ -1,12 +1,20 @@
 # Number Field
 
-Quantities and measurements where stepping helps: Base UI’s NumberField, inside a `Field`. Codes that only look like numbers, such as postal codes and phone numbers, are Input; money is a [Currency Field](../currency-field/page.mdx); approximate values across a range use Slider.
+A quantity somebody can type or step up and down: people, meters, copies.
+
+import { DemoNumberFieldBasic } from './demos/basic'
+
+<DemoNumberFieldBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { NumberField } from '@fairgarden/design/forms/number-field'
 ```
 
-`suffix` gives the unit. `decrementLabel` and `incrementLabel` name the − and + cells.
+Give it a `suffix` for the unit, and words for its − and + in `decrementLabel` and `incrementLabel`.
+
+Codes that only look like numbers, such as postal codes and phone numbers, are an [Input](../input/page.mdx). Money is a [Currency Field](../currency-field/page.mdx), and a rough value across a range a [Slider](../slider/page.mdx).
 
 ## Kinds and states
 
@@ -14,7 +22,11 @@ import { DemoNumberFieldStates } from './demos/states'
 
 <DemoNumberFieldStates.Title />
 
-`stepper` (default) joins square − and + cells to the input. `amount` drops the steppers and sets the value in the display serif. `readout` puts round − and + buttons around a large mono value. `label` with `scrub` makes the label a scrub area: dragging along it changes the value, with a fine pointer only.
+- **`stepper`** (the default) has − and + joined to the box.
+- **`amount`** has no buttons, and sets the value in the display serif.
+- **`readout`** has round − and + around a large value.
+
+With a `label` and `scrub`, a mouse can also be dragged along the label to change the value.
 
 <DemoNumberFieldStates />
 
@@ -26,7 +38,7 @@ import { DemoNumberFieldColor } from './demos/color'
 
 <DemoNumberFieldColor.Title />
 
-`primary` sets the group edge, dividers, glyphs and value. `secondary` is unused at rest and becomes the danger scale while the Field is invalid.
+`primary` recolors the edge, the lines, the glyphs and the value. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoNumberFieldColor />
 
@@ -38,7 +50,7 @@ import { DemoNumberFieldGrounds } from './demos/grounds'
 
 <DemoNumberFieldGrounds.Title />
 
-On forest the same roles resolve to the dark scale: light glyphs, the deep rule, and a light held cell.
+On `forest` the glyphs are light, and the lines and a held button take the dark scale’s colors.
 
 <DemoNumberFieldGrounds />
 
@@ -66,7 +78,7 @@ On forest the same roles resolve to the dark scale: light glyphs, the deep rule,
 
 </Rules>
 
-See also [CONTROL-2](../../overview/controls/page.mdx#CONTROL-2) (the field box), [TYPE-10](../../overview/typography/page.mdx#TYPE-10) (figures line up) and [STATE-5](../../overview/states/page.mdx#STATE-5) (how a disabled cell looks).
+See also [CONTROL-2](../../system/controls/page.mdx#CONTROL-2) (the field box), [TYPE-10](../../system/typography/page.mdx#TYPE-10) (figures line up) and [STATE-5](../../system/states/page.mdx#STATE-5) (how a disabled cell looks).
 
 ## API Reference
 

@@ -142,7 +142,7 @@ function focusSubmission(form: HTMLElement, { from, controls }: Submission): HTM
 }
 
 /**
- * A Base UI Form, one column at `--size-sm`. Base UI validates on submit,
+ * A Base UI Form, one column at `--fgd-container-step`. Base UI validates on submit,
  * then re-validates failed fields as they change (pass `validationMode="onBlur"` to a Field that should wait for it).
  * Order: an optional `FormSummary`, fields and fieldsets, then
  * `FormActions`. A closed Accordion or Collapsible panel opens when a field

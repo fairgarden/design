@@ -1,16 +1,37 @@
 # Toast
 
-A brief confirmation (“3 items removed — Undo”) or a non-blocking notice, docked as a full-width bar at the bottom edge.
+Word that something was done, with a way to take it back: “3 items removed”, Undo. It shows for a while in a bar at the foot of the window.
+
+import { DemoToastBasic } from './demos/basic'
+
+<DemoToastBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { ToastProvider, useToastManager } from '@fairgarden/design/feedback/toast'
 ```
 
-`ToastProvider` wraps the app and renders the bar. It takes the words every toast shares: the region’s `label`, the close button’s `closeLabel` and what each status is called, `statusLabels`. `queueText` words the count of the toasts that wait (“1 of 3”).
+`ToastProvider` wraps the app and draws the bar. Put it in the root layout, once: a second one would dock its bar over the first. It takes the words every toast shares:
 
-Mount it once, in the app shell: an app has one toast bar, so a feature or a demo never wraps its own provider, which would dock a second bar over the first. This site mounts it in its layout; the demo below and every [Code Block](../../content/code-block/page.mdx) copy confirmation use that one bar.
+```tsx
+<ToastProvider
+  label="Notifications"
+  closeLabel="Close"
+  statusLabels={{ info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' }}
+  queueText={(position, total) => `${position} of ${total}`}
+>
+  {children}
+</ToastProvider>
+```
 
-`useToastManager()` adds, updates and closes toasts, with the rules below applied. Reuse an `id` to replace the toast that is showing, as copying a second block of code does.
+`queueText` says how many toasts wait. In a server layout, put this in a client component of its own, since a function can’t be passed from the server.
+
+`useToastManager()` then adds, updates and closes toasts from any component. Reuse an `id` to replace the toast that is showing, as copying a second [Code Block](../../content/code-block/page.mdx) does.
+
+For a message that belongs to one part of the page, or that has to stay, use an [Alert](../alert/page.mdx).
+
+This site has the provider in its layout, and every demo here uses that one bar.
 
 ## Neutral, status and action toasts
 
@@ -18,7 +39,7 @@ import { DemoToastStatuses } from './demos/statuses'
 
 <DemoToastStatuses.Title />
 
-`status` adds the glyph in its status scale: info ○, success ●, warning ▲, danger ◆, each with its inner mark. `actions` are full-height text cells, divided by rules. While one runs, update it with `aria-busy` and an “-ing…” label. A destructive action sets `destructive: true`, which draws its label in `--role-danger-text`.
+`status` adds the status’s shape and color: info ○, success ●, warning ▲, danger ◆. `actions` are the buttons at the bar’s end. While one is at work, update the toast with `aria-busy` and a label such as “Removing…”. One that destroys something sets `destructive: true`, and its label is red.
 
 <DemoToastStatuses />
 
@@ -28,7 +49,7 @@ import { DemoToastStatuses } from './demos/statuses'
 
 <Rules>
 
-<Rule id="TOAST-1">**Nothing is said in a toast alone.** It goes by itself, and it doesn’t print. What somebody needs later is on the page too.</Rule>
+<Rule id="TOAST-1">**What somebody needs later is never in a toast alone.** It goes by itself and doesn’t print, so that is on the page too. A toast by itself is for what is over once it is read, such as “Link copied”. It is never for marketing, such as a donation drive.</Rule>
 
 <Rule id="TOAST-2">**It says what was done, in one short sentence.** “3 items removed”. Up to three lines on a phone.</Rule>
 
@@ -40,13 +61,13 @@ import { DemoToastStatuses } from './demos/statuses'
 
 <Rule id="TOAST-6">**It never takes focus.** F6 goes to it and Escape closes it. Only `danger` is read out at once, the others wait for a pause.</Rule>
 
-<Rule id="TOAST-7">**It is a `white` bar as wide as the window.** It has a 2 px `--primary12` rule on top and square corners, and its words line up with the page’s content. The page keeps no room for it.</Rule>
+<Rule id="TOAST-7">**It is a `white` bar as wide as the window.** It has a 2 px `--primary12` rule on top and square corners, and its words line up with the page’s content. What takes focus is scrolled clear of it ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)). The page has room past its end only for one that stays, so nothing moves as another goes.</Rule>
 
 <Rule id="TOAST-8">**Below 768 px its actions have a row of their own.** They are equal cells under a rule. From there on they stand between the words and the ×.</Rule>
 
 </Rules>
 
-See also [STATE-9](../../overview/states/page.mdx#STATE-9) (a confirmation is a toast, not a state), [OVERLAY-14](../../overview/overlays/page.mdx#OVERLAY-14) (what is wrong is said in its place) and [OVERLAY-4](../../overview/overlays/page.mdx#OVERLAY-4) (what a toast stands on).
+See also [STATE-9](../../system/states/page.mdx#STATE-9) (a confirmation is a toast, not a state), [OVERLAY-14](../../system/overlays/page.mdx#OVERLAY-14) (what is wrong is said in its place) and [OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4) (what a toast stands on).
 
 ## API Reference
 

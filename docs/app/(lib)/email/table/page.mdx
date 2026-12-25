@@ -1,6 +1,12 @@
 # Table
 
-The three-rule data table in email: an itemized giving statement with its total, or a schedule as records.
+Rows and columns in an email: a year’s gifts with their total, or a schedule.
+
+import { DemoEmailTableBasic } from './demos/basic'
+
+<DemoEmailTableBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -15,9 +21,9 @@ import {
 } from '@fairgarden/design/email/table'
 ```
 
-It has the web Table’s rules and two of its strategies. `stack`, the default, always shows records, since an email is narrower than the 768 px where the web’s turn back into a table. `fit` is a real table at every width. Both print as the full table.
+Two of the web [Table](../../data/table/page.mdx)’s strategies are here. `stack`, the default, turns every row into a block, since an email is narrow. `fit` keeps a table at every width. Both print as a table.
 
-There is no sorting, selection, pinned column or optional column. Rows and cells may come from components of your own: Table reads the parts they return.
+There is no sorting, selection or pinned column. Rows and cells may come from components of your own: Table reads the parts they return.
 
 ## Giving statement
 
@@ -25,7 +31,7 @@ import { DemoEmailTableStatement } from './demos/statement'
 
 <DemoEmailTableStatement.Title />
 
-A `fit` table: real `thead`, `tbody` and `tfoot` markup with `th scope`, and the total opened by the double hair.
+A `fit` table, with its total under a double line. A screen reader hears it as a table, with its column and row headers.
 
 <DemoEmailTableStatement />
 
@@ -37,7 +43,7 @@ import { DemoEmailTableSchedule } from './demos/schedule'
 
 <DemoEmailTableSchedule.Title />
 
-`stack` (the default) sets each row as a record: its row header, then a leader line per cell, label to value.
+`stack` sets each row as a block: its row header, then a line for each column with its label and its value.
 
 <DemoEmailTableSchedule />
 
@@ -55,7 +61,7 @@ import { DemoEmailTableSchedule } from './demos/schedule'
 
 </Rules>
 
-See also [Table](../../data/table/page.mdx) on the web, whose rules hold here too, [EMAIL-9](../../overview/email/page.mdx#EMAIL-9) (an email stays under 96 KB) and [DATA-10](../../overview/information/page.mdx#DATA-10) (no blank cells).
+See also [Table](../../data/table/page.mdx) on the web, whose rules hold here too, [EMAIL-9](../../system/email/page.mdx#EMAIL-9) (an email stays under 96 KB) and [DATA-10](../../system/information/page.mdx#DATA-10) (no blank cells).
 
 ## API Reference
 

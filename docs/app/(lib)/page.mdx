@@ -6,19 +6,11 @@ The system is calm and a little playful. It uses warm paper grounds, one deep na
 
 ## Start here
 
+- [Design principles](./overview/principles/page.mdx): what it looks like, and the ten principles behind the rules
 - [Installation](./overview/installation/page.mdx): the global stylesheet, the fonts, `ClientProvider` and light and dark mode
-- [System](./overview/system/page.mdx): the character, the ten principles and every numbered rule in one list
 - [Usage guidelines](./overview/guidelines/page.mdx): which ground, which frame, and when a card isn’t one
-
-## The standards
-
-Each page starts with its rules and then explains them. A component’s own page ends with a System section that cites them.
-
-- [Color contract](./overview/color/page.mdx), [Grounds and banding](./overview/grounds/page.mdx), [Typography](./overview/typography/page.mdx), [Lines and patterns](./overview/lines/page.mdx) and [Surfaces](./overview/surfaces/page.mdx): what everything is made of
-- [Layout](./overview/layout/page.mdx), [States and motion](./overview/states/page.mdx), [Controls and forms](./overview/controls/page.mdx) and [Overlays](./overview/overlays/page.mdx): how it is put together, and how it behaves
-- [Information design](./overview/information/page.mdx), [Content modules](./overview/modules/page.mdx), [Drawing and icons](./overview/drawing/page.mdx), [Voice](./overview/voice/page.mdx) and [Localization](./overview/localization/page.mdx): what it says and shows
-- [Accessibility](./overview/accessibility/page.mdx), [Print](./overview/print/page.mdx) and [Email rules](./overview/email/page.mdx): where else it has to work
-- [Tokens](./overview/tokens/page.mdx) and [Building a component](./overview/building/page.mdx): how to add to it
+- [Example pages](./overview/examples/page.mdx): signing in, a donation, a list somebody keeps, and a page that isn’t there
+- [Building a component](./overview/building/page.mdx): how a part of the package is made, for those who add to it
 
 ## Components
 
@@ -36,6 +28,10 @@ Each component is imported from its category’s path, `@fairgarden/design/<cate
 - [Data](./data/page.mdx): Table, Scroll Area, Spec Grid, Spec List, Spec Sheet, Figure, Stat, Chart, Map, Editable Table, Sortable List, Filter Bar, Event Calendar, Pipeline, Ledger
 - [Email](./email/page.mdx): the same components for an email, built on React Email
 
+## The standards
+
+[System](./system/page.mdx) has the rules that every component follows, a page to a subject, and says which page answers what. Each component’s own page ends with a System section, for the rules that are its own. [Rules and terms](./system/rules/page.mdx) lists the shared ones, and explains the words they use.
+
 ## Install
 
 ```bash
@@ -49,8 +45,8 @@ Email, code blocks and maps need [a package more](./overview/installation/page.m
 | Layer | Its job |
 | --- | --- |
 | Base UI | Behavior, keyboard, focus, ARIA and state data attributes; never styles |
-| CSS Modules | Every style, one module per component, in cascade layers |
-| CVA | Composes module classes from typed props |
+| CSS Modules | Every style, one stylesheet per component, in cascade layers |
+| CVA | Composes the stylesheet’s classes from typed props |
 | Open Props and `--fgd-` | Every non-color value: spacing, type, strokes, radii, sizes, motion |
 | Radix Colors | Every color, reached through `--primaryN`, `--secondaryN` and `--role-*`; light and dark swap the values by `data-theme` on `html` or the OS preference |
 | Material Symbols | Icons: Rounded, FILL 0, compiled to inline SVG paths |

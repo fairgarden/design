@@ -142,7 +142,7 @@ export type AlertDialogPopupProps = Omit<DialogPopupProps, 'wide'> & {
 }
 
 /**
- * The alert panel: the Dialog panel (--size-sm, white scope, --border-size-2-25
+ * The alert panel: the Dialog panel (--fgd-container-step, white scope, --border-size-2-25
  * --primary12 frame, full-screen sheet below --md-n-above) with the status
  * glyph above the title. Compose `AlertDialogBody` (title and one
  * consequence sentence) and `AlertDialogActions` inside it; there is no

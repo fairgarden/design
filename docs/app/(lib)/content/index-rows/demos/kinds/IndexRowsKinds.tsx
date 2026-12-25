@@ -70,7 +70,7 @@ export function IndexRowsKinds() {
                 The long return of the river otter
               </IndexRowTitleLink>
             </IndexRowTitle>
-            <IndexRowMeta>Field notes · 12 Sep 2026</IndexRowMeta>
+            <IndexRowMeta>Field notes · Sept 12, 2026</IndexRowMeta>
             <IndexRowDek>Twenty years after the last sighting, tracks on the sandbar.</IndexRowDek>
           </IndexRow>
           <IndexRow>
@@ -79,7 +79,7 @@ export function IndexRowsKinds() {
                 Why we leave the dead trees standing
               </IndexRowTitleLink>
             </IndexRowTitle>
-            <IndexRowMeta>Stewardship · 3 Sep 2026</IndexRowMeta>
+            <IndexRowMeta>Stewardship · Sept 3, 2026</IndexRowMeta>
           </IndexRow>
         </IndexRowsList>
       </IndexRows>

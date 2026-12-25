@@ -1,14 +1,20 @@
 # Switch
 
-A Base UI Switch for a setting that takes effect the moment it flips, with a label and an “On” / “Off” state word.
+A setting that takes effect the moment it is changed, with “On” or “Off” beside it.
+
+import { DemoSwitchBasic } from './demos/basic'
+
+<DemoSwitchBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Switch } from '@fairgarden/design/forms/switch'
 ```
 
-`stateLabels` gives the two state words. In a form that is submitted later, use a [Checkbox](../checkbox/page.mdx) instead.
+`stateLabels` gives those two words. In a form that is sent later, use a [Checkbox](../checkbox/page.mdx) instead.
 
-Where JavaScript is off the browser’s own checkbox takes the switch’s place, without the state word. A pointer can use it, sees it change, and the form posts it; a keyboard and a screen reader cannot reach it yet.
+With JavaScript off, the browser’s own checkbox takes its place, without the words. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet.
 
 ## States
 
@@ -16,7 +22,9 @@ import { DemoSwitchStates } from './demos/states'
 
 <DemoSwitchStates.Title />
 
-A list of rows, two of them disabled, then a switch by itself with `kind="inline"`. The first row takes a moment to save: while it does, pass `aria-busy`, and the state word reads `busyLabel` (“Saving…”) and the switch is inert. If saving fails, set `checked` back and say why in a [Toast](../../feedback/toast/page.mdx).
+A list of rows, two of them disabled, and then a switch by itself, with `kind="inline"`.
+
+The first row takes a moment to save. While it does, pass `aria-busy`: the word reads `busyLabel` (“Saving…”), and the switch can’t be changed. If saving fails, set `checked` back and say why in a [Toast](../../feedback/toast/page.mdx).
 
 <DemoSwitchStates />
 
@@ -28,7 +36,7 @@ import { DemoSwitchColor } from './demos/color'
 
 <DemoSwitchColor.Title />
 
-`secondary` drives the on track and thumb through `--role-select`; `primary` drives the off track, the thumb ring, the label and the state word. Neither is defaulted.
+`secondary` recolors the switch when it is on, and `primary` when it is off, with the label and the state word. Without either, it takes the colors of its ground.
 
 <DemoSwitchColor />
 
@@ -40,7 +48,7 @@ import { DemoSwitchGrounds } from './demos/grounds'
 
 <DemoSwitchGrounds.Title />
 
-On is green on paper and the inverse pair on forest.
+On is green on `paper`, and filled with the ground’s light ink on `forest`.
 
 <DemoSwitchGrounds />
 
@@ -66,7 +74,7 @@ On is green on paper and the inverse pair on forest.
 
 </Rules>
 
-See also [CONTROL-13](../../overview/controls/page.mdx#CONTROL-13) (a switch applies at once), [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground) and [STATE-9](../../overview/states/page.mdx#STATE-9) (a confirmation is a toast).
+See also [CONTROL-13](../../system/controls/page.mdx#CONTROL-13) (a switch applies at once), [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground) and [STATE-9](../../system/states/page.mdx#STATE-9) (a confirmation is a toast).
 
 ## API Reference
 

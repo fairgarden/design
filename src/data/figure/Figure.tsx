@@ -173,7 +173,7 @@ export function FigureMedia(props: FigureMediaProps) {
 export type FigureCaptionProps = React.ComponentPropsWithRef<'figcaption'> & {
   /**
    * The label, before the caption: "Fig. 3", or "Figure 001" in menus,
-   * specimen sets and product sheets; for a crop, "Figure 001 (DETAIL)".
+   * specimen sets and product sheets; for a crop, "Figure 001 (detail)".
    */
   label?: React.ReactNode
   /** The credit, in the same run: "Photo: Name / Program" (`typeSmall`). */

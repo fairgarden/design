@@ -1,22 +1,31 @@
 # Code Block
 
-Highlighted source in a frame: the file tabs, the actions, the selected file’s code and, for long code, a window with a toggle to show every line.
+Code with its syntax in color, in a frame with the file’s name and a button to copy it.
+
+import { DemoCodeBlockBasic } from './demos/basic'
+
+<DemoCodeBlockBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { CodeBlock } from '@fairgarden/design/content/code-block'
 ```
 
-Code Block is a `@fairgarden/docs` Content component: pass it as `CodeHighlighter`’s `Content`. It calls the engine’s `useCode(props)` and renders the result. The engine owns the highlighting, the file, variant and TS | JS state, the swap between them, the hash deep links, the stored preferences and copy; Code Block draws them in the design system’s frame. Its header is [File Tabs](../../navigation/file-tabs/page.mdx), with the actions as its controls and the busy label as its status. `@fairgarden/docs` is an optional peer dependency; install it to use Code Block. Every fenced code block on this site is a Code Block.
+On a site made with `@fairgarden/docs`, every fenced block in MDX is one, as on this site, once [the setup](#setup) is done. `@fairgarden/docs` highlights the code and keeps its state, and Code Block draws it. It is an optional peer dependency, so install it to use this.
 
-Code is set in mono at the caption size. Code and file names always read left to right, and on a right-to-left page the header mirrors around them.
+Code and file names always read left to right. On a right-to-left page the header is mirrored around them.
 
-For a live example with its source, use a [Demo](../demo/page.mdx), and for a component’s props a [Types Table](../types-table/page.mdx).
+For a live example with its source, use a [Demo](../demo/page.mdx), and for a component’s props a [Types Table](../types-table/page.mdx). For words to compare, use a [Text Diff](../text-diff/page.mdx).
 
 ## Setup
 
-Four pieces wire a site. The MDX `pre` override hands every fenced block to `CodeHighlighter`; `createMdxComponents` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) builds it for you, code-split, with `CodeBlockLoading` until the block’s chunk loads. `CodeProviderLazy` in the root layout gives the engine its client side, which highlights the code in the browser. `CodeBlockWordsProvider`, under it, has every word the blocks show, as [Words](#words) sets out; a block throws without it. And for code written in a component, `CodeHighlighter` takes Code Block directly, with `sourceEnhancers={serverSourceEnhancers}` from `@fairgarden/design/utils/docs`, as every example below passes. Keep the engine’s default `highlightAfter` (`'idle'`) everywhere: the server HTML carries the plain code, which highlights once the browser is idle. `highlightAfter="init"` is an opt-in for showing server-side highlighting, as [one example below](#highlighted-on-the-server) does, not a site-wide setting.
+A site needs four things:
 
-The emphasis frames and the collapsed window come from the server: the build frames fenced blocks and demos, and `serverSourceEnhancers`, the engine’s emphasis enhancer with the options demos get, frames any code the server parses. `createMdxComponents` passes it by default. The enhancer records its name on the code, so `CodeProviderLazy`’s own emphasis pass skips the block rather than windowing it after hydration.
+1. **The MDX map.** `createMdxComponents` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx) hands every fenced block to a Code Block.
+2. **`CodeProviderLazy`** from `@fairgarden/docs/CodeProvider`, in the root layout. It colors the code in the browser, once the browser is idle.
+3. **`CodeBlockWordsProvider`**, under it, with every word the blocks show: see [Words](#words). Without it a block throws.
+4. **For code written in a component,** `CodeHighlighter` from `@fairgarden/docs`, with `Content={CodeBlock}` and `sourceEnhancers={serverSourceEnhancers}`, as every example below has.
 
 ```tsx filename=mdx-components.tsx
 import NextLink from 'next/link'
@@ -29,40 +38,24 @@ export function useMDXComponents(components) {
 }
 ```
 
-```tsx filename=app/layout.tsx
+In [the layout from Installation](../../overview/installation/page.mdx#clientprovider), the code and the words go inside `ClientProvider`:
+
+```tsx filename=layout.tsx
 import { CodeProviderLazy } from '@fairgarden/docs/CodeProvider'
 import { DocsWords } from './DocsWords'
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body>
-        <CodeProviderLazy>
-          <DocsWords>{children}</DocsWords>
-        </CodeProviderLazy>
-      </body>
-    </html>
-  )
-}
+<ClientProvider locale="en-US">
+  <CodeProviderLazy>
+    <DocsWords>{children}</DocsWords>
+  </CodeProviderLazy>
+</ClientProvider>
 ```
 
-The loaded block, `CodeBlock`, is also exported code-split as `CodeBlockLazy`, the pair to `CodeBlockLoading`: the loading state renders the engine’s precomputed fallback in the same frame, with its window and the loaded block’s controls, disabled, in their places, so the server HTML carries the code, the height holds at the swap, and every file’s `#slug` target is there for a deep link before the block loads. It calls nothing from `useCode`, so it stays small.
-
-## One file
-
-import { DemoCodeBlockBasic } from './demos/basic'
-
-<DemoCodeBlockBasic.Title />
-
-One file shows its name in the header and its actions as a row of quiet icon-only buttons, each named by a tooltip: copy the source, copy the file’s deep link (the page URL with its `#slug`; every slug has a hidden scroll target, so the link lands on the block) and, for a file with a hosted URL, view the source. The buttons are a glyph with no edge until you point at one or focus it, like the ⋮. On a phone the actions (and the TS | JS switch and variant Select, when there are any) fold into one ⋮ button that opens them as the “More actions” menu, so the name keeps its room.
-
-A fence without a file name has no header at all, so a one-line snippet stays one line tall. Where copying is its only action, as for the import line at the top of this page, a copy button hangs just outside the frame’s top-end corner: one click copies the code and a toast says “Code copied”. It sits where the ⋮ would, the same size, and outlines at once when you point at it or focus it. With more actions (view source, variants, the TS | JS switch) the ⋮ menu hangs there instead, and if an action arrives after the page loads, the button turns into the ⋮ in place: only the glyph changes.
-
-The [Toast](../../feedback/toast/page.mdx) that confirms a copy needs the design system’s `ToastProvider` in the app shell, as this site mounts it. Without one, copying still works, silently.
+Load no stylesheet for syntax colors, such as a highlighter’s theme. Its rules would win over the block’s own colors.
 
 ## Words
 
-Code Block and Demo hold no words, and the docs engine renders them where a page can’t pass any. Wrap the site in `CodeBlockWordsProvider` once, with every word they show or announce; without it they throw. Words that say a file’s name, a count or what was copied may be functions of it, so a site passes them from a client module. Import the provider from its own path, as here, so the layout doesn’t load Code Block itself. See [Localization](../../overview/localization/page.mdx).
+Code Block and Demo have no words of their own. Wrap the site in `CodeBlockWordsProvider` once, with every word they show or read out. A word that says a file’s name, a count or what was copied may be a function of it, so pass them from a client module. Import the provider from its own path, as here, so the layout doesn’t load Code Block itself. See [Localization](../../system/localization/page.mdx).
 
 ```tsx filename=app/DocsWords.tsx
 'use client'
@@ -83,9 +76,13 @@ export function DocsWords({ children }: { children: React.ReactNode }) {
 }
 ```
 
-<DemoCodeBlockBasic />
+## One file
 
-[See Demo](./demos/basic/)
+One file shows its name in the header and its actions as a row of quiet icon buttons, each named by a tooltip: copy the source, copy a link to the file, and view the source where it has an address. On a phone the actions fold into one ⋮ button, so the name keeps its room.
+
+A block without a file name has no header, so a snippet of one line stays one line tall. Its copy button hangs just outside the frame’s top corner. With more actions, the ⋮ button hangs there instead.
+
+A [Toast](../../feedback/toast/page.mdx) says that the code was copied, if the design system’s `ToastProvider` is in the root layout. Without it, copying works silently.
 
 ## Files
 
@@ -94,9 +91,9 @@ import { CodeBlockFiles } from './demos/files/CodeBlockFiles'
 
 <DemoCodeBlockFiles.Title />
 
-Two or more files become folder tabs, and the actions move into the “More actions” menu: copy, copy link, view source, copy all files as Markdown, and the TS | JS option and variants when there are any. Tabs are links to each file’s `#slug`: a plain click switches the file, a modifier click opens the link and leaves the selection. The tabs take the header’s whole width and scroll when they overflow, passing under the frame’s side edges.
+Two or more files become folder tabs, and the actions move into the ⋮ menu: copy, copy a link, view the source, and copy all files as Markdown. Each tab is a link to its file’s `#slug`. A plain click switches the file. With Ctrl, Cmd, Alt or Shift the link opens elsewhere and the selection stays. The tabs scroll when they don’t fit.
 
-Opening the menu grows the ⋮’s ear (or, from the keyboard, its ring) into the menu’s frame, the Menu’s [outline morph](../../foundations/outline-morph/page.mdx); `--fgd-outline-morph: none` on the block turns it off. This site’s column keeps the ⋮’s room at every width (44 px from the medium breakpoint, so the whole hit area fits), and a demo’s preview keeps it inside its inset. The same block in the page column:
+The menu grows out of the ⋮, by the [outline morph](../../foundations/outline-morph/page.mdx); `--fgd-outline-morph: none` on the block turns that off. A column of code needs room at its end for the ⋮ to hang in: 24 px, and 44 px for all of its tap area. This site’s column keeps it at every width. The same block in the page column:
 
 <CodeBlockFiles slug="volunteer-shift-column" />
 
@@ -104,33 +101,13 @@ Opening the menu grows the ⋮’s ear (or, from the keyboard, its ring) into th
 
 [See Demo](./demos/files/)
 
-## Variants and TS | JS
-
-import { DemoCodeBlockVariants } from './demos/variants'
-
-<DemoCodeBlockVariants.Title />
-
-With one file, the variants show as a Select and the engine’s JavaScript transform as a TS | JS segmented switch; with several files both move into the menu. When the engine works the transform out in the browser, the switch arrives after the page hydrates: it joins at the start of the row, taking its room from the file name, so nothing below moves and the buttons already there stay put. The control changes at once; the code swaps 350 ms later while the changed lines grow or shrink, and the page holds still around the control. Under reduced motion the swap is instant. The engine stores the choice and applies it to every block on the page.
-
-<DemoCodeBlockVariants />
-
-[See Demo](./demos/variants/)
-
-## Highlighted on the server
-
-import { DemoCodeBlockServer } from './demos/server'
-
-<DemoCodeBlockServer.Title />
-
-With `highlightAfter="init"` the server parses every file, the extra files of inline `code` included, so the HTML arrives highlighted before any script runs. It costs server work and page weight, so it’s for demonstrating the capability; every other block here keeps the engine’s default.
-
-<DemoCodeBlockServer />
-
-[See Demo](./demos/server/)
-
 ## Highlighted lines
 
-Comments in the source mark emphasis, and the pipeline removes them from the rendered code: `// @highlight` on a line, `// @highlight-start` and `// @highlight-end` around a run, a quoted description after either, and `// @highlight-text "…"` for a phrase.
+Comments in the source mark lines, and don’t show in the block:
+
+- `// @highlight` on a line;
+- `// @highlight-start` and `// @highlight-end` around several, with a description in quotes after either if you like;
+- `// @highlight-text "…"` for a phrase.
 
 ```tsx filename=SeedlingCounter.tsx
 'use client'
@@ -153,7 +130,12 @@ export function SeedlingCounter() {
 
 ## Collapsible window
 
-With `collapse` (a fence flag, a content prop or a demo prop), code that has a window shows only that window until the reader expands it with “Show all *n* lines”. `// @focus-start` and `// @focus-end` set the window, `@padding n` its context lines, which sit in the muted ink until expanded, and a highlighted run is a window on its own. The toggle is a hidden checkbox and a label with the disclosure glyph, so it works before hydration; once loaded, the engine’s `useCodeWindow` keeps the page still while the window opens or closes.
+With `collapse`, long code shows only a part of itself until the reader presses “Show all *n* lines”. Set it as a word after the fence’s language, or as a prop.
+
+- `// @focus-start` and `// @focus-end` choose the part. Without them it is the highlighted lines.
+- `@padding n` adds lines around it, which are muted until the block is open.
+
+The button works before the page’s scripts run.
 
 ```tsx filename=seasonReport.ts collapse
 // Totals for the season's work days.
@@ -184,13 +166,41 @@ export function seasonReport(planted: Partial<Record<Plot, number>>) {
 }
 ```
 
+## Variants and TS | JS
+
+import { DemoCodeBlockVariants } from './demos/variants'
+
+<DemoCodeBlockVariants.Title />
+
+Variants of the same code show as a Select, and TypeScript that can be shown as JavaScript gets a TS | JS switch. With several files both are in the menu. The choice is kept, and goes for every block on the site.
+
+The page holds still while the code changes under the control. In some blocks the switch comes only after the page’s scripts have run. It then takes its room from the file’s name, so nothing else moves.
+
+<DemoCodeBlockVariants />
+
+[See Demo](./demos/variants/)
+
+## Highlighted on the server
+
+import { DemoCodeBlockServer } from './demos/server'
+
+<DemoCodeBlockServer.Title />
+
+By default the server’s HTML has the plain code, and the colors come once the browser is idle (`highlightAfter: 'idle'`). With `highlightAfter="init"` the server colors every file, so the block has its colors before any script runs. That costs server work and page weight, so keep it for showing what it does, as here.
+
+Either way the block has its final height from the start. The server already hides the lines a collapsed block hides, and `CodeBlockLoading` draws the frame, the code and the disabled buttons in their places until `CodeBlock` has loaded. `CodeBlockLazy` is Code Block in a chunk of its own, the pair to it. A link to a file’s `#slug` works before that too.
+
+<DemoCodeBlockServer />
+
+[See Demo](./demos/server/)
+
 ## On grounds
 
 import { DemoCodeBlockGrounds } from './demos/grounds'
 
 <DemoCodeBlockGrounds.Title />
 
-The frame’s face is the scope’s step 1 on every ground. Only three inks are safe for text there in every scale, so color sorts the tokens into three, and weight and slant tell the rest apart:
+The face is the lightest color of the ground, or the darkest in dark mode. Only three inks are safe for text there in every scale. So color sorts the code into three, and weight and slant tell the rest apart:
 
 | Token | Ink | Style |
 | --- | --- | --- |
@@ -207,7 +217,7 @@ The frame’s face is the scope’s step 1 on every ground. Only three inks are 
 
 ## Busy
 
-When a TS | JS swap waits on slower blocks elsewhere on the page past the engine’s grace window, the block the reader touched shows “Switching to JS…” over its header’s end, from the engine’s `pendingTransform`. The label is muted text inside a live region, laid over the header so it never moves or narrows the tabs, and the block takes `aria-busy`.
+Some blocks take a moment to switch to JavaScript. The one the reader pressed then says “Switching to JS…” at its header’s end, and reads it out. Nothing moves for it.
 
 ## System
 
@@ -217,7 +227,7 @@ When a TS | JS swap waits on slower blocks elsewhere on the page past the engine
 
 <Rule id="CODE-BLOCK-2">**Weight and slant tell the tokens apart, and color only helps.** Keywords and functions are bold, strings and comments oblique, so the code reads in one ink. Every token reaches 4.5:1 on each page ground, in both modes.</Rule>
 
-<Rule id="CODE-BLOCK-3">**The header is one row, 56 px tall, and never grows.** A long file name is cut with an ellipsis. Several files are tabs that scroll, and on a phone a single file’s actions fold into one ⋮.</Rule>
+<Rule id="CODE-BLOCK-3">**The header is one row, 56 px tall, and never grows.** A long file name is cut with an ellipsis. The fixed height is an exception to [ACCESS-7](../../system/accessibility/page.mdx#ACCESS-7) and [ACCESS-8](../../system/accessibility/page.mdx#ACCESS-8), and holds one line at 300% text. Several files are tabs that scroll, and on a phone a single file’s actions fold into one ⋮.</Rule>
 
 <Rule id="CODE-BLOCK-4">**The ⋮ hangs outside the frame’s end, and the page keeps 24 px free for it.** That is `--fgd-size-file-tabs-control`. Nothing may clip it sideways. The copy button of a block without a file name hangs there too.</Rule>
 
@@ -233,7 +243,7 @@ When a TS | JS swap waits on slower blocks elsewhere on the page past the engine
 
 </Rules>
 
-See also [BAND-2](../../overview/grounds/page.mdx#BAND-2) (reading sits on a page ground), [STATE-9](../../overview/states/page.mdx#STATE-9) (a confirmation is a toast) and [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server’s HTML is the final layout).
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [BAND-2](../../system/grounds/page.mdx#BAND-2) (reading sits on a page ground), [STATE-9](../../system/states/page.mdx#STATE-9) (a confirmation is a toast) and [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server’s HTML is the final layout).
 
 ## API Reference
 

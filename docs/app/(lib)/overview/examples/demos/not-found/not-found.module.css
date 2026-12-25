@@ -1,0 +1,25 @@
+/* As tall as the window, with the footer at its foot. */
+.page {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 100svb;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--size-px-5);
+  padding-block: var(--fgd-space-section);
+  padding-inline: max(var(--fgd-space-margin), calc((100% - var(--fgd-container-content)) / 2));
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-px-2-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

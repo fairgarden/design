@@ -34,7 +34,7 @@ test('kinds shows a byline, an author block and a bio row', async ({ page }) => 
   await expect(bylineLink).toHaveAttribute('href', '#kinds')
   await expect(bylineLink.locator('xpath=..')).toHaveText(/^\s*By\s+Ana Díaz\s*$/)
   const date = preview.locator('time[datetime="2026-09-12"]')
-  await expect(date).toHaveText('12 Sep 2026')
+  await expect(date).toHaveText('Sept 12, 2026')
 
   // Only the author block and the bio row name with headings, both h3.
   const headings = preview.getByRole('heading', { level: 3 })

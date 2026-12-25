@@ -10,7 +10,8 @@ Provides toasts to its children and renders the docked bar: full width
 at the bottom viewport edge on --layer-5, a `white` scope with a
 \--border-size-2 --primary12 top rule, content aligned to
 \--fgd-container-content. One toast shows at a time; a queue count
-(`queueText`) shows while more wait. The page reserves no space for it.
+(`queueText`) shows while more wait. The page scrolls what takes focus clear
+of it, and has room past its end for one that stays.
 
 **ToastProvider Props:**
 

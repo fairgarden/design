@@ -1,12 +1,18 @@
 # Slider
 
-A Base UI Slider for approximate values where relative position matters: an outlined track, an ink indicator and a tall thumb, with the value always shown in text.
+A rough value on a scale, where its place between the ends says enough: a distance, a budget, a volume.
+
+import { DemoSliderBasic } from './demos/basic'
+
+<DemoSliderBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Slider } from '@fairgarden/design/forms/slider'
 ```
 
-`formatValue` adds a unit to the value, or a derived rate (“1M (≈24 WPM)”). Arrow keys step, Page Up and Page Down step by ten, Home and End jump to the ends. An exact value belongs in a [Number Field](../number-field/page.mdx).
+The value is always shown in words beside it. `formatValue` adds a unit to it, or says what it comes to (“1M (≈24 WPM)”). The arrow keys step, Page Up and Page Down go by ten steps, and Home and End to the ends. Where the exact value matters, use a [Number Field](../number-field/page.mdx).
 
 ## States
 
@@ -14,7 +20,10 @@ import { DemoSliderStates } from './demos/states'
 
 <DemoSliderStates.Title />
 
-A continuous slider with a unit, then one that is `stepped`: major ticks with labels at its `marks` (by default the ends and the midpoint) and minor ticks at each `step`. A range passes an array value and names each thumb with `thumbLabels`. The last one is disabled.
+- A slider with a unit.
+- One with `stepped`: a small tick at each `step`, and a larger one with a label at each of its `marks`, by default the ends and the middle.
+- A range, which takes an array as its value, and names each thumb with `thumbLabels`.
+- One that is disabled.
 
 <DemoSliderStates />
 
@@ -26,7 +35,7 @@ import { DemoSliderColor } from './demos/color'
 
 <DemoSliderColor.Title />
 
-`primary` drives every part: the track edge, indicator, thumb edge, ticks and value. `secondary` is unused.
+`primary` colors every part: the track, the thumb, the ticks and the value. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoSliderColor />
 
@@ -38,7 +47,7 @@ import { DemoSliderGrounds } from './demos/grounds'
 
 <DemoSliderGrounds.Title />
 
-The thumb’s face is `--role-halo`, the scope’s step 1 on every ground and in both modes.
+The thumb is filled with the ground’s lightest color, or its darkest in dark mode, so it stands out from the track on every ground.
 
 <DemoSliderGrounds />
 
@@ -52,7 +61,7 @@ The thumb’s face is `--role-halo`, the scope’s step 1 on every ground and in
 
 <Rule id="SLIDER-2">**The value is always there in text.** It stands at the end of the label’s row with its unit, “6 km”. While somebody drags, a chip over the thumb says it too.</Rule>
 
-<Rule id="SLIDER-3">**It is drawn in the main ink alone.** An open track with a 1 px `--role-rule` edge, filled with `--primary12` up to the thumb. The thumb is 20 × 28 px with a 2 px edge. No accent and no status color.</Rule>
+<Rule id="SLIDER-3">**It is drawn in the text ink alone.** An open track with a 1 px `--role-rule` edge, filled with `--primary12` up to the thumb. The thumb is 20 × 28 px with a 2 px edge. No accent and no status color.</Rule>
 
 <Rule id="SLIDER-4">**Each thumb of a range has its own name.** “Minimum price” and “Maximum price”.</Rule>
 
@@ -66,7 +75,7 @@ The thumb’s face is `--role-halo`, the scope’s step 1 on every ground and in
 
 </Rules>
 
-See also [CONTROL-1](../../overview/controls/page.mdx#CONTROL-1) (the size of a target), [STATE-1](../../overview/states/page.mdx#STATE-1) (what hover may change) and [PRINT-8](../../overview/print/page.mdx#PRINT-8) (what only works on a screen).
+See also [CONTROL-1](../../system/controls/page.mdx#CONTROL-1) (the size of a target), [STATE-1](../../system/states/page.mdx#STATE-1) (what hover may change) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (what only works on a screen).
 
 ## API Reference
 

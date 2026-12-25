@@ -1,12 +1,18 @@
 # Marquee
 
-A thin, loud divider of brand phrases or short social proof, set large in capitals. For a pause inside one band use a [Section Divider](../section-divider/page.mdx), and for numbers use a [Stat](../../data/stat/page.mdx) row.
+A strip of phrases set large in capitals, to split a page in two loudly: what you do, or what people say of you.
+
+import { DemoMarqueeBasic } from './demos/basic'
+
+<DemoMarqueeBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Marquee } from '@fairgarden/design/page/marquee'
 ```
 
-Place it full width in its band. It sets its own content container.
+Place it at full width in its band. It keeps to the page’s own margins. For a pause inside one band use a [Section Divider](../section-divider/page.mdx), and for numbers a row of [Stats](../../data/stat/page.mdx).
 
 ## Field, page ground and ticker
 
@@ -14,7 +20,7 @@ import { DemoMarqueeGrounds } from './demos/grounds'
 
 <DemoMarqueeGrounds.Title />
 
-By default the phrases sit in a `forest` field as wide as the content container. `field` takes `leaf` or `amber` in its place, and `fielded={false}` runs the phrases on the page ground. `drawing` hangs an illustration from the field’s bottom edge. `kind="ticker"` sets serif sentences on the page ground.
+By default the phrases are in a `forest` field. `field` takes `leaf` or `amber` instead, and `fielded={false}` leaves the field out. `drawing` hangs an illustration from the field’s bottom edge. `kind="ticker"` sets whole sentences in the serif, on the page ground.
 
 <DemoMarqueeGrounds />
 
@@ -40,7 +46,7 @@ By default the phrases sit in a `forest` field as wide as the content container.
 
 </Rules>
 
-See also [STATE-11](../../overview/states/page.mdx#STATE-11) (nothing moves by itself), [BAND-6](../../overview/grounds/page.mdx#BAND-6) (each field color once to a page) and [VOICE-3](../../overview/voice/page.mdx#VOICE-3) (one playful word to a view).
+See also [STATE-11](../../system/states/page.mdx#STATE-11) (nothing moves by itself), [BAND-6](../../system/grounds/page.mdx#BAND-6) (each field color once to a page) and [VOICE-3](../../system/voice/page.mdx#VOICE-3) (one playful word to a view).
 
 ## API Reference
 

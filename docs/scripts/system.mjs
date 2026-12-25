@@ -1,7 +1,7 @@
 // The design system's rules, kept in step across the docs.
 //
 //   node scripts/system.mjs          checks them (part of `pnpm lint`)
-//   node scripts/system.mjs --write  rewrites the list of rules on the System page
+//   node scripts/system.mjs --write  rewrites the list of rules on the Rules page
 //   node scripts/system.mjs forms/   reports only the pages with that in their path
 //
 // It checks that
@@ -9,8 +9,10 @@
 //   its own and starts with the rule in bold;
 // - every link to a rule finds it, and is named by its number;
 // - every component page has a System section;
-// - the System page lists every rule of the Overview pages;
-// - no page sends the reader to a document outside this site.
+// - every component page opens with what the thing is, then a demo of it;
+// - the Rules page lists every rule of the System and the Overview pages;
+// - no page sends the reader to a document outside this site;
+// - no link is left as its words in brackets.
 //
 // The pages are read by the parser the site compiles them with.
 import fs from 'node:fs'
@@ -25,7 +27,7 @@ const { default: remarkGfm } = await import('remark-gfm')
 const processor = createProcessor({ remarkPlugins: [remarkGfm] })
 
 const pagesDirectory = path.join(import.meta.dirname, '../app/(lib)')
-const systemPage = path.join(pagesDirectory, 'overview/system/page.mdx')
+const rulesPage = path.join(pagesDirectory, 'system/rules/page.mdx')
 const listStart = "[//]: # 'The list of rules is written by: pnpm system:write'"
 const listEnd = "[//]: # 'The end of the list of rules'"
 
@@ -38,9 +40,12 @@ const text = (node) => node.value ?? (node.children ?? []).map(text).join('')
 const isRule = (node) => /^mdxJsx/.test(node.type) && node.name === 'Rule'
 const slug = (file) => path.relative(pagesDirectory, path.dirname(file)).split(path.sep).join('/')
 
+/** Functions, with nothing to show at the top of their page. */
+const withoutDemo = ['foundations/docs-utilities']
+
 const files = fs
   .readdirSync(pagesDirectory, { recursive: true, encoding: 'utf8' })
-  .filter((file) => path.basename(file) === 'page.mdx')
+  .filter((file) => ['page.mdx', 'introduction.mdx'].includes(path.basename(file)))
   .map((file) => path.join(pagesDirectory, file))
   .sort()
 
@@ -51,7 +56,8 @@ const report = (file, node, message) =>
 const pages = new Map(
   files.map((file) => {
     const source = fs.readFileSync(file, 'utf8')
-    const nodes = [...walk(processor.parse({ value: source, path: file }))]
+    const tree = processor.parse({ value: source, path: file })
+    const nodes = [...walk(tree)]
     const rules = nodes.filter(isRule).map((node) => {
       const strong = [...walk(node)].find((child) => child.type === 'strong')
       return {
@@ -62,12 +68,12 @@ const pages = new Map(
         starts: strong && [...walk(node)].find((child) => child.type === 'text' || child.type === 'strong') === strong,
       }
     })
-    return [file, { source, nodes, rules }]
+    return [file, { source, tree, nodes, rules }]
   })
 )
 
 const seen = new Map()
-for (const [file, { source, nodes, rules }] of pages) {
+for (const [file, { source, tree, nodes, rules }] of pages) {
   const prefixes = new Set()
   for (const { node, id, headline, starts } of rules) {
     if (!id || !/^[A-Z0-9]+(-[A-Z0-9]+)*-[1-9]\d*$/.test(id)) {
@@ -85,16 +91,23 @@ for (const [file, { source, nodes, rules }] of pages) {
     if (node.type !== 'text' && node.type !== 'inlineCode') continue
     const outside = node.value.match(/DESIGN-SYSTEM|§|\bD\d{1,3}\b(?=[\],;)])/)
     if (outside) report(file, node, `"${outside[0]}" points outside these docs`)
+    const unlinked = node.type === 'text' && slug(file).includes('/') && node.value.match(/\[[A-Z][^\]]*\]/)
+    if (unlinked) report(file, node, `${unlinked[0]} has no address`)
   }
 
   const depth = slug(file).split('/').length
-  const isComponent = depth === 2 && !slug(file).startsWith('overview/')
+  const isComponent = depth === 2 && !/^(overview|system)\//.test(slug(file))
   if (isComponent && !/^## System$/m.test(source)) report(file, undefined, 'a component page has a System section')
+  if (isComponent && !withoutDemo.includes(slug(file))) {
+    const [title, lead, first] = tree.children.filter((node) => node.type !== 'mdxjsEsm')
+    const opens = title.type === 'heading' && lead?.type === 'paragraph' && first?.type === 'mdxJsxFlowElement' && /^(Demo|Types)[A-Z]\w*$/.test(first.name)
+    if (!opens) report(file, first ?? title, 'a component page opens with its title, one paragraph and a demo')
+  }
 }
 
 for (const [file, { nodes }] of pages) {
   // A section's index copies its pages' first words, with links that are relative to them.
-  if (slug(file).split('/').length < 2) continue
+  if (path.basename(file) === 'page.mdx' && slug(file).split('/').length < 2) continue
   for (const node of nodes) {
     if (node.type !== 'link') continue
     const [target, hash] = node.url.split('#')
@@ -109,30 +122,33 @@ for (const [file, { nodes }] of pages) {
   }
 }
 
-// The list: the Overview pages in their own order, each with its rules.
-const overview = path.join(pagesDirectory, 'overview')
-const order = [...fs.readFileSync(path.join(overview, 'page.mdx'), 'utf8').matchAll(/\[Contents\]\(\.\/([^)]+)\)/g)]
-  .map((match) => path.join(overview, match[1]))
+// The list: the design principles, the System pages in their own order, then the other Overview pages, each with its rules.
+const first = path.join(pagesDirectory, 'overview/principles/page.mdx')
+const order = ['system', 'overview'].flatMap((name) => {
+  const section = path.join(pagesDirectory, name)
+  const index = fs.readFileSync(path.join(section, 'page.mdx'), 'utf8')
+  return [...index.matchAll(/\[Contents\]\(\.\/([^)]+)\)/g)].map((match) => path.join(section, match[1]))
+}).sort((a, b) => Number(b === first) - Number(a === first))
 const list = order
   .filter((file) => pages.get(file)?.rules.length)
   .map((file) => {
     const { nodes, rules } = pages.get(file)
     const title = text(nodes.find((node) => node.type === 'heading' && node.depth === 1))
-    const target = file === systemPage ? '' : `../${path.basename(path.dirname(file))}/page.mdx`
+    const target = file === rulesPage ? '' : path.relative(path.dirname(rulesPage), file)
     const lines = rules.map(({ id, headline }) => `- [${id}](${target}#${id}) ${headline}`)
     return [`### ${title}`, '', ...lines].join('\n')
   })
   .join('\n\n')
 
-if (fs.existsSync(systemPage)) {
-  const source = fs.readFileSync(systemPage, 'utf8')
+if (fs.existsSync(rulesPage)) {
+  const source = fs.readFileSync(rulesPage, 'utf8')
   const [before, rest] = source.split(listStart)
   const after = rest?.split(listEnd)[1]
-  if (after === undefined) report(systemPage, undefined, 'the markers around the list of rules are missing')
+  if (after === undefined) report(rulesPage, undefined, 'the markers around the list of rules are missing')
   else {
     const next = `${before}${listStart}\n\n${list}\n\n${listEnd}${after}`
-    if (next !== source && process.argv.includes('--write')) fs.writeFileSync(systemPage, next)
-    else if (next !== source) report(systemPage, undefined, 'the list of rules is out of date: run `pnpm system:write`')
+    if (next !== source && process.argv.includes('--write')) fs.writeFileSync(rulesPage, next)
+    else if (next !== source) report(rulesPage, undefined, 'the list of rules is out of date: run `pnpm system:write`')
   }
 }
 

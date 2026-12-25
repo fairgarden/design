@@ -1,6 +1,12 @@
 # Collapsible
 
-A Base UI Collapsible for one in-place disclosure, such as “Show 12 more” under a truncated list, led by the disclosure glyph.
+One thing folded away in its place, such as “Show 12 more” under a short list.
+
+import { DemoCollapsibleBasic } from './demos/basic'
+
+<DemoCollapsibleBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -10,11 +16,7 @@ import {
 } from '@fairgarden/design/disclosure/collapsible'
 ```
 
-`defaultOpen` counts once, when the Collapsible first renders, so it may be computed from data that changes later. Pass `open` with `onOpenChange` to follow the data. The panel prints even with a `hidden` of your own, so leave out what shouldn’t.
-
-It opens by itself when a field inside it fails validation, on the browser’s `invalid` event, which `form.checkValidity()` fires as well. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
-
-`DisclosureGlyph` is exported for any other in-place disclosure. It reads its state from the Base UI trigger around it.
+`defaultOpen` says whether it starts open, and counts once. To follow data that changes later, pass `open` with `onOpenChange`. Everything in the panel prints, even while it is closed, so leave out what shouldn’t. For several folds one under another, use an [Accordion](../accordion/page.mdx).
 
 ## Show more
 
@@ -22,11 +24,15 @@ import { DemoCollapsibleVariants } from './demos/variants'
 
 <DemoCollapsibleVariants.Title />
 
-`openLabel` takes the label’s place while the panel is open. A disabled trigger mutes label and glyph.
+`openLabel` takes the label’s place while the panel is open. A disabled trigger is muted.
 
 <DemoCollapsibleVariants />
 
 [See Demo](./demos/variants/)
+
+## Around a form’s fields
+
+It opens by itself when a field inside it fails, so that the field can take the focus. It goes by the browser’s `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
 
 ## Primary scale
 
@@ -48,6 +54,10 @@ import { DemoCollapsibleGrounds } from './demos/grounds'
 
 [See Demo](./demos/grounds/)
 
+## A fold of your own
+
+`DisclosureGlyph` is the arrow alone, for a fold of your own. It follows the Base UI trigger around it.
+
 ## System
 
 <Rules>
@@ -62,7 +72,7 @@ import { DemoCollapsibleGrounds } from './demos/grounds'
 
 </Rules>
 
-See also [ACCORDION-4](../accordion/page.mdx#ACCORDION-4) (what the two arrows mean, and when to use a chevron), [PRINT-6](../../overview/print/page.mdx#PRINT-6) (what is folded prints open) and [STATE-13](../../overview/states/page.mdx#STATE-13) (how fast it opens).
+See also [ACCORDION-4](../accordion/page.mdx#ACCORDION-4) (what the two arrows mean, and when to use a chevron), [PRINT-6](../../system/print/page.mdx#PRINT-6) (what is folded prints open) and [STATE-13](../../system/states/page.mdx#STATE-13) (how fast it opens).
 
 ## API Reference
 

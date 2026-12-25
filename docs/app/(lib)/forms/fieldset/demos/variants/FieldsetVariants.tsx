@@ -16,11 +16,11 @@ export function FieldsetVariants() {
         <FieldsetLegend>Contact</FieldsetLegend>
         <Field>
           <FieldLabel>Email Address</FieldLabel>
-          <Input type="email" />
+          <Input type="email" autoComplete="email" />
         </Field>
         <Field>
           <FieldLabel marker="(optional)">Phone Number</FieldLabel>
-          <Input type="tel" />
+          <Input type="tel" autoComplete="tel" />
         </Field>
       </Fieldset>
       <Fieldset variant="outline">

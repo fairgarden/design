@@ -26,7 +26,7 @@ export function AutocompleteColor() {
           icon="search"
           placeholder="Topic…"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
       <Field>
@@ -36,7 +36,7 @@ export function AutocompleteColor() {
           items={topics}
           placeholder="Topic…"
           clearLabel="Clear"
-          emptyText={(query) => `No matches for '${query}'`}
+          emptyText={(query) => `No matches for “${query}”`}
         />
       </Field>
     </div>

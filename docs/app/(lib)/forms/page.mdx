@@ -26,7 +26,7 @@
 
 ## Field
 
-Wires every control’s label, description and error: a Base UI Field.Root whose label, control, description and error stack in that order.
+The label, the help and the error of one question, wired to its control.
 
 ![Field: states](../../../public/forms/field/demos/states.png)
 
@@ -61,7 +61,7 @@ Wires every control’s label, description and error: a Base UI Field.Root whose
 
 ## Fieldset
 
-Groups controls that answer one question, such as an address or a contact preference, and every checkbox or radio group. A native `fieldset` on Base UI’s Fieldset, with its legend first.
+A title over controls that answer one question together, such as an address or how to be reached. It can take a frame.
 
 ![Fieldset: variants and states](../../../public/forms/fieldset/demos/variants.png)
 
@@ -91,7 +91,7 @@ Groups controls that answer one question, such as an address or a contact prefer
 
 ## Form
 
-Anything submitted: a Base UI Form, one column at `--size-sm`, with an error summary at the top and an action row at the end. Instant-apply settings are switches, not forms.
+Questions that are answered and sent together, in one column, with the button at the end and what went wrong at the top.
 
 ![Form: summary, pairs and actions](../../../public/forms/form/demos/states.png)
 
@@ -127,7 +127,7 @@ Anything submitted: a Base UI Form, one column at `--size-sm`, with an error sum
 
 ## Input
 
-Single-line text, email, password, telephone and URL, plus multi-line text: Base UI’s Input (Field.Control) in the field box, inside a `Field`.
+One line of text, an email address, a password, a phone number or a URL, or several lines with `multiline`.
 
 ![Input: variants and states](../../../public/forms/input/demos/states.png)
 
@@ -152,7 +152,7 @@ Single-line text, email, password, telephone and URL, plus multi-line text: Base
 
 ## Number Field
 
-Quantities and measurements where stepping helps: Base UI’s NumberField, inside a `Field`. Codes that only look like numbers, such as postal codes and phone numbers, are Input; money is a [Currency Field](../currency-field/page.mdx); approximate values across a range use Slider.
+A quantity somebody can type or step up and down: people, meters, copies.
 
 ![Number Field: kinds and states](../../../public/forms/number-field/demos/states.png)
 
@@ -177,7 +177,7 @@ Quantities and measurements where stepping helps: Base UI’s NumberField, insid
 
 ## Select
 
-One choice from a known list of about 5–15 options: Base UI’s Select, inside a `Field`. For 2–4 options that should stay visible use Radio or Toggle Group; for long or searchable lists use Combobox.
+One choice from a known list of about 5 to 15 options, which opens when it is pressed.
 
 ![Select: variants and states](../../../public/forms/select/demos/states.png)
 
@@ -212,7 +212,7 @@ One choice from a known list of about 5–15 options: Base UI’s Select, inside
 
 ## Combobox
 
-A value chosen from a filtered list, such as countries, species or members, with optional multiple selection shown as chips: Base UI’s Combobox, inside a `Field`. Under about 15 options, use Select.
+A choice from a long list that somebody filters by typing: a country, a species, a member. It can take several, shown as chips.
 
 ![Combobox: single, multiple and states](../../../public/forms/combobox/demos/states.png)
 
@@ -238,7 +238,7 @@ A value chosen from a filtered list, such as countries, species or members, with
 
 ## Autocomplete
 
-Free text with suggestions, where any value is valid and suggestions help, such as addresses: Base UI’s Autocomplete, inside a `Field`. Site and collection search compose it in Search.
+A text field that suggests as somebody types, and takes any value: an address, a plant’s name, a place to meet.
 
 ![Autocomplete: suggestions and states](../../../public/forms/autocomplete/demos/states.png)
 
@@ -264,7 +264,7 @@ Free text with suggestions, where any value is valid and suggestions help, such 
 
 ## Search
 
-Where typing beats browsing: site and collection search on Base UI’s Autocomplete, in a `search` landmark.
+The search of a site or a collection, with suggestions as somebody types.
 
 ![Search: kinds and states](../../../public/forms/search/demos/states.png)
 
@@ -290,7 +290,7 @@ Where typing beats browsing: site and collection search on Base UI’s Autocompl
 
 ## Checkbox
 
-A Base UI Checkbox in its own label row for independent yes/no choices, and the Checkbox Group that lays out a visible set.
+A yes or no that is sent with a form, on its own or as one of several in a Checkbox Group.
 
 ![Checkbox: option cards and ledger rows](../../../public/forms/checkbox/demos/kinds.png)
 
@@ -321,7 +321,7 @@ A Base UI Checkbox in its own label row for independent yes/no choices, and the 
 
 ## Radio
 
-A Base UI Radio in its own label row, always inside a Radio Group, for one choice from 2–7 visible options, quiz answers included.
+One answer out of a few that are all in sight, two to seven of them.
 
 ![Radio: option pills and swatches](../../../public/forms/radio/demos/kinds.png)
 
@@ -355,7 +355,7 @@ A Base UI Radio in its own label row, always inside a Radio Group, for one choic
 
 ## Switch
 
-A Base UI Switch for a setting that takes effect the moment it flips, with a label and an “On” / “Off” state word.
+A setting that takes effect the moment it is changed, with “On” or “Off” beside it.
 
 ![Switch: states](../../../public/forms/switch/demos/states.png)
 
@@ -380,7 +380,7 @@ A Base UI Switch for a setting that takes effect the moment it flips, with a lab
 
 ## Slider
 
-A Base UI Slider for approximate values where relative position matters: an outlined track, an ink indicator and a tall thumb, with the value always shown in text.
+A rough value on a scale, where its place between the ends says enough: a distance, a budget, a volume.
 
 ![Slider: states](../../../public/forms/slider/demos/states.png)
 
@@ -406,7 +406,7 @@ A Base UI Slider for approximate values where relative position matters: an outl
 
 ## Date Field
 
-A date, a range of dates or a time, picked in the page’s locale: a renewal date, an event’s days, a meeting’s start.
+A date, a range of dates or a time, written the way the page’s language writes it.
 
 ![Date Field: dates](../../../public/forms/date-field/demos/dates.png)
 
@@ -415,6 +415,7 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
 <summary>Outline</summary>
 
 - Sections:
+  - Errors
   - Dates
   - System
   - API Reference
@@ -431,13 +432,14 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
   - Calendar
     - Props: autoFocus, className, defaultMonth, isDateDisabled, max, min, month, nextLabel, onMonthChange, onSelect, previousLabel, primary, range, secondary, value, weekStart
   - DateField
-    - Props: className, clearLabel, defaultValue, description, disabled, error, isDateDisabled, label, max, min, name, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, value, weekStart
+    - Props: autoComplete, calendarLabel, className, clearLabel, defaultValue, description, disabled, emptyError, error, isDateDisabled, label, limitError, max, min, name, nextLabel, onValueChange, placeholder, previousLabel, primary, required, secondary, value, weekStart
   - DateRangeField
     - Props: className, clearLabel, defaultValue, description, disabled, endName, error, isDateDisabled, label, max, min, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, startName, value, weekStart
   - isPlainDate
     - Parameters: value
   - TimeField
     - Props: description, emptyError, error, label, limitError, primary, secondary
+  - today
 - Types: CalendarProps, DateFieldProps, DateRange, DateRangeFieldProps, PlainDate, PlainMonth, TimeFieldProps, calendar
 
 </details>
@@ -446,7 +448,7 @@ A date, a range of dates or a time, picked in the page’s locale: a renewal dat
 
 ## File Upload
 
-Files added to a record, such as a member’s documents, a receipt or the minutes, and the list of what is attached.
+Adds files to a record, such as a receipt, the minutes or a member’s documents, and lists what is attached.
 
 ![File Upload: attachments](../../../public/forms/file-upload/demos/attachments.png)
 
@@ -481,7 +483,7 @@ Files added to a record, such as a member’s documents, a receipt or the minute
 
 ## Address Field
 
-A postal address, in the order its country writes it.
+A postal address, in the parts and the order its country writes them.
 
 ![Address Field: a mailing address](../../../public/forms/address-field/demos/mailing.png)
 
@@ -490,7 +492,6 @@ A postal address, in the order its country writes it.
 <summary>Outline</summary>
 
 - Sections:
-  - A mailing address
   - System
   - API Reference
     - AddressField
@@ -508,7 +509,7 @@ A postal address, in the order its country writes it.
 
 ## Currency Field
 
-Money typed and money chosen: a dues payment, a donation, a budget line.
+An amount of money, typed or picked: a dues payment, a donation, a budget line.
 
 ![Currency Field: a gift](../../../public/forms/currency-field/demos/gift.png)
 
@@ -525,7 +526,7 @@ Money typed and money chosen: a dues payment, a donation, a budget line.
     - Additional types
 - Exports:
   - AmountPicker
-    - Props: amounts, className, currency, label, name, onRecurringChange, onValueChange, otherError, otherLabel, primary, recurring, recurringLabel, recurringStateLabels, secondary, value
+    - Props: amounts, className, currency, error, id, label, name, onRecurringChange, onValueChange, otherError, otherLabel, primary, recurring, recurringLabel, recurringStateLabels, secondary, value
   - CurrencyField
     - Props: className, currency, defaultValue, description, disabled, emptyError, error, label, limitError, max, min, name, onValueChange, primary, required, secondary, value
   - parseAmount

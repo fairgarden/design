@@ -83,7 +83,7 @@ export function FooterGuide() {
           { label: 'Non-Discrimination', href: '/non-discrimination' },
         ]}
         copyright="© 2026 FairGarden"
-        colophon="Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last updated 22 Sept 2026."
+        colophon="Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last updated Sept 22, 2026."
         organization="FairGarden"
         backToTop={{ href: '#top', label: 'Back to top' }}
         sitemapLabel="Site"

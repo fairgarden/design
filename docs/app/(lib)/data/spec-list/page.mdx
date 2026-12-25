@@ -1,24 +1,18 @@
 # Spec List
 
-A list of labels, each joined to its value by a dotted leader: prices, dimensions, a form to print. For facts of different kinds about one thing use a [Spec Grid](../spec-grid/page.mdx), and for more than one value to a label a [Table](../table/page.mdx).
+Labels joined to their values by a dotted line: prices, dimensions, a form to print.
+
+import { DemoSpecListLeaders } from './demos/leaders'
+
+<DemoSpecListLeaders phone />
+
+[See Demo](./demos/leaders/)
 
 ```tsx
 import { SpecList, SpecListItem } from '@fairgarden/design/data/spec-list'
 ```
 
-Each `SpecListItem` is a label and a value. The leader draws itself, as an SVG over a 1 px rule.
-
-## Leaders
-
-import { DemoSpecListLeaders } from './demos/leaders'
-
-<DemoSpecListLeaders.Title />
-
-A list of prices, one with a label long enough to wrap. Its leader sits on the last line.
-
-<DemoSpecListLeaders phone />
-
-[See Demo](./demos/leaders/)
+Each `SpecListItem` is a label and a value, and the line draws itself. For facts of different kinds about one thing use a [Spec Grid](../spec-grid/page.mdx), and for more than one value to a label a [Table](../table/page.mdx).
 
 ## System
 
@@ -30,7 +24,7 @@ A list of prices, one with a label long enough to wrap. Its leader sits on the l
 
 <Rule id="SPEC-LIST-3">**The leader sits on the last line of its label.** It stops 8 px short of the words on both sides, and is never shorter than 24 px. A long label or value wraps, and is never cut off.</Rule>
 
-<Rule id="SPEC-LIST-4">**In a solid field it has six pairs at most.** A short price list, say. What else a field takes is on [Grounds and banding](../../overview/grounds/page.mdx#what-a-solid-field-holds).</Rule>
+<Rule id="SPEC-LIST-4">**In a solid field it has six pairs at most.** A short price list, say. What else a field takes is on [Grounds and banding](../../system/grounds/page.mdx#what-a-solid-field-holds).</Rule>
 
 <Rule id="SPEC-LIST-5">**Below 320 px of its own width the leader goes.** Each label then stands over its value, both at the start.</Rule>
 
@@ -38,7 +32,7 @@ A list of prices, one with a label long enough to wrap. Its leader sits on the l
 
 </Rules>
 
-See also [LINE-5](../../overview/lines/page.mdx#LINE-5) (dots are round, and drawn in SVG), [DATA-9](../../overview/information/page.mdx#DATA-9) (numbers line up at the end) and [LINE-1](../../overview/lines/page.mdx#LINE-1) (what dots and dashes mean).
+See also [LINE-5](../../system/lines/page.mdx#LINE-5) (dots are round, and drawn in SVG), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end) and [LINE-1](../../system/lines/page.mdx#LINE-1) (what dots and dashes mean).
 
 ## API Reference
 

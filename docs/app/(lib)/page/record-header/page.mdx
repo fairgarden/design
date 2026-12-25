@@ -1,12 +1,20 @@
 # Record Header
 
-The top of an app’s record page, such as a member, a donor, an event or a document: where it sits, what it is, its key facts, what to do with it, and its sections. A public page opens with a [Hero](../hero/page.mdx), and its bands with a [Section Header](../section-header/page.mdx).
+The top of a record’s page in an app: a member, a donor, an event, a document.
+
+import { DemoRecordHeaderBasic } from './demos/basic'
+
+<DemoRecordHeaderBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { RecordHeader, RecordHeaderFact } from '@fairgarden/design/page/record-header'
 ```
 
-Its slots take the system’s own parts: a [Breadcrumb](../../navigation/breadcrumb/page.mdx), an [Avatar](../../feedback/avatar/page.mdx), a [Badge](../../feedback/badge/page.mdx) for the status, `RecordHeaderFact`s, [Buttons](../../actions/button/page.mdx) with a [Menu](../../overlays/menu/page.mdx) for more, and a [Tabs](../../navigation/tabs/page.mdx) list.
+It says where the record sits, what it is, its main facts, what to do with it, and its sections. Each slot takes one of the system’s own parts: a [Breadcrumb](../../navigation/breadcrumb/page.mdx), an [Avatar](../../feedback/avatar/page.mdx), a [Badge](../../feedback/badge/page.mdx) for the status, `RecordHeaderFact`s, [Buttons](../../actions/button/page.mdx) with a [Menu](../../overlays/menu/page.mdx) for more, and a [Tabs](../../navigation/tabs/page.mdx) list. Leave out what a record has no use for.
+
+A site’s page opens with a [Hero](../hero/page.mdx), and a band with a [Section Header](../section-header/page.mdx).
 
 ## A member
 
@@ -14,7 +22,7 @@ import { DemoRecordHeaderMember } from './demos/member'
 
 <DemoRecordHeaderMember.Title />
 
-A member’s page with every slot filled. Leave out the ones a record has no use for.
+A member’s page with every slot filled.
 
 <DemoRecordHeaderMember phone />
 
@@ -32,7 +40,7 @@ A member’s page with every slot filled. Leave out the ones a record has no use
 
 <Rule id="RECORD-HEADER-4">**Its facts are the few that people check first.** Each is a muted caps label over a short value. The rest go on the page, in a [Spec Grid](../../data/spec-grid/page.mdx).</Rule>
 
-<Rule id="RECORD-HEADER-5">**The primary Button comes first, and seldom-used actions go in a Menu.** The tabs stand below them, under a 1 px rule.</Rule>
+<Rule id="RECORD-HEADER-5">**The main Button comes first, and seldom-used actions go in a Menu.** The tabs stand below them, under a 1 px rule.</Rule>
 
 <Rule id="RECORD-HEADER-6">**The actions stand beside the name once the header is 768 px wide.** Narrower than that they drop under it.</Rule>
 
@@ -40,7 +48,7 @@ A member’s page with every slot filled. Leave out the ones a record has no use
 
 </Rules>
 
-See also [PAGE-7](../../overview/guidelines/page.mdx#PAGE-7) (one `h1` to a page), [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one next step to a view) and [COLOR-13](../../overview/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [PAGE-7](../../overview/guidelines/page.mdx#PAGE-7) (one `h1` to a page), [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one next step to a view) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
 
 ## API Reference
 

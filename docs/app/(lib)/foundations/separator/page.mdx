@@ -2,11 +2,17 @@
 
 A line that divides content and is announced to assistive technology, built on Base UI’s Separator.
 
+import { DemoSeparatorBasic } from './demos/basic'
+
+<DemoSeparatorBasic stage="block" />
+
+[See Demo](./demos/basic/)
+
 ```tsx
 import { Separator } from '@fairgarden/design/foundations/separator'
 ```
 
-Typographic separators (· • | ›) are text, not this component. Between two bands of a page, use a [Section Divider](../../page/section-divider/page.mdx).
+Typographic separators (· • | ›) are text, not this component. Put a no-break space before one, so that no line starts with it, and hide it from a screen reader where it is only for looks. Between two bands of a page, use a [Section Divider](../../page/section-divider/page.mdx).
 
 ## Variants and orientation
 
@@ -14,7 +20,13 @@ import { DemoSeparatorVariants } from './demos/variants'
 
 <DemoSeparatorVariants.Title />
 
-`rule` is the default, in `--role-rule`. `hairline` takes `--role-hairline`, `dotted` round dots, `doubleHair` two lines, and `ruleDot` a dot between two lines. `orientation` is Base UI’s own prop.
+- **`rule`** (the default) is a solid line.
+- **`hairline`** is a fainter one.
+- **`dotted`** is a row of round dots.
+- **`doubleHair`** is two hairlines.
+- **`ruleDot`** is a line with a dot in its middle.
+
+`orientation="vertical"` stands it up, between things in a row.
 
 <DemoSeparatorVariants />
 
@@ -26,7 +38,7 @@ import { DemoSeparatorColor } from './demos/color'
 
 <DemoSeparatorColor.Title />
 
-Rules and hairlines are primary roles, so `primary` recolors them. `secondary` is accepted for consistency, but no separator part draws in an accent.
+`primary` recolors the line. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoSeparatorColor />
 
@@ -64,7 +76,7 @@ import { DemoSeparatorGrounds } from './demos/grounds'
 
 </Rules>
 
-See also [LINE-1](../../overview/lines/page.mdx#LINE-1) (dashes never divide), [LINE-7](../../overview/lines/page.mdx#LINE-7) (rows are parted by a rule, never by boxes) and [COLOR-9](../../overview/color/page.mdx#COLOR-9) (a boundary somebody has to find reaches 3:1).
+See also [LINE-1](../../system/lines/page.mdx#LINE-1) (dashes never divide), [LINE-7](../../system/lines/page.mdx#LINE-7) (rows are parted by a rule, never by boxes) and [COLOR-9](../../system/color/page.mdx#COLOR-9) (a boundary somebody has to find reaches 3:1).
 
 ## API Reference
 
@@ -81,7 +93,7 @@ export const metadata =
         {
           /* file://./../../../../public/foundations/separator/demos/grounds.png */
           url: '/foundations/separator/demos/grounds.png',
-          alt: 'Separator: on paper, forest and leaf',
+          alt: 'Separator: on grounds',
         },
       ],
     },

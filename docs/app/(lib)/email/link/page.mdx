@@ -1,16 +1,22 @@
 # Link
 
-An anchor for email in the web Link’s builds: inline links in running text, the standalone module link and navigation links.
+A link in an email: a word in running text, one that stands alone, or one of a list.
+
+import { DemoEmailLinkBasic } from './demos/basic'
+
+<DemoEmailLinkBasic />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Link } from '@fairgarden/design/email/link'
 ```
 
-- `inline`, the default, takes the surrounding type and the `--role-accent` underline.
-- `standalone` is the caps label with its ›.
-- `nav` has no underline at rest. With `list`, for the lists of a footer, its hover changes the ink alone.
+- **`inline`**, the default, is underlined, in running text.
+- **`standalone`** stands alone: capitals, with a chevron after it.
+- **`nav`** has no underline at rest. Add `list` for the links of a footer.
 
-`external` adds the open arrow. There are no `title`, `noteref` or `backref` builds and no visited mark. For the email’s main action, reach for [Button](../button/page.mdx).
+`external` adds the arrow. The web Link’s `title`, `noteref` and `backref` kinds are not here, nor its visited mark. For the email’s main action, use a [Button](../button/page.mdx).
 
 ## Kinds
 
@@ -34,7 +40,7 @@ import { DemoEmailLinkKinds } from './demos/kinds'
 
 </Rules>
 
-See also [Link](../../actions/link/page.mdx) on the web, whose rules hold here too, [TYPE-12](../../overview/typography/page.mdx#TYPE-12) (a link in running text is underlined) and [EMAIL-13](../../overview/email/page.mdx#EMAIL-13) (every link prints its address, whatever its length).
+See also [Link](../../actions/link/page.mdx) on the web, whose rules hold here too, [TYPE-12](../../system/typography/page.mdx#TYPE-12) (a link in running text is underlined) and [EMAIL-13](../../system/email/page.mdx#EMAIL-13) (every link prints its address, whatever its length).
 
 ## API Reference
 

@@ -89,7 +89,7 @@
     background-color: var(--primary12);
   }
 
-  /* The bar grows to a new value, its length and nothing else [D205, D273]; the ring, the cells and the Carousel's rail step. */
+  /* The bar grows to a new value, its length and nothing else [D205, D273]; the ring and the cells step. */
   @media (--motionOK) {
     .bar .indicator {
       transition-property: inline-size;
@@ -216,13 +216,6 @@
     column-gap: var(--size-px-2);
   }
 
-  /* Rail (§10.19): a --border-size-2 --role-hairline line, the position in --primary12. */
-  .rail .track {
-    block-size: var(--border-size-2);
-    border-width: 0;
-    background-color: var(--role-hairline);
-  }
-
   /*
    * Viewport fallback: label | track | value in one row from --md-n-above…
    * The columns are fixed shares (1 : 2 : 1), not sized by each readout, so
@@ -231,8 +224,7 @@
    */
   @media (--md-n-above) {
     .bar,
-    .steps,
-    .rail {
+    .steps {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(min-content, 1fr);
       grid-template-areas: 'label track readout';
     }
@@ -241,8 +233,7 @@
   /* …refined by the meter-panel container: stacked below 768 px, rows from 768 (§5.10.2). */
   @container meter-panel (width < 768px) {
     .bar,
-    .steps,
-    .rail {
+    .steps {
       grid-template-columns: minmax(0, 1fr) fit-content(50%);
       grid-template-areas:
         'label readout'
@@ -252,8 +243,7 @@
 
   @container meter-panel (width >= 768px) {
     .bar,
-    .steps,
-    .rail {
+    .steps {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(min-content, 1fr);
       grid-template-areas: 'label track readout';
     }

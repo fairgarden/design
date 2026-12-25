@@ -1,6 +1,12 @@
 # Card
 
-A self-contained, linked item among peers, composed from semantic HTML with optional parts for media, title, meta, body and footer.
+One thing among others like it, shown with a picture or a few lines and linked to its own page.
+
+import { DemoCardBasic } from './demos/basic'
+
+<DemoCardBasic stage="narrow" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import {
@@ -14,7 +20,7 @@ import {
 
 Reach for a Card where a picture or a few lines help somebody choose. Where the title alone does, use [Index Rows](../index-rows/page.mdx), and for one thing’s facts a [Spec Sheet](../../data/spec-sheet/page.mdx). Several cards go in a [Card Grid](../card-grid/page.mdx).
 
-Put the title’s link in `CardTitleLink`. The root is an inline-size container, so give it a width in shrink-to-fit layouts.
+Put the title’s link in `CardTitleLink`: the whole card then goes there. In a layout that shrinks to its content, such as a flex row, give the card a width.
 
 ## Kinds
 
@@ -25,8 +31,8 @@ import { DemoCardKinds } from './demos/kinds'
 | `kind` | What it is |
 | --- | --- |
 | `editorial` | The default: a photo, a title and a few lines, straight on the ground. `faced` gives it a face and an edge |
-| `block` | The featured card, centered inside the block edge |
-| `entry` | A hero’s entry card: a square `CardMedia` photo, a `CardKicker` category in capitals and the title link. [Hero](../../page/hero/page.mdx) lays them across its lower edge |
+| `block` | The featured card, everything in the middle, inside a heavy edge |
+| `entry` | A small card for a hero: a square picture, a `CardKicker` category and the title link. [Hero](../../page/hero/page.mdx) lays them across its lower edge |
 
 <DemoCardKinds phone />
 
@@ -38,7 +44,7 @@ import { DemoCardLead } from './demos/lead'
 
 <DemoCardLead.Title />
 
-`lead` is the one wide card of a grid. `CardFooter` holds a card’s actions, pinned to its foot, so those of a row line up. `disabled` marks a card that isn’t available, such as a sold-out product or a past event. `CardChoice` holds an option card’s Checkbox or Radio.
+`lead` is the one wide card of a grid. `CardFooter` holds a card’s actions, at its foot, so those of a row of cards line up. `disabled` marks one that isn’t available, such as a sold-out product or a past event. `CardChoice` holds the Checkbox or Radio of a card that is an option.
 
 <DemoCardLead phone />
 
@@ -50,7 +56,7 @@ import { DemoCardColor } from './demos/color'
 
 <DemoCardColor.Title />
 
-`primary` and `secondary` pass through to the card’s face scope, so rules, text and the title’s accent re-resolve together.
+`primary` and `secondary` recolor the card’s text, its lines and the underline of its title together.
 
 <DemoCardColor phone />
 
@@ -62,7 +68,7 @@ import { DemoCardGrounds } from './demos/grounds'
 
 <DemoCardGrounds.Title />
 
-A faced card nests its own Ground: `white` on a page ground, and a `paper` light island inside a field (forest, leaf) or the night band. Its edge is that face’s own edge color, so it stays visible on every ground.
+A card with a face stands on `white` on a page ground, and on `paper` inside a field (`forest`, `leaf`) or the night band. Its edge is that face’s own, so it shows on every ground.
 
 <DemoCardGrounds phone />
 
@@ -74,7 +80,7 @@ A faced card nests its own Ground: `white` on a page ground, and a `paper` light
 
 <Rule id="CARD-1">**A card is one item, never a section or a comparison.** Space holds a section together, and things to compare go in a [Table](../../data/table/page.mdx).</Rule>
 
-<Rule id="CARD-2">**Its title is its one link, and covers the whole card.** The focus ring goes around the card. An action in it is a small `outline` Button, above that link. See [MODULE-3](../../overview/modules/page.mdx#MODULE-3) for why.</Rule>
+<Rule id="CARD-2">**Its title is its one link, and covers the whole card.** The focus ring goes around the card. An action in it is a small `outline` Button, above that link. See [MODULE-3](../../system/modules/page.mdx#MODULE-3) for why.</Rule>
 
 <Rule id="CARD-3">**Its parts keep one order: picture, title, facts, text, actions.** Leave out what it doesn’t need. The facts are one muted line, joined by “·”, and the text is two to four lines.</Rule>
 
@@ -90,7 +96,7 @@ A faced card nests its own Ground: `white` on a page ground, and a `paper` light
 
 </Rules>
 
-See also [PAGE-3](../../overview/guidelines/page.mdx#PAGE-3) (a card is one of several), [SURFACE-11](../../overview/surfaces/page.mdx#SURFACE-11) (the block edge), [SURFACE-5](../../overview/surfaces/page.mdx#SURFACE-5) (a face is a ground) and [TYPE-3](../../overview/typography/page.mdx#TYPE-3) (an item’s name is in the serif).
+See also [PAGE-3](../../overview/guidelines/page.mdx#PAGE-3) (a card is one of several), [SURFACE-11](../../system/surfaces/page.mdx#SURFACE-11) (the block edge), [SURFACE-5](../../system/surfaces/page.mdx#SURFACE-5) (a face is a ground) and [TYPE-3](../../system/typography/page.mdx#TYPE-3) (an item’s name is in the serif).
 
 ## API Reference
 

@@ -56,19 +56,19 @@ test('tiers shows three plans with the recommended one first and chosen', async 
   ])
   await expect(tier('Member').getByRole('listitem')).toHaveText(['Free parking', 'Quarterly newsletter'])
 
-  // The default choice, and the sold-out plan disabled and saying so.
+  // Nothing paid for is chosen in advance, and the sold-out plan is disabled and says so.
   const steward = group.getByRole('radio', { name: 'Choose Steward' })
   const member = group.getByRole('radio', { name: 'Choose Member' })
   const patron = group.getByRole('radio', { name: 'Choose Patron' })
   await expect(group.getByRole('radio')).toHaveCount(3)
-  await expect(steward).toBeChecked()
+  await expect(steward).not.toBeChecked()
   await expect(member).not.toBeChecked()
   await expect(patron).toBeDisabled()
   await expect(tier('Patron').getByText('Unavailable', { exact: true })).toBeVisible()
   await expect(tier('Patron').getByText('Sold out for this season.')).toBeVisible()
 
   await expect(
-    demo.getByText('Prices as of 1 Sep 2026 (hemlockravine.org/join)', { exact: true }),
+    demo.getByText('Prices as of September 1, 2026 (hemlockravine.org/join)', { exact: true }),
   ).toBeVisible()
   await expect(demo.getByRole('button', { name: 'Join Now' })).toBeEnabled()
 
@@ -115,6 +115,36 @@ test('tiers chooses a plan by keyboard and pointer, never the unavailable one', 
   await expect(member).toBeChecked()
 
   expect(pageErrors, 'the demo should run without uncaught errors').toEqual([])
+})
+
+test('a chosen tier has the edge of any chosen card, and the recommended one keeps its frame', async ({ page }) => {
+  const demo = await open(page)
+  const group = demo.getByRole('radiogroup', { name: 'Membership level' })
+  const edges = (name: string) =>
+    group
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { level: 3, name }) })
+      .evaluate((card) => {
+        const frame = getComputedStyle(card, '::after')
+        const face = getComputedStyle(card.firstElementChild!)
+        return { frame: frame.borderTopWidth, frameColor: frame.borderTopColor, face: face.borderTopWidth, faceColor: face.borderTopColor }
+      })
+
+  await group.getByText('Choose Steward', { exact: true }).click()
+  await expect(group.getByRole('radio', { name: 'Choose Steward' })).toBeChecked()
+  const recommendedChosen = await edges('Steward')
+  expect(recommendedChosen.frame).toBe('3px')
+  expect(await edges('Member')).toMatchObject({ frame: '0px', face: '1px' })
+
+  await group.getByText('Choose Member', { exact: true }).click()
+  await expect(group.getByRole('radio', { name: 'Choose Member' })).toBeChecked()
+  const chosen = await edges('Member')
+  expect(chosen).toMatchObject({ frame: '0px', face: '2px' })
+  // The chosen edge's color is the frame's while the recommended tier is the chosen one, and only then.
+  expect(recommendedChosen.frameColor).toBe(chosen.faceColor)
+  const recommended = await edges('Steward')
+  expect(recommended.frame).toBe('3px')
+  expect(recommended.frameColor).not.toBe(chosen.faceColor)
 })
 
 test('tiers matrix is a named, focusable table of seedling prices', async ({ page }) => {

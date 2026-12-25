@@ -24,7 +24,7 @@ import styles from './stat.module.css'
  *   none [D133].
  * - Color fallback: inherits the scope (the mount's discs take the
  *   inherited secondary).
- * - States: static. A defined term is a `TooltipTrigger kind="term"`
+ * - States: static. A defined term is a `PopoverTrigger kind="term"`
  *   (§10.16) passed as the qualifier.
  * - Parts: base, cell (its top border is the `rule`), label, numeral
  *   (numeralCompact, numeralInline), unit (unitCompact), qualifier, delta,
@@ -177,7 +177,7 @@ interface StatOwnProps {
   value: React.ReactNode
   /** The unit, set after a no-break space at roughly half the figure's size. */
   unit?: React.ReactNode
-  /** A qualifier ("per plot") in `typeCaption`; pass a `TooltipTrigger kind="term"` for a defined term. */
+  /** A qualifier ("per plot") in `typeCaption`; pass a `PopoverTrigger kind="term"` for a defined term. */
   qualifier?: React.ReactNode
   /** The source: a note reference, in `typeSmall`. */
   source?: React.ReactNode

@@ -1,12 +1,18 @@
 # Breadcrumb
 
-Where the page sits in the hierarchy: one line of caps crumbs, the staircase in the section bar, or a single parent link.
+Where the page is in the site: its ancestors, each a link, and its own title.
+
+import { DemoBreadcrumbBasic } from './demos/basic'
+
+<DemoBreadcrumbBasic stage="block" />
+
+[See Demo](./demos/basic/)
 
 ```tsx
 import { Breadcrumb } from '@fairgarden/design/navigation/breadcrumb'
 ```
 
-Pass the ancestors root first as `items`, in sentence case, and the page’s own title as `current`. A level with no `href` has no page and shows as plain text. `renderLink` builds each anchor, for example `(href) => <NextLink href={href} />`.
+Pass the ancestors as `items`, the root first, in sentence case, and the page’s own title as `current`. A level with no `href` has no page, and shows as plain text. `renderLink` builds each link, such as `(href) => <NextLink href={href} />`.
 
 ## Kinds
 
@@ -14,9 +20,9 @@ import { DemoBreadcrumbKinds } from './demos/kinds'
 
 <DemoBreadcrumbKinds.Title />
 
-- **`inline`** (the default) is the breadcrumb in a page. It reflows on its own width: drag the frame’s corner to watch. It is an inline-size container, so give it a width in shrink-to-fit layouts.
-- **`staircase`** is the form for a [Section Bar](../../page/section-bar/page.mdx). On a phone, a toggle beside the page’s title opens one indented row for each level. The Section Bar renders the line alone with `withStaircase={false}`, and opens the staircase in its own panel.
-- **`parent`** is the parent link at every width.
+- **`inline`** (the default) is the breadcrumb in a page. It folds to fit its own width: drag the frame’s corner to watch. In a layout that shrinks to its content, such as a flex row, give it a width.
+- **`staircase`** is for a [Section Bar](../../page/section-bar/page.mdx). On a phone, a toggle beside the page’s title opens the levels as rows, each further in. The Section Bar draws the line alone with `withStaircase={false}`, and opens the levels in its own panel.
+- **`parent`** is one link, to the page above, at every width.
 
 <DemoBreadcrumbKinds phone />
 
@@ -28,7 +34,7 @@ import { DemoBreadcrumbGrounds } from './demos/grounds'
 
 <DemoBreadcrumbGrounds.Title />
 
-On a page ground the ancestors and chevrons are muted and the current page takes the text ink. On a deep field the crumbs take the dark scale’s paper-colored ink.
+On a page ground the ancestors and chevrons are muted and the current page is in the text ink. On a dark field the crumbs are in its light ink.
 
 <DemoBreadcrumbGrounds phone />
 
@@ -36,7 +42,7 @@ On a page ground the ancestors and chevrons are muted and the current page takes
 
 ## Outline morph
 
-The “…” crumb’s menu opens with the Menu’s outline morph: the button’s ring, or by pointer its box, grows into the menu’s frame. `morph={false}` opens and closes the menu at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The menu of the “…” crumb grows out of its button. `morph={false}` opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -46,9 +52,9 @@ The “…” crumb’s menu opens with the Menu’s outline morph: the button�
 
 <Rule id="BREADCRUMB-2">**It runs from the root to the page itself.** The page comes last, under its own title, and isn’t a link. A thin chevron stands between two levels.</Rule>
 
-<Rule id="BREADCRUMB-3">**Weight and place mark the current page, not a bar.** It goes without [STATE-4](../../overview/states/page.mdx#STATE-4)’s 3 px bar, since it is the page’s own title. Ancestors are muted at weight 400 and the page is `--primary12` at 600. In the Section Bar the ancestors are in `--primary12` too, and the page is 700, where it stands in for the title. On `forest` and the solid fields there is one ink, so weight and place do it alone.</Rule>
+<Rule id="BREADCRUMB-3">**Weight and place mark the current page, not a bar.** It goes without [STATE-4](../../system/states/page.mdx#STATE-4)’s 3 px bar, since it is the page’s own title. Ancestors are muted at weight 400 and the page is `--primary12` at 600. In the Section Bar the ancestors are in `--primary12` too, and the page is 700, where it stands in for the title. On `forest` and the solid fields there is one ink, so weight and place do it alone.</Rule>
 
-<Rule id="BREADCRUMB-4">**Crumbs never wrap.** From 768 px of its own width it is one line, and past four levels the middle goes into a “…” menu. From 1024 px that is past six. The root and the nearest ancestors stay. In the Section Bar long crumbs are cut short with an ellipsis as well.</Rule>
+<Rule id="BREADCRUMB-4">**Crumbs never wrap.** From 768 px of its own width it is one line, and past four levels the middle goes into a “…” menu, an exception to [MENU-1](../../overlays/menu/page.mdx#MENU-1). From 1024 px that is past six. The root and the nearest ancestors stay. In the Section Bar long crumbs are cut short with an ellipsis as well.</Rule>
 
 <Rule id="BREADCRUMB-5">**Where it is narrow, only the parent link is left.** That is below 768 px of its own width. In the Section Bar it is the staircase, below a 768 px window.</Rule>
 
@@ -56,7 +62,7 @@ The “…” crumb’s menu opens with the Menu’s outline morph: the button�
 
 </Rules>
 
-See also [TYPE-6](../../overview/typography/page.mdx#TYPE-6) (capitals are for finding the way), [TYPE-14](../../overview/typography/page.mdx#TYPE-14) (how to rank with one ink) and [LAYOUT-4](../../overview/layout/page.mdx#LAYOUT-4) (the page answers to the window, a module to its container).
+See also [ACCESS-14](../../system/accessibility/page.mdx#ACCESS-14) (what may be cut short), [TYPE-6](../../system/typography/page.mdx#TYPE-6) (capitals are for finding the way), [TYPE-14](../../system/typography/page.mdx#TYPE-14) (how to rank with one ink) and [LAYOUT-4](../../system/layout/page.mdx#LAYOUT-4) (the page answers to the window, a module to its container).
 
 ## API Reference
 
