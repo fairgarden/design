@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.12
+
 ## 0.1.0-alpha.11
 
 - A style for [Vale](https://vale.sh) in `vale/FairGarden`: 177 rules from the U.S. GPO Style Manual and 26 of our own, most of them from the Voice page, for Markdown, MDX, and the English messages of an app. Point `Packages` at `node_modules/@fairgarden/design/vale/FairGarden` and run `vale sync` ([#47](https://github.com/fairgarden/design/pull/47))
