@@ -1,0 +1,19 @@
+# Rule 8.130: a question mark that says something is in doubt stands closed up against it: “8(?) feet”.
+extends: existence
+message: "Close up '%s' against the word before it."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\w)\s\(\?\)'
+tests:
+  - name: fires
+    input: |
+      He was 8 (?) feet tall.
+    contains:
+      - "Close up"
+  - name: clean
+    input: |
+      He was 8(?) feet tall. Is the gate open (and why)?
+    want: ''

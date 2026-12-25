@@ -1,6 +1,6 @@
 # Menubar
 
-A row of menus across the top of an app’s screen, for three or more groups of commands: File, Edit, View.
+A row of menus across the top of an app's screen, for three or more groups of commands: File, Edit, View.
 
 import { DemoMenubarBasic } from './demos/basic'
 
@@ -13,11 +13,11 @@ import { Menubar, MenubarMenu } from '@fairgarden/design/overlays/menubar'
 import { MenuItem } from '@fairgarden/design/overlays/menu'
 ```
 
-Each `MenubarMenu` is a trigger, whose words are its `label`, and a popup that holds the [Menu](../menu/page.mdx)’s items. Below 1024 px the bar becomes one trigger, which `collapsedLabel` names. Narrow the window to see it.
+Each `MenubarMenu` is a trigger, whose words are its `label`, and a popup that holds the [Menu](../menu/page.mdx)'s items. Below 1024 px the bar becomes one trigger, which `collapsedLabel` names. Narrow the window to see it.
 
 Actions on one thing belong in a Menu, and pages to go to in a [Navigation Menu](../../navigation/navigation-menu/page.mdx).
 
-## Shortcuts, submenus and options
+## Shortcuts, submenus, and options
 
 import { DemoMenubarSurvey } from './demos/survey'
 
@@ -37,19 +37,19 @@ The first menu grows out of its trigger, and shrinks back as it closes. Moving b
 
 <Rules>
 
-<Rule id="MENUBAR-1">**It is for an app’s screen with three or more groups of commands.** With fewer, use a Menu for each in a [Toolbar](../../navigation/toolbar/page.mdx). Never on a page to read.</Rule>
+<Rule id="MENUBAR-1">**It is for an app's screen with three or more groups of commands.** With fewer, use a Menu for each in a [Toolbar](../../navigation/toolbar/page.mdx). Never on a page to read.</Rule>
 
-<Rule id="MENUBAR-2">**A trigger is one or two words in title case.** “File”, “View Options”. It names the group, and becomes its label when the bar collapses.</Rule>
+<Rule id="MENUBAR-2">**A trigger is one or two words in title case.** "File", "View Options". It names the group, and becomes its label when the bar collapses.</Rule>
 
-<Rule id="MENUBAR-3">**The open menu’s trigger has a 3 px bar.** Hover changes only its ink, so it never looks open.</Rule>
+<Rule id="MENUBAR-3">**The open menu's trigger has a 3 px bar.** Hover changes only its ink, so it never looks open.</Rule>
 
 <Rule id="MENUBAR-4">**A menu opens on a press, never on hover.** Once one is open, moving along the bar opens the next at once.</Rule>
 
-<Rule id="MENUBAR-5">**The bar is 44 px tall, with a 1 px rule under it.** It stands on the page’s own ground, without a fill.</Rule>
+<Rule id="MENUBAR-5">**The bar is 44 px tall, with a 1 px rule under it.** It stands on the page's own ground, without a fill.</Rule>
 
-<Rule id="MENUBAR-6">**Below 1024 px it is one “Menu”.** Every menu is a labelled group in it, in the same order.</Rule>
+<Rule id="MENUBAR-6">**Below 1024 px it is one "Menu".** Every menu is a labeled group in it, in the same order.</Rule>
 
-<Rule id="MENUBAR-7">**It doesn’t print.** What it set, such as a unit or a view, prints as a caption if you write one.</Rule>
+<Rule id="MENUBAR-7">**It doesn't print.** What it set, such as a unit or a view, prints as a caption if you write one.</Rule>
 
 </Rules>
 

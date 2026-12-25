@@ -98,7 +98,7 @@ interface GroundBandProps {
    * `band` (default): a full-bleed section or the page root, drawing its
    * `--role-seam` rule top and bottom (visible only on the night band in
    * dark mode). `field`: an inset, fixed-mode surface with a radius
-   * and a `--primary12` edge. `face`: a nested card face, plate or panel.
+   * and a `--primary12` edge. `face`: a nested card face, plate, or panel.
    */
   kind?: 'band'
   /**
@@ -149,8 +149,8 @@ interface GroundMediaFaceProps {
 }
 
 /**
- * Props for Ground: `section` props, `render`, the kind and its preset, the
- * scale overrides and the density. A discriminated union on `kind`:
+ * Props for Ground: `section` props, `render`, the kind with its preset, the
+ * scale overrides, and the density. A discriminated union on `kind`:
  * a field preset outside `kind="field"`, `night` as a field, `night` as a
  * face other than `onMedia`, and deferred or retired presets are type
  * errors. Page grounds always follow the mode, so a pastel can never be a
@@ -161,7 +161,7 @@ export type GroundProps = useRender.ComponentProps<'section'> &
   (GroundBandProps | GroundFieldProps | GroundFaceProps | GroundMediaFaceProps)
 
 /**
- * The ground scope component. Writes data-ground, data-tone and
+ * The ground scope component. Writes data-ground, data-tone, and
  * data-scheme (and data-theme where the scope fixes its mode or is a light
  * island), adds the scale classes for the preset's defaults or the
  * overrides, paints `--role-ground`, publishes `--role-edge`, draws the

@@ -8,13 +8,13 @@
 
 The Button as an email link: React Email's Button (its Outlook
 padding included) for the contained builds and its Link for the text
-button, in the same three builds, four heights, type roles, edges and
+button, in the same three builds, four heights, type roles, edges, and
 colors, resolved in the button's own scope. React Email's Button
 sets its label in a span at `line-height: 120%`; the vertical padding is
 what is left of the height, so the label sits where the web's flex
-centring puts it.
+centering puts it.
 Hover takes the web's hover (the lighter action fill, the soft outline
-fill or its underline, the link-hover ink) where the client supports it.
+fill, or its underline, the link-hover ink) where the client supports it.
 Disabled and busy states have no email equivalent.
 
 In print (button.module.css): every email button navigates, so it prints

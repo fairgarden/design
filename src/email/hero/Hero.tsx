@@ -26,7 +26,7 @@ import { Inline } from '../inline/Inline'
  * doesn't print; the caption prints start-aligned.
  */
 
-/** The builds an email takes: A editorial (type only, or the media hero with its photo) and C split photo. */
+/** The builds an email takes: `editorial` (type only, or the media hero with its photo) and `split`, with the photo at one side. */
 export type HeroKind = 'editorial' | 'split'
 
 interface HeroCommonProps {
@@ -36,7 +36,7 @@ interface HeroCommonProps {
    * pill (pass `size="xl"` to its Button). Default `false`.
    */
   transactional?: boolean
-  /** Primary Radix scale for the hero's scope: the lede, the eyebrow and the outline twin. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale for the hero's scope: the lede, the eyebrow, and the outline twin. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale for the hero's scope: the title (`--role-heading`). Never defaulted. */
   secondary?: RadixScale
@@ -66,7 +66,7 @@ type HeroKindProps =
   | {
       /**
        * A (default): type only; with a `photo`, the media hero, its text
-       * centred over the captioned photo (on the web, on the `night`
+       * centered over the captioned photo (on the web, on the `night`
        * band: put it in a night `Ground` for that).
        */
       kind?: 'editorial'
@@ -85,7 +85,7 @@ type HeroKindProps =
       photo: React.ReactNode
     }
 
-/** Props for Hero: the kind with its photo, the text parts, the actions, `transactional` and the color axes. */
+/** Props for Hero: the kind with its photo, the text parts, the actions, `transactional`, and the color axes. */
 export type HeroProps = HeroCommonProps & HeroKindProps
 
 type Width = 'wide' | 'narrow' | 'print'
@@ -239,14 +239,14 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
 
 /**
  * The email's one hero, with its single `h1`: the opening statement of a
- * receipt, a confirmation or an appeal, in the web Hero's parts, type, inks
+ * receipt, a confirmation or an appeal, in the web Hero's parts, type, inks,
  * and gaps, resolved in the hero's own scope. Place it first in the
  * email's first Section (in a `Ground` band for another preset): the
  * Section is the web hero's band and container, so the band's own padding
  * and `preset` are the Section's and the Ground's.
  *
- * - `editorial` (A): wayfinding, the display title, the lede and the
- *   actions; with a `photo`, the media hero, its text centred over the
+ * - `editorial` (A): wayfinding, the display title, the lede, and the
+ *   actions; with a `photo`, the media hero, its text centered over the
  *   captioned photo.
  * - `split` (C): the same text, start-aligned, over the captioned photo.
  *   The web sets them side by side from `--lg-n-above` (1024 px), wider
@@ -254,8 +254,8 @@ function figure(scope: EmailScope, inner: EmailScope, photo: React.ReactNode, ca
  *   Below 480 px the photo is inset 8 px, as the web's is at 360 px.
  *
  * Left out, as email can't draw them: the `illustrated` (B, the sticker
- * drawing, the campaign field and `HeroLockup`) and `technical` (D, the
- * double-ruled frame and info cells) kinds; `stacked` and `entries`
+ * drawing, the campaign field, and `HeroLockup`) and `technical` (D, a
+ * double-ruled frame with info cells) kinds; `stacked` and `entries`
  * (straddling the band's edge, `--lg-n-above` only); the explore `rail`
  * and its trail; the night hero's shaped `edge` and the exit seam (`next`);
  * the `photoAction` and `plate` over the photo; `landing` (display-xl from
@@ -270,7 +270,7 @@ export function Hero(props: HeroProps) {
   const { light, dark, print } = resolve(inner)
 
   const hasPhoto = photo != null
-  // A as the media hero: with its photo the text centres.
+  // A as the media hero: with its photo the text centers.
   const centred = kind === 'editorial' && hasPhoto
   const textAlign = centred ? 'center' : 'left'
   const marginInline = centred ? 'auto' : '0'
@@ -332,7 +332,7 @@ export function Hero(props: HeroProps) {
 
   let actionsNode: React.ReactNode = null
   if (actions != null && actions !== false) {
-    // --size-px-5 above the row; the buttons 12 px apart, stacked below 480 px, centred in the media hero.
+    // --size-px-5 above the row; the buttons 12 px apart, stacked below 480 px, centered in the media hero.
     const above = gap((width) => sizePx[5] - lastTrim(width))
     const cell = scope.styles.add({
       light: { paddingTop: px(above.wide) },
@@ -348,7 +348,7 @@ export function Hero(props: HeroProps) {
       <Section tdClassName={cell} style={{ paddingTop: px(above.wide), textAlign }}>
         <ScopeChildren scope={inner}>
           {transactional ? (
-            // The transactional row: at least --fgd-size-control-xl, its pill centred in it.
+            // The transactional row: at least --fgd-size-control-xl, its pill centered in it.
             <Row>
               <Column height={controlPx.xl} valign="middle" style={{ height: px(controlPx.xl), padding: 0, verticalAlign: 'middle', textAlign }}>
                 {row}

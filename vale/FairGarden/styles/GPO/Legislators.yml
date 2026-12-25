@@ -1,0 +1,24 @@
+# Rule 9.30: Senator, Representative and commandant are written out.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bSen\.(?=\s[A-Z])': 'Senator'
+  '\bSens\.(?=\s[A-Z])': 'Senators'
+  '\bRep\.(?=\s[A-Z][a-z]+\s?[A-Z(])': 'Representative'
+  '\b(?:Cmdt|Comdt)\.(?=\s[A-Z])': 'Commandant'
+tests:
+  - name: fires
+    input: |
+      Sen. Ruiz came.
+    contains:
+      - "Write 'Senator'"
+  - name: clean
+    input: |
+      Senator Ruiz came.
+    want: ''

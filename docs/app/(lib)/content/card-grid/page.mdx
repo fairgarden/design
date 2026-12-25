@@ -19,9 +19,9 @@ import {
 } from '@fairgarden/design/content/card-grid'
 ```
 
-Each `CardGridItem` holds one [Card](../card/page.mdx). Around the grid you can put a header, filters, a count and a “See all”. For things that are ranked or picked by their words, use [Index Rows](../index-rows/page.mdx), and for things in order of time a [Timeline](../timeline/page.mdx).
+Each `CardGridItem` holds one [Card](../card/page.mdx). Around the grid you can put a header, filters, a count, and a "See all". For things that are ranked or picked by their words, use [Index Rows](../index-rows/page.mdx), and for things in order of time a [Timeline](../timeline/page.mdx).
 
-Bare cards take the grid’s `primary` and `secondary`. A card with a face has colors of its own, so pass them to it as well.
+Bare cards take the grid's `primary` and `secondary`. A card with a face has colors of its own, so pass them to it as well.
 
 ## Editorial and compact
 
@@ -35,7 +35,7 @@ import { DemoCardGridKinds } from './demos/kinds'
 - **`compact`** holds smaller ones.
 - **`lead`** puts one large card across the grid, with Index Rows after it.
 
-`header` takes the props of a [Section Header](../../page/section-header/page.mdx), whose heading then names the grid, or a header of your own. `CardGridHeader` is for one built by hand. The “See all” in the footer is a standalone [Link](../../actions/link/page.mdx).
+`header` takes the props of a [Section Header](../../page/section-header/page.mdx), whose heading then names the grid, or a header of your own. `CardGridHeader` is for one built by hand. The "See all" in the footer is a standalone [Link](../../actions/link/page.mdx).
 
 <DemoCardGridKinds phone />
 
@@ -47,7 +47,7 @@ import { DemoCardGridFiltered } from './demos/filtered'
 
 <DemoCardGridFiltered.Title />
 
-`CardGridToolbar` holds the filter chips and the sort. `CardGridCount` says how many there are, and is read out when that changes. When a filter leaves nothing, an [Empty State](../empty-state/page.mdx) with `filtered` takes the list’s place.
+`CardGridToolbar` holds the filter chips and the sort. `CardGridCount` says how many there are, and is read out when that changes. When a filter leaves nothing, an [Empty State](../empty-state/page.mdx) with `filtered` takes the list's place.
 
 <DemoCardGridFiltered phone />
 
@@ -59,7 +59,7 @@ import { DemoCardGridFiltered } from './demos/filtered'
 
 <Rule id="CARD-GRID-1">**It holds 3 to 24 cards of one kind.** Never mix two kinds in one grid.</Rule>
 
-<Rule id="CARD-GRID-2">**Its own width sets the number of columns, never the window’s.** Editorial and block cards: 1 below 608 px, 2 from there, 3 from 944 px. Compact ones: 1 below 360 px, 2 from there, 4 from 704 px. It never scrolls sideways.</Rule>
+<Rule id="CARD-GRID-2">**Its own width sets the number of columns, never the window's.** Editorial and block cards: 1 below 608 px, 2 from there, 3 from 944 px. Compact ones: 1 below 360 px, 2 from there, 4 from 704 px. It never scrolls sideways.</Rule>
 
 <Rule id="CARD-GRID-3">**The cards of a row are equally tall, and their actions line up.** A short card has its room above the actions.</Rule>
 
@@ -73,7 +73,7 @@ import { DemoCardGridFiltered } from './demos/filtered'
 
 </Rules>
 
-See also [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) (the gutter equals the margin), [LAYOUT-4](../../system/layout/page.mdx#LAYOUT-4) (a module answers to its container) and [MODULE-3](../../system/modules/page.mdx#MODULE-3) (the title is a card’s one link).
+See also [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) (the gutter equals the margin), [LAYOUT-4](../../system/layout/page.mdx#LAYOUT-4) (a module answers to its container) and [MODULE-3](../../system/modules/page.mdx#MODULE-3) (the title is a card's one link).
 
 ## API Reference
 
@@ -83,7 +83,7 @@ import { TypesCardGrid, TypesCardGridAdditional } from './types'
 
 <TypesCardGrid.CardGrid />
 
-### CardGridHeader, CardGridToolbar and CardGridCount
+### CardGridHeader, CardGridToolbar, and CardGridCount
 
 <TypesCardGrid.CardGridHeader />
 

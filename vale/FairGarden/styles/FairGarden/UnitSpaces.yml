@@ -1,0 +1,21 @@
+# Rules 9.56 and 10.6 put a space between a figure and its unit, and TYPE-11 a no-break one, so
+# that a line never ends between them. In Markdown remark-punctuation puts it there. Vale reads
+# a value that a message fills in as asterisks.
+extends: existence
+message: "Put a no-break space before the unit here, '{\"\\u00A0\"}' in Fluent."
+link: https://design.fairgarden.org/system/typography#TYPE-11
+level: warning
+nonword: true
+tokens:
+  - "(?<=\\d|\\*{3})\\s(?=(?:px|r?em|pt|dpi|ms|s|min|h|[mck]?m|in(?!\\s[a-z])|ft|yd|mi|[mk]?g|lb|oz|m?L|[kKMGT]B|[kMG]?Hz|k?Wh?|°[CF])(?![\\w'’-])|[ap]\\.m\\.)"
+  - '(?<=[§¶])\s(?=\d)'
+  - '(?<=(?<!\*|\d\s?)\*{4,15})(?:px|[kKMGT]B|km|kg|cm|mm|mi|ft|lb|°[CF])(?![\w''’-])'
+tests:
+  - name: fires
+    input: The limit is 5 MB until 9 a.m.
+    contains:
+      - '1:15:FairGarden.UnitSpaces'
+      - '1:26:FairGarden.UnitSpaces'
+  - name: clean
+    input: "The limit is 5\u00A0MB. There are 3 in the garden, and 5 more."
+    want: ''

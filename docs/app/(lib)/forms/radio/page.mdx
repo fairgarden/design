@@ -15,7 +15,7 @@ import { RadioGroup } from '@fairgarden/design/forms/radio-group'
 
 Radios always stand in a `RadioGroup`, with a [Fieldset](../fieldset/page.mdx) or a label that asks the question. The whole row can be pressed. The arrow keys move the choice, and Tab leaves the group. With eight or more options use a [Select](../select/page.mdx), and to switch views a [Toggle Group](../../actions/toggle/page.mdx) or [Tabs](../../navigation/tabs/page.mdx).
 
-With JavaScript off, the browser’s own radio takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet.
+With JavaScript off, the browser's own radio takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can't reach it yet.
 
 ## States and quiz feedback
 
@@ -23,7 +23,7 @@ import { DemoRadioStates } from './demos/states'
 
 <DemoRadioStates.Title />
 
-A group with one option that can’t be picked, a group that is disabled as a whole, and a quiz. A quiz shows a `RadioFeedback` as its `feedback` once there is an answer.
+A group with one option that can't be picked, a group that is disabled as a whole, and a quiz. A quiz shows a `RadioFeedback` as its `feedback` once there is an answer.
 
 <DemoRadioStates />
 
@@ -60,7 +60,7 @@ import { DemoRadioGrounds } from './demos/grounds'
 
 <DemoRadioGrounds.Title />
 
-On `paper` the choice is green. On `forest` it is filled with the ground’s light ink, for pills too.
+On `paper` the choice is green. On `forest` it is filled with the ground's light ink, for pills too.
 
 <DemoRadioGrounds />
 
@@ -74,15 +74,15 @@ On `paper` the choice is green. On `forest` it is filled with the ground’s lig
 
 <Rule id="RADIO-2">**Start with an answer only where a wrong one costs nothing.** Standard post, a sort order. Leave the group empty where the answer is personal, is paid for, agrees to something or is a vote, since many people never change what is chosen for them.</Rule>
 
-<Rule id="RADIO-3">**Chosen is a fill, an 8 px ● and a 3 px edge.** The others are a 2 px `--primary12` ring around the ground.</Rule>
+<Rule id="RADIO-3">**Chosen is a fill, an 8 px ●, and a 3 px edge.** The others are a 2 px `--primary12` ring around the ground.</Rule>
 
 <Rule id="RADIO-4">**Option pills always stack.** They are 48 px tall and have words to read. The chosen one is filled, with a ● before its words and a 2 px edge.</Rule>
 
-<Rule id="RADIO-5">**A swatch always has its color’s name.** It is read out, and printed under the disc. The legend repeats the one chosen: “Color: Moss”.</Rule>
+<Rule id="RADIO-5">**A swatch always has its color's name.** It is read out, and printed under the disc. The legend repeats the one chosen: "Color: Moss".</Rule>
 
 <Rule id="RADIO-6">**The chosen swatch has a 3 px ring and a ●.** The ring stands off the disc, and the ● has a face of its own, so both can be seen on any color.</Rule>
 
-<Rule id="RADIO-7">**Feedback in a quiz is a glyph and a word.** “Correct” or “Not quite”, beside the answer and only once it is given.</Rule>
+<Rule id="RADIO-7">**Feedback in a quiz is a glyph and a word.** "Correct" or "Not quite", beside the answer and only once it is given.</Rule>
 
 <Rule id="RADIO-8">**Two or three short options may share a row.** They do from 768 px of their group. Four or more always stack.</Rule>
 
@@ -90,7 +90,7 @@ On `paper` the choice is green. On `forest` it is filled with the ground’s lig
 
 </Rules>
 
-See also [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground), [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group’s error goes under its legend).
+See also [CHECKBOX-7](../checkbox/page.mdx#CHECKBOX-7) (the selected fill on each ground), [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group's error goes under its legend).
 
 ## API Reference
 

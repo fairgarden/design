@@ -1,0 +1,39 @@
+# Rules 6.30 and 6.31: a suffix is printed solid, so “citywide”, “twofold” and
+# “lifelike”. The hyphen stays after a proper name and where a consonant would be
+# tripled, as in “bell-like”.
+extends: existence
+message: "Write '%s' as one word: a suffix takes no hyphen."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '-', '']
+tokens:
+  - '(?<![\w-])[a-z]{2,}(?<!ll)-like\b'
+  - '(?<![\w-])[a-z]{3,}-(?:fold|wide|wise|less|hood|wards?|ship|most|proof)\b'
+exceptions:
+  - 'north-ward'
+  - 'index-wise'
+  - 'world-wise'
+  - 'penny-wise'
+  - 'street-wise'
+  - 'mid-ship'
+  - 'middle-most'
+tests:
+  - name: fires
+    input: |
+      A city-wide rule, a two-fold gain and a life-like bird.
+    contains:
+      - "Write 'city-wide' as"
+      - "Write 'two-fold' as"
+      - "Write 'life-like' as"
+  - name: clean
+    input: |
+      A citywide rule, a bell-like sound, a Scotland-like hill, and 10-fold growth.
+    want: ''
+  - name: the end of a longer compound
+    input: |
+      A 5-foot-wide path, a 36-inch-wide gate, and what is above-the-fold.
+    want: ''

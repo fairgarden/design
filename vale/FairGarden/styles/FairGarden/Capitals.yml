@@ -1,0 +1,14 @@
+extends: existence
+message: "Write '%s' in small letters: a component sets its own capitals."
+link: https://design.fairgarden.org/system/voice#VOICE-9
+level: warning
+ignorecase: false
+nonword: true
+tokens: ['\b(?=[A-Z\s&]*[A-Z]{4})[A-Z]{3,}(?:\s(?:[A-Z]{2,}|&))+\b']
+tests:
+  - name: fires
+    input: VOLUNTEER DAY is on Saturday.
+    contains: "Write 'VOLUNTEER DAY' in small letters"
+  - name: clean
+    input: Volunteer day is on Saturday. Bring the NYC form as a PDF.
+    want: ''

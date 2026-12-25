@@ -1,0 +1,120 @@
+# Rules 6.45 to 6.52 and chapter 7: phrases with hyphens, and phrases without.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'mother\sin\slaw': 'mother-in-law'
+  'father\sin\slaw': 'father-in-law'
+  'son\sin\slaw': 'son-in-law'
+  'daughter\sin\slaw': 'daughter-in-law'
+  'brother\sin\slaw': 'brother-in-law'
+  'sister\sin\slaw': 'sister-in-law'
+  'next-of-kin': 'next of kin'
+  'officer-in-charge': 'officer in charge'
+  'heir-at-law|heirs-at-law': 'heir at law'
+  'right\sof\sway': 'right-of-way'
+  'grant\sin\said': 'grant-in-aid'
+  'in\sso\sfar\sas': 'insofar as'
+  'in\sas\smuch\sas': 'inasmuch as'
+  'now\sa\sdays|now-a-days': 'nowadays'
+  'none\sthe\sless': 'nonetheless'
+  'never\sthe\sless': 'nevertheless'
+  'passer\sby': 'passer-by'
+  'runner\sup': 'runner-up'
+  'well\sbeing(?=\s(?:of|and)\b|[.,;])': 'well-being'
+  'x-ray(?!\s(?:machine|vision|image|film|tech))': 'x ray'
+  'x-rays': 'x rays'
+  '(?-i:X\srays?)': 'x ray'
+  't\sshirt|tshirt': 'T-shirt'
+  'u\sturn': 'U-turn'
+  'has\sbeens': 'has-beens'
+  'light\syear': 'light-year'
+  'man\shour|manhour': 'man-hour'
+  'staff\shour': 'staff-hour'
+  'crop\syear': 'crop-year'
+  'home-page': 'home page'
+  'voice-mail': 'voice mail'
+  'sub\scommittee': 'subcommittee'
+  'trade-off|(?<=\b(?:a|the|this|that|no|any)\s)trade\soff': 'tradeoff'
+  'task-force': 'task force'
+  'rain-forest': 'rain forest'
+  'ground-water': 'ground water'
+  'wage-earner': 'wage earner'
+  'waiting-list': 'waiting list'
+  'common-sense(?=\s[a-z])(?!\s(?:is|and|or|of|to|in|that)\b)': 'commonsense'
+  'first-aid': 'first aid'
+  'dog-food': 'dog food'
+  'tool-belt': 'tool belt'
+  'about\sface(?=[.,;!?]|\son\b|\sin\b|\s?\Z)': 'about-face'
+  'bas\srelief': 'bas-relief'
+  'court\smartial': 'court-martial'
+  'cross\scheck': 'cross-check'
+  'cross\sexamine': 'cross-examine'
+  'cross\sreference': 'cross-reference'
+  'cross\spollinate': 'cross-pollinate'
+  'cross\sreaction': 'cross-reaction'
+  'double\sclick': 'double-click'
+  'flip\sflop': 'flip-flop'
+  'great\saunt': 'great-aunt'
+  'great\sgrandchild': 'great-grandchild'
+  'half\slife': 'half-life'
+  'half\struth': 'half-truth'
+  'near\smiss': 'near-miss'
+  'op\sed': 'op-ed'
+  'problem\ssolver': 'problem-solver'
+  'second\sguess': 'second-guess'
+  'user\sfriendly': 'user-friendly'
+  'vice\spresidency': 'vice-presidency'
+  'vice\spresidential': 'vice-presidential'
+  'watt\shour': 'watt-hour'
+  'well\swisher': 'well-wisher'
+  'yes\sman': 'yes-man'
+  'post\straumatic': 'post-traumatic'
+  '[x]\saxis': 'x-axis'
+  '[y]\saxis': 'y-axis'
+  'walkie\stalkie': 'walkie-talkie'
+  'topsy\sturvy': 'topsy-turvy'
+  'vis\sa\svis': 'vis-a-vis'
+  'tongue\stied': 'tongue-tied'
+  'peer\sto\speer': 'peer-to-peer'
+  'go\sgetter': 'go-getter'
+  'three\sdimensional': 'three-dimensional'
+  'passenger\smile': 'passenger-mile'
+  'work\syear': 'work-year'
+  'kilowatt-hour|kilowatt\shour': 'kilowatthour'
+  'kilowatt-hours|kilowatt\shours': 'kilowatthours'
+  'acre\sfoot': 'acre-foot'
+  'ton\smile': 'ton-mile'
+  'boogie\swoogie': 'boogie-woogie'
+  'razzle\sdazzle': 'razzle-dazzle'
+  'helter\sskelter': 'helter-skelter'
+  'hurly\sburly': 'hurly-burly'
+  'hocus\spocus': 'hocus-pocus'
+  'harum\sscarum': 'harum-scarum'
+  'teeter\stotter': 'teeter-totter'
+  '(?-i:\b[Nn]on(?=\s[A-Z][a-z]+(?:\s[a-z]|[.,])))': 'non-'
+  '\bex(?=\s(?:president|mayor|chair|chairman|governor|senator|member|husband|wife|boss)\b)': 'ex-'
+  'attorney-at-law': 'attorney at law'
+  'attorneys-at-law': 'attorneys at law'
+tests:
+  - name: fires
+    input: |
+      Join the waiting-list, and call your next-of-kin.
+    contains:
+      - "Write 'waiting list'"
+      - "Write 'next of kin'"
+  - name: clean
+    input: |
+      Join the waiting list, and call your next of kin or your mother-in-law.
+    want: ''
+  - name: non and ex
+    input: |
+      The non English speaker met an ex mayor.
+    contains:
+      - "Write 'non-'"
+      - "Write 'ex-'"

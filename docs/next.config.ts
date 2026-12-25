@@ -37,6 +37,8 @@ const withMDX = createMDX({
     // Plugin names are resolved from each .mdx file's directory, so every one
     // must be a direct dependency of this package.
     additionalRehypePlugins: ['rehype-slug'],
+    // The pages are typed with plain keys: " and ', 3-5, and a space before a unit.
+    additionalRemarkPlugins: ['@fairgarden/design/vale/remark-punctuation.mjs'],
     extractToIndex,
   }),
 })

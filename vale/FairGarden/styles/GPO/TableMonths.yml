@@ -1,0 +1,42 @@
+# Rules 9.44, 9.45 and 13.5: in a table a month before a day is shortened, but not
+# May, June or July.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: table.cell
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bJanuary(?=\s\d{1,2}\b)': 'Jan.'
+  '\bFebruary(?=\s\d{1,2}\b)': 'Feb.'
+  '\bMarch(?=\s\d{1,2}\b)': 'Mar.'
+  '\bApril(?=\s\d{1,2}\b)': 'Apr.'
+  '\bAugust(?=\s\d{1,2}\b)': 'Aug.'
+  '\bSeptember(?=\s\d{1,2}\b)': 'Sept.'
+  '\bOctober(?=\s\d{1,2}\b)': 'Oct.'
+  '\bNovember(?=\s\d{1,2}\b)': 'Nov.'
+  '\bDecember(?=\s\d{1,2}\b)': 'Dec.'
+  '\bSep\b\.?(?=\s\d{1,2}\b)': 'Sept.'
+  '\bJan(?!\w|\.)(?=\s\d{1,2}\b)': 'Jan.'
+  '\bFeb(?!\w|\.)(?=\s\d{1,2}\b)': 'Feb.'
+  '\bOct(?!\w|\.)(?=\s\d{1,2}\b)': 'Oct.'
+  '\bNov(?!\w|\.)(?=\s\d{1,2}\b)': 'Nov.'
+  '\bDec(?!\w|\.)(?=\s\d{1,2}\b)': 'Dec.'
+tests:
+  - name: fires
+    input: |
+      | Opens |
+      | --- |
+      | October 4 |
+    contains:
+      - "Write 'Oct.', not 'October'"
+  - name: clean
+    input: |
+      | Opens |
+      | --- |
+      | Oct. 4 |
+      | May 6 |
+    want: ''

@@ -97,17 +97,17 @@ function above(child: React.ReactNode, gap: number): number {
   return isPart(child, ProfileLinks) ? Math.max(0, gap - linksGap.row) : gap
 }
 
-/** Props for Profile: the kind, the color axes and the parts. */
+/** Props for Profile: the kind, the color axes, and the parts. */
 export interface ProfileProps {
   /**
-   * Required. `byline`: one line, a 32 px portrait, "By Name" and the date
-   * after a "·". `author`: the end-of-email block, portrait → name →
+   * Required. `byline`: one line, a 32 px portrait, "By Name", and the
+   * date after a "·". `author`: the end-of-email block, portrait → name →
    * description, stacked. `bio`: the 64 px portrait beside the details
    * (name, role, bio, links), stacked below 480 px. `team`: a grid of
    * square photos with names and roles, 2-up, 1-up below 480 px.
    */
   kind: ProfileKind
-  /** Primary Radix scale: rings, frames, initials and text. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: rings, frames, initials, and text. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: only the name-link and contact-link underlines (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
@@ -117,10 +117,10 @@ export interface ProfileProps {
 
 /**
  * The profile in email. A byline holds `ProfilePortrait`,
- * `ProfileName` and `ProfileDate`; an author block `ProfilePortrait`,
+ * `ProfileName`, and `ProfileDate`; an author block `ProfilePortrait`,
  * `ProfileName`, `ProfileBio`; a bio row `ProfilePortrait` and
  * `ProfileDetails` (name, role, bio, links); a team `ProfileTeam` of
- * `ProfileMember`s, each with a `ProfileTeamPhoto`, `ProfileName` and
+ * `ProfileMember`s, each with a `ProfileTeamPhoto`, `ProfileName`, and
  * `ProfileRole`. Use real portraits or initials; never overlay names on
  * photos, never dim former members.
  *
@@ -156,7 +156,7 @@ export function Profile(props: ProfileProps) {
   )
 
   if (kind === 'byline') {
-    // Portrait · "By Name" · date, each centred on the row, --size-px-2 apart.
+    // Portrait · "By Name" · date, each centered on the row, --size-px-2 apart.
     return root(
       <Row width={undefined} align={undefined} style={{ width: 'auto' }}>
         {items.map((child, index) => (
@@ -213,13 +213,13 @@ export function Profile(props: ProfileProps) {
 /** The portrait's size per kind: byline sm, author md, bio and team lg. */
 const kindSizes: Record<ProfileKind, PortraitSize> = { byline: 'sm', author: 'md', bio: 'lg', team: 'lg' }
 
-/** Props for ProfilePortrait: the photo or the initials, the size and the color axes. */
+/** Props for ProfilePortrait: the photo or the initials, the size, and the color axes. */
 export interface ProfilePortraitProps {
   /** The photo: an absolute URL, square at the source, cropped to the circle. */
   src?: string
   /** The photo's alt text, shown in the ring where images are blocked. Default empty: the name is beside it. */
   alt?: string
-  /** `xs` 24, `sm` 32, `md` 40, `lg` 64, `xl` 128 px. Default: the kind's (byline sm, author md, bio and team lg). */
+  /** `xs` 24, `sm` 32, `md` 40, `lg` 64, `xl` 128 px. Default: the kind's (byline sm, author md, and bio or team lg). */
   size?: PortraitSize
   /** Primary Radix scale: the ring and the initials. Default: the profile's. */
   primary?: PrimaryScale
@@ -234,10 +234,10 @@ export interface ProfilePortraitProps {
 
 /**
  * The portrait: an Avatar sized by the kind (byline 32 px, author
- * 40 px, bio 64 px), with its ring, taking the profile's `primary` and
- * `secondary` unless given its own. A photo (`src`), set through the email
+ * 40 px, bio 64 px), with its ring. It takes the profile's `primary`
+ * and `secondary` unless given its own. A photo (`src`), set through the email
  * Image with `radius="round"`, or the initials face: `--primary1` with
- * `--primary12` caps in the UI sans at weight 700, a nested white face. Blocked, a photo keeps its ring and size. Outlook on Windows
+ * `--primary12` caps in the UI sans at weight 700, a nested white face. Where the photo is blocked, the ring and the size stay. Outlook on Windows
  * draws it square. In print the ring is `--border-size-1` and the photo
  * grayscale.
  */
@@ -256,7 +256,7 @@ export interface ProfileDetailsProps {
   children?: React.ReactNode
 }
 
-/** The bio row's text column beside the portrait: name, role, bio and links, `--size-px-2-5` apart. */
+/** The bio row's text column beside the portrait: name, role, bio, and links, `--size-px-2-5` apart. */
 export function ProfileDetails(props: ProfileDetailsProps) {
   const items = flatten(props.children)
   return (
@@ -283,8 +283,8 @@ export interface ProfileNameProps {
 }
 
 /**
- * The name in `--primary12`: `typeItemhead` for the author block, bio row
- * and team, `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
+ * The name in `--primary12`: `typeItemhead` for the author block, bio row,
+ * and team, and `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
  * Renders `<h3>`, or `<span>` in a byline.
  */
 export function ProfileName(props: ProfileNameProps) {

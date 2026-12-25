@@ -10,7 +10,7 @@ import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
-/** Props for Link: the anchor, the kind, the external mark and the color axes of the web Link. */
+/** Props for Link: the anchor, the kind, the external mark, and the color axes of the web Link. */
 export interface LinkProps {
   href: string
   /**
@@ -22,7 +22,7 @@ export interface LinkProps {
   /** Adds the arrow-open mark after the text. Default `false`. */
   external?: boolean
   /**
-   * The mark's accessible name, in the email's language, e.g. "(external
+   * The mark's accessible name, in the email's language, such as "(external
    * site)". Without it the mark is decoration. Email has no visually hidden
    * text (Gmail and Outlook on Windows show it), so the name is the mark's
    * own, read where the mark is drawn.
@@ -158,7 +158,7 @@ export function Link(props: LinkProps) {
   }
 
   if (kind === 'standalone') {
-    // 44 px tall: the label's line box centred in it, as the flex row centres it; the › after a 12 px gap.
+    // 44 px tall: the label's line box centered in it, as the flex row centers it; the › after a 12 px gap.
     const glyphInk = (read: Read) => ({ color: read('--role-glyph') })
     return (
       <EmailLink
@@ -190,7 +190,7 @@ export function Link(props: LinkProps) {
           className={scope.styles.add({
             light: glyphInk(light),
             dark: glyphInk(dark),
-            // Centred on the print line.
+            // Centered on the print line.
             print: { ...glyphInk(print), marginTop: `calc((${printLine} - ${px(glyphPx.inline)}) / 2)` },
           })}
           style={{ ...glyphInk(light), marginLeft: px(sizePx['2-5']), verticalAlign: 'top', marginTop: px((44 - glyphPx.inline) / 2) }}

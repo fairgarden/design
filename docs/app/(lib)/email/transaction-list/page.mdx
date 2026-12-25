@@ -1,6 +1,6 @@
 # Transaction List
 
-What came in and went out, line by line, in an email: a donor’s gifts of a year, a treasurer’s month.
+What came in and went out, line by line, in an email: a donor's gifts of a year, a treasurer's month.
 
 import { DemoEmailTransactionListReceipt } from './demos/receipt'
 
@@ -12,13 +12,13 @@ import { DemoEmailTransactionListReceipt } from './demos/receipt'
 import { Transaction, TransactionList } from '@fairgarden/design/email/transaction-list'
 ```
 
-Each `Transaction` has a date, what it was, its category and its amount. `end` holds what comes after the amount, such as a link to the receipt. Dates and amounts are written in the email’s `lang`, or in the list’s `locale`.
+Each `Transaction` has a date, what it was, its category, and its amount. `end` holds what comes after the amount, such as a link to the receipt. Dates and amounts are written in the email's `lang`, or in the list's `locale`.
 
 ## System
 
 <Rules>
 
-<Rule id="EMAIL-TRANSACTION-LIST-1">**An entry links to its receipt in `end`.** One short word or two, “Receipt”, since that column doesn’t wrap.</Rule>
+<Rule id="EMAIL-TRANSACTION-LIST-1">**An entry links to its receipt in `end`.** One short word or two, "Receipt", since that column doesn't wrap.</Rule>
 
 <Rule id="EMAIL-TRANSACTION-LIST-2">**Entries with a total go in a Table.** This list has no row for one. A yearly statement is a [Table](../table/page.mdx) with `strategy="fit"`.</Rule>
 

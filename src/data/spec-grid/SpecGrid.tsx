@@ -57,13 +57,13 @@ type SpecGridVariants = VariantProps<typeof specGrid>
 /** Props for SpecGrid: `div` props (the container) and the color axes. */
 export type SpecGridProps = React.ComponentPropsWithRef<'div'> & {
   /**
-   * Primary Radix scale: rules, labels, icons and values. Never defaulted;
+   * Primary Radix scale: rules, labels, icons, and values. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: SpecGridVariants['primary']
   /** Secondary Radix scale: unused; the sheet carries no accents. Never defaulted. */
   secondary?: SpecGridVariants['secondary']
-  /** Accessible name for the list, e.g. "At a glance", when no heading labels it. */
+  /** Accessible name for the list, such as "At a glance", when no heading labels it. */
   label?: string
 }
 
@@ -83,7 +83,7 @@ export function SpecGrid(props: SpecGridProps) {
   )
 }
 
-/** Props for SpecGridItem: `div` props, the label, an optional icon and the estimate flag. */
+/** Props for SpecGridItem: `div` props, the label, an optional icon, and the estimate flag. */
 export type SpecGridItemProps = React.ComponentPropsWithRef<'div'> & {
   /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode

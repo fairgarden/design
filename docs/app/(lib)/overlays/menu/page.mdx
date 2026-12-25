@@ -1,6 +1,6 @@
 # Menu
 
-The actions on a thing, a sort order or what a view shows, in a list that a Button opens.
+The actions on a thing, a sort order, or what a view shows, in a list that a Button opens.
 
 import { DemoMenuBasic } from './demos/basic'
 
@@ -25,7 +25,7 @@ import {
 } from '@fairgarden/design/overlays/menu'
 ```
 
-The trigger is a [Button](../../actions/button/page.mdx): an `outline` or `text` one with a label, or an icon-only “…”. A value that a form sends is a [Select](../../forms/select/page.mdx), and pages to go to are a [Navigation Menu](../../navigation/navigation-menu/page.mdx). For one or two actions, show the Buttons themselves.
+The trigger is a [Button](../../actions/button/page.mdx): an `outline` or `text` one with a label, or an icon-only "…". A value that a form sends is a [Select](../../forms/select/page.mdx), and pages to go to are a [Navigation Menu](../../navigation/navigation-menu/page.mdx). For one or two actions, show the Buttons themselves.
 
 ## Action menu
 
@@ -33,7 +33,7 @@ import { DemoMenuActions } from './demos/actions'
 
 <DemoMenuActions.Title />
 
-Items with a glyph and a shortcut, a submenu with an item that can’t be used, and a group with a `destructive` one.
+Items with a glyph and a shortcut, a submenu with an item that can't be used, and a group with a `destructive` one.
 
 <DemoMenuActions />
 
@@ -45,7 +45,7 @@ import { DemoMenuOptions } from './demos/options'
 
 <DemoMenuOptions.Title />
 
-A radio group for the sort order, and checkbox items for what is shown. On `forest` the trigger takes that ground’s colors, and the menu stays on its white face.
+A radio group for the sort order, and checkbox items for what is shown. On `forest` the trigger takes that ground's colors, and the menu stays on its white face.
 
 <DemoMenuOptions />
 
@@ -61,15 +61,15 @@ The menu grows out of its trigger as it opens, and shrinks back as it closes. A 
 
 <Rule id="MENU-1">**A menu holds things to do, never places to go.** Actions on one thing, a sort order, what a view shows. What people do often also has a button in view.</Rule>
 
-<Rule id="MENU-2">**Its trigger says what is in it.** “Export”, in title case. One that sorts says the order it is in, “Sort: Distance”. An icon-only “…” has a name that is read out: “Note Actions”.</Rule>
+<Rule id="MENU-2">**Its trigger says what is in it.** "Export", in title case. One that sorts says the order it is in, "Sort: Distance". An icon-only "…" has a name that is read out: "Note Actions".</Rule>
 
-<Rule id="MENU-3">**An item is a verb and its object, in sentence case.** “Download note”. Its row is 44 px tall, with a column for glyphs at the start and the shortcut in mono at the end.</Rule>
+<Rule id="MENU-3">**An item is a verb and its object, in sentence case.** "Download note". Its row is 44 px tall, with a column for glyphs at the start and the shortcut in mono at the end.</Rule>
 
-<Rule id="MENU-4">**● is one of several, and ✓ is on or off.** The chosen row’s words are semibold, with no fill, since a fill is the highlight. The menu stays open when one of these is pressed.</Rule>
+<Rule id="MENU-4">**● is one of several, and ✓ is on or off.** The chosen row's words are semibold, with no fill, since a fill is the highlight. The menu stays open when one of these is pressed.</Rule>
 
-<Rule id="MENU-5">**An item that destroys is red, with a ◆.** Under the highlight its whole row takes the danger fill. It comes last, after a rule, and its words alone say what it does: “Delete note”.</Rule>
+<Rule id="MENU-5">**An item that destroys is red, with a ◆.** Under the highlight its whole row takes the danger fill. It comes last, after a rule, and its words alone say what it does: "Delete note".</Rule>
 
-<Rule id="MENU-6">**An item that can’t be used stays, muted, and says why.** “Archive (needs 1 photo)”. It never takes the highlight.</Rule>
+<Rule id="MENU-6">**An item that can't be used stays, muted, and says why.** "Archive (needs 1 photo)". It never takes the highlight.</Rule>
 
 <Rule id="MENU-7">**Past ten items, make groups or a page.** A rule separates two groups, and a label in caps names one that needs it.</Rule>
 
@@ -83,7 +83,7 @@ See also [STATE-4](../../system/states/page.mdx#STATE-4) (selected and current),
 
 import { TypesMenu, TypesMenuAdditional } from './types'
 
-### Menu, MenuTrigger and MenuPopup
+### Menu, MenuTrigger, and MenuPopup
 
 <TypesMenu.Menu />
 
@@ -95,7 +95,7 @@ import { TypesMenu, TypesMenuAdditional } from './types'
 
 <TypesMenu.MenuItem />
 
-### MenuCheckboxItem, MenuRadioGroup and MenuRadioItem
+### MenuCheckboxItem, MenuRadioGroup, and MenuRadioItem
 
 <TypesMenu.MenuCheckboxItem />
 
@@ -103,7 +103,7 @@ import { TypesMenu, TypesMenuAdditional } from './types'
 
 <TypesMenu.MenuRadioItem />
 
-### MenuGroup, MenuGroupLabel and MenuSeparator
+### MenuGroup, MenuGroupLabel, and MenuSeparator
 
 <TypesMenu.MenuGroup />
 

@@ -1,0 +1,28 @@
+# Rules 8.146 and 8.149: “yes” and “no” take no quotation marks where nobody is quoted, and a
+# semicolon where a whole statement follows.
+extends: existence
+message: "Write '%s' as the manual does: 'Tell her yes.' and 'Yes; it is open.'"
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:say|said|says|saying|[Tt]ell\s\w+|told\s\w+|answers?|answered|votes?|voted|voting)\s)[“"](?:yes|no)[.,]?[”"]'
+  - '\A(?:Yes|No),(?=\s(?:it|that|this|he|she|they|we|you|there)\s(?:is|are|was|were|has|have|can|can[’\x27]t|do|does|did|will|won[’\x27]t|may|must)\b)'
+tests:
+  - name: fires
+    input: |
+      Tell her “yes.”
+      
+      Yes, it is open.
+    contains:
+      - "Write '“yes.”'"
+      - "Write 'Yes,'"
+  - name: clean
+    input: |
+      Tell her yes. They chose “Yes”.
+      
+      Yes; it is open.
+      
+      Yes, sir.
+    want: ''

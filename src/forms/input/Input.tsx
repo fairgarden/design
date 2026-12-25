@@ -142,7 +142,7 @@ interface InputOwnProps {
    */
   chars?: number
   /**
-   * Primary Radix scale: box edge, value, placeholder, icon and focus ring.
+   * Primary Radix scale: box edge, value, placeholder, icon, and focus ring.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: InputVariants['primary']
@@ -238,7 +238,7 @@ type UnderlineProps = {
 
 /**
  * Props for Input: Base UI Input props (for the control) plus the variant,
- * slot and color props. `className` and `style` go to the box.
+ * slot, and color props. `className` and `style` go to the box.
  */
 export type InputProps = ControlProps &
   InputOwnProps &
@@ -447,7 +447,7 @@ function CountPart({ id, length, limit, over }: { id: string; length: number; li
 
 /**
  * The butted cell: the icon-only 64 × 48 px `solid` Button with
- * `arrow_forward`, and a labelled `lg` twin that the module shows from
+ * `arrow_forward`, and a labeled `lg` twin that the module shows from
  * `--md-n-above` when `labelled`.
  */
 function ActionCell({ action }: { action: InputAction }) {

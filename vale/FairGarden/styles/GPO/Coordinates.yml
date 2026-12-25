@@ -1,0 +1,23 @@
+# Rule 9.51: the figures of a latitude or a longitude are closed up, and the word is shortened in
+# parentheses: “lat. 52°33'05" N”.
+extends: existence
+message: "Write '%s' as in lat. 52°33'05\" N."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b\d{1,3}\s?°\s\d{1,2}\s?[''′’]|\b\d{1,3}\s°\d{1,2}\s?[''′’]'
+  - '(?<=°\s?\d{1,2})\s?[''′’]\s\d{1,2}(?:\.\d+)?\s?(?:["″”]|'''')'
+  - '(?<=\([^()]*)\b(?:latitude|longitude)\s(?=\d)'
+tests:
+  - name: fires
+    input: |
+      The gate (latitude 52° 33′ 05″ N) is locked.
+    contains:
+      - "Write 'latitude '"
+      - "Write '52° 33′'"
+  - name: clean
+    input: |
+      The gate (lat. 52°33'05" N) is locked, and the shed is at latitude 52°33′05″ N.
+    want: ''

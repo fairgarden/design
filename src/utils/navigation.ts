@@ -12,7 +12,7 @@ import * as React from 'react'
  */
 
 /**
- * One navigation link: a Navigation Menu panel link, a drawer child link and
+ * One navigation link: a Navigation Menu panel link, a drawer child link, and
  * a footer sitemap link.
  */
 export interface SitemapLink {
@@ -58,7 +58,7 @@ export type SitemapPanel = 'dropdown' | 'overview' | 'index'
 
 /**
  * One top-level navigation section: a bar item and its panel, a drawer
- * group and a footer sitemap group, whose heading is the section's label.
+ * group, and a footer sitemap group, whose heading is the section's label.
  */
 export interface SitemapSection {
   /** The bar item, drawer row and footer group heading. */
@@ -103,7 +103,7 @@ export function sitemapPanel(section: SitemapSection): SitemapPanel {
 /* ── Current by URL path [D182]: the Navigation Menu, Navigation Bar and drawer ── */
 
 /**
- * The path of a site-relative (or absolute http) href, without query, hash
+ * The path of a site-relative (or absolute `http`) href, without query, hash,
  * or trailing slash; `null` for fragments and other protocols.
  */
 export function toPath(href: string | null | undefined): string | null {

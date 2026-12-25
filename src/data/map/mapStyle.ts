@@ -254,7 +254,7 @@ function unquote(value: string): string {
   return value.trim().replace(/^(['"])(.*)\1$/, '$2')
 }
 
-/** The first family of a font-family list, e.g. `'Figtree Variable'` from --fgd-font-ui. */
+/** The first family of a font-family list, such as `'Figtree Variable'` from --fgd-font-ui. */
 function firstFamily(list: string): string | null {
   const first = list.split(',')[0]
   return first ? unquote(first) || null : null

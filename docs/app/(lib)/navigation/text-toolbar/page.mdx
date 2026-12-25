@@ -12,7 +12,7 @@ import { DemoTextToolbarBasic } from './demos/basic'
 import { TextToolbar, TextToolbarButton } from '@fairgarden/design/navigation/text-toolbar'
 ```
 
-Put it first in an [Annotated Text](../../content/annotated-text/page.mdx), which finds the selected words and keeps them while the toolbar is used. It is a [Toolbar](../toolbar/page.mdx) with a place of its own: at the top of the text, or at the foot of a phone’s window. An app needs no panel of its own for selected words.
+Put it first in an [Annotated Text](../../content/annotated-text/page.mdx), which finds the selected words and keeps them while the toolbar is used. It is a [Toolbar](../toolbar/page.mdx) with a place of its own: at the top of the text, or at the foot of a phone's window. An app needs no panel of its own for selected words.
 
 ## When to use it
 
@@ -73,23 +73,23 @@ An editor has a selection of its own, and all the toolbar has to know is whether
 </TextToolbar>
 ```
 
-`status` is then shown and read out whenever the toolbar is active. `status`, `disabled` and `onAction` get `null` for the range, since the editor knows its own. A press leaves the editor’s selection as it is. Alt+F10 and Escape are the editor’s to handle.
+`status` is then shown and read out whenever the toolbar is active. `status`, `disabled`, and `onAction` get `null` for the range, since the editor knows its own. A press leaves the editor's selection as it is. Alt+F10 and Escape are the editor's to handle.
 
 ## Without a mouse, and without JavaScript
 
 While words are selected, Alt+F10 goes to the toolbar and Escape goes back to the text, with the words still selected. `status` is read out as it comes, and describes the toolbar for as long as it is there.
 
-Without scripting the toolbar isn’t there, and `noScript` stands in its place.
+Without scripting the toolbar isn't there, and `noScript` stands in its place.
 
 ## System
 
 <Rules>
 
-<Rule id="TEXT-TOOLBAR-1">**It never stands at the words themselves.** A phone’s own menu and handles are there. On a phone it is a bar at the foot of the window, and from 768 px a row at the top of the text.</Rule>
+<Rule id="TEXT-TOOLBAR-1">**It never stands at the words themselves.** A phone's own menu and handles are there. On a phone it is a bar at the foot of the window, and from 768 px a row at the top of the text.</Rule>
 
-<Rule id="TEXT-TOOLBAR-2">**Before anything is selected it says what selecting will do.** “Select words to comment on them.” From 768 px the row is already there with its buttons off, so people see that they can do something before they try.</Rule>
+<Rule id="TEXT-TOOLBAR-2">**Before anything is selected it says what selecting will do.** "Select words to comment on them." From 768 px the row is already there with its buttons off, so people see that they can do something before they try.</Rule>
 
-<Rule id="TEXT-TOOLBAR-3">**The status says what can be done, or why it can’t.** “You can comment on what you selected.” “That is too much.”, with the button off. It takes the hint’s place.</Rule>
+<Rule id="TEXT-TOOLBAR-3">**The status says what can be done, or why it can't.** "You can comment on what you selected." "That is too much.", with the button off. It takes the hint's place.</Rule>
 
 <Rule id="TEXT-TOOLBAR-4">**Selecting words moves nothing.** From 768 px the row is as tall as the taller of the hint and the status, from the start. Words that would end up under it are brought clear.</Rule>
 

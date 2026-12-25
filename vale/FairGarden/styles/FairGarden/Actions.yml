@@ -1,0 +1,30 @@
+# A button names its result with a verb and its object. In a message file, where a
+# message is all of a button's words.
+extends: existence
+message: "Name what '%s' does with a verb and its object, as in 'Save Changes'."
+link: https://design.fairgarden.org/system/voice#VOICE-5
+level: error
+scope: message
+ignorecase: true
+nonword: true
+tokens: ['\A(?:Submit|OK|Okay|Go|Click\sHere|Learn\sMore|Read\sMore|See\sMore|More\sInfo)$']
+tests:
+  - name: fires
+    format: ftl
+    view: Fluent
+    rule: Actions.yml
+    input: |
+      send = Submit
+      more = Learn More
+    contains:
+      - "1:8:FairGarden.Actions:Name what 'Submit' does"
+      - "2:8:FairGarden.Actions:Name what 'Learn More' does"
+  - name: clean
+    format: ftl
+    view: Fluent
+    rule: Actions.yml
+    input: |
+      # Submit
+      send = Send Report
+      more = Explore the Map
+    want: ''

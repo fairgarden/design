@@ -1,0 +1,22 @@
+# Rules 10.2 and 10.3: a sign is a character of its own, “×” and “−”, and not a letter or a
+# hyphen. In Markdown remark-punctuation puts it there, so this is off there.
+extends: substitution
+message: "Write '%s', not '%s', for the sign."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=(?:(?<![\w.])|\d[''"′″]?\s?[xX×]\s?)\d+(?:\.\d+)?[''"′″]?)(?<!(?<![\w.])0)(?<!\d-\d{4})[xX](?=\d)|(?<=(?:(?<![\w.])|\d[''"′″]?\s?[xX×]\s?)\d+(?:\.\d+)?[''"′″]?\s)(?<!(?<![\w.])0)(?<!\d-\d{4}\s)[xX](?=\s\d)|(?<=\*{3}\s?)[xX](?=\s?(?:\d|\*{3}))|(?<=\d\s?)[xX](?=\s?\*{3})': '×'
+  '(?<=\A|[\s(\["“‘])-(?=\$?\d)': '−'
+tests:
+  - name: fires
+    input: It is -4 degrees in the 4 x 8 bed.
+    contains:
+      - "Write '−', not '-'"
+      - "Write '×', not 'x'"
+  - name: clean
+    input: It is −4 degrees in the 4×8 bed, 9 - 5 is 4, and 0x10 is code.
+    want: ''

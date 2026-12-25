@@ -1,0 +1,33 @@
+# Chapters 4 to 7: one word or two. The manual prints “website” and “email”
+# solid, and “web page” and “home page” as two words.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  work\sshop: workshop
+  work\sshops: workshops
+  play\sground: playground
+  play\sgrounds: playgrounds
+  pass\sword: password
+  pass\swords: passwords
+  can\snot: cannot
+  webpage: web page
+  webpages: web pages
+  alright: all right
+  e-mail: email
+  e-mails: emails
+  e-mailed: emailed
+tests:
+  - name: fires
+    input: Our Web site has a webpage, and we can not close it.
+    contains:
+      - "Write 'web page', not 'webpage'."
+      - "Write 'cannot', not 'can not'."
+  - name: clean
+    input: Our website has a home page and a checklist.
+    want: ''

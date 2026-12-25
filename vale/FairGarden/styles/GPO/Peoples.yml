@@ -1,0 +1,49 @@
+# Rules 5.22 to 5.24 and 6.21: what the manual calls the people of a State or a
+# country, and the names of groups. “African American” takes a hyphen only before a
+# noun.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'Michiganders': 'Michiganians'
+  'Michigander': 'Michiganian'
+  'Arkansawyer': 'Arkansan'
+  'Alabaman': 'Alabamian'
+  'Floridan': 'Floridian'
+  'Illinoisian': 'Illinoisan'
+  'Louisianan': 'Louisianian'
+  'Indianan|Indianian': 'Hoosier'
+  'New\sJerseyite': 'New Jerseyan'
+  'Utahan': 'Utahn'
+  'Wisconsonian|Wisconsiner': 'Wisconsinite'
+  'Argentinian|Argentinean': 'Argentine'
+  'Philippino|Filippino|Phillipino|Philipino': 'Filipino'
+  'Salvadorean|Salvadorian': 'Salvadoran'
+  'Ecuadorean': 'Ecuadorian'
+  'Iraqian': 'Iraqi'
+  'Bangladeshian': 'Bangladeshi'
+  'Byelorussian': 'Belarusian'
+  'Afro-American': 'African American'
+  'African-Americans': 'African Americans'
+  'Asian-Americans': 'Asian Americans'
+  'Mexican-Americans': 'Mexican Americans'
+  'Native-Americans': 'Native Americans'
+  'Alaskan\sNatives': 'Alaska Natives'
+  'Puerto-Rican': 'Puerto Rican'
+  'Eskimos?': 'Alaska Native'
+  'Orientals': 'Asian Americans'
+tests:
+  - name: fires
+    input: |
+      Two Michiganders and three African-Americans.
+    contains:
+      - "Write 'Michiganians'"
+      - "Write 'African Americans'"
+  - name: clean
+    input: |
+      Two Michiganians and three African Americans in an African-American program.
+    want: ''

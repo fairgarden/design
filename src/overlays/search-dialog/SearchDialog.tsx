@@ -88,7 +88,7 @@ type SearchDialogShortcutProps =
   | {
       /**
        * ⌘K / Ctrl K: a `keydown` listener on `window` in the capture phase,
-       * `preventDefault` + `stopPropagation`, guarded while open, opening or
+       * `preventDefault` + `stopPropagation`, guarded while open, opening, or
        * closing. Also shows the platform-aware hint and, from `--lg-n-above`,
        * the Escape button in place of the close button. The hint renders
        * nothing on the server, then "⌘K" on Apple platforms or the Control
@@ -105,7 +105,7 @@ export type SearchDialogProps = SearchDialogOwnProps & SearchDialogShortcutProps
 
 type SearchDialogOwnProps = {
   /**
-   * The sitemap loader `useSearch` indexes, e.g. `() => import('./sitemap')`.
+   * The sitemap loader `useSearch` indexes, such as `() => import('./sitemap')`.
    * Read once, on mount, when the index builds; an inline arrow is fine.
    */
   sitemap: () => Promise<{ sitemap?: Sitemap }>
@@ -118,7 +118,7 @@ type SearchDialogOwnProps = {
   searchOptions?: SearchDialogSearchOptions
   /**
    * A plain activation of a row (click, or Enter on the highlighted row)
-   * closes the dialog, `preventDefault()`s the row's link and calls this
+   * closes the dialog, `preventDefault()`s the row's link, and calls this
    * with the engine's `buildResultUrl(result)`; a Next.js site passes
    * `(href) => router.push(href)`. Without it, the link navigates natively.
    * A modifier click always follows the link natively and leaves the dialog
@@ -137,7 +137,7 @@ type SearchDialogOwnProps = {
   onOpenChangeComplete?: (open: boolean) => void
   /** Milliseconds before empty results replace the list. Default `400`. */
   emptyDelay?: number
-  /** Trigger text, input placeholder and the dialog's accessible name: "Search". */
+  /** Trigger text, input placeholder, and the dialog's accessible name: "Search". */
   label: string
   /** The close control's accessible name: "Close search". */
   closeLabel: React.ReactNode
@@ -147,7 +147,7 @@ type SearchDialogOwnProps = {
    */
   emptyText: Words<[query: string]>
   /**
-   * The status under the results, announced politely: "Found 12 in 3ms", from
+   * The status under the results, announced politely: `Found 12 in 3ms`, from
    * a function given the count and the time taken, as the engine writes it.
    */
   statusText: Words<[count: number, elapsed: string]>
@@ -155,7 +155,7 @@ type SearchDialogOwnProps = {
   showScores?: boolean
   /**
    * Primary Radix scale: frame, labels, highlighted row, focus ring. Never
-   * defaulted; omitted, the trigger inherits the scope and the popup takes
+   * defaulted; omitted, the trigger inherits the scope, and the popup takes
    * the `white` overlay preset's default.
    */
   primary?: SearchDialogVariants['primary']
@@ -166,7 +166,7 @@ type SearchDialogOwnProps = {
   /**
    * The expanding box's morph between the trigger and the dialog.
    * Default `true`; `false` opens and closes the dialog at once. It also
-   * honours the shared switch, `--fgd-outline-morph: none` on the trigger
+   * honors the shared switch, `--fgd-outline-morph: none` on the trigger
    * or an ancestor, and a 0 duration token.
    */
   morph?: boolean
@@ -198,7 +198,7 @@ type Completion = { open: boolean; pending: number }
 /**
  * The search dialog over a `@fairgarden/docs` sitemap: the trigger, and the
  * dialog in a portal. It owns the engine (`useSearch`), open state, the
- * shortcut listener, the delayed results copy and the transitions.
+ * shortcut listener, the delayed results copy, and the transitions.
  */
 export function SearchDialog(props: SearchDialogProps): React.JSX.Element {
   const {

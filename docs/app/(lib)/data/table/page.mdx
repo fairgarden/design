@@ -21,17 +21,17 @@ import {
 } from '@fairgarden/design/data/table'
 ```
 
-Give a column header its unit (“Length (km)”), make the first cell of each row a `TableHeaderCell`, and mark a column of numbers `numeric`.
+Give a column header its unit ("Length (km)"), make the first cell of each row a `TableHeaderCell`, and mark a column of numbers `numeric`.
 
 For facts about one thing use a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx), for things to open one after another [Index Rows](../../content/index-rows/page.mdx), and for cells people edit an [Editable Table](../editable-table/page.mdx). [Information design](../../system/information/page.mdx#tables) shows every line a table draws, and how to choose its `strategy` for narrow widths.
 
-## Records, sorting and totals
+## Records, sorting, and totals
 
 import { DemoTableRecords } from './demos/records'
 
 <DemoTableRecords.Title />
 
-`strategy="stack"` is the default, for records. Below 768 px of the table’s own width each row becomes a block: its row header, then a line for each column. A header with `sort` and `onSort` is a Button that sorts. `TableFoot` is for a total, under a double line.
+`strategy="stack"` is the default, for records. Below 768 px of the table's own width each row becomes a block: its row header, then a line for each column. A header with `sort` and `onSort` is a Button that sorts. `TableFoot` is for a total, under a double line.
 
 <DemoTableRecords phone />
 
@@ -75,7 +75,7 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <Rule id="TABLE-1">**A table holds data, and never lays out a page.** Every column has a header, and every row a name in its first cell, at weight 600.</Rule>
 
-<Rule id="TABLE-2">**The caption stands over it, and the notes under it.** The caption is “Table 1”, a title, and a line on what the table covers. The notes say what “—” and every mark in it mean.</Rule>
+<Rule id="TABLE-2">**The caption stands over it, and the notes under it.** The caption is "Table 1", a title, and a line on what the table covers. The notes say what "—" and every mark in it mean.</Rule>
 
 <Rule id="TABLE-3">**Only a matrix has a full grid.** Its cells hold marks such as ● and ○, never sentences. Every other table has level rules alone.</Rule>
 
@@ -89,7 +89,7 @@ import { DemoTableMatrix } from './demos/matrix'
 
 <Rule id="TABLE-8">**A compact table has rows of 32 px and stronger rules.** Use it for many rows that are scanned, never to fit more columns on a phone.</Rule>
 
-<Rule id="TABLE-9">**It prints whole, as a table.** It is never stacked, and columns hidden on screen are there. The header repeats on each sheet, a row never splits, and the total prints once. Sort glyphs, checkboxes and row bars are left out.</Rule>
+<Rule id="TABLE-9">**It prints whole, as a table.** It is never stacked, and columns hidden on screen are there. The header repeats on each sheet, a row never splits, and the total prints once. Sort glyphs, checkboxes, and row bars are left out.</Rule>
 
 </Rules>
 
@@ -107,7 +107,7 @@ import { TypesTable, TypesTableAdditional } from './types'
 
 <TypesTable.TableCaption />
 
-### TableHead, TableBody and TableFoot
+### TableHead, TableBody, and TableFoot
 
 <TypesTable.TableHead />
 

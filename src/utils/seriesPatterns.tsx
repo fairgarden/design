@@ -198,7 +198,7 @@ export interface PatternDefsProps {
   slots?: readonly SeriesSlot[]
   /** Defines the sequential print patterns `step2`–`step5`. */
   steps?: boolean
-  /** Defines the map area fills `water`, `green` and `planned`. */
+  /** Defines the map area fills `water`, `green`, and `planned`. */
   map?: boolean
   /**
    * Counter-scale for a zoomed drawing, so pattern pitch keeps its screen

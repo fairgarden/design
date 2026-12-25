@@ -108,7 +108,7 @@ type QuoteKindProps =
 export type QuoteProps = useRender.ComponentProps<'figure'> &
   QuoteKindProps & {
     /**
-     * Primary Radix scale: text, mark, rules, frame and attribution. Never
+     * Primary Radix scale: text, mark, rules, frame, and attribution. Never
      * defaulted; omitted, it inherits the scope.
      */
     primary?: QuoteVariants['primary']
@@ -122,7 +122,7 @@ export type QuoteProps = useRender.ComponentProps<'figure'> &
 /**
  * The quote: a `figure` holding `QuoteText` (the `blockquote`) and, for
  * testimonials, a `QuoteAttribution` (`figcaption`) with `QuoteName`,
- * `QuoteRole`, an optional `QuotePortrait` and an optional `QuoteSource`.
+ * `QuoteRole`, an optional `QuotePortrait`, and an optional `QuoteSource`.
  * Keep band and framed testimonials to 40 words; never put quotes in a
  * carousel.
  */
@@ -177,7 +177,7 @@ export type QuoteTextProps = useRender.ComponentProps<'blockquote'>
 
 /**
  * The quoted words, a `blockquote` (pass `cite` for a source URL):
- * `typeQuote` for band, framed and pull; `typeBody` behind the left rule
+ * `typeQuote` for band, framed, and pull; `typeBody` behind the left rule
  * for block; display bold italic for epigraph. Curly quotes only; pull
  * quotes hang their punctuation. A pull quote closes with its short rule.
  */

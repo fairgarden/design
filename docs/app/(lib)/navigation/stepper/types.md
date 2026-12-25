@@ -6,7 +6,7 @@
 
 ### Stepper
 
-Where a multi-step form stands.
+Where a multistep form stands.
 
 **Stepper Props:**
 

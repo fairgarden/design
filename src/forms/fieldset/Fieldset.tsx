@@ -57,7 +57,7 @@ export type FieldsetProps = BaseFieldset.Root.Props & {
    * forms, with `FieldsetLeader` rows.
    */
   variant?: FieldsetVariants['variant']
-  /** Primary Radix scale: legend, frame and rules. Never defaulted. */
+  /** Primary Radix scale: legend, frame, and rules. Never defaulted. */
   primary?: FieldsetVariants['primary']
   /** Secondary Radix scale: accepted, unused (structure is primary only). */
   secondary?: FieldsetVariants['secondary']

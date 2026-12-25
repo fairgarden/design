@@ -175,7 +175,7 @@ type calendar = calendar;
 
 ### CalendarProps
 
-Props for Calendar: the picked day or range, the month in view, limits and the words.
+Props for Calendar: the picked day or range, the month in view, limits, and the words.
 
 ```typescript
 type CalendarProps = {
@@ -274,7 +274,7 @@ type CalendarProps = {
 
 ### DateFieldProps
 
-Props for DateField: the label, the value, its limits and the calendar's words.
+Props for DateField: the label, the value, its limits, and the calendar's words.
 
 ```typescript
 type DateFieldProps = {
@@ -394,7 +394,7 @@ type DateRange = { start: string | null; end: string | null };
 
 ### DateRangeFieldProps
 
-Props for DateRangeField: the label, the range, its limits and the calendar's words.
+Props for DateRangeField: the label, the range, its limits, and the calendar's words.
 
 ```typescript
 type DateRangeFieldProps = {

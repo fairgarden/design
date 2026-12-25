@@ -100,8 +100,9 @@ export type ToggleGroupProps<Value extends string = string> = BaseToggleGroup.Pr
 /**
  * A Base UI Toggle Group of Toggles, single (default) or `multiple`. The
  * group passes `segment` or `chip` to its Toggles and tells them whether
- * the pressed mark is ● (single) or ✓ (multiple). Use it for immediate,
- * reversible view changes and filters, never to switch panels (Tabs).
+ * the pressed mark is ● (single) or ✓ (multiple). Use it for filters
+ * and for view changes that are immediate and reversible, never to switch
+ * panels (Tabs).
  * The outline and chip roots are inline-size containers, so give them a
  * width in shrink-to-fit layouts; the segmented root sizes to its cells.
  */

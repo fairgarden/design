@@ -53,13 +53,13 @@ export interface TableProps {
    */
   notes?: React.ReactNode
   id?: string
-  /** `TableCaption`, `TableHead`, `TableBody` and `TableFoot`. */
+  /** `TableCaption`, `TableHead`, `TableBody`, and `TableFoot`. */
   children?: React.ReactNode
 }
 
-/** Props for TableCaption: the label, the title and the scope note. */
+/** Props for TableCaption: the label, the title, and the scope note. */
 export interface TableCaptionProps {
-  /** The table label, e.g. "Table 2", in `typeData`. */
+  /** The table label, such as "Table 2", in `typeData`. */
   label?: React.ReactNode
   /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode
@@ -103,13 +103,13 @@ interface CellCommonProps {
   children?: React.ReactNode
 }
 
-/** Props for TableHeaderCell: alignment, span and scope. */
+/** Props for TableHeaderCell: alignment, span, and scope. */
 export interface TableHeaderCellProps extends CellCommonProps {
-  /** Default `col` in the head, `row` in the body and foot. */
+  /** Default `col` in the head, and `row` in the body and the foot. */
   scope?: 'col' | 'row' | 'colgroup' | 'rowgroup'
 }
 
-/** Props for TableCell: alignment, span and the stacked label. */
+/** Props for TableCell: alignment, span, and the stacked label. */
 export interface TableCellProps extends CellCommonProps {
   /** The column's label in stacked records. Default: the column header's text, read from `TableHead`. */
   label?: React.ReactNode
@@ -282,8 +282,8 @@ function styled(scope: EmailScope, readers: Readers, paint: (read: Read) => Reac
 
 /**
  * The Table in email: the three-rule data table, a `--border-size-2`
- * `--primary12` frame above and below, a `--border-size-1` `--primary12`
- * header rule and hairline row rules, no verticals and no zebra; more
+ * `--primary12` line at the top and the bottom, a `--border-size-1` `--primary12`
+ * header rule and hairline row rules, no verticals, and no zebra; more
  * than 10 body rows take the five-row cadence; the total row opens on the
  * double hair. Numbers are right-aligned lining tabular figures. Colors
  * resolve where the table sits.
@@ -297,7 +297,7 @@ function styled(scope: EmailScope, readers: Readers, paint: (read: Read) => Reac
  * the client allows (`overflow-x`), as in the web's Scroll Area, and
  * widens the email elsewhere: keep it to columns that fit a phone (328 px,
  * 294 px in a field). Sorting, selection, interactive rows, the scroll
- * cue, pinned columns and optional columns are interactive and have no
+ * cue, pinned columns, and optional columns are interactive and have no
  * email equivalent.
  *
  * In print (table.module.css) the full table prints at every width, its

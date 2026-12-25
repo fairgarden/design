@@ -1,0 +1,20 @@
+# Rule 10.5: “percent” once, at the end of a series.
+extends: existence
+message: "Write 'percent' once, after the last figure of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\d+(?:\.\d+)?(?:\spercent|%),\s(?:\d+(?:\.\d+)?(?:\spercent|%),\s)*(?:and\s|or\s|to\s)?\d+(?:\.\d+)?(?:\spercent|%)'
+  - '\d+(?:\.\d+)?(?:\spercent|%)\s(?:to|and|or)\s\d+(?:\.\d+)?(?:\spercent|%)'
+tests:
+  - name: fires
+    input: |
+      It rose 12 percent, 15 percent, and 19 percent.
+    contains:
+      - "last figure of '12 percent, 15 percent, and 19 percent'"
+  - name: clean
+    input: |
+      It rose 12, 15, and 19 percent.
+    want: ''

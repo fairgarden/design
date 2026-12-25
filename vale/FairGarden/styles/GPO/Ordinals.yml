@@ -1,0 +1,51 @@
+# Rules 12.10 and 12.11: words from first to ninth, figures from 10th.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: true
+matchcase: true
+scope: sentence & ~table
+action:
+  name: replace
+swap:
+  'first(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 1st
+  'second(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 2nd
+  'third(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 3rd
+  'fourth(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 4th
+  'fifth(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 5th
+  'sixth(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 6th
+  'seventh(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 7th
+  'eighth(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 8th
+  'ninth(?=\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th)\b)': 9th
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)1st(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s1st)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': first
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)2nd(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s2nd)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': second
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)2d(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s2d)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': second
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)3rd(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s3rd)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': third
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)4th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sJuly|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s4th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': fourth
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)5th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s5th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': fifth
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)6th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s6th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': sixth
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)7th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s7th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': seventh
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)8th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s8th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': eighth
+  '(?<!\d\d(?:st|d|nd|rd|th)\s(?:and|or|to|through)\s)9th(?!\s(?:U\.S\.\s)?(?:Air|Armou?red|Army|Battalion|Brigade|Cavalry|Circuit|Corps|Division|Fleet|Infantry|Marine|Regiment|Squadron)\b)(?!\s(?:of\sthe\smonth|of\s(?:January|February|March|April|May|June|July|August|September|October|November|December)|Street|Avenue|St|Ave)\b)(?<!(?:January|February|March|April|May|June|July|August|September|October|November|December)\s9th)(?!\s(?:and|or|to|through)\s(?:the\s)?\d\d+(?:st|d|nd|rd|th))': ninth
+  '(?<!-)(?<!\bone\s)tenth(?!\s(?:Street|Avenue)\b)': 10th
+  'eleventh(?!\shour)(?!\s(?:Street|Avenue)\b)': 11th
+  'twelfth(?!\s(?:Street|Avenue)\b)': 12th
+  'twentieth(?!\s(?:Street|Avenue)\b)': 20th
+tests:
+  - name: fires
+    input: The 3rd meeting, in the garden’s twentieth year.
+    contains:
+      - "Write 'third', not '3rd'."
+      - "Write '20th', not 'twentieth'."
+  - name: clean
+    input: The third meeting, in the garden’s 20th year, on the 4th of July.
+    want: ''
+  - name: side by side
+    input: "She served in the ninth and 10th years, and in the 9th and 11th months."
+    contains:
+      - "Write '9th', not 'ninth'"
+  - name: a military unit keeps its figure
+    input: |
+      She served in the 1st Cavalry Division and the 6th Fleet.
+    want: ''

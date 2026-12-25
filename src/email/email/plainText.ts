@@ -7,8 +7,8 @@ interface PlainTextSelector {
 /**
  * The plain-text version's options, for React Email's `render`:
  * `render(email, { plainText: true, htmlToTextOptions: plainTextOptions })`.
- * html-to-text sets headings in capitals by default ("SPRING PLANTING IS
- * ON"); these keep the case the email was written in, as the design system
+ * html-to-text sets headings in capitals by default (`SPRING PLANTING IS
+ * ON`); these keep the case the email was written in, as the design system
  * does, which sets caps only by style.
  */
 export const plainTextOptions: { selectors: PlainTextSelector[] } = {

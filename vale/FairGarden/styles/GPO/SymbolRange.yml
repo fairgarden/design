@@ -1,0 +1,22 @@
+# Rule 10.6: a sign set close to its figure, such as the dollar's, goes with each
+# figure of a range.
+extends: existence
+message: "Repeat the sign with both figures of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\$\d[\d,.]*(?:–|\sto\s|\sor\s)\d[\d,.]*\b(?!\s[A-Z])(?!\s(?:hour|day|week|month|year|item|bag|bed|plot|shift)\b)(?!\s(?:million|billion|trillion|percent|people|members|[a-z]+s)\b)(?!%)'
+  - '(?<![\w.–$])\d[\d,.]*–\d[\d,.]*[%°¢]'
+tests:
+  - name: fires
+    input: |
+      Dues are $5–8, for 5–7% of them.
+    contains:
+      - "figures of '$5–8'"
+      - "figures of '5–7%'"
+  - name: clean
+    input: |
+      Dues are $5–$8, or $10 to $20 million in all.
+    want: ''

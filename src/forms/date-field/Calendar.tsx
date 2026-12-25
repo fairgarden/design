@@ -56,7 +56,7 @@ type CalendarVariants = VariantProps<typeof calendar>
 const subscribeNever = () => () => {}
 const serverToday = (): PlainDate | null => null
 
-/** Props for Calendar: the picked day or range, the month in view, limits and the words. */
+/** Props for Calendar: the picked day or range, the month in view, limits, and the words. */
 export type CalendarProps = {
   /** The picked day. */
   value?: PlainDate | null

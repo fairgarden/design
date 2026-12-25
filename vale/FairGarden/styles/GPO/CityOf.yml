@@ -1,0 +1,20 @@
+# The list of chapter 4: a city, a county or a town before its name is a common noun, as in “the
+# city of New York”. After it, it is part of the name: “New York City”.
+extends: existence
+message: "Write '%s' with a small letter before the name: 'the city of New York'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:the|of|in|by|from|with)\s)(?:City|County|Town|Village|Township)(?=\sof\s[A-Z][a-z]+)(?!\sof\s(?:London|David|God)\b)'
+tests:
+  - name: fires
+    input: |
+      They work for the City of New York.
+    contains:
+      - "Write 'City'"
+  - name: clean
+    input: |
+      They work for the city of New York, in New York City. City of Boston vans came.
+    want: ''

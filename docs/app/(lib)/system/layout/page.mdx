@@ -1,6 +1,6 @@
 # Layout
 
-Where things sit and how far apart they are, from a phone 320 px wide to a large screen: the grid, the containers, the spacing and how each module reflows.
+Where things sit and how far apart they are, from a phone 320 px wide to a large screen: the grid, the containers, the spacing, and how each module reflows.
 
 ## Rules
 
@@ -8,31 +8,31 @@ Where things sit and how far apart they are, from a phone 320 px wide to a large
 
 <Rule id="LAYOUT-1">**Lay out the single column first.** It works alone from 320 px. Then say what changes at each wider step, never what a wide page loses on a phone.</Rule>
 
-<Rule id="LAYOUT-2">**Bands reach the edges of the window, and content never does.** Text, controls, cards and color fields stay in a container, with at least `--fgd-space-margin` on both sides. The room past the container stays empty.</Rule>
+<Rule id="LAYOUT-2">**Bands reach the edges of the window, and content never does.** Text, controls, cards, and color fields stay in a container, with at least `--fgd-space-margin` on both sides. The room past the container stays empty.</Rule>
 
 <Rule id="LAYOUT-3">**The gutter equals the margin.** Both are `--fgd-space-margin` at every width, so columns and page edges keep one rhythm.</Rule>
 
-<Rule id="LAYOUT-4">**The page answers to the window, a module to its container.** Bars, layouts, heroes and dialogs use the custom media. A grid, a table or a form uses container queries, so it reflows the same in a side column as on a phone.</Rule>
+<Rule id="LAYOUT-4">**The page answers to the window, a module to its container.** Bars, layouts, heroes, and dialogs use the custom media. A grid, a table, or a form uses container queries, so it reflows the same in a side column as on a phone.</Rule>
 
 <Rule id="LAYOUT-5">**A module works before its container queries do.** Write a complete layout first, with wrapping or `auto-fit` columns. The queries only refine it.</Rule>
 
-<Rule id="LAYOUT-6">**Nothing scrolls the page sideways.** A long word breaks. A wide table, a figure, code or a row of tabs scrolls inside its own box, such as a [Scroll Area](../../data/scroll-area/page.mdx). There the last item in view is cut off on purpose, and a rule marks the side that has more. Never a fade.</Rule>
+<Rule id="LAYOUT-6">**Nothing scrolls the page sideways.** A long word breaks. A wide table, a figure, code, or a row of tabs scrolls inside its own box, such as a [Scroll Area](../../data/scroll-area/page.mdx). There the last item in view is cut off on purpose, and a rule marks the side that has more. Never a fade.</Rule>
 
-<Rule id="LAYOUT-7">**What people see is in the order of the source.** Don’t move things with `order`. One exception is built in: on a phone a form’s submit goes above its other buttons.</Rule>
+<Rule id="LAYOUT-7">**What people see is in the order of the source.** Don't move things with `order`. One exception is built in: on a phone a form's submit goes above its other buttons.</Rule>
 
 <Rule id="LAYOUT-8">**Every gap is a step of the spacing scale.** Take it from [the table below](#spacing-rhythm), or around a heading from [the stack of a section](../typography/page.mdx#the-stack-of-a-section). A number of your own is a mistake even when it looks right.</Rule>
 
-<Rule id="LAYOUT-9">**Things that belong together are nearer than things that don’t.** Inside a component gaps stop at `--size-px-7` (32 px). Three go further: 40 px between the groups of a form, 56 px between the blocks of a list, and [the stack](../typography/page.mdx#the-stack-of-a-section) around a heading. Between sections they start at `--size-px-8-5` (56 px), or 32 px where the density is compact.</Rule>
+<Rule id="LAYOUT-9">**Things that belong together are nearer than things that don't.** Inside a component gaps stop at `--size-px-7` (32 px). Three go further: 40 px between the groups of a form, 56 px between the blocks of a list, and [the stack](../typography/page.mdx#the-stack-of-a-section) around a heading. Between sections they start at `--size-px-8-5` (56 px), or 32 px where the density is compact.</Rule>
 
-<Rule id="LAYOUT-10">**A band has one start edge.** Headings, text, fields and buttons line up on it. Only markers, numerals and bullets hang outside it. A module’s buttons do too: they are never centered under text that starts at the edge.</Rule>
+<Rule id="LAYOUT-10">**A band has one start edge.** Headings, text, fields, and buttons line up on it. Only markers, numerals and bullets hang outside it. A module's buttons do too: they are never centered under text that starts at the edge.</Rule>
 
-<Rule id="LAYOUT-11">**Text aligns to the start unless it opens or closes a page.** Reading, lists, forms and tables are ragged at the end and never justified. A hero, a call to action or an empty state may be centered, at 45 characters or fewer and four lines at most. See [TYPE-9](../typography/page.mdx#TYPE-9) for centered text.</Rule>
+<Rule id="LAYOUT-11">**Text aligns to the start unless it opens or closes a page.** Reading, lists, forms, and tables are ragged at the end and never justified. A hero, a call to action or an empty state may be centered, at 45 characters or fewer and four lines at most. See [TYPE-9](../typography/page.mdx#TYPE-9) for centered text.</Rule>
 
 <Rule id="LAYOUT-12">**Density belongs to a module, never to a width.** Set it on a [Ground](../../foundations/ground/page.mdx) for what the module holds. A phone gets the same density in fewer columns.</Rule>
 
 <Rule id="LAYOUT-13">**Two targets keep 8 px between them.** Leave `--size-px-2` between their hit areas, not between what is drawn, or join them into one control with a shared rule. A whole card is one link, not three.</Rule>
 
-<Rule id="LAYOUT-14">**What touches the screen’s edge adds that edge’s safe area.** Gesture bars and sensor housings cover the page there. Add the `--fgd-safe-*` lengths to the padding.</Rule>
+<Rule id="LAYOUT-14">**What touches the screen's edge adds that edge's safe area.** Gesture bars and sensor housings cover the page there. Add the `--fgd-safe-*` lengths to the padding.</Rule>
 
 </Rules>
 
@@ -40,20 +40,20 @@ See also [PRINCIPLE-9](../../overview/principles/page.mdx#PRINCIPLE-9) (the phon
 
 ## Breakpoints and columns
 
-Four steps matter, and one guard for the narrowest phones. Margins, columns and the page’s frame follow the window:
+Four steps matter, and one guard for the narrowest phones. Margins, columns, and the page's frame follow the window:
 
 | Window | Custom media | Columns | Margin and gutter | What changes |
 | --- | --- | --- | --- | --- |
 | Under 360 px | `fgd-page` under 22.5em | 4 | 16 px | Pairs stack: two buttons, two facts, two short fields |
-| Under 768 px | None: the base | 4 | 16 px, 24 px from 480 px. An app’s page always has 24 px ([APP-LAYOUT-2](../../page/app-layout/page.mdx#APP-LAYOUT-2)) | One column, a drawer for the navigation, full-screen dialogs |
+| Under 768 px | None: the base | 4 | 16 px, 24 px from 480 px. An app's page always has 24 px ([APP-LAYOUT-2](../../page/app-layout/page.mdx#APP-LAYOUT-2)) | One column, a drawer for the navigation, full-screen dialogs |
 | From 768 px | `--md-n-above` | 8 | 32 px | Two columns of cards, a drawer at the side, framed dialogs |
 | From 1024 px | `--lg-n-above` | 12 | 40 px | Navigation in the bar or a sidebar, split heroes, three columns of cards |
 | From 1440 px | `--xl-n-above` | 12 | 40 px | `--fgd-container-wide` for what needs it |
 
 - The columns are for planning. No component draws them, so use grid or flex with `--fgd-space-margin` as the gap.
 - Two more thresholds have names of their own: `--fgd-nav-inline-n-above` (1024 px), where the navigation leaves its drawer, and `--fgd-panel-beside-n-above` (1280 px), where a [Docked Panel](../../overlays/docked-panel/page.mdx) stands beside the page.
-- What a header does with items that don’t fit is in [NAVIGATION-BAR-5](../../navigation/navigation-bar/page.mdx#NAVIGATION-BAR-5).
-- **Guard for large text in `em`.** The body is a container named `fgd-page`. `@container fgd-page (width < 22.5em)` is 360 px at the default text size, and wider when the reader’s text is larger, so things stack when the words stop fitting. Stack a pair there. A part that still fits in 320 px, such as a label beside its switch, waits until 20em.
+- What a header does with items that don't fit is in [NAVIGATION-BAR-5](../../navigation/navigation-bar/page.mdx#NAVIGATION-BAR-5).
+- **Guard for large text in `em`.** The body is a container named `fgd-page`. `@container fgd-page (width < 22.5em)` is 360 px at the default text size, and wider when the reader's text is larger, so things stack when the words stop fitting. Stack a pair there. A part that still fits in 320 px, such as a label beside its switch, waits until 20em.
 
 ## Containers and measure
 
@@ -65,12 +65,12 @@ Pick the narrowest one that holds the content.
 | `--fgd-measure-reading` | 66ch | Running text, answers, notes |
 | `--size-sm` | 480 px | A form, a dialog |
 | `--fgd-container-step` | 30 units | One step in an app, such as signing in |
-| `--fgd-container-text` | 48 units | An app’s page beside its sidebar |
+| `--fgd-container-text` | 48 units | An app's page beside its sidebar |
 | `--fgd-container-editor` | 76 units | An editor with its preview beside it |
-| `--fgd-container-content` | 1120 px | A site’s page, and the bar and footer over it |
-| `--fgd-container-wide` | 1360 px | App and documentation frames, wide tables and galleries |
+| `--fgd-container-content` | 1120 px | A site's page, and the bar and footer over it |
+| `--fgd-container-wide` | 1360 px | App and documentation frames, wide tables, and galleries |
 
-- A unit is `--fgd-rem`, so an app’s widths grow with the reader’s text size. The [App Layout](../../page/app-layout/page.mdx) sets them through its `width`.
+- A unit is `--fgd-rem`, so an app's widths grow with the reader's text size. The [App Layout](../../page/app-layout/page.mdx) sets them through its `width`.
 - A reading page has its column in the middle and its text at the start of the column.
 - Text is never set in two columns below 768 px.
 
@@ -86,7 +86,7 @@ A gap is what the eye sees: from a baseline or a rule to the top of the next cap
 | Field and the next label | `--size-px-5` (24 px) | the same |
 | Text and its button | `--size-px-5` (24 px) | the same |
 | Group and group in a form | `--size-px-7-5` (40 px) | the same |
-| The parts of an app’s page | `--size-px-7` (32 px) | the same |
+| The parts of an app's page | `--size-px-7` (32 px) | the same |
 | Card and card | the margin | the margin |
 | Inside a card | `--size-px-3` (16 px), `--size-px-5` (24 px) from 768 px | `--size-px-7` (32 px) |
 | Block and block in a list of blocks | `--size-px-8-5` (56 px) | the same |
@@ -107,7 +107,7 @@ A page may change density from band to band, never inside one module. Compact ro
 
 ## How modules reflow
 
-Widths are the module’s own container, not the window.
+Widths are the module's own container, not the window.
 
 | Module | Narrow | Then |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Widths are the module’s own container, not the window.
 | [Figure](../../data/figure/page.mdx) with `sideCaption` | Caption below | Caption beside from 768 px |
 | [Empty State](../../content/empty-state/page.mdx) | Drawing above the text | Beside it from 1024 px |
 
-In a module of your own, the wrapper is the container and its parts ask it. A container can’t ask itself:
+In a module of your own, the wrapper is the container and its parts ask it. A container can't ask itself:
 
 ```css filename=garden-list.module.css
 @layer base {
@@ -148,28 +148,28 @@ In a module of your own, the wrapper is the container and its parts ask it. A co
 }
 ```
 
-A container query can’t read custom media or a token, so write its width out: 360, 480, 768 or 1024 px, or the least the content needs.
+A container query can't read custom media or a token, so write its width out: 360, 480, 768 or 1024 px, or the least the content needs.
 
 ## A page at each width
 
-| Window | An app’s page | A site’s page |
+| Window | An app's page | A site's page |
 | --- | --- | --- |
-| Phone | A 56 px bar with the logo, the account and the menu ([NAVIGATION-BAR-7](../../navigation/navigation-bar/page.mdx#NAVIGATION-BAR-7)). The page is one column, 24 px from each edge. The sidebar’s list is in a full-screen drawer | A 56 px bar with the logo and the menu. Bands stack: text, then its picture. The footer is one column |
-| 768 px | The drawer is a sheet at the side. Dialogs are framed panels | Cards run two across, and the footer’s groups pair up |
+| Phone | A 56 px bar with the logo, the account, and the menu ([NAVIGATION-BAR-7](../../navigation/navigation-bar/page.mdx#NAVIGATION-BAR-7)). The page is one column, 24 px from each edge. The sidebar's list is in a full-screen drawer | A 56 px bar with the logo and the menu. Bands stack: text, then its picture. The footer is one column |
+| 768 px | The drawer is a sheet at the side. Dialogs are framed panels | Cards run two across, and the footer's groups pair up |
 | 1024 px | The bar is 64 px. The sidebar is a 240 px column with a rule to the foot of the window | The bar is 64 px with its links in it. A hero splits in two, cards run three across, sections are 80 px apart |
 | 1280 px | A Docked Panel stands beside the page, not at the foot of the window | The same page, with more room around it |
-| 1440 px | The page’s contents get a column of their own | Wide tables and galleries may grow to 1360 px |
+| 1440 px | The page's contents get a column of their own | Wide tables and galleries may grow to 1360 px |
 
 Which frame to pick is in the [Usage guidelines](../../overview/guidelines/page.mdx#pick-a-frame). How a page lies on paper is in [Print](../print/page.mdx).
 
 ## Edges of the screen
 
-The bars, the drawers, the docked parts and both layouts keep clear of a device’s own marks. A surface of your own that touches an edge does it too:
+The bars, the drawers, the docked parts, and both layouts keep clear of a device's own marks. A surface of your own that touches an edge does it too:
 
 | Edge | Add |
 | --- | --- |
 | Top | `--fgd-safe-block-start` to its padding |
 | Sides | `--fgd-safe-inline-start` and `--fgd-safe-inline-end`, which follow the writing direction |
-| Bottom, for a docked bar | `--fgd-safe-block-end-max` to its padding, and the offset on [Tokens](../tokens/page.mdx) that lets it move with the browser’s own bar |
+| Bottom, for a docked bar | `--fgd-safe-block-end-max` to its padding, and the offset on [Tokens](../tokens/page.mdx) that lets it move with the browser's own bar |
 
 While something is docked at the foot of the window, `--fgd-docked-foot` says how tall it is. The page already leaves that much room at its end.

@@ -1,0 +1,413 @@
+# Rules 6.8 to 6.11 and chapter 7: compounds the manual prints as one word, found
+# written as two, such as “houseplant” and “filename”. Left out are pairs that are
+# ordinary phrases too, such as “a single tree” and “the sun sets”.
+extends: script
+message: "Write '%s', not '%s': one word."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+setup: |
+  text := import("text")
+  solid := {}
+  for pair in text.fields(`
+    addle_brain addle_head addle_pate air_bag air_bill air_brush air_burst air_coach air_crew air_drome
+    air_fare air_flow air_foil air_frame air_freight air_glow air_head air_liner air_mail air_mark
+    air_marker air_park air_ship air_show air_sick air_space air_speed air_stream air_strike air_strip
+    air_wave air_woman air_worthy ale_cup alpen_glow alpen_stock alto_cumulus alto_stratus ampere_meter
+    anchor_hold angle_hook angle_meter angle_wing angle_worm ankle_bone ankle_jack ant_eater ant_hill
+    apple_cart apple_jack apple_sauce aqua_culture aqua_lung aqua_marine aqua_meter aqua_puncture
+    aqua_tint aqua_tone arm_band arm_bone arm_chair arm_hole arm_pit arm_plate arm_rack arm_rest
+    arrow_head arrow_plate artillery_man ash_can ash_pan ash_pit ash_tray assembly_man baby_sitter
+    bag_pipe baggage_man bake_oven bake_pan bake_shop ball_field ball_player ball_point ball_stock
+    band_aid band_box band_cutter band_saw band_stand band_string band_wagon band_width bandy_ball
+    bank_book bank_note bar_code bar_keeper bar_maid bar_post bar_tender bark_cutter bark_peel barley_corn
+    barley_mow barrel_head base_ball bat_fowl bat_wing bath_mat bath_robe bath_tub battle_front
+    battle_ground battle_ship battle_stead battle_wagon beach_comber beach_head bead_flush bead_roll
+    beak_head beak_iron beam_filling bean_bag bean_cod bean_pole bean_setter bean_stalk bear_baiting
+    bear_herd bear_hide bear_hound bed_board bed_bug bed_chair bed_chamber bed_clothes bed_cord bed_cover
+    bed_fast bed_fellow bed_frame bed_lamp bed_pad bed_pan bed_plate bed_post bed_quilt bed_rail
+    bed_ridden bed_rock bed_sheet bed_sick bed_sore bed_spread bed_spring bed_stand bed_stead bed_straw
+    bee_bread bee_herd bee_hive bee_keeper bee_line beef_eater beef_head beef_steak bees_wax bees_wing
+    beetle_head beetle_stock bell_hanger bell_hop bell_mouthed bell_wether belly_ache belly_band
+    belly_button belly_pinch bench_fellow bench_warmer best_seller between_whiles bill_beetle bill_fold
+    bill_head bill_hook bill_poster bill_sticker billet_head bird_bander bird_bath bird_cage bird_call
+    bird_catcher bird_life bird_lime bird_lore bird_mouthed bird_seed bird_shot bird_watcher birth_bed
+    birth_day birth_mark birth_place birth_right bit_coin bit_stock blast_hole blast_plate bleach_ground
+    bleach_works blear_eye block_buster block_head block_hole block_ship blood_bath blood_beat
+    blood_curdling blood_guilty blood_hound blood_mobile blood_ripe blood_shed blood_shot blood_spiller
+    blood_stain blood_stock blood_stream blood_sucker blood_thirsty blow_cock blow_gun blow_hard blow_hole
+    blow_iron blow_lamp blow_pipe blow_spray blow_torch blow_tube blunder_buss blunder_head boar_spear
+    boar_staff board_walk boat_builder boat_head boat_hook boat_house boat_loader boat_owner boat_setter
+    boat_shop boat_swain boat_wright boat_yard bob_cat bob_sled bob_stay bob_tail bob_white body_bending
+    body_builder body_guard body_plate bog_land bog_man bog_trot boiler_plate boiler_works bolt_cutter
+    bolt_head bolt_hole bolt_strake bomb_shell bomb_sight bone_ache bone_black bone_breaker bone_head
+    bone_meal bone_set bone_shaker book_binder book_case book_dealer book_fair book_fold book_lore
+    book_lover book_mark book_mobile book_plate book_rack book_rest book_seller book_shelf book_stack
+    book_stall book_stand book_wright boom_town boot_black boot_hose boot_jack boot_lace boot_leg
+    boot_lick boot_strap bore_hole bore_sight bottle_neck bow_bent bow_grace bow_head bow_knot bow_legged
+    bow_pin bow_shot bow_sprit bow_stave bow_string bow_wow box_car box_haul box_head brain_cap
+    brain_child brain_pan brain_sick brake_head brandy_wine brass_works brave_hearted brazen_face
+    bread_basket bread_crumb bread_earner bread_fruit bread_seller bread_stuff bread_winner breast_band
+    breast_beam breast_bone breech_block breech_cloth breech_loader bribe_giver bribe_taker brick_bat
+    brick_kiln brick_layer brick_liner brick_mason brick_setter brick_work brick_yard bride_bed bride_bowl
+    bride_cake bride_chamber bride_cup bride_groom bride_knot bride_lace bride_maiden bride_stake
+    bridge_builder bridge_head bridge_pot bridge_tree bridge_work bristle_cone broom_stick brother_hood
+    brow_beat brow_post brush_ball buck_eye buck_horn buck_hound buck_plate buck_pot buck_saw buck_shot
+    buck_skinned buck_stall buck_stay buck_tooth buck_wagon buck_wash buff_ware bug_bear bug_bite
+    bulk_head bull_baiting bull_dog bull_doze bull_fight bull_frog bull_head bull_neck bull_nose bull_pen
+    bull_ring bull_toad bull_whack bull_whip bullet_head bullet_maker bumble_bee bumble_foot bumble_kite
+    bung_hole bus_boy bus_girl bus_load bush_beater bush_buck bush_fighter bush_hammer bush_ranger
+    bush_whacker busy_head butt_stock butt_strap butter_ball butter_fat butter_head butter_milk
+    butter_mouth butter_nut butter_scotch button_hold button_hole button_hook button_mold cab_driver
+    cab_stand cabinet_maker cabinet_making cake_bread cake_walk camp_fire camp_ground camp_stool
+    candle_bomb candle_holder candle_lighter candle_lit candle_power candle_stand candle_stick candle_wick
+    candle_wright cane_brake cap_sheaf cap_shore car_barn car_builder car_fare car_goose car_hop car_lot
+    car_pool car_port car_sick car_wash card_case card_player card_sharp card_stock care_giver care_taker
+    care_worn carpet_bagger carpet_beater carpet_layer carpet_web carpet_woven carrot_top cart_load
+    cart_whip cart_wright case_bearer case_harden case_mated case_worker cat_bird cat_call cat_face
+    cat_fall cat_gut cat_head cat_hole cat_nap cat_nip cat_stitch cat_walk cater_corner cater_wauling
+    cattle_yak center_line center_piece cess_pipe cess_pit cess_pool chain_stitch chair_mender
+    chair_person chair_warmer chalk_cutter chalk_line chamber_maid chamber_woman char_coal char_pit
+    char_woman check_bite check_hook check_list check_mark check_point check_rack check_rail check_rein
+    check_roll check_rope check_row check_strap check_string check_weigher check_writer cheek_bone
+    cheese_burger cheese_cake cheese_cloth cheese_curd cheese_cutter cheese_lip cheese_parer chicken_bill
+    chicken_breasted chicken_pox child_bearing child_bed child_birth child_care child_crowing child_hood
+    child_kind child_ridden chin_band chin_cloth chin_cough chin_strap china_ware chock_ablock choir_boy
+    choke_bore choke_damp choke_strap chop_stick chuck_hole church_yard churn_milk circum_arctic
+    circum_pacific cis_alpine cis_atlantic city_folk clam_bake clam_shell clap_net clap_trap class_book
+    class_work claw_hammer clay_bank clay_pan cliff_hanger cliff_top clip_sheet cloak_room clock_case
+    clock_face clock_watcher clothes_bag clothes_basket clothes_brush clothes_horse clothes_line
+    clothes_pin clothes_press cloud_burst cloud_cap clover_leaf club_foot club_hand club_haul club_mobile
+    club_ridden club_room club_root coach_builder coach_whip coal_bag coal_bin coal_dealer coal_hole
+    coal_pit coal_rake coal_sack coal_shed coal_yard coat_rack coat_tailed cob_head cock_bill cock_brain
+    cock_crow cock_eye cock_fight cock_head cock_pit cock_spur cock_sure cod_bank cod_fishing cod_head
+    cod_piece coffee_cake coffee_pot coffee_room cole_seed cole_slaw collar_band collar_bone color_bearer
+    color_type copper_head copper_nose copper_plate copper_smith copper_works copy_cat copy_cutter
+    copy_desk copy_fitter copy_holding copy_reader copy_right copy_writer cork_screw corn_bin corn_bread
+    corn_cake corn_cob corn_cracker corn_crib corn_crusher corn_cutter corn_dodger corn_husk corn_loft
+    corn_meal corn_stalk corn_starch corner_bind cotton_ing cotton_seed country_folk country_people
+    country_wide county_wide court_bred court_ship cousin_hood cow_barn cow_bell cow_catcher cow_gate
+    cow_hand cow_herd cow_hide cow_lick cow_path cow_pen cow_pox cow_puncher cow_shed cow_sucker
+    crab_catcher crab_eater crab_hole crab_meat crab_stick crack_jaw crack_pot cradle_song crank_case
+    crank_pin crank_shaft crazy_cat cream_cake creep_hole creep_mouse crew_cut crop_head crow_bait
+    crow_bar crow_foot cup_bearer cup_cake cup_head curb_stoner curly_head curly_locks cutter_head
+    cyber_security damp_proofing dash_plate dash_wheel data_bank data_base data_set date_lined date_mark
+    dawn_streak day_beam day_bed day_care day_dream day_going day_lighted day_lit day_mark day_star
+    day_worker death_bed death_blow death_day death_trap death_watch deer_drive deer_food deer_herd
+    deer_horn deer_hound deer_meat deer_stalker deer_stand desk_top dessert_spoon dew_beam dew_cap
+    dew_claw dew_damp dew_drop dew_fall dew_lap dice_cup dice_play die_case die_hard die_sinker die_stock
+    ding_bat ding_dong dip_head dip_stick dirt_plate dish_cloth dish_pan dish_rag dish_washer ditch_digger
+    dock_hand dock_head dock_worker dog_bite dog_cart dog_catcher dog_face dog_fall dog_fight dog_hole
+    dog_leg dog_shore dog_sled dog_tooth dog_trick dog_trot dog_watch doll_face door_bell door_case
+    door_frame door_head door_jamb door_keeper door_knob door_knocker door_mat door_nail door_plate
+    door_post door_sill door_step dope_sheet dough_boy dough_nut drag_bar drag_bolt drag_net drag_rope
+    drag_saw drag_staff dragon_fly drain_pipe drain_tile dream_land dream_lore dream_world drift_bolt
+    drift_pin drift_wind drill_stock drip_stick drum_beat drum_fire drum_head drum_stick duck_bill
+    duck_foot duck_pin duck_pond duck_walk dull_head dumb_bell dumb_waiter dump_cart dump_site dust_bin
+    dust_cloth dust_fall dust_pan dust_storm dye_stuff earth_born earth_fall earth_fast earth_grubber
+    earth_kin earth_mover earth_nut earth_quake earth_slide earth_wall easy_going edge_shot edge_ways
+    eel_cake eel_catcher eel_fare eel_pot eel_pout eel_skin eel_spear egg_cup egg_eater egg_fruit egg_head
+    egg_hot egg_nog egg_plant egg_shell end_game ere_now evil_doer evil_sayer evil_speaker evil_wishing
+    eye_ball eye_bar eye_blink eye_bolt eye_brow eye_cup eye_flap eye_glance eye_glass eye_hole eye_lash
+    eye_lid eye_mark eye_pit eye_point eye_service eye_shade eye_shield eye_shot eye_sight eye_sore
+    eye_spot eye_stalk eye_strain eye_string eye_tooth eye_wink eye_witness face_cloth face_mark
+    fairy_folk fairy_hood fan_bearer fan_fare fan_foot far_fetched far_seeing far_sight farm_hand
+    farm_hold farm_place farm_stead farm_worker father_land fault_finder fear_nought feather_bed
+    feather_bedding feather_bone feather_brain feather_edge feather_head feather_stitch feather_weight
+    feather_wing feeble_minded fellow_craft fellow_ship fence_post fern_leaf ferry_boat fever_trap
+    fiber_glass fiddle_head fiddle_stick fiddle_string field_ball fig_eater fig_shell figure_head
+    file_card file_name filler_cap film_goer film_going film_slide film_strip finger_breadth finger_hold
+    finger_hook finger_mark finger_nail finger_parted finger_post finger_print finger_spin finger_stall
+    finger_tip fire_arm fire_ball fire_bolt fire_bomb fire_brand fire_brat fire_break fire_brick fire_coat
+    fire_cracker fire_crest fire_damp fire_fall fire_fang fire_fighter fire_guard fire_lit fire_pit
+    fire_place fire_plow fire_plug fire_power fire_spout fire_trap fire_wall fire_warden fish_bed
+    fish_bolt fish_bone fish_bowl fish_cake fish_eater fish_eye fish_fall fish_garth fish_hook fish_meal
+    fish_mouth fish_plate fish_pond fish_pool fish_pot fish_pound fish_weir fish_works fisher_folk
+    fisher_man fisher_people flag_pole flag_ship flag_staff flag_stick flame_thrower flap_cake flap_doodle
+    flap_jack flash_bulb flash_card flash_gun flash_lamp flash_pan flax_drop flax_seed flea_bite
+    fleet_wing flesh_brush flesh_hook flesh_pot flood_cock flood_gate flood_lighting flood_mark flood_wall
+    flood_water floor_cloth floor_head floor_walker flow_chart flow_meter flow_sheet flower_bed flower_pot
+    fluid_extract fluid_glycerate flush_gate foam_bow fog_bound fog_bow fog_dog fog_eater fog_horn
+    folk_lore folk_song food_stuff foot_ball foot_band foot_bath foot_blower foot_board foot_breadth
+    foot_bridge foot_candle foot_gear foot_hill foot_hold foot_licker foot_light foot_lining foot_locker
+    foot_loose foot_mark foot_note foot_pad foot_path foot_pick foot_plate foot_print foot_race foot_rail
+    foot_rope foot_scald foot_slogger foot_stalk foot_stall foot_step foot_stick foot_stock foot_stool
+    foot_walk foot_wall foot_worn fork_head fork_lift fork_tail form_fitting forth_coming forth_right
+    forth_with fortune_teller foul_mouthed fox_hole fox_hound fox_tailed fox_trot frog_face frog_man
+    frog_mouth frog_nose frog_tongue front_runner front_stall frost_bite frost_bow fruit_cake
+    fruit_growing fruit_stalk funnel_form fuse_plug gad_fly gag_root game_bag gang_plank gas_bag
+    gas_firing gas_lighted gas_lock gate_house gate_keeper gate_post gate_tender gate_works gear_box
+    gear_case gear_set gear_shift gear_wheel ghost_write ginger_bread ginger_snap ginger_spice
+    glass_blower glass_works glue_pot goal_post goat_herd god_daughter god_hood god_ship god_sonship
+    gold_beater gold_smithing goose_bone goose_bumps goose_flesh goose_herd goose_mouth goose_neck
+    goose_step goose_wing grab_hook grade_finder grade_mark grain_field grain_sick grand_aunt grand_child
+    grand_stand grape_fruit grape_stalk grape_vine graph_alloy grass_cutter grass_flat grass_hop grass_nut
+    grass_plot grass_widow grave_clothes grave_digger grave_stead gravel_stone grid_iron grid_lock
+    grip_sack ground_hog ground_mass ground_nut ground_plot ground_speed ground_wave ground_work
+    guard_house guard_rail guest_chamber guest_house guest_room gum_boil gum_chewer gum_digger gum_drop
+    gum_shoe gun_bearer gun_builder gun_cotton gun_deck gun_fight gun_fire gun_flint gun_lock gun_paper
+    gun_play gun_point gun_powder gun_rack gun_runner gun_shop gun_shot gun_stock gun_wale gutter_blood
+    gutter_snipe gutter_spout hack_barrow hack_log hack_saw hair_band hair_breadth hair_brush hair_cloth
+    hair_cut hair_dresser hair_lock hair_pin hair_spring hair_streak ham_shackle ham_string hammer_cloth
+    hammer_dress hammer_head hammer_lock hammer_toe hand_bag hand_ball hand_bank hand_barrow hand_bill
+    hand_book hand_bow hand_brake hand_breadth hand_car hand_cart hand_clap hand_clasp hand_cuff
+    hand_grasp hand_grip hand_gun hand_hole hand_kerchief hand_laid hand_made hand_post hand_press
+    hand_print hand_rail hand_reading hand_saw hand_scrape hand_spade hand_spike hand_spring hand_stroke
+    hand_wheel hand_worked hand_woven hand_written hand_wrought harbor_master hare_brain hare_foot
+    hare_hound hat_band hat_box hat_brim hat_brush hat_pin hat_rack hat_rail hat_stand hawk_bill
+    hawse_hole hawse_pipe hay_band hay_cap hay_cart hay_cock hay_field hay_fork hay_lift hay_loft
+    hay_market hay_mow hay_rack hay_rake hay_rick hay_seed hay_stack hay_wire hazel_nut head_achy
+    head_band head_bander head_cap head_cheese head_chute head_cloth head_dress head_frame head_gate
+    head_gear head_hunter head_lamp head_ledge head_lighting head_liner head_lock head_master
+    head_mistress head_mold head_note head_phone head_plate head_post head_quarters head_rail head_reach
+    head_ring head_rope head_shake head_sill head_space head_spring head_stall head_stick head_stock
+    head_stream head_waiter head_wall head_wind heart_aching heart_block heart_blood heart_deep heart_felt
+    heart_grief heart_leaf heart_nut heart_quake heart_seed heart_sore heart_string hearth_rug
+    hearth_warming heat_drops heat_stroke hedge_born hedge_breaker hedge_hog hedge_hop hedge_pig hedge_row
+    heel_ball heel_band heel_cap heel_grip heel_path heel_plate heel_post heel_print heel_strap heel_tap
+    hemp_seed hemp_string hen_bill hen_coop hen_house hen_pecked hen_roost hence_forth hence_forward
+    hill_culture hill_top hind_brain hind_cast hind_gut hind_head hind_quarter hind_saddle hind_sight
+    hip_bone hip_mold hip_shot hog_frame hog_hide hog_nose hog_pen hog_sty hog_wash hollow_faced home_born
+    home_bred home_brew home_builder home_comer home_felt home_folk home_grown home_lander home_life
+    home_made home_maker home_owner home_seeker home_sick home_spun home_stead home_stretch home_town
+    honey_comb honey_dew honey_drop honey_lipped honey_moon honey_mouthed honey_pot honey_sucker
+    honey_sweet hood_cap hood_mold hood_wink hoof_beat hoof_mark hoof_print hook_nose hop_scotch hop_toad
+    hopper_burn hopper_dozer horn_bill horn_blende horn_blower horn_pipe horn_stay horn_tip horse_breaker
+    horse_car horse_cloth horse_fair horse_fight horse_flesh horse_hair horse_head horse_herd horse_hide
+    horse_hoof horse_jockey horse_laugh horse_mint horse_play horse_pond horse_pox horse_shoe horse_whip
+    house_broken house_builder house_cleaner house_coat house_dress house_father house_guest house_hold
+    house_husband house_mother house_owner house_parent house_plant house_ridden house_top house_wares
+    house_warming house_wife hub_cap humble_bee humble_mouthed ice_berg ice_blink ice_bone ice_breaker
+    ice_cap ice_fall ice_maker ice_quake idle_headed inch_meal inch_worm ink_pot ink_slinger ink_stain
+    ink_stand ink_well iron_clad iron_fisted iron_handed iron_hard iron_shod iron_works ivory_type
+    jack_ass jack_hammer jack_head jack_knife jack_pot jack_rabbit jack_screw jail_bird jail_house jam_nut
+    jam_packed jaw_bone jaw_breaker jaw_twister jay_hawk jay_walk jelly_bean jelly_roll jet_liner jet_port
+    jet_stream jib_head jib_stay jig_saw job_seeker job_site joy_hop joy_ride joy_stick keel_block
+    keel_fat kettle_drum key_board key_hole key_lock key_note key_punch key_seat key_stone key_word
+    kiln_eye kiln_hole kiln_rib kiln_stick kiln_tree king_bolt king_head king_hood king_hunter king_maker
+    king_piece king_pin kins_folk kins_people kite_flier kite_flying knee_brush knee_cap knee_hole
+    knee_pad knee_pan knick_knack knick_point knight_head knight_hood knot_hole knot_horn knuckle_bone
+    lace_wing lady_finger lady_killer lady_ship lake_front lake_lander lake_shore lamp_black lamp_hole
+    lamp_lighter lamp_lit lamp_post lamp_shade lamp_stand lamp_wick land_fast land_fill land_flood
+    land_form land_holding land_lady land_locked land_look land_lord land_lubber land_mark land_mass
+    land_mine land_owner land_right land_scape land_sick land_slide land_slip land_spout land_storm
+    land_wash land_wire land_wrack lap_streak lap_top lark_spur latch_key latch_string lattice_work
+    laughing_stock law_book law_breaker law_giver law_suit leaden_pated leaf_stalk lease_hold leather_head
+    leather_neck leather_ware leech_eater leg_puller leg_rope leg_work length_ways letter_gram letter_head
+    letter_press letter_space life_belt life_blood life_boat life_drop life_guard life_hold life_saver
+    life_span life_spring life_style life_time lily_handed lime_kiln lime_lighter lime_quat lime_stone
+    lime_wash lime_water linch_bolt linch_pin line_casting line_cut line_walker lion_hearted lip_read
+    lip_stick liver_wurst lob_fig lob_lolly lode_star lode_stone log_book log_jam log_roll loop_hole
+    lop_sided love_bird love_lorn love_sick lower_case lug_mark lug_sail lumber_jack lunch_box lunch_room
+    maid_servant maiden_hair maiden_head maiden_hood mail_bag mail_clad mail_guard mail_pouch mail_room
+    main_frame main_mast main_pin main_sail main_sheet main_spring main_stay main_stream main_top
+    main_topmast man_handle man_hole man_killer man_kind man_power man_servant man_slaughter man_slayer
+    man_stealer man_stopper man_trap mantel_piece mantel_shelf mantel_tree many_plies marble_head
+    mark_shot marsh_buck mast_head master_mind master_piece master_ship match_book match_mark match_safe
+    match_stick meat_ball meat_cutter meat_hook meat_works meek_hearted melon_grower men_folk men_kind
+    mess_kit mess_room mess_tin metal_ammonium metal_works mezzo_graph mezzo_tint mile_post milk_shake
+    milk_shed milk_sick milk_sop mill_cake mill_course mill_dam mill_feed mill_pond mill_post mill_race
+    mill_stock mill_stream mill_wright mind_set mind_sight mine_layer mine_sweeper mirror_scope mist_bow
+    mist_fall mocking_stock mold_made mole_head mole_hill money_bag money_changer money_grubber
+    money_lender money_maker monkey_nut monkey_pod monkey_pot monkey_shine moon_beam moon_blind moon_blink
+    moon_eye moon_face moon_glow moon_head moon_lighter moon_lit moon_path moon_rise moon_sail moon_set
+    moon_shade moon_shine moon_shot moon_sick moon_tide moon_walker mop_head mop_stick morning_tide
+    moss_head moth_ball mother_board motor_bike motor_bus motor_cab motor_cade motor_car motor_coach
+    motor_cycle motor_ship motor_truck mountain_top mouse_hole mouse_trap mouth_piece muck_rake muck_raker
+    muck_sweat mud_bank mud_flat mud_flow mud_guard mud_head mud_hole mud_lark mud_sill mud_slinger
+    mud_stain mud_sucker mud_track mule_skinner muscle_bound musk_melon musk_rat nail_bin nail_brush
+    nail_head nail_print nail_rod name_plate name_sake neck_band neck_cloth neck_guard neck_lace neck_line
+    neck_mold neck_tie needle_bill needle_case needle_point needle_worked net_ball net_braider net_work
+    nettle_fire nettle_foot news_boy news_cast news_dealer news_letter news_paper news_print news_reader
+    news_reel news_sheet news_stand news_teller nickel_type night_cap night_clothes night_club night_dress
+    night_gown night_hawk night_mare night_shirt night_tide night_walker noble_heartedness noon_day
+    noon_tide nose_bag nose_bleed nose_bone nose_gay nose_hole nose_wheel note_book note_worthy
+    nut_breaker nut_cake nut_cracker nut_hatch nut_hook nut_pecker nut_pick nut_shell oar_lock oat_bin
+    oat_cake oat_meal oat_seed odd_man office_holder oil_cake oil_can oil_cloth oil_coat oil_cup oil_field
+    oil_hole oil_paper oil_proofing oil_seed oil_skinned oil_stove oil_tightness oleo_margarine onion_peel
+    onion_skin opera_goer orange_ade other_worldly oven_peel oven_ware oyster_house oyster_root
+    oyster_seed oyster_shell pace_maker pack_builder pack_cloth pack_horse pack_sack pack_saddle
+    pack_staff pack_thread paint_box paint_brush paint_pot pale_belly pale_buck paper_hanger paper_shell
+    paper_weight park_land path_breaker path_finder patrol_man pawn_broker pawn_shop pea_coat pea_cod
+    pea_nut pea_pod pea_shooter pea_stick peace_breaker peace_maker peach_bloom peach_blow peat_stack
+    peep_eye peep_hole peep_show pen_head pen_knife pen_manship pen_point pen_pusher pen_rack pen_script
+    pen_stock pen_trough penny_weight penny_winkle penny_worth pepper_corn pepper_mint pest_hole
+    petit_grain phase_meter piano_forte piano_graph pie_bald pie_crust pie_marker pie_pan pie_plant
+    piece_meal pig_belly pig_face pig_foot pig_headed pig_herd pig_pen pig_root pig_stick pig_sty
+    pig_tailed pig_wash pigeon_gram pigeon_hole pigeon_wing pike_staff pillow_case pillow_made pillow_slip
+    pilot_house pin_ball pin_bone pin_case pin_cushion pin_fall pin_feather pin_fire pin_fold pin_head
+    pin_hold pin_hole pin_hook pin_lock pin_point pin_prick pin_rail pin_setter pin_stripe pin_wheel
+    pinch_beck pinch_cock pinch_fist pinch_penny pine_apple pink_eye pipe_dream pipe_fitter pipe_layer
+    pipe_line pipe_stem pipe_walker piston_head pit_fall pit_head pit_hole pit_mark pit_saw pitch_blende
+    pitch_fork pitch_hole pitch_man place_kick plane_load plane_table plate_layer plate_mark plow_point
+    plow_share plow_shoe plow_staff plow_wright pock_mark pocket_knife pole_arm pole_burn pole_cat
+    pole_setter pole_star policy_maker policy_making poll_book pop_corn pop_eye poppy_cock pork_fish
+    port_cullis port_fire port_folio port_hole port_hook port_manteau pound_cake pound_worth
+    praise_worthiness press_board press_mark prick_seam prince_hood print_script prize_fighter prize_taker
+    prize_winner prong_buck prong_horn proof_reader proof_room prop_jet proud_hearted public_hearted
+    pulp_board pulp_wood pure_blood pure_bred pussy_cat pussy_foot quarter_deck quarter_pace
+    quarter_saw quarter_staff quit_claim quit_rent rabbit_skin race_course race_goer race_horse race_track
+    rail_bird rail_car rail_head rail_road rail_wayman rain_band rain_bow rain_check rain_coat rain_drop
+    rain_spout rain_storm rain_wash rain_water ram_jet ram_rod ram_shackle range_finder rat_bite
+    rat_catcher rat_hole rat_trap rattle_brain rattle_snake rattle_trap razor_edge razor_strop ready_made
+    rear_guard rear_view ridge_band ridge_pole rim_fire rim_rock ring_bolt ring_giver ring_head ring_lead
+    ring_leader ring_stick rip_cord rip_rap rip_sack rip_saw rip_snorter rip_tide river_bank river_bed
+    river_front river_head river_scape river_wash road_bed road_block road_head road_kill rock_abye
+    rock_shaft rock_slide roe_buck roof_line roof_top roof_tree room_keeper room_mate root_cap root_fast
+    root_hold root_stalk root_stock rope_dance rope_layer rope_walk rose_bud rose_bush rose_head rose_tan
+    rotor_craft rubber_neck rudder_head rudder_hole rudder_post rudder_stock rum_runner saber_tooth
+    sack_cloth saddle_bag saddle_bow saddle_cloth saddle_nose saddle_sore saddle_tree sage_brush sage_leaf
+    sail_cloth sail_flying sales_clerk sales_manship sales_people sales_person salt_box salt_cellar
+    salt_mouth salt_pan salt_peter salt_pond salt_shaker salt_spoon salt_sprinkler salt_works salver_form
+    sand_bag sand_bank sand_bar sand_bin sand_box sand_culture sand_glass sand_heat sand_hill sand_hog
+    sand_lapper sand_lot sand_paper sand_pile sand_pit sand_shoe sand_spit sand_storm sand_weld sauce_dish
+    sauce_pan sax_cornet sax_horn sax_tuba scale_bark scale_pan scar_face scare_crow scare_head
+    scatter_brain scatter_good scene_shifter scene_wright school_bag school_book school_children
+    school_mate school_teacher scissor_bill score_board score_book score_card score_sheet scout_hood
+    scout_master scrap_book scrap_works scratch_brush screen_play screw_ball screw_drive screw_driver
+    screw_head screw_ship scroll_head scroll_work sea_beach sea_bed sea_board sea_borne sea_bound
+    sea_coast sea_dog sea_drome sea_fare sea_fighter sea_folk sea_food sea_front sea_girt sea_goer
+    sea_going sea_hound sea_mark sea_port sea_quake sea_scape sea_scouting sea_shell sea_shine sea_shore
+    sea_sick sea_stroke sea_wall sea_weed sea_worn sea_worthiness seam_rend search_light seat_belt
+    seed_bed seed_cake seed_case seed_kin seed_stalk seer_band seer_hand seer_sucker service_man
+    service_woman shadow_boxing shadow_gram shadow_graph shag_bark shame_faced share_bone share_broker
+    share_cropper share_holder share_ware shear_waters sheep_biter sheep_crook sheep_dip sheep_faced
+    sheep_fold sheep_gate sheep_herder sheep_hook sheep_kill sheep_nose sheep_pen sheep_shank sheep_shear
+    sheep_shearer sheep_shed sheep_stealer sheep_walk sheet_flood sheet_rock sheet_ways shell_burst
+    shell_fire shell_fishery shell_shocked shin_bone shin_guard shin_plaster ship_broken ship_builder
+    ship_lap ship_mast ship_owning ship_wreck shirt_band shirt_tail shirt_waist shoe_black shoe_brush
+    shoe_horn shoe_lace shoe_pack shoe_scraper shoe_string shoe_tree shop_folk shop_lifter shop_mark
+    shop_talk shop_walker shop_window shore_going shot_gun shot_star side_arms side_band side_board
+    side_bone side_burns side_car side_check side_dress side_flash side_head side_hill side_kick side_note
+    side_saddle side_show side_slip side_sway side_swipe side_walk side_wall side_winder sight_hole
+    sight_seeing silk_works sink_head sink_hole sitz_mark ski_plane skin_diver skin_flint sky_jacker
+    sky_look sky_sail sky_scape sky_scraper sky_shine sky_writer slate_works slaughter_house slave_holding
+    slave_owner slave_pen sledge_meter sleepy_head slide_film slide_knot sling_ball sling_shot slit_shell
+    slop_seller slum_gullion slum_gum slum_lord smoke_chaser smoke_house smoke_jack smoke_jumper smoke_pot
+    smoke_screen smoke_stack smooth_bore snake_bite snake_head snap_dragon snap_head snap_shooter
+    snap_shot snipe_bill snow_ball snow_bank snow_berg snow_blink snow_blower snow_break snow_drift
+    snow_field snow_flake snow_line snow_melt snow_mobile snow_pack snow_scape snow_shade snow_shed
+    snow_shine snow_shoe snow_slide snow_slip snow_storm snow_suit soap_box soap_rock soap_suds
+    sober_sides sod_buster sole_plate some_one song_bird song_fest song_writer sooth_fast sooth_sayer
+    soul_mate sound_track soup_bone soup_spoon sow_belly space_craft space_ship spade_foot spare_rib
+    spear_cast spear_head speed_boating spell_binding spell_check spend_thrift spice_cake spike_horn
+    spindle_head spindle_legs spindle_shanks spine_bone spit_ball spit_fire splay_footed splay_mouthed
+    sponge_cake spoon_bread spoon_ways sports_person sports_wear sports_writer spot_light spring_buck
+    spring_finger spring_halt spring_head spring_tide spring_trap spur_gall spy_glass spy_hole spy_tower
+    stag_head stag_horn stag_hound stag_hunter stage_coach stage_hand stair_case stair_head stair_step
+    stair_well stake_head stake_holder standard_bred star_blind star_bright star_dust star_gazer
+    star_light star_lit star_lite star_nose star_shake star_shine star_shoot star_stroke state_quake
+    state_room steam_boating steam_car steam_fitter steam_pipe steam_roller steam_ship steam_tightness
+    steel_head steel_works steeple_chase steeple_jack steeple_top stem_head stem_post stepping_stone
+    stern_castle stern_post stew_pan stew_pot stiff_neck stink_ball stink_bug stink_damp stink_pot
+    stock_breeder stock_broker stock_holding stock_jobber stock_judging stock_taker stoke_hold stoke_hole
+    store_front store_house storm_cock storm_wind stout_heartedness stove_brush stove_pipe strait_jacket
+    strait_laced strap_hanger strap_head straw_hat straw_stack straw_walker stream_bed stream_head
+    stream_lined street_car street_walker strike_breaker string_course string_halt string_ways stub_runner
+    stud_horse suck_hole sugar_cane sugar_loaf sugar_plum sugar_sweet sugar_works sullen_hearted
+    summer_tide sun_bath sun_beam sun_blind sun_bonnet sun_bow sun_break sun_burn sun_burst sun_dial
+    sun_dog sun_dress sun_fall sun_fast sun_glade sun_glow sun_lamp sun_lit sun_quake sun_ray sun_scald
+    sun_shade sun_spot sun_stricken sun_stroke sun_struck sun_tan surf_board swallow_pipe swan_herd
+    swan_mark swan_neck swash_buckler sweat_band sweat_shirt sweat_shop swell_head swell_toad swept_wing
+    swift_foot swill_bowl swill_tub swine_bread swine_head swine_herd swine_pox swine_sty swingle_bar
+    swingle_tree switch_blade switch_gear swivel_eye sword_bearer sword_bill sword_fishing sword_stick
+    table_cloth table_spoon table_top table_ware tag_lock tag_rag tag_sore tail_band tail_first
+    tail_foremost tail_gate tail_head tail_lamp tail_pin tail_pipe tail_race tail_spin tail_stock
+    tail_wind tale_bearer tale_carrier tale_teller tan_bark tan_works tangle_foot tank_ship tap_hole
+    tap_net tap_room tap_root tape_string taper_bearer tar_brush tar_pot tar_works task_setter tax_eater
+    tax_gatherer tax_paid tax_payer taxi_auto taxi_bus taxi_cab taxi_meter taxi_stand tea_cake tea_cart
+    tea_cup tea_dish tea_kettle tea_pot tea_room tea_spoon tea_taster teen_age teen_ager terra_mara
+    theater_goer thorn_bill thorn_tail thorough_bred thorough_fare thorough_going thorough_paced
+    thorough_pin thrall_born thrall_dom thread_bare throat_band throat_latch throat_strap thumb_mark
+    thumb_nail thumb_print thumb_screw thumb_stall thumb_string thumb_tack thunder_bearer thunder_blast
+    thunder_bolt thunder_clap thunder_cloud thunder_head thunder_peal thunder_shower thunder_storm
+    tide_head tide_mark tide_race tide_waiter tiger_eye tile_works tile_wright timber_head timber_jack
+    timber_line timber_wright time_card time_frame time_keeper time_outs time_piece time_pleaser
+    time_saver time_server time_table time_taker time_worn tin_foil tin_horn tin_man tin_plate tin_pot
+    tin_type tit_bit tit_mouse tithe_book tithe_payer tithe_right title_holder toad_fish toad_stool
+    toe_cap toe_hold toe_nail toe_plate toil_worn toll_bar toll_gate toll_gatherer toll_house toll_taker
+    tom_boy tom_cat tom_foolery tommy_rot tongue_play tongue_shot tongue_sore tongue_tip tool_box
+    tool_builder tool_head tool_holding tool_kit tool_mark tool_plate tool_setter tool_shed tool_slide
+    tool_stock tooth_ache tooth_brush tooth_drawer tooth_paste tooth_pick tooth_plate tooth_powder
+    tooth_wash top_cap top_coat top_flight top_full top_gallant top_kick top_knot top_liner top_mast
+    top_notch top_rail top_rope top_sail top_soil torch_bearer torch_lighted torch_lit toss_pot tow_boat
+    tow_head tow_line tow_mast tow_path tow_rope town_folk town_gate town_ship town_site towns_fellow
+    towns_people toy_town track_barrow track_hound track_layer track_walker trade_mark trail_blazer
+    trail_breaker train_bearer train_bolt train_line train_shed train_sick tram_car tram_road trap_door
+    trap_fall trap_shoot tread_mill tread_wheel tree_nail tree_scape tree_top tri_state trip_hammer
+    trip_wire triple_fold triple_tree troop_ship trouble_maker trouble_shooter truce_breaker truck_driver
+    trunk_nose trust_buster trust_worthy truth_teller tube_head tube_works tug_boat turtle_dove
+    turtle_neck twin_born twin_fold type_case type_cast type_face type_foundry type_script van_guard
+    van_pool vice_regal vice_royal view_finder view_point vine_dresser vine_stalk wage_worker waist_band
+    waist_cloth waist_coat waist_line wall_board wall_eyed wall_flower wall_paper war_fare war_head
+    war_horse war_monger war_path war_plane war_ship ward_robe ward_ship waste_basket waste_land
+    waste_paper waste_word water_bank water_bloom water_buck water_color water_craft water_dog water_drop
+    water_finder water_flood water_front water_gate water_head water_hole water_horse water_leaf
+    water_locked water_log water_mark water_melon water_pot water_power water_proofing water_quake
+    water_scape water_shed water_shoot water_spout water_wall water_worn watt_meter wave_form wave_guide
+    wave_length wave_mark wave_meter wax_bill wax_chandler way_bill way_farer way_fellow way_going
+    way_laid way_lay way_mark way_post way_worn weak_handed weak_mouthed weather_break weather_cock
+    weather_glass weather_proofing weather_strip weather_worn web_foot web_master web_site weed_hook
+    weed_killer week_day week_end weigh_bridge weigh_lock weigh_shaft whale_bone whale_ship wharf_head
+    wheat_ear wheat_grower wheat_stalk wheel_band wheel_barrow wheel_base wheel_chair wheel_horse
+    wheel_race wheel_spin wheel_wright which_soever whip_cord whip_crack whip_post whip_saw whip_socket
+    whip_staff whip_stalk whip_stall whip_stick whip_stitch whip_stock whipper_snapper whirl_blast
+    whirl_pool whirl_wind whisk_broom whole_sale wicket_keeper wicket_keeping widow_hood will_power
+    window_pane window_sill wine_glass wine_growing wine_pot wine_taster wine_vat wing_beat wing_bow
+    wing_cut wing_handed wing_nut wing_span wing_tip winter_feed winter_kill winter_tide wire_bar
+    wire_dancer wire_draw wire_hair wire_photo wire_puller wire_spun wire_walker wire_works witch_craft
+    woe_begone woe_worn wolf_hound woman_folk woman_hood woman_kind wonder_land wonder_strong wooden_head
+    wool_fell wool_gatherer wool_growing wool_head wool_pack wool_press wool_shearer wool_shed wool_sorter
+    wool_stock wool_washer wool_wheel word_book word_list word_play word_smith work_force work_place
+    world_beater worm_hole worm_seed worm_wood wring_bolt wring_staff wrist_band wrist_bone wrist_drop
+    wrist_fall wrist_lock wrist_watch wry_bill wry_neck yard_arm yard_stick yaw_meter year_book year_day
+    year_end yester_day yester_year yoke_fellow yoke_mating zero_axial zip_lock
+  `) { solid[text.replace(pair, "_", " ", 1)] = true }
+  // After one of these, an “s” makes a verb: “if a fire breaks out”.
+  verbs := {}
+  for word in text.fields(`
+    beat blow break bring burn catch close come cover cut draw drift drop fall fire flood flow give go grow guard hold keep land lead let
+    light load make mark melt move open pack pass pay pile play power press pull push rest ride ring rise roll run sail set shed shine shoot show sit
+    slide slip speed spill split spread stand start stick stop strike swing take tie touch track turn wait wake walk wash watch wear wind work
+  `) { verbs[word] = true }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("[A-Za-z]+", scope, -1)
+  if found {
+    for i, m in found {
+      if i == 0 { continue }
+      before := found[i-1][0]
+      if m[0].begin != before.end + 1 || scope[before.end] != ' ' { continue }
+      // Two capitals make a name, such as Key West.
+      if m[0].text != text.to_lower(m[0].text) { continue }
+      if before.begin > 0 && text.contains("-_/.@’'", scope[before.begin-1:before.begin]) { continue }
+      if m[0].end < len(scope) && text.contains("-_/", scope[m[0].end:m[0].end+1]) { continue }
+      pair := text.to_lower(before.text) + " " + m[0].text
+      known := solid[pair] || (text.has_suffix(pair, "s") && solid[pair[:len(pair)-1]] && !verbs[m[0].text[:len(m[0].text)-1]])
+      if !known { continue }
+      joined := before.text + m[0].text
+      matches = append(matches, {begin: before.begin, end: m[0].end, args: [joined, before.text + " " + m[0].text], fix: joined})
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      Keep house plants by the river bank. Flower pots, too.
+    contains:
+      - "Write 'houseplants', not 'house plants'"
+      - "Write 'riverbank', not 'river bank'"
+      - "Write 'Flowerpots', not 'Flower pots'"
+  - name: clean
+    input: |
+      Keep houseplants by the riverbank. A single tree, and the sun sets late. We drove to Key West.
+    want: ''
+  - name: a noun and its verb
+    input: |
+      If a fire breaks out, the house holds 40 people. When the snow melts, the water floods the path.
+    want: ''
+  - name: what the first word does
+    input: |
+      Air flows through the shed, snow drifts against it, and water powers the mill.
+    want: ''

@@ -61,7 +61,7 @@ export type SkeletonShape = NonNullable<SkeletonVariants['shape']>
 
 const size = (value: number | string | undefined) => (typeof value === 'number' ? `${value}px` : value)
 
-/** Props for Skeleton: `span` props, `render`, the shape, its size and the color axes. */
+/** Props for Skeleton: `span` props, `render`, the shape, its size, and the color axes. */
 export type SkeletonProps = useRender.ComponentProps<'span'> & {
   /**
    * `text` (default): words, one line of whatever type it is set in. `box`
@@ -125,7 +125,7 @@ export function Skeleton(props: SkeletonProps) {
   })
 }
 
-/** Props for SkeletonText: `span` props, `render`, the lines and the color axes. */
+/** Props for SkeletonText: `span` props, `render`, the lines, and the color axes. */
 export type SkeletonTextProps = Omit<SkeletonProps, 'shape' | 'width' | 'height' | 'children'> & {
   /** How many lines it usually runs to. Default 3. Not used with `children`. */
   lines?: number
@@ -177,7 +177,7 @@ export function SkeletonText(props: SkeletonTextProps) {
 /** How long a load takes before it is worth saying. */
 const SAY_AFTER_MS = 1000
 
-/** Props for SkeletonGroup: `div` props, `render` and the words that say what is loading. */
+/** Props for SkeletonGroup: `div` props, `render`, and the words that say what is loading. */
 export type SkeletonGroupProps = useRender.ComponentProps<'div'> & {
   /**
    * Required. What is loading, for assistive technology: "Loading your
@@ -189,7 +189,7 @@ export type SkeletonGroupProps = useRender.ComponentProps<'div'> & {
 /**
  * Everything that loads together. Its children are laid out as if it were not
  * there, so it can go wherever the loaded content will. Nobody can focus,
- * press or be read what is in it.
+ * press, or be read what is in it.
  *
  * Render the content in its place once it has loaded, or an Empty State if
  * there is none, or an Alert if it failed.

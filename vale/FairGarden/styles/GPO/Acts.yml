@@ -1,0 +1,19 @@
+# Rule 3.42: the short title of an act takes capitals, “Act” too.
+extends: existence
+message: "Write 'Act' in the title of a law, not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=(?:[A-Z][a-z]+\s){2,4})act\b(?=[,.;)]|\s(?:of\s(?:19|20)\d\d|requires|says|was\spassed|applies|protects|covers)\b)'
+tests:
+  - name: fires
+    input: |
+      The Clean Air act of 1970, and the Fair Housing act, apply.
+    contains:
+      - "not 'act'"
+  - name: clean
+    input: |
+      The Clean Air Act of 1970 applies. The act protects us. The Board acts.
+    want: ''

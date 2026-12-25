@@ -81,7 +81,7 @@ CheckboxKindContext.displayName = 'CheckboxKindContext'
 
 /**
  * Props for Checkbox: Base UI Checkbox.Root props (on the box) plus the
- * kind, color axes and the row's content. `className` goes on the row.
+ * kind, color axes, and the row's content. `className` goes on the row.
  */
 export type CheckboxProps = Omit<
   BaseCheckbox.Root.Props,
@@ -89,18 +89,18 @@ export type CheckboxProps = Omit<
 > & {
   /**
    * `standard` (default): box plus label. `card`: the option card, a
-   * bordered row with an optional thumbnail, caps title and right-aligned
+   * bordered row with an optional thumbnail, caps title, and right-aligned
    * value. `ledger`: the box at the end of a dotted leader row. Inside a
    * CheckboxGroup the group's kind is the default.
    */
   kind?: CheckboxVariants['kind']
   /**
-   * Primary Radix scale: box edge, label and focus ring. Never defaulted;
+   * Primary Radix scale: box edge, label, and focus ring. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: CheckboxVariants['primary']
   /**
-   * Secondary Radix scale: the checked fill, mark and edge through
+   * Secondary Radix scale: the checked fill, mark, and edge through
    * --role-select. Omitted, it inherits the scope (green by default). Never
    * the danger scale, even in an error.
    */
@@ -117,7 +117,7 @@ export type CheckboxProps = Omit<
   /** `card` only: an optional thumbnail (an `img`), shown after the box. */
   thumb?: React.ReactNode
   /**
-   * `card` and `ledger`: the value, such as a price ("+ $75.00") or a
+   * `card` and `ledger`: the value, such as a price ("+ $75") or a
    * quantity blank. Right-aligned on a card; before the box on a ledger row.
    */
   valueLabel?: React.ReactNode
@@ -134,7 +134,7 @@ function DisabledEdge() {
 /**
  * A Base UI Checkbox inside its own label row, so the whole row is the hit
  * target. The ✓ and the indeterminate bar are drawn at --border-size-2
- * with round caps; checked is a --role-select fill, the mark and a 3 px
+ * with round caps; checked is a --role-select fill, the mark, and a 3 px
  * edge, never fill alone. Use it for independent yes/no choices or
  * inside a CheckboxGroup; an instant setting is a Switch.
  */

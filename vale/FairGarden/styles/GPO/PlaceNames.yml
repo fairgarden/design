@@ -1,0 +1,40 @@
+# Rules 5.20 and 8.6: a place keeps the name the Board on Geographic Names gives it,
+# nearly always without an apostrophe.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bHarper[''’]s(?=\sFerry\b)': 'Harpers'
+  '\bHell[''’]s(?=\s(?:Canyon|Gate)\b)': 'Hells'
+  '\bPike[''’]s(?=\sPeak\b)': 'Pikes'
+  '\bDevil[''’]s(?=\s(?:Tower|Lake)\b)': 'Devils'
+  '\bWood[''’]s(?=\sHole\b)': 'Woods'
+  '\bGovernor[''’]s(?=\sIsland\b)': 'Governors'
+  '\bRandall[''’]s(?=\sIsland\b)': 'Randalls'
+  '\bRiker[''’]s(?=\sIsland\b)': 'Rikers'
+  '\bHunt[''’]s(?=\sPoint\b)': 'Hunts'
+  '\bGlen[''’]s(?=\sFalls\b)': 'Glens'
+  '\bTom[''’]s(?=\sRiver\b)': 'Toms'
+  '\bKing[''’]s(?=\s(?:County|Point|Canyon)\b)': 'Kings'
+  '\bQueen[''’]s(?=\s(?:County|Village|Boulevard)\b)': 'Queens'
+  '\bSnedeker[''’]s(?=\sLanding\b)': 'Snedekers'
+  '\bMarthas(?=\sVineyard)': 'Martha’s'
+  '\bSt\.\sElizabeth[\''’]s(?=\sHospital)': 'St. Elizabeths'
+  '\bSaint(?=\s(?:Louis|Paul),\sM[ON])': 'St.'
+  '\bPittsburg(?=,\sPA|,\sPennsylvania)': 'Pittsburgh'
+tests:
+  - name: fires
+    input: |
+      Take the ferry to Governor’s Island, or drive to Pike’s Peak.
+    contains:
+      - "Write 'Governors'"
+      - "Write 'Pikes'"
+  - name: clean
+    input: |
+      Take the ferry to Governors Island, or to Martha’s Vineyard. The governor’s island is small.
+    want: ''

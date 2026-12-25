@@ -1,0 +1,20 @@
+# Rule 12.21: a number below 100 before a modifier with a figure in it is a word:
+# “two 5-gallon pails”.
+extends: existence
+message: "Write the first number of '%s' as a word: 'two 5-gallon pails'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![\w.,/$-])\d{1,2}\s\d+-(?:gallon|inch|foot|pound|day|week|month|year|hour|minute|mile|acre|ounce|quart|percent|by)\b'
+tests:
+  - name: fires
+    input: |
+      Bring 2 5-gallon pails.
+    contains:
+      - "first number of '2 5-gallon'"
+  - name: clean
+    input: |
+      Bring two 5-gallon pails.
+    want: ''

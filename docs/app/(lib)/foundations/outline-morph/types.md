@@ -20,7 +20,7 @@ type ReturnValue = boolean;
 
 The overlay the morph animates: an empty 2 px frame (the popup's own
 weight and color, read at run time), absolutely positioned, hidden
-unless a morph runs, `aria-hidden` and never hit-tested.
+unless a morph runs, `aria-hidden`, and never hit-tested.
 
 **OutlineMorphFrame Props:**
 
@@ -37,10 +37,10 @@ tested, so the engine measures in viewport coordinates as they are.
 
 **OutlineMorphLayer Props:**
 
-| Prop      | Type              | Default | Description                                                                                      |
-| :-------- | :---------------- | :------ | :----------------------------------------------------------------------------------------------- |
-| children  | `React.ReactNode` | -       | The `OutlineMorphFrame`.                                                                         |
-| className | `string`          | -       | Extra class names, added after the module's own (e.g. a `z-index` other than the modal layer's). |
+| Prop      | Type              | Default | Description                                                                                         |
+| :-------- | :---------------- | :------ | :-------------------------------------------------------------------------------------------------- |
+| children  | `React.ReactNode` | -       | The `OutlineMorphFrame`.                                                                            |
+| className | `string`          | -       | Extra class names, added after the module's own (such as a `z-index` other than the modal layer's). |
 
 ### OutlineMorphTail
 
@@ -56,10 +56,10 @@ popup without a tail never shows it.
 
 **OutlineMorphTail Props:**
 
-| Prop      | Type              | Default | Description                                                                                       |
-| :-------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------ |
-| children  | `React.ReactNode` | -       | The same drawing as the popup's tail (e.g. `OverlayTail`), its fill and stroke answering the cap. |
-| className | `string`          | -       | The adopter's class: the tail's size, and its rotation per `data-side` as the popup's own tail.   |
+| Prop      | Type              | Default | Description                                                                                          |
+| :-------- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------- |
+| children  | `React.ReactNode` | -       | The same drawing as the popup's tail (such as `OverlayTail`), its fill and stroke answering the cap. |
+| className | `string`          | -       | The adopter's class: the tail's size, and its rotation per `data-side` as the popup's own tail.      |
 
 ### useOutlineMorph
 
@@ -74,7 +74,7 @@ shows in the same frame the overlay goes), else on the edge.
 Wire three refs: `sourceRef` on the trigger (several triggers may share
 one popup; the one marked open is used), `targetRef` on the popup,
 and `frameRef` on an `OutlineMorphFrame` rendered as the popup's sibling
-inside the element that positions it (e.g. Base UI's Positioner), so the
+inside the element that positions it (such as Base UI's Positioner), so the
 frame is out of flow and moves with the popup. The popup's CSS must
 answer `[data-outline-morph]`: its border takes its face color and its
 own enter and exit transition is dropped.
@@ -104,7 +104,7 @@ type OUTLINE_MORPH_ATTRIBUTE = 'data-outline-morph';
 ### OUTLINE_MORPH_PENDING_ATTRIBUTE
 
 The popup's attribute while an open waits for its placement (a frame or
-two, at most PLACEMENT\_FRAMES): the foundation's CSS holds the popup
+two, at most PLACEMENT_FRAMES): the foundation's CSS holds the popup
 clipped away meanwhile (still focusable, as Base UI moves focus in during
 the wait), a discrete hold, so it never paints unclipped before the morph
 starts. A timeout removes it and the popup shows at once.
@@ -115,7 +115,7 @@ type OUTLINE_MORPH_PENDING_ATTRIBUTE = 'data-outline-morph-pending';
 
 ### OUTLINE_MORPH_PROPERTY
 
-The app-wide (and per-subtree) switch: `none` on the trigger or the popup
+The switch, for the whole app or a subtree: `none` on the trigger or the popup
 (inherited, so `:root` turns every morph off) leaves every popup its own
 open and close. Read at each open and close.
 
@@ -150,7 +150,7 @@ Props for `OutlineMorphLayer`.
 
 ```typescript
 type OutlineMorphLayerProps = {
-  /** Extra class names, added after the module's own (e.g. a `z-index` other than the modal layer's). */
+  /** Extra class names, added after the module's own (such as a `z-index` other than the modal layer's). */
   className?: string;
   /** The `OutlineMorphFrame`. */
   children?: React.ReactNode;
@@ -202,7 +202,7 @@ type OutlineMorphTailProps = {
   ref: (element: HTMLElement | null) => void;
   /** The adopter's class: the tail's size, and its rotation per `data-side` as the popup's own tail. */
   className?: string;
-  /** The same drawing as the popup's tail (e.g. `OverlayTail`), its fill and stroke answering the cap. */
+  /** The same drawing as the popup's tail (such as `OverlayTail`), its fill and stroke answering the cap. */
   children?: React.ReactNode;
 };
 ```

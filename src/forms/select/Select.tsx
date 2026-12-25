@@ -106,7 +106,7 @@ function flatten<Value>(items: SelectItems<Value> | undefined): readonly SelectO
 
 type RootProps<Value> = Omit<BaseSelect.Root.Props<Value, false>, 'items' | 'children' | 'multiple'>
 
-/** Props for Select: Base UI Select.Root props plus the options, variant and color axes. */
+/** Props for Select: Base UI Select.Root props plus the options, variant, and color axes. */
 export type SelectProps<Value = string> = RootProps<Value> & {
   /**
    * The options (or titled groups). Rendered as items unless `children`
@@ -122,7 +122,7 @@ export type SelectProps<Value = string> = RootProps<Value> & {
   /** Names the trigger when no visible label exists. Prefer a `FieldLabel`. */
   'aria-label'?: string
   /**
-   * Primary Radix scale: trigger edge, value, chevron and focus ring. Never
+   * Primary Radix scale: trigger edge, value, chevron, and focus ring. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: SelectVariants['primary']

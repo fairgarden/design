@@ -1,0 +1,21 @@
+# Rules 3.24 and 8.56: a season takes no capital, with a year or without.
+extends: existence
+message: "Write '%s' with a small letter: a season takes no capital."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:in|this|last|next|each|every|by|until|since|the|early|late|of|for|and|or)\s)(?:Spring|Summer|Autumn|Fall|Winter)\b(?!\s[A-Z])'
+  - '\b(?:Spring|Summer|Autumn|Fall|Winter)(?=\s(?:19|20)\d\d\b)'
+tests:
+  - name: fires
+    input: |
+      We plant in the Spring. The Fall 2026 census.
+    contains:
+      - "Write 'Spring'"
+      - "Write 'Fall'"
+  - name: clean
+    input: |
+      We plant in the spring, and meet on the first Monday of April. Fall is for bulbs.
+    want: ''

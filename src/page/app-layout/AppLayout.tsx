@@ -63,7 +63,7 @@ type AppLayoutVariants = VariantProps<typeof appLayout>
 /** How wide a page is: a step on the way somewhere, a page of text and forms, or an editor. */
 export type AppLayoutWidth = NonNullable<AppLayoutVariants['width']>
 
-/** Props for AppLayout: `div` props, the frame's slots, the page's width, the page ground and the color axes. */
+/** Props for AppLayout: `div` props, the frame's slots, the page's width, the page ground, and the color axes. */
 export type AppLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
     /**
      * The site header: a `NavigationBar` with `wide`, whose `drawer` is an
@@ -90,7 +90,7 @@ export type AppLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'
      * What stands in for the next page while it is on its way, such as its
      * title over Skeletons. It shows as far down the window as that page
      * will begin, wherever the reader has scrolled to, and no further than
-     * the window's foot. The page being left stays mounted under it, unseen
+     * the window's foot. The page being left stays mounted under it. It is unseen
      * and `inert`, so what was typed there is still there if they turn back;
      * the `footer` goes out of sight with it. Focus that was in that page
      * goes to `main`. Leave it out once the page is there.
@@ -100,14 +100,14 @@ export type AppLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'
     footer?: React.ReactNode
     /**
      * How wide the page is, between equal margins: `text` (default), 48 rem,
-     * for text, lists and forms; `wide`, 76 rem, for an editor with its
+     * for text, lists, and forms; `wide`, 76 rem, for an editor with its
      * preview beside it, though beside a `sidebar` the frame has no more
      * than 1080 px for it; `step`, 30 rem in the middle, for the one thing
      * somebody has to do before anything else, with no `sidebar`. For
      * another width, set `--fgd-page-width` on the layout.
      */
     width?: AppLayoutVariants['width']
-    /** The page ground: the scope's, else `paper`; `paper`, `white` or the app's one pastel. */
+    /** The page ground: the scope's, else `paper`; `paper`, `white`, or the app's one pastel. */
     preset?: PageGroundPreset
     /** The `main` element's id, the skip link's target. Default "main". */
     mainId?: string
@@ -242,7 +242,7 @@ export type AppLayoutDrawerProps = Omit<NavDrawerProps, 'nav' | 'sections' | 'ch
  * `sidebar`. Put it in the header's `drawer` slot: the Navigation Bar shows
  * its menu Button below --fgd-nav-inline-n-above, exactly where the sidebar
  * column is absent. Leave it out with the `sidebar`, on a page that has
- * none. It moves focus, traps it, closes and returns it as the `NavDrawer`
+ * none. It moves focus, traps it, closes, and returns it as the `NavDrawer`
  * does. Where scripting is off, a link in the Button's place shows the
  * sidebar at the top of the page, and another closes it, leaving the page
  * where it is.

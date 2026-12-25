@@ -1,0 +1,41 @@
+# Rules 10.5 and 12.9 l: the word “percent” after a figure, in running text.
+extends: existence
+message: "Write '%s' with the word 'percent' in a sentence. The sign is for tables and data."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+scope: sentence & ~table & ~heading
+# A figure alone, in parentheses, or after a label is data.
+tokens: ['(?!(?<=(?:\A|\(|:\s?)[+−-]?\s?(?:(?:\d+(?:\.\d+)?|\*+)\s?%?\s?[–-]\s?)?(?:\d+(?:\.\d+)?|\*+)?)(?:\d+(?:\.\d+)?|\*+)?\s?%(?:\s?[–-]\s?(?:\d+(?:\.\d+)?|\*+)\s?%)?(?:\)|\s*\Z))(?:(?<![\d.])\d+(?:\.\d+)?|(?<=\*{3}))\s?%(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))']
+action:
+  name: edit
+  params: [regex, ' ?%', ' percent']
+tests:
+  - name: fires
+    input: Attendance rose 12% in May.
+    contains: "Write '12%' with the word 'percent'"
+  - name: clean
+    input: Attendance rose 12 percent in May.
+    want: ''
+  - name: clean with straight marks
+    input: |
+      The badge reads "Save 10%" and "10%".
+    want: ''
+  - name: with straight marks
+    input: |
+      Dues rose 10% for "new" members.
+    contains: '10%'
+  - name: a value alone
+    input: |
+      50%
+
+      5 of 10 (50%)
+    want: ''
+  - name: a label and its value
+    input: |
+      Zoom: 50%
+
+      +5%
+
+      5%–10%
+    want: ''

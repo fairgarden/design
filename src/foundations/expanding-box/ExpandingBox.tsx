@@ -229,7 +229,7 @@ export function ExpandingBox(props: ExpandingBoxProps): React.JSX.Element {
 }
 
 /**
- * The main piece (trigger: icon, label and shortcut hint; dialog: the input
+ * The main piece (trigger: icon, label, and shortcut hint; dialog: the input
  * row). Rides the start edge. Renders the box's `as`.
  */
 export function ExpandingBoxMain(props: ExpandingBoxPartProps): React.JSX.Element {

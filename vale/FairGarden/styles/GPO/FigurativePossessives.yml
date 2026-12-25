@@ -1,0 +1,29 @@
+# Rule 6.50: a compound with an apostrophe that isn't meant literally takes a
+# hyphen, as in “bull’s-eye”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  '\bbull[''’]s\seye\b': 'bull’s-eye'
+  '\bcat[''’]s\seye\b': 'cat’s-eye'
+  '\bcat[''’]s\spaw\b': 'cat’s-paw'
+  '\bcat[''’]s\scradle\b': 'cat’s-cradle'
+  '\bcrow[''’]s\snest\b': 'crow’s-nest'
+  '\bcrow[''’]s\sfoot\b': 'crow’s-foot'
+  '\bbird[''’]s\seye(?=\sview)': 'bird’s-eye'
+tests:
+  - name: fires
+    input: |
+      A bird’s eye view of the garden, right in the bull’s eye.
+    contains:
+      - "Write 'bird’s-eye'"
+      - "Write 'bull’s-eye'"
+  - name: clean
+    input: |
+      A bird’s-eye view of the garden, and a bird’s nest.
+    want: ''

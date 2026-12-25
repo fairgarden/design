@@ -1,0 +1,15 @@
+# Rule 12.16: a sentence doesn't begin with a figure.
+extends: existence
+message: "Spell out '%s', or put another word first: a sentence doesn't begin with a figure."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+scope: sentence & ~table & ~heading & ~list
+tokens: ['\A\$?(?!\d+(?:\.\d+)*\.\s)\d[\d,.]*(?=\s[A-Za-z]+\s[a-z]+\s.{12,}[.!?]$)']
+tests:
+  - name: fires
+    input: The gate opened. 24 people came to the first work day of spring.
+    contains: "Spell out '24'"
+  - name: clean
+    input: The gate opened. Twenty-four people came to the first work day of spring.
+    want: ''

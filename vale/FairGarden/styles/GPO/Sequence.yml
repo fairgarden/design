@@ -1,0 +1,21 @@
+# Rule 3.10: a common noun before a number or a letter is no name, so “see section
+# 3”, “appendix C”, “room 4”.
+extends: existence
+message: "Write '%s' with a small letter: a number doesn't make it a name."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z,;(]\s)(?:Section|Chapter|Appendix|Article|Table|Figure|Schedule|Room|Page|Paragraph|Amendment|Part|Exhibit|Plate|Volume|Book|Phase|Step|Class|Ward|Rule|Group|Item|Level|Plot|Row)(?=\s(?:\d+|[IVXL]+|[A-Z])\b(?!:|\.—))'
+tests:
+  - name: fires
+    input: |
+      See Section 3 of the plan, and Appendix C.
+    contains:
+      - "Write 'Section' with"
+      - "Write 'Appendix' with"
+  - name: clean
+    input: |
+      See section 3 of the plan, and appendix C. Section 3 is about water.
+    want: ''

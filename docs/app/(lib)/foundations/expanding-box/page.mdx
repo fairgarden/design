@@ -21,9 +21,9 @@ import {
 
 The [Search Dialog](../../overlays/search-dialog/page.mdx) is built on it, and most apps never need more than that. For an ordinary popup, the [Outline Morph](../outline-morph/page.mdx) is already on.
 
-The box has no behavior of its own. Render two, the trigger’s (`collapsed`) and the panel’s, under one name from `useExpandingBoxName()`, and keep exactly one of them `active`. Swap them inside `startExpandingTransition(update, { direction })`, and the browser animates one into the other with View Transitions.
+The box has no behavior of its own. Render two, the trigger's (`collapsed`) and the panel's, under one name from `useExpandingBoxName()`, and keep exactly one of them `active`. Swap them inside `startExpandingTransition(update, { direction })`, and the browser animates one into the other with View Transitions.
 
-Each pair takes a name of its own, so each moves by itself. `primary` recolors the edges, the face and the focus ring.
+Each pair takes a name of its own, so each moves by itself. `primary` recolors the edges, the face, and the focus ring.
 
 ## The morph
 
@@ -39,22 +39,22 @@ Select the trigger to open the panel, then press Escape or Close to shrink it ba
 
 ## Reduced motion and fallbacks
 
-Under reduced motion, or in a browser that can’t do this, `startExpandingTransition` runs the update at once and the panel appears in place. You can add an animation of your own there, as the Search Dialog does. The promise it returns resolves when the morph ends, or straight away when there is none, and it never rejects.
+Under reduced motion, or in a browser that can't do this, `startExpandingTransition` runs the update at once and the panel appears in place. You can add an animation of your own there, as the Search Dialog does. The promise it returns resolves when the morph ends, or straight away when there is none, and it never rejects.
 
 While a morph runs, `<html>` carries `data-fgd-expanding="open"` or `"close"`. Use it to turn off an animation of your own that would run at the same time. The rules it needs come with `utils/global.css`.
 
 ## How the morph works
 
-The frame is made of nine pieces: four corners, four edges and the face between them. While a box is active, each piece carries a `view-transition-name` of its own, so two boxes on a page never mix.
+The frame is made of nine pieces: four corners, four edges, and the face between them. While a box is active, each piece carries a `view-transition-name` of its own, so two boxes on a page never mix.
 
 - **The corners** move and never scale, so they stay crisp.
 - **The four edges** stretch only along their length, and the face stretches between them.
 - **`ExpandingBoxMain`** moves with the start edge, and the one element marked `expandingBoxParts.end` with the end edge.
-- **`ExpandingBoxExtra`** grows out of the trigger’s empty extra.
+- **`ExpandingBoxExtra`** grows out of the trigger's empty extra.
 
 Each piece shows its new state from the first frame on, and the page behind it stays as it is. Opening takes 333 ms on a curve that never overshoots (`--fgd-duration-expand`, `--fgd-ease-expand`), and closing 200 ms (`--fgd-duration-disclosure`).
 
-The box takes the panel’s color as it starts to open, and keeps it until it has closed. Then the trigger eases back to its own. `sheet` marks a dialog’s box that is a full sheet below 768 px, where the panel sets its own margins.
+The box takes the panel's color as it starts to open, and keeps it until it has closed. Then the trigger eases back to its own. `sheet` marks a dialog's box that is a full sheet below 768 px, where the panel sets its own margins.
 
 ## System
 
@@ -62,11 +62,11 @@ The box takes the panel’s color as it starts to open, and keeps it until it ha
 
 <Rule id="EXPANDING-BOX-1">**Use it where a control and what it opens are one box.** A search field that becomes its own dialog is one. What any other control opens has the [Outline Morph](../outline-morph/page.mdx), and what unfolds in place is a [Collapsible](../../disclosure/collapsible/page.mdx).</Rule>
 
-<Rule id="EXPANDING-BOX-2">**Both boxes have the same corner and the same edge.** That is `--radius-2-25` and `--border-size-2`, on a `--primary1` face. Only the edge’s color tells them apart: `--role-rule` closed, `--primary12` under a pointer and open.</Rule>
+<Rule id="EXPANDING-BOX-2">**Both boxes have the same corner and the same edge.** That is `--radius-2-25` and `--border-size-2`, on a `--primary1` face. Only the edge's color tells them apart: `--role-rule` where it is closed, and `--primary12` under a pointer and where it is open.</Rule>
 
 <Rule id="EXPANDING-BOX-3">**Only geometry moves.** The pieces travel and stretch. None of them fades, and no line changes its weight on the way.</Rule>
 
-<Rule id="EXPANDING-BOX-4">**The focus ring waits for the box to land.** It doesn’t travel with the frame. After a close it stays hidden for 200 ms, then shows on the trigger.</Rule>
+<Rule id="EXPANDING-BOX-4">**The focus ring waits for the box to land.** It doesn't travel with the frame. After a close it stays hidden for 200 ms, then shows on the trigger.</Rule>
 
 <Rule id="EXPANDING-BOX-5">**On a phone the open box keeps its frame.** Below 768 px its owner insets it by the page margin. It is never a square sheet that fills the screen.</Rule>
 

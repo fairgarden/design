@@ -18,7 +18,7 @@ import styles from './sticker.module.css'
 /*
  * Sticker (§6.5, §6.12, §6.14): the die-cut halo. Hand art with an
  * 8 px `--primary1` halo around its merged silhouette, which separates the
- * art from any ground without shadow, alpha or blur. Decorative
+ * art from any ground without shadow, alpha, or blur. Decorative
  * (`aria-hidden`); at most one per scene; sizes S and L only; never on a
  * photograph.
  *
@@ -36,7 +36,7 @@ import styles from './sticker.module.css'
  * - States: static.
  * - Parts: base (the sized box), art (the SVG), the scope (the nested
  *   Ground, an SVG group; no class of its own), halo (the asset's
- *   pre-expanded halo path, `--primary1`), line (the line art in
+ *   halo path, already expanded, `--primary1`), line (the line art in
  *   `--role-heading`: strokes at the silhouette weight, ink fills through
  *   `fill="currentColor"`), detail (interior lines at the lighter weight;
  *   `StickerDetail`).
@@ -74,7 +74,7 @@ type StickerVariants = VariantProps<typeof sticker>
 /** The two native sticker sizes: S 152 px, L 312 px. */
 export type StickerSize = 's' | 'l'
 
-/** Props for Sticker: `span` props, `render`, the art, the size, `bare` and the color axes. */
+/** Props for Sticker: `span` props, `render`, the art, the size, `bare`, and the color axes. */
 export type StickerProps = Omit<useRender.ComponentProps<'span'>, 'children'> & {
   /**
    * The asset's viewBox, drawn at its native size: `0 0 152 152` for S,
@@ -82,9 +82,9 @@ export type StickerProps = Omit<useRender.ComponentProps<'span'>, 'children'> & 
    */
   viewBox: string
   /**
-   * The halo layer: the asset's pre-expanded path, 8 px (`--fgd-space-halo`)
+   * The halo layer: the asset's path, already expanded by 8 px (`--fgd-space-halo`)
    * outside every part, merged into one silhouette with rounded concave
-   * bridges and no sharp outer corners. Never a runtime stroke, outline or
+   * bridges and no sharp outer corners. Never a runtime stroke, outline, or
    * blur. Filled `--primary1`; no edge, ever. Ignored with `bare`.
    */
   halo?: React.ReactNode
@@ -116,11 +116,11 @@ export type StickerProps = Omit<useRender.ComponentProps<'span'>, 'children'> & 
 }
 
 /**
- * A sticker: pass the asset's `viewBox`, its pre-expanded `halo` path
+ * A sticker: pass the asset's `viewBox`, its `halo` path,
  * and its line art as children. It declares its own `white` scope, so the
  * same asset looks identical on every ground within a mode: a face that
- * follows the page mode on a page ground, a light island inside a field or
- * the night band. In print the halo vanishes and the line prints black.
+ * follows the page mode on a page ground, and a light island inside a field
+ * or the night band. In print the halo vanishes and the line prints black.
  */
 export function Sticker(props: StickerProps) {
   const {

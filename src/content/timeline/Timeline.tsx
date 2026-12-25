@@ -105,12 +105,12 @@ const TimelineContext = React.createContext<TimelineContextValue>({
 })
 TimelineContext.displayName = 'TimelineContext'
 
-/** Props for Timeline: `section` props, `render`, the kind, `ongoing` and the color axes. */
+/** Props for Timeline: `section` props, `render`, the kind, `ongoing`, and the color axes. */
 export type TimelineProps = useRender.ComponentProps<'section'> & {
   /**
    * `trail` (default): a straight dashed spine with the markers
    * (origin, waypoints, terminal, "now"). `agenda`: date heads, a scope
-   * caption and sessions led by the » marker. `date-block`: a stacked
+   * caption, and sessions led by the » marker. `date-block`: a stacked
    * date block (month / day / weekday) in a fixed key column, no spine.
    */
   kind?: TimelineKind
@@ -120,7 +120,7 @@ export type TimelineProps = useRender.ComponentProps<'section'> & {
    */
   ongoing?: boolean
   /**
-   * Primary Radix scale: markers, date keys, titles and text. Never
+   * Primary Radix scale: markers, date keys, titles, and text. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: TimelineVariants['primary']
@@ -213,13 +213,13 @@ function onScreenAndPaper(screen: React.ReactNode, paper: React.ReactNode): Reac
   )
 }
 
-/** Props for TimelineEntry: list-item props, `render`, the stage, the date key and a marker override. */
+/** Props for TimelineEntry: list-item props, `render`, the stage, the date key, and a marker override. */
 export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
   /**
    * `planned` (default): waypoint X, and say "Planned" in the date key.
    * `past`: waypoint X; the date (or "Past") carries it, never dimmed.
    * `current`: the solid "now" dot, `aria-current="step"`, and its dated
-   * label ("Today, 22 Sep 2026") in words, with a `printDate` for paper.
+   * label ("Today, September 22, 2026") in words, with a `printDate` for paper.
    */
   stage?: TimelineStage
   /**
@@ -229,8 +229,8 @@ export type TimelineEntryProps = useRender.ComponentProps<'li'> & {
    */
   date?: React.ReactNode
   /**
-   * The date key on paper, in place of `date`: "As of 22 Sep 2026" for
-   * "Today, 22 Sep 2026", since a print outlives the day.
+   * The date key on paper, in place of `date`: "As of September 22, 2026" for
+   * "Today, September 22, 2026", since a print outlives the day.
    */
   printDate?: React.ReactNode
   /**
@@ -342,18 +342,18 @@ export function TimelineText(props: TimelineTextProps) {
   })
 }
 
-/** Props for TimelineCaption: paragraph props, `render` and the words on paper. */
+/** Props for TimelineCaption: paragraph props, `render`, and the words on paper. */
 export type TimelineCaptionProps = useRender.ComponentProps<'p'> & {
   /**
-   * The words on paper, in place of the children: "● As of 22 Sep 2026" for
-   * "● Today, 22 Sep 2026", since a print outlives the day.
+   * The words on paper, in place of the children: "● As of September 22, 2026"
+   * for "● Today, September 22, 2026", since a print outlives the day.
    */
   printText?: React.ReactNode
 }
 
 /**
- * The legend line that defines the current marker, e.g. "● Today, 22 Sep
- * 2026": `typeCaption` in `--primary12`. Its `printText` prints in place of
+ * The legend line that defines the current marker, such as "● Today,
+ * September 22, 2026": `typeCaption` in `--primary12`. Its `printText` prints in place of
  * the children.
  */
 export function TimelineCaption(props: TimelineCaptionProps) {
@@ -366,13 +366,13 @@ export function TimelineCaption(props: TimelineCaptionProps) {
   })
 }
 
-/** Props for TimelineDateStack: `time` props, `render` and the three lines. */
+/** Props for TimelineDateStack: `time` props, `render`, and the three lines. */
 export type TimelineDateStackProps = Omit<useRender.ComponentProps<'time'>, 'children'> & {
-  /** The month, e.g. "Jul": `typeLabel` caps. */
+  /** The month, such as "Jul": `typeLabel` caps. */
   month: React.ReactNode
   /** The day of the month: a large data numeral. */
   day: React.ReactNode
-  /** The weekday, e.g. "Sat": `typeLabel` caps. */
+  /** The weekday, such as "Sat": `typeLabel` caps. */
   weekday?: React.ReactNode
 }
 
@@ -477,7 +477,7 @@ export function TimelineSession(props: TimelineSessionProps) {
   })
 }
 
-/** Props for TimelineSessionTitle: heading props, `render` and the pipe-joined meta. */
+/** Props for TimelineSessionTitle: heading props, `render`, and the pipe-joined meta. */
 export type TimelineSessionTitleProps = useRender.ComponentProps<'h4'> & {
   /**
    * Fields joined into the title with the serif's own pipe: "Title | Format

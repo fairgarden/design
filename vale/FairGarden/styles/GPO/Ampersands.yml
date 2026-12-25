@@ -1,0 +1,21 @@
+# Rules 9.25 and 9.28: “&” is for the name of a company. Between ordinary words it
+# is “and”.
+extends: existence
+message: "Write 'and' for '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z]{2,}\s)&(?=\s[a-z]{2,})'
+tests:
+  - name: fires
+    input: |
+      Bring gloves & water.
+    contains:
+      - "for '&'"
+  - name: clean
+    input: |
+      Bring gloves and water to Ruiz & Sons.
+    want: ''

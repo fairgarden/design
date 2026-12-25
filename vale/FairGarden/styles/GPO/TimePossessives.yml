@@ -1,0 +1,31 @@
+# Rules 6.37, 8.10 and 8.14: time spent or given takes the possessive, as in “30
+# days’ notice” and “2 weeks’ pay”.
+extends: existence
+message: "Write '%s' with an apostrophe, as in '30 days’ notice'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '(?<![\w.-])(?<!\b(?:[Aa]fter|[Ee]very|[Uu]ntil|[Bb]efore|[Oo]nce)\s)(?:[2-9]|[1-9]\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s(?:days|weeks|months|years|hours|minutes)(?=\s(?:(?:prior|advance|written|paid|unpaid|sick|additional)\s){0,2}(?:notice|pay|vacation|leave|work|labor|time|delay|rent|dues|worth|supply|wages|warning|credit|imprisonment|experience)\b)'
+  - '(?<![\w.-])(?:1|one|a)\s(?:day|week|month|year|hour)s?(?=\s(?:(?:prior|advance|written|paid|unpaid|sick|additional)\s){0,2}(?:notice|pay|vacation|leave|labor|delay|rent|dues|worth|supply|wages|warning)\b)'
+tests:
+  - name: fires
+    input: |
+      Give 30 days notice, or a month rent.
+    contains:
+      - "Write '30 days' with"
+      - "Write 'a month' with"
+  - name: clean
+    input: |
+      Give 30 days’ notice, or a month’s rent. A 30-day notice will do.
+    want: ''
+  - name: words between, and a clause that follows
+    input: |
+      Give 30 days written notice, or 30 days prior written notice.
+    contains:
+      - "'30 days'"
+  - name: a clause that follows
+    input: |
+      After 3 months work begins on the fence. Every 2 weeks work crews clear the path.
+    want: ''

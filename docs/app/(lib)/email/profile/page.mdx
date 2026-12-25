@@ -18,9 +18,9 @@ import {
 } from '@fairgarden/design/email/profile'
 ```
 
-`kind` is required: `byline`, `author`, `bio` or `team`. A portrait takes a photo’s `src`, or one or two initials as its children.
+`kind` is required: `byline`, `author`, `bio`, or `team`. A portrait takes a photo's `src`, or one or two initials as its children.
 
-What differs from the web’s [Profile](../../content/profile/page.mdx):
+What differs from the web's [Profile](../../content/profile/page.mdx):
 
 - only the name is a link, not the whole profile;
 - a `bio` stacks on a phone, wherever it is;
@@ -45,7 +45,7 @@ import { DemoEmailProfileTeam } from './demos/team'
 
 <DemoEmailProfileTeam.Title />
 
-`byline` is one line with a small portrait: “By”, the name and the date. `team` sets square photos with names and roles two to a row, and one on a phone. `author` stacks a portrait, the name and a few lines.
+`byline` is one line with a small portrait: "By", the name and the date. `team` sets square photos with names and roles two to a row, and one on a phone. `author` stacks a portrait, the name, and a few lines.
 
 <DemoEmailProfileTeam />
 
@@ -57,13 +57,13 @@ import { DemoEmailProfileTeam } from './demos/team'
 
 <Rule id="EMAIL-PROFILE-1">**An email address or a phone number is written out, and linked.** `mailto:` for the one, `tel:` for the other. There are no icon-only links, and on paper the words are the address.</Rule>
 
-<Rule id="EMAIL-PROFILE-2">**A portrait is a photo or initials, never one behind the other.** An email can’t put initials in when a photo fails. A blocked photo keeps its ring and its size, and the name is beside it.</Rule>
+<Rule id="EMAIL-PROFILE-2">**A portrait is a photo or initials, never one behind the other.** An email can't put initials in when a photo fails. A blocked photo keeps its ring and its size, and the name is beside it.</Rule>
 
 <Rule id="EMAIL-PROFILE-3">**A team photo is square, and has a `width` of 262.** That is its size two across, and what Outlook on Windows shows. On a phone it grows with its cell, so send a file of twice that or more.</Rule>
 
 </Rules>
 
-See also [Profile](../../content/profile/page.mdx) on the web, whose rules hold here too, and [EMAIL-LINK-3](../link/page.mdx#EMAIL-LINK-3) (an address is its own link’s words).
+See also [Profile](../../content/profile/page.mdx) on the web, whose rules hold here too, and [EMAIL-LINK-3](../link/page.mdx#EMAIL-LINK-3) (an address is its own link's words).
 
 ## API Reference
 
@@ -77,7 +77,7 @@ import { TypesEmailProfile, TypesEmailProfileAdditional } from './types'
 
 <TypesEmailProfile.ProfilePortrait />
 
-### ProfileDetails, ProfileName and ProfileNameLink
+### ProfileDetails, ProfileName, and ProfileNameLink
 
 <TypesEmailProfile.ProfileDetails />
 
@@ -85,7 +85,7 @@ import { TypesEmailProfile, TypesEmailProfileAdditional } from './types'
 
 <TypesEmailProfile.ProfileNameLink />
 
-### ProfileRole, ProfileBio, ProfileLinks and ProfileDate
+### ProfileRole, ProfileBio, ProfileLinks, and ProfileDate
 
 <TypesEmailProfile.ProfileRole />
 
@@ -95,7 +95,7 @@ import { TypesEmailProfile, TypesEmailProfileAdditional } from './types'
 
 <TypesEmailProfile.ProfileDate />
 
-### ProfileTeam, ProfileMember and ProfileTeamPhoto
+### ProfileTeam, ProfileMember, and ProfileTeamPhoto
 
 <TypesEmailProfile.ProfileTeam />
 

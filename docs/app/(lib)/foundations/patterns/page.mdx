@@ -12,7 +12,7 @@ import { DemoPatternBasic } from './demos/basic'
 import patterns from '@fairgarden/design/utils/pattern.module.css'
 ```
 
-Add one class to an element, or compose it into a part of your own CSS module. The marks are drawn behind the element’s content, on its ground.
+Add one class to an element, or compose it into a part of your own CSS module. The marks are drawn behind the element's content, on its ground.
 
 ```css filename=newsletter-card.module.css
 .face {
@@ -20,7 +20,7 @@ Add one class to an element, or compose it into a part of your own CSS module. T
 }
 ```
 
-There are two kinds. **Decorative** patterns (`patternDotgrid`, `patternSpeckle`, `patternSunburst`, `patternGrain`, `patternAwning`, and the `ornamentFringe` edge) are texture, and drop out in print and in forced colors. **Semantic** fills (`patternHatch*`, `patternDotscreen*`) mean something in a chart, a map or a legend. Each has a 1 px outline and prints black.
+There are two kinds. **Decorative** patterns (`patternDotgrid`, `patternSpeckle`, `patternSunburst`, `patternGrain`, `patternAwning`, and the `ornamentFringe` edge) are texture, and drop out in print and in forced colors. **Semantic** fills (`patternHatch*`, `patternDotscreen*`) mean something in a chart, a map, or a legend. Each has a 1 px outline and prints black.
 
 ## Dot grid
 
@@ -28,7 +28,7 @@ import { DemoPatternDotgrid } from './demos/dotgrid'
 
 <DemoPatternDotgrid.Title />
 
-`patternDotgrid` draws 1.5 px dots every 16 px, counted from the content’s edge, so dots land on the column’s edges. On `forest`, `night` and `amber` it is the dot field. `patternDotgridFine` (1 px dots every 8 px) shows only on high-density screens, and is the standard grid elsewhere. Add `patternPlate` on a white figure plate to draw the dots in the hairline color.
+`patternDotgrid` draws 1.5 px dots every 16 px, counted from the content's edge, so dots land on the column's edges. On `forest`, `night`, and `amber` it is the dot field. `patternDotgridFine` (1 px dots every 8 px) shows only on high-density screens, and is the standard grid elsewhere. Add `patternPlate` on a white figure plate to draw the dots in the hairline color.
 
 <DemoPatternDotgrid />
 
@@ -40,7 +40,7 @@ import { DemoPatternSpeckle } from './demos/speckle'
 
 <DemoPatternSpeckle.Title />
 
-`patternSpeckle` scatters one mark in every 16 px cell, up to 4 px off its center: mostly 2 px dots, with a few short strokes like seeds, all in the ground’s tint. Put the class on the band’s or the field’s Ground. Body text in the text ink reads on it at any size.
+`patternSpeckle` scatters one mark in every 16 px cell, up to 4 px off its center: mostly 2 px dots, with a few short strokes like seeds, all in the ground's tint. Put the class on the band's or the field's Ground. Body text in the text ink reads on it at any size.
 
 <DemoPatternSpeckle />
 
@@ -52,7 +52,7 @@ import { DemoPatternSunburst } from './demos/sunburst'
 
 <DemoPatternSunburst.Title />
 
-`patternSunburst` draws 60 dotted rays from the element’s bottom center, cut off by its edges, like a rising sun. Lay the element out so its bottom edge is 40 px below the call to action. The [CTA Block](../../page/cta-block/page.mdx)’s `sunburst` kind draws it for you.
+`patternSunburst` draws 60 dotted rays from the element's bottom center, cut off by its edges, like a rising sun. Lay the element out so its bottom edge is 40 px below the call to action. The [CTA Block](../../page/cta-block/page.mdx)'s `sunburst` kind draws it for you.
 
 The rays are 6° apart and 290 px long. Near the center their marks are 2.5 px dots, and farther out dashes of 4 to 10 px. All start on the same radii, so the dots form rings across the rays.
 
@@ -66,7 +66,7 @@ import { DemoPatternGrain } from './demos/grain'
 
 <DemoPatternGrain.Title />
 
-`patternGrain` is fine flecks, a little lighter and a little darker than the ground. It shows on the fields and the night band only. On a page ground its colors are the ground’s own.
+`patternGrain` is fine flecks, some a little lighter than the ground and some a little darker. It shows on the fields and the night band only. On a page ground its colors are the ground's own.
 
 <DemoPatternGrain />
 
@@ -90,7 +90,7 @@ import { DemoPatternFringe } from './demos/fringe'
 
 <DemoPatternFringe.Title />
 
-`ornamentFringe` goes on the night band, below the band it meets: a row of short, uneven ticks hangs from its top edge in the band’s ink.
+`ornamentFringe` goes on the night band, below the band it meets: a row of short, uneven ticks hangs from its top edge in the band's ink.
 
 <DemoPatternFringe />
 
@@ -102,7 +102,7 @@ import { DemoPatternSemantic } from './demos/semantic'
 
 <DemoPatternSemantic.Title />
 
-A hatch or a dot screen stands for a series, a part, a projection or a step of tone, as the table says. Both are drawn in `--primary12`, or in the secondary’s ink with `patternInkSecondary`, for every other series. The classes suit legend swatches, meters and heat cells. A [Chart](../../data/chart/page.mdx) draws the same fills by itself.
+A hatch or a dot screen stands for a series, a part, a projection, or a step of tone, as the table says. Both are drawn in `--primary12`, or in the secondary's ink with `patternInkSecondary`, for every other series. The classes suit legend swatches, meters, and heat cells. A [Chart](../../data/chart/page.mdx) draws the same fills by itself.
 
 | Class | Geometry | Use |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ The ornament parts are inline SVG from `utils/Ornament`, styled by `utils/orname
 - **`Marker`** draws one of the path markers in the current color: `origin` ○, `waypoint` ×, `terminal` ▷ (with `angle` for its direction) and `current` ●, a data mark your legend defines. `size="timeline"` enlarges the origin and terminal to 8 px.
 - **`MarkerIndex`** is the 24 px numbered circle keyed to a list beside a map or figure.
 - **`MarkerRank`** is the muted rank numeral of a ranked list.
-- **`OrnamentBlob`** is the blob mount: a 136 × 130 px hand-cut disc in the secondary’s step 9 over a larger under-disc in step 7, turned 8° so it shows only thin crescents. It holds a centered logo, block icon or stat numeral in the text ink on that disc (`--role-solid-label`: `--primary12` on green).
+- **`OrnamentBlob`** is the blob mount: a 136 × 130 px hand-cut disc in the secondary's step 9 over a larger disc in step 7, turned 8° so it shows only thin crescents. It holds a centered logo, block icon, or stat numeral in the text ink on that disc (`--role-solid-label`: `--primary12` on green).
 
 <DemoPatternOrnaments />
 
@@ -141,9 +141,9 @@ The ornament parts are inline SVG from `utils/Ornament`, styled by `utils/orname
 
 <Rules>
 
-<Rule id="PATTERNS-1">**A texture means nothing, and a hatch always means something.** Speckle, sunburst, dot grid, grain, awning and fringe are only there to be looked at. Hatch and dot screen stand for a series, a part, a projection or a step of tone, never for decoration.</Rule>
+<Rule id="PATTERNS-1">**A texture means nothing, and a hatch always means something.** Speckle, sunburst, dot grid, grain, awning, and fringe are only there to be looked at. Hatch and dot screen stand for a series, a part, a projection, or a step of tone, never for decoration.</Rule>
 
-<Rule id="PATTERNS-2">**Each texture has its place.** Speckle goes on a band, a field or a map’s plate, sunburst behind the one call to action, grain on a field, or a card whose face is one, and the awning on a campaign’s field or its one band. The dot grid goes under a technical figure, or behind a headline on `forest`, `amber` and the night band. [Lines and patterns](../../system/lines/page.mdx#patterns) says how often.</Rule>
+<Rule id="PATTERNS-2">**Each texture has its place.** Speckle goes on a band, a field, or a map's plate; sunburst behind the one call to action; grain on a field, or a card whose face is one; and the awning on a campaign's field or its one band. The dot grid goes under a technical figure, or behind a headline on `forest`, `amber`, and the night band. [Lines and patterns](../../system/lines/page.mdx#patterns) says how often.</Rule>
 
 <Rule id="PATTERNS-3">**One pattern to an element.** They share the layer behind its content, so two on one element break each other. That goes for grain and the fringe as well.</Rule>
 
@@ -151,17 +151,17 @@ The ornament parts are inline SVG from `utils/Ornament`, styled by `utils/orname
 
 <Rule id="PATTERNS-5">**A semantic fill has an outline, and no words on it.** The class draws the outline, 1 px in `--primary12`. A label goes on a solid `--primary1` plate.</Rule>
 
-<Rule id="PATTERNS-6">**`patternHatch135` is for projected or partial data alone.** It is never one of a chart’s series.</Rule>
+<Rule id="PATTERNS-6">**`patternHatch135` is for projected or partial data alone.** It is never one of a chart's series.</Rule>
 
-<Rule id="PATTERNS-7">**The fringe is the page’s one shaped edge.** It hangs from the night band on a campaign page. On a dark page, in forced colors and on paper a straight rule takes its place.</Rule>
+<Rule id="PATTERNS-7">**The fringe is the page's one shaped edge.** It hangs from the night band on a campaign page. On a dark page, in forced colors and on paper a straight rule takes its place.</Rule>
 
 <Rule id="PATTERNS-8">**One blob mount to a page.** It stands on a page ground or the night band. On `forest` and the solid fields its discs are left out and the mark stands bare.</Rule>
 
-<Rule id="PATTERNS-9">**On paper the textures go, and what has a meaning stays.** Hatch, dot screen, markers and trails print black. A blob mount loses its discs and keeps its mark.</Rule>
+<Rule id="PATTERNS-9">**On paper the textures go, and what has a meaning stays.** Hatch, dot screen, markers, and trails print black. A blob mount loses its discs and keeps its mark.</Rule>
 
 </Rules>
 
-See also [LINE-12](../../system/lines/page.mdx#LINE-12) (patterns cover at most 35% of a page), [LINE-13](../../system/lines/page.mdx#LINE-13) (only the text ink goes on one), [LINE-11](../../system/lines/page.mdx#LINE-11) (where a shaped edge may go) and [LINE-8](../../system/lines/page.mdx#LINE-8) (how many trails).
+See also [LINE-12](../../system/lines/page.mdx#LINE-12) (patterns cover at most 35 percent of a page), [LINE-13](../../system/lines/page.mdx#LINE-13) (only the text ink goes on one), [LINE-11](../../system/lines/page.mdx#LINE-11) (where a shaped edge may go) and [LINE-8](../../system/lines/page.mdx#LINE-8) (how many trails).
 
 export const metadata =
   /** @type {import('@fairgarden/docs/createSitemap/types').NextMetadata} */ ({

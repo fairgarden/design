@@ -70,7 +70,7 @@ export function parseAmount(text: string, locale: string, currency: string): num
   return parseNumber(text.replaceAll(symbol, ''), locale)
 }
 
-/** Props for CurrencyField: the label, the currency, the amount and its limits. */
+/** Props for CurrencyField: the label, the currency, the amount, and its limits. */
 export type CurrencyFieldProps = ColorProps & {
   /** The field's label: "Amount". */
   label: React.ReactNode

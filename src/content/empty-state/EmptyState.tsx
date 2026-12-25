@@ -33,7 +33,7 @@ import styles from './empty-state.module.css'
  *   utils/Ornament), heading, text, action. `drawing` and `trail` are
  *   exclusive and rendered by content, with no axis [D38].
  * - Scope: `drawing` renders the Sticker, which declares its own nested
- *   `white` scope (a light island inside a field or the night band); the
+ *   `white` scope (a light island inside a field or the night band). The
  *   module names none.
  * - Container: `base` is the inline-size container (unnamed); the frame's
  *   drawing-beside-text layout queries it. Baseline without support:
@@ -66,7 +66,7 @@ type EmptyStateVariants = VariantProps<typeof emptyState>
 /** The three empty-state builds. */
 export type EmptyStateKind = 'framed' | 'inline' | 'illustrated'
 
-/** Props for EmptyState: `div` props, `render`, the kind, `filtered` and the color axes. */
+/** Props for EmptyState: `div` props, `render`, the kind, `filtered`, and the color axes. */
 export type EmptyStateProps = useRender.ComponentProps<'div'> & {
   /**
    * `framed` (default): a centered stack in a `line-dashed` frame (dashed
@@ -83,7 +83,7 @@ export type EmptyStateProps = useRender.ComponentProps<'div'> & {
    */
   filtered?: boolean
   /**
-   * Primary Radix scale: the frame, heading and text. Never defaulted;
+   * Primary Radix scale: the frame, heading, and text. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: EmptyStateVariants['primary']
@@ -97,7 +97,7 @@ export type EmptyStateProps = useRender.ComponentProps<'div'> & {
 /**
  * The empty state, rendered in place of a list or grid: an optional
  * `EmptyStateDrawing` or `EmptyStateTrail` (one, never both), an
- * `EmptyStateHeading`, an `EmptyStateText` and an `EmptyStateAction` (an
+ * `EmptyStateHeading`, an `EmptyStateText`, and an `EmptyStateAction` (an
  * outline Button, or the solid one when it is the page's main next step).
  * Pass `role="status"` when it replaces dynamic results (automatic with
  * `filtered`). Never set its text lighter than the scope's ink.
@@ -147,7 +147,7 @@ export type EmptyStateDrawingProps = Omit<useRender.ComponentProps<'div'>, 'chil
 /**
  * The drawing (`illustrated`): a Sticker at `--fgd-size-art-s` with its
  * halo, decorative (`aria-hidden`); the spot size `--size-px-9` below
- * 360 px. Pass the asset's `viewBox`, its pre-expanded `halo` path and its
+ * 360 px. Pass the asset's `viewBox`, its `halo` path, already expanded, and its
  * line art as children. The sticker brings its own `white` scope, so it
  * looks the same on every ground and ignores the empty state's props.
  */

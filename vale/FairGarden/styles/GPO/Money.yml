@@ -1,0 +1,38 @@
+# Rules 9.60, 12.9 k and 13.36: “$3”, not “$3.00”, “75 cents”, and the sign or the
+# word, never both.
+extends: existence
+message: "Write '%s' as in '$3', '$3.65' or '75 cents'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\$\d[\d,]*\.00\b(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))'
+  - '\$\d[\d,.]*\d?\sdollars?\b'
+  - '(?<![\w$])\$\.\d\d\b'
+  - '(?<![\w$.,-])\d[\d,]*(?:\.\d\d)?\sdollars\b'
+  - '(?<![\w$.,-])\d+\s?¢'
+  - '\bUS\$\s?\d[\d,.]*'
+  - '\bUSD?\s\$?\d[\d,.]*'
+  - '\$\d[\d,.]*\sUSD?\b'
+tests:
+  - name: fires
+    input: |
+      Dues are $25.00, or 20 dollars for seniors.
+    contains:
+      - "Write '$25.00' as"
+      - "Write '20 dollars' as"
+  - name: clean
+    input: |
+      Dues are $25, or $20.50 for seniors, and a seed packet is 75 cents.
+    want: ''
+  - name: clean with straight marks
+    input: |
+      The label says "Total: $5.00", and so does "$5.00".
+    want: ''
+  - name: two signs
+    input: |
+      He paid USD 15 and $20 US.
+    contains:
+      - "Write 'USD 15'"
+      - "Write '$20 US'"

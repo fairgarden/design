@@ -1,0 +1,31 @@
+# Rules 9.20 and 9.21: a tract of public land, “T. 12 S., R. 15 E.” and “the south half of sec. 4”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=\b(?:[Nn]orth|[Ss]outh|[Ee]ast|[Ww]est)(?:east|west)?\s)one-half(?=\sof)': 'half'
+  '(?<=\b(?:[Nn]orth|[Ss]outh|[Ee]ast|[Ww]est)(?:east|west)?\s)one-(?:quarter|fourth)(?=\sof)': 'quarter'
+  '\bT(?=\s\d+\s[NS]\b)': 'T.'
+  '\bR(?=\s\d+\s[EW]\b)': 'R.'
+  '(?<=\b[TR]\.?\s\d+\s)N(?!\.|\w)': 'N.'
+  '(?<=\b[TR]\.?\s\d+\s)S(?!\.|\w)': 'S.'
+  '(?<=\b[TR]\.?\s\d+\s)E(?!\.|\w)': 'E.'
+  '(?<=\b[TR]\.?\s\d+\s)W(?!\.|\w)': 'W.'
+tests:
+  - name: fires
+    input: |
+      The south one-half of sec. 4, T 12 S, R. 15 E, was sold.
+    contains:
+      - "Write 'half'"
+      - "Write 'T.'"
+      - "Write 'S.'"
+      - "Write 'E.'"
+  - name: clean
+    input: |
+      The south half of T. 47 N., R. 64 E., was sold, and one-half of the rest. Size T 12 fits.
+    want: ''

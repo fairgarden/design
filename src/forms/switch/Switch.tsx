@@ -71,7 +71,7 @@ export interface SwitchStateLabels {
 
 /**
  * Props for Switch: Base UI Switch.Root props (on the track) plus the
- * kind, color axes and the row's content. `className` goes on the row.
+ * kind, color axes, and the row's content. `className` goes on the row.
  */
 export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> & {
   /**
@@ -80,7 +80,7 @@ export type SwitchProps = Omit<BaseSwitch.Root.Props, 'className' | 'children'> 
    */
   kind?: SwitchVariants['kind']
   /**
-   * Primary Radix scale: the off track and thumb, label and state word.
+   * Primary Radix scale: the off track and thumb, label, and state word.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: SwitchVariants['primary']

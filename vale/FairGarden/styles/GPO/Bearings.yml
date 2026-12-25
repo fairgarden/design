@@ -1,0 +1,22 @@
+# Rule 3.23: north, south, east and west take no capital where they tell a
+# direction.
+extends: existence
+message: "Write '%s' with a small letter: a direction takes no capital."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z,;]\s)(?<!\bthe\s)\b(?:North|South|East|West)(?=\sof\s(?:the|here|it|our|[A-Z]))'
+  - '(?<=\b(?:heads?|facing|faces|runs?|turn|due)\s)(?:North|South|East|West)\b(?!\s[A-Z])'
+tests:
+  - name: fires
+    input: |
+      The gate is North of the shed and faces East.
+    contains:
+      - "Write 'North'"
+      - "Write 'East'"
+  - name: clean
+    input: |
+      The gate is north of the shed on East 11th Street. The South voted.
+    want: ''

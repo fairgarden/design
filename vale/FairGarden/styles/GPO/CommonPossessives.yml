@@ -1,0 +1,48 @@
+# Rules 8.9, 8.10 and 8.16: “each other’s”, “someone’s”, and the set terms the
+# manual lists, such as “attorney’s fees” and “arm’s length”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'each\sothers|each\sothers[''’]': 'each other’s'
+  'one\sanothers': 'one another’s'
+  'someones': 'someone’s'
+  'somebodys': 'somebody’s'
+  'everyones': 'everyone’s'
+  'everybodys': 'everybody’s'
+  'anyones': 'anyone’s'
+  'anybodys': 'anybody’s'
+  'nobodys': 'nobody’s'
+  'no\sones': 'no one’s'
+  'someone\selses': 'someone else’s'
+  'arms[''’]?\slength': 'arm’s length'
+  'attorneys[''’]?\sfees?': 'attorney’s fees'
+  'travelers[''’]?\schecks?': 'traveler’s checks'
+  'writers[''’]?\scramp': 'writer’s cramp'
+  'confectioners[''’]?\ssugar': 'confectioner’s sugar'
+  'printers[''’]?\sink': 'printer’s ink'
+  'cows[''’]?\smilk': 'cow’s milk'
+  'childrens': 'children’s'
+  'childrens[''’]': 'children’s'
+  'womens[''’]?': 'women’s'
+  'mens[''’]?': 'men’s'
+  'peoples\scourt': 'people’s court'
+  'goodness[''’]?s?\ssake': 'goodness’ sake'
+  'conscience[''’]?s?\ssake': 'conscience’ sake'
+  'old\stimes\ssake': 'old times’ sake'
+tests:
+  - name: fires
+    input: |
+      Water each others plots. Attorneys fees apply.
+    contains:
+      - "Write 'each other’s'"
+      - "Write 'Attorney’s fees'"
+  - name: clean
+    input: |
+      Water each other’s plots. Attorney’s fees apply. Women’s hours.
+    want: ''

@@ -8,31 +8,31 @@ Serif leads the system, each of the four families has one job, and a change of f
 
 <Rule id="TYPE-1">**Four families, each with one job.** The table below says which. Never add a fifth, not for a campaign and not a script face for one word.</Rule>
 
-<Rule id="TYPE-2">**A part takes a type role, never a size of its own.** Compose the role from the shared stylesheet. A family, size, weight, leading and tracking always come together.</Rule>
+<Rule id="TYPE-2">**A part takes a type role, never a size of its own.** Compose the role from the shared stylesheet. A family, size, weight, leading, and tracking always come together.</Rule>
 
-<Rule id="TYPE-3">**Section heads are serif, and the subheads under them are sans.** The name of a thing, such as a card, a person or an event, is a serif item head at any level.</Rule>
+<Rule id="TYPE-3">**Section heads are serif, and the subheads under them are sans.** The name of a thing, such as a card, a person, or an event, is a serif item head at any level.</Rule>
 
-<Rule id="TYPE-4">**Only section heads take the heading color.** The `h1`, `h2` and kicker use `--role-heading`, and so does the head of a group of items, such as a date. Item heads, subheads and everything smaller use `--primary12`.</Rule>
+<Rule id="TYPE-4">**Only section heads take the heading color.** The `h1`, `h2`, and kicker use `--role-heading`, and so does the head of a group of items, such as a date. Item heads, subheads, and everything smaller use `--primary12`.</Rule>
 
-<Rule id="TYPE-5">**A heading stands closer to what it opens than to what came before.** Take the gaps from the table below. The gap over a heading and what leads it in (an eyebrow, tags or a marker) is at least 1.4 times the gap under the heading.</Rule>
+<Rule id="TYPE-5">**A heading stands closer to what it opens than to what came before.** Take the gaps from the table below. The gap over a heading and what leads it in (an eyebrow, tags, or a marker) is at least 1.4 times the gap under the heading.</Rule>
 
-<Rule id="TYPE-6">**Capitals are for finding the way, never for an action.** Eyebrows, navigation, tabs, tags and the rest of [this list](#capitals) take them, in four words or fewer. Buttons and field labels don’t.</Rule>
+<Rule id="TYPE-6">**Capitals are for finding the way, never for an action.** Eyebrows, navigation, tabs, tags, and the rest of [this list](#capitals) take them, in four words or fewer. Buttons and field labels don't.</Rule>
 
-<Rule id="TYPE-7">**Emphasis is one change: italic, weight or family.** Never color alone, never two at once, and never a whole sentence in bold or a whole paragraph in italic. A pull quote is the exception.</Rule>
+<Rule id="TYPE-7">**Emphasis is one change: italic, weight, or family.** Never color alone, never two at once, and never a whole sentence in bold or a whole paragraph in italic. A pull quote is the exception.</Rule>
 
 <Rule id="TYPE-8">**Running text is 66 characters wide at most.** Set `--fgd-measure-reading`, and leave the end of the lines ragged. Never justify, and never shrink type to fit more on a line.</Rule>
 
-<Rule id="TYPE-9">**Centered text is four short lines at most.** Cap it at `--size-content-2` or less. Lists, data and anything longer align to the start.</Rule>
+<Rule id="TYPE-9">**Centered text is four short lines at most.** Cap it at `--size-content-2` or less. Lists, data, and anything longer align to the start.</Rule>
 
-<Rule id="TYPE-10">**Figures somebody compares line up.** Columns, prices, ranks and counters take `--fgd-numerals-data` and align to the end. A figure in a sentence takes the sentence’s own.</Rule>
+<Rule id="TYPE-10">**Figures somebody compares line up.** Columns, prices, ranks, and counters take `--fgd-numerals-data` and align to the end. A figure in a sentence takes the sentence's own.</Rule>
 
-<Rule id="TYPE-11">**Punctuation is the real thing.** Curly quotes, an en dash in a range, a true minus, one ellipsis character, and a no-break space between a number and its unit.</Rule>
+<Rule id="TYPE-11">**Punctuation is the real thing.** Curly quotes, an en dash in a range, a true minus, one ellipsis character, and a no-break space between a number and its unit. In Markdown, plain keys turn into them ([WRITE-14](../writing/page.mdx#WRITE-14)).</Rule>
 
 <Rule id="TYPE-12">**A link in running text is always underlined.** The line is solid. A dotted one is for a term with a definition, so the two never look alike. Only navigation leaves the line out.</Rule>
 
 <Rule id="TYPE-13">**Nothing on screen is smaller than 12 px, and no serif smaller than 15 px.** Small print that has to be read takes `typeFootnote`, never a smaller size.</Rule>
 
-<Rule id="TYPE-14">**Where there is one ink, rank by size, italic or place.** On `forest` and the solid fields muted text is the text ink. Don’t bring a second gray, and keep capitals there at weight 600 or more.</Rule>
+<Rule id="TYPE-14">**Where there is one ink, rank by size, italic, or place.** On `forest` and the solid fields muted text is the text ink. Don't bring a second gray, and keep capitals there at weight 600 or more.</Rule>
 
 </Rules>
 
@@ -49,7 +49,7 @@ Serif leads the system, each of the four families has one job, and a change of f
 
 `--fgd-font-fine` sets footnotes and secondary names: Source Serif 4 in light scopes and print, Figtree in dark scopes, since serif below 17 px does not hold on a reversed ground. The mode blocks set it, so components never choose.
 
-All four are open-license (SIL OFL) and self-hosted from Fontsource by `@fairgarden/design/utils/fonts`, with no font CDN: variable Fraunces, Source Serif 4 and Figtree, and IBM Plex Mono at 400, 500 and 700.
+All four are open-license (SIL OFL) and self-hosted from Fontsource by `@fairgarden/design/utils/fonts`, with no font CDN: Fraunces, Source Serif 4, and Figtree as variable fonts, and IBM Plex Mono at 400, 500, and 700.
 
 ## Type roles
 
@@ -76,34 +76,34 @@ A component part takes a role by composing it from the shared stylesheet, never 
 | `typeCaption` | UI 400 | 14 px |
 | `typeData` | mono 400, tabular | 14 px |
 
-It holds more roles for single jobs, among them `typeDisplayXl`, `typeKicker`, `typeQuote`, `typeStat`, `typeFootnote`, `typeSmall`, `typeFieldLabel` and `typeUrl`.
+It holds more roles for single jobs, among them `typeDisplayXl`, `typeKicker`, `typeQuote`, `typeStat`, `typeFootnote`, `typeSmall`, `typeFieldLabel`, and `typeUrl`.
 
-Sizes are clamps on `--fgd-rem`, fluid from 360 px to 1024 px; print remaps them to `pt`. `--fgd-rem` is `1rem`, so text follows the reader’s text size, except on Apple devices: there the page’s root takes the system’s body text (so iOS’s Dynamic Type reaches it), and `--fgd-rem` corrects it to 16 px at the default size, as 16/17 of iOS’s 17 px and macOS’s 13 px plus 3 px. On iOS, fields never go below 16 px, so focusing one never zooms the page. `typeMuted` colors text `--role-muted` and, on dark scopes, steps its weight down by `--fgd-muted-weight-step`, so components stay mode-blind.
+Sizes are clamps on `--fgd-rem`, fluid from 360 px to 1024 px; print remaps them to `pt`. `--fgd-rem` is `1rem`, so text follows the reader's text size, except on Apple devices: there the page's root takes the system's body text (so iOS's Dynamic Type reaches it), and `--fgd-rem` corrects it to 16 px at the default size, as 16/17 of iOS's 17 px and macOS's 13 px plus 3 px. On iOS, fields never go below 16 px, so focusing one never zooms the page. `typeMuted` colors text `--role-muted` and, on dark scopes, steps its weight down by `--fgd-muted-weight-step`, so components stay mode-blind.
 
-No text is lighter than 400, but for muted running text in a dark scope, which steps to 300. A line of small print that stands by itself, such as a footer’s legal line, is `typeSmall` at weight 600, and so is a credit under a picture or a map: with `typeMuted`, `typeSmall` takes that weight by itself.
+No text is lighter than 400, but for muted running text in a dark scope, which steps to 300. A line of small print that stands by itself, such as a footer's legal line, is `typeSmall` at weight 600, and so is a credit under a picture or a map: with `typeMuted`, `typeSmall` takes that weight by itself.
 
 ## Headings
 
 | Level | Role | Ink |
 | --- | --- | --- |
 | `h1` | `typeDisplay`, or `typeDisplayXl` in a hero | `--role-heading` |
-| `h2`, a chapter | `typeH2`, with the chapter’s hairline under it in long text | `--role-heading` |
+| `h2`, a chapter | `typeH2`, with the chapter's hairline under it in long text | `--role-heading` |
 | `h3` in a chapter | `typeSubhead` | `--primary12` |
 | `h3` as an item | `typeItemhead` | `--primary12` |
 | `h4` | `typeRunin`: a bold sans lead that opens a paragraph and ends in a period | `--primary12` |
 | Under that | None. Split the page instead | |
 
-A page has one `h1` ([PAGE-7](../../overview/guidelines/page.mdx#PAGE-7)). Eyebrows and kickers belong to a heading and aren’t headings themselves, so give them no level. [Section Header](../../page/section-header/page.mdx) puts the group together, in the right order.
+A page has one `h1` ([PAGE-7](../../overview/guidelines/page.mdx#PAGE-7)). Eyebrows and kickers belong to a heading and aren't headings themselves, so give them no level. [Section Header](../../page/section-header/page.mdx) puts the group together, in the right order.
 
 ## The stack of a section
 
-Gaps are what the eye sees, from the baseline above to the top of the capitals below. They don’t grow with the type: in these stacks only `--fgd-space-section` and the Hero’s first gap step up, at 1024 px.
+Gaps are what the eye sees, from the baseline above to the top of the capitals below. They don't grow with the type: in these stacks only `--fgd-space-section` and the Hero's first gap step up, at 1024 px.
 
 | Stack | From top to bottom |
 | --- | --- |
 | Chapter | `--fgd-space-section` → `h2` → `--fgd-space-stack` (36 px) → hairline → 24 px → subhead → 24 px → body |
 | Section head | heading → 24 px → its lede, or the body where it has none |
-| Title of an app’s page | `h1` → 12 px → the line that explains it |
+| Title of an app's page | `h1` → 12 px → the line that explains it |
 | Next subhead | body → 56 px → subhead → 24 px → body, with no rule |
 | Eyebrow | eyebrow → `--fgd-space-eyebrow-rule` (14 px) → hairline → `--fgd-space-eyebrow-content` (19 px) → heading |
 | Article opener | tags → 24 px → `h1` → 40 px → lede → 40 px → byline |
@@ -115,13 +115,13 @@ Paragraphs stand one line apart, with no indent.
 
 ## Capitals
 
-`typeLabel` and `typeEyebrow` set capitals, on eyebrows, navigation, breadcrumbs, tabs, column and fact labels, group heads in a list, tags, badges and “See all” links. What is typed in title case and what in sentence case is on [Voice](../voice/page.mdx#case).
+`typeLabel` and `typeEyebrow` set capitals, on eyebrows, navigation, breadcrumbs, tabs, column and fact labels, group heads in a list, tags, badges, and "See all" links. What is typed in title case and what in sentence case is on [Voice](../voice/page.mdx#case).
 
 Tracking falls as size rises: 0.15em on an eyebrow, 0.075em on a label, none on a button or a display lockup. Never set capitals in the text serif.
 
-In a display lockup the capitals run to three lines at most on a phone, and two from 1024 px. The italic is three words or fewer and comes last, both are in one ink, and no word is broken. It has no place in a reference page, a form or data. A kicker is five words at most, and a part of a page has one style of eyebrow.
+In a display lockup the capitals run to three lines at most on a phone, and two from 1024 px. The italic is three words or fewer and comes last, both are in one ink, and no word is broken. It has no place in a reference page, a form, or data. A kicker is five words at most, and a part of a page has one style of eyebrow.
 
-## Italic, bold and code
+## Italic, bold, and code
 
 | For | Set |
 | --- | --- |
@@ -129,9 +129,9 @@ In a display lockup the capitals run to three lines at most on a phone, and two 
 | A scientific or second name | `typeSecondaryName`, right under the item head |
 | A pull quote | `typeQuote`, up to 40 words |
 | A strong phrase in body text | `--font-weight-6` |
-| Code, file names, identifiers, coordinates, timestamps, figure numbers | The mono. Inside a sentence at 0.9em, with no chip behind it |
+| Code, filenames, identifiers, coordinates, timestamps, figure numbers | The mono. Inside a sentence at 0.9em, with no chip behind it |
 
-The mono never sets prose, a heading, a button or navigation.
+The mono never sets prose, a heading, a button, or navigation.
 
 ## Numerals and punctuation
 
@@ -147,8 +147,8 @@ The mono never sets prose, a heading, a button or navigation.
 | A closed en dash in a range, a spaced one between longer dates | 28–34 cm, May 3 – June 12 |
 | A no-break space before a unit, and the other system in parentheses | 28–34 cm (11–13 in) |
 | No colon on a label over its value, one after a key on the same line | Length: 2.4 km |
-| A middle dot between facts on one line, except in a session’s title ([TIMELINE-9](../../content/timeline/page.mdx#TIMELINE-9)) | Oak trail · 2.4 km · Easy |
-| Separators in the reader’s own format | 67,000 in American English. See [Localization](../localization/page.mdx) |
+| A middle dot between facts on one line, except in a session's title ([TIMELINE-9](../../content/timeline/page.mdx#TIMELINE-9)) | Oak trail · 2.4 km · Easy |
+| Separators in the reader's own format | 67,000 in American English. See [Localization](../localization/page.mdx) |
 
 ## Links in text
 
@@ -168,10 +168,10 @@ Lines that hold a link are at least 24 px apart, so a finger finds the right one
 | --- | --- | --- |
 | Page grounds | Any length, in the text serif or the sans | `--role-muted` |
 | Night band | Up to 120 words ([BAND-7](../grounds/page.mdx#BAND-7)), best in `typeBodyUi`. The serif at 17 px or larger | `--role-muted`, one weight lighter, as on a page ground in dark mode |
-| `forest` | As the night band | The text ink, ranked by size, italic or place |
+| `forest` | As the night band | The text ink, ranked by size, italic, or place |
 | Solid fields | Up to 50 words, 40 on `brick`. The sans, or the serif at 17 px or larger | As `forest` |
 | A photograph | None, but for a label on a plate ([DRAWING-13](../drawing/page.mdx#DRAWING-13)) | |
 
-Small print needs weight 600 on `royal`, `brick`, `leaf`, `clay` and `pink`, where the ink is near or under 7:1. Set it in `typeSmall` with `typeMuted`.
+Small print needs weight 600 on `royal`, `brick`, `leaf`, `clay`, and `pink`, where the ink is near or under 7:1. Set it in `typeSmall` with `typeMuted`.
 
-A type role never knows the mode. The scope sets the inks, the footnote’s face and the muted weight.
+A type role never knows the mode. The scope sets the inks, the footnote's face, and the muted weight.

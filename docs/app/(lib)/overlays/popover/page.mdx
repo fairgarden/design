@@ -21,7 +21,7 @@ import {
 } from '@fairgarden/design/overlays/popover'
 ```
 
-It opens below its trigger, from the trigger’s start edge, and moves to the other side where it would not fit. `side` and `align` place it elsewhere. The page behind it stays in use.
+It opens below its trigger, from the trigger's start edge, and moves to the other side where it would not fit. `side` and `align` place it elsewhere. The page behind it stays in use.
 
 A filter panel with more than two controls, or anything that needs confirmation, belongs in a [Dialog](../dialog/page.mdx), and a list of actions in a [Menu](../menu/page.mdx). A name for an icon is a [Tooltip](../tooltip/page.mdx).
 
@@ -48,7 +48,7 @@ import { DemoPopoverTriggers } from './demos/triggers'
 
 `PopoverTrigger` is a Button. Two other kinds fit in a line of text:
 
-- **`kind="hint"`** is a small “?” beside a label. Its children are what a screen reader calls it.
+- **`kind="hint"`** is a small "?" beside a label. Its children are what a screen reader calls it.
 - **`kind="term"`** is a word of the sentence, underlined with fine dots.
 
 <DemoPopoverTriggers />
@@ -85,9 +85,9 @@ import { DemoPopoverSides } from './demos/sides'
 
 <Rule id="POPOVER-1">**It explains one thing, or holds one or two controls.** A few sentences at most. What takes longer has a place on the page.</Rule>
 
-<Rule id="POPOVER-2">**It opens on a press, never on hover.** So it works on touch, where a [Tooltip](../tooltip/page.mdx) never shows. Whatever explains something is a popover, even one line behind a “?”.</Rule>
+<Rule id="POPOVER-2">**It opens on a press, never on hover.** So it works on touch, where a [Tooltip](../tooltip/page.mdx) never shows. Whatever explains something is a popover, even the one line behind a "?" Button.</Rule>
 
-<Rule id="POPOVER-3">**Nothing essential is only in a popover.** It is closed most of the time, and it never prints. Instructions, limits and errors stand on the page.</Rule>
+<Rule id="POPOVER-3">**Nothing essential is only in a popover.** It is closed most of the time, and it never prints. Instructions, limits, and errors stand on the page.</Rule>
 
 <Rule id="POPOVER-4">**A panel has a title, and a definition its term.** The title is a sans subhead. The term is in caps over its definition, with the source as a caption under it.</Rule>
 
@@ -97,7 +97,7 @@ import { DemoPopoverSides } from './demos/sides'
 
 </Rules>
 
-See also [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a popover, a panel or a dialog), [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (Escape closes it, and focus goes back).
+See also [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a popover, a panel, or a dialog), [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) (a `white` ground of its own) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (Escape closes it, and focus goes back).
 
 ## API Reference
 
@@ -115,7 +115,7 @@ import { TypesPopover, TypesPopoverAdditional } from './types'
 
 <TypesPopover.PopoverArrow />
 
-### PopoverTitle, PopoverDescription and PopoverSource
+### PopoverTitle, PopoverDescription, and PopoverSource
 
 <TypesPopover.PopoverTitle />
 

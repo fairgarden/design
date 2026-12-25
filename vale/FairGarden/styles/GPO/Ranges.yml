@@ -1,0 +1,19 @@
+# Rules 8.77 to 8.79: an en dash between figures stands for “to”. After “from” write
+# “to”, and after “between” write “and”.
+extends: existence
+message: "Write '%s' with an en dash, or in words: 'from 3 to 5', 'between 3 and 5'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+tokens:
+  - '\b[Ff]rom\s\$?\d[\d,.:]*\s?[–-]\s?\$?\d[\d,.:]*\d|\b[Ff]rom\s\$?\d\s?[–-]\s?\$?\d+'
+  - '\b[Bb]etween\s\$?\d[\d,.:]*\s?[–-]\s?\$?\d[\d,.:]*\d|\b[Bb]etween\s\$?\d\s?[–-]\s?\$?\d+'
+tests:
+  - name: fires
+    input: Open from 10–12 beds, between 3–5 people.
+    contains:
+      - "Write 'from 10–12' with an en dash"
+      - "Write 'between 3–5' with an en dash"
+  - name: clean
+    input: Ages 5–12, from 10 to 12 beds, on 2026-12-24, at 212-555-0100, a 4-foot bed.
+    want: ''

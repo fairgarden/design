@@ -7,14 +7,14 @@ The system is calm and a little playful. It uses warm paper grounds, one deep na
 ## Start here
 
 - [Design principles](./overview/principles/page.mdx): what it looks like, and the ten principles behind the rules
-- [Installation](./overview/installation/page.mdx): the global stylesheet, the fonts, `ClientProvider` and light and dark mode
-- [Usage guidelines](./overview/guidelines/page.mdx): which ground, which frame, and when a card isn’t one
-- [Example pages](./overview/examples/page.mdx): signing in, a donation, a list somebody keeps, and a page that isn’t there
+- [Installation](./overview/installation/page.mdx): the global stylesheet, the fonts, `ClientProvider`, and light and dark mode
+- [Usage guidelines](./overview/guidelines/page.mdx): which ground, which frame, and when a card isn't one
+- [Example pages](./overview/examples/page.mdx): signing in, a donation, a list somebody keeps, and a page that isn't there
 - [Building a component](./overview/building/page.mdx): how a part of the package is made, for those who add to it
 
 ## Components
 
-Each component is imported from its category’s path, `@fairgarden/design/<category>/<name>` (for example `@fairgarden/design/forms/input`), and documented with live demos and an API table.
+Each component is imported from its category's path, `@fairgarden/design/<category>/<name>` (for example `@fairgarden/design/forms/input`), and documented with live demos and an API table.
 
 - [Foundations](./foundations/page.mdx): Ground, Icon, Separator, Sticker, Patterns, Expanding Box, Outline Morph, Docs Utilities
 - [Actions](./actions/page.mdx): Button, Link, Toggle, Chip
@@ -30,7 +30,7 @@ Each component is imported from its category’s path, `@fairgarden/design/<cate
 
 ## The standards
 
-[System](./system/page.mdx) has the rules that every component follows, a page to a subject, and says which page answers what. Each component’s own page ends with a System section, for the rules that are its own. [Rules and terms](./system/rules/page.mdx) lists the shared ones, and explains the words they use.
+[System](./system/page.mdx) has the rules that every component follows, a page to a subject, and says which page answers what. Each component's own page ends with a System section, for the rules that are its own. [Rules and terms](./system/rules/page.mdx) lists the shared ones, and explains the words they use.
 
 ## Install
 
@@ -38,17 +38,17 @@ Each component is imported from its category’s path, `@fairgarden/design/<cate
 pnpm add @fairgarden/design @base-ui/react
 ```
 
-Email, code blocks and maps need [a package more](./overview/installation/page.mdx#packages-for-some-components).
+Email, code blocks, and maps need [a package more](./overview/installation/page.mdx#packages-for-some-components).
 
 ## The stack
 
 | Layer | Its job |
 | --- | --- |
-| Base UI | Behavior, keyboard, focus, ARIA and state data attributes; never styles |
+| Base UI | Behavior, keyboard, focus, ARIA, and state data attributes; never styles |
 | CSS Modules | Every style, one stylesheet per component, in cascade layers |
-| CVA | Composes the stylesheet’s classes from typed props |
-| Open Props and `--fgd-` | Every non-color value: spacing, type, strokes, radii, sizes, motion |
-| Radix Colors | Every color, reached through `--primaryN`, `--secondaryN` and `--role-*`; light and dark swap the values by `data-theme` on `html` or the OS preference |
+| CVA | Composes the stylesheet's classes from typed props |
+| Open Props and `--fgd-` | Every value but a color: spacing, type, strokes, radii, sizes, motion |
+| Radix Colors | Every color, reached through `--primaryN`, `--secondaryN`, and `--role-*`; light and dark swap the values by `data-theme` on `html` or the OS preference |
 | Material Symbols | Icons: Rounded, FILL 0, compiled to inline SVG paths |
-| Recharts | Charts: SVG, role colors, opaque fills and pattern defs |
-| MapLibre GL, Protomaps and OpenStreetMap | Maps: optional peer dependencies, loaded only by `Map` |
+| Recharts | Charts: SVG, role colors, opaque fills, and pattern defs |
+| MapLibre GL, Protomaps, and OpenStreetMap | Maps: optional peer dependencies, loaded only by `Map` |

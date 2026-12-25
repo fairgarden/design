@@ -103,7 +103,7 @@ const PricingContext = React.createContext<PricingContextValue>({
 })
 PricingContext.displayName = 'PricingContext'
 
-/** Props for Pricing: `div` props, `render`, the kind and the color axes. */
+/** Props for Pricing: `div` props, `render`, the kind, and the color axes. */
 export type PricingProps = useRender.ComponentProps<'div'> & {
   /**
    * Required. `inline`: "From $49" in running text, figure bold. `menu`: a
@@ -115,7 +115,7 @@ export type PricingProps = useRender.ComponentProps<'div'> & {
    */
   kind: PricingKind
   /**
-   * Primary Radix scale: prices, strikes, frames and checks. Never
+   * Primary Radix scale: prices, strikes, frames, and checks. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: PricingVariants['primary']
@@ -127,8 +127,8 @@ export type PricingProps = useRender.ComponentProps<'div'> & {
 }
 
 /**
- * The pricing module. Inline, menu and sale prices hold a `PricingPrice`
- * (and, for a sale, a `PricingStruck` and a `PricingSave`); pass
+ * The pricing module. Inline, menu, and sale prices hold a `PricingPrice`
+ * (and for a sale a `PricingStruck` and a `PricingSave`); pass
  * `render={<span />}` inside running text. A tier set holds a
  * `PricingTierList` of `PricingTier`s; a matrix a `PricingMatrix`. Close a
  * tier set or matrix with `PricingAsOf`. Show the unit and period with
@@ -156,9 +156,9 @@ export function Pricing(props: PricingProps) {
   return <PricingContext.Provider value={context}>{element}</PricingContext.Provider>
 }
 
-/** Props for PricingPrice: `data` props, `render` and the hidden label. */
+/** Props for PricingPrice: `data` props, `render`, and the hidden label. */
 export type PricingPriceProps = useRender.ComponentProps<'data'> & {
-  /** The machine-readable amount, e.g. `"49.00"`; written as the `data` element's `value`. */
+  /** The machine-readable amount, such as `"49.00"`; written as the `data` element's `value`. */
   value?: string | number
   /**
    * Words for assistive technology only, read before the price: "Now" for
@@ -169,7 +169,7 @@ export type PricingPriceProps = useRender.ComponentProps<'data'> & {
 
 /**
  * One price, a `data` element: `PricingQualifier` ("From"), `PricingCurrency`,
- * `PricingAmount`, `PricingCents` and `PricingPeriod`, in the locale's
+ * `PricingAmount`, `PricingCents`, and `PricingPeriod`, in the locale's
  * order (author the spaces). Kept on one line.
  */
 export function PricingPrice(props: PricingPriceProps) {
@@ -197,7 +197,7 @@ export function PricingPrice(props: PricingPriceProps) {
 /** Props for the small price parts: `span` props and `render`. */
 export type PricingPartProps = useRender.ComponentProps<'span'>
 
-/** The qualifier, e.g. "From": regular weight, before the figure. */
+/** The qualifier, such as "From": regular weight, before the figure. */
 export function PricingQualifier(props: PricingPartProps) {
   return <PricingPart {...props} own={styles.qualifier} />
 }
@@ -219,13 +219,13 @@ export function PricingAmount(props: PricingPartProps) {
   return <PricingPart {...props} own={own} />
 }
 
-/** Optional retail cents as a superscript at 60%, never below `--font-size-0`. */
+/** Optional retail cents as a superscript at 60 percent, never below `--font-size-0`. */
 export function PricingCents(props: PricingPartProps) {
   return <PricingPart {...props} own={styles.cents} />
 }
 
 /**
- * The period or unit, e.g. "/ month", after a thin space the part adds; on
+ * The period or unit, such as "/ month", after a thin space the part adds; on
  * the figure's line, `typeCaption` in a tier.
  */
 export function PricingPeriod(props: PricingPartProps) {
@@ -239,7 +239,7 @@ export function PricingPeriod(props: PricingPartProps) {
   )
 }
 
-/** Props for PricingStruck: `s` props, `render` and the hidden label. */
+/** Props for PricingStruck: `s` props, `render`, and the hidden label. */
 export type PricingStruckProps = useRender.ComponentProps<'s'> & {
   /** Words for assistive technology only, read before the struck price: "Was". */
   label: React.ReactNode
@@ -308,7 +308,7 @@ type PricingTierRecommendedProps =
     }
   | { recommended?: false; badge?: React.ReactNode }
 
-/** Props for PricingTier: list-item props, `render`, `recommended` and the badge word. */
+/** Props for PricingTier: list-item props, `render`, `recommended`, and the badge word. */
 export type PricingTierProps = useRender.ComponentProps<'li'> &
   Omit<VariantProps<typeof pricingTier>, 'recommended'> &
   PricingTierRecommendedProps & {
@@ -469,7 +469,7 @@ export function PricingAction(props: PricingActionProps) {
   })
 }
 
-/** Props for PricingMatrix: `table` props, `render` and the scroll region's name. */
+/** Props for PricingMatrix: `table` props, `render`, and the scroll region's name. */
 export type PricingMatrixProps = useRender.ComponentProps<'table'> & {
   /**
    * Names the scrolling wrapper for assistive technology, which then is a
@@ -482,7 +482,7 @@ export type PricingMatrixProps = useRender.ComponentProps<'table'> & {
  * The price matrix: a table (rows by species or size × retail and
  * wholesale columns) with `--role-rule` row rules and a `line-double-hair`
  * total rule above the `tfoot` (the minimum order). Author `thead`,
- * `tbody` and `tfoot`; use `PricingCell` with a `label` so each value keeps
+ * `tbody`, and `tfoot`; use `PricingCell` with a `label` so each value keeps
  * its column name when rows become blocks below 360 px of container.
  */
 export function PricingMatrix(props: PricingMatrixProps) {
@@ -503,7 +503,7 @@ export function PricingMatrix(props: PricingMatrixProps) {
   )
 }
 
-/** Props for PricingCell: `td` props, `render` and the column name. */
+/** Props for PricingCell: `td` props, `render`, and the column name. */
 export type PricingCellProps = useRender.ComponentProps<'td'> & {
   /** The column's name ("Wholesale"), shown before the value only when rows are blocks. */
   label?: React.ReactNode
@@ -535,7 +535,7 @@ export function PricingCell(props: PricingCellProps) {
 export type PricingAsOfProps = useRender.ComponentProps<'p'>
 
 /**
- * The provenance line, "Prices as of 1 Sep 2026 (short URL)": `typeCaption`
+ * The provenance line, "Prices as of September 1, 2026 (short URL)": `typeCaption`
  * after a tier set or matrix, on screen and in print.
  */
 export function PricingAsOf(props: PricingAsOfProps) {

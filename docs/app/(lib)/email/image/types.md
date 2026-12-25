@@ -31,7 +31,7 @@ the email prints in color.
 
 ### ImageProps
 
-Props for Image: the picture, its size and its frame.
+Props for Image: the picture, its size, and its frame.
 
 ```typescript
 type ImageProps = {

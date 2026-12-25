@@ -1,6 +1,6 @@
 # Scroll Area
 
-A box that scrolls inside a page: a popup’s list, a dialog’s body, a wide table, a row of chips.
+A box that scrolls inside a page: a popup's list, a dialog's body, a wide table, a row of chips.
 
 import { DemoScrollAreaBasic } from './demos/basic'
 
@@ -16,11 +16,11 @@ It scrolls as the browser does, with a scrollbar in the colors of the ground, an
 
 | `kind` | Scrolls | For |
 | --- | --- | --- |
-| `panel` (default) | Down. It is half the window tall at most, or as tall as `maxBlockSize` says | A popup’s list, a dialog’s body |
+| `panel` (default) | Down. It is half the window tall at most, or as tall as `maxBlockSize` says | A popup's list, a dialog's body |
 | `wide` | Sideways, and settles on an item when it stops near one | A Table |
 | `rail` | Sideways, and always stops on an item | A carousel |
 
-## Panel, wide and rail
+## Panel, wide, and rail
 
 import { DemoScrollAreaKinds } from './demos/kinds'
 
@@ -34,7 +34,7 @@ With `fitContent={false}` the content is as wide as the box, and what is in it r
 
 ## Overflow edges
 
-The rule at each edge comes and goes as somebody scrolls. In browsers that can animate by scrolling it needs no script. In the others a small one sets `data-overflow-x-start`, `data-overflow-x-end` and `data-has-overflow-x` on the root, or the `y` ones on a `panel`.
+The rule at each edge comes and goes as somebody scrolls. In browsers that can animate by scrolling it needs no script. In the others a small one sets `data-overflow-x-start`, `data-overflow-x-end`, and `data-has-overflow-x` on the root, or the `y` ones on a `panel`.
 
 A component built on this one can set these on the root:
 
@@ -44,13 +44,13 @@ A component built on this one can set these on the root:
 | `--scroll-area-overscroll-x`, `--scroll-area-overscroll-y` | Whether the page scrolls on once the box is at its end |
 | `--scroll-area-scroll-padding-inline` | How far inside the edge an item stops. On `wide` and `rail` it is 16 px (`--size-px-3`), so it clears the rule. Set it to the gap of your own row |
 
-To follow the scrolling from outside the root, as the Table’s hint that there is more does, use its scroll timeline: `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). Name it in `timeline-scope` on an element of yours, and set the root’s own `timeline-scope` to `none`.
+To follow the scrolling from outside the root, as the Table's hint that there is more does, use its scroll timeline: `--scroll-area-inline` (`wide`, `rail`) or `--scroll-area-block` (`panel`). Name it in `timeline-scope` on an element of yours, and set the root's own `timeline-scope` to `none`.
 
 ## System
 
 <Rules>
 
-<Rule id="SCROLL-AREA-1">**The scrollbar is the browser’s own.** Never hide it or draw another. Its thumb is `--role-rule`, and `--primary12` while the pointer is over the box.</Rule>
+<Rule id="SCROLL-AREA-1">**The scrollbar is the browser's own.** Never hide it or draw another. Its thumb is `--role-rule`, and `--primary12` while the pointer is over the box.</Rule>
 
 <Rule id="SCROLL-AREA-2">**A 2 px rule marks each side that hides more.** It goes when that end is reached. Nothing fades out at an edge.</Rule>
 
@@ -58,7 +58,7 @@ To follow the scrolling from outside the root, as the Table’s hint that there 
 
 <Rule id="SCROLL-AREA-4">**A box that scrolls can be focused, and has a name.** The arrow keys then scroll it. One with nothing to scroll is no stop for Tab.</Rule>
 
-<Rule id="SCROLL-AREA-5">**A `rail` has Prev and Next Buttons and a count.** “3 of 8” says how much there is, which a swipe alone doesn’t.</Rule>
+<Rule id="SCROLL-AREA-5">**A `rail` has Prev and Next Buttons and a count.** "3 of 8" says how much there is, which a swipe alone doesn't.</Rule>
 
 <Rule id="SCROLL-AREA-6">**On paper it is opened out.** Everything in it prints, at its full height and width, with no edge rules.</Rule>
 

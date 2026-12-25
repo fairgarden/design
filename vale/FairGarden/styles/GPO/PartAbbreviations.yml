@@ -1,0 +1,38 @@
+# Rules 9.38 and 9.40: a part of a publication is shortened in parentheses, as in “(see fig. 3)”,
+# and written out in a sentence, which PublicationParts asks for.
+extends: substitution
+message: "Write '%s', not '%s', in parentheses."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)sections(?=\s\d+[^()\n]{0,24}\))': 'secs.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)section(?=\s\d+[^()\n]{0,24}\))': 'sec.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)chapters(?=\s\d+[^()\n]{0,24}\))': 'chs.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)chapter(?=\s\d+[^()\n]{0,24}\))': 'ch.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)pages(?=\s\d+[^()\n]{0,24}\))': 'pp.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)page(?=\s\d+[^()\n]{0,24}\))': 'p.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)figures(?=\s\d+[^()\n]{0,24}\))': 'figs.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)figure(?=\s\d+[^()\n]{0,24}\))': 'fig.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)volumes(?=\s\d+[^()\n]{0,24}\))': 'vols.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)volume(?=\s\d+[^()\n]{0,24}\))': 'vol.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)articles(?=\s\d+[^()\n]{0,24}\))': 'arts.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)article(?=\s\d+[^()\n]{0,24}\))': 'art.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)paragraphs(?=\s\d+[^()\n]{0,24}\))': 'pars.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)paragraph(?=\s\d+[^()\n]{0,24}\))': 'par.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)parts(?=\s\d+[^()\n]{0,24}\))': 'pts.'
+  '(?<=\((?:[Ss]ee\s|[Ii]n\s|cf\.\s)?(?:also\s)?(?:[a-z]+\.?\s\d+,\s)?)part(?=\s\d+[^()\n]{0,24}\))': 'pt.'
+tests:
+  - name: fires
+    input: |
+      The gate is narrow (see figure 3), as the plan says (section 5, page 12).
+    contains:
+      - "Write 'fig.'"
+      - "Write 'sec.'"
+  - name: clean
+    input: |
+      The gate is narrow (see fig. 3). Read section 5 (page through it) and page 12.
+    want: ''

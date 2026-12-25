@@ -14,7 +14,7 @@ import { Badge } from '@fairgarden/design/feedback/badge'
 
 Write it in sentence case; `typeLabel` sets the capitals. For the topic something belongs to, use a [Tag](../tag/page.mdx), and for a value that can be taken off, a [Chip](../../actions/chip/page.mdx).
 
-## Outline, pill, static fill, sticker, status and count
+## Outline, pill, static fill, sticker, status, and count
 
 import { DemoBadgeVariants } from './demos/variants'
 
@@ -24,7 +24,7 @@ import { DemoBadgeVariants } from './demos/variants'
 - **`variant="solid"`** is filled with a strong color, for the one that should be seen first.
 - **`variant="static"`** is filled with a soft one.
 - **`variant="sticker"`** has a white face and a ring of its own, and looks the same on every ground.
-- **`status`** draws the status’s shape before the word.
+- **`status`** draws the status' shape before the word.
 - **`numeric`** sets a count in mono figures.
 
 <DemoBadgeVariants />
@@ -37,7 +37,7 @@ import { DemoBadgeColor } from './demos/color'
 
 <DemoBadgeColor.Title />
 
-`secondary` is the badge’s own color: an accent, or its topic’s. `status` picks it by itself (info indigo, success green, warning amber, danger red), unless you pass one. `primary` recolors the outline, the sticker and the count. On crimson, gold, pink, red, ruby and tomato no text reads on the strong fill, so there a solid badge takes the soft one.
+`secondary` is the badge's own color: an accent, or its topic's. `status` picks it by itself (info indigo, success green, warning amber, danger red), unless you pass one. `primary` recolors the outline, the sticker, and the count. On crimson, gold, pink, red, ruby, and tomato no text reads on the strong fill, so there a solid badge takes the soft one.
 
 <DemoBadgeColor />
 
@@ -61,21 +61,21 @@ The status fill is soft on `paper` in light mode. On `forest` there is none, and
 
 <Rule id="BADGE-1">**A Badge says something and does nothing.** It is never pressed. A topic is a [Tag](../tag/page.mdx), a value to take off a [Chip](../../actions/chip/page.mdx), and a filter a [Toggle](../../actions/toggle/page.mdx).</Rule>
 
-<Rule id="BADGE-2">**Three words at most.** “New”, “Members only”. Anything longer is a line of text.</Rule>
+<Rule id="BADGE-2">**Three words at most.** "New", "Members only". Anything longer is a line of text.</Rule>
 
 <Rule id="BADGE-3">**One to an item, and two at most.** A `sticker` comes once to a module.</Rule>
 
 <Rule id="BADGE-4">**Every kind is the same pill.** It is 24 px tall with a 1.5 px edge, filled or not.</Rule>
 
-<Rule id="BADGE-5">**A state is a `status`, never a color of your choice.** It brings its glyph and its scale. `solid` is for an accent or a topic’s color.</Rule>
+<Rule id="BADGE-5">**A state is a `status`, never a color of your choice.** It brings its glyph and its scale. `solid` is for an accent or a topic's color.</Rule>
 
-<Rule id="BADGE-6">**On a solid field use the outline.** Accent fills don’t show there, and a `solid` one turns into the ink pill.</Rule>
+<Rule id="BADGE-6">**On a solid field use the outline.** Accent fills don't show there, and a `solid` one turns into the ink pill.</Rule>
 
 <Rule id="BADGE-7">**On paper a Badge is an outline around its word.** The fill drops, so the word has to say it all.</Rule>
 
 </Rules>
 
-See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color), [COLOR-10](../../system/color/page.mdx#COLOR-10) (words on a solid fill) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what takes capitals).
+See also [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word, and a color), [COLOR-10](../../system/color/page.mdx#COLOR-10) (words on a solid fill) and [TYPE-6](../../system/typography/page.mdx#TYPE-6) (what takes capitals).
 
 ## API Reference
 

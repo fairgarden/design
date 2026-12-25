@@ -61,7 +61,7 @@ export function Separator(props: SeparatorProps) {
         </div>
       </Column>
     )
-    // min(35% of the column, --size-px-13), centred.
+    // min(35% of the column, --size-px-13), centered.
     const width = Math.min(scope.width * 0.35, 240)
     return (
       <Row width={Math.round(width)} style={{ width: '35%', maxWidth: px(width), margin: '0 auto' }}>

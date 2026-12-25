@@ -49,7 +49,7 @@ Space or ArrowDown, and on hover intent under a mouse
 leaves); focus alone never opens one. Opening from the keyboard moves
 focus to the panel's first link; Escape closes and returns focus to the
 trigger. Panels attach at 0 offset under the bar's bottom rule, switch
-instantly and scroll in a Scroll Area when taller than the viewport.
+instantly, and scroll in a Scroll Area when taller than the viewport.
 
 **NavigationMenu Props:**
 
@@ -57,7 +57,7 @@ instantly and scroll in a Scroll Area when taller than the viewport.
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | label       | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The landmark's name: "Main".                                                                                                                                                                                                                                               |
 | currentPath | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The current page's URL path. A link whose path equals it is current&#xA;(`aria-current="page"`); a bar item whose section is a path prefix of it&#xA;is the parent of current (`aria-current="true"`). Inside a Navigation&#xA;Bar it defaults to the bar's `currentPath`. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's parts: labels, bars and focus ring.&#xA;Never defaulted; omitted, it inherits the scope. The panels keep&#xA;the `white` preset's scales.                                                                                                |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale for the bar's parts: labels, bars, and focus ring.&#xA;Never defaulted; omitted, it inherits the scope. The panels keep&#xA;the `white` preset's scales.                                                                                               |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale for the bar's parts: the chevrons and the hover&#xA;underline (`--role-glyph`, `--role-accent`). Never defaulted.                                                                                                                                    |
 | children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | `NavigationMenuItem`s, in bar order.                                                                                                                                                                                                                                       |
 
@@ -177,7 +177,7 @@ link. Put it inside `NavigationMenu`, alone or beside hand-built items.
 
 A bar trigger: a button with a caps label (`typeLabel`,) and the
 `expand_more` chevron in `--role-glyph`, which flips while open. It opens
-its panel on click, Enter, Space, ArrowDown or mouse hover intent, never
+its panel on click, Enter, Space, ArrowDown, or mouse hover intent, never
 on focus alone; the section's landing page is the panel's first link.
 
 **NavigationMenuTrigger Props:**
@@ -188,7 +188,7 @@ on focus alone; the section's landing page is the panel's first link.
 
 ### toPath
 
-The path of a site-relative (or absolute http) href, without query, hash
+The path of a site-relative (or absolute `http`) href, without query, hash,
 or trailing slash; `null` for fragments and other protocols.
 
 **Parameters:**
@@ -236,7 +236,7 @@ type NavigationMenuCategoryProps = {
 
 ### navigationMenuContent
 
-Panel classes: `kind` → dropdown (default) | overview | index.
+Panel classes: `kind` → `dropdown` (default), `overview`, or `index`.
 
 ```typescript
 type navigationMenuContent = navigationMenuContent;
@@ -326,7 +326,7 @@ type NavigationMenuFrameContext = React.Context<NavigationMenuFrame>;
 
 ### NavigationMenuGroupProps
 
-Props for NavigationMenuGroup: `div` props, the heading and its optional link.
+Props for NavigationMenuGroup: `div` props, the heading, and its optional link.
 
 ```typescript
 type NavigationMenuGroupProps = {
@@ -381,7 +381,7 @@ Props for NavigationMenu: Base UI Root props (without the delays), the color axe
 ```typescript
 type NavigationMenuProps = {
   /**
-   * Primary Radix scale for the bar's parts: labels, bars and focus ring.
+   * Primary Radix scale for the bar's parts: labels, bars, and focus ring.
    * Never defaulted; omitted, it inherits the scope. The panels keep
    * the `white` preset's scales.
    */

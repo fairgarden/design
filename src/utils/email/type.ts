@@ -38,7 +38,7 @@ export type TypeRole =
   | 'marquee'
 
 interface TypeSpec {
-  /** The family token: `--fgd-font-display`, `-text`, `-ui`, `-mono` or `-fine`. */
+  /** The family token: `--fgd-font-display`, `-text`, `-ui`, `-mono`, or `-fine`. */
   family: string
   weight: number
   /** `--type-weight-floor`: the muted step never goes below it. */

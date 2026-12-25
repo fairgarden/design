@@ -1,0 +1,36 @@
+# Rule 3.31: the names of the planets, and Sun, Moon and Earth as bodies, take
+# capitals. Sunshine and soil don't.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bvenus\b': 'Venus'
+  '\bjupiter\b': 'Jupiter'
+  '\bsaturn\b': 'Saturn'
+  '\buranus\b': 'Uranus'
+  '\bneptune\b': 'Neptune'
+  '(?<=planet\s)mars\b': 'Mars'
+  '(?<=planet\s)mercury\b': 'Mercury'
+  '(?<=\b(?:orbit|orbits|orbiting|orbited|around)\sthe\s)sun\b': 'Sun'
+  '(?<=\b(?:orbit|orbits|orbiting|orbited|around)\sthe\s)moon\b': 'Moon'
+  '(?<=\b(?:orbit|orbits|orbiting|orbited|around)\sthe\s)earth\b': 'Earth'
+  '\bearth(?=[''’]s\s(?:orbit|atmosphere|gravity|crust|core|mantle|rotation|axis|climate|surface|population|temperature|oceans?))': 'Earth'
+  '\bmoon(?=[''’]s\s(?:orbit|gravity|surface|phases?|craters?))': 'Moon'
+  '\bsun(?=[''’]s\s(?:orbit|gravity|surface|corona|mass|core))': 'Sun'
+tests:
+  - name: fires
+    input: |
+      The earth’s atmosphere warms as we move around the sun, past jupiter.
+    contains:
+      - "Write 'Earth'"
+      - "Write 'Sun'"
+      - "Write 'Jupiter'"
+  - name: clean
+    input: |
+      The Earth’s atmosphere warms. The bed gets full sun, and the earth is wet.
+    want: ''

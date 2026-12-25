@@ -1,0 +1,22 @@
+# Rules 9.38 and 9.40: “section”, “page” and “figure” are written out in a sentence,
+# and shortened in parentheses, notes and tables.
+extends: existence
+message: "Write out '%s' in a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: text & ~table
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!\([^)]*)(?<!\[[^\]]*)\b(?:[Ss]ecs?|[Cc]hs?|[Cc]hap|[Aa]rts?|[Pp]ars?|[Vv]ols?|[Ff]igs?|pp?|[Aa]pps?|[Pp]ts?|[Ss]ubsecs?)\.\s?(?=\d|[IVX]+\b)'
+  - '(?<!\A)(?<![A-Z][\w&\\]*\*{0,2}\s)§+\s?(?=\d)(?<!\([^)]*)'
+tests:
+  - name: fires
+    input: |
+      It is in sec. 4 of the plan.
+    contains:
+      - "Write out 'sec. '"
+  - name: clean
+    input: |
+      It is in section 4 of the plan (see fig. 2).
+    want: ''

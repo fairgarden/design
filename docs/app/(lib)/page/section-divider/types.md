@@ -17,7 +17,7 @@ colors for a straight rule. Use one shaped edge per page at most.
 
 - `hill`: first child of the page-ground band under the `night` media
   hero. The lower ground rises into the hero as one asymmetric curve,
-  4.6% of the width clamped 12–64 px, cresting at 0.667 of the width; no
+  4.6 percent of the width clamped 12–64 px, cresting at 0.667 of the width; no
   rule runs under it. The amplitude joins the band's top padding.
 - `fringe`: first child of the `night` footer (ticks in the night band's
   ink), or of the page-ground band under the `night` media hero (ticks in
@@ -30,7 +30,7 @@ colors for a straight rule. Use one shaped edge per page at most.
 | heavy     | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | kind      | `'straight' \| 'seam' \| 'page-seam' \| 'hill' \| 'fringe' \| 'chrome' \| 'pause'`                                                                                                                                                                                                                                                                 | -       | `straight` (default): the hard cut; no element renders, the ground&#xA;change is the seam. `seam`: the same-ground `--role-rule` seam.&#xA;`page-seam`: the hairline between two different page grounds, in&#xA;the lower band's `--role-hairline`, in both modes. `hill`:&#xA;the hill on the night media hero's lower seam, light mode&#xA;only. `fringe`: the hatched fringe on the night band's edge,&#xA;light mode only. `chrome`: a header or footer chrome rule.&#xA;`pause`: an ornamental pause inside one band. |
 | ornament  | `SectionDividerOrnament`                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the rule, dots and ticks. Never defaulted;&#xA;omitted, it inherits the lower band's scope.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the rule, dots, and ticks. Never defaulted;&#xA;omitted, it inherits the lower band's scope.                                                                                                                                                                                                                                                                                                                                                                                                          |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: drives only the ornament-rule strokes&#xA;(`--role-accent`). Never defaulted.                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ## Additional Types
@@ -53,7 +53,7 @@ type SectionDividerKind = NonNullable<
 
 ### SectionDividerOrnament
 
-The pause ornament: `line-dotted`, `ornament-rule-dot` or `ornament-rule-star`.
+The pause ornament: `line-dotted`, `ornament-rule-dot`, or `ornament-rule-star`.
 
 ```typescript
 type SectionDividerOrnament = NonNullable<'dotted' | 'dot' | 'star' | null | undefined>;
@@ -74,7 +74,7 @@ type SectionDividerProps = (
   | { kind: 'pause'; heavy?: undefined; ornament?: SectionDividerOrnament }
 ) & {
   /**
-   * Primary Radix scale: the rule, dots and ticks. Never defaulted;
+   * Primary Radix scale: the rule, dots, and ticks. Never defaulted;
    * omitted, it inherits the lower band's scope.
    */
   primary?:

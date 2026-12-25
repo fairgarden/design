@@ -25,7 +25,7 @@ accent. Prints with its rules, never at the foot of a page.
 | lede      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Why it matters: `typeLead` in `--primary12`, capped at `--fgd-measure-reading`.                                                                                               |
 | level     | `'band' \| 'module' \| null`                                                                                                                                                                                                                                                                                                                       | -       | `band` (default): an `h2` in `typeH2`, the section head in&#xA;`--role-heading`. `module`: an `h3` in `typeItemhead` in `--primary12`&#xA;(an item head, not a section head). |
 | number    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                             |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the eyebrow, lede, module heading and rules. Never&#xA;defaulted; omitted, it inherits the band or field.                                                |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the eyebrow, lede, module heading, and rules. Never&#xA;defaulted; omitted, it inherits the band or field.                                               |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the band heading and kicker (`--role-heading`),&#xA;the trail and the "See all" underline (`--role-accent`) and its hover&#xA;ink. Never defaulted.    |
 | seeAll    | `SectionHeaderSeeAll`                                                                                                                                                                                                                                                                                                                              | -       | Where to go next: below the lede at base, at the heading row's end from `--lg-n-above`.                                                                                       |
 | topic     | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                             |
@@ -51,7 +51,7 @@ type SectionHeaderKind = NonNullable<
 
 ### SectionHeaderProps
 
-Props for SectionHeader: `div` props, `render`, the kind with its parts, the level and the color axes.
+Props for SectionHeader: `div` props, `render`, the kind with its parts, the level, and the color axes.
 
 ```typescript
 type SectionHeaderProps = (
@@ -111,7 +111,7 @@ type SectionHeaderProps = (
    */
   level?: 'band' | 'module' | null;
   /**
-   * Primary Radix scale: the eyebrow, lede, module heading and rules. Never
+   * Primary Radix scale: the eyebrow, lede, module heading, and rules. Never
    * defaulted; omitted, it inherits the band or field.
    */
   primary?:
@@ -196,7 +196,7 @@ type SectionHeaderSeeAll = {
   href: string;
   /** The link's words, "See all", authored in sentence case; the CSS sets the caps. */
   label: React.ReactNode;
-  /** Base UI `render`, e.g. `<NextLink href="/trails" />`. */
+  /** Base UI `render`, such as `<NextLink href="/trails" />`. */
   render?: ReactElement;
 };
 ```

@@ -123,7 +123,7 @@ export type NavigationBarDock = 'none' | 'pinned' | 'swap'
 /** Props for NavigationBar. */
 export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'> & {
   /**
-   * The header preset: a page ground (`paper`, `white` or the page's
+   * The header preset: a page ground (`paper`, `white`, or the page's
    * pastel), or `night` only directly over the night media hero. Omitted,
    * the header takes the page ground it sits in.
    */
@@ -137,12 +137,12 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
    * On a narrow bar it gives way (clipped in its 44 px target); a lockup drops its wordmark, a text logo ends in an ellipsis.
    */
   logo: React.ReactNode
-  /** The home link's accessible name, e.g. "FairGarden home". */
+  /** The home link's accessible name, such as "FairGarden home". */
   logoLabel: string
   /** The home link. Default "/". */
   logoHref?: string
   /**
-   * Builds the home link, e.g. `(href) => <NextLink href={href} />`; the
+   * Builds the home link, such as `(href) => <NextLink href={href} />`; the
    * drawer's bar repeats it. Default: a plain `<a href>`.
    */
   renderLink?: (href: string) => React.ReactElement
@@ -152,13 +152,13 @@ export type NavigationBarProps = Omit<React.ComponentProps<'header'>, 'children'
   utility?: React.ReactNode
   /** The `NavigationMenu`, inline from --fgd-nav-inline-n-above. */
   children?: React.ReactNode
-  /** Icon Buttons, e.g. `<Search kind="trigger" … />`, `--size-px-1` apart. */
+  /** Icon Buttons, such as `<Search kind="trigger" … />`, `--size-px-1` apart. */
   search?: React.ReactNode
   /** The one primary action: a `solid` Button at `size="sm"`. Below --md-n-above (768 px) it moves to the drawer footer, so repeat it there. */
   action?: React.ReactNode
   /** The `NavDrawer` (menu Button and sheet), shown below --fgd-nav-inline-n-above. */
   drawer?: React.ReactNode
-  /** The current page's URL path, shared with the menu, drawer and utility links. */
+  /** The current page's URL path, shared with the menu, drawer, and utility links. */
   currentPath?: string
   /**
    * The skip link's target. Default "#main". Inside the docs layout or the
@@ -407,7 +407,7 @@ export function NavigationBar(props: NavigationBarProps) {
 
 /* ── Utility bar (§11.3) ─────────────────────────────────────────────────── */
 
-/** Props for NavigationBarUtility: `nav` props, the start slot and the locale link. */
+/** Props for NavigationBarUtility: `nav` props, the start slot, and the locale link. */
 export type NavigationBarUtilityProps = Omit<React.ComponentProps<'nav'>, 'children'> & {
   /** An optional start slot: a phone number or tagline, in --primary12. */
   start?: React.ReactNode

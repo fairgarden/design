@@ -1,0 +1,33 @@
+# Rules 6.15, 6.36, 6.39 and 12.9 o: a number and its unit before a noun take a
+# hyphen, and the unit is singular: “a 5-day week”, “a 6-foot fence”, “a 12-percent
+# increase”.
+extends: existence
+message: "Hyphenate '%s', in the singular: '5-day week', '5-percent increase'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '(?<![\w.,$/-])(?:[2-9]|[1-9][\d,]*\d(?:\.\d+)?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s(?:second|minute|day|week|month|year|inch|foot|mile|acre|gallon|quart|pound|ton|bedroom|digit|character|column)(?=\s[a-z]+)(?!\s(?:old|olds|and|or|of|to|is|are|was|in|on|at|by|per|for|from|with|than|as|ago|a|an|the)\b)'
+  - '(?<=\b[Aa]n?\s)(?!404\b)(?:[2-9]|[1-9][\d,]*\d(?:\.\d+)?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s(?:page|hour|story|member|person|room|block|car|seat|point|step|bed|yard|family)(?=\s[a-z]+)(?!\s(?:old|olds|and|or|of|to|is|are|was|in|on|at|by|per|for|from|with|than|as|ago|a|an|the)\b)'
+  - '(?<![\w.$-])(?:\d[\d,.]*|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)-(?:seconds|minutes|hours|days|weeks|months|years|inches|feet|yards|miles|acres|gallons|pounds|stories|members|rooms|blocks)\b'
+  - '(?<![\w.$-])(?:\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)[\s-]years?[\s-]olds?\b(?<!-year-olds?)(?<!years\sold)'
+  - '(?<=\b[Aa]n?\s)\d+(?:\.\d+)?\spercent(?=\s[a-z]+)(?!\s(?:old|olds|and|or|of|to|is|are|was|in|on|at|by|per|for|from|with|than|as|ago|a|an|the)\b)'
+tests:
+  - name: fires
+    input: |
+      A 6 foot fence, an 8 year old, a 3-weeks notice, a 5 percent increase, and a two page letter.
+    contains:
+      - "Hyphenate '6 foot'"
+      - "Hyphenate '8 year old'"
+      - "Hyphenate '3-weeks'"
+      - "Hyphenate '5 percent'"
+      - "Hyphenate 'two page'"
+  - name: clean
+    input: |
+      The two page grounds. A 6-foot fence, an 8-year-old, a 3-week notice, and a 5-percent increase. She is 6 years old. It takes 5 percent of the water, 2 days a week.
+    want: ''
+  - name: a count of things
+    input: |
+      Two family members came with 5 yard signs, 3 room keys, and 4 block captains. A 404 page opened.
+    want: ''

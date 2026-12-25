@@ -76,7 +76,7 @@ export interface SectionHeaderSeeAll {
   href: string
   /** The link's words, "See all", authored in sentence case; the CSS sets the caps. */
   label: React.ReactNode
-  /** Base UI `render`, e.g. `<NextLink href="/trails" />`. */
+  /** Base UI `render`, such as `<NextLink href="/trails" />`. */
   render?: React.ReactElement
 }
 
@@ -88,7 +88,7 @@ type SectionHeaderCommonProps = Omit<useRender.ComponentProps<'div'>, 'children'
    */
   level?: SectionHeaderVariants['level']
   /**
-   * Primary Radix scale: the eyebrow, lede, module heading and rules. Never
+   * Primary Radix scale: the eyebrow, lede, module heading, and rules. Never
    * defaulted; omitted, it inherits the band or field.
    */
   primary?: SectionHeaderVariants['primary']
@@ -126,7 +126,7 @@ type SectionHeaderKindProps =
       topic?: never
     }
   | {
-      /** `trailed`: a display-serif kicker threaded by the dashed trail; the heading centred below it. */
+      /** `trailed`: a display-serif kicker threaded by the dashed trail; the heading centered below it. */
       kind: 'trailed'
       /** The kicker: `typeKicker` in `--role-heading`, a section head. */
       kicker: React.ReactNode
@@ -136,7 +136,7 @@ type SectionHeaderKindProps =
       topic?: never
     }
   | {
-      /** `scene`: heading, lede and pill, all centred. */
+      /** `scene`: heading, lede and pill, all centered. */
       kind: 'scene'
       eyebrow?: never
       kicker?: never
@@ -157,7 +157,7 @@ type SectionHeaderKindProps =
   | {
       /** `technical`: a mono section number and a caps label with a colon, over a rule. */
       kind: 'technical'
-      /** The section number, e.g. "03", in `typeData`. */
+      /** The section number, such as "03", in `typeData`. */
       number: React.ReactNode
       /** The label, in `typeLabel` caps; the colon is added. */
       eyebrow: React.ReactNode
@@ -176,7 +176,7 @@ type SectionHeaderKindProps =
       number?: never
     }
 
-/** Props for SectionHeader: `div` props, `render`, the kind with its parts, the level and the color axes. */
+/** Props for SectionHeader: `div` props, `render`, the kind with its parts, the level, and the color axes. */
 export type SectionHeaderProps = SectionHeaderCommonProps & SectionHeaderKindProps
 
 /**

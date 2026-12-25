@@ -1,6 +1,6 @@
 # Record Header
 
-The top of a record’s page in an app: a member, a donor, an event, a document.
+The top of a record's page in an app: a member, a donor, an event, a document.
 
 import { DemoRecordHeaderBasic } from './demos/basic'
 
@@ -12,9 +12,9 @@ import { DemoRecordHeaderBasic } from './demos/basic'
 import { RecordHeader, RecordHeaderFact } from '@fairgarden/design/page/record-header'
 ```
 
-It says where the record sits, what it is, its main facts, what to do with it, and its sections. Each slot takes one of the system’s own parts: a [Breadcrumb](../../navigation/breadcrumb/page.mdx), an [Avatar](../../feedback/avatar/page.mdx), a [Badge](../../feedback/badge/page.mdx) for the status, `RecordHeaderFact`s, [Buttons](../../actions/button/page.mdx) with a [Menu](../../overlays/menu/page.mdx) for more, and a [Tabs](../../navigation/tabs/page.mdx) list. Leave out what a record has no use for.
+It says where the record sits, what it is, its main facts, what to do with it, and its sections. Each slot takes one of the system's own parts: a [Breadcrumb](../../navigation/breadcrumb/page.mdx), an [Avatar](../../feedback/avatar/page.mdx), a [Badge](../../feedback/badge/page.mdx) for the status, `RecordHeaderFact`s, [Buttons](../../actions/button/page.mdx) with a [Menu](../../overlays/menu/page.mdx) for more, and a [Tabs](../../navigation/tabs/page.mdx) list. Leave out what a record has no use for.
 
-A site’s page opens with a [Hero](../hero/page.mdx), and a band with a [Section Header](../section-header/page.mdx).
+A site's page opens with a [Hero](../hero/page.mdx), and a band with a [Section Header](../section-header/page.mdx).
 
 ## A member
 
@@ -22,7 +22,7 @@ import { DemoRecordHeaderMember } from './demos/member'
 
 <DemoRecordHeaderMember.Title />
 
-A member’s page with every slot filled.
+A member's page with every slot filled.
 
 <DemoRecordHeaderMember phone />
 
@@ -32,11 +32,11 @@ A member’s page with every slot filled.
 
 <Rules>
 
-<Rule id="RECORD-HEADER-1">**It opens the page of one record.** The record’s own name is the page’s `h1`, in the display serif. What kind of record it is stands over it, as an eyebrow.</Rule>
+<Rule id="RECORD-HEADER-1">**It opens the page of one record.** The record's own name is the page's `h1`, in the display serif. What kind of record it is stands over it, as an eyebrow.</Rule>
 
-<Rule id="RECORD-HEADER-2">**The parts keep one order.** The breadcrumb, then the name with its status, the facts, the actions and the tabs. A reader finds the same thing in the same place on every record.</Rule>
+<Rule id="RECORD-HEADER-2">**The parts keep one order.** The breadcrumb, then the name with its status, the facts, the actions, and the tabs. A reader finds the same thing in the same place on every record.</Rule>
 
-<Rule id="RECORD-HEADER-3">**The status is a Badge beside the name.** It is a word, such as “Active” or “Lapsed”, and never a color or an icon alone.</Rule>
+<Rule id="RECORD-HEADER-3">**The status is a Badge beside the name.** It is a word, such as "Active" or "Lapsed", and never a color or an icon alone.</Rule>
 
 <Rule id="RECORD-HEADER-4">**Its facts are the few that people check first.** Each is a muted caps label over a short value. The rest go on the page, in a [Spec Grid](../../data/spec-grid/page.mdx).</Rule>
 
@@ -44,11 +44,11 @@ A member’s page with every slot filled.
 
 <Rule id="RECORD-HEADER-6">**The actions stand beside the name once the header is 768 px wide.** Narrower than that they drop under it.</Rule>
 
-<Rule id="RECORD-HEADER-7">**The name, the status and the facts print.** The actions and the tabs don’t.</Rule>
+<Rule id="RECORD-HEADER-7">**The name, the status, and the facts print.** The actions and the tabs don't.</Rule>
 
 </Rules>
 
-See also [PAGE-7](../../overview/guidelines/page.mdx#PAGE-7) (one `h1` to a page), [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one next step to a view) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [PAGE-7](../../overview/guidelines/page.mdx#PAGE-7) (one `h1` to a page), [PAGE-6](../../overview/guidelines/page.mdx#PAGE-6) (one next step to a view) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word, and a color).
 
 ## API Reference
 

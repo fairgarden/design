@@ -90,7 +90,7 @@ interface FooterCommonProps {
   contact?: readonly FooterContactItem[]
   /** Social links, as text. */
   social?: readonly FooterSocialLink[]
-  /** The © line, e.g. "© 2026 Riverbend Land Trust". */
+  /** The © line, such as "© 2026 Riverbend Land Trust". */
   copyright?: React.ReactNode
   /** The colophon, `typeSmall`: why the reader got this email. */
   colophon?: React.ReactNode
@@ -102,13 +102,13 @@ interface FooterCommonProps {
   secondary?: RadixScale
 }
 
-/** Props for Footer: the kind, the parts' content and the color axes. */
+/** Props for Footer: the kind, the parts' content, and the color axes. */
 export type FooterProps = FooterCommonProps & FooterSitemapProps & FooterLegalProps & {
   /**
    * `guide` (default): the field-guide footer on the night band: action
-   * blocks → brand, address, contact and social → sitemap → legal →
+   * blocks → brand, address, contact, and social → sitemap → legal →
    * colophon. `minimal`: a page ground under a rule: the brand, one link
-   * line, the legal row and the colophon.
+   * line, the legal row, and the colophon.
    */
   kind?: 'guide' | 'minimal'
 }
@@ -166,7 +166,7 @@ function flatten(node: React.ReactNode): React.ReactNode[] {
  * The Footer as an email's closing band: the organization, the
  * postal address an email must carry, contact, a short list of links and the
  * legal row (manage preferences, unsubscribe, privacy) above the ©, in the
- * web Footer's band, type, rules, inks and link builds, resolved on its
+ * web Footer's band, type, rules, inks, and link builds, resolved on its
  * Ground (`night` by default). Place it in Email as a band.
  *
  * The web's parts that apply keep its layout at the email's widths: action
@@ -184,10 +184,10 @@ function flatten(node: React.ReactNode): React.ReactNode[] {
  * the brand: an email must carry it. Its lists are `div`s with list roles.
  *
  * In print, as on the web, only the imprint prints: the
- * `organization`, the address, the contact written out, the © and the
+ * `organization`, the address, the contact written out, the ©, and the
  * colophon, in `typeSmall` black above a `--border-size-1` rule, the band
  * white between its seams, `--size-px-3` in at the top. The blocks, brand
- * column, links and legal row drop: on paper a link can't be followed.
+ * column, links, and legal row drop: on paper a link can't be followed.
  */
 export function Footer(props: FooterProps) {
   const {
@@ -509,7 +509,7 @@ export function Footer(props: FooterProps) {
   )
 }
 
-/** Props for FooterBlock: the icon, heading, body and action. */
+/** Props for FooterBlock: the icon, heading, body, and action. */
 export interface FooterBlockProps {
   /**
    * The block-tier glyph (36 px) in `--role-accent`: an inventory name, or

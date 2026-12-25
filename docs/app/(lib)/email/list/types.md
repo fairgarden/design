@@ -22,7 +22,7 @@ indent, items `--size-px-1` apart.
 
 ### ListProps
 
-Props for List: its markers, its type role and its items.
+Props for List: its markers, its type role, and its items.
 
 ```typescript
 type ListProps = {

@@ -28,7 +28,7 @@ import { DemoEmptyStateKinds } from './demos/kinds'
 | `kind` | What it is |
 | --- | --- |
 | `framed` | The default: the message in the middle of a dashed frame. `EmptyStateTrail` draws a trail over it that points down at the action |
-| `illustrated` | The same with a drawing, in `EmptyStateDrawing`, which takes what a [Sticker](../../foundations/sticker/page.mdx) does: a `viewBox`, a halo and its lines |
+| `illustrated` | The same with a drawing, in `EmptyStateDrawing`, which takes what a [Sticker](../../foundations/sticker/page.mdx) does: a `viewBox`, a halo, and its lines |
 | `inline` | One sentence, with no frame, for a dense panel |
 
 <DemoEmptyStateKinds phone />
@@ -41,7 +41,7 @@ import { DemoEmptyStateGrounds } from './demos/grounds'
 
 <DemoEmptyStateGrounds.Title />
 
-The frame, the words and the trail take each ground’s inks. A drawing keeps its own light face.
+The frame, the words, and the trail take each ground's inks. A drawing keeps its own light face.
 
 <DemoEmptyStateGrounds phone />
 
@@ -53,11 +53,11 @@ The frame, the words and the trail take each ground’s inks. A drawing keeps it
 
 <Rule id="EMPTY-STATE-1">**It stands where the things would be, never beside them.** The list, the grid or the results are gone, and their header stays.</Rule>
 
-<Rule id="EMPTY-STATE-2">**It is a heading, a sentence and one thing to do.** The sentence is 40 characters wide at most. The Button is `outline`, or `solid` where it is the page’s main next step.</Rule>
+<Rule id="EMPTY-STATE-2">**It is a heading, a sentence, and one thing to do.** The sentence is 40 characters wide at most. The Button is `outline`, or `solid` where it is the page's main next step.</Rule>
 
-<Rule id="EMPTY-STATE-3">**One that a filter caused names the filter and can clear it.** “No events match ‘Virtual’”, with “Clear Filters”.</Rule>
+<Rule id="EMPTY-STATE-3">**One that a filter caused names the filter and can clear it.** "No events match 'Virtual'", with "Clear Filters".</Rule>
 
-<Rule id="EMPTY-STATE-4">**Its frame is dashed, since the place isn’t filled yet.** It is 2 px in `--role-rule`, with 8 px corners.</Rule>
+<Rule id="EMPTY-STATE-4">**Its frame is dashed, since the place isn't filled yet.** It is 2 px in `--role-rule`, with 8 px corners.</Rule>
 
 <Rule id="EMPTY-STATE-5">**It has a drawing or a trail, never both.** A sticker is 152 px, and 64 px in a box under 360 px. That one is the same drawing made smaller, an exception to [DRAWING-7](../../system/drawing/page.mdx#DRAWING-7) that leaves a small phone room for the words and the action. A trail ends at the action.</Rule>
 
@@ -69,7 +69,7 @@ The frame, the words and the trail take each ground’s inks. A drawing keeps it
 
 </Rules>
 
-See also [VOICE-7](../../system/voice/page.mdx#VOICE-7) (what an empty state says), [DRAWING-9](../../system/drawing/page.mdx#DRAWING-9) (one sticker to a scene) and [LINE-1](../../system/lines/page.mdx#LINE-1) (dashes mean that something isn’t settled).
+See also [VOICE-7](../../system/voice/page.mdx#VOICE-7) (what an empty state says), [DRAWING-9](../../system/drawing/page.mdx#DRAWING-9) (one sticker to a scene) and [LINE-1](../../system/lines/page.mdx#LINE-1) (dashes mean that something isn't settled).
 
 ## API Reference
 
@@ -85,7 +85,7 @@ import { TypesEmptyState, TypesEmptyStateAdditional } from './types'
 
 <TypesEmptyState.EmptyStateTrail />
 
-### EmptyStateHeading, EmptyStateText and EmptyStateAction
+### EmptyStateHeading, EmptyStateText, and EmptyStateAction
 
 <TypesEmptyState.EmptyStateHeading />
 

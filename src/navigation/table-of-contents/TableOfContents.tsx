@@ -77,7 +77,7 @@ type TableOfContentsVariants = VariantProps<typeof tableOfContents>
 /** How the contents draw: the full list, or the compact bar that opens it. */
 export type TableOfContentsKind = NonNullable<TableOfContentsVariants['kind']>
 
-/** Heading levels the list shows: H2 at its top level, H3 and H4 nested under it. */
+/** Heading levels the list shows: H2 at its top level, and H3 and H4 nested under it. */
 export type TableOfContentsLevel = 2 | 3 | 4
 
 /** One heading on the page. */
@@ -106,9 +106,9 @@ export interface TableOfContentsContextValue {
 export const TableOfContentsContext = React.createContext<TableOfContentsContextValue>({})
 TableOfContentsContext.displayName = 'TableOfContentsContext'
 
-/** Props for TableOfContents: `nav` props, the headings, the section in view, the kind and the color axes. */
+/** Props for TableOfContents: `nav` props, the headings, the section in view, the kind, and the color axes. */
 export type TableOfContentsProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
-    /** The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it). */
+    /** The page's headings in order, levels 2–4 (a level 3 nests under the level 2 before it). */
     items: readonly TableOfContentsItem[]
     /**
      * The id of the section in view: its entry takes `aria-current="location"`,
@@ -125,8 +125,8 @@ export type TableOfContentsProps = Omit<React.ComponentPropsWithRef<'nav'>, 'chi
      */
     kind?: TableOfContentsVariants['kind']
     /**
-     * With `kind="bar"`: the outline morph, the bar's ring or edge growing
-     * into the panel's frame on open and back on close. Default
+     * With `kind="bar"`: the outline morph. The bar's ring or edge grows
+     * into the panel's frame on open, and back on close. Default
      * `true`; it never runs under reduced motion, in forced colors or in
      * print.
      */
@@ -237,10 +237,10 @@ function ContentsList(props: ContentsListProps) {
  * over an `ol` of in-page links in `typeCaption`, H2s at the top level and
  * H3 and H4 nested on the --role-hairline guide. The section in view
  * (`activeId`) takes `aria-current="location"`, the --border-size-2-25
- * start-edge bar and weight 700; every entry reserves that weight's box, so
+ * start-edge bar, and weight 700; every entry reserves that weight's box, so
  * marking a section never moves the list.
  *
- * `kind="bar"`: one field-box line, the label and the section in view
+ * `kind="bar"`: one field-box line with the label and the section in view
  * (the first before scrollspy runs), truncated, with a chevron. It opens
  * the same list in an anchored panel about a third of the viewport tall,
  * scrolled inside so the section in view sits centered and marked, with

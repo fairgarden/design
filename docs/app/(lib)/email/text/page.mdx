@@ -1,6 +1,6 @@
 # Text
 
-A paragraph, a heading or a small print in an email.
+A paragraph, a heading, or a small print in an email.
 
 import { DemoEmailTextRoles } from './demos/roles'
 
@@ -12,9 +12,9 @@ import { DemoEmailTextRoles } from './demos/roles'
 import { Text } from '@fairgarden/design/email/text'
 ```
 
-`type` is one of the system’s type roles, such as `h2` or `bodyUi`: see [Typography](../../system/typography/page.mdx). On the web these are classes that a component composes into its parts.
+`type` is one of the system's type roles, such as `h2` or `bodyUi`: see [Typography](../../system/typography/page.mdx). On the web these are classes that a component composes into its parts.
 
-`runIn` opens a paragraph with a few words in bold, as “P.S.” does. `lines` sets its text as separate lines, as an address is written.
+`runIn` opens a paragraph with a few words in bold, as "P.S." does. `lines` sets its text as separate lines, as an address is written.
 
 ## Inks
 
@@ -22,7 +22,7 @@ import { DemoEmailTextInks } from './demos/inks'
 
 <DemoEmailTextInks.Title />
 
-The type picks the ink: the heading ink for `displayXl`, `display` and `h2`, and the text ink for the others. `muted` is quieter, and one weight lighter on dark grounds.
+The type picks the ink: the heading ink for `displayXl`, `display`, and `h2`, and the text ink for the others. `muted` is quieter, and one weight lighter on dark grounds.
 
 <DemoEmailTextInks />
 
@@ -32,9 +32,9 @@ The type picks the ink: the heading ink for `displayXl`, `display` and `h2`, and
 
 <Rules>
 
-<Rule id="EMAIL-TEXT-1">**Words outside another component go in a Text, never in a bare `p`.** A bare one has the client’s own margins, and none of the type roles. Text has no margins: a [Stack](../stack/page.mdx) or a Section spaces it.</Rule>
+<Rule id="EMAIL-TEXT-1">**Words outside another component go in a Text, never in a bare `p`.** A bare one has the client's own margins, and none of the type roles. Text has no margins: a [Stack](../stack/page.mdx) or a Section spaces it.</Rule>
 
-<Rule id="EMAIL-TEXT-2">**`type` picks the look, and `as` the element.** `displayXl` and `display` are an `h1` unless told otherwise, `h2` is an `h2`, and `itemhead` and `kicker` are an `h3`. Pass `as` wherever the outline needs another: a kicker over a heading isn’t one itself, so it takes `as="p"`. A `kicker` here keeps the text ink, an exception to [TYPE-4](../../system/typography/page.mdx#TYPE-4), since it also sets a name, as in a [Lockup](../lockup/page.mdx). The kicker of a [Section Header](../section-header/page.mdx) has the heading ink.</Rule>
+<Rule id="EMAIL-TEXT-2">**`type` picks the look, and `as` the element.** `displayXl` and `display` are an `h1` unless told otherwise, `h2` is an `h2`, and `itemhead` and `kicker` are an `h3`. Pass `as` wherever the outline needs another: a kicker over a heading isn't one itself, so it takes `as="p"`. A `kicker` here keeps the text ink, an exception to [TYPE-4](../../system/typography/page.mdx#TYPE-4), since it also sets a name, as in a [Lockup](../lockup/page.mdx). The kicker of a [Section Header](../section-header/page.mdx) has the heading ink.</Rule>
 
 </Rules>
 

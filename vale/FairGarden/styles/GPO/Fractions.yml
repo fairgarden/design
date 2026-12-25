@@ -1,0 +1,24 @@
+# Rules 12.26 to 12.28: a fraction that stands alone is written out, as in “one-half
+# of a bed” and “three-fourths of an inch”, and a mixed one is in figures: “3½”.
+extends: existence
+message: "Write '%s' in words, or with a mixed number as in '3½'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![\w./$–-])(?<!\d\s)(?:1/2|1/3|2/3|1/4|3/4|1/5|1/8|3/8)(?=\s(?:of|an?|inch|mile|acre|cup|the|majority|vote|share|interest)\b)'
+  - '[½¼¾⅓⅔⅛](?=\s(?:of|inch(?!-)|mile|acre)\b)(?<![\d\s][½¼¾⅓⅔⅛])'
+  - '\b\d+\s(?:and\s)?(?:a|one)[-\s]half\b'
+  - '\b(?:one|two|three|four|five|six|seven|eight|nine)\sand\s(?:a|one)[-\s]half\b'
+tests:
+  - name: fires
+    input: |
+      Dig 1/2 of the bed, 3 and a half feet deep.
+    contains:
+      - "Write '1/2' in"
+      - "Write '3 and a half' in"
+  - name: clean
+    input: |
+      Dig one-half of the bed, 3½ feet deep, open 24/7 on 3/4.
+    want: ''

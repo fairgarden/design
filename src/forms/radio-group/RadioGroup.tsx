@@ -73,7 +73,7 @@ export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value> & {
 }
 
 /**
- * One choice from 2–7 visible options (Base UI Radio Group). Arrow keys
+ * One choice of two to seven visible options (Base UI Radio Group). Arrow keys
  * move the selection; Tab leaves the group. Preselect a sensible default
  * unless the choice must be deliberate. Eight or more options are a Select.
  * For swatches, let the legend name the choice ("Color: Forest"). The root

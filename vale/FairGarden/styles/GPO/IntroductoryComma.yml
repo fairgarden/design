@@ -1,0 +1,22 @@
+# Rules 8.42 and 8.44: a comma after a word or a phrase that opens a sentence and
+# stands outside it.
+extends: existence
+message: "Put a comma after '%s' where it opens a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '(?:(?<=\A)|(?<=[.!?]\s))(?:For\sexample|For\sinstance|In\saddition|In\sfact|Of\scourse|As\sa\sresult|On\sthe\sother\shand|In\scontrast|In\sother\swords|Nevertheless|Nonetheless|Furthermore|Moreover|Therefore|Consequently|Meanwhile|Otherwise|Unfortunately|Additionally)(?=\s[a-z])(?!\s(?:to|of|with|a|an|the|than)\b(?<=(?:In\saddition|As\sa\sresult|In\scontrast|In\sfact|Otherwise)\s\w{1,4}))'
+tests:
+  - name: fires
+    input: |
+      For example a rake. Therefore the gate is shut.
+    contains:
+      - "comma after 'For example'"
+      - "comma after 'Therefore'"
+  - name: clean
+    input: |
+      For example, a rake. In addition to rakes, bring gloves. As a result of rain, the gate is shut.
+    want: ''

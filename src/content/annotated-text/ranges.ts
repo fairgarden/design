@@ -117,7 +117,7 @@ export function selectsIn(root: Element, selection: Selection | null): boolean {
  * selection that runs on into another text, only what is in the one it began
  * in; of one that begins and ends outside them, such as all of the page, the
  * text it goes over, if that is one. Blanks at either end are left out: a
- * double click takes one with it, and nobody means that.
+ * double-click takes one with it, and nobody means that.
  */
 export function selectedRange(root: Element, selection: Selection | null): TextRange | null {
   const range = rangeOf(selection)

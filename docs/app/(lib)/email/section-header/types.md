@@ -7,19 +7,19 @@
 ### SectionHeader
 
 The opener of an email section: eyebrow → heading → lede →
-action, in the web SectionHeader's builds, inks and type, resolved in the
+action, in the web SectionHeader's builds, inks, and type, resolved in the
 header's own scope. Gaps are the web's visual gaps: email clients
 don't trim text boxes, so each margin takes off the half-leading the web
 trims, and the header's first and last lines keep theirs (a few px more
 space above and below than on the web).
 
 `trailed` drops its `ornament-trail` (dashed SVG art email clients don't
-all show): the kicker sits centred over the heading in the trail's row.
+all show): the kicker sits centered over the heading in the trail's row.
 Left out: `anchored` (the sticker drawing and its halo set on the cap
 height) and `topic` (the Tag has no email twin). The heading row's
 "See all" at `--lg-n-above` is a page-frame rule an email never reaches;
 its arrow keeps its rest weight on hover. Dropped: `render`, the `div`
-props and `seeAll.render` (no Base UI in email).
+props, and `seeAll.render` (no Base UI in email).
 
 In print (section-header.module.css) the header is kept whole and with
 what follows, the parts print black at their print sizes; "See all" drops its arrow and its 44 px row and prints "Label
@@ -37,7 +37,7 @@ what follows, the parts print black at their print sizes; "See all" drops its ar
 | lede      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | Why it matters: `typeLead` in `--primary12`.                                                                                                                                  |
 | level     | `'band' \| 'module'`                                                                                                                                                                                                                                                                                                                       | -       | `band` (default): an `h2` in `typeH2`, the section head in&#xA;`--role-heading`. `module`: an `h3` in `typeItemhead` in `--primary12`&#xA;(an item head, not a section head). |
 | number    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | -                                                                                                                                                                             |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the eyebrow, lede, module heading and rules. Never defaulted; omitted, it inherits the band or field.                                                    |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: the eyebrow, lede, module heading, and rules. Never defaulted; omitted, it inherits the band or field.                                                   |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the band heading and kicker (`--role-heading`), the "See all" underline (`--role-accent`) and its hover ink. Never defaulted.                          |
 | seeAll    | `SectionHeaderSeeAll`                                                                                                                                                                                                                                                                                                                      | -       | Where to go next: below the lede.                                                                                                                                             |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The action row: email Buttons (the scene opener's pill).                                                                                                                      |
@@ -54,7 +54,7 @@ type SectionHeaderKind = 'editorial' | 'trailed' | 'scene' | 'technical';
 
 ### SectionHeaderProps
 
-Props for SectionHeader: the kind with its parts, the level and the color axes of the web SectionHeader.
+Props for SectionHeader: the kind with its parts, the level, and the color axes of the web SectionHeader.
 
 ```typescript
 type SectionHeaderProps = (
@@ -69,7 +69,7 @@ type SectionHeaderProps = (
    * (an item head, not a section head).
    */
   level?: 'band' | 'module';
-  /** Primary Radix scale: the eyebrow, lede, module heading and rules. Never defaulted; omitted, it inherits the band or field. */
+  /** Primary Radix scale: the eyebrow, lede, module heading, and rules. Never defaulted; omitted, it inherits the band or field. */
   primary?:
     | 'olive'
     | 'sage'

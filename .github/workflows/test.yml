@@ -1,7 +1,7 @@
 name: Test
 
 # What can be told without a browser: the lint rules (words, inline styles,
-# optional peers), the types of the package and of its docs, and the unit
+# optional peers), the writing style, the types of the package and of its docs, and the unit
 # tests. The browser tests in docs/ compare screenshots, so they run in the
 # Playwright image (`pnpm test:e2e` in docs/).
 
@@ -49,6 +49,12 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      # Vale, with the rules of vale/FairGarden: first against their own examples, then the docs.
+      - name: Writing style
+        run: |
+          pnpm test:style
+          pnpm lint:style
 
       - name: Types
         run: pnpm exec tsc --noEmit

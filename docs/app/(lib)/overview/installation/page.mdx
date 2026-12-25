@@ -16,15 +16,15 @@ The package is in alpha, and a release may change how a part is used. Before you
 
 ## Global CSS and fonts
 
-Import both once, in the app’s root layout, before any component. Every component brings its own CSS; only these two are yours to import.
+Import both once, in the app's root layout, before any component. Every component brings its own CSS; only these two are yours to import.
 
 ```tsx filename=layout.tsx
 import '@fairgarden/design/utils/global.css'
 import '@fairgarden/design/utils/fonts'
 ```
 
-- **`global.css`** holds the reset, the tokens, the color scales for light and dark, the roles, and what changes in print. Import it first. It sets the order of the cascade layers, and after a component that order is wrong: sizes, weights and underlines break across the page.
-- **`fonts`** holds the four families: Fraunces, Source Serif 4, Figtree and IBM Plex Mono. They are served from your own site, under the SIL Open Font License, with no font CDN. See [Typography](../../system/typography/page.mdx).
+- **`global.css`** holds the reset, the tokens, the color scales for light and dark, the roles, and what changes in print. Import it first. It sets the order of the cascade layers, and after a component that order is wrong: sizes, weights, and underlines break across the page.
+- **`fonts`** holds the four families: Fraunces, Source Serif 4, Figtree, and IBM Plex Mono. They are served from your own site, under the SIL Open Font License, with no font CDN. See [Typography](../../system/typography/page.mdx).
 
 Until a font arrives, a system face of the same widths holds its lines, so nothing moves. Preload the four files the first screen needs, and the change is rarely seen. An app can only import from packages of its own, so add the fonts first, in the versions the design package has:
 
@@ -59,7 +59,7 @@ export function preloadCoreFonts() {
 
 ## ClientProvider
 
-`ClientProvider` tells the components the locale, and with it the writing direction and how to write numbers and dates. Place it once, inside `<html lang>`. `useLocale()` reads the locale back. A page in a right-to-left language also says `dir` on `<html>`. For that, and for the words, which are the app’s, see [Localization](../../system/localization/page.mdx#direction).
+`ClientProvider` tells the components the locale, and with it the writing direction and how to write numbers and dates. Place it once, inside `<html lang>`. `useLocale()` reads the locale back. A page in a right-to-left language also says `dir` on `<html>`. For that, and for the words, which are the app's, see [Localization](../../system/localization/page.mdx#direction).
 
 In Next, put `data-scroll-behavior="smooth"` on `<html>`. A link to a part of the page scrolls there smoothly, and with this Next still opens another page at its top at once.
 
@@ -87,11 +87,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Document head and viewport
 
-`DocumentHead` renders the page’s own head tags. Today that is the `text-scale` meta, which lets text follow the reader’s text size where the browser passes it on. Put it in the root layout’s `<head>`. The framework’s metadata can stream in after the page is first laid out, which is too late.
+`DocumentHead` renders the page's own head tags. Today that is the `text-scale` meta, which lets text follow the reader's text size where the browser passes it on. Put it in the root layout's `<head>`. The framework's metadata can stream in after the page is first laid out, which is too late.
 
-Export `viewport` from the root layout too. A component can’t write that tag, since Next always writes its own. This one is as wide as the device and starts at its normal size. So when large text makes the page wider than the screen, it scrolls sideways. Without it the browser would zoom out, and undo the reader’s text size.
+Export `viewport` from the root layout too. A component can't write that tag, since Next always writes its own. This one is as wide as the device and starts at its normal size. So when large text makes the page wider than the screen, it scrolls sideways. Without it the browser would zoom out, and undo the reader's text size.
 
-To color the browser’s own bars (Safari’s toolbar, the address bar of Chrome on Android), build the viewport with `documentViewport({ theme })` and one of the solid fields: `leaf`, `amber`, `clay`, `pink`, `royal` or `brick`. A field has the same color in light and dark mode, so the bars do too. `themeColor(field)` gives the color alone.
+To color the browser's own bars (Safari's toolbar, the address bar of Chrome on Android), build the viewport with `documentViewport({ theme })` and one of the solid fields: `leaf`, `amber`, `clay`, `pink`, `royal`, or `brick`. A field has the same color in light and dark mode, so the bars do too. `themeColor(field)` gives the color alone.
 
 ```tsx filename=layout.tsx
 import { documentViewport } from '@fairgarden/design/utils/document'
@@ -103,7 +103,7 @@ The page itself is on `paper`. Wrap a part of it in a [Ground](../../foundations
 
 ## Use a component
 
-Import each component from its category’s path. It brings its own CSS, and works in a server component as well.
+Import each component from its category's path. It brings its own CSS, and works in a server component as well.
 
 ```tsx filename=page.tsx
 import { Button } from '@fairgarden/design/actions/button'
@@ -113,7 +113,7 @@ export default function Page() {
 }
 ```
 
-Every component’s page opens with its smallest use, and gives its import, its choices, its own rules and its props below. [Usage guidelines](../guidelines/page.mdx) say how to put components together into a page.
+Every component's page opens with its smallest use, and gives its import, its choices, its own rules, and its props below. [Usage guidelines](../guidelines/page.mdx) say how to put components together into a page.
 
 ## Light and dark mode
 
@@ -132,7 +132,7 @@ Set the attribute from the app, before the page is first painted. A page with no
 There is no mode prop. Each color is one variable, such as `--olive12`, which has another value in dark mode, so a component reads the same name in both. Page grounds follow the mode, and the night band and the fields keep their own: [the presets](../../system/grounds/page.mdx#the-presets) say which.
 
 > [!NOTE]
-> `useColorScheme()` reports `light` or `dark` to code that can’t use CSS: a map’s canvas, an embed, the `theme-color` meta. No component uses it to choose colors.
+> `useColorScheme()` reports `light` or `dark` to code that can't use CSS: a map's canvas, an embed, the `theme-color` meta. No component uses it to choose colors.
 
 ## Packages for some components
 
@@ -146,17 +146,17 @@ A few components stand on a package of their own. Each is an optional peer depen
 
 ### Maps
 
-[Map](../../data/map/page.mdx)’s vector base draws OpenStreetMap data from a Protomaps PMTiles archive with MapLibre GL JS.
+[Map](../../data/map/page.mdx)'s vector base draws OpenStreetMap data from a Protomaps PMTiles archive with MapLibre GL JS.
 
 ```bash
 pnpm add maplibre-gl pmtiles @protomaps/basemaps
 ```
 
-The three load only when a map with `pmtiles` is on the page, and MapLibre’s own stylesheet is not needed. Under a bundler, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` into one public directory, and pass the address of the first as `pmtiles.workerUrl`. The only credit is “© OpenStreetMap”, which the map draws below its frame. A drawn map (`drawing`) needs none of this.
+The three load only when a map with `pmtiles` is on the page, and MapLibre's own stylesheet is not needed. Under a bundler, copy `maplibre-gl-worker.mjs` and `maplibre-gl-shared.mjs` from `maplibre-gl/dist` into one public directory, and pass the address of the first as `pmtiles.workerUrl`. The only credit is "© OpenStreetMap", which the map draws below its frame. A drawn map (`drawing`) needs none of this.
 
 ## Media queries in your own CSS
 
-These docs call some media queries by a name, as the package’s own source does. Building the package replaces the names with plain queries, so an app’s stylesheet doesn’t know them. A browser drops a block whose query it can’t read, and reports no error. In an app, write the query itself:
+These docs call some media queries by a name, as the package's own source does. Building the package replaces the names with plain queries, so an app's stylesheet doesn't know them. A browser drops a block whose query it can't read, and reports no error. In an app, write the query itself:
 
 | Name | Query |
 | --- | --- |
@@ -170,7 +170,7 @@ These docs call some media queries by a name, as the package’s own source does
 | `--motionNotOK` | `(prefers-reduced-motion: reduce)` |
 | `--forcedColors` | `(forced-colors: active)` |
 
-To use the names, give PostCSS the two files that define them: the package’s own for the names that start with `--fgd-`, and Open Props’ for the rest. `@csstools/postcss-global-data` makes them known to every stylesheet, and `postcss-custom-media`, after it, puts the query in their place.
+To use the names, give PostCSS the two files that define them: the package's own for the names that start with `--fgd-`, and Open Props' for the rest. `@csstools/postcss-global-data` makes them known to every stylesheet, and `postcss-custom-media`, after it, puts the query in their place.
 
 ```js filename=postcss.config.mjs
 import { createRequire } from 'node:module'
@@ -191,16 +191,16 @@ export default {
 }
 ```
 
-Add `open-props` and the two plugins to the app’s own dependencies. The names work in the app’s CSS alone. The package is already built, so another width for `--fgd-nav-inline-n-above` doesn’t move the bar.
+Add `open-props` and the two plug-ins to the app's own dependencies. The names work in the app's CSS alone. The package is already built, so another width for `--fgd-nav-inline-n-above` doesn't move the bar.
 
 ## Browsers
 
-Everything works in the browsers that [Baseline](https://web.dev/baseline) calls *widely available*: any Chrome, Edge, Firefox or Safari of about the last two and a half years. [BUILD-13](../building/page.mdx#BUILD-13) is the rule, and [Email rules](../../system/email/page.mdx) says what holds in mail apps.
+Everything works in the browsers that [Baseline](https://web.dev/baseline) calls *widely available*: any Chrome, Edge, Firefox, or Safari of about the last two and a half years. [BUILD-13](../building/page.mdx#BUILD-13) is the rule, and [Email rules](../../system/email/page.mdx) says what holds in mail apps.
 
 Newer browsers get a few extras. Nothing is lost without them:
 
 - An [Expanding Box](../../foundations/expanding-box/page.mdx) grows into place. Elsewhere it is there at once.
-- The browser’s own search finds the words in a closed [Accordion](../../disclosure/accordion/page.mdx), [Collapsible](../../disclosure/collapsible/page.mdx) or [FAQ](../../disclosure/faq/page.mdx).
-- A panel’s [Scroll Area](../../data/scroll-area/page.mdx) keeps room for its scrollbar before it needs one.
+- The browser's own search finds the words in a closed [Accordion](../../disclosure/accordion/page.mdx), [Collapsible](../../disclosure/collapsible/page.mdx), or [FAQ](../../disclosure/faq/page.mdx).
+- A panel's [Scroll Area](../../data/scroll-area/page.mdx) keeps room for its scrollbar before it needs one.
 - An [Annotated Text](../../content/annotated-text/page.mdx) paints the words somebody is commenting on. In every browser the words also stand beside the box.
 - The gaps in a [Section Header](../../page/section-header/page.mdx) and a [Hero](../../page/hero/page.mdx) are exact. Elsewhere they are a few pixels wider.

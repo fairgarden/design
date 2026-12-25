@@ -1,0 +1,13 @@
+extends: existence
+message: "Name what happens in place of '%s', as in 'Delete 3 trails?'"
+link: https://design.fairgarden.org/system/voice#VOICE-8
+level: error
+ignorecase: true
+tokens: ['are\syou\ssure(?:\syou\swant\sto)?']
+tests:
+  - name: fires
+    input: Are you sure?
+    contains: "Name what happens in place of 'Are you sure'"
+  - name: clean
+    input: Delete 3 trails? Nobody can bring them back.
+    want: ''

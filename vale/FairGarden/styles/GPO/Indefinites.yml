@@ -1,0 +1,46 @@
+# Rules 6.12 and 6.13: “any”, “every”, “no” and “some” join “body”, “thing” and
+# “where”, but “no one” is two words. So do “self” and “selves” with a pronoun.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'any\sbody(?!-|\s(?:of|that|which)\b)': 'anybody'
+  'any\sthing': 'anything'
+  'any\swhere': 'anywhere'
+  'every\sbody(?!-|\s(?:of|that|was)\b)': 'everybody'
+  'every\sthing': 'everything'
+  'every\swhere': 'everywhere'
+  'no\sbody(?!-|\s(?:of|parts?)\b)': 'nobody'
+  'no\sthing': 'nothing'
+  'no\swhere': 'nowhere'
+  'some\sbody(?!-|\s(?:of|parts?)\b)': 'somebody'
+  'some\sthing': 'something'
+  'some\swhere': 'somewhere'
+  'no-one|noone': 'no one'
+  'her\sself(?!-)': 'herself'
+  'him\sself(?!-)': 'himself'
+  'it\sself(?!-)': 'itself'
+  'my\sself(?!-)': 'myself'
+  'your\sself(?!-)': 'yourself'
+  'your\sselves(?!-)': 'yourselves'
+  'our\sselves(?!-)': 'ourselves'
+  'them\sselves(?!-)': 'themselves'
+  'one[''’]s\sself(?!-)': 'oneself'
+  'theirselves': 'themselves'
+  'hisself': 'himself'
+tests:
+  - name: fires
+    input: |
+      No-one saw any thing.
+    contains:
+      - "Write 'No one'"
+      - "Write 'anything'"
+  - name: clean
+    input: |
+      No one saw anything. Any one of us could.
+    want: ''

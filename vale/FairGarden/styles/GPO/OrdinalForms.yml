@@ -1,0 +1,23 @@
+# Rules 9.61 and 12.10: “2d” and “3d”, as in “22d” and “103d”.
+extends: existence
+message: "Write '%s' with a 'd' alone."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '[nr]d$', 'd']
+tokens:
+  - '\b\d*(?:2nd|3rd)\b'
+tests:
+  - name: fires
+    input: |
+      The 22nd meeting, on 103rd Street.
+    contains:
+      - "Write '22nd' with"
+      - "Write '103rd' with"
+  - name: clean
+    input: |
+      The 22d meeting, on 103d Street.
+    want: ''

@@ -126,7 +126,7 @@ export interface FooterLegalLink {
 
 /** Links from the page to its in-flow "Back to top" target (the skip-link target). */
 export interface FooterBackToTop {
-  /** The target, e.g. "#main". Focus moves there. */
+  /** The target, such as "#main". Focus moves there. */
   href: string
   /** The link's words: "Back to top". */
   label: React.ReactNode
@@ -173,13 +173,13 @@ interface FooterCommonProps extends Omit<React.ComponentPropsWithRef<'footer'>, 
   address?: React.ReactNode
   /** The contact line, middle-dot separated; links underlined at rest. */
   contact?: readonly FooterContactItem[]
-  /** Social links, outline icons or text. */
+  /** Social links, as outline icons or as text. */
   social?: readonly FooterSocialLink[]
-  /** The © line, e.g. "© 2026 FairGarden". */
+  /** The © line, such as "© 2026 FairGarden". */
   copyright?: React.ReactNode
   /**
    * The colophon, `typeSmall` (dates and versions in `<data>` or `<time>`):
-   * "Set in Fraunces, Source Serif 4, Figtree and IBM Plex Mono. Last
+   * "Set in Fraunces, Source Serif 4, Figtree, and IBM Plex Mono. Last
    * updated 22 Sept 2026."
    */
   colophon?: React.ReactNode
@@ -219,7 +219,7 @@ interface FooterGuideOwnProps extends FooterCommonProps {
    * blocks → sitemap → contact → legal → colophon. `ruled`: a page ground
    * opened by the chrome rule, a full-bleed cell grid of caps links and
    * contact rows. `minimal`: a top rule, the logo, one link line, the legal
-   * row and the colophon.
+   * row, and the colophon.
    */
   kind?: 'guide'
   /**
@@ -247,7 +247,7 @@ interface FooterPageGroundProps extends FooterCommonProps {
   wordmark?: never
 }
 
-/** Props for Footer: `footer` props, the kind and its options, the parts' content and the color axes. */
+/** Props for Footer: `footer` props, the kind with its options, the parts' content, and the color axes. */
 export type FooterProps = (FooterGuideProps | FooterPageGroundProps) &
   FooterSitemapProps &
   FooterLegalProps
@@ -326,7 +326,7 @@ function useFocusTarget() {
 /**
  * The footer. In print only the imprint prints (organization, address,
  * contact written out, the print date, ©, colophon at 8–8.5 pt); the
- * sitemap, social links, buttons, forms, sign-off and back-to-top drop.
+ * sitemap, social links, buttons, forms, sign-off, and back-to-top drop.
  */
 export function Footer(props: FooterProps) {
   const {
@@ -663,7 +663,7 @@ export function Footer(props: FooterProps) {
   )
 }
 
-/** Props for FooterBlock: `section` props, the icon, heading, body and action. */
+/** Props for FooterBlock: `section` props, the icon, heading, body, and action. */
 export type FooterBlockProps = Omit<React.ComponentPropsWithRef<'section'>, 'children'> & {
   /**
    * The block-tier icon (36 px, FILL 0): an inventory name, or a subject
@@ -676,7 +676,7 @@ export type FooterBlockProps = Omit<React.ComponentPropsWithRef<'section'>, 'chi
   headingLevel?: HeadingLevel
   /** The body, `typeBodyUi`. */
   children?: React.ReactNode
-  /** The action: a Button, links or the inline form. */
+  /** The action: a Button, links, or the inline form. */
   action?: React.ReactNode
 }
 

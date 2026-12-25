@@ -12,7 +12,7 @@ import { DemoMarkBasic } from './demos/basic'
 import { Mark, MarkedText, splitMarks } from '@fairgarden/design/content/mark'
 ```
 
-It is the browser’s own `<mark>`, drawn with the text it is in, so a highlight is there from the start and without JavaScript. The words keep their own color, and so does the line that marks a change across them.
+It is the browser's own `<mark>`, drawn with the text it is in, so a highlight is there from the start and without JavaScript. The words keep their own color, and so does the line that marks a change across them.
 
 ## When to use it
 
@@ -29,7 +29,7 @@ import { DemoMarkComments } from './demos/comments'
 
 <DemoMarkComments.Title />
 
-`MarkedText` takes a text and the ranges marked in it, and gives the words, for an element of yours. A mark’s `first` and `last` are paragraphs, counted from 0. Its `from` and `to` are characters into them, and without them the whole of a paragraph is marked. [Annotated Text](../annotated-text/page.mdx) gives you a range in that form when somebody selects words.
+`MarkedText` takes a text and the ranges marked in it, and gives the words, for an element of yours. A mark's `first` and `last` are paragraphs, counted from 0. Its `from` and `to` are characters into them, and without them the whole of a paragraph is marked. [Annotated Text](../annotated-text/page.mdx) gives you a range in that form when somebody selects words.
 
 Marks can overlap. The text is cut wherever one begins or ends, and each piece names every mark over it.
 
@@ -37,7 +37,7 @@ Marks can overlap. The text is cut wherever one begins or ends, and each piece n
 
 [See Demo](./demos/comments/)
 
-If you draw a paragraph in parts, with bold or a link in it, give each part a `MarkedText` with its `offset` and the paragraph’s `length`. For a renderer of your own, `splitMarks` gives the pieces as data, on a server too.
+If you draw a paragraph in parts, with bold or a link in it, give each part a `MarkedText` with its `offset` and the paragraph's `length`. For a renderer of your own, `splitMarks` gives the pieces as data, on a server too.
 
 ## What a search found
 
@@ -53,9 +53,9 @@ Around words you have in hand, use `Mark` itself. A plain `<mark>`, such as one 
 
 ## The bars at its ends
 
-The bars take no room, so marking words moves none of them. In forced colors the browser’s own colors for marked words are used.
+The bars take no room, so marking words moves none of them. In forced colors the browser's own colors for marked words are used.
 
-They are on the paragraph’s own sides, so they swap in a text that reads right to left. A few words of the other direction, such as a Latin name in Arabic, keep the bars on the paragraph’s sides too.
+They are on the paragraph's own sides, so they swap in a text that reads right to left. A few words of the other direction, such as a Latin name in Arabic, keep the bars on the paragraph's sides too.
 
 `current` marks the one being read. In an Annotated Text you name those there.
 
@@ -63,7 +63,7 @@ They are on the paragraph’s own sides, so they swap in a text that reads right
 
 Few screen readers say that words are marked, so `markLabel` is read out before each mark. It is required. Pass `null` to leave it out. Around a `Mark` of your own, write that word yourself, out of sight.
 
-A mark’s `details` is the `id` of the element that says more, such as the comment. Screen readers that support `aria-details` offer to go there.
+A mark's `details` is the `id` of the element that says more, such as the comment. Screen readers that support `aria-details` offer to go there.
 
 ## On grounds
 
@@ -81,17 +81,17 @@ The yellow reads on all 16 grounds, in light and dark mode. To change it for an 
 
 <Rules>
 
-<Rule id="MARK-1">**A highlight is the reader’s, never the author’s.** It shows what somebody commented on, searched for or was sent to. What the author wants noticed is bold or italic.</Rule>
+<Rule id="MARK-1">**A highlight is the reader's, never the author's.** It shows what somebody commented on, searched for or was sent to. What the author wants noticed is bold or italic.</Rule>
 
-<Rule id="MARK-2">**A 2 px bar stands at each end of the range.** It says where the range begins and ends to somebody who can’t tell the yellow from the page.</Rule>
+<Rule id="MARK-2">**A 2 px bar stands at each end of the range.** It says where the range begins and ends to somebody who can't tell the yellow from the page.</Rule>
 
 <Rule id="MARK-3">**The one being read is a deeper yellow, in a frame.** Lines of 1 px over and under the words join its bars.</Rule>
 
-<Rule id="MARK-4">**A word that is only read out says what it is.** “Commented:” comes before the marked words. Leave it out only where something beside the paragraph says the same.</Rule>
+<Rule id="MARK-4">**A word that is only read out says what it is.** "Commented:" comes before the marked words. Leave it out only where something beside the paragraph says the same.</Rule>
 
 <Rule id="MARK-5">**A mark is not a link or a button.** One comment across a change is three or four elements, each of which would be a stop. A link beside the paragraph leads to what was said, and a press on the words is a shortcut to it.</Rule>
 
-<Rule id="MARK-6">**On paper the yellow goes, and the bars stay, black.** Which one was being read isn’t shown.</Rule>
+<Rule id="MARK-6">**On paper the yellow goes, and the bars stay, black.** Which one was being read isn't shown.</Rule>
 
 </Rules>
 

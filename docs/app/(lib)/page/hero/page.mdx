@@ -1,6 +1,6 @@
 # Hero
 
-The top of a site’s page: its title, a line that says why it matters, one action, and a picture if there is one.
+The top of a site's page: its title, a line that says why it matters, one action, and a picture if there is one.
 
 import { DemoHeroBasic } from './demos/basic'
 
@@ -12,7 +12,7 @@ import { DemoHeroBasic } from './demos/basic'
 import { Hero, HeroLockup } from '@fairgarden/design/page/hero'
 ```
 
-Render it inside `main`, at full width, and pass `title`, `lede` and `actions`. `wayfinding` goes above the title: a breadcrumb, a line of small capitals or a badge. The hero stands on the page ground around it, or on `preset="night"` with a photograph. An app’s record page opens with a [Record Header](../record-header/page.mdx) instead.
+Render it inside `main`, at full width, and pass `title`, `lede`, and `actions`. `wayfinding` goes above the title: a breadcrumb, a line of small capitals, or a badge. The hero stands on the page ground around it, or on `preset="night"` with a photograph. An app's record page opens with a [Record Header](../record-header/page.mdx) instead.
 
 **The band below.** Some heroes reach into the next band: a photo crosses the edge, or the edge is a hill. The hero draws the top of that band itself, in the colors of `next`. Open your own next band on the same page ground.
 
@@ -22,7 +22,7 @@ import { DemoHeroEditorial } from './demos/editorial'
 
 <DemoHeroEditorial.Title />
 
-Words alone, in the reading column. `landing` allows the larger title from 1024 px. With a `photo` on `preset="night"` it is the media hero, its text in the middle and the photo below with its caption. `entries` are small cards across the bottom, each with a square picture, a category and a link. `edge="hill"` ends the night on a hill.
+Words alone, in the reading column. `landing` allows the larger title from 1024 px. With a `photo` on `preset="night"` it is the media hero, its text in the middle and the photo below with its caption. `entries` are small cards across the bottom, each with a square picture, a category, and a link. `edge="hill"` ends the night on a hill.
 
 <DemoHeroEditorial frame phone />
 
@@ -34,9 +34,9 @@ import { DemoHeroSplit } from './demos/split'
 
 <DemoHeroSplit.Title />
 
-From 1024 px the text takes five columns and the photo seven, with their tops in line. The caption runs under the photo: what it shows, then who took it. `photoAction` puts an icon Button on the photo’s corner, and `plate` some words on a solid plate over its lower edge.
+From 1024 px the text takes five columns and the photo seven, with their tops in line. The caption runs under the photo: what it shows, then who took it. `photoAction` puts an icon Button on the photo's corner, and `plate` some words on a solid plate over its lower edge.
 
-`rail` puts a link in the hero’s bottom corner from 768 px, such as “Explore the garden”, reading upward at the edge of the window. On a phone it is a link in the text.
+`rail` puts a link in the hero's bottom corner from 768 px, such as "Explore the garden", reading upward at the edge of the window. On a phone it is a link in the text.
 
 <DemoHeroSplit frame phone />
 
@@ -48,7 +48,7 @@ import { DemoHeroStacked } from './demos/stacked'
 
 <DemoHeroStacked.Title />
 
-For editorial and reference pages, `stacked` keeps the text and the photo in the reading column. From 1024 px the photo crosses the night band’s edge at its middle, the hill passes behind it, and the caption is below it on the page ground.
+For editorial and reference pages, `stacked` keeps the text and the photo in the reading column. From 1024 px the photo crosses the night band's edge at its middle, the hill passes behind it, and the caption is below it on the page ground.
 
 <DemoHeroStacked frame phone />
 
@@ -72,7 +72,7 @@ import { DemoHeroTechnical } from './demos/technical'
 
 <DemoHeroTechnical.Title />
 
-The title, a rule, a mono line and the actions in a double frame, which is then the page’s one. A dot grid or graph paper stays outside it. From 1024 px an `aside` is a column behind a rule. The `cells` are facts in a row that folds with the hero’s own width: one column, two, then four.
+The title, a rule, a mono line, and the actions in a double frame, which is then the page's one. A dot grid or graph paper stays outside it. From 1024 px an `aside` is a column behind a rule. The `cells` are facts in a row that folds with the hero's own width: one column, two, then four.
 
 <DemoHeroTechnical frame phone />
 
@@ -82,7 +82,7 @@ The title, a rule, a mono line and the actions in a double frame, which is then 
 
 <Rules>
 
-<Rule id="HERO-1">**A page has one Hero, and its title is the page’s only `h1`.** A plain title with nothing around it counts as one.</Rule>
+<Rule id="HERO-1">**A page has one Hero, and its title is the page's only `h1`.** A plain title with nothing around it counts as one.</Rule>
 
 <Rule id="HERO-2">**The title is about 20 characters wide, in two or three lines.** Then the lede, and one `solid` Button 48 px tall with at most its outline twin.</Rule>
 
@@ -90,15 +90,15 @@ The title, a rule, a mono line and the actions in a double frame, which is then 
 
 <Rule id="HERO-4">**It is as tall as what it holds.** Never as tall as the window: the next band shows at the foot of the first screen. And never with a parallax, a video that starts by itself or an entrance as the page loads.</Rule>
 
-<Rule id="HERO-5">**The night Hero is for a photograph.** Text alone, a drawing and the technical frame stand on a page ground.</Rule>
+<Rule id="HERO-5">**The night Hero is for a photograph.** Text alone, a drawing, and the technical frame stand on a page ground.</Rule>
 
-<Rule id="HERO-6">**Entry cards take the place of a shaped edge.** Up to three stand across the bottom edge from 1024 px. A shaped edge is `hill` on an article or a reference page and `fringe` on a campaign’s. Only a stacked photo shares its edge, with the hill behind it.</Rule>
+<Rule id="HERO-6">**Entry cards take the place of a shaped edge.** Up to three stand across the bottom edge from 1024 px. A shaped edge is `hill` on an article or a reference page and `fringe` on a campaign's. Only a stacked photo shares its edge, with the hill behind it.</Rule>
 
-<Rule id="HERO-7">**Only the `illustrated` Hero takes a Display Lockup or a field.** The field is `leaf` or `amber`, and counts as the page’s one campaign field.</Rule>
+<Rule id="HERO-7">**Only the `illustrated` Hero takes a Display Lockup or a field.** The field is `leaf` or `amber`, and counts as the page's one campaign field.</Rule>
 
 <Rule id="HERO-8">**Below 1024 px it is one column.** A photo follows the text, and entry cards stack under the Hero. Below 360 px the two Buttons stack, the `solid` one first.</Rule>
 
-<Rule id="HERO-9">**On paper it is the page’s title.** It aligns to the start, in black, with its photo gray and 60 mm tall at most. The rail’s trail and the Button on the photo are left out.</Rule>
+<Rule id="HERO-9">**On paper it is the page's title.** It aligns to the start, in black, with its photo gray and 60 mm tall at most. The rail's trail and the Button on the photo are left out.</Rule>
 
 </Rules>
 

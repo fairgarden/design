@@ -1,0 +1,30 @@
+# Rules 8.56 to 8.58, 8.60, 8.61 and 8.63: no comma between a holiday or a season
+# and its year, before an ampersand, or before the NW of an address.
+extends: existence
+message: "Leave out the comma in '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:Day|Eve|Sunday|spring|summer|autumn|fall|winter|Easter|Christmas),\s(?:19|20)\d\d\b'
+  - '\w+,\s&'
+  - '\b(?:Street|Avenue|Road|Drive|Place|Boulevard|St\.|Ave\.|Rd\.|Dr\.),\s(?:NW|NE|SW|SE)\b'
+  - '\b(?:Union|Post|Local|Lodge|Order),\sNo\.\s?\d+'
+  - '\b(?:[Pp]age|[Rr]oom|[Mm]otor\sNo\.|[Ss]erial\sNo\.|the\syear)\s\d{1,2},\d{3}\b'
+tests:
+  - name: fires
+    input: |
+      On Labor Day, 2026, at 6430 Princeton Drive, SW.
+    contains:
+      - "comma in 'Day, 2026'"
+      - "comma in 'Drive, SW'"
+  - name: clean
+    input: |
+      On Labor Day 2026, at 6430 Princeton Drive SW, with Brown, Wilson & Co.
+    want: ''
+  - name: a serial number
+    input: "See page 2,632, and call Local, No. 32."
+    contains:
+      - "comma in 'page 2,632'"
+      - "comma in 'Local, No. 32'"

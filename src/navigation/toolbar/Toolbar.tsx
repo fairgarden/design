@@ -79,7 +79,7 @@ export const toolbarBottomRule = cva(styles.bottomRule, {
 
 export type ToolbarVariants = VariantProps<typeof toolbar>
 
-/** Props for Toolbar: Base UI Toolbar.Root props plus the kind, docked and color axes. */
+/** Props for Toolbar: Base UI Toolbar.Root props plus the kind, docked, and color axes. */
 export type ToolbarProps = BaseToolbar.Root.Props &
   ToolbarVariants & {
     /**
@@ -114,8 +114,8 @@ export type ToolbarProps = BaseToolbar.Root.Props &
 /**
  * A Base UI Toolbar: one Tab stop enters it and arrow keys move within it.
  * Compose ToolbarGroup, ToolbarSeparator, ToolbarButton, ToolbarLink,
- * ToolbarCount and ToolbarMore; a Toggle or a Menu trigger joins through
- * Base UI's `render`, e.g. `<ToolbarItem render={<Toggle … />} />`. The row
+ * ToolbarCount, and ToolbarMore; a Toggle or a Menu trigger joins through
+ * Base UI's `render`, such as `<ToolbarItem render={<Toggle … />} />`. The row
  * takes the band's ground and has no face of its own. Avoid saturated
  * grounds; on a photo, use media buttons.
  */
@@ -253,7 +253,7 @@ export type ToolbarLinkProps = LinkProps
 
 /**
  * A Link in the toolbar's roving focus (Base UI Toolbar.Link).
- * Default `kind="nav"`: no rest underline, Link's hover and ring.
+ * Default `kind="nav"`: no underline at rest, and the hover and the ring of Link.
  */
 export function ToolbarLink(props: ToolbarLinkProps) {
   const { kind, ...rest } = props

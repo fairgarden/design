@@ -12,9 +12,9 @@ import { DemoAddressFieldMailing } from './demos/mailing'
 import { AddressField, addressAutocomplete, addressOrder, type Address } from '@fairgarden/design/forms/address-field'
 ```
 
-It is a [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx) and the fields that country’s addresses have. Give it the `countries` you offer, as their codes, and a name for each field in `labels`. Every part but the second line and the region is required when you pass `required`.
+It is a [Fieldset](../fieldset/page.mdx) of a country [Select](../select/page.mdx) and the fields that country's addresses have. Give it the `countries` you offer, as their codes, and a name for each field in `labels`. Every part but the second line and the region is required when you pass `required`.
 
-Each field takes its `autocomplete` token, so browsers fill it in. `labels.region` and `labels.postal` can be functions of the country’s code, so that they say “State” or “Province”, “ZIP code” or “Postal code”.
+Each field takes its `autocomplete` token, so browsers fill it in. `labels.region` and `labels.postal` can be functions of the country's code, so that they say "State" or "Province", "ZIP Code" or "Postal Code".
 
 `emptyError` says what is missing under a required part, and is given which part it is. `errors` holds what your server found, part by part.
 
@@ -26,13 +26,13 @@ To lay out an address form of your own, `addressOrder(country)` returns the part
 
 <Rule id="ADDRESS-FIELD-1">**The country comes first, and the rest follows its order.** The postal code stands before the city in most of Europe. In Japan, Korea and China an address goes from its largest part to its smallest, and in the United Kingdom it has no region.</Rule>
 
-<Rule id="ADDRESS-FIELD-2">**The region and the postal code have the names that country uses.** “State” and “ZIP Code” in the United States, “Province” and “Postal Code” in Canada.</Rule>
+<Rule id="ADDRESS-FIELD-2">**The region and the postal code have the names that country uses.** They are "State" and "ZIP Code" in the United States, and "Province" and "Postal Code" in Canada.</Rule>
 
-<Rule id="ADDRESS-FIELD-3">**The second line and the region are never required.** Many addresses have neither. Put “(optional)” in the second line’s label.</Rule>
+<Rule id="ADDRESS-FIELD-3">**The second line and the region are never required.** Many addresses have neither. Put "(optional)" in the second line's label.</Rule>
 
-<Rule id="ADDRESS-FIELD-4">**Countries are named in the page’s language, and sorted by it.** The names come from the browser, so there is no list of them to translate.</Rule>
+<Rule id="ADDRESS-FIELD-4">**Countries are named in the page's language, and sorted by it.** The names come from the browser, so there is no list of them to translate.</Rule>
 
-<Rule id="ADDRESS-FIELD-5">**City, region and postal code share a line from 480 px.** That is the width of the fieldset, not the window. Below it every field has a line of its own.</Rule>
+<Rule id="ADDRESS-FIELD-5">**City, region, and postal code share a line from 480 px.** That is the width of the fieldset, not the window. Below it every field has a line of its own.</Rule>
 
 </Rules>
 

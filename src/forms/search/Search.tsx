@@ -199,7 +199,7 @@ interface SearchFieldOwnProps {
   disabled?: boolean
   /** Class names for the landmark, added after the module's own. */
   className?: string
-  /** Primary Radix scale: field, rules, rows and focus ring. Never defaulted. */
+  /** Primary Radix scale: field, rules, rows, and focus ring. Never defaulted. */
   primary?: SearchVariants['primary']
   /** Secondary Radix scale: accepted; the submit takes the scope's action scale. */
   secondary?: SearchVariants['secondary']

@@ -1,0 +1,43 @@
+# Rule 9.64: the manual's list of abbreviations for computers prints them in
+# capitals, such as HTML, PDF and URL.
+extends: script
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+setup: |
+  text := import("text")
+  known := {}
+  for word in text.fields("html css pdf url json yaml xml sql http https csv png jpeg jpg gif tiff svg ascii ssh vpn gui api sdk uuid php dns ftp sftp smtp wcag cdn dvd sha rtf ocr usb ajax crud csrf xss tls ssl ip isp lan wan rss sms mms gps cpu gpu ssd nfc tv dj uv") { known[word] = true }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("[A-Za-z]+", scope, -1)
+  if found {
+    for m in found {
+      word := m[0].text
+      lower := text.to_lower(word)
+      plural := ""
+      if !known[lower] && text.has_suffix(lower, "s") && known[lower[:len(lower)-1]] { plural = "s" }
+      if !known[lower] && plural == "" { continue }
+      right := text.to_upper(lower[:len(lower)-len(plural)]) + plural
+      if word == right || word == text.to_upper(word) { continue }
+      // Part of a file name, an address, a flag or a name in code.
+      if m[0].begin > 0 && text.contains("._-/@#:+*", scope[m[0].begin-1:m[0].begin]) { continue }
+      if m[0].end < len(scope) && text.contains("_-/@:=(*", scope[m[0].end:m[0].end+1]) { continue }
+      if m[0].end + 1 < len(scope) && scope[m[0].end] == '.' && scope[m[0].end+1] != ' ' { continue }
+      matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [right, word], fix: right})
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      Send the pdf and both Urls.
+    contains:
+      - "Write 'PDF', not 'pdf'"
+      - "Write 'URLs', not 'Urls'"
+  - name: clean
+    input: |
+      Send the PDF and both URLs, as in map.pdf and example.org/html.
+    want: ''

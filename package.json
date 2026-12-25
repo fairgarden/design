@@ -27,7 +27,8 @@
     "data",
     "utils",
     "icons",
-    "email"
+    "email",
+    "vale"
   ],
   "type": "module",
   "scripts": {
@@ -38,6 +39,8 @@
     "css-types": "tcm -p '**/*.module.css' ./src",
     "css-types-watch": "tcm -p '**/*.module.css' ./src --watch",
     "lint": "eslint",
+    "lint:style": "node scripts/vale.js",
+    "test:style": "node scripts/vale.js test",
     "test": "tsc -p test && node --import ./test/register.js --test \"test/*.test.js\"",
     "canary": "fg-dist canary",
     "release:check": "fg-dist release --check",

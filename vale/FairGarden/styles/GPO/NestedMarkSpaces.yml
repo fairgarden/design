@@ -1,0 +1,15 @@
+# Rules 8.131 and 8.137: a thin space stands between a single and a double quotation mark. In
+# Markdown remark-punctuation puts it there.
+extends: existence
+message: "Put a thin space between the marks in '%s', '{\"\\u202F\"}' in Fluent."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+tokens: ['’”|“‘']
+tests:
+  - name: fires
+    input: “They said, ‘No.’”
+    contains: 'between the marks'
+  - name: clean
+    input: "“They said, ‘No.’\u202F”"
+    want: ''

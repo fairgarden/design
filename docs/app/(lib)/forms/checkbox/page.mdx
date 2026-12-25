@@ -15,7 +15,7 @@ import { CheckboxGroup } from '@fairgarden/design/forms/checkbox-group'
 
 Give each one a label that says what a tick means. Its whole row can be pressed. For one of several answers use a [Radio](../radio/page.mdx), and for a setting that applies at once a [Switch](../switch/page.mdx).
 
-With JavaScript off, the browser’s own checkbox takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet, and a box in a group that starts unticked posts an empty value. A form that has to work there needs another way to answer.
+With JavaScript off, the browser's own checkbox takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can't reach it yet, and a box in a group that starts unticked posts an empty value. A form that has to work there needs another way to answer.
 
 ## States
 
@@ -23,7 +23,7 @@ import { DemoCheckboxStates } from './demos/states'
 
 <DemoCheckboxStates.Title />
 
-At rest, checked, disabled and read-only. A read-only box looks as it does at rest, and doesn’t answer the pointer. The “select all” of the group is a `Checkbox` with `parent`, in a group that is given `value` and `allValues`.
+At rest, checked, disabled, and read-only. A read-only box looks as it does at rest, and doesn't answer the pointer. The "select all" of the group is a `Checkbox` with `parent`, in a group that is given `value` and `allValues`.
 
 <DemoCheckboxStates phone />
 
@@ -38,7 +38,7 @@ import { DemoCheckboxKinds } from './demos/kinds'
 - **`kind="card"`** is an option in a frame, with a title, a `valueLabel` at its end and an optional picture (`thumb`).
 - **`kind="ledger"`** is a row with its box at the end of a dotted line.
 
-Given to the group, a `kind` goes for all its checkboxes. The group’s layout follows its own width.
+Given to the group, a `kind` goes for all its checkboxes. The group's layout follows its own width.
 
 <DemoCheckboxKinds phone />
 
@@ -50,7 +50,7 @@ import { DemoCheckboxColor } from './demos/color'
 
 <DemoCheckboxColor.Title />
 
-`secondary` recolors the tick’s fill and edge, and `primary` the empty box, the label and the focus ring. Without either, a checkbox takes the colors of its ground. An error never recolors the tick.
+`secondary` recolors the tick's fill and edge, and `primary` the empty box, the label and the focus ring. Without either, a checkbox takes the colors of its ground. An error never recolors the tick.
 
 <DemoCheckboxColor phone />
 
@@ -62,7 +62,7 @@ import { DemoCheckboxGrounds } from './demos/grounds'
 
 <DemoCheckboxGrounds.Title />
 
-On `paper` a ticked box is green with a darker green edge. On `forest` it is filled with the ground’s light ink.
+On `paper` a ticked box is green with a darker green edge. On `forest` it is filled with the ground's light ink.
 
 <DemoCheckboxGrounds phone />
 
@@ -74,25 +74,25 @@ On `paper` a ticked box is green with a darker green edge. On `forest` it is fil
 
 <Rule id="CHECKBOX-1">**A checkbox is an answer that can be true by itself.** One alone is a yes or no that a form sends. Several are any number of answers from a set in view, and past about 15 they are a [Combobox](../combobox/page.mdx) with `multiple`.</Rule>
 
-<Rule id="CHECKBOX-2">**Its label is a statement, never a negative.** “Send me the newsletter”, not “Don’t send me the newsletter”.</Rule>
+<Rule id="CHECKBOX-2">**Its label is a statement, never a negative.** "Send me the newsletter", not "Don't send me the newsletter".</Rule>
 
-<Rule id="CHECKBOX-3">**Checked is a fill, a ✓ and a 3 px edge.** An empty box is a 2 px `--primary12` edge around the ground. Where only some of a group are ticked, the box over them has a bar in place of the ✓.</Rule>
+<Rule id="CHECKBOX-3">**Checked is a fill, a ✓, and a 3 px edge.** An empty box is a 2 px `--primary12` edge around the ground. Where only some of a group are ticked, the box over them has a bar in place of the ✓.</Rule>
 
-<Rule id="CHECKBOX-4">**A long group starts with a box for all of it.** “All Trails” ticks or clears the rest, and has the bar while only some are ticked.</Rule>
+<Rule id="CHECKBOX-4">**A long group starts with a box for all of it.** "All Trails" ticks or clears the rest, and has the bar while only some are ticked.</Rule>
 
 <Rule id="CHECKBOX-5">**An option card is for a choice with a picture or a price.** Its title is in caps, its value at the end, and its 1 px edge becomes 2 px when it is checked.</Rule>
 
 <Rule id="CHECKBOX-6">**On a dotted leader the box comes last.** That is `kind="ledger"`, for order forms and checklists: label, leader, value, box.</Rule>
 
-<Rule id="CHECKBOX-7">**On `forest` and the solid fields, checked is the inverse pair.** A `--primary12` fill with a `--role-inverse` mark, as on `heather` in dark mode. Everywhere else it takes the scope’s secondary. Radios and switches do the same.</Rule>
+<Rule id="CHECKBOX-7">**On `forest` and the solid fields, checked is the inverse pair.** A `--primary12` fill with a `--role-inverse` mark, as on `heather` in dark mode. Everywhere else it takes the scope's secondary. Radios and switches do the same.</Rule>
 
-<Rule id="CHECKBOX-8">**Short labels run in two columns from 480 px of their group.** More than four cards stand two to a row from 768 px. Below 360 px a card’s value goes under its title.</Rule>
+<Rule id="CHECKBOX-8">**Short labels run in two columns from 480 px of their group.** More than four cards stand two to a row from 768 px. Below 360 px a card's value goes under its title.</Rule>
 
 <Rule id="CHECKBOX-9">**On paper a checked box keeps its ✓ and its heavier edge.** An empty one prints as a square to tick by hand, and a disabled one is left out.</Rule>
 
 </Rules>
 
-See also [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset), [CONTROL-13](../../system/controls/page.mdx#CONTROL-13) (a checkbox waits for the submit) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group’s error goes under its legend, and no box turns red).
+See also [CONTROL-12](../../system/controls/page.mdx#CONTROL-12) (every group has a fieldset), [CONTROL-13](../../system/controls/page.mdx#CONTROL-13) (a checkbox waits for the submit) and [STATE-7](../../system/states/page.mdx#STATE-7) (a group's error goes under its legend, and no box turns red).
 
 ## API Reference
 

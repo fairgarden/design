@@ -6,7 +6,7 @@
 
 ### Stat
 
-One stat inside a `StatBlock`: label, figure with unit, qualifier, delta
+One stat inside a `StatBlock`: label, figure with unit, qualifier, delta,
 and source. Give every stat a label, a unit where one applies, and a
 source.
 
@@ -15,7 +15,7 @@ source.
 | Prop           | Type              | Default | Description                                                                                                                                                                |
 | :------------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | label          | `React.ReactNode` | -       | The caps label above the figure (`typeLabel`); author it in sentence case.                                                                                                 |
-| value\*        | `React.ReactNode` | -       | The figure in lining tabular numerals, with locale separators and a&#xA;stated rounding ("67,000,000", "15,000+", "≈ 2.4 M"). A currency symbol&#xA;leads it at full size. |
+| value\*        | `React.ReactNode` | -       | The figure in lining tabular numerals, with locale separators and a&#xA;stated rounding (`67,000,000`, `15,000+`, `≈ 2.4 M`). A currency symbol&#xA;leads it at full size. |
 | delta          | `React.ReactNode` | -       | The change as words: "12% since 2023". Drawn after a ▲ or ▼, never color alone.                                                                                            |
 | deltaDirection | `'up' \| 'down'`  | -       | The direction of `delta`: `up` ▲ (default) or `down` ▼.                                                                                                                    |
 | deltaLabel     | `React.ReactNode` | -       | What the ▲ or ▼ says to assistive technology: "Up" or "Down".                                                                                                              |
@@ -137,7 +137,7 @@ type StatBlockProps = {
 
 ### StatProps
 
-Props for Stat: the label, figure, unit, qualifier, delta and source of one stat.
+Props for Stat: the label, figure, unit, qualifier, delta, and source of one stat.
 
 ```typescript
 type StatProps = (
@@ -148,7 +148,7 @@ type StatProps = (
   label?: React.ReactNode;
   /**
    * The figure in lining tabular numerals, with locale separators and a
-   * stated rounding ("67,000,000", "15,000+", "≈ 2.4 M"). A currency symbol
+   * stated rounding (`67,000,000`, `15,000+`, `≈ 2.4 M`). A currency symbol
    * leads it at full size.
    */
   value: React.ReactNode;

@@ -41,7 +41,7 @@ export type ContextMenuProps = BaseContextMenu.Root.Props
 
 /**
  * Groups the parts of a context menu (Base UI ContextMenu.Root). It opens
- * by right-click, Shift+F10 or the Menu key on the trigger area.
+ * by right-click, Shift+F10, or the Menu key on the trigger area.
  */
 export function ContextMenu(props: ContextMenuProps) {
   return <BaseContextMenu.Root {...props} />
@@ -51,7 +51,7 @@ export function ContextMenu(props: ContextMenuProps) {
 export type ContextMenuTriggerProps = BaseContextMenu.Trigger.Props
 
 /**
- * The area that opens the menu: a row, an editor or a canvas. It has no
+ * The area that opens the menu: a row, an editor, or a canvas. It has no
  * visual part of its own; it writes its scope attributes like every root.
  */
 export function ContextMenuTrigger(props: ContextMenuTriggerProps) {
@@ -66,7 +66,7 @@ export type ContextMenuPopupProps = MenuPopupProps
  * The popup: the Menu's build (a `white` scope, --border-size-2 --primary12
  * edge, --fgd-size-hit rows, the highlight with its start-edge bar),
  * anchored to the pointer, or to the focused object for keyboard
- * invocation. Compose the Menu item parts inside it, re-exported here as
+ * invocation. Compose the Menu item parts inside it, exported here as
  * ContextMenuItem, ContextMenuCheckboxItem and so on.
  */
 export function ContextMenuPopup(props: ContextMenuPopupProps) {

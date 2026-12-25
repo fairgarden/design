@@ -19,7 +19,7 @@ inert; on failure revert `checked` and explain in a toast.
 | busyLabel   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The state word while `aria-busy` is set: "Saving…". Omitted, the state's own word stays.                                            |
 | description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Optional helper text under the label, in sentence case.                                                                             |
 | kind        | `'row' \| 'inline' \| null`                                                                                                                                                                                                                                                                                                                        | -       | `row` (default): label left, switch right, the row a hit target with a&#xA;hairline rule. `inline`: switch, state word, then label. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the off track and thumb, label and state word.&#xA;Never defaulted; omitted, it inherits the scope.            |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the off track and thumb, label, and state word.&#xA;Never defaulted; omitted, it inherits the scope.           |
 | secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the on track's fill and edge and the on thumb,&#xA;through --role-select. Omitted, it inherits the scope.    |
 | stateLabels | `SwitchStateLabels`                                                                                                                                                                                                                                                                                                                                | -       | The state words beside the track: "On" and "Off". Set in `typeLabel` caps.                                                          |
 | children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label: name the setting, not the action, in title case.                                                                         |
@@ -30,7 +30,7 @@ inert; on failure revert `checked` and explain in a toast.
 ### SwitchProps
 
 Props for Switch: Base UI Switch.Root props (on the track) plus the
-kind, color axes and the row's content. `className` goes on the row.
+kind, color axes, and the row's content. `className` goes on the row.
 
 ```typescript
 type SwitchProps = {
@@ -40,7 +40,7 @@ type SwitchProps = {
    */
   kind?: 'row' | 'inline' | null;
   /**
-   * Primary Radix scale: the off track and thumb, label and state word.
+   * Primary Radix scale: the off track and thumb, label, and state word.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?:

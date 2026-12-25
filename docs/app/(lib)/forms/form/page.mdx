@@ -21,7 +21,7 @@ Put a [Field](../field/page.mdx) in it for each question, and the submit Button 
 
 The form checks its fields when it is sent, and a field that failed again as it changes. It is never wider than `--fgd-container-step`: 480 px, and more in larger text.
 
-## Summary, pairs and actions
+## Summary, pairs, and actions
 
 import { DemoFormStates } from './demos/states'
 
@@ -31,7 +31,7 @@ import { DemoFormStates } from './demos/states'
 - **`FormRow`** puts a short pair side by side, one twice as wide as the other.
 - **`FormActions`** holds the buttons. Write the solid submit last: it comes first on a phone, and at the end of the row from 768 px.
 
-While the form is being sent, pass `busy`. Nothing in it can be changed, and the submit reads “Sending…”. Once it is over, focus goes back to where it was, without scrolling, unless the person has gone elsewhere since.
+While the form is being sent, pass `busy`. Nothing in it can be changed, and the submit reads "Sending…". Once it is over, focus goes back to where it was, without scrolling, unless the person has gone elsewhere since.
 
 <DemoFormStates phone />
 
@@ -43,7 +43,7 @@ import { DemoFormReset } from './demos/reset'
 
 <DemoFormReset.Title />
 
-A form is reset by a `type="reset"` button, and by React after every `<form action>`. Checkbox, Radio, Switch and text fields go back to what they started with. Select, Combobox, Slider and Number Field do not: they keep what was picked, and post it. To clear those too, keep their `value` in the app, or give them a new `key`.
+A form is reset by a `type="reset"` button, and by React after every `<form action>`. Checkbox, Radio, Switch, and text fields go back to what they started with. Select, Combobox, Slider, and Number Field do not: they keep what was picked, and post it. To clear those too, keep their `value` in the app, or give them a new `key`.
 
 <DemoFormReset />
 
@@ -55,9 +55,9 @@ import { DemoFormAction } from './demos/action'
 
 <DemoFormAction.Title />
 
-After an action, pass the saved answers back as the new defaults of Checkbox, Checkbox Group, Radio Group and Switch, from the action’s result (`useActionState`) or from the page read again. Otherwise the reset puts them back to the old answer.
+After an action, pass the saved answers back as the new defaults of Checkbox, Checkbox Group, Radio Group, and Switch, from the action's result (`useActionState`) or from the page read again. Otherwise the reset puts them back to the old answer.
 
-The new default may come with the reset or a little later. A control takes it as long as nobody has changed it since. The browser’s own checkbox does the same under React.
+The new default may come with the reset or a little later. A control takes it as long as nobody has changed it since. The browser's own checkbox does the same under React.
 
 <DemoFormAction />
 
@@ -113,7 +113,7 @@ On `forest` the fields follow the ground, and the submit stays amber.
 
 <Rule id="FORM-4">**A field that fails is never out of sight.** If it is in a closed Accordion or Collapsible, the panel opens.</Rule>
 
-<Rule id="FORM-5">**Its own width decides how its fields stand.** A short pair always shares a row from 480 px of form. Below 360 px, framed groups tighten and a submit joined to its field shows its icon alone.</Rule>
+<Rule id="FORM-5">**Its own width decides how its fields stand.** A short pair always shares a row from 480 px of form. Below 360 px, framed groups tighten, and a submit joined to its field shows its icon alone.</Rule>
 
 <Rule id="FORM-6">**On paper the action row is left out.** The summary prints if there is one.</Rule>
 

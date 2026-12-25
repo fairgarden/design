@@ -93,7 +93,7 @@ export type ScrollAreaProps = React.ComponentPropsWithRef<'div'> & {
    * named `region`; the viewport is focusable whenever it scrolls.
    */
   label?: string
-  /** Ref to the scrolling viewport, e.g. to scroll it from Prev/Next buttons. */
+  /** Ref to the scrolling viewport, such as to scroll it from Prev/Next buttons. */
   viewportRef?: React.Ref<HTMLDivElement>
   /** Class for the content wrapper, the layout box of the children. */
   contentClassName?: string

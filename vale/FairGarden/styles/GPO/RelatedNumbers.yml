@@ -1,0 +1,21 @@
+# Rule 12.25: two related numbers that open a sentence are treated alike, as in
+# “Fifty or sixty more beds”.
+extends: existence
+message: "Write both numbers of '%s' in words."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '(?:(?<=\A)|(?<=[.!?]\s))(?:Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty|Thirty|Forty|Fifty|Sixty|Seventy|Eighty|Ninety|One)(?:-[a-z]+)?\s(?:or|to|and)\s\d+\b'
+tests:
+  - name: fires
+    input: |
+      Fifty or 60 beds were built.
+    contains:
+      - "Write both numbers of 'Fifty or 60'"
+  - name: clean
+    input: |
+      Fifty or sixty beds were built.
+    want: ''

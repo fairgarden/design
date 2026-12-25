@@ -28,7 +28,7 @@ so the column takes the email's whole width.
 
 ### SectionProps
 
-Props for Section: its block space, its gap and its alignment.
+Props for Section: its block space, its gap, and its alignment.
 
 ```typescript
 type SectionProps = {

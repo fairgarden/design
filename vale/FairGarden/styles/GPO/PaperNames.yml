@@ -1,0 +1,20 @@
+# Rule 3.13: “the” before the name of a newspaper, a magazine, a ship or a firm is
+# no part of it.
+extends: existence
+message: "Write 'the' for '%s' before the name of a paper."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z,]\s)The\s(?=(?:[A-Z][a-z]+\s){0,3}(?:Times|Post|News|Journal|Herald|Tribune|Globe|Gazette|Monthly|Weekly|Observer|Chronicle|Magazine|Review)\b)'
+tests:
+  - name: fires
+    input: |
+      It was in The New York Times.
+    contains:
+      - "Write 'the' for 'The '"
+  - name: clean
+    input: |
+      It was in the New York Times. The Times wrote about it.
+    want: ''

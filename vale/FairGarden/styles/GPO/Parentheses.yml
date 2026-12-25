@@ -1,0 +1,22 @@
+# Rules 8.100, 8.101 and 8.104: the period goes after the parenthesis that ends a
+# sentence, and inside one that is a sentence by itself.
+extends: existence
+message: "Move the period of '%s': inside a whole sentence in parentheses, and after one within a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[.!?]\s)\([A-Z][^().]{8,}\)\.'
+  - '(?<=[a-z]\s)\([a-z][^()]{6,}(?<!etc|a\.m|p\.m|Jr|Inc|al|Co|St|Ave)(?<!\.[a-z])\.\)(?=\s[A-Z]|$)'
+tests:
+  - name: fires
+    input: |
+      The bed is dry. (See the map of the beds). It drains (as the map shows.) Then rain.
+    contains:
+      - "period of '(See the map of the beds).'"
+      - "period of '(as the map shows.)'"
+  - name: clean
+    input: |
+      The bed is dry (see the map). It drains. (See the map of the beds.) It sells food (tea, cake, etc.).
+    want: ''

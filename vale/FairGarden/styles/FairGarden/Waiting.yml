@@ -1,0 +1,23 @@
+extends: existence
+message: "Name what is going on in place of '%s', as in 'Saving…'"
+link: https://design.fairgarden.org/system/voice#microcopy
+level: error
+ignorecase: false
+nonword: true
+tokens: ['\b[Pp]lease\s(?:wait|stand\sby)(?:\sa\smoment|\swhile[^.\n]*)?(?=[.…!]|\s?\Z)', '\bJust\sa\s(?:moment|sec(?:ond)?)\b', '\bHang\s(?:on|tight)\b(?!\s(?:to|the|a(?!\s(?:moment|second|sec|minute)))\b)']
+tests:
+  - name: fires
+    input: Please wait.
+    contains: "in place of 'Please wait'"
+  - name: clean
+    input: Saving… The rows hang on a line.
+    want: ''
+  - name: to keep something
+    input: |
+      Hang on to your receipt.
+    want: ''
+  - name: a moment
+    input: |
+      Hang on a second while we look.
+    contains:
+      - '1:1:FairGarden.Waiting'

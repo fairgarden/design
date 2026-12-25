@@ -14,15 +14,15 @@ import { Combobox } from '@fairgarden/design/forms/combobox'
 
 Pass the options as `items`, `{ value, label }` objects or titled groups of them, and label it with `<FieldLabel nativeLabel={false}>`. Under about 15 options, use a [Select](../select/page.mdx). Where any text will do and the list only helps, use an [Autocomplete](../autocomplete/page.mdx).
 
-Say what happens when there is nothing to pick: `emptyText` when nothing matches, `loadingText` while options load, and `error` when they can’t be. `emptyText` can be a function of what was typed (“No matches for ‘egrit’”).
+Say what happens when there is nothing to pick: `emptyText` when nothing matches, `loadingText` while options load, and `error` when they can't be. `emptyText` can be a function of what was typed ("No matches for 'egrit'").
 
-## Single, multiple and states
+## Single, multiple, and states
 
 import { DemoComboboxStates } from './demos/states'
 
 <DemoComboboxStates.Title />
 
-The chosen option’s text fills the field, and a ✓ marks it in the list. Focus stays in the field while the arrow keys move through the rows. `multiple` turns choices into chips that can be taken off. `onCreate` adds a “+ Add ‘…’” row when nothing matches exactly.
+The chosen option's text fills the field, and a ✓ marks it in the list. Focus stays in the field while the arrow keys move through the rows. `multiple` turns choices into chips that can be taken off. `onCreate` adds a "+ Add '…'" row when nothing matches exactly.
 
 <DemoComboboxStates />
 
@@ -34,7 +34,7 @@ import { DemoComboboxColor } from './demos/color'
 
 <DemoComboboxColor.Title />
 
-`primary` colors the box, the value, the icons and the chips. `secondary` does nothing until the field is invalid, when it is red.
+`primary` colors the box, the value, the icons, and the chips. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoComboboxColor />
 
@@ -54,7 +54,7 @@ The box and its chips follow their ground. The list opens over the page on a `wh
 
 ## Outline morph
 
-The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron, the arrow keys and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The list grows out of the box as it opens, and shrinks back as it closes. A click, the chevron, the arrow keys, and the first open after the field takes focus do this. After that, what typing opens and closes does so at once, so the list keeps up with the keys. `morph={false}` turns it off; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -62,17 +62,17 @@ The list grows out of the box as it opens, and shrinks back as it closes. A clic
 
 <Rule id="COMBOBOX-1">**Use it for a long list of things people know by name.** Countries, species, members. That is more than about 15 options, or several to pick from many.</Rule>
 
-<Rule id="COMBOBOX-2">**Only what is listed can be chosen.** Where people may add their own, `onCreate` offers “+ Add ‘Hemlock’”. Where any words will do, use an [Autocomplete](../autocomplete/page.mdx).</Rule>
+<Rule id="COMBOBOX-2">**Only what is listed can be chosen.** Where people may add their own, `onCreate` offers "+ Add 'Hemlock'". Where any words will do, use an [Autocomplete](../autocomplete/page.mdx).</Rule>
 
-<Rule id="COMBOBOX-3">**Several choices are chips inside the box.** The box grows with them and never scrolls sideways. Each × says what it removes: “Remove Oak Savanna”.</Rule>
+<Rule id="COMBOBOX-3">**Several choices are chips inside the box.** The box grows with them and never scrolls sideways. Each × says what it removes: "Remove Oak Savanna".</Rule>
 
 <Rule id="COMBOBOX-4">**Backspace never removes a chip in one press.** In an empty box the first press goes to the last chip, and the second takes it away.</Rule>
 
-<Rule id="COMBOBOX-5">**The list never closes in silence.** A row of its own says “Searching…”, “No matches for ‘egrit’” or what went wrong, and what was typed stays.</Rule>
+<Rule id="COMBOBOX-5">**The list never closes in silence.** A row of its own says "Searching…", "No matches for 'egrit'" or what went wrong, and what was typed stays.</Rule>
 
 <Rule id="COMBOBOX-6">**From 1024 px the list may be wider than its box.** Up to 480 px, and below that window it is as wide as the box. In a window under 360 px a long chip is cut short, and keeps its ×.</Rule>
 
-<Rule id="COMBOBOX-7">**On paper several choices are words with commas between them.** The chips’ edges and × are left out.</Rule>
+<Rule id="COMBOBOX-7">**On paper several choices are words with commas between them.** The chips' edges and × are left out.</Rule>
 
 </Rules>
 

@@ -1,0 +1,33 @@
+# Rules 9.7, 9.36 and chapter 4: a degree takes its points, and written out it takes
+# small letters.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bBA(?=\s(?:degree|in)\b)': 'B.A.'
+  '\bBS(?=\s(?:degree|in)\b)': 'B.S.'
+  '\bMA(?=\s(?:degree|in)\b)': 'M.A.'
+  '\bMS(?=\s(?:degree|in)\b)': 'M.S.'
+  '\bMD(?=[,.;)]|\sdegree)(?<!,\sMD)(?<=[a-z]\sMD|\san\sMD)': 'M.D.'
+  '\bBachelor[''’]?s\s[Dd]egree': 'bachelor’s degree'
+  '\bMaster[''’]?s\s[Dd]egree|\bmasters\sdegree': 'master’s degree'
+  '\bbachelors\sdegree': 'bachelor’s degree'
+  '\b[Bb]achelor\sof\sArts\b|\bBachelor\sof\sarts\b': 'bachelor of arts'
+  '\b[Mm]aster\sof\sScience\b': 'master of science'
+  '\b[Mm]aster\sof\sArts\b': 'master of arts'
+tests:
+  - name: fires
+    input: |
+      A Master’s Degree, and a BA in botany.
+    contains:
+      - "Write 'master’s degree'"
+      - "Write 'B.A.'"
+  - name: clean
+    input: |
+      A master’s degree, and a B.A. in botany.
+    want: ''

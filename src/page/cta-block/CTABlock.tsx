@@ -13,7 +13,7 @@ import styles from './cta-block.module.css'
 /*
  * CTA Block (§11.10, the CTA banner): the page's one closing invitation
  * before the footer ("Keep exploring", "Find a garden near you"). A
- * `section` labelled by its headline, holding the kicker or eyebrow, the
+ * `section` labeled by its headline, holding the kicker or eyebrow, the
  * headline, an optional support line, the action Button (`solid`, with a
  * leading arrow) and an optional `outline` twin. The saturated and deep
  * kinds are a CTA field, a `<Ground kind="field">` inset in the content
@@ -89,7 +89,7 @@ export type CTASaturatedField = 'amber' | 'leaf' | 'clay' | 'royal' | 'brick'
 export type CTADeepField = 'forest' | 'royal'
 
 interface CTABlockCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
-  /** The headline, `typeH2`, centered, ≤ 45ch and ≤ 4 lines. It names the section. */
+  /** The headline, `typeH2`, centered, ≤ 45ch, and ≤ 4 lines. It names the section. */
   headline: React.ReactNode
   /** The headline's level. Default `2`. */
   headingLevel?: 2 | 3
@@ -116,7 +116,7 @@ interface CTABlockCommonProps extends Omit<React.ComponentPropsWithRef<'section'
    * (the `sunburst` kind's reaches `--size-px-7-5` below it). Omitted, the
    * `sunburst` kind draws `pattern-sunburst` from an origin `--size-px-7-5`
    * below the block's bottom edge, and the other kinds none; pass your own
-   * art in `currentColor` (centred on the bottom edge), or `null` for none.
+   * art in `currentColor` (centered on the bottom edge), or `null` for none.
    * A mission band's `pattern-speckle` belongs on its band's Ground, which
    * is full-bleed. Dropped in print; the block reads completely without it.
    * Sunburst ≤ 1 per page.
@@ -129,7 +129,7 @@ interface CTABlockCommonProps extends Omit<React.ComponentPropsWithRef<'section'
    */
   patterned?: boolean
   /**
-   * Primary Radix scale: text, rules, marks and the outline twin. Never
+   * Primary Radix scale: text, rules, marks, and the outline twin. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: CTABlockVariants['primary']
@@ -150,7 +150,7 @@ interface CTABlockPageProps extends CTABlockCommonProps {
   field?: never
   /**
    * `mission` only: the mark on the blob mount (`ornament-blob`, an
-   * `OrnamentBlob`): a logo, block icon or numeral in `currentColor`, which
+   * `OrnamentBlob`): a logo, block icon, or numeral in `currentColor`, which
    * takes the text-safe ink on the front disc (`--role-solid-label`), about
    * 57 px wide. The
    * discs are `--secondary9` over `--secondary7`; once per page, never on
@@ -176,7 +176,7 @@ interface CTABlockDeepProps extends CTABlockCommonProps {
 /**
  * Props for CTABlock: `section` props, the kind (with its field for the
  * field kinds), the headline and its companions, the actions, the
- * decoration and the color axes.
+ * decoration, and the color axes.
  */
 export type CTABlockProps = CTABlockPageProps | CTABlockSaturatedProps | CTABlockDeepProps
 
@@ -210,7 +210,7 @@ function CornerMark({ corner }: { corner: 'startStart' | 'startEnd' | 'endStart'
 
 /**
  * The CTA block. At most one per page, the page's ornament peak; never a
- * form (use Newsletter), a repeated mid-page promo or a floating bar. In
+ * form (use Newsletter), a promo repeated in the middle of a page or a floating bar. In
  * print the ornament drops, the action prints "Label (short URL)" and a
  * CTA field prints its edge as a black frame.
  */

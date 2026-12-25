@@ -21,8 +21,8 @@ interface GroundCommonProps {
 
 interface GroundBandProps {
   /**
-   * `band` (default): a full-width section of the email, its seam drawn top
-   * and bottom (visible only on the night band in dark mode).
+   * `band` (default): a full-width section of the email, with a seam at its
+   * top and bottom (visible only on the night band in dark mode).
    * `field`: an inset, fixed-mode surface with a radius and a `--primary12`
    * edge, inside a Section.
    */
@@ -53,14 +53,14 @@ function featureRadius(width: number): number {
 
 /**
  * The ground scope for email: a band is a full-width table row
- * painted with its ground; a field is an inset surface with its edge, radius
+ * painted with its ground; a field is an inset surface with its edge, radius,
  * and `--fgd-space-margin` padding. Its components resolve their roles in
  * its scope, as on the web: on `night` an outline Button takes the dark map,
  * on `leaf` the action becomes the ink pill. Fixed-mode grounds paint the
  * same in both modes; page grounds follow the reader's.
  *
  * In print (utils/print.css, ground.module.css) every ground is white: a
- * band prints its seam, black, top and bottom, the ground-change rule; a
+ * band prints its seam in black at the top and the bottom, the ground-change rule; a
  * field keeps its edge, black, and drops its padding with
  * `--fgd-space-margin`. Printed in color, grounds keep their light fills.
  */

@@ -129,7 +129,7 @@ export const fontPackages: readonly string[] = faceSets.map((set) => set.pkg)
 /**
  * The @font-face rules for the four families in `subsets`, fetched from
  * `origin` (an npm mirror laid out as
- * `<origin>/<package>@<version>/files/<file>`, e.g. a copy of each
+ * `<origin>/<package>@<version>/files/<file>`, such as a copy of each
  * package's `files/` on your own host). Each face is written as briefly as
  * it loads: `latin` with no unicode-range, so it draws every character the
  * `latin-ext` face after it doesn't (a browser tries the faces of one style

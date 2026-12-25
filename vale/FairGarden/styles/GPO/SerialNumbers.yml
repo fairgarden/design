@@ -1,0 +1,21 @@
+# Rule 12.7: a number that names one of a series is a figure, however small, as in
+# “page 5” and “step 2”.
+extends: existence
+message: "Write the number of '%s' as a figure."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!\b(?:a|the|each|every|any|this|that|one|next|last|first)\s)\b(?:[Cc]hapter|[Pp]age|[Ss]ection|[Rr]ule|[Aa]rticle|[Ss]tep|[Rr]oom|[Pp]lot|[Tt]able|[Ff]igure|[Ii]tem|[Pp]aragraph|[Pp]hase|[Ll]evel|[Gg]rade|[Vv]ersion|[Vv]olume|[Uu]nit)\s(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b(?!\s[a-z]+s\b)(?!-)'
+tests:
+  - name: fires
+    input: |
+      Turn to page five, then go to step two.
+    contains:
+      - "number of 'page five'"
+      - "number of 'step two'"
+  - name: clean
+    input: |
+      Turn to page 5, then go to step 2. Each step one takes is a joy.
+    want: ''

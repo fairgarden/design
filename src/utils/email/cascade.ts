@@ -59,7 +59,7 @@ const layerOrder = ['tokens', 'theme', 'roles', 'base', 'variants', 'compounds',
 
 export type CascadeLayer = (typeof layerOrder)[number]
 
-/** A component module's own declarations on an element, by layer (e.g. the solid Button's action alias). */
+/** A component module's own declarations on an element, by layer (such as the solid Button's action alias). */
 export type LayerDeclarations = Partial<Record<Exclude<CascadeLayer, 'theme' | 'roles' | 'scales' | 'print'>, Readonly<Record<string, string>>>>
 
 /** One element of the chain: the html element, a Ground, a component root. */

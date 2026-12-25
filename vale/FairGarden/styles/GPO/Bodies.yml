@@ -1,0 +1,22 @@
+# Rules 3.6, 3.18 and 3.37 and chapter 4: the full name of a body or an office takes
+# capitals, and the common noun that stands for it afterward doesn't, unless it is
+# national: “the board”, “the treasurer”, “the garden”.
+extends: existence
+message: "Write '%s' with small letters where it stands for a full name: 'the board', 'the treasurer'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:[Tt]he|[Oo]ur|[Ii]ts|[Ee]ach|[Aa]n?|[Yy]our|[Tt]heir)\s)(?:Board(?:\sof\sDirectors)?|Executive\sCommittee|Committee|Council|Association|Corporation|Foundation|Society|Organization|Club|League|Chair|Chairman|Chairwoman|Chairperson|Co-?[Cc]hair|Vice\sPresident|Vice\sChair|Secretary|Treasurer|Executive\sDirector|Director|Manager|Bylaws|Members?|Membership|Garden|County|Church|School|Library|Museum|University|Hospital|Avenue|Street|Trustees?)(?=[,.;:?!)''’]|\s[a-z])(?!\s(?:of|for|on)\s(?:the\s)?[A-Z])(?=[^\n]*[.?!:])'
+tests:
+  - name: fires
+    input: |
+      The Board meets monthly. Ask the Treasurer.
+    contains:
+      - "Write 'Board' with"
+      - "Write 'Treasurer' with"
+  - name: clean
+    input: |
+      The board meets monthly. Ask the treasurer. The Board of Health of the city, the Committee on Water, and the East 11th Street Garden.
+    want: ''

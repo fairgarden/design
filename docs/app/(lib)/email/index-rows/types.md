@@ -6,7 +6,7 @@
 
 ### IndexRow
 
-One row: an optional key column (`rank`, `date` or `thumb`) and the text
+One row: an optional key column (`rank`, `date`, or `thumb`) and the text
 column, its parts `--size-px-1` apart. The row rule runs under the text
 column to the module edge, never under the key column. Rows never split
 in print.
@@ -15,7 +15,7 @@ in print.
 
 | Prop     | Type              | Default | Description                                                                                                                                                                                                                |
 | :------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| date     | `React.ReactNode` | -       | Event rows: the date key, e.g. `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title.                                                                                                               |
+| date     | `React.ReactNode` | -       | Event rows: the date key, such as `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title.                                                                                                            |
 | rank     | `React.ReactNode` | -       | Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular, right-aligned in a 2.5ch column.                                                                                                      |
 | thumb    | `React.ReactNode` | -       | Related rows: the thumbnail, an email `Image` 72 × 72 with `radius="frame"`&#xA;and an empty `alt` (the title names it), `--size-px-2` left of the&#xA;title. With images blocked its box holds the row; dropped in print. |
 | children | `React.ReactNode` | -       | The text column: `IndexRowTitle`, then `IndexRowMeta` and `IndexRowDek`.                                                                                                                                                   |
@@ -80,10 +80,10 @@ with its URL.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                       | Default | Description                                                                                                                                                                                                                                                                                                  |
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind\*    | `IndexRowsKind`                                                                                                                                                                                                                                                                                                                            | -       | Required. `ranked`: a muted rank numeral column, labels with counts,&#xA;hairline rules. `related`: a thumbnail left of each title, hairline&#xA;rules. `event`: a mono date key above each title, `--role-rule` rules.&#xA;`article`: serif titles, a caps meta line, optional deks, hairline&#xA;dividers. |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: titles, keys and rules. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: titles, keys, and rules. Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                               |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the title links' hover underline (`--role-accent`). Never defaulted.                                                                                                                                                                                                                  |
 | id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                            |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional `IndexRowsHeader`, the `IndexRowsList` and an optional `IndexRowsFooter`.                                                                                                                                                                                                                        |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | An optional `IndexRowsHeader`, the `IndexRowsList`, and an optional `IndexRowsFooter`.                                                                                                                                                                                                                       |
 
 ### IndexRowsFooter
 
@@ -118,7 +118,7 @@ The rows: a list (role `list`), each row a `listitem`.
 ### IndexRowTitle
 
 The row's title in `--primary12`: `typeItemhead` for article and event
-rows, `typeBodyUi` at `--font-weight-6` for ranked and related rows.
+rows, and `typeBodyUi` at `--font-weight-6` for ranked and related rows.
 Renders `<h3>`.
 
 **IndexRowTitle Props:**
@@ -188,7 +188,7 @@ Props for IndexRow: the key column content and the text column.
 type IndexRowProps = {
   /** Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular, right-aligned in a 2.5ch column. */
   rank?: React.ReactNode;
-  /** Event rows: the date key, e.g. `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title. */
+  /** Event rows: the date key, such as `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title. */
   date?: React.ReactNode;
   /**
    * Related rows: the thumbnail, an email `Image` 72 × 72 with `radius="frame"`
@@ -244,7 +244,7 @@ type IndexRowsListProps = {
 
 ### IndexRowsProps
 
-Props for IndexRows: the kind, the color axes and the parts.
+Props for IndexRows: the kind, the color axes, and the parts.
 
 ```typescript
 type IndexRowsProps = {
@@ -256,7 +256,7 @@ type IndexRowsProps = {
    * dividers.
    */
   kind: IndexRowsKind;
-  /** Primary Radix scale: titles, keys and rules. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: titles, keys, and rules. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'
@@ -311,7 +311,7 @@ type IndexRowsProps = {
     | 'teal'
     | 'yellow';
   id?: string;
-  /** An optional `IndexRowsHeader`, the `IndexRowsList` and an optional `IndexRowsFooter`. */
+  /** An optional `IndexRowsHeader`, the `IndexRowsList`, and an optional `IndexRowsFooter`. */
   children?: React.ReactNode;
 };
 ```

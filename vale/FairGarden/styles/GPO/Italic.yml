@@ -1,0 +1,22 @@
+# Rules 11.1 to 11.3 and 11.16: no italic for mere emphasis, a foreign word or the
+# title of a publication. The names of ships, of legal cases and of species take it
+# (11.6, 11.8, 11.9).
+extends: existence
+message: "Set '%s' in roman: italic is for the names of ships, cases and species."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: emphasis
+ignorecase: false
+nonword: true
+tokens:
+  - '\A(?![A-Z][a-z]+\s(?:[a-z]+|sp\.|×\s[a-z]+|v\.\s.+)$|.*\sv\.\s|[A-Z]\.\s[a-z]+$).+$'
+tests:
+  - name: fires
+    input: |
+      Water it *every* day.
+    contains:
+      - "Set 'every' in roman"
+  - name: clean
+    input: |
+      Water *Acer rubrum* every day.
+    want: ''

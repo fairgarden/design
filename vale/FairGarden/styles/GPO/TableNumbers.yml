@@ -1,0 +1,26 @@
+# Rules 13.82 and 13.101: figures in every part of a table, below 10 too.
+extends: existence
+message: "Write '%s' in figures in a table."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: table.cell
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b(?!\s(?:of\s(?:them|these|those|us)|or\sthree|or\smore\sways))(?=\s[a-z]+)(?<!\b(?:the|these|those|other|every|any|all|or|and)\s\w+)'
+tests:
+  - name: fires
+    input: |
+      | Bed | Size |
+      | --- | --- |
+      | A | six feet |
+    contains:
+      - "Write 'six' in figures"
+  - name: clean
+    input: |
+      | Bed | Size |
+      | --- | --- |
+      | A | 6 feet |
+
+      The garden has six trees.
+    want: ''

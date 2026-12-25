@@ -1,0 +1,24 @@
+# Rule 6.25: no hyphen where the second part is a letter or a number, as in “grade A
+# milk” and “class II road”.
+extends: existence
+message: "Write '%s' without its hyphen."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '-', ' ']
+tokens:
+  - '(?<![\w-])(?:grade|class|type|phase|group|title|level|section|chapter|article|step|size|zone|tier)-(?:[A-Z]|\d+|[IVX]+)\b'
+tests:
+  - name: fires
+    input: |
+      A grade-A bed in zone-7.
+    contains:
+      - "Write 'grade-A' without"
+      - "Write 'zone-7' without"
+  - name: clean
+    input: |
+      A grade A bed in zone 7.
+    want: ''

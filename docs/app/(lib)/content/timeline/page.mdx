@@ -18,7 +18,7 @@ import {
 } from '@fairgarden/design/content/timeline'
 ```
 
-Give it a `TimelineEntry` for each thing, with a date and a title. The first and the last get their markers by themselves. For things that don’t follow on from each other, use [Index Rows](../index-rows/page.mdx), and for who did what to a record an [Activity Feed](../activity/page.mdx).
+Give it a `TimelineEntry` for each thing, with a date and a title. The first and the last get their markers by themselves. For things that don't follow on from each other, use [Index Rows](../index-rows/page.mdx), and for who did what to a record an [Activity Feed](../activity/page.mdx).
 
 ## Trail and date block
 
@@ -26,12 +26,12 @@ import { DemoTimelineTrail } from './demos/trail'
 
 <DemoTimelineTrail.Title />
 
-- **`kind="trail"`** (the default) joins the entries with a dashed line. `stage="current"` marks where things are now. `ongoing` says that the last entry isn’t the end. `marker` replaces an entry’s shape.
-- **`kind="date-block"`** has no line, and sets each date as a block, a `TimelineDateStack` of month, day and weekday.
+- **`kind="trail"`** (the default) joins the entries with a dashed line. `stage="current"` marks where things are now. `ongoing` says that the last entry isn't the end. `marker` replaces an entry's shape.
+- **`kind="date-block"`** has no line, and sets each date as a block, a `TimelineDateStack` of month, day, and weekday.
 
 A `TimelineTitleLink` links a whole entry. A link in its text, or a Collapsible, still works by itself.
 
-For the stages of a process, which have no dates, say in `date` where each stands: “Done”, “Now”, “To come”.
+For the stages of a process, which have no dates, say in `date` where each stands: "Done", "Now", "To come".
 
 <DemoTimelineTrail phone />
 
@@ -43,7 +43,7 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 <DemoTimelineAgenda.Title />
 
-`kind="agenda"` groups sessions under `TimelineDay`s. `TimelineSessionTitle` joins a session’s title and its `meta`, such as the room, and `TimelineMeta` says where the session stands.
+`kind="agenda"` groups sessions under `TimelineDay`s. `TimelineSessionTitle` joins a session's title and its `meta`, such as the room, and `TimelineMeta` says where the session stands.
 
 <DemoTimelineAgenda phone />
 
@@ -55,23 +55,23 @@ import { DemoTimelineAgenda } from './demos/agenda'
 
 <Rule id="TIMELINE-1">**Its entries follow on from each other.** They are milestones, stages or the sessions of a day, in the order of time.</Rule>
 
-<Rule id="TIMELINE-2">**The spine is a dashed line at the entries’ start, and they never change sides.** It is 2 px, in the accent. A `date-block` and an `agenda` have none.</Rule>
+<Rule id="TIMELINE-2">**The spine is a dashed line at the entries' start, and they never change sides.** It is 2 px, in the accent. A `date-block` and an `agenda` have none.</Rule>
 
-<Rule id="TIMELINE-3">**On a trail, four markers each mean one thing.** A circle starts, an X is a point on the way, a triangle ends and a solid dot is now. The words say the same: a label with the date, or a `TimelineCaption`.</Rule>
+<Rule id="TIMELINE-3">**On a trail, four markers each mean one thing.** A circle starts, an X is a point on the way, a triangle ends, and a solid dot is now. The words say the same: a label with the date, or a `TimelineCaption`.</Rule>
 
-<Rule id="TIMELINE-4">**Past and planned are words, never a dimmer ink.** Their X is the same. Write “2028 · Planned”, “Past” or “Happening now”.</Rule>
+<Rule id="TIMELINE-4">**Past and planned are words, never a dimmer ink.** Their X is the same. Write "2028 · Planned", "Past", or "Happening now".</Rule>
 
 <Rule id="TIMELINE-5">**An entry is as tall as its words.** The length of the spine says nothing about how much time went by.</Rule>
 
-<Rule id="TIMELINE-6">**A day says its time zone once, under its date.** “All times are Eastern.”</Rule>
+<Rule id="TIMELINE-6">**A day says its time zone once, under its date.** "All times are Eastern."</Rule>
 
 <Rule id="TIMELINE-7">**Dates stand over the titles until it is 768 px wide.** From there they have a column on the other side of the spine. A `date-block` keeps its column at every width.</Rule>
 
-<Rule id="TIMELINE-8">**On a solid field it has six entries at most.** All of it is in the field’s one ink.</Rule>
+<Rule id="TIMELINE-8">**On a solid field it has six entries at most.** All of it is in the field's one ink.</Rule>
 
-<Rule id="TIMELINE-9">**A session starts at a », and its facts follow its title after pipes.** “Warblers of the ravine | Walk | 9–11 a.m.” They are part of the heading, so they take the serif’s own pipe and not the middle dot of a line of facts.</Rule>
+<Rule id="TIMELINE-9">**A session starts at a », and its facts follow its title after pipes.** "Warblers of the ravine | Walk | 9–11 a.m." They are part of the heading, so they take the serif's own pipe and not the middle dot of a line of facts.</Rule>
 
-<Rule id="TIMELINE-10">**On paper every marker stays, and no entry is split.** The spine is 0.75 pt. “Today” means nothing on a sheet, which outlives the day. Give the current entry a `printDate` (“As of Sept 22, 2026”), and the caption a `printText`.</Rule>
+<Rule id="TIMELINE-10">**On paper every marker stays, and no entry is split.** The spine is 0.75 pt. "Today" means nothing on a sheet, which outlives the day. Give the current entry a `printDate` ("As of September 22, 2026"), and the caption a `printText`.</Rule>
 
 </Rules>
 
@@ -91,7 +91,7 @@ import { TypesTimeline, TypesTimelineAdditional } from './types'
 
 <TypesTimeline.TimelineEntry />
 
-### TimelineTitle, TimelineTitleLink, TimelineText and TimelineCaption
+### TimelineTitle, TimelineTitleLink, TimelineText, and TimelineCaption
 
 <TypesTimeline.TimelineTitle />
 

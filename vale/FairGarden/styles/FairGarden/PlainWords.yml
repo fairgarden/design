@@ -1,0 +1,60 @@
+# The word somebody would say to a neighbor.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://design.fairgarden.org/system/writing#WRITE-12
+level: suggestion
+ignorecase: true
+action:
+  name: replace
+swap:
+  '\bvia\b': 'by|through'
+  'a\s(?:large\s)?number\sof': 'some|many'
+  'additional': 'more|other'
+  'and/or': 'or'
+  'approximately': 'about'
+  'ascertain': 'find out'
+  'assist': 'help'
+  '(?!(?-i:(?<=[A-Z][a-z]+\s)A))assistance': 'help'
+  'at\sthis\s(?:point\sin\s)?time': 'now'
+  'commence[sd]?': 'start'
+  'despite\sthe\sfact\sthat': 'although'
+  'due\sto\sthe\sfact\sthat': 'because'
+  'empower(?:s|ed|ing)?': 'let|help'
+  'endeavor(?:s|ed|ing)?\sto': 'try to'
+  'expedite': 'speed up'
+  'facilitate[sd]?': 'help|run'
+  'for\sthe\spurposes?\sof': 'for|to'
+  'going\sforward': 'from now on'
+  'impactful': 'that matters|useful'
+  'in\saccordance\swith': 'by|under'
+  'in\slieu\sof': 'in place of'
+  'in\sorder\sto': 'to'
+  'in\sthe\sevent\s(?:that|of)': 'if'
+  'in\sthe\snear\sfuture': 'soon'
+  'leverag(?:e|es|ed|ing)': 'use'
+  'numerous': 'many'
+  'obtain(?:s|ed|ing)?': 'get'
+  'prior\sto': 'before'
+  '(?!(?-i:(?<=[A-Z][a-z]+\s)P))(?<!\b(?:a|the|of|any|each|this|that|your|its|every|for|by|and|or)\s)purchas(?:e|es|ed|ing)(?!\s(?:order|price|request|agreement)s?)': 'buy'
+  'pursuant\sto': 'under'
+  'reach(?:ed|ing)?\sout(?:\sto)?': 'write to|ask'
+  'remuneration': 'pay'
+  'stakeholders?': 'the people it affects'
+  'subsequent\sto': 'after'
+  'subsequently': 'later|then'
+  'sufficient': 'enough'
+  'synerg(?:y|ies)': 'working together'
+  'terminat(?:e|es|ed)': 'end'
+  'utiliz(?:e|es|ed|ing)|utilization': 'use'
+  'with\s(?:regard|respect)\sto|in\sregards?\sto': 'about'
+  'best-in-class|world-class|cutting-edge|state-of-the-art': 'what makes it good'
+tests:
+  - name: fires
+    input: Please utilize the gate prior to noon in order to obtain a key.
+    contains:
+      - "Write 'use', not 'utilize'."
+      - "Write 'before', not 'prior to'."
+      - "Write 'to', not 'in order to'."
+  - name: clean
+    input: Use the gate before noon to get a key.
+    want: ''

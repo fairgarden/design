@@ -1,0 +1,30 @@
+# Rules 8.76, 9.8 and 9.61: an en dash joins figures with figures or letters in a
+# name or a number, as in “202–512–1800”, “I–95” and “AFL–CIO”. A word or a State's
+# letters take a hyphen.
+extends: existence
+message: "Write '%s' with an en dash."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '-', '–']
+tokens:
+  - '(?<![\w/-])\(?\d{3}\)?-\d{3}-\d{4}\b(?!-)'
+  - '(?<![\w/-])\d{3}-\d{4}\b(?!-)'
+  - '\b(?:COVID|[A-Z]{1,4})-\d+\b'
+  - '\b4-H\b'
+  - '\bAFL-CIO\b|\bC-SPAN\b|\bRFC-\d+\b'
+  - '\b\d{5}-\d{4}\b'
+tests:
+  - name: fires
+    input: |
+      Call 202-512-1800 about I-95.
+    contains:
+      - "Write '202-512-1800'"
+      - "Write 'I-95'"
+  - name: clean
+    input: |
+      Call 202–512–1800 about I–95, a T-shirt, or uranium-235.
+    want: ''

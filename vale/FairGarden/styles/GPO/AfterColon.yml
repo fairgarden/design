@@ -1,0 +1,22 @@
+# Rules 3.44, 3.45, 3.48, 8.23 and 8.25: after a colon a question starts with a
+# capital, and a list in the sentence with a small letter.
+extends: existence
+message: "Change the case of '%s': after a colon a question takes a capital and a list doesn't."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=:\s)(?:what|who|whom|whose|why|how|when|where|which|should|shall|can|could|is|are|do|does|did|will|would|may)\b(?=[^.?!:]*\?)'
+  - '(?<=[a-z]:\s)(?!I\b)[A-Z][a-z]+(?=,\s[a-z]+,\s(?:and|or)\s[a-z])'
+tests:
+  - name: fires
+    input: |
+      One question is left: who has the key? Bring three things: Gloves, water, and lunch.
+    contains:
+      - "case of 'who'"
+      - "case of 'Gloves'"
+  - name: clean
+    input: |
+      One question is left: Who has the key? Bring three things: gloves, water, and lunch.
+    want: ''

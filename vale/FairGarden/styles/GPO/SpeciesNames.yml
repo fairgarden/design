@@ -1,0 +1,22 @@
+# Rules 3.27 and 11.9: in the name of a species the genus takes a capital and the
+# species doesn't, a proper name either.
+extends: existence
+message: "Write '%s' with a capital for the genus alone."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:Acer|Quercus|Betula|Cornus|Prunus|Malus|Pyrus|Rosa|Rubus|Solanum|Brassica|Allium|Lactuca|Cucurbita|Phaseolus|Capsicum|Ocimum|Mentha|Salvia|Lavandula|Echinacea|Rudbeckia|Asclepias|Solidago|Aster|Helianthus|Monarda|Achillea|Hydrangea|Viburnum|Ilex|Ulmus|Tilia|Fagus|Ginkgo|Gleditsia|Platanus|Liriodendron|Amelanchier|Cercis|Hosta|Iris|Tulipa|Narcissus)\s(?:Rubrum|Alba|Rubra|Japonica|Canadensis|Virginiana|Americana|Florida|Occidentalis|Officinalis|Sativa|Vulgaris|Purpurea|Tuberosa|Biloba|Oleracea|Lycopersicum|Tuberosum|Basilicum|Annuus)\b'
+  - '\b(?:acer|quercus|betula|cornus|prunus|malus|pyrus|rubus|solanum|brassica|allium|lactuca|cucurbita|phaseolus|capsicum|ocimum|mentha|lavandula|rudbeckia|asclepias|solidago|helianthus|monarda|achillea|ilex|ulmus|tilia|fagus|gleditsia|platanus|liriodendron|amelanchier|cercis|tulipa)\s(?:rubrum|alba|rubra|japonica|canadensis|virginiana|americana|florida|occidentalis|officinalis|sativa|vulgaris|tuberosa|oleracea|annuus)\b'
+tests:
+  - name: fires
+    input: |
+      Plant Acer Rubrum and quercus alba.
+    contains:
+      - "Write 'Acer Rubrum'"
+      - "Write 'quercus alba'"
+  - name: clean
+    input: |
+      Plant Acer rubrum and Quercus alba, or a rose.
+    want: ''

@@ -1,0 +1,79 @@
+# Rules 3.53 to 3.56: in title case every principal word takes a capital. The short
+# words that don't are a, an, the, at, by, for, in, of, on, per, to, up, and, as,
+# but, if, or and nor; “to” before a verb and an adverb such as the “Up” of “Sign
+# Up” do. Reads what a view calls a message, such as a button's label.
+extends: script
+message: "Write '%s', not '%s', in title case."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: message
+setup: |
+  text := import("text")
+  small := {}
+  for word in text.fields("a an the at by for in of on per to up and as but if or nor") { small[word] = true }
+  missed := {}
+  for word in text.fields("with from into onto over under than that this these those your you our my its is are be it not no off out via without about after before until when where while within between through during against all any more new") { missed[word] = true }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("[A-Za-z][A-Za-z’']*", scope, -1)
+  if found && len(found) > 2 && !text.re_match("[.?!…:;,]", scope) {
+    capitals := 0
+    for m in found {
+      if text.re_match("^[A-Z]", m[0].text) { capitals += 1 }
+    }
+    // Title case, and not a sentence with a name in it: only these are ever missed.
+    title := true
+    for m in found {
+      word := m[0].text
+      if text.re_match("^[a-z]", word) && !small[word] && !missed[word] { title = false }
+    }
+    // “Sign in with Google” is a sentence that ends in a name: a capital inside is what tells.
+    inner := false
+    for i, m in found {
+      word := m[0].text
+      if i > 0 && missed[word] && !inner { title = false }
+      if i > 0 && text.re_match("^[A-Z]", word) { inner = true }
+    }
+    if title && capitals >= 2 && text.re_match("^[A-Z]", found[len(found)-1][0].text) {
+      for i, m in found {
+        word := m[0].text
+        lower := text.to_lower(word)
+        upper := text.to_upper(word[:1]) + word[1:]
+        if i == 0 || i == len(found) - 1 { continue }
+        if small[lower] {
+          // “Up”, “In” and “On” may be adverbs, and “To” may come before a verb.
+          if word != lower && lower != "to" && lower != "up" && lower != "in" && lower != "on" {
+            matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [lower, word], fix: lower})
+          }
+        } else if word == lower {
+          matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [upper, word], fix: upper})
+        }
+      }
+    }
+  }
+tests:
+  - name: fires
+    format: ftl
+    view: Fluent
+    rule: TitleCase.yml
+    input: |
+      go = Sign Up with a Passkey
+      find = Look For A Plot
+    contains:
+      - "1:14:GPO.TitleCase:Write 'With', not 'with'"
+      - "Write 'for', not 'For'"
+      - "Write 'a', not 'A'"
+  - name: clean
+    format: ftl
+    view: Fluent
+    rule: TitleCase.yml
+    input: |
+      go = Continue With Passkey
+      name = Sign in with Google
+      day = Opens before Labor Day
+      up = Sign Up for News
+      find = Look for a plot in East Harlem
+      help = Your board meets on Monday. Come early.
+    want: ''

@@ -7,8 +7,8 @@
 ### Inline
 
 Items at their own width in one row (email only): a row of buttons or
-links, as a flex row with a gap lays them out on the web, built on React
-Email's Row and Column. An email table can't wrap, so a row that might not
+links, as a flex row with a gap lays them out on the web. It is built on React
+Email's `Row` and `Column`. An email table can't wrap, so a row that might not
 fit a phone takes `stack`.
 
 **Inline Props:**
@@ -24,7 +24,7 @@ fit a phone takes `stack`.
 
 ### InlineProps
 
-Props for Inline: the gap, the alignment and the narrow behavior.
+Props for Inline: the gap, the alignment, and the narrow behavior.
 
 ```typescript
 type InlineProps = {

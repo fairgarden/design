@@ -1,0 +1,22 @@
+# Rules 8.43 and 8.55: a State or a country after a place has a comma on both sides,
+# and a ZIP Code has none before it.
+extends: existence
+message: "Change the comma at '%s': one after the State, none before the ZIP Code."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[A-Z][a-z]+,\s)(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)(?=\s[a-z])'
+  - '\b(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY),\s\d{5}(?:[–-]\d{4})?\b'
+tests:
+  - name: fires
+    input: |
+      The Albany, NY office, in New York, NY, 10009.
+    contains:
+      - "comma at 'NY'"
+      - "comma at 'NY, 10009'"
+  - name: clean
+    input: |
+      The Albany, NY, office, in New York, NY 10009.
+    want: ''

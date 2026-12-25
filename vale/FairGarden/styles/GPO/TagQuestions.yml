@@ -1,0 +1,20 @@
+# Rule 8.49: a comma before the question that ends a sentence.
+extends: existence
+message: "Put a comma before '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\A(?!(?:[Ww]hy|[Ww]ho|[Ww]hat|[Ww]here|[Ww]hen|[Hh]ow|[Ww]hich|[Bb]ut|[Aa]nd|[Ss]o|[Oo]r)\b)[^,]{6,}[^,]\s)(?:isn|aren|don|doesn|didn|won|can|wasn|weren|hasn|haven|wouldn|shouldn)[\''’]t\s(?:it|you|he|she|they|we)(?=\?)'
+tests:
+  - name: fires
+    input: |
+      The gate is open isn’t it?
+    contains:
+      - "before 'isn’t it'"
+  - name: clean
+    input: |
+      The gate is open, isn’t it? Why don’t you?
+    want: ''

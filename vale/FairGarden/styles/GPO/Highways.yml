@@ -1,0 +1,26 @@
+# The list of chapter 4: a road known by its number, a storm known by its name.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\binterstate(?=\s\d)': 'Interstate'
+  '(?<=\b(?:on|down|along|off|from|[Tt]ake|follow|near|State|U\.S\.)\s)route(?=\s\d+[A-Z]?\b)': 'Route'
+  '\bhurricane(?=\s[A-Z][a-z]+)': 'Hurricane'
+  '\btropical\sstorm(?=\s[A-Z][a-z]+)': 'Tropical Storm'
+tests:
+  - name: fires
+    input: |
+      Drive down interstate 95, since hurricane Sandy closed it, or take route 9.
+    contains:
+      - "Write 'Interstate'"
+      - "Write 'Hurricane'"
+      - "Write 'Route'"
+  - name: clean
+    input: |
+      Drive down Interstate 95. The hurricane passed, and the interstate opened.
+    want: ''

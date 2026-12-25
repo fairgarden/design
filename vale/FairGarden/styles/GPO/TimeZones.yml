@@ -1,0 +1,37 @@
+# Rule 9.47: time zones take small letters, but for Alaska, Atlantic, Greenwich,
+# Hawaii and Pacific, and it is “daylight saving time”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b[Dd]aylight\s[Ss]avings(?:\s[Tt]ime)?\b': 'daylight saving time'
+  '\bDaylight\sSaving\sTime\b': 'daylight saving time'
+  '\bEastern\s(?:Standard|standard)\s[Tt]ime\b': 'eastern standard time'
+  '\bEastern\s(?:Daylight|daylight)\s[Tt]ime\b': 'eastern daylight time'
+  '\bCentral\s(?:Standard|standard)\s[Tt]ime\b': 'central standard time'
+  '\bCentral\s(?:Daylight|daylight)\s[Tt]ime\b': 'central daylight time'
+  '\bMountain\s(?:Standard|standard)\s[Tt]ime\b': 'mountain standard time'
+  '\bMountain\s(?:Daylight|daylight)\s[Tt]ime\b': 'mountain daylight time'
+  '\bEastern\s[Tt]ime\b': 'eastern time'
+  '\bCentral\s[Tt]ime\b': 'central time'
+  '\bMountain\s[Tt]ime\b': 'mountain time'
+  '\bPacific\sStandard\sTime\b': 'Pacific standard time'
+  '\bPacific\sDaylight\sTime\b': 'Pacific daylight time'
+  '\bpacific\s(?=time|standard|daylight)': 'Pacific '
+  '\bGreenwich\sMean\sTime\b': 'Greenwich mean time'
+tests:
+  - name: fires
+    input: |
+      At noon Eastern Time, during daylight savings time.
+    contains:
+      - "Write 'eastern time'"
+      - "Write 'daylight saving time'"
+  - name: clean
+    input: |
+      At noon eastern time, during daylight saving time, or 9 a.m. Pacific time.
+    want: ''

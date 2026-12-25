@@ -22,7 +22,7 @@ throughout.
 | placeholder     | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The input's placeholder, ending in "…".                                                                                                                                                              |
 | plate           | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The group's face becomes a nested `white` scope; patterned grounds only.                                                                                                                             |
 | prefix          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                    |
-| primary         | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: group edge, dividers, glyphs and value. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                    |
+| primary         | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: group edge, dividers, glyphs, and value. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                   |
 | roleDescription | `string`                                                                                                                                                                                                                                                                                                                                           | -       | What assistive technology calls the control in place of "text field",&#xA;such as "Number field". Omitted, it uses its own words.                                                                    |
 | scrub           | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Makes `label` a scrub area: drag it to change the value (fine pointers).                                                                                                                             |
 | secondary       | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Unused at rest; the danger scale while invalid.                                                                                                                               |
@@ -39,7 +39,7 @@ type numberField = numberField;
 
 ### NumberFieldProps
 
-Props for NumberField: Base UI NumberField.Root props plus the kind, units and color axes.
+Props for NumberField: Base UI NumberField.Root props plus the kind, units, and color axes.
 
 ```typescript
 type NumberFieldProps = (
@@ -87,7 +87,7 @@ type NumberFieldProps = (
    */
   roleDescription?: string;
   /**
-   * Primary Radix scale: group edge, dividers, glyphs and value. Never
+   * Primary Radix scale: group edge, dividers, glyphs, and value. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?:

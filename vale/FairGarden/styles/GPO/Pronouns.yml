@@ -1,0 +1,26 @@
+# Rule 8.8: a possessive pronoun has no apostrophe.
+extends: substitution
+message: "Write '%s', not '%s': a possessive pronoun has no apostrophe."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+nonword: true
+action:
+  name: replace
+swap:
+  "\\byour['’]s\\b": yours
+  "\\bher['’]s\\b": hers
+  "\\btheir['’]s\\b": theirs
+  "\\bour['’]s\\b": ours
+  "\\bits['’](?!\\w)": its
+  "\\bit['’]s\\sown\\b": its own
+tests:
+  - name: fires
+    input: The plot is your's, and it's own gate is new.
+    contains:
+      - "Write 'yours', not 'your's'"
+      - "Write 'its own', not 'it's own'"
+  - name: clean
+    input: The plot is yours, and its own gate is new. It’s open.
+    want: ''

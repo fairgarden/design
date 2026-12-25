@@ -6,14 +6,14 @@
 
 ### Table
 
-A three-rule data table: a `--border-size-2` `--primary12` frame above and
-below, a `--border-size-1` `--primary12` header rule and hairline row rules,
+A three-rule data table: a `--border-size-2` `--primary12` line at the
+top and the bottom, a `--border-size-1` `--primary12` header rule, and hairline row rules,
 with no verticals and no zebra stripes. More than 10 body rows switch
 to the five-row cadence. Text cells wrap and are never truncated; numbers
 are right-aligned lining tabular figures; an empty cell shows "—".
 
-Compose `TableCaption`, `TableHead`, `TableBody` and `TableFoot` inside;
-rows are `TableRow`, cells `TableHeaderCell` and `TableCell`.
+Compose `TableCaption`, `TableHead`, `TableBody`, and `TableFoot` inside;
+rows are `TableRow`, cells `TableHeaderCell`, and `TableCell`.
 
 **Table Props:**
 
@@ -24,13 +24,13 @@ rows are `TableRow`, cells `TableHeaderCell` and `TableCell`.
 | interactive    | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Rows are click targets: `--role-rule` row rules and rows at least 44 px tall.                                                                                                                                                                                                                                                                                                                                                                           |
 | notes          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Notes below the table, kept in its own notes block: "Source:" and&#xA;"Note:" lines in `typeSmall` and lettered cell notes. Define&#xA;"—" (empty cell) here.                                                                                                                                                                                                                                                                                           |
 | onSolid        | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The table sits on a saturated ground (≤ 5 rows, one ink): row rules&#xA;become `line-dotted-fine` in `--role-rule`. Longer data belongs on a&#xA;nested `white` Ground.                                                                                                                                                                                                                                                                                 |
-| primary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every rule, text and the row bar. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                                             |
-| scrollCue      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A text cue above a table that scrolls, e.g. "Scroll for 3 more columns&#xA;→". Shown only while the table overflows; its line is reserved either&#xA;way, so the table never moves when the cue shows or hides.                                                                                                                                                                                                                                         |
+| primary        | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: every rule, text, and the row bar. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                                            |
+| scrollCue      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | A text cue above a table that scrolls, such as "Scroll for 3 more columns&#xA;→". Shown only while the table overflows; its line is reserved either&#xA;way, so the table never moves when the cue shows or hides.                                                                                                                                                                                                                                      |
 | secondary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: unused by the table itself. Never defaulted.                                                                                                                                                                                                                                                                                                                                                                                     |
 | showAllLabel   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | showFewerLabel | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | strategy       | `'stack' \| 'fit' \| 'scroll' \| 'prioritize' \| null`                                                                                                                                                                                                                                                                                             | -       | The responsive strategy, one per table. `stack` (default, for&#xA;records): below 768 px of the table's width each row becomes a block,&#xA;its row header over a leader list of header → value. `fit`: ≤ 4 short&#xA;columns, a table at every width. `scroll`: comparison matrices; the&#xA;first column stays pinned while the rest scrolls. `prioritize`: cells&#xA;marked `optional` hide behind a toggle (`showAllLabel`); they always&#xA;print. |
-| className      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class for the root wrapper (the container that holds the cue, the Scroll Area and the notes).                                                                                                                                                                                                                                                                                                                                                           |
+| className      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class for the root wrapper (the container that holds the cue, the Scroll Area, and the notes).                                                                                                                                                                                                                                                                                                                                                          |
 
 ### TableBody
 
@@ -52,7 +52,7 @@ while a wide table scrolls.
 
 | Prop  | Type              | Default | Description                                            |
 | :---- | :---------------- | :------ | :----------------------------------------------------- |
-| label | `React.ReactNode` | -       | The table label, e.g. "Table 2", in `typeData`.        |
+| label | `React.ReactNode` | -       | The table label, such as "Table 2", in `typeData`.     |
 | note  | `React.ReactNode` | -       | A scope note for units or time zone, in `typeCaption`. |
 
 ### TableCell
@@ -83,13 +83,13 @@ the body or foot it is a row header (`typeBodyUi` at weight 600).
 
 **TableHeaderCell Props:**
 
-| Prop           | Type                                                                 | Default | Description                                                                                                                                                                                                        |
-| :------------- | :------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| numeric        | `boolean`                                                            | -       | Right-aligned lining tabular figures that never wrap; use fixed decimals per column.                                                                                                                               |
-| onSort         | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | -       | Called when the sort button is pressed; the caller updates `sort` and the rows.                                                                                                                                    |
-| optional       | `boolean`                                                            | -       | `prioritize` tables: hidden until the toggle shows it; always printed.                                                                                                                                             |
-| sort           | `TableSort`                                                          | -       | Makes the column header a sort button: its label keeps the header's&#xA;caps, a ▲ or ▼ follows it (in a `numeric` column it leads, so&#xA;the label ends on its figures' edge), and `aria-sort` carries the state. |
-| sortStateLabel | `React.ReactNode`                                                    | -       | The sort state as words, added to the button's accessible name:&#xA;"Sorted ascending". Default: none, since `aria-sort` has assistive&#xA;technology say it in the reader's language.                             |
+| Prop           | Type                                                                 | Default | Description                                                                                                                                                                                                            |
+| :------------- | :------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| numeric        | `boolean`                                                            | -       | Right-aligned lining tabular figures that never wrap; use fixed decimals per column.                                                                                                                                   |
+| onSort         | `((event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | -       | Called when the sort button is pressed; the caller updates `sort` and the rows.                                                                                                                                        |
+| optional       | `boolean`                                                            | -       | `prioritize` tables: hidden until the toggle shows it; always printed.                                                                                                                                                 |
+| sort           | `TableSort`                                                          | -       | Makes the column header a sort button: its label keeps the header's&#xA;caps, a sort glyph follows it (in a `numeric` column it leads, so&#xA;the label ends on its figures' edge), and `aria-sort` carries the state. |
+| sortStateLabel | `React.ReactNode`                                                    | -       | The sort state as words, added to the button's accessible name:&#xA;"Sorted ascending". Default: none, since `aria-sort` has assistive&#xA;technology say it in the reader's language.                                 |
 
 ### TableRow
 
@@ -181,7 +181,7 @@ type TableProps = (
     }
   | { strategy: 'prioritize'; showAllLabel: React.ReactNode; showFewerLabel: React.ReactNode }
 ) & {
-  /** Class for the root wrapper (the container that holds the cue, the Scroll Area and the notes). */
+  /** Class for the root wrapper (the container that holds the cue, the Scroll Area, and the notes). */
   className?: string;
   /** The full matrix grid (`--border-size-1` `--role-rule`), for matrices only: marks in cells, centered headers. */
   grid?: boolean;
@@ -201,7 +201,7 @@ type TableProps = (
    */
   onSolid?: boolean;
   /**
-   * Primary Radix scale: every rule, text and the row bar. Never defaulted;
+   * Primary Radix scale: every rule, text, and the row bar. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?:
@@ -260,7 +260,7 @@ type TableProps = (
     | 'yellow'
     | null;
   /**
-   * A text cue above a table that scrolls, e.g. "Scroll for 3 more columns
+   * A text cue above a table that scrolls, such as "Scroll for 3 more columns
    * →". Shown only while the table overflows; its line is reserved either
    * way, so the table never moves when the cue shows or hides.
    */

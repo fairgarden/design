@@ -38,7 +38,7 @@ Select some words, by mouse or by touch, and press Comment. Or press the button 
 
 A Text Diff in it needs a `source`: the name your app knows the text by.
 
-While somebody writes, pass the range as `held`. The browser drops a selection as the focus goes to a text box, and this keeps the words painted. A browser that can’t do it paints nothing, and the text is untouched either way.
+While somebody writes, pass the range as `held`. The browser drops a selection as the focus goes to a text box, and this keeps the words painted. A browser that can't do it paints nothing, and the text is untouched either way.
 
 ## The range
 
@@ -51,7 +51,7 @@ What you get is a `TextRange`:
 | `from`, `to` | Characters into the first, and into the last |
 | `words` | What they read, for people: a blank line between paragraphs, and without what is struck out |
 
-Characters are counted in the text **as you sent it**, so a server can take the same ones with the string’s own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as “Deleted:”, isn’t counted.
+Characters are counted in the text **as you sent it**, so a server can take the same ones with the string's own `slice`. In a Text Diff that is a row with what was taken out and what was put in, in order: `rowText(row)`. What is only read out, such as "Deleted:", isn't counted.
 
 A range stays in one text:
 
@@ -61,7 +61,7 @@ A range stays in one text:
 
 A range comes once the selection has stayed as it is for a moment, and never while a mouse button, a pen or a finger is down. If the toolbar covers the words, they are then brought clear of it.
 
-Store the range and the `words`, and pass it back as one of the `marks`. If the text has changed since, finding the words again is your app’s to do: it knows what else it stored.
+Store the range and the `words`, and pass it back as one of the `marks`. If the text has changed since, finding the words again is your app's to do: it knows what else it stored.
 
 ## Your own paragraphs
 
@@ -69,7 +69,7 @@ import { DemoAnnotatedTextRules } from './demos/rules'
 
 <DemoAnnotatedTextRules.Title />
 
-Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something in a paragraph that is no part of the text, such as a note’s number.
+Outside a Text Diff, say which element holds the text and which are its paragraphs. `textAside()` marks something in a paragraph that is no part of the text, such as a note's number.
 
 <DemoAnnotatedTextRules phone />
 
@@ -97,7 +97,7 @@ Somebody who selects with the keyboard, through caret browsing (F7), gets the to
 
 <Rule id="ANNOTATED-TEXT-1">**The text in it is read, never edited.** People say something about its words, and nobody types in them.</Rule>
 
-<Rule id="ANNOTATED-TEXT-2">**Every paragraph has a control of its own.** It says what it is about, “Comment on Section 4”, and takes the whole paragraph. Make it a link to a page with an ordinary form, so that commenting needs neither a mouse nor JavaScript.</Rule>
+<Rule id="ANNOTATED-TEXT-2">**Every paragraph has a control of its own.** It says what it is about, "Comment on Section 4", and takes the whole paragraph. Make it a link to a page with an ordinary form, so that commenting needs neither a mouse nor JavaScript.</Rule>
 
 <Rule id="ANNOTATED-TEXT-3">**Selecting words and pressing a mark are shortcuts.** What each leads to can be reached from beside the paragraph too.</Rule>
 
@@ -121,7 +121,7 @@ import { TypesAnnotatedText, TypesAnnotatedTextAdditional } from './types'
 
 <TypesAnnotatedText.useTextRange />
 
-### textSource, textParagraph and textAside
+### textSource, textParagraph, and textAside
 
 <TypesAnnotatedText.textSource />
 

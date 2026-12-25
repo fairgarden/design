@@ -1,0 +1,21 @@
+# Rules 8.19 and 11.4: a note put into a quotation is in brackets, “[Emphasis
+# added.]”, and underscores become italic.
+extends: existence
+message: "Write '%s' in brackets, as in '[Emphasis added.]'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\((?:[Ee]mphasis|[Ii]talics?)\s(?:added|mine|ours|supplied|in\soriginal)\.?\)'
+  - '\b[Uu]nderscor(?:e|ing)\ssupplied\b'
+tests:
+  - name: fires
+    input: |
+      “Every member votes” (emphasis added).
+    contains:
+      - "Write '(emphasis added)' in"
+  - name: clean
+    input: |
+      “Every member votes” [emphasis added].
+    want: ''

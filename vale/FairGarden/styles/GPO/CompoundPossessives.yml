@@ -1,0 +1,26 @@
+# Rule 8.4: in a title or a term of several words, the possessive goes on the last one, next
+# to what is owned: “the attorney general’s decision” and “my sister-in-law’s plot”.
+extends: existence
+message: "Move the possessive of '%s' to its last word."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:[Aa]ttorney|[Cc]omptroller|[Ss]urgeon|[Pp]ostmaster|[Ii]nspector|[Ss]olicitor|[Aa]djutant)[''’]s(?:\s|-)[Gg]eneral\b'
+  - '\b(?:[Gg]overnor|[Pp]resident|[Mm]ayor|[Cc]hair)[''’]s(?:\s|-)[Ee]lect\b'
+  - '\b(?:mother|father|sister|brother|son|daughter|parent)s?[''’]s?-in-law\b'
+  - '\b(?:attorney|heir|officer)s?[''’]s?(?:\s|-)(?:at|in)(?:\s|-)(?:law|charge)\b'
+  - '\beditor[''’]s(?:\s|-)in(?:\s|-)chief\b'
+  - '\b(?:anyone|anybody|someone|somebody|everyone|everybody|no\sone|nobody)[''’]s\selse\b'
+tests:
+  - name: fires
+    input: |
+      The attorney's general decision is on my sister’s-in-law plot.
+    contains:
+      - "of 'attorney's general'"
+      - "of 'sister’s-in-law'"
+  - name: clean
+    input: |
+      The attorney general’s decision is on my sister-in-law's plot and nobody else’s.
+    want: ''

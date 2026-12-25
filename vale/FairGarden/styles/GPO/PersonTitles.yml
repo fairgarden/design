@@ -1,0 +1,19 @@
+# Rule 3.36: a title right before a name takes a capital.
+extends: existence
+message: "Write '%s' with a capital before a name."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!\b(?:the|our|its|their|his|her|a|as|for|of|and|by|with|,)\s)\b(?:president|governor|mayor|senator|representative|judge|justice|professor|pastor|sergeant|captain|queen|king|ambassador|chairman|chairwoman)(?=\s[A-Z][a-z]+\b)'
+tests:
+  - name: fires
+    input: |
+      Then mayor Lindsay opened it.
+    contains:
+      - "Write 'mayor' with a capital"
+  - name: clean
+    input: |
+      Then Mayor Lindsay opened it. Our president, Maria Ruiz, and the president Maria chose.
+    want: ''

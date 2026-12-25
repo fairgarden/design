@@ -1,0 +1,37 @@
+# Rule 3.39: a title said to the person takes capitals, as in “Mr. Chairman” and
+# “Your Honor”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)chairman\b': 'Chairman'
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)president\b': 'President'
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)secretary\b': 'Secretary'
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)speaker\b': 'Speaker'
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)mayor\b': 'Mayor'
+  '(?<=\b(?:Mr|Ms|Mrs)\.\s)chair\b': 'Chair'
+  '\b[Mm]adam\schair\b': 'Madam Chair'
+  '\b[Mm]adam\schairwoman\b': 'Madam Chairwoman'
+  '\b[Mm]adam\spresident\b': 'Madam President'
+  '\b[Mm]adam\ssecretary\b': 'Madam Secretary'
+  '\b[Mm]adam\sspeaker\b': 'Madam Speaker'
+  '\b[Mm]adam\smayor\b': 'Madam Mayor'
+  '\b[Yy]our\s(?:honor|Honour|honour)\b(?=\s?[,.;?!])': 'Your Honor'
+  '\b(?:your|Your)\sexcellency\b': 'Your Excellency'
+  '\b(?:your|Your)\shighness\b': 'Your Highness'
+tests:
+  - name: fires
+    input: |
+      Thank you, Mr. chairman and madam chair.
+    contains:
+      - "Write 'Chairman'"
+      - "Write 'Madam Chair'"
+  - name: clean
+    input: |
+      Thank you, Mr. Chairman and Madam Chair. The chair speaks last.
+    want: ''

@@ -1,0 +1,17 @@
+# Rules 8.11 to 8.13 and 12.22: no apostrophe makes a plural out of a number.
+extends: existence
+message: "Write '%s' without its apostrophe: a number takes 's' alone."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+nonword: true
+action:
+  name: edit
+  params: [regex, "['’]", '']
+tokens: ["\\b(?:1[5-9]|20)\\d0['’]s\\b", "(?<![\\w.])[2-9]0['’]s\\b"]
+tests:
+  - name: fires
+    input: The garden dates from the 1970’s.
+    contains: "Write '1970’s' without its apostrophe"
+  - name: clean
+    input: The garden dates from the 1970s, and 2025’s harvest was good.
+    want: ''

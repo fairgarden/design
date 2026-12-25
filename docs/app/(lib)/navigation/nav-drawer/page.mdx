@@ -1,6 +1,6 @@
 # Nav Drawer
 
-The site’s navigation on a phone or a tablet: a menu Button, and the sheet it opens.
+The site's navigation on a phone or a tablet: a menu Button, and the sheet it opens.
 
 import { DemoNavDrawerBasic } from './demos/basic'
 
@@ -17,7 +17,7 @@ import {
 } from '@fairgarden/design/navigation/nav-drawer'
 ```
 
-Put it in the [Navigation Bar](../navigation-bar/page.mdx)’s `drawer` slot. It shows below 1024 px (`--fgd-nav-inline-n-above`), and the bar’s own menu above it. `label` (“Menu”) names the Button and the sheet, and `closeLabel` (“Close”) the control that closes it.
+Put it in the [Navigation Bar](../navigation-bar/page.mdx)'s `drawer` slot. It shows below 1024 px (`--fgd-nav-inline-n-above`), and the bar's own menu above it. `label` ("Menu") names the Button and the sheet, and `closeLabel` ("Close") the control that closes it.
 
 ## The drawer
 
@@ -27,11 +27,11 @@ import { DemoNavDrawerSite } from './demos/drawer'
 
 Fill the sheet in one of three ways:
 
-- **`sections`** is the site’s navigation as data, from `@fairgarden/design/utils/navigation`. The same object fills the Navigation Menu and the Footer’s sitemap. A section with links becomes a group that starts with its own page. A section with only an `href` becomes one link.
+- **`sections`** is the site's navigation as data, from `@fairgarden/design/utils/navigation`. The same object fills the Navigation Menu and the Footer's sitemap. A section with links becomes a group that starts with its own page. A section with only an `href` becomes one link.
 - **`NavDrawerGroup` and `NavDrawerLink`** are the same rows, written out. A `NavDrawerLink` outside a group is a link of its own.
-- **`nav`** is a whole navigation such as the [Docs Layout](../../page/docs-layout/page.mdx)’s [Sidebar Nav](../sidebar-nav/page.mdx), in place of the drawer’s own list. `DocsLayoutDrawer` does this for you.
+- **`nav`** is a whole navigation such as the [Docs Layout](../../page/docs-layout/page.mdx)'s [Sidebar Nav](../sidebar-nav/page.mdx), in place of the drawer's own list. `DocsLayoutDrawer` does this for you.
 
-Focus moves to the first row, or to the current page’s link in a `nav`. It stays in the sheet, and returns to the menu Button on close. Following a link closes the drawer. If the window becomes wide enough for the bar’s own menu while the drawer is open, the drawer closes and focus moves to the same item in the bar, or to what `inlineTarget` returns.
+Focus moves to the first row, or to the current page's link in a `nav`. It stays in the sheet, and returns to the menu Button on close. Following a link closes the drawer. If the window becomes wide enough for the bar's own menu while the drawer is open, the drawer closes and focus moves to the same item in the bar, or to what `inlineTarget` returns.
 
 The sheet grows out of the menu Button by the [Outline Morph](../../foundations/outline-morph/page.mdx). `morph={false}` opens and closes it at once.
 
@@ -43,23 +43,23 @@ The sheet grows out of the menu Button by the [Outline Morph](../../foundations/
 
 <Rules>
 
-<Rule id="NAV-DRAWER-1">**The drawer holds everything the bar drops on a narrow window.** Below 1024 px that is the menu and the utility links, and below 768 px the bar’s action too. A site has no second menu Button and no bar of icons.</Rule>
+<Rule id="NAV-DRAWER-1">**The drawer holds everything the bar drops on a narrow window.** Below 1024 px that is the menu and the utility links, and below 768 px the bar's action too. A site has no second menu Button and no bar of icons.</Rule>
 
-<Rule id="NAV-DRAWER-2">**The menu Button is an icon and a word.** “Menu” with its three lines becomes “Close” with ×, in the same place. Both words keep 48 px of room, so the header doesn’t move as the font arrives. Below 360 px the icon stands alone, and the word stays its name.</Rule>
+<Rule id="NAV-DRAWER-2">**The menu Button is an icon and a word.** "Menu" with its three lines becomes "Close" with ×, in the same place. Both words keep 48 px of room, so the header doesn't move as the font arrives. Below 360 px the icon stands alone, and the word stays its name.</Rule>
 
-<Rule id="NAV-DRAWER-3">**The sheet is the header, unfolded.** It has the header’s ground and its logo, and not the `white` ground that [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) gives other overlays. A `night` header opens a `night` sheet.</Rule>
+<Rule id="NAV-DRAWER-3">**The sheet is the header, unfolded.** It has the header's ground and its logo, and not the `white` ground that [OVERLAY-8](../../system/overlays/page.mdx#OVERLAY-8) gives other overlays. A `night` header opens a `night` sheet.</Rule>
 
-<Rule id="NAV-DRAWER-4">**It fills a phone, and is 480 px wide from 768 px.** There it stands at the window’s end edge, with a 3 px ink line on its inner side.</Rule>
+<Rule id="NAV-DRAWER-4">**It fills a phone, and is 480 px wide from 768 px.** There it stands at the window's end edge, with a 3 px ink line on its inner side.</Rule>
 
 <Rule id="NAV-DRAWER-5">**Rows are in the display serif, their links in the UI face.** Rows are 56 px tall with a hairline between them. Links hang 44 px tall on a hairline guide. Family and weight carry the rank, not size.</Rule>
 
 <Rule id="NAV-DRAWER-6">**Groups open one by one, and none closes another.** The group that holds the current page is open from the start.</Rule>
 
-<Rule id="NAV-DRAWER-7">**The list scrolls, and the bar and the footer stay.** `NavDrawerFooter` holds the action, the utility links and the choice of language, so the action is always in sight.</Rule>
+<Rule id="NAV-DRAWER-7">**The list scrolls, and the bar and the footer stay.** `NavDrawerFooter` holds the action, the utility links, and the choice of language, so the action is always in sight.</Rule>
 
 </Rules>
 
-See also [OVERLAY-9](../../system/overlays/page.mdx#OVERLAY-9) (the page behind is never dimmed), [STATE-4](../../system/states/page.mdx#STATE-4) (how the current page is marked), [LAYOUT-14](../../system/layout/page.mdx#LAYOUT-14) (safe areas at the screen’s edges) and [ACCORDION-4](../../disclosure/accordion/page.mdx#ACCORDION-4) (the glyph for what folds).
+See also [OVERLAY-9](../../system/overlays/page.mdx#OVERLAY-9) (the page behind is never dimmed), [STATE-4](../../system/states/page.mdx#STATE-4) (how the current page is marked), [LAYOUT-14](../../system/layout/page.mdx#LAYOUT-14) (safe areas at the screen's edges) and [ACCORDION-4](../../disclosure/accordion/page.mdx#ACCORDION-4) (the glyph for what folds).
 
 ## API Reference
 

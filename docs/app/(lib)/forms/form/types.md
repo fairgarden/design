@@ -7,8 +7,8 @@
 ### Form
 
 A Base UI Form, one column at `--fgd-container-step`. Base UI validates on submit,
-then re-validates failed fields as they change (pass `validationMode="onBlur"` to a Field that should wait for it).
-Order: an optional `FormSummary`, fields and fieldsets, then
+then checks failed fields again as they change (pass `validationMode="onBlur"` to a Field that should wait for it).
+Order: an optional `FormSummary`, fields, and fieldsets, then
 `FormActions`. A closed Accordion or Collapsible panel opens when a field
 inside it fails, so the failing field can take focus.
 

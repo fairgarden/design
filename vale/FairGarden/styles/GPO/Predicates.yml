@@ -1,0 +1,20 @@
+# Rules 6.17 and 6.18: after the noun, no hyphen before a participle: “the area is
+# drought stricken”, “the duties were price fixing”.
+extends: existence
+message: "Write '%s' without its hyphen after the word it tells about."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:is|are|was|were|be|been|seems?|looks?)\s(?:very\s|not\s|also\s|well\s|all\s)?)(?!(?:self|ex|co|re|pre|un|non|anti|cross|double|hand|ill|by|time|tongue|sugar|poverty|panic|old|second|awe|right|left)-)[a-z]{2,}-(?:[a-z]{2,}ed|[a-z]{3,}ing|known|made|grown|kept|built|worn|sown|run|owned)\b(?=\s?[.,;:)]|$)'
+tests:
+  - name: fires
+    input: |
+      The bed is rain-fed, and the shed is hand-built. The fence is member-owned.
+    contains:
+      - "Write 'member-owned' without"
+  - name: clean
+    input: |
+      The fence is member owned. A member-owned fence is self-supporting.
+    want: ''

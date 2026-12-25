@@ -127,7 +127,7 @@ type ReturnValue = (args: unknown[]) => Promise<Answer>;
 
 ### CommentComposerProps
 
-Props for CommentComposer: CommentFields' and what posts it, a handler, an action or both.
+Props for CommentComposer: CommentFields' and what posts it, a handler, an action, or both.
 
 ```typescript
 type CommentComposerProps = (

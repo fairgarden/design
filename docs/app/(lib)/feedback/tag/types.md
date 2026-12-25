@@ -30,7 +30,7 @@ type tag = tag;
 
 ### TagProps
 
-Props for Tag: `span` props, `render`, the link target, the icon and the color axes.
+Props for Tag: `span` props, `render`, the link target, the icon, and the color axes.
 
 ```typescript
 type TagProps = React.ClassAttributes<HTMLSpanElement> &

@@ -1,0 +1,28 @@
+# Rule 3.59 and the examples of chapter 16: every main word of a greeting takes a capital, and of a
+# closing only the first: “Dear Friends”, “Very truly yours”.
+extends: existence
+message: "Write '%s' as the manual does: 'Dear Friends', 'Very truly yours'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\ADear\s(?!me\b)[a-z]+(?:\s[a-z]+)*(?=[,:]\Z)'
+  - '\A(?:Very\s(?:Truly|Respectfully|Sincerely)(?:\s[Yy]ours)?|(?:Sincerely|Respectfully|Cordially|Faithfully)\sYours|Yours\s(?:Truly|Sincerely|Faithfully|Respectfully)|(?:Best|Kind|Warm)\sRegards|Respectfully\sSubmitted)(?=,|\Z)'
+tests:
+  - name: fires
+    input: |
+      Dear friends,
+      
+      Very Truly Yours,
+    contains:
+      - "Write 'Dear friends'"
+      - "Write 'Very Truly Yours'"
+  - name: clean
+    input: |
+      Dear Friends:
+      
+      Very truly yours,
+      
+      Dear me, that is a lot.
+    want: ''

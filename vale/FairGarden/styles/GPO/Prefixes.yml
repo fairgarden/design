@@ -1,0 +1,62 @@
+# Rules 6.7, 6.29 and 6.32 to 6.35: a prefix is printed solid, so “nonprofit” and
+# “cooperate”. The hyphen stays before a capital or a figure, where a vowel would
+# double or the sense change (“re-create”), and always after “ex”, “self” and “quasi”.
+extends: script
+message: "Write '%s', not '%s': a prefix takes no hyphen."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+setup: |
+  text := import("text")
+  vowels := {a: true, e: true, i: true, o: true, u: true}
+  short := {co: true, de: true, pre: true, pro: true, re: true}
+  kept := {}
+  for word in text.fields(`
+    anti-choice anti-hog anti-icer anti-imperial anti-inflation anti-life bi-iliac co-occupant
+    co-occupants co-occur co-occurrence co-occurs co-op co-ops co-opt co-opted co-opts counter-off
+    de-air de-facto de-ice de-icer de-icing de-ink de-ion de-jure extra-alimentary extra-condensed
+    extra-fine extra-large extra-long extra-strong extra-small extra-heavy extra-thick extra-wide extra-dry extra-bold extra-light intra-atomic micro-organism micro-organisms
+    mid-atlantic mid-decade mid-dish mid-ice mid-level mid-levels multi-ply non-pros non-tumor over-the
+    post-free post-mortem post-traumatic pre-position pro-bono pro-choice pro-forma pro-life pro-rata
+    pro-tem re-cover re-covered re-covering re-sent re-send re-sends re-sending re-leased re-leasing re-pay re-presented re-mark re-marked re-lay re-laid re-tire re-tired re-treated re-dress re-count re-prove re-petition re-strain re-collect re-formed re-create re-created re-creates re-creating re-creation re-form re-ice re-ink
+    re-lay re-lease re-mark re-present re-press re-redirect re-serve re-sign re-signed re-signing
+    re-sort re-sorting re-treat semi-idleness semi-indirect sub-subcommittee super-superlative
+    ultra-ambitious un-ionized un-uniformity under-secretaries under-secretary under-the
+  `) { kept[word] = true }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("\\b(?i:anti|bi|co|counter|de|extra|hyper|inter|intra|macro|micro|mid|mini|multi|non|over|post|pre|pro|re|semi|sub|super|trans|ultra|un|under)-[a-z]{3,}(?:-[a-z]+)*", scope, -1)
+  if found {
+    for m in found {
+      word := m[0].text
+      parts := text.split(text.to_lower(word), "-")
+      if len(parts) != 2 || kept[text.to_lower(word)] || (parts[0] == "trans" && parts[1] == "inclusive") { continue }
+      if m[0].begin > 0 && (scope[m[0].begin-1] == '-' || scope[m[0].begin-1] == '/') { continue }
+      if m[0].end < len(scope) && (scope[m[0].end] == '-' || scope[m[0].end] == '_') { continue }
+      last := parts[0][len(parts[0])-1:]
+      if vowels[last] && last == parts[1][:1] && !short[parts[0]] { continue }
+      joined := text.replace(word, "-", "", 1)
+      if word != text.to_upper(word) { joined = joined[:1] + text.to_lower(joined[1:]) }
+      matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [joined, word], fix: joined})
+    }
+  }
+tests:
+  - name: fires
+    input: A non-profit that co-operates on pre-existing plans.
+    contains:
+      - "Write 'nonprofit', not 'non-profit'"
+      - "Write 'cooperates', not 'co-operates'"
+      - "Write 'preexisting', not 'pre-existing'"
+  - name: the hyphens the manual keeps
+    input: A non-English self-help co-op, re-created mid-2026, is anti-inflation and semi-independent.
+    want: ''
+  - name: kept
+    input: |
+      A mid-level job, a micro-organism, and post-traumatic stress.
+    want: ''
+  - name: a hyphen that keeps the sense
+    input: |
+      We re-sent it, re-covered the chairs, and re-leased the lot, in extra-small. It is trans-inclusive.
+    want: ''

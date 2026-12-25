@@ -1,0 +1,40 @@
+# Rules 3.22 and 3.23: a region with a name of its own takes capitals, and a
+# direction or a coast doesn't.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'midwest': 'Midwest'
+  'middle\seast': 'Middle East'
+  'far\seast': 'Far East'
+  'deep\ssouth': 'Deep South'
+  'new\sengland': 'New England'
+  'latin\samerica': 'Latin America'
+  'north\spole': 'North Pole'
+  'south\spole': 'South Pole'
+  'lower\seast\sside': 'Lower East Side'
+  'western\shemisphere': 'Western Hemisphere'
+  '[Mm]id-?atlantic|Mid-Atlantic': 'mid-Atlantic'
+  'East\sCoast(?!\sof\sAfrica)': 'east coast'
+  'West\sCoast': 'west coast'
+  'Gulf\sCoast(?!\sStates)': 'gulf coast'
+  'Atlantic\sCoast(?!\sStates)': 'Atlantic coast'
+  'Pacific\sCoast(?!\sStates)': 'Pacific coast'
+  'Southern\sCalifornia': 'southern California'
+  'Northern\sCalifornia': 'northern California'
+  'Eastern\sSeaboard': 'eastern seaboard'
+tests:
+  - name: fires
+    input: |
+      From the midwest to the West Coast.
+    contains:
+      - "Write 'Midwest'"
+      - "Write 'west coast'"
+  - name: clean
+    input: |
+      From the Midwest to the west coast, and southern California.
+    want: ''

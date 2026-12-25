@@ -1,0 +1,19 @@
+# Rule 3.46: a quotation that goes on with the sentence begins with a small letter.
+extends: existence
+message: "Begin the quotation in '%s' with a small letter: it goes on with the sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\bthat\s[“"](?:The|A|An|It|He|She|We|They|You|There|This|These|Those|In|No|All|If|When|Every|Our|Its|Any)\s(?!\w*[A-Z])'
+tests:
+  - name: fires
+    input: |
+      They wrote that “The plots are full” by May.
+    contains:
+      - "Begin the quotation"
+  - name: clean
+    input: |
+      They wrote that “the plots are full” by May. They wrote, “The plots are full.”
+    want: ''

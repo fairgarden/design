@@ -105,7 +105,7 @@ export function PreviewCardTrigger<Payload = unknown>(props: PreviewCardTriggerP
 
 type PositionerProps = BasePreviewCard.Positioner.Props
 
-/** Props for PreviewCardPopup: Base UI PreviewCard.Popup props plus placement, color axes and portal options. */
+/** Props for PreviewCardPopup: Base UI PreviewCard.Popup props plus placement, color axes, and portal options. */
 export type PreviewCardPopupProps = BasePreviewCard.Popup.Props & {
   /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default. */
   primary?: PreviewCardVariants['primary']

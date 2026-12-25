@@ -12,7 +12,7 @@ import { DemoChipBasic } from './demos/basic'
 import { Chip } from '@fairgarden/design/actions/chip'
 ```
 
-`onRemove` adds the ×, and `removeLabel` names it, with the value in it (“Remove Oak Savanna”). Without `onRemove` the chip only shows the value. For a chip that turns a filter on and off, use a [Toggle](../toggle/page.mdx) with `variant="chip"`.
+`onRemove` adds the ×, and `removeLabel` names it, with the value in it ("Remove Oak Savanna"). Without `onRemove` the chip only shows the value. For a chip that turns a filter on and off, use a [Toggle](../toggle/page.mdx) with `variant="chip"`.
 
 ## Removable chips
 
@@ -20,7 +20,7 @@ import { DemoChipRemovable } from './demos/removable'
 
 <DemoChipRemovable.Title />
 
-The × answers the pointer by itself: heavier under it, filled while pressed. `disabled` mutes the label and the ×, and draws the edge in fine dots. On `forest` the edge and label take the field’s one ink.
+The × answers the pointer by itself: heavier under it, filled while pressed. `disabled` mutes the label and the ×, and draws the edge in fine dots. On `forest` the edge and label take the field's one ink.
 
 <DemoChipRemovable />
 
@@ -28,7 +28,7 @@ The × answers the pointer by itself: heavier under it, filled while pressed. `d
 
 ## Composing it
 
-To put the chip’s look on parts of your own, pass them as `render` and `removeRender`, as the Combobox does with its `Chip` and `ChipRemove`. Or apply `chipParts` to them.
+To put the chip's look on parts of your own, pass them as `render` and `removeRender`, as the Combobox does with its `Chip` and `ChipRemove`. Or apply `chipParts` to them.
 
 ## System
 
@@ -36,11 +36,11 @@ To put the chip’s look on parts of your own, pass them as `render` and `remove
 
 <Rule id="CHIP-1">**A Chip is a value somebody chose and can take off again.** What switches a filter is a [Toggle](../toggle/page.mdx), a topic is a [Tag](../../feedback/tag/page.mdx) and a state is a [Badge](../../feedback/badge/page.mdx).</Rule>
 
-<Rule id="CHIP-2">**It is a quiet pill.** 32 px tall, with a 1.5 px `--role-rule` edge, no fill and no color of its own.</Rule>
+<Rule id="CHIP-2">**It is a quiet pill.** 32 px tall, with a 1.5 px `--role-rule` edge, no fill, and no color of its own.</Rule>
 
 <Rule id="CHIP-3">**Only the × can be pressed.** It has a 44 px target and a focus ring of its own, inside the chip. Pressing the words does nothing.</Rule>
 
-<Rule id="CHIP-4">**When a chip goes, focus moves to the next one’s ×.** For that a set stands in a list or a `group`. When the last one goes, the page says where focus goes.</Rule>
+<Rule id="CHIP-4">**When a chip goes, focus moves to the next one's ×.** For that a set stands in a list or a `group`. When the last one goes, the page says where focus goes.</Rule>
 
 <Rule id="CHIP-5">**A set wraps.** It scrolls sideways only inside a `rail` [Scroll Area](../../data/scroll-area/page.mdx). A value too long for its row ends in an ellipsis, and wraps on a phone.</Rule>
 

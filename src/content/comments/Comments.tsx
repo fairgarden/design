@@ -19,7 +19,7 @@ import styles from './comments.module.css'
  * Comments (§12.25) [D228]: a discussion on a record: a document under
  * review, an amendment before its vote, an application. A thread of
  * comments, each with its author, time, words and actions (Reply), replies
- * nested one level in on a hairline guide; a composer under it (a labelled
+ * nested one level in on a hairline guide; a composer under it (a labeled
  * multiline Input and its submit Button) that clears once it posts. With an
  * `action` the composer is an ordinary form, which posts without JavaScript.
  *
@@ -380,7 +380,7 @@ type CommentComposerPosting =
       onSubmit?: undefined
     }
 
-/** Props for CommentComposer: CommentFields' and what posts it, a handler, an action or both. */
+/** Props for CommentComposer: CommentFields' and what posts it, a handler, an action, or both. */
 export type CommentComposerProps = Omit<CommentFieldsProps, 'busy' | 'required'> & CommentComposerPosting
 
 const neverChanges = () => () => {}

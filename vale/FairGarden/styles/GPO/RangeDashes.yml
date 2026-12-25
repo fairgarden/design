@@ -1,0 +1,31 @@
+# Rules 8.76 and 8.77: an en dash between two figures, months or days stands for “to”. In
+# Markdown remark-punctuation puts it there, so this is on only where nothing does.
+extends: existence
+message: "Write '%s' with an en dash."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+action:
+  name: edit
+  params: ['regex', '(\w)\s?-\s?(\$?\w)', '${1}–${2}']
+tokens:
+  - '(?<![\w./:#+–-])(?!(?<=\b(?:Step|Plot|Room|Bed|Lot|Day|Week|Phase|Chapter|Unit|Level|Row|Table|Page|Part|Section|Question|Item|Group|Grade|Floor|Gate|Stage|Round|Zone|Block)\s)\d+\s-\s\d+\s[a-z])(?<!\(\d{3}\)\s)(?<!\b(?:ISO|ANSI|RFC|Nos?\.|#|[Rr]esolution|[Rr]ule|[Dd]ocket|[Ss]uite|[Uu]nit|[Aa]partment|[Aa]pt\.|[Ll]aw|[Oo]rdinance|[Ii]nvoice|[Aa]ccount|[Cc]ode|[Nn]umber|[Ss]ection|[Aa]rticle|[Pp]olicy|[Rr]oute|[Hh]ighway|[Ee]xtension|[Ee]xt\.|[Vv]ersion|Case|Permit|Bill|Form|Model|Lot|Block|Title|Part)\s)(?<![a-z,]\s(?!(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)|(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?))\s)[A-Z]\w*[^s\W]\s(?=\d{3}\b))(?!\d{3}-\d{4}\b(?!\s(?:px|r?em|pt|dpi|ms|s|min|h|[mck]?m|in(?! [a-z])|ft|yd|mi|[mk]?g|lb|oz|m?L|[kKMGT]B|[kMG]?Hz|k?Wh?|°[CF])(?![\w-])))(?!\d{4}-[01]\d\b)(?!0\d)[$£€]?\d{1,4}(?:,\d{3})*(?:\.\d+)?[%°]?(?:\s?-\s?|--)(?!0\d)[$£€]?\d{1,4}(?:,\d{3})*(?:\.\d+)?[%°]?(?!\s?(?i:[ap]\.?m)\b)(?![\w/–-]|[.,:]\d)'
+  - '(?<![\w./:#+–-])(?:(?:\d{1,2}(?::\d\d(?:\s?(?i:[ap]\.?m\b)\.?)?|\s?(?i:[ap]\.?m\b)\.?)|[Nn]oon)\s?-\s?(?:\d{1,2}(?::\d\d)?(?:\s?(?i:[ap]\.?m\b)\.?)?|[Nn]oon|[Mm]idnight)|(?<!\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s)(?:\d{1,2}(?::\d\d)?(?:\s?(?i:[ap]\.?m\b)\.?)?|[Nn]oon|[Mm]idnight)\s?-\s?(?!Noon)(?:\d{1,2}(?::\d\d(?:\s?(?i:[ap]\.?m\b)\.?)?|\s?(?i:[ap]\.?m\b)\.?)|[Nn]oon))(?![\w/–-]|[.,:]\d)'
+  - '\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s?-\s?(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b|\b(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\.?\s?-\s?(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b|(?<![\w-])[A-HJ-Y]\s-\s[B-HJ-Z](?![\w-])|(?<![\w-])A-Z(?![\w-])'
+  - '(?<!\w)K\s-\s\d{1,2}(?![\w-])|(?<![\w-])\d{4}\s?-\s?(?:present|today|now)\b|\b(?i:dawn|sunrise)\s?-\s?(?:dusk|sunset)\b'
+  # The spaces stay between two dates: FairGarden.DateDashes.
+  - '(?<=\b(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s(?:\d{1,2}(?:,\s\d{4})?|\d{4})|(?:[Ss]pring|[Ss]ummer|[Ff]all|[Aa]utumn|[Ww]inter)\s\d{4}|(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\.?,?\s(?:\d{1,2}(?::\d\d)?(?:\s?(?i:[ap]\.?m\b)\.?)?|[Nn]oon|[Mm]idnight))\s)-(?=\s(?:(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\.?,\s)?(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s(?:\d{1,2}(?:,\s\d{4})?|\d{4})|(?:[Ss]pring|[Ss]ummer|[Ff]all|[Aa]utumn|[Ww]inter)\s\d{4}|(?:Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\.?,?\s(?:\d{1,2}(?::\d\d)?(?:\s?(?i:[ap]\.?m\b)\.?)?|[Nn]oon|[Mm]idnight))(?!\d))'
+  # Two values that a message fills in.
+  - '(?<=\*{3})-(?=\s?\*{3})|(?<=(?<![\w./:#+–-])\d{1,4})-(?=\*{3})'
+  # A time with a no-break space in it.
+  - '(?<=[ap]\.m\.)\s?-\s?(?=\d|\*{3}|noon|midnight)'
+tests:
+  - name: fires
+    input: Open 9-5, for ages 5-12, Monday-Friday.
+    contains:
+      - "Write '9-5' with an en dash"
+      - "Write '5-12' with an en dash"
+      - "Write 'Monday-Friday' with an en dash"
+  - name: clean
+    input: Ages 5–12, on 2026-12-24, at 212-555-0100, a 4-foot bed.
+    want: ''

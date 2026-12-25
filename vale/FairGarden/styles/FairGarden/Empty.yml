@@ -1,0 +1,16 @@
+extends: existence
+message: "Say what is empty and what to do next in place of '%s', as in 'No saved trails yet. Save one from any map.'"
+link: https://design.fairgarden.org/system/voice#VOICE-7
+level: error
+ignorecase: false
+nonword: true
+tokens: ['Nothing\s(?:here|to\s(?:see|show|display))(?:\syet)?(?=[.!]|$)', 'No\s(?:data|items|records|results)(?:\s(?:found|available|to\s(?:show|display)))?(?=[.!]|$)']
+tests:
+  - name: fires
+    input: Nothing here! No results found.
+    contains:
+      - "in place of 'Nothing here'"
+      - "in place of 'No results found'"
+  - name: clean
+    input: No events this week. Browse the season. The prop does nothing here.
+    want: ''

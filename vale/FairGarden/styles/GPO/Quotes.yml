@@ -1,0 +1,16 @@
+# Rules 8.51 and 8.138: a comma or a final period goes inside the quotation marks.
+# By 8.139 it stays outside where what is quoted must be exact, such as a label or a
+# value.
+extends: existence
+message: "Put the comma or period in '%s' inside the quotation marks, unless the words quoted are exact."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+nonword: true
+tokens: ['[”"][.,](?!\.)']
+tests:
+  - name: fires
+    input: She called it “home”.
+    contains: "inside the quotation marks"
+  - name: clean
+    input: She called it “home.” Did he call it “ours”?
+    want: ''

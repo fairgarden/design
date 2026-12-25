@@ -192,9 +192,9 @@ interface NewsletterCommonProps extends Omit<
   printUrl: string
   /** What the print says before `printUrl`: "Subscribe at". */
   printLabel: React.ReactNode
-  /** Primary Radix scale: text, field edges and focus rings. Never defaulted. */
+  /** Primary Radix scale: text, field edges, and focus rings. Never defaulted. */
   primary?: NewsletterVariants['primary']
-  /** Secondary Radix scale: the icon, band heading and link underlines. Never defaulted. */
+  /** Secondary Radix scale: the icon, band heading, and link underlines. Never defaulted. */
   secondary?: NewsletterVariants['secondary']
 }
 
@@ -204,7 +204,7 @@ interface NewsletterInlineProps extends NewsletterCommonProps {
    * with the butted 64 × 48 px submit cell. `straddle`: the `royal` card
    * across the night band's seam. `band`: a large headline with field and
    * pill, on the page ground or a campaign field. `ruled`: a ruled row of
-   * prompt, input and square submit cells.
+   * prompt, input, and square submit cells.
    */
   kind?: 'inline'
   /**
@@ -250,7 +250,7 @@ interface NewsletterRuledProps extends NewsletterCommonProps {
 
 /**
  * Props for Newsletter: `section` props, the kind (with its card options),
- * the heading and copy, the fields, the submission state, the print URL and
+ * the heading and copy, the fields, the submission state, the print URL, and
  * the color axes.
  */
 export type NewsletterProps = (
@@ -270,7 +270,7 @@ const headingTags = { 2: 'h2', 3: 'h3', 4: 'h4' } as const
 /**
  * The newsletter signup. At most one per page besides the footer block;
  * when a page carries one, the footer shows only a link. In print it
- * becomes one 0.75 pt box: the heading, `printLabel` and `printUrl`.
+ * becomes one 0.75 pt box: the heading, `printLabel`, and `printUrl`.
  */
 export function Newsletter(props: NewsletterProps) {
   const {

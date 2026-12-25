@@ -17,7 +17,7 @@ import styles from './announcement-bar.module.css'
 /*
  * Announcement Bar (§11.4): one short, authored site notice per page (a
  * closure, a deadline, shipping terms, a policy change). An `aside`
- * labelled "Announcement" holding a `p` with at most one link, an optional
+ * labeled "Announcement" holding a `p` with at most one link, an optional
  * countdown in `time` and an optional dismiss Button. It is not a Toast.
  *
  * Implementation (CSS Modules + CVA)
@@ -95,7 +95,7 @@ export type AnnouncementField = 'forest' | 'leaf' | 'amber' | 'brick'
 export interface AnnouncementCountdown {
   /** The end, a Date or an ISO 8601 string. */
   end: Date | string
-  /** The text that replaces the digits at zero, e.g. "Sale ended". */
+  /** The text that replaces the digits at zero, such as "Sale ended". */
   expired: React.ReactNode
   /**
    * The printed end date line: "Ends 30 Sept 2026", from a function given
@@ -155,7 +155,7 @@ interface AnnouncementBarCommonProps extends Omit<
    * two 0.75 pt rules. Default `false`: the bar is hidden in print.
    */
   record?: boolean
-  /** Boxed countdown digits, updated once a minute and never announced: a screen reader reads the time left in words when it gets there. */
+  /** Boxed countdown digits that change once a minute and are never announced: a screen reader reads the time left in words when it gets there. */
   countdown?: AnnouncementCountdown
   /**
    * Remembers the dismissal per viewer under this key (browser storage), so
@@ -165,7 +165,7 @@ interface AnnouncementBarCommonProps extends Omit<
   /** Called after the bar is dismissed. */
   onDismiss?: () => void
   /**
-   * Primary Radix scale: message, digits, cells, glyph and focus ring. Never
+   * Primary Radix scale: message, digits, cells, glyph, and focus ring. Never
    * defaulted; omitted, it inherits the bar's preset.
    */
   primary?: AnnouncementBarVariants['primary']
@@ -180,7 +180,7 @@ interface AnnouncementBarBarProps extends AnnouncementBarCommonProps {
    */
   kind?: 'bar'
   /**
-   * The bar's page ground: `white`, `paper` or the page's pastel. Omitted,
+   * The bar's page ground: `white`, `paper`, or the page's pastel. Omitted,
    * the bar sits on the surrounding page ground.
    */
   preset?: PageGroundPreset
@@ -190,7 +190,7 @@ interface AnnouncementBarBarProps extends AnnouncementBarCommonProps {
 
 interface AnnouncementBarFieldProps extends AnnouncementBarCommonProps {
   kind: 'field'
-  /** The field: `forest` (default), `leaf`, `amber` or `brick`, counted against its ration. */
+  /** The field: `forest` (default), `leaf`, `amber`, or `brick`, counted against its ration. */
   preset?: AnnouncementField
   /** A field draws its `--primary12` edge instead of the rule. */
   ruled?: false

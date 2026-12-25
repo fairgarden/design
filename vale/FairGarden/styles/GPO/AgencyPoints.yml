@@ -1,0 +1,24 @@
+# Rule 9.8: the initials of an agency or another body take no points or spaces, as
+# in “NASA”.
+extends: existence
+message: "Write '%s' without points."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '\.', '']
+tokens:
+  - '(?<![A-Z]\.)\b(?!U\.S\.C\.|U\.S\.S\.R\.|C\.P\.A\.|[BM]\.(?:[A-Z]\.){1,3}|[DJL]\.[A-Z]\.[A-Z]\.|D\.D\.S\.|B\.C\.E\.|F\.R\.S\.|R\.S\.V\.P\.|W\.E\.B\.|[A-Z.]+\s[A-Z][a-z])(?:[A-Z]\.){3,}'
+tests:
+  - name: fires
+    input: |
+      The Y.M.C.A. and the N.Y.P.D.
+    contains:
+      - "Write 'Y.M.C.A.'"
+      - "Write 'N.Y.P.D.'"
+  - name: clean
+    input: |
+      The YMCA and the NYPD, C.P.A., under 18 U.S.C. 38.
+    want: ''

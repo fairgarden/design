@@ -12,7 +12,7 @@ import { DemoAnnouncementBarBasic } from './demos/basic'
 import { AnnouncementBar } from '@fairgarden/design/page/announcement-bar'
 ```
 
-Place it at the top of the page, at full width. It keeps its words inside the page’s own margins. It can carry a link, a countdown and a button that dismisses it. `storageKey` remembers that a reader dismissed it, so give each new notice a new key.
+Place it at the top of the page, at full width. It keeps its words inside the page's own margins. It can carry a link, a countdown, and a button that dismisses it. `storageKey` remembers that a reader dismissed it, so give each new notice a new key.
 
 To answer something a reader just did, use a [Toast](../../feedback/toast/page.mdx). For a problem on the page itself, use an [Alert](../../feedback/alert/page.mdx).
 
@@ -25,7 +25,7 @@ import { DemoAnnouncementBarBars } from './demos/bars'
 - **`kind="bar"`** (the default) stands on a page ground: the one around it, or the `preset` you name.
 - **`kind="field"`** is a strip of strong color, `forest` unless you name another.
 
-`voice="mono"` sets a dated notice in small mono capitals. `voice="dual"` adds one phrase in the serif, through `AnnouncementBarAccent`. The digits of the countdown come once the page’s scripts run.
+`voice="mono"` sets a dated notice in small mono capitals. `voice="dual"` adds one phrase in the serif, through `AnnouncementBarAccent`. The digits of the countdown come once the page's scripts run.
 
 <DemoAnnouncementBarBars />
 
@@ -43,13 +43,13 @@ import { DemoAnnouncementBarBars } from './demos/bars'
 
 <Rule id="ANNOUNCEMENT-BAR-4">**On a page ground it always has a rule under it.** The rule is 1 px in `--role-rule`. The bar is 36 px tall for words alone, and 44 px once it has a link or a dismiss button.</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-5">**In a field it is `forest`, `leaf`, `amber` or `brick`.** Never `pink` or `royal`. The field’s own edge takes the place of the rule, and it counts as that color’s one use on the page ([BAND-6](../../system/grounds/page.mdx#BAND-6)).</Rule>
+<Rule id="ANNOUNCEMENT-BAR-5">**In a field it is `forest`, `leaf`, `amber`, or `brick`.** Never `pink` or `royal`. The field's own edge takes the place of the rule, and it counts as that color's one use on the page ([BAND-6](../../system/grounds/page.mdx#BAND-6)).</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-6">**A countdown never flips or pulses.** Its digits change once a minute. A screen reader hears the time left in words when it comes to the bar, and is never interrupted by it. At zero, words such as “Sale ended” take their place.</Rule>
+<Rule id="ANNOUNCEMENT-BAR-6">**A countdown never flips or pulses.** Its digits change once a minute. A screen reader hears the time left in words when it comes to the bar, and is never interrupted by it. At zero, words such as "Sale ended" take their place.</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-7">**A dismissed notice goes at once and stays away.** Focus moves to the page’s `main`, so nobody is left on a button that is gone.</Rule>
+<Rule id="ANNOUNCEMENT-BAR-7">**A dismissed notice goes at once and stays away.** Focus moves to the page's `main`, so nobody is left on a button that is gone.</Rule>
 
-<Rule id="ANNOUNCEMENT-BAR-8">**It prints only as a `record`.** Use that for a notice that changes what the page means. It prints between two rules with its link’s address, and a countdown prints its end date: “Ends Sept 30, 2026”.</Rule>
+<Rule id="ANNOUNCEMENT-BAR-8">**It prints only as a `record`.** Use that for a notice that changes what the page means. It prints between two rules with its link's address, and a countdown prints its end date: "Ends September 30, 2026".</Rule>
 
 </Rules>
 

@@ -25,7 +25,7 @@ import styles from './button.module.css'
  * `destructive` swaps in the danger roles per variant (compounds).
  * `:active` → the inverse pair (text: a heavier line); on a button that
  * opens something (`aria-haspopup`) `:active` and `aria-expanded` are one
- * look instead, the hover's fill or ink with the label underlined.
+ * look instead: the hover's fill or ink with the label underlined.
  */
 export const button = cva(styles.base, {
   variants: {
@@ -92,13 +92,13 @@ type ButtonCommonProps = Omit<BaseButton.Props, 'children'> & {
     /**
      * Marks a destructive action (delete, remove, discard, clear): the
      * danger (red) roles replace the action and primary inks in every
-     * variant. `solid` takes the danger fill, label and edge;
+     * variant. `solid` takes the danger fill, label, and edge;
      * `outline` the danger edge and label; `text` the danger label and
      * glyph. Focus and pressed are unchanged. Default `false`.
      */
     destructive?: ButtonVariants['destructive']
     /**
-     * Primary Radix scale, from the primary roster: the outline edge, labels
+     * Primary Radix scale, from the primary roster: the outline edge, labels,
      * and focus ring. Never defaulted; omitted, it inherits the scope.
      */
     primary?: ButtonVariants['primary']

@@ -1,0 +1,15 @@
+# Rules 8.52 and 12.14: a comma in a number of four digits or more. One of four is
+# left alone here, as it may be a year.
+extends: existence
+message: "Write '%s' with commas, as in '12,500'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+nonword: true
+tokens: ['(?<![\w#.,:/$-])\$\d{4,7}(?![\w/-]|\.\d{3})', '(?<![\w#.,:/$-])\d{6,7}(?![\w/-]|\.\d)', '(?<![\w#.,:/$-])(?<!\b(?:NY|[A-Z]{2}|[Cc]ode|ZIP|[Nn]umber|No\.)\s)\d{5}(?=\s[a-z]{3,})(?!\s(?:and|or|to|is|was|in|on|at|by|for|from|with|has|are)\b)']
+tests:
+  - name: fires
+    input: Some 125000 visitors came.
+    contains: "Write '125000' with commas"
+  - name: a ZIP Code is left alone
+    input: Some 125,000 visitors came to New York, NY 10009.
+    want: ''

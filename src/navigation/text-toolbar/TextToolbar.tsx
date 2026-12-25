@@ -55,7 +55,7 @@ type Variants = VariantProps<typeof textToolbar>
 /** Whether the toolbar has anything to act on, for the buttons in it. */
 const ActiveContext = React.createContext(false)
 
-/** Props for TextToolbar: `div` props, its words, its tools and the color axes. */
+/** Props for TextToolbar: `div` props, its words, its tools, and the color axes. */
 export type TextToolbarProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
   /** The toolbar's name: "Selected words". */
   label: string

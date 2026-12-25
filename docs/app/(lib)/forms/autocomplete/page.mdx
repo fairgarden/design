@@ -1,6 +1,6 @@
 # Autocomplete
 
-A text field that suggests as somebody types, and takes any value: an address, a plant’s name, a place to meet.
+A text field that suggests as somebody types, and takes any value: an address, a plant's name, a place to meet.
 
 import { DemoAutocompleteBasic } from './demos/basic'
 
@@ -12,7 +12,7 @@ import { DemoAutocompleteBasic } from './demos/basic'
 import { Autocomplete } from '@fairgarden/design/forms/autocomplete'
 ```
 
-Pass suggestions as `items`, `{ value, label? }` objects or titled groups of them. When your server does the searching, pass `filter={null}` and the current `items`. Where only a value from the list will do, use a [Combobox](../combobox/page.mdx), and to search a site or a collection, [Search](../search/page.mdx), which is built on this.
+Pass suggestions as `items`: `{ value, label? }` objects, or titled groups of them. When your server does the searching, pass `filter={null}` and the current `items`. Where only a value from the list will do, use a [Combobox](../combobox/page.mdx), and to search a site or a collection, [Search](../search/page.mdx), which is built on this.
 
 ## Suggestions and states
 
@@ -20,7 +20,7 @@ import { DemoAutocompleteStates } from './demos/states'
 
 <DemoAutocompleteStates.Title />
 
-While suggestions load, `loading` shows `loadingText` (“Searching…”) and reads it out. `error` shows a message instead. `emptyText` is the row for no matches. Pass a function to repeat what was typed in it.
+While suggestions load, `loading` shows `loadingText` ("Searching…") and reads it out. `error` shows a message instead. `emptyText` is the row for no matches. Pass a function to repeat what was typed in it.
 
 <DemoAutocompleteStates />
 
@@ -32,7 +32,7 @@ import { DemoAutocompleteColor } from './demos/color'
 
 <DemoAutocompleteColor.Title />
 
-`primary` colors the box, the value and the icons. `secondary` does nothing until the field is invalid, when it is red.
+`primary` colors the box, the value, and the icons. `secondary` does nothing until the field is invalid, when it is red.
 
 <DemoAutocompleteColor />
 
@@ -62,9 +62,9 @@ The list grows out of the box as it opens, and shrinks back as it closes. A clic
 
 <Rule id="AUTOCOMPLETE-2">**The words in the box are the answer.** A suggestion only fills them in, and they can still be changed. No row has a ✓, because none stays chosen.</Rule>
 
-<Rule id="AUTOCOMPLETE-3">**Enter sends what somebody typed.** No suggestion is highlighted until they move to one, so Enter never swaps their words for another’s.</Rule>
+<Rule id="AUTOCOMPLETE-3">**Enter sends what somebody typed.** No suggestion is highlighted until they move to one, so Enter never swaps their words for another's.</Rule>
 
-<Rule id="AUTOCOMPLETE-4">**The box works without its suggestions.** When none fit, or they can’t be loaded, a row in the list says so and what was typed stays: “Couldn’t load suggestions. Keep typing or try again.”</Rule>
+<Rule id="AUTOCOMPLETE-4">**The box works without its suggestions.** When none fit, or they can't be loaded, a row in the list says so and what was typed stays: "Couldn't load suggestions. Keep typing or try again."</Rule>
 
 </Rules>
 

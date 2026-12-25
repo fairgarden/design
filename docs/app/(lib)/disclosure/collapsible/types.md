@@ -18,10 +18,10 @@ there is something in it" may be computed from data that changes later. Pass
 
 **Collapsible Props:**
 
-| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                            |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------------------------------- |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: label, glyph and panel text. Never defaulted;&#xA;omitted, it inherits the scope. |
-| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                              |
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------ |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: label, glyph, and panel text. Never defaulted;&#xA;omitted, it inherits the scope. |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale, accepted for the shared contract; no part uses it.                               |
 
 ### CollapsiblePanel
 
@@ -33,14 +33,14 @@ motion, and by itself when a field inside it fails validation.
 ### CollapsibleTrigger
 
 The trigger: the disclosure glyph (16 px, `chrome` tier) then the label,
-e.g. "Show 12 more". The whole trigger is the ≥ 44 px target; the glyph
+such as "Show 12 more". The whole trigger is the ≥ 44 px target; the glyph
 alone never is.
 
 **CollapsibleTrigger Props:**
 
-| Prop      | Type              | Default | Description                                                                                                      |
-| :-------- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------- |
-| openLabel | `React.ReactNode` | -       | The label while the panel is open, e.g. "Show less". Omitted, the&#xA;children stay. Author it in sentence case. |
+| Prop      | Type              | Default | Description                                                                                                         |
+| :-------- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------ |
+| openLabel | `React.ReactNode` | -       | The label while the panel is open, such as "Show less". Omitted, the&#xA;children stay. Author it in sentence case. |
 
 ### DisclosureGlyph
 

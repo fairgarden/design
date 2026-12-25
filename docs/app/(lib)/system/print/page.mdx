@@ -10,23 +10,23 @@ How every page turns into black ink on white paper: what each color, size and li
 
 <Rule id="PRINT-2">**Print is black on white, from light or dark mode alike.** One stylesheet, `print.css`, turns steps 1 to 5 of every scale white and 6 to 12 black. No component sets a color for print.</Rule>
 
-<Rule id="PRINT-3">**A component’s print block changes structure alone.** It hides, unfolds, keeps together, thins an edge, drops a fill or writes out an address.</Rule>
+<Rule id="PRINT-3">**A component's print block changes structure alone.** It hides, unfolds, keeps together, thins an edge, drops a fill, or writes out an address.</Rule>
 
 <Rule id="PRINT-4">**Nothing that matters is only a fill, and nothing is written on a dark one.** Browsers leave backgrounds out, so draw edges as borders or SVG strokes, and say the rest with a pattern, a glyph or a word. Some people have them printed, and then a dark fill is as black as what stands on it, so drop it.</Rule>
 
-<Rule id="PRINT-5">**No word or glyph is colored by a step from 1 to 5.** It would print white on white. Light ink on a dark fill is `--role-inverse`, a label role or a contrast ink, which print black.</Rule>
+<Rule id="PRINT-5">**No word or glyph is colored by a step from 1 to 5.** It would print white on white. Light ink on a dark fill is `--role-inverse`, a label role, or a contrast ink, which print black.</Rule>
 
-<Rule id="PRINT-6">**What is folded on screen prints open.** Panels, tabs, slides, scrollers and shortened text all print whole, so their content stays in the document while it is closed.</Rule>
+<Rule id="PRINT-6">**What is folded on screen prints open.** Panels, tabs, slides, scrollers, and shortened text all print whole, so their content stays in the document while it is closed.</Rule>
 
 <Rule id="PRINT-7">**A link in the text prints its address when that is short.** Up to 30 characters, after the words, in parentheses. Links in navigation never print one. Where a reader on paper has to follow a long one, write a short address out.</Rule>
 
 <Rule id="PRINT-8">**What only works on a screen is left out.** Bars, menus, toolbars, toasts, search, disabled controls, and every Button that goes nowhere.</Rule>
 
-<Rule id="PRINT-9">**No line prints thinner than 0.75 pt, and no word smaller than 7.5 pt.** The tokens see to it. Don’t scale a drawing or a chart below them.</Rule>
+<Rule id="PRINT-9">**No line prints thinner than 0.75 pt, and no word smaller than 7.5 pt.** The tokens see to it. Don't scale a drawing or a chart below them.</Rule>
 
-<Rule id="PRINT-10">**What belongs together stays on one sheet.** A heading with what follows it, a figure with its caption, and a row, a card, a stat or a quote in itself.</Rule>
+<Rule id="PRINT-10">**What belongs together stays on one sheet.** A heading with what follows it, a figure with its caption, and a row, a card, a stat, or a quote in itself.</Rule>
 
-<Rule id="PRINT-11">**Photos that say something print gray, framed and at most 100 mm tall.** A hero’s is at most 60 mm. A decorative photo, one with an empty `alt`, is left out.</Rule>
+<Rule id="PRINT-11">**Photos that say something print gray, framed, and at most 100 mm tall.** A hero's is at most 60 mm. A decorative photo, one with an empty `alt`, is left out.</Rule>
 
 <Rule id="PRINT-12">**A page fits both A4 and Letter.** Never set a paper size. What is laid out in millimeters is at most 174 mm wide.</Rule>
 
@@ -36,7 +36,7 @@ How every page turns into black ink on white paper: what each color, size and li
 
 | On screen | On paper |
 | --- | --- |
-| Steps 1 to 5 of the primary, secondary, action, danger, success and highlight scales | White |
+| Steps 1 to 5 of the primary, secondary, action, danger, success, and highlight scales | White |
 | Steps 6 to 12 of the same | Black, in a dark band too |
 | Contrast inks, `--role-inverse`, and the label roles | Black |
 | `--role-ground`, `--role-halo` | White |
@@ -44,7 +44,7 @@ How every page turns into black ink on white paper: what each color, size and li
 | `--role-tint` and the grain | White, and drawn as backgrounds, so they are gone |
 | `--role-highlight` | No fill. The bars at its ends print black |
 
-Muted text prints as black as the rest, so it has to differ by size, case, italics or place as well. If color is the only difference on paper, it is the only difference on screen too.
+Muted text prints as black as the rest, so it has to differ by size, case, italics, or place as well. If color is the only difference on paper, it is the only difference on screen too.
 
 ## Type on paper
 
@@ -96,16 +96,16 @@ A dashed trail prints at 0.75 pt, 3 pt on and 2.5 pt off.
 | Table | A table at every width, all columns, with its header on every sheet |
 | Chart | A copy 174 mm wide, in patterns. Its table too, where values were only in the tooltip |
 | Map | A still map, its whole index, and the address with its QR code |
-| Stat, Spec Grid, team photos | Four, two and three to a row |
+| Stat, Spec Grid, team photos | Four, two, and three to a row |
 | Meter | A hatch, with its figure |
 | Checkbox | A thin box, heavier and with its ✓ when chosen |
 | Radio | A thin ring, with its ● when chosen |
-| Switch, Slider | “Label: On”, “Label: 40 km” |
+| Switch, Slider | "Label: On", "Label: 40 km" |
 | Input, Select, Combobox, Date Field | The value in its frame, or an empty frame. An empty textarea prints lines to write on |
 | Badge | An outline around its word |
 | Button | Only one that goes somewhere, with its address |
 | Dialog | Printed while it is open, it prints alone: a receipt, a confirmation |
-| Toolbar, Pagination | One line that says what they had set, if you give it: “Units: metric” |
+| Toolbar, Pagination | One line that says what they had set, if you give it: "Units: metric" |
 | Newsletter | Its heading and where to subscribe |
 | Announcement Bar | Left out, unless it is a `record` |
 | Popover, Menu, Tooltip, Toast, Skeleton, Search, sidebar, contents | Left out |
@@ -114,14 +114,14 @@ A dashed trail prints at 0.75 pt, 3 pt on and 2.5 pt off.
 
 | Link | Prints |
 | --- | --- |
-| In text, standalone, or a card’s title | Black and underlined, then “(example.org/map)” when the address is at most 30 characters |
+| In text, standalone, or a card's title | Black and underlined, then "(example.org/map)" when the address is at most 30 characters |
 | Longer than that, or within the site (`/trails`) | The words alone |
 | Whose words are the address | The address, once |
 | In navigation | The words alone, or nothing with its bar |
 | `mailto:`, `tel:` | The words alone, so let them be the address or the number |
 | On a Button | The address, whatever its length |
 
-An address prints without `https://`, `www.`, a last slash and tracking parameters, and the 30 characters are counted without them. A Button’s that isn’t a whole web address (`/trails`, `mailto:`) prints as it was written, so give one that will be printed a whole and short address.
+An address prints without `https://`, `www.`, a last slash and tracking parameters, and the 30 characters are counted without them. A Button's that isn't a whole web address (`/trails`, `mailto:`) prints as it was written, so give one that will be printed a whole and short address.
 
 A QR code stands beside a printed address, never in place of it, at `--fgd-print-qr` (22 mm), drawn as inline SVG so it prints with backgrounds off.
 
@@ -129,11 +129,11 @@ A QR code stands beside a printed address, never in place of it, at `--fgd-print
 
 A pattern that means something is ink on screen as well, so the legend on paper is the legend on screen.
 
-- **Chart series** are solid, hatched, dotted, hatched level, cross-hatched and outlined, in that order.
+- **Chart series** are solid, hatched, dotted, hatched level, cross-hatched, and outlined, in that order.
 - **Steps of a scale** print empty, light dots, denser dots, heavy dots, then cross-hatched, always darker as the value grows.
-- **`print-color-adjust: exact`** goes on that one mark, where it can only be a background, such as a [Radio](../../forms/radio/page.mdx)’s ●. Never on a ground, a control’s fill or a decoration.
+- **`print-color-adjust: exact`** goes on that one mark, where it can only be a background, such as a [Radio](../../forms/radio/page.mdx)'s ●. Never on a ground, a control's fill, or a decoration.
 - **Two patterns never touch** without a solid line between them.
-- **An area under 6 by 6 mm** can’t show a pattern. Mark it with a glyph.
+- **An area under 6 by 6 mm** can't show a pattern. Mark it with a glyph.
 - **Decorative patterns** (speckle, dot grid, sunburst, grain, awning) drop, and nothing may be lost with them.
 
 ## Pictures
@@ -153,9 +153,9 @@ Prefer a drawing to a photo where either would explain it. Set no words in an im
 - **Margins** are 18 mm at the sides and 20 mm above and below. What is left on both papers is 174 mm wide and about 239 mm tall.
 - **Paragraphs** keep at least three lines together on either side of a break.
 - **No page break is forced.** A long document can start each chapter on a new sheet: put `data-print="long-form"` on `<html>`. A chapter is an `h2`, in a `section` of its own or not, and the first one on the page stays where it is. A [Section Header](../../page/section-header/page.mdx) takes its eyebrow along; for a head you write yourself, put `data-print="head"` on what holds the eyebrow and the `h2`. An `h2` in a `nav`, an `aside`, a `footer`, a [CTA Block](../../page/cta-block/page.mdx) or a [Newsletter](../../page/newsletter/page.mdx) starts no sheet, and nor does one in anything with `data-print="aside"`.
-- **At the top of the first sheet** are the [Navigation Bar](../../navigation/navigation-bar/page.mdx)’s logo, the [Breadcrumb](../../navigation/breadcrumb/page.mdx) on one line, and the page’s title.
-- **At the end** is the [Footer](../../page/footer/page.mdx)’s imprint: who, where, how to reach them, and the day it was printed.
-- **Page numbers** are the browser’s own. The system draws none.
+- **At the top of the first sheet** are the [Navigation Bar](../../navigation/navigation-bar/page.mdx)'s logo, the [Breadcrumb](../../navigation/breadcrumb/page.mdx) on one line, and the page's title.
+- **At the end** is the [Footer](../../page/footer/page.mdx)'s imprint: who, where, how to reach them, and the day it was printed.
+- **Page numbers** are the browser's own. The system draws none.
 
 ## How to test
 
@@ -164,7 +164,7 @@ Prefer a drawing to a photo where either would explain it. Set no words in an im
 | Print preview with backgrounds off, once from light mode and once from dark | Both are the same, and nothing is white on white |
 | The same with backgrounds on | No word and no mark is lost on a black fill |
 | The same at A4 and at Letter | No table is cut and no heading ends a sheet |
-| Every fold, tab, carousel and scroller | All of its content is there |
+| Every fold, tab, carousel, and scroller | All of its content is there |
 | A sheet from a laser printer | Thin rules are unbroken and dots are still dots |
 | A photocopy of that sheet | Statuses and series can still be told apart |
 | Save as PDF | Text can be selected and links work |

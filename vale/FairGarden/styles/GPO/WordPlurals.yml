@@ -1,0 +1,36 @@
+# Rules 8.12 and 8.13: no apostrophe makes a plural of a word, but “do’s and don’ts”
+# keeps its own. A shortened word drops its apostrophe.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(?:yes[''’]s\sand\sno[''’]s|yeses\sand\snos)\b': 'yeses and noes'
+  '\b(?:if[''’]s,\sand[''’]s,?\s(?:or|and)\sbut[''’]s)\b': 'ifs, ands, or buts'
+  '\b(?:if[''’]s)\b': 'ifs'
+  '\b(?:dos\sand\sdon[''’]ts|do[''’]s\sand\sdon[''’]t[''’]s|dos\sand\sdonts)\b': 'do’s and don’ts'
+  '\b(?:up[''’]s\sand\sdown[''’]s)\b': 'ups and downs'
+  '\b(?:in[''’]s\sand\sout[''’]s)\b': 'ins and outs'
+  '\b(?:pro[''’]s\sand\scon[''’]s)\b': 'pros and cons'
+  '\b(?:the\shave[''’]s)\b': 'the haves'
+  '(?<!\w)[''’]til\b': 'until'
+  '(?<!\w)[''’]phone\b': 'phone'
+  '(?<!\w)[''’]possum\b': 'possum'
+tests:
+  - name: fires
+    input: |
+      The dos and don’ts, with the pro’s and con’s. Wait ’til the ’phone rings.
+    contains:
+      - "Write 'do’s and don’ts'"
+      - "Write 'pros and cons'"
+      - "Write 'until'"
+      - "Write 'phone'"
+  - name: clean
+    input: |
+      The do’s and don’ts, with the pros and cons.
+    want: ''

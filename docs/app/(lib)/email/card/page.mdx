@@ -1,6 +1,6 @@
 # Card
 
-A story, an event or an appeal in a newsletter: a photo, a title that links, and a few lines.
+A story, an event, or an appeal in a newsletter: a photo, a title that links, and a few lines.
 
 import { DemoEmailCardBasic } from './demos/basic'
 
@@ -19,9 +19,9 @@ import {
 } from '@fairgarden/design/email/card'
 ```
 
-Put an [Image](../image/page.mdx) inside `CardMedia`, and pass `as="h2"` to `CardTitle` where the email’s outline asks for it. For several stories without photos, use [Index Rows](../index-rows/page.mdx).
+Put an [Image](../image/page.mdx) inside `CardMedia`, and pass `as="h2"` to `CardTitle` where the email's outline asks for it. For several stories without photos, use [Index Rows](../index-rows/page.mdx).
 
-What differs from the web’s [Card](../../content/card/page.mdx): the footer stacks on a phone, a `lead` card always has its photo over its text, and there is no `CardChoice`.
+What differs from the web's [Card](../../content/card/page.mdx): the footer stacks on a phone, a `lead` card always has its photo over its text, and there is no `CardChoice`.
 
 ## A newsletter digest
 
@@ -44,7 +44,7 @@ import { DemoEmailCardKinds } from './demos/kinds'
 - An `editorial` card, the default, has no face. `faced` gives it one, with an edge.
 - `kind="block"` is the featured card, inside a heavy double edge.
 - `kind="entry"` is a small card with a square photo.
-- `disabled` marks one that isn’t available: a dotted edge, muted words and no footer.
+- `disabled` marks one that isn't available: a dotted edge, muted words, and no footer.
 
 On the night band and inside a field, a card with a face is light.
 
@@ -56,11 +56,11 @@ On the night band and inside a field, a card with a face is light.
 
 <Rules>
 
-<Rule id="EMAIL-CARD-1">**A card links by its title alone.** The web stretches that link over the card, and an email can’t, so the photo and the text go nowhere. A card that needs an action has one small `outline` Button in its `CardFooter`.</Rule>
+<Rule id="EMAIL-CARD-1">**A card links by its title alone.** The web stretches that link over the card, and an email can't, so the photo and the text go nowhere. A card that needs an action has one small `outline` Button in its `CardFooter`.</Rule>
 
 <Rule id="EMAIL-CARD-2">**The photo is cropped before it is sent.** 3:2, 16:9 in a `block` card, square in an `entry` card: some clients show the file as it is. Across the column its `width` and `height` are 552 and 368.</Rule>
 
-<Rule id="EMAIL-CARD-3">**Cards side by side say about as much.** Each keeps its own height in [Columns](../columns/page.mdx), so with uneven texts their edges and actions don’t line up.</Rule>
+<Rule id="EMAIL-CARD-3">**Cards side by side say about as much.** Each keeps its own height in [Columns](../columns/page.mdx), so with uneven texts their edges and actions don't line up.</Rule>
 
 </Rules>
 
@@ -86,7 +86,7 @@ import { TypesEmailCard, TypesEmailCardAdditional } from './types'
 
 <TypesEmailCard.CardTitleLink />
 
-### CardMeta, CardBody and CardFooter
+### CardMeta, CardBody, and CardFooter
 
 <TypesEmailCard.CardMeta />
 

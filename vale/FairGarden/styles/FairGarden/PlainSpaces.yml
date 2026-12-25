@@ -1,0 +1,18 @@
+# A no-break space looks like any other, and a search for “5 px” misses it. The page puts
+# one before a unit by itself.
+extends: existence
+message: "Type a plain space in Markdown: a no-break one is not seen, and a search misses it."
+link: https://design.fairgarden.org/system/typography#TYPE-11
+level: warning
+nonword: true
+tokens: ['[\u00A0\u202F]']
+action:
+  name: replace
+  params: [' ']
+tests:
+  - name: fires
+    input: "A side of 5\u00A0px."
+    contains: 'plain space'
+  - name: clean
+    input: A side of 5 px.
+    want: ''

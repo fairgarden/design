@@ -1,0 +1,58 @@
+# A person before a condition, and no assumed gender or family.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://design.fairgarden.org/system/voice#VOICE-13
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(?<!(?-i:[A-Z][a-z]+\s(?:of|for)\s))the\s(?:disabled|handicapped)(?!\s\w)': 'disabled people|people with disabilities'
+  'handicapped': 'disabled|accessible'
+  'wheelchair[-\s]bound|confined\sto\sa\swheelchair': 'who uses a wheelchair'
+  '(?<!(?-i:[A-Z][a-z]+\s(?:of|for)\s))the\sblind(?!\s\w)': 'people who are blind'
+  '(?<!(?-i:[A-Z][a-z]+\s(?:of|for)\s))the\shomeless(?!\s\w)': 'people without a home'
+  '(?<!(?-i:[A-Z][a-z]+\s(?:of|for)\s))the\selderly(?!\s\w)|senior\scitizens': 'older people'
+  '(?<!(?-i:[A-Z][a-z]+\s(?:of|for)\s))the\spoor(?!\s\w)': 'people with low incomes'
+  'the\smentally\sill': 'people with a mental illness'
+  'suffer(?:s|ing|ed)?\sfrom': 'has|lives with'
+  'able-bodied': 'without a disability'
+  'special\sneeds': 'a disability|what somebody needs'
+  'illegal\s(?:immigrant|alien)s?': 'undocumented immigrant'
+  'he\sor\sshe|she\sor\she|he/she|s/he|\(s\)he': 'they'
+  'his\sor\sher|her\sor\shis|his/her': 'their'
+  'him\sor\sher|her\sor\shim|him/her': 'them'
+  'himself\sor\sherself': 'themselves'
+  'chairman|chairwoman': 'chair'
+  'chairmen': 'chairs'
+  'mankind': 'people|humanity'
+  'man-?power': 'people|workers'
+  'manned': 'staffed'
+  'unmanned': 'unstaffed'
+  'man-?made': 'made by people|artificial'
+  'foreman': 'supervisor'
+  'firem[ae]n': 'firefighter'
+  'policem[ae]n': 'police officer'
+  'mailman': 'mail carrier'
+  'salesm[ae]n': 'salesperson'
+  'spokesman|spokeswoman': 'spokesperson'
+  'husband\sor\swife|husband/wife': 'spouse|partner'
+  'mother\sor\sfather|mom\sor\sdad|mother/father': 'parent or guardian'
+  'maiden\sname': 'name at birth|earlier name'
+  'Christian\sname': 'given name'
+  'housewife': 'homemaker'
+  'ladies\sand\sgentlemen|you\sguys': 'everybody'
+  'whitelist(?:ed|s)?': 'allow|allowlist'
+  'blacklist(?:ed|s)?': 'block|blocklist'
+  'grandfathered(?:\sin)?': 'kept under the earlier rule'
+  'sanity[-\s]check': 'check'
+tests:
+  - name: fires
+    input: Each member brings his or her tools. The chairman helps the elderly.
+    contains:
+      - "Write 'their', not 'his or her'."
+      - "Write 'chair', not 'chairman'."
+      - "Write 'older people', not 'the elderly'."
+  - name: clean
+    input: Members bring their tools. The chair helps older people, and the blind corner has a mirror.
+    want: ''

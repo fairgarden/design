@@ -1,0 +1,303 @@
+# Rules 6.4 to 6.11 and chapter 7: compounds the manual prints as one word, found
+# with a hyphen. Only those a present-day dictionary has, as the manual lists many
+# nobody uses now.
+extends: script
+message: "Write '%s', not '%s': one word, with no hyphen."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+scope: text
+setup: |
+  text := import("text")
+  solid := {}
+  for word in text.fields(`
+    above-ground air-bag air-base air-brush air-crew air-drop air-fare air-flow air-foil air-frame
+    air-freight air-head air-lift air-liner air-mail air-mass air-park air-sick air-space air-speed
+    air-strip air-worthy all-spice along-shore along-side angle-worm ankle-bone ant-eater ant-hill
+    any-body any-how any-one any-place apple-cart apple-jack apple-sauce aqua-culture aqua-lung
+    aqua-marine arch-bishop arch-duke arch-enemy arm-band arm-chair arm-hole arm-pit arm-rest
+    arrow-head artillery-man ash-can ash-tray assembly-man audio-gram audio-meter audio-tape
+    audio-visual awe-some baby-sit baby-sitter back-ache back-bite back-biter back-bone back-date
+    back-drop back-fill back-fire back-ground back-hand back-lash back-log back-packer back-pedal
+    back-plate back-rest back-scatter back-slide back-space back-spin back-stage back-stitch
+    back-stop back-stretch back-stroke back-talk back-track back-up back-wash back-water bag-pipe
+    baggage-man bake-shop bald-faced ball-player ball-point band-box band-stand band-wagon
+    band-width bank-book bank-note bar-keeper bar-maid bar-tender bare-back bare-faced bare-foot
+    bare-handed bare-legged barley-corn base-ball bath-mat bath-robe bath-tub battle-front
+    battle-ground beach-comber beach-head bean-bag bean-pole bean-stalk bed-bug bed-chamber
+    bed-clothes bed-fast bed-fellow bed-linen bed-pan bed-post bed-ridden bed-rock bed-side bed-sore
+    bed-spread bed-spring bed-stead bed-straw bed-time bee-bread bee-hive bee-keeper bee-line
+    beef-steak bees-wax before-hand bell-hop bell-wether belly-ache belly-button best-seller
+    beta-tron big-head big-horn bird-bath bird-cage bird-lime bird-seed birth-day birth-mark
+    birth-place birth-right bitter-sweet black-ball black-guard black-jack black-leg black-list
+    black-mail black-out black-snake black-top block-buster block-head blood-bath blood-curdling
+    blood-hound blood-letting blood-mobile blood-shed blood-shot blood-stain blood-stock
+    blood-stream blood-sucker blood-thirsty blow-gun blow-out blow-pipe blow-torch blow-up
+    blue-bonnet blue-book blue-bottle blue-gill blue-grass blue-jacket blue-nose blue-point
+    blue-print blue-stocking blunder-buss board-walk boat-house boat-swain boat-yard bob-cat
+    bob-sled bob-tail bob-white body-builder body-guard boiler-plate bold-face bomb-shell bone-head
+    book-binder book-case book-keeper book-mark book-mobile book-plate book-seller book-shelf
+    book-stall boom-town boot-black boot-leg boot-strap bottle-neck bow-legged bow-sprit bow-string
+    bow-wow box-car brain-child brain-storm brain-wash brandy-wine bread-basket bread-crumb
+    bread-fruit bread-winner break-away break-down break-fast break-front break-neck break-out
+    break-point break-through break-up breast-bone breath-taking breeze-way brick-bat brick-layer
+    brick-mason brick-work brick-yard bride-groom bridge-head bridge-work broad-band broad-cast
+    broad-cloth broad-loom broad-minded broad-sheet broad-side broad-sword broom-stick brow-beat
+    brown-out brush-off buck-eye buck-horn buck-saw buck-shot buck-tooth bug-bear build-up bulk-head
+    bull-dog bull-doze bull-fight bull-frog bull-head bull-pen bull-ring bumble-bee bung-hole
+    burn-out bus-boy bus-girl bush-whacker busy-body butter-ball butter-fat butter-fingers
+    butter-milk butter-nut butter-scotch button-hole by-law cab-driver cab-stand cabinet-maker
+    cabinet-making cake-walk call-back camp-fire camp-ground can-not candle-lit candle-power
+    candle-stick candle-wick cane-brake car-fare car-hop car-pool car-port car-sick card-sharp
+    care-free care-giver care-taker care-worn carpet-bagger carry-all carry-out carry-over cart-load
+    cart-wheel case-harden case-load case-worker cast-away cast-off cat-bird cat-call cat-gut
+    cat-nap cat-nip cat-walk catch-all catch-penny catch-up catch-word cater-corner center-line
+    center-piece cess-pit cess-pool chair-person chalk-line chamber-maid char-coal char-woman
+    check-list check-off check-out check-point check-up cheek-bone cheese-burger cheese-cake
+    cheese-cloth chicken-feed chicken-pox child-bearing child-birth child-care chin-strap
+    chock-ablock choir-boy chop-stick chuck-hole church-goer church-yard city-scape clam-bake
+    clam-shell clap-trap class-work clean-up clear-headed cliff-hanger cloak-room clock-watcher
+    close-fisted close-mouthed close-out close-up clothes-brush clothes-horse clothes-line
+    clothes-pin cloud-burst clover-leaf club-foot club-room cob-web cock-crow cock-eye cock-fight
+    cock-pit cock-sure cod-piece coffee-cake coffee-pot cold-blooded cole-slaw collar-bone
+    color-blind color-fast come-back come-down come-uppance common-place common-weal common-wealth
+    cook-book cook-out copper-head copper-plate copper-smith copy-cat copy-right copy-writer
+    cork-screw corn-bread corn-cob corn-meal corn-stalk corn-starch cotton-mouth cotton-seed
+    country-side cover-let cow-bell cow-catcher cow-hand cow-herd cow-hide cow-lick cow-pox
+    cow-puncher cow-shed crack-down crack-pot crack-up crank-case crank-shaft creek-side cross-arm
+    cross-bar cross-beam cross-bones cross-bred cross-breed cross-current cross-cut cross-fire
+    cross-hatch cross-patch cross-road cross-talk cross-town cross-walk cross-wind cross-word
+    crow-bait crow-bar crow-foot cup-cake cup-ful curb-side cut-away cut-back cut-off cut-out
+    cut-throat dare-devil dare-say dark-room data-base data-set day-bed day-break day-care day-dream
+    dead-beat dead-head dead-lock dead-pan dead-wood death-bed death-blow death-trap death-watch
+    deer-stalker desk-top dew-claw dew-drop dew-lap diamond-back ding-bat dip-stick dish-cloth
+    dish-pan dish-rag dish-washer dock-side dock-worker dog-cart dog-catcher dog-fight dog-leg
+    dog-tooth dog-trot door-bell door-keeper door-knob door-mat door-nail door-plate door-step
+    door-stop double-header down-beat down-cast down-draft down-fall down-grade down-hearted
+    down-hill down-load down-pour down-right down-river down-side down-slope down-spout down-stage
+    down-stairs down-state down-stream down-swing down-time down-town down-trend down-trodden
+    down-turn down-wind drag-net dragon-fly drain-pipe draw-back draw-bridge draw-string dream-land
+    dream-world drive-way drop-head drop-kick drop-out drum-beat drum-head drum-stick duck-bill
+    duck-pond dug-out dumb-bell dumb-waiter dust-bin dust-pan dye-stuff ear-ache ear-drum ear-lobe
+    ear-mark ear-phone ear-plug ear-ring ear-shot ear-splitting ear-wax ear-wig earth-mover
+    earth-quake east-bound easy-going egg-cup egg-head egg-nog egg-plant egg-shell end-game
+    entry-way ere-long even-handed even-song ever-glade ever-green ever-lasting ever-more evil-doer
+    ex-communicate eye-ball eye-brow eye-glass eye-lash eye-lid eye-sight eye-sore eye-strain
+    eye-tooth eye-wash eye-witness face-cloth face-plate fade-out faint-hearted fair-ground
+    fairy-tale fall-out fan-fare far-away far-seeing farm-hand farm-land farm-stead farm-worker
+    fast-back fat-back father-land fault-finder feather-bed feather-bedding feather-brain
+    feather-weight feed-back feed-bag feed-lot fence-post ferry-boat fiber-glass fiddle-stick
+    figure-head file-name film-strip finger-nail finger-print finger-tip fire-arm fire-ball
+    fire-bomb fire-brand fire-break fire-brick fire-cracker fire-damp fire-guard fire-place
+    fire-plug fire-power fire-safe fire-side fire-trap fire-truck fire-wall first-hand fish-bowl
+    fish-cake fish-hook fish-meal fish-pond fisher-man flag-pole flag-staff flame-thrower flap-jack
+    flare-up flash-back flash-bulb flash-card flash-gun flat-bed flat-car flat-foot flat-head
+    flat-iron flat-top flax-seed flesh-pot flight-path flood-gate flood-water floor-space
+    floor-walker flow-chart flower-bed flower-pot fly-away fly-blown fly-catcher fly-leaf fly-paper
+    fly-sheet fly-speck fly-weight fly-wheel fog-bound fog-horn folk-lore folk-song food-stuff
+    foot-ball foot-bridge foot-fall foot-hill foot-hold foot-locker foot-loose foot-note foot-pad
+    foot-path foot-plate foot-print foot-race foot-rest foot-sore foot-step foot-stool fork-lift
+    form-fitting forth-coming forth-right forth-with fortune-teller four-penny four-score four-some
+    four-square fox-hole fox-hound fox-trot free-booter free-born free-hand free-handed free-hold
+    free-lance free-loader free-masonry free-standing free-thinker free-wheel free-wheeler
+    fresh-water frog-man frost-bite fruit-cake fuse-box gad-about gad-fly gain-say gang-plank
+    gas-bag gas-works gate-house gate-keeper gate-post gear-box gear-shift gear-wheel gentle-folk
+    gentle-man gentle-woman get-away get-up ghost-write ginger-bread ginger-snap give-away
+    glass-blower glass-house goal-post goat-herd god-child god-daughter god-father god-head
+    god-mother god-parent god-send god-son goose-bumps grand-aunt grand-child grand-stand
+    grape-fruit grape-vine grave-digger grave-side gray-beard great-coat green-back green-belt
+    green-gage green-grocer green-horn green-house green-sward grid-iron grid-lock ground-breaking
+    ground-hog ground-nut ground-work guard-house guard-rail gum-boil gum-drop gum-shoe gun-fight
+    gun-fire gun-flint gun-point gun-powder gun-runner gun-shot gun-wale gutter-snipe gyro-compass
+    hack-saw hair-breadth hair-brush hair-cloth hair-cut hair-do hair-dresser hair-pin
+    hair-splitting hair-spring half-back half-hearted half-penny half-tone ham-string hammer-head
+    hammer-lock hammer-toe hand-bag hand-ball hand-barrow hand-bill hand-book hand-brake hand-car
+    hand-cart hand-clasp hand-cuff hand-gun hand-hold hand-kerchief hand-made hand-out hand-pick
+    hand-rail hand-saw hand-set hand-shake hand-spike hand-spring hand-stand hand-woven hand-write
+    hand-written hang-dog hang-nail hang-out hang-up hard-back hard-core hard-hat hard-stand
+    hard-tack hard-top hard-ware hay-cock hay-field hay-loft hay-mow hay-rick hay-seed hay-stack
+    hay-wire hazel-nut head-ache head-band head-count head-dress head-first head-gear head-hunter
+    head-lamp head-liner head-lock head-long head-master head-mistress head-phone head-rest head-set
+    head-stall head-stand head-stock head-strong head-waiter head-wall head-wind heart-ache
+    heart-beat heart-break heart-burn heart-felt heart-sick heart-throb hearth-rug heat-stroke
+    heavy-weight hedge-hog hedge-hop hedge-row hence-forth hence-forward here-about here-after
+    here-by here-in here-inafter here-of here-on here-to here-tofore here-under here-unto here-upon
+    here-with hide-away hide-out high-ball high-born high-brow high-handed high-road hill-side
+    hill-top hind-quarter hind-sight hip-bone hob-goblin hob-nail hob-nob hog-back hog-wash hold-all
+    hold-out hold-up holy-stone home-body home-builder home-coming home-grown home-made home-maker
+    home-owner home-sick home-spun home-stead home-stretch home-town honey-comb honey-dew honey-moon
+    hood-wink hoof-mark hop-scotch horn-blende horn-pipe horse-back horse-flesh horse-hair
+    horse-hide horse-laugh horse-play horse-shoe horse-whip hot-bed hot-cake hot-foot hot-head
+    hot-plate hot-rod house-breaking house-broken house-coat house-hold house-husband house-mother
+    house-parent house-plant house-top house-wares house-warming house-wife how-ever how-soever
+    hub-cap hump-back hundred-weight ice-berg ice-breaker ice-cap ice-pack inch-worm ink-stand
+    ink-well inner-spring iron-clad iron-side jack-ass jack-hammer jack-knife jack-pot jack-rabbit
+    jail-bird jaw-bone jaw-breaker jay-walk jelly-bean jelly-roll jet-liner jet-port jig-saw
+    joy-ride joy-stick keel-haul kettle-drum key-board key-hole key-note key-punch key-ring
+    key-stone key-word kick-back kick-off king-pin kins-folk knee-cap knee-pad knick-knack
+    knock-about knock-down knock-off knock-out knot-hole lace-wing lady-finger lake-side lamp-black
+    lamp-lighter lamp-post lamp-shade land-fall land-fill land-lady land-locked land-lord
+    land-lubber land-mark land-mass land-owner land-scape land-slide land-slip lap-top lark-spur
+    latch-key late-comer lattice-work laughing-stock law-breaker law-giver law-suit lay-away lay-off
+    lay-out lay-up lazy-bones leaf-stalk leap-frog lease-back lease-hold leather-neck leg-work
+    let-down let-up letter-head letter-press life-blood life-boat life-guard life-long life-saver
+    life-span life-style life-time light-face light-weight lime-kiln lime-stone linch-pin line-up
+    lion-hearted lip-read lip-stick little-neck live-long live-stock liver-wurst lock-jaw lock-nut
+    lock-out lock-step lock-up lode-star lode-stone log-book log-in log-jam long-bow long-hair
+    long-hand long-horn long-shoreman long-standing long-ways look-out loop-hole loose-leaf
+    lop-sided love-bird love-lorn love-sick low-born low-boy low-brow low-down lower-case lug-sail
+    lumber-jack lunch-room lunch-time mad-cap mad-man maid-servant maiden-hair maiden-head mail-bag
+    main-frame main-mast main-sail main-spring main-stay main-stream main-top make-over make-shift
+    make-up man-handle man-hole man-kind man-power man-servant man-slaughter man-trap mantel-piece
+    mark-down mark-up mast-head master-mind master-piece match-book match-stick may-be may-day
+    may-hap mean-while meat-ball melt-down men-folk middle-brow middle-man middle-weight mile-post
+    milk-shake milk-sop mill-pond mill-race mill-stream mill-wright mind-set mine-field mine-sweeper
+    mole-hill money-bag money-lender money-maker monkey-shine moon-beam moon-lit moon-shine
+    moon-shot moon-struck moss-back moth-ball mother-board motor-bike motor-cade motor-car
+    motor-cycle mountain-side mountain-top mouse-trap mouth-piece mouth-wash muck-rake muck-raker
+    mud-flat mud-guard mud-slinger mule-skinner muscle-bound musk-melon musk-rat nail-brush
+    name-plate name-sake near-by near-sighted neck-band neck-lace neck-line neck-tie needle-point
+    net-ball net-work nettle-some never-more never-theless new-born new-comer new-fangled news-boy
+    news-cast news-dealer news-letter news-paper news-print news-reader news-reel news-stand
+    nick-name night-cap night-clothes night-club night-dress night-fall night-gown night-hawk
+    night-long night-mare night-shade night-shirt nine-pin no-how none-such none-theless noon-day
+    noon-tide noon-time nose-bag nose-bleed nose-dive nose-gay note-book note-worthy nut-cracker
+    nut-hatch nut-pick nut-shell oar-lock oat-cake oat-meal ocean-going ocean-side off-beat off-hand
+    off-print off-set off-shoot off-shore off-side off-spring off-stage office-holder ohm-meter
+    oil-cloth oil-field oil-seed oleo-margarine on-going one-ness one-self onion-skin open-cast
+    open-handed orange-ade other-worldly outer-wear ox-blood ox-bow ox-cart ox-tail pace-maker
+    pack-horse pack-saddle paint-box paint-brush paper-back paper-hanger paper-weight para-legal
+    para-medic park-land park-way pass-book pass-key pass-port pass-word paste-up path-finder
+    path-way patrol-man pawn-broker pawn-shop pay-back pay-check pay-day pay-load pay-off pay-out
+    pay-roll pea-hen pea-nut pea-shooter peace-maker peace-time peep-hole peep-show pen-knife
+    pen-manship penny-weight penny-worth pepper-corn pepper-mint per-cent phase-out piano-forte
+    pick-ax pick-off pick-pocket pick-up pie-bald piece-meal pig-headed pig-pen pig-root pig-sty
+    pigeon-hole pike-staff pile-up pillow-case pillow-slip pilot-house pin-ball pin-cushion
+    pin-feather pin-head pin-hole pin-point pin-prick pin-setter pin-stripe pin-up pin-wheel
+    pine-apple pink-eye pipe-line pit-fall pitch-blende pitch-fork pitch-man place-kick
+    plain-clothes plain-clothesman plane-load play-back play-bill play-boy play-fellow play-goer
+    play-ground play-mate play-off play-pen play-room play-thing play-time play-wright plow-share
+    plug-hole pock-mark pocket-knife pole-cat pole-star policy-maker policy-making pop-corn pop-gun
+    poppy-cock poppy-seed port-cullis port-folio port-hole port-manteau pot-ash pot-boil pot-herb
+    pot-hole pot-hook pot-latch pot-luck pot-pie pot-pourri pot-shot power-boat praise-worthiness
+    print-out prize-fighter prize-winner prong-horn proof-read proof-reader pull-back pull-out
+    pulp-wood punch-bowl pure-bred push-button push-cart pussy-cat pussy-foot put-out quarter-back
+    quarter-deck quarter-staff quick-lime quick-sand quick-silver quick-step quit-claim race-course
+    race-horse race-track race-way radio-isotope radio-telegraph radio-telephone rag-tag rag-time
+    rail-bird rail-head rail-road rain-bow rain-coat rain-drop rain-fall rain-storm rain-water
+    ram-jet ram-rod ram-shackle rat-trap rate-payer rattle-brain rattle-snake rattle-trap raw-boned
+    raw-hide razor-back read-out rear-guard red-cap red-coat red-head ridge-pole ring-leader
+    ring-side rip-cord rip-saw rip-tide river-bank river-bed river-front river-side road-bed
+    road-block road-kill road-side road-way rock-abye rock-fall roe-buck roll-back roll-over
+    roof-garden roof-top room-mate root-stock rose-bud rose-bush rough-house rough-neck rough-shod
+    round-about round-head round-up rub-down rubber-neck run-about run-around run-away run-down
+    run-off sack-cloth saddle-bag safe-guard sage-brush sail-cloth sales-clerk sales-manship
+    sales-people sales-person salt-cellar salt-peter salt-shaker salt-water sand-bag sand-bank
+    sand-bar sand-blast sand-box sand-hill sand-hog sand-lot sand-paper sand-pile sand-pit
+    sand-storm sauce-pan sauer-kraut saw-bones saw-buck saw-dust saw-horse saw-tooth scar-face
+    scare-crow scatter-brain school-bag school-book school-children school-mate school-teacher
+    score-board score-card scout-master scrap-book screen-play screw-ball screw-driver sea-bed
+    sea-board sea-borne sea-coast sea-fare sea-food sea-front sea-going sea-port sea-quake sea-scape
+    sea-shell sea-shore sea-sick sea-side sea-wall sea-weed sea-worthiness search-light seat-belt
+    seed-bed seed-case seer-sucker self-ness self-same sell-out service-man service-woman
+    servo-mechanism servo-motor set-back set-screw set-up shake-down shake-out shake-up shame-faced
+    share-cropper share-holder share-ware sharp-shooter sheep-herder shell-fire shin-bone shin-guard
+    ship-builder ship-shape ship-wreck shirt-tail shirt-waist shoe-horn shoe-lace shoe-shine
+    shoe-string shoe-tree shop-lifter shop-talk short-bread short-cake short-change short-coming
+    short-cut short-fall short-hand short-horn short-sighted short-stop short-wave shot-gun
+    show-boat show-case show-down show-off show-piece show-place show-room shut-down shut-eye
+    shut-off shut-out sick-bay sick-bed sick-room side-band side-board side-burns side-car side-kick
+    side-long side-saddle side-show side-splitting side-step side-swipe side-track side-walk
+    side-wall side-winder sight-read sight-seeing sign-post silver-fish single-handed single-tree
+    sink-hole six-penny skin-flint sky-jacker sky-rocket sky-scraper sky-writer slap-dash slap-happy
+    slap-stick slaughter-house sleep-walker sleepy-head sling-shot slip-case slip-cover slip-knot
+    slip-shod slip-stream slow-down slow-poke slum-lord small-pox small-talk smoke-house
+    smoke-screen smoke-stack snake-bite snap-dragon snap-shot snow-ball snow-bank snow-blower
+    snow-capped snow-drift snow-fall snow-field snow-flake snow-mobile snow-plow snow-shed snow-shoe
+    snow-storm snow-suit soap-box socio-economic soft-ball soft-ware soft-wood some-day some-how
+    some-place some-time some-what song-bird song-fest song-writer sooth-sayer sore-head sound-track
+    sour-dough south-bound south-paw sow-belly space-craft spear-head speed-boating speed-up
+    spell-down spend-thrift spill-over spill-way spit-ball spit-fire sponge-cake sports-wear
+    sports-writer spot-light spring-bok spring-time spy-glass stage-coach stage-hand stair-case
+    stair-well stake-holder stake-out stand-by stand-off stand-offish stand-out stand-pipe
+    stand-point stand-still star-dust star-light star-lit state-room state-side steam-fitter
+    steam-roll steam-roller steeple-chase steeple-jack step-child step-ladder stepping-stone
+    stick-pin stick-up still-birth still-born stink-bug stink-pot stock-breeder stock-broker
+    stock-pile stock-pot stone-cutter stone-mason stop-cock stop-gap stop-watch store-front
+    store-house stove-pipe stow-away straight-away straight-edge straight-forward strait-jacket
+    strait-laced street-car street-walker strike-breaker strike-out strip-tease strong-box
+    strong-hold sugar-cane sugar-plum summer-time sun-bath sun-beam sun-bonnet sun-burn sun-burst
+    sun-dial sun-down sun-lamp sun-lit sun-rise sun-set sun-shade sun-shine sun-spot sun-stroke
+    sun-tan sun-up surf-board swash-buckler sway-back sweat-band sweat-shirt sweat-shop sweet-bread
+    sweet-brier sweet-heart sweet-meat swell-head swept-back swine-herd switch-back switch-blade
+    switch-gear sword-play synchro-tron table-cloth table-spoon table-top table-ware tail-gate
+    tail-pipe tail-spin tail-wind take-off take-out take-over tale-bearer tall-boy tally-ho tan-bark
+    tap-room tap-root tax-payer taxi-cab taxi-meter tea-cake tea-cart tea-cup tea-kettle tea-pot
+    tea-room tea-spoon tear-drop teen-age teen-ager tell-tale tender-foot tender-loin theater-goer
+    theater-going there-about there-after there-at there-by there-for there-fore there-from there-in
+    there-on there-tofore there-under there-unto there-upon there-with thick-set thorough-bred
+    thorough-fare thorough-going thrall-dom thread-bare three-penny three-score three-some
+    through-out through-put throw-away throw-back throw-out thumb-nail thumb-screw thumb-tack
+    thunder-bolt thunder-clap thunder-cloud thunder-head thunder-shower thunder-storm thunder-struck
+    tick-tacktoe tick-tock tie-back tight-fisted tight-rope tight-wad timber-line time-keeper
+    time-piece time-server time-span time-table time-worn tin-foil tin-plate tin-type tip-off
+    tip-toe tip-top tire-some tit-mouse title-holder toad-stool toe-cap toe-hold toe-nail toil-some
+    toll-gate toll-house tom-boy tom-cat tom-foolery tool-box tool-kit tooth-ache tooth-brush
+    tooth-paste tooth-pick tooth-some top-coat top-flight top-gallant top-knot top-mast top-notch
+    top-sail top-side top-soil torch-bearer toss-up touch-down touch-stone tow-boat tow-head
+    tow-line tow-path tow-rope towns-people trade-mark trail-blazer trail-side tram-way trap-door
+    tread-mill tree-top tri-state trip-wire trouble-maker trouble-shooter trouble-some true-love
+    trust-worthy try-out tug-boat tune-up turn-about turn-around turn-buckle turn-coat turn-key
+    turn-off turn-out turn-over turn-pike turn-round turn-stile turn-table turtle-back turtle-dove
+    turtle-neck two-penny two-some type-cast type-face type-script type-set type-write up-beat
+    up-country up-end up-front up-grade up-keep up-lift up-load up-river up-stairs up-state
+    up-stream up-swing up-take up-town up-trend up-turn up-wind upper-case upper-classman upper-cut
+    van-guard vice-regal view-finder view-point volt-meter waist-band waist-coat waist-line
+    walk-away walk-out walk-over walk-way wall-board wall-flower wall-paper war-fare war-head
+    war-horse war-monger war-path war-plane ward-robe warm-blooded wash-basin wash-board wash-bowl
+    wash-cloth wash-day wash-out wash-rag wash-stand wash-tub waste-basket waste-land waste-paper
+    watch-band watch-dog watch-tower water-color water-course water-craft water-fall water-front
+    water-hole water-mark water-melon water-shed water-side water-spout water-tight water-way
+    water-works wave-form wave-guide wave-length way-farer way-laid way-lay way-side weather-beaten
+    weather-cock weather-strip web-foot web-site weed-killer week-day week-end well-head well-spring
+    west-bound wet-land whale-bone what-ever what-not what-soever wheel-barrow wheel-base
+    wheel-chair wheel-wright when-ever when-soever where-as where-at where-by where-fore where-in
+    where-of where-on where-soever where-to where-upon where-with where-withal which-ever whip-cord
+    whip-lash whip-saw whipper-snapper whirl-pool whirl-wind white-cap white-face white-head
+    white-out white-tail white-wash who-ever who-soever whole-sale whole-some wicket-keeper
+    wide-mouthed wide-spread wild-cat wild-fire wild-life will-power wind-bag wind-blown wind-burn
+    wind-fall wind-jammer wind-lass wind-mill wind-pipe wind-row wind-screen wind-shield wind-sock
+    wind-storm wind-swept wind-up window-pane window-sill wine-glass wing-span wing-tip winter-time
+    wire-hair wire-tap wise-acre wise-crack witch-craft with-draw with-hold with-in with-out
+    with-stand woe-begone wolf-hound woman-kind wonder-land wood-block wood-chopper wood-chuck
+    wood-craft wood-cut wood-land wood-lot wood-pecker wood-pile wood-shed wood-side wood-wind
+    wood-working wool-gatherer word-book word-play work-aday work-bench work-book work-day work-fare
+    work-force work-horse work-load work-manship work-out work-place work-sheet work-shop work-space
+    work-station work-table work-up work-week worm-hole worm-wood worth-while wrap-around wrist-band
+    wrist-watch write-up yard-arm yard-stick year-book year-long yester-day yester-year
+  `) { solid[word] = text.replace(word, "-", "", -1) }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("[A-Za-z]+(?:-[A-Za-z]+)+", scope, -1)
+  if found {
+    for m in found {
+      word := m[0].text
+      key := text.to_lower(word)
+      one := solid[key]
+      if is_undefined(one) && text.has_suffix(key, "s") { one = solid[key[:len(key)-1]] }
+      if is_undefined(one) { continue }
+      joined := text.replace(word, "-", "", -1)
+      if word != text.to_upper(word) { joined = joined[:1] + text.to_lower(joined[1:]) }
+      matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [joined, word], fix: joined})
+    }
+  }
+tests:
+  - name: fires, plurals too
+    input: The by-laws hang in the work-shop.
+    contains:
+      - "Write 'bylaws', not 'by-laws'"
+      - "Write 'workshop', not 'work-shop'"
+  - name: one word, two words and other compounds are left alone
+    input: The bylaws hang in the workshop, on a half-hour walk from the well-known river-bed-side.
+    want: ''

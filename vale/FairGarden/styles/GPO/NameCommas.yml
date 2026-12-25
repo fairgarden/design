@@ -1,0 +1,23 @@
+# Rules 8.43, 8.50 and 9.34: commas around Jr., Sr., Esq., a degree or Inc. after a
+# name.
+extends: existence
+message: "Put a comma before and after '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b[A-Z][a-z]+\s)(?:Jr|Sr|Esq)\b\.?'
+  - '(?<=\b[A-Z][a-z]+\s)(?:Ph\.D\.|M\.D\.|Inc\.)(?!\sof)'
+  - '(?<=,\s)(?:Jr|Sr|Esq|Inc)\.(?=\s[a-z])'
+tests:
+  - name: fires
+    input: |
+      Henry Smith Jr. chairs. Ana Ruiz, Sr. gardens.
+    contains:
+      - "before and after 'Jr.'"
+      - "before and after 'Sr.'"
+  - name: clean
+    input: |
+      Henry Smith, Jr., chairs. John Smith II gardens at Google, Inc., near St. Mark’s.
+    want: ''

@@ -1,6 +1,6 @@
 # Text Diff
 
-Two versions of a text, with what was taken out and what was put in: an amendment to the bylaws, a policy’s revision.
+Two versions of a text, with what was taken out and what was put in: an amendment to the bylaws, a policy's revision.
 
 import { DemoTextDiffRedline } from './demos/redline'
 
@@ -53,9 +53,9 @@ People can say something about particular words of a change:
 - `marks` highlights the words as a [Mark](../mark/page.mdx), under the lines that say what changed. A mark counts the characters of `rowText(row)`: the row as it is seen, with what was taken out and what was put in.
 - `asides` is a place beside each paragraph for the way to comment on it, and for how many people have.
 
-A marked paragraph doesn’t fold.
+A marked paragraph doesn't fold.
 
-A mark can be of one version alone: something said of a paragraph before it was drawn together with what replaces it. Pass `side`, `before` or `after`, and only that version’s words are marked. For a mark over several paragraphs it can be a list, one for each. `null`, as a database gives, is no side.
+A mark can be of one version alone: something said of a paragraph before it was drawn together with what replaces it. Pass `side`, `before` or `after`, and only that version's words are marked. For a mark over several paragraphs it can be a list, one for each. `null`, as a database gives, is no side.
 
 <DemoTextDiffCommented phone />
 
@@ -69,7 +69,7 @@ For people to comment on the words they select, put the Text Diff in an [Annotat
 
 ## The changes as data
 
-`diffText(before, after)` returns the comparison as rows that are `equal`, `deleted`, `inserted` or `changed`. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, all or some of them, in place of the two texts, and nothing is compared twice. The numbers in `marks` and `asides` then count the rows you passed.
+`diffText(before, after)` returns the comparison as rows that are `equal`, `deleted`, `inserted`, or `changed`. Use it to count the changes in a summary, or to compare on the server. Pass its rows back as `rows`, all or some of them, in place of the two texts, and nothing is compared twice. The numbers in `marks` and `asides` then count the rows you passed.
 
 ## System
 
@@ -77,19 +77,19 @@ For people to comment on the words they select, put the Text Diff in an [Annotat
 
 <Rule id="TEXT-DIFF-1">**What went is struck through, and what came is double-underlined.** Both are lines on the words, never a fill, so a change reads in one ink and an insertion never passes for a link.</Rule>
 
-<Rule id="TEXT-DIFF-2">**The strike is red and the double underline green, whatever the page’s colors.** On `leaf` and `forest` a green line would sink into the ground, so it is `--primary12`. What went is in the muted ink as well.</Rule>
+<Rule id="TEXT-DIFF-2">**The strike is red and the double underline green, whatever the page's colors.** On `leaf` and `forest` a green line would sink into the ground, so it is `--primary12`. What went is in the muted ink as well.</Rule>
 
 <Rule id="TEXT-DIFF-3">**A deletion comes right before what replaced it.**</Rule>
 
-<Rule id="TEXT-DIFF-4">**Every change is said before it is read.** “Deleted:” and “Inserted:” are hidden on screen, since few screen readers announce the change by themselves.</Rule>
+<Rule id="TEXT-DIFF-4">**Every change is said before it is read.** "Deleted:" and "Inserted:" are hidden on screen, since few screen readers announce the change by themselves.</Rule>
 
-<Rule id="TEXT-DIFF-5">**Text that didn’t change shows, or folds behind a count.** “12 unchanged paragraphs”. A paragraph somebody commented on never folds.</Rule>
+<Rule id="TEXT-DIFF-5">**Text that didn't change shows, or folds behind a count.** "12 unchanged paragraphs". A paragraph somebody commented on never folds.</Rule>
 
 <Rule id="TEXT-DIFF-6">**The versions stand side by side from 768 px of its own width.** Below that they stack, each under its name.</Rule>
 
 <Rule id="TEXT-DIFF-7">**What stands beside a paragraph has its room from the start.** The words stay where they are when the first comment comes.</Rule>
 
-<Rule id="TEXT-DIFF-8">**On paper the redline prints whole, with its folds open.** Its marks print, and what stands beside the paragraphs doesn’t.</Rule>
+<Rule id="TEXT-DIFF-8">**On paper the redline prints whole, with its folds open.** Its marks print, and what stands beside the paragraphs doesn't.</Rule>
 
 </Rules>
 

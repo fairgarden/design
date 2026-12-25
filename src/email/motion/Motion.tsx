@@ -32,7 +32,7 @@ export interface MotionProps {
   number?: React.ReactNode
   /** Where it stands; the badge's status follows it. */
   status: MotionStatus
-  /** The status's words: "Adopted". */
+  /** The status' words: "Adopted". */
   statusLabel: React.ReactNode
   /** Its parts: `MotionFacts`, `MotionTally`, Text. */
   children?: React.ReactNode
@@ -160,7 +160,7 @@ export function MotionFact(props: MotionFactProps) {
   )
 }
 
-/** Props for MotionTally: its rows, the threshold's words and the total. */
+/** Props for MotionTally: its rows, the threshold's words, and the total. */
 export interface MotionTallyProps {
   /** One `MotionTallyRow` per choice. */
   children: React.ReactNode
@@ -170,7 +170,7 @@ export interface MotionTallyProps {
   total?: number
 }
 
-/** The tally: each choice's words, count and bar, in one table so the columns line up. */
+/** The tally: each choice's words, count, and bar, in one table so the columns line up. */
 export function MotionTally(props: MotionTallyProps) {
   const { children, threshold, total: totalProp } = props
   const scope = emailScope(props)

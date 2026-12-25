@@ -106,7 +106,7 @@ type TabsVariantProps =
 export type TabsProps = Omit<BaseTabs.Root.Props, 'orientation'> &
   TabsVariantProps & {
     /**
-     * Primary Radix scale: labels, bar, baseline and focus ring. Never
+     * Primary Radix scale: labels, bar, baseline, and focus ring. Never
      * defaulted; omitted, it inherits the scope.
      */
     primary?: TabsVariants['primary']

@@ -1,0 +1,116 @@
+# Rules 6.36, 6.38 and 12.20: a hyphen in twenty-one to ninety-nine and in a
+# fraction, and no “and” after “hundred”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\sone)\b': 'Twenty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\stwo)\b': 'Twenty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\sthree)\b': 'Twenty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\sfour)\b': 'Twenty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\sfive)\b': 'Twenty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\ssix)\b': 'Twenty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\sseven)\b': 'Twenty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\seight)\b': 'Twenty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:twenty\snine)\b': 'Twenty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\sone)\b': 'Thirty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\stwo)\b': 'Thirty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\sthree)\b': 'Thirty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\sfour)\b': 'Thirty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\sfive)\b': 'Thirty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\ssix)\b': 'Thirty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\sseven)\b': 'Thirty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\seight)\b': 'Thirty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:thirty\snine)\b': 'Thirty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\sone)\b': 'Forty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\stwo)\b': 'Forty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\sthree)\b': 'Forty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\sfour)\b': 'Forty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\sfive)\b': 'Forty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\ssix)\b': 'Forty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\sseven)\b': 'Forty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\seight)\b': 'Forty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:forty\snine)\b': 'Forty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\sone)\b': 'Fifty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\stwo)\b': 'Fifty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\sthree)\b': 'Fifty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\sfour)\b': 'Fifty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\sfive)\b': 'Fifty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\ssix)\b': 'Fifty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\sseven)\b': 'Fifty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\seight)\b': 'Fifty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:fifty\snine)\b': 'Fifty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\sone)\b': 'Sixty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\stwo)\b': 'Sixty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\sthree)\b': 'Sixty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\sfour)\b': 'Sixty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\sfive)\b': 'Sixty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\ssix)\b': 'Sixty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\sseven)\b': 'Sixty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\seight)\b': 'Sixty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:sixty\snine)\b': 'Sixty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\sone)\b': 'Seventy-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\stwo)\b': 'Seventy-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\sthree)\b': 'Seventy-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\sfour)\b': 'Seventy-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\sfive)\b': 'Seventy-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\ssix)\b': 'Seventy-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\sseven)\b': 'Seventy-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\seight)\b': 'Seventy-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:seventy\snine)\b': 'Seventy-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\sone)\b': 'Eighty-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\stwo)\b': 'Eighty-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\sthree)\b': 'Eighty-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\sfour)\b': 'Eighty-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\sfive)\b': 'Eighty-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\ssix)\b': 'Eighty-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\sseven)\b': 'Eighty-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\seight)\b': 'Eighty-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:eighty\snine)\b': 'Eighty-nine'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\sone)\b': 'Ninety-one'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\stwo)\b': 'Ninety-two'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\sthree)\b': 'Ninety-three'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\sfour)\b': 'Ninety-four'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\sfive)\b': 'Ninety-five'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\ssix)\b': 'Ninety-six'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\sseven)\b': 'Ninety-seven'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\seight)\b': 'Ninety-eight'
+  '(?:(?<=\A)|(?<=[.!?]\s))(?i:ninety\snine)\b': 'Ninety-nine'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\shalf(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-half'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\sthird(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-third'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)two\sthirds(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'two-thirds'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\sfourth(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-fourth'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)three\sfourths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'three-fourths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\squarter(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-quarter'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)three\squarters(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'three-quarters'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\sfifth(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-fifth'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)two\sfifths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'two-fifths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)three\sfifths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'three-fifths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)four\sfifths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'four-fifths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\ssixth(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-sixth'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)five\ssixths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'five-sixths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\seighth(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-eighth'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)three\seighths(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'three-eighths'
+  '(?<!\b(?:first|last|next|past|these|those|all)\s)one\stenth(?=\s(?:of|the|a|an|cup|inch|mile|acre|cent|pound|majority|vote|share|full|empty|done|larger|smaller|more|less|as)\b|[.,;:)]|\s?\Z)': 'one-tenth'
+  'hundred\sand(?=\s(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)': 'hundred'
+tests:
+  - name: fires
+    input: |
+      Twenty four members, two thirds of one hundred and six.
+    contains:
+      - "Write 'Twenty-four'"
+      - "Write 'two-thirds'"
+      - "Write 'hundred', not 'hundred and'"
+  - name: clean
+    input: |
+      Twenty-four members, two-thirds of one hundred six.
+    want: ''
+  - name: a part and not a fraction
+    input: |
+      The first three quarters of the year were dry. One third grade class came, and one third party.
+    want: ''

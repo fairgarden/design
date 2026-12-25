@@ -77,7 +77,7 @@ RadioKindContext.displayName = 'RadioKindContext'
 
 /**
  * Props for Radio: Base UI Radio.Root props (on the circle) plus the kind,
- * color axes and the row's content. `className` goes on the row.
+ * color axes, and the row's content. `className` goes on the row.
  */
 export type RadioProps<Value = unknown> = Omit<
   BaseRadio.Root.Props<Value>,
@@ -91,12 +91,12 @@ export type RadioProps<Value = unknown> = Omit<
    */
   kind?: RadioVariants['kind']
   /**
-   * Primary Radix scale: circle edge, labels, swatch rings and focus ring.
+   * Primary Radix scale: circle edge, labels, swatch rings, and focus ring.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: RadioVariants['primary']
   /**
-   * Secondary Radix scale: the checked fill, dot and edge through
+   * Secondary Radix scale: the checked fill, dot, and edge through
    * --role-select. Omitted, it inherits the scope. Never the danger scale.
    */
   secondary?: RadioVariants['secondary']
@@ -211,7 +211,7 @@ export const radioFeedback = cva(styles.feedback, {
 
 type RadioFeedbackVariants = VariantProps<typeof radioFeedback>
 
-/** Props for RadioFeedback: `span` props, the status, the word and the color axes. */
+/** Props for RadioFeedback: `span` props, the status, the word, and the color axes. */
 export type RadioFeedbackProps = Omit<React.ComponentPropsWithRef<'span'>, 'color'> & {
   /** `success` for the correct answer, `danger` for a wrong pick. */
   status: RadioFeedbackStatus

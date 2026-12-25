@@ -203,7 +203,7 @@ export type TreeItemProps = {
   label: React.ReactNode
   /** Where it leads; Enter and a click on its name follow it. */
   href?: string
-  /** A router link for its name, e.g. `<NextLink href={href} />`. Default: `<a href>`. */
+  /** A router link for its name, such as `<NextLink href={href} />`. Default: `<a href>`. */
   render?: React.ReactElement<{ href?: string; className?: string; tabIndex?: number; children?: React.ReactNode }>
   /** Its icon. Default: a folder for a folder, a page for a leaf. */
   icon?: IconName

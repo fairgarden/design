@@ -1,0 +1,57 @@
+# Rules 13.6 to 13.10 and 13.22: a table shortens the word after a street’s name in an address,
+# “United States” before the name of a body, and the parts of a publication, and its heads say
+# “Number of”.
+extends: substitution
+message: "Write '%s', not '%s', in a table."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+scope: [table.header, table.cell]
+action:
+  name: replace
+swap:
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Street(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'St.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Avenue(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Ave.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Boulevard(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Blvd.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Drive(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Dr.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Court(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Ct.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Place(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Pl.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Road(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Rd.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Square(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Sq.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Terrace(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Ter.'
+  '(?<=^\d+\s(?:[A-Z0-9]\w*\.?\s){1,3})Building(?=$|,|\s(?:NW|NE|SW|SE|N|S|E|W)\b|\s?<)': 'Bldg.'
+  '\bUnited\sStates(?=\s(?:Government|Army|Navy|Department|Congress|Senate|House|Code|Forest|Geological|Postal|Treasury|Supreme|dollars?|citizens?)\b)': 'U.S.'
+  '\b(?:No|Nos|Nbr|Num)\.?\sof\b|#\sof\b': 'Number of'
+  '\blatitude(?=\s\d)': 'lat.'
+  '\blongitude(?=\s\d)': 'long.'
+  '\bsections(?=\s\d)': 'secs.'
+  '\bsection(?=\s\d)': 'sec.'
+  '\bchapters(?=\s\d)': 'chs.'
+  '\bchapter(?=\s\d)': 'ch.'
+  '\bpages(?=\s\d)': 'pp.'
+  '\bpage(?=\s\d)': 'p.'
+  '\bfigures(?=\s\d)': 'figs.'
+  '\bfigure(?=\s\d)': 'fig.'
+  '\bvolumes(?=\s\d)': 'vols.'
+  '\bvolume(?=\s\d)': 'vol.'
+  '\barticles(?=\s\d)': 'arts.'
+  '\barticle(?=\s\d)': 'art.'
+tests:
+  - name: fires
+    input: |
+      | No. of plots | Address | Source |
+      | --- | --- | --- |
+      | 12 | 40 Oak Street | section 5 |
+    contains:
+      - "Write 'Number of'"
+      - "Write 'St.'"
+      - "Write 'sec.'"
+  - name: clean
+    input: |
+      | Number of plots | Address | Source |
+      | --- | --- | --- |
+      | 12 | 40 Oak St. | sec. 5 |
+      
+      In section 5, the gate is at 40 Oak Street.
+    want: ''

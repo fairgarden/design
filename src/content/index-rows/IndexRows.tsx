@@ -70,18 +70,18 @@ export type IndexRowsKind = 'ranked' | 'related' | 'event' | 'article'
 const IndexRowsContext = React.createContext<IndexRowsKind>('article')
 IndexRowsContext.displayName = 'IndexRowsContext'
 
-/** Props for IndexRows: `section` props, `render`, the kind and the color axes. */
+/** Props for IndexRows: `section` props, `render`, the kind, and the color axes. */
 export type IndexRowsProps = useRender.ComponentProps<'section'> & {
   /**
    * Required. `ranked`: a muted rank numeral column, labels with counts,
    * hairline rules. `related`: a thumbnail left of each title, hairline
-   * rules. `event`: a mono date key, `--role-rule` rules and a column rule;
+   * rules. `event`: a mono date key, `--role-rule` rules, and a column rule;
    * rows may expand. `article`: serif titles, a caps meta line, optional
    * deks, hairline dividers.
    */
   kind: IndexRowsKind
   /**
-   * Primary Radix scale: titles, keys, rules, bars and glyphs. Never
+   * Primary Radix scale: titles, keys, rules, bars, and glyphs. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: IndexRowsVariants['primary']
@@ -149,12 +149,12 @@ export function IndexRowsList(props: IndexRowsListProps) {
   })
 }
 
-/** Props for IndexRow: list-item props, `render` and the key column content. */
+/** Props for IndexRow: list-item props, `render`, and the key column content. */
 export type IndexRowProps = useRender.ComponentProps<'li'> & {
   /** Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular. */
   rank?: React.ReactNode
   /**
-   * Event rows: the date key, e.g. `<time dateTime="2026-07-01">01 / 07</time>`;
+   * Event rows: the date key, such as `<time dateTime="2026-07-01">01 / 07</time>`;
    * `typeData`. Above the title below 768 px of container, a left column from 768.
    */
   date?: React.ReactNode
@@ -163,7 +163,7 @@ export type IndexRowProps = useRender.ComponentProps<'li'> & {
 }
 
 /**
- * One row: an optional key column (`rank`, `date` or `thumb`) and the text
+ * One row: an optional key column (`rank`, `date`, or `thumb`) and the text
  * column, which holds `IndexRowTitle` (or an event's `IndexRowDisclosure`),
  * `IndexRowMeta` and `IndexRowDek`. The row rule runs from the text column
  * to the module edge, never under the key column.
@@ -204,7 +204,7 @@ export type IndexRowTitleProps = useRender.ComponentProps<'h3'>
 
 /**
  * The row's title: `typeItemhead` for article and event rows,
- * `typeBodyUi` at `--font-weight-6` for ranked and related rows. Wrap an
+ * and `typeBodyUi` at `--font-weight-6` for ranked and related rows. Wrap an
  * `IndexRowTitleLink` inside, and follow it with an `IndexRowCount` in
  * ranked lists.
  */
@@ -293,7 +293,7 @@ export function IndexRowDek(props: IndexRowDekProps) {
   })
 }
 
-/** Props for IndexRowDisclosure: Base UI Collapsible Root props plus the title, meta and panel props. */
+/** Props for IndexRowDisclosure: Base UI Collapsible Root props plus the title, meta, and panel props. */
 export type IndexRowDisclosureProps = Omit<BaseCollapsible.Root.Props, 'title' | 'render'> & {
   /** The event title, the trigger's label: `--role-muted` collapsed, `--primary12` open. */
   title: React.ReactNode

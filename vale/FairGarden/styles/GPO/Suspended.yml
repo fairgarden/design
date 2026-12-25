@@ -1,0 +1,21 @@
+# Rule 6.23: compounds that share an ending each keep their hyphen, as in “2- and
+# 3-year-old trees”, and a word printed solid is repeated whole.
+extends: existence
+message: "Write the whole word in place of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:and|or)\s)-[a-z]{3,}\b'
+  - '(?<=\b(?:and|or|to)\s)(?<=\b[a-z]{3,}\s(?:and|or|to)\s)-[a-z]+\b'
+tests:
+  - name: fires
+    input: |
+      City-owned and -run gardens.
+    contains:
+      - "in place of '-run'"
+  - name: clean
+    input: |
+      City-owned and city-run gardens, in 2- and 3-year leases.
+    want: ''

@@ -1,0 +1,21 @@
+# Rule 8.18: a noun or a pronoun before a verb in “ing” that acts as a noun is a possessive: “without
+# their knowing”.
+extends: existence
+message: "Write a possessive in '%s': 'without their knowing'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:without|despite|about|before|after|mind|minds|appreciate|instead\sof|because\sof|because\sof|in\sthe\sevent\sof)\s(?:him|them|us|me|you)\s(?!(?:during|being\w|nothing|something|anything|everything|morning|evening|bring|string|spring|king|ring|thing|sing)\b)[a-z]{2,}ing\b'
+tests:
+  - name: fires
+    input: |
+      They left without him knowing, and we talked about them leaving.
+    contains:
+      - "in 'without him knowing'"
+      - "in 'about them leaving'"
+  - name: clean
+    input: |
+      They left without his knowing. Tell them during the meeting. We saw them leaving.
+    want: ''

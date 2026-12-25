@@ -78,12 +78,12 @@ type SectionDividerVariants = VariantProps<typeof sectionDivider>
 /** The seven builds. */
 export type SectionDividerKind = NonNullable<SectionDividerVariants['kind']>
 
-/** The pause ornament: `line-dotted`, `ornament-rule-dot` or `ornament-rule-star`. */
+/** The pause ornament: `line-dotted`, `ornament-rule-dot`, or `ornament-rule-star`. */
 export type SectionDividerOrnament = NonNullable<SectionDividerVariants['ornament']>
 
 type SectionDividerCommonProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
   /**
-   * Primary Radix scale: the rule, dots and ticks. Never defaulted;
+   * Primary Radix scale: the rule, dots, and ticks. Never defaulted;
    * omitted, it inherits the lower band's scope.
    */
   primary?: SectionDividerVariants['primary']
@@ -191,7 +191,7 @@ function Ornament({ ornament }: { ornament: SectionDividerOrnament }) {
  * colors for a straight rule. Use one shaped edge per page at most.
  * - `hill`: first child of the page-ground band under the `night` media
  *   hero. The lower ground rises into the hero as one asymmetric curve,
- *   4.6% of the width clamped 12–64 px, cresting at 0.667 of the width; no
+ *   4.6 percent of the width clamped 12–64 px, cresting at 0.667 of the width; no
  *   rule runs under it. The amplitude joins the band's top padding.
  * - `fringe`: first child of the `night` footer (ticks in the night band's
  *   ink), or of the page-ground band under the `night` media hero (ticks in

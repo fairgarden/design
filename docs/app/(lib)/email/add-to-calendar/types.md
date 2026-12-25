@@ -11,7 +11,7 @@ small buttons, which stack below 480 px: Google Calendar and Outlook,
 which open their new-event forms, and the calendar file every other app
 opens. The file has to be served (the app's route, or attached and linked
 by `cid:`): mail clients block a `data:` address. Put the event's date,
-time and place above it, in a Spec List, with `eventTime` for the range.
+time, and place above it, in a Spec List, with `eventTime` for the range.
 
 What differs: no menu, as an email has no popup. The row doesn't print: a
 printed page can't add to a calendar, and the facts above it carry the
@@ -30,8 +30,8 @@ event.
 
 ### eventTime
 
-When the event is, as one range in the locale ("Sunday, March 14, 2027,
-7:00 – 9:00 PM ET"), in its own time zone and with the zone's name: a
+When the event is, as one range in the locale (`Sunday, March 14, 2027,
+7:00 – 9:00 PM ET`), in its own time zone and with the zone's name: a
 server that writes an email or a page for any reader has no reader's zone
 to go by, and a reader elsewhere has to know whose clock it is. The name is
 the locale's own ("New York Time" in British English).

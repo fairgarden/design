@@ -1,0 +1,56 @@
+# Rules 8.115, 9.6, 9.7 and 9.29: a shortened word takes a period, and a point
+# inside takes no space.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bMr(?=\s[A-Z][a-z])(?!\.)': 'Mr.'
+  '\bMrs(?=\s[A-Z][a-z])(?!\.)': 'Mrs.'
+  '\bMs(?=\s[A-Z][a-z])(?!\.)': 'Ms.'
+  '\bDr(?=\s[A-Z][a-z])(?!\.|\sPepper)': 'Dr.'
+  '\bMessrs(?=\s[A-Z][a-z])(?!\.)': 'Messrs.'
+  '\bSt(?=\s[A-Z][a-z]+(?:[''’]s)?\b)': 'St.'
+  '\b(?:aka|AKA|A\.K\.A\.)(?!\w)': 'a.k.a.'
+  '\bPh\.\s?D\b(?!\.)|\bPh\.\sD\.': 'Ph.D.'
+  '\bU\.\sS\.': 'U.S.'
+  '\bvs(?![.\w])': 'vs.'
+  '(?<![\w.-])Prof(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Prof.'
+  '(?<![\w.-])Capt(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Capt.'
+  '(?<![\w.-])Rev(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Rev.'
+  '(?<![\w.-])Gov(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Gov.'
+  '(?<![\w.-])Sgt(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Sgt.'
+  '(?<![\w.-])Lt(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Lt.'
+  '(?<![\w.-])Col(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Col.'
+  '(?<![\w.-])Hon(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Hon.'
+  '(?<![\w.-])Atty(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Atty.'
+  '(?<![\w.-])Supt(?=\s[A-Z][a-z]+\s?(?:[A-Z][a-z]+|spoke|said|is|was|will|has|[,.;])|\s[A-Z]\.\s[A-Z])': 'Supt.'
+  '(?<=[A-Z][a-z]+,?\s)Jr(?![.\w])': 'Jr.'
+  '(?<=[A-Z][a-z]+,?\s)Sr(?![.\w])': 'Sr.'
+  '(?<=[A-Z][a-z]+,?\s)Esq(?![.\w])': 'Esq.'
+  '(?<=[A-Z][a-z]+,?\s)Inc(?![.\w])': 'Inc.'
+  '(?<=[A-Z][a-z]+,?\s)Corp(?![.\w])': 'Corp.'
+  '(?<=[A-Z][a-z]+,?\s)Ltd(?![.\w])': 'Ltd.'
+  '(?<=[A-Z][a-z]+,?\s)Bros(?![.\w])': 'Bros.'
+  '(?<=[A-Z][a-z]+\s)Co(?=,\s|\s(?:is|was|sent|made|has)\b)': 'Co.'
+tests:
+  - name: fires
+    input: |
+      Ask Dr Ruiz about rakes and hoes.
+    contains:
+      - "Write 'Dr.', not 'Dr'"
+  - name: clean
+    input: |
+      Ask Dr. Ruiz about rakes, hoes, etc. She has a Ph.D.
+    want: ''
+  - name: titles and firms
+    input: |
+      Prof Ruiz spoke with Alma Ruiz, Jr of Smith Tools, Inc today.
+    contains:
+      - "Write 'Prof.'"
+      - "Write 'Jr.'"
+      - "Write 'Inc.'"

@@ -1,0 +1,38 @@
+# Rule 12.15: in a formula the figures after a symbol are inferior, so CO₂ and H₂O. In Markdown
+# remark-punctuation puts them there.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<![\w.-])CO2(?![\w-])': 'CO₂'
+  '(?<![\w.-])H2O(?![\w-])': 'H₂O'
+  '(?<![\w.-])CH4(?![\w-])': 'CH₄'
+  '(?<![\w.-])N2O(?![\w-])': 'N₂O'
+  '(?<![\w.-])NO2(?![\w-])': 'NO₂'
+  '(?<![\w.-])SO2(?![\w-])': 'SO₂'
+  '(?<![\w.-])H2S(?![\w-])': 'H₂S'
+  '(?<![\w.-])NH3(?![\w-])': 'NH₃'
+  '(?<![\w.-])CaCO3(?![\w-])': 'CaCO₃'
+  '(?<![\w.-])NaHCO3(?![\w-])': 'NaHCO₃'
+  '(?<![\w.-])H2SO4(?![\w-])': 'H₂SO₄'
+  '(?<![\w.-])HNO3(?![\w-])': 'HNO₃'
+  '(?<![\w.-])H2O2(?![\w-])': 'H₂O₂'
+  '(?<![\w.-])C6H12O6(?![\w-])': 'C₆H₁₂O₆'
+  '(?<![\w.-])Fe2O3(?![\w-])': 'Fe₂O₃'
+  '(?<![\w.-])SiO2(?![\w-])': 'SiO₂'
+tests:
+  - name: fires
+    input: |
+      Compost gives off CO2 and H2O.
+    contains:
+      - "Write 'CO₂'"
+      - "Write 'H₂O'"
+  - name: clean
+    input: |
+      Compost gives off CO₂. Bed B2 is full.
+    want: ''

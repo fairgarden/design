@@ -12,7 +12,7 @@ import { DemoInputBasic } from './demos/basic'
 import { Input } from '@fairgarden/design/forms/input'
 ```
 
-Put it in a [Field](../field/page.mdx), which gives it its label and its error. A quantity is a [Number Field](../number-field/page.mdx), money a [Currency Field](../currency-field/page.mdx), a choice a [Select](../select/page.mdx) or a [Combobox](../combobox/page.mdx), and a site’s search [Search](../search/page.mdx).
+Put it in a [Field](../field/page.mdx), which gives it its label and its error. A quantity is a [Number Field](../number-field/page.mdx), money a [Currency Field](../currency-field/page.mdx), a choice a [Select](../select/page.mdx) or a [Combobox](../combobox/page.mdx), and the search of a whole site is [Search](../search/page.mdx).
 
 Make the box as wide as the answer you expect, with `chars`: `chars={5}` for a five-digit postal code. The box adds its own padding around that. `className` and `style` go to the box.
 
@@ -22,11 +22,11 @@ import { DemoInputStates } from './demos/states'
 
 <DemoInputStates.Title />
 
-- **`prefix`, `suffix` and `icon`** stand inside the box.
+- **`prefix`, `suffix`, and `icon`** stand inside the box.
 - **`labelInside`** draws the label in it.
 - **`variant="underline"`** is a line under the value alone, for a dense list of settings or a blank to fill in on paper.
 - **`multiline`** takes several lines, with an optional `limit` that counts.
-- **`reveal`** adds “Show” and “Hide” to a password.
+- **`reveal`** adds "Show" and "Hide" to a password.
 - **`butted="end"`** joins an `action` to the box, such as a search button. With `labelled` it shows its words from 768 px.
 
 The last fields are invalid, read-only and disabled.
@@ -41,7 +41,7 @@ import { DemoInputColor } from './demos/color'
 
 <DemoInputColor.Title />
 
-`primary` recolors the edge, the value, the icon and the focus ring. `secondary` does nothing until the field is invalid, when it is red. A joined `action` takes the action color of the ground.
+`primary` recolors the edge, the value, the icon, and the focus ring. `secondary` does nothing until the field is invalid, when it is red. A joined `action` takes the action color of the ground.
 
 <DemoInputColor phone />
 
@@ -65,13 +65,13 @@ The same field on `paper` and `forest`. On a ground with a pattern, `plate` give
 
 <Rule id="INPUT-1">**One line is for a few words, `multiline` for sentences.** It opens at three lines, and somebody can drag it taller, never wider.</Rule>
 
-<Rule id="INPUT-2">**A unit stands in the box, beside the value.** “km” after it, or “@” before it, in muted ink. Never only in the placeholder, which goes away. Money goes in a [Currency Field](../currency-field/page.mdx).</Rule>
+<Rule id="INPUT-2">**A unit stands in the box, beside the value.** "km" after it, or "@" before it, in muted ink. Never only in the placeholder, which goes away. Money goes in a [Currency Field](../currency-field/page.mdx).</Rule>
 
 <Rule id="INPUT-3">**A label inside the box never moves.** It stays above the value in the 56 px box while somebody types, and the value is the larger of the two.</Rule>
 
-<Rule id="INPUT-4">**Only a form of one field joins its submit to the box.** An email address and an arrow, say. The cell is 64 × 48 px with its icon alone, and in the scope’s action color. A label may show from 768 px.</Rule>
+<Rule id="INPUT-4">**Only a form of one field joins its submit to the box.** An email address and an arrow, say. The cell is 64 × 48 px with its icon alone, and in the scope's action color. A label may show from 768 px.</Rule>
 
-<Rule id="INPUT-5">**A password is shown by the word “Show”, never by an eye alone.** Once it is shown, the word is “Hide”.</Rule>
+<Rule id="INPUT-5">**A password is shown by the word "Show", never by an eye alone.** Once it is shown, the word is "Hide".</Rule>
 
 <Rule id="INPUT-6">**A limit counts, and never cuts.** Past it the count has the ◆, and everything typed is still there to shorten.</Rule>
 

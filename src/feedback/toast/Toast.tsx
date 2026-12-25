@@ -162,7 +162,7 @@ export interface ToastManager {
 }
 
 /**
- * Adds, updates and closes toasts from inside a ToastProvider, with its
+ * Adds, updates, and closes toasts from inside a ToastProvider, with its
  * rules applied: warning, danger and action toasts persist, the
  * rest stay at least 6 s, and danger is announced assertively.
  */
@@ -186,7 +186,7 @@ export interface ToastProviderProps {
   children?: React.ReactNode
   /**
    * Default auto-dismiss time in ms, at least 6000 (--fgd-duration-toast).
-   * Timers pause on hover, on focus and while the tab is hidden.
+   * Timers pause on hover, on focus, and while the tab is hidden.
    */
   timeout?: number
   /** A manager from `Toast.createToastManager()` in @base-ui/react, to add toasts from outside React. */
@@ -199,7 +199,7 @@ export interface ToastProviderProps {
   label: string
   /** The close X's accessible name: "Close". */
   closeLabel: React.ReactNode
-  /** What each status's glyph says to assistive technology: "Information", "Success", "Warning", "Error". */
+  /** What the glyph of each status says to assistive technology: "Information", "Success", "Warning", "Error". */
   statusLabels: Readonly<Record<ToastStatus, React.ReactNode>>
   /** The queue count while more toasts wait: "1 of 3". Default: the figures alone, "1/3". */
   queueText?: Words<[position: number, total: number]>

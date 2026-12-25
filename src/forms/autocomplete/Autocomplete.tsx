@@ -114,7 +114,7 @@ type AutocompleteTriggerProps =
     }
   | { showTrigger?: false; triggerLabel?: React.ReactNode }
 
-/** Props for Autocomplete: Base UI Autocomplete.Root props plus the suggestions, rows and color axes. */
+/** Props for Autocomplete: Base UI Autocomplete.Root props plus the suggestions, rows, and color axes. */
 export type AutocompleteProps = AutocompleteOwnProps &
   AutocompleteLoadingProps &
   AutocompleteTriggerProps
@@ -138,7 +138,7 @@ type AutocompleteOwnProps = RootProps & {
   className?: string
   /** The box face becomes a nested `white` scope; patterned grounds only. */
   plate?: boolean
-  /** Primary Radix scale: edge, value, icons and focus ring. Never defaulted. */
+  /** Primary Radix scale: edge, value, icons, and focus ring. Never defaulted. */
   primary?: AutocompleteVariants['primary']
   /** Secondary Radix scale. Unused at rest; the danger scale while invalid. */
   secondary?: AutocompleteVariants['secondary']

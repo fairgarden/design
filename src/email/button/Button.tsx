@@ -51,13 +51,13 @@ const actionAlias: Record<string, string> = {
 /**
  * The Button as an email link: React Email's Button (its Outlook
  * padding included) for the contained builds and its Link for the text
- * button, in the same three builds, four heights, type roles, edges and
+ * button, in the same three builds, four heights, type roles, edges, and
  * colors, resolved in the button's own scope. React Email's Button
  * sets its label in a span at `line-height: 120%`; the vertical padding is
  * what is left of the height, so the label sits where the web's flex
- * centring puts it.
+ * centering puts it.
  * Hover takes the web's hover (the lighter action fill, the soft outline
- * fill or its underline, the link-hover ink) where the client supports it.
+ * fill, or its underline, the link-hover ink) where the client supports it.
  * Disabled and busy states have no email equivalent.
  *
  * In print (button.module.css): every email button navigates, so it prints
@@ -94,7 +94,7 @@ export function Button(props: ButtonProps) {
   // button.module.css: the glyph and the printed URL --size-px-3 from the label, --size-px-2 on a small button.
   const gap = size === 'sm' ? sizePx[2] : sizePx[3]
   const glyph = icon ? glyphPx.inline : 0
-  // The line box: the label's (line-height 1), centred in the container as flex centres it.
+  // The line box: the label's (line-height 1), centered in the container as flex centers it.
   const line = (width: 'wide' | 'narrow') =>
     contained ? heights[size] - 2 * edge : Math.max(glyph, fontSize[width])
   const paddingInline = contained ? sizePx[5] : 0
@@ -186,7 +186,7 @@ export function Button(props: ButtonProps) {
             : undefined,
       })}
       style={{
-        // Centred on the label's line, its margin box no taller than the line.
+        // Centered on the label's line, its margin box no taller than the line.
         verticalAlign: 'top',
         marginTop: px((label('wide') - glyph) / 2),
         marginBottom: px((label('wide') - glyph) / 2),

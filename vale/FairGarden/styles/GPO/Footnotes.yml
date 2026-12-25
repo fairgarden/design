@@ -1,0 +1,25 @@
+# Rules 8.140 and 15.18: the mark of a footnote follows a comma, a period or any
+# other punctuation but a dash.
+extends: existence
+message: "Put the footnote in '%s' after the punctuation."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: raw
+ignorecase: false
+nonword: true
+tokens:
+  - '\[\^[\w-]+\](?=[.,;:?!”"])(?!:)'
+tests:
+  - name: fires
+    input: |
+      The well is dry[^1].
+
+      [^1]: Since May.
+    contains:
+      - "footnote in '[^1]'"
+  - name: clean
+    input: |
+      The well is dry.[^1]
+
+      [^1]: Since May.
+    want: ''

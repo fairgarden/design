@@ -1,0 +1,23 @@
+# Between two dates of a month and a day the en dash is spaced, "May 3 – June 12". A closed one,
+# which rule 8.77 of the GPO Style Manual asks for, seems to join only "3–June".
+extends: existence
+message: "Put a space on both sides of the dash in '%s'."
+link: https://design.fairgarden.org/system/writing#where-we-differ
+level: warning
+nonword: true
+action:
+  name: edit
+  params: ['regex', '\s?(?:-+|–|—)\s?', ' – ']
+tokens:
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s(?:\d{1,2}(?:,\s\d{4})?|\d{4})(?:--?|–|—)(?=(?:January|February|March|April|May|June|July|August|September|October|November|December)\s(?:\d{1,2}|\d{4})\b)'
+tests:
+  - name: fires
+    input: |
+      Open May 3–June 12, and June 20-July 4.
+    contains:
+      - "in 'May 3–'"
+      - "in 'June 20-'"
+  - name: clean
+    input: |
+      Open May 3 – June 12, May 3–5, and May–June.
+    want: ''

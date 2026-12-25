@@ -1,0 +1,24 @@
+# Rule 8.11: the plural of an abbreviation takes an “s” alone, as in “IDs” and
+# “FAQs”.
+extends: existence
+message: "Write '%s' without its apostrophe where it is a plural."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', '[''’]', '']
+tokens:
+  - '\b(?:ABC|ATM|CD|CV|DVD|FAQ|GPA|HOA|ID|IOU|IPO|IQ|IRA|JPEG|LED|MP3|NGO|PC|PDF|QR|RFP|RSVP|RV|SUV|TV|URL|VIP|WC|YMCA|YWCA|MPD)[\''’]s\b(?=\s(?:are|were|have|and|or|in|on|for|to|from|with)\b|[.,;:!?)]|$)'
+tests:
+  - name: fires
+    input: |
+      Send the PDF’s and the ID’s.
+    contains:
+      - "Write 'PDF’s' without"
+      - "Write 'ID’s' without"
+  - name: clean
+    input: |
+      Send the PDFs and the IDs. The PDF’s title is wrong.
+    want: ''

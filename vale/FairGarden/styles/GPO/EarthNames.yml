@@ -1,0 +1,51 @@
+# Rule 3.30 and chapter 18: the 12 orders of soil and the ages of the Earth take capitals.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bjurassic\b': 'Jurassic'
+  '\btriassic\b': 'Triassic'
+  '\bcretaceous\b': 'Cretaceous'
+  '\bpleistocene\b': 'Pleistocene'
+  '\bholocene\b': 'Holocene'
+  '\bpliocene\b': 'Pliocene'
+  '\bmiocene\b': 'Miocene'
+  '\boligocene\b': 'Oligocene'
+  '\beocene\b': 'Eocene'
+  '\bpaleocene\b': 'Paleocene'
+  '\bpaleozoic\b': 'Paleozoic'
+  '\bmesozoic\b': 'Mesozoic'
+  '\bcenozoic\b': 'Cenozoic'
+  '\bdevonian\b': 'Devonian'
+  '\bsilurian\b': 'Silurian'
+  '\bordovician\b': 'Ordovician'
+  '\bprecambrian\b': 'Precambrian'
+  '\bpermian\b': 'Permian'
+  '\balfisol(?=s?\b)': 'Alfisol'
+  '\bandisol(?=s?\b)': 'Andisol'
+  '\baridisol(?=s?\b)': 'Aridisol'
+  '\bentisol(?=s?\b)': 'Entisol'
+  '\bgelisol(?=s?\b)': 'Gelisol'
+  '\bhistosol(?=s?\b)': 'Histosol'
+  '\binceptisol(?=s?\b)': 'Inceptisol'
+  '\bmollisol(?=s?\b)': 'Mollisol'
+  '\boxisol(?=s?\b)': 'Oxisol'
+  '\bspodosol(?=s?\b)': 'Spodosol'
+  '\bultisol(?=s?\b)': 'Ultisol'
+  '\bvertisol(?=s?\b)': 'Vertisol'
+tests:
+  - name: fires
+    input: |
+      The beds hold mollisols over pleistocene sand.
+    contains:
+      - "Write 'Mollisol'"
+      - "Write 'Pleistocene'"
+  - name: clean
+    input: |
+      The beds hold Mollisols over Pleistocene sand.
+    want: ''

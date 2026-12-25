@@ -74,7 +74,7 @@ export type AccountMenuProps = Omit<PopoverProps, 'children'> & {
 /**
  * The signed-in person's menu: an avatar button in the Navigation
  * Bar's end slot (`search`), opening a panel with their name, their links,
- * the way out and their preferences. Following a link in it closes it: a
+ * the way out, and their preferences. Following a link in it closes it: a
  * client-side router leaves the header, and an open panel with it, as it is.
  */
 export function AccountMenu(props: AccountMenuProps) {
@@ -149,7 +149,7 @@ export function AccountMenuLink(props: AccountMenuLinkProps) {
 
 /** Props for AccountMenuAction: a form's `action` (sign out posts there), or a press handler. */
 export type AccountMenuActionProps = {
-  /** Where the action's form posts, e.g. the sign-out endpoint. With it, the action works without JavaScript. */
+  /** Where the action's form posts, such as the sign-out endpoint. With it, the action works without JavaScript. */
   action?: string
   /** The form's method. Default `post`. */
   method?: 'post' | 'get'

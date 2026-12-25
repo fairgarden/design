@@ -1,0 +1,48 @@
+# Rule 3.33 and the list of chapter 4: an event known by name takes capitals. The manual keeps
+# “war” small in the Korean, Vietnam and Gulf wars, and “age” in the space age.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'Korean\sWar': 'Korean war'
+  'Vietnam\sWar': 'Vietnam war'
+  '(?:Persian\s)?Gulf\sWar': 'Gulf war'
+  'world\swar\s(?:ii|two|2)|World\sWar\s(?:2|Two)|WW\s?II|WW2': 'World War II'
+  'world\swar\s(?:i|one|1)|World\sWar\s(?:1|One)|WW\s?I|WW1': 'World War I'
+  'great\sdepression': 'Great Depression'
+  'dust\sbowl': 'Dust Bowl'
+  'middle\sages': 'Middle Ages'
+  '(?<=[a-z,;]\s)Space\s[Aa]ge\b': 'space age'
+  '(?<=[a-z,;]\s)Atomic\s[Aa]ge\b': 'atomic age'
+  '(?<=[a-z,;]\s)Stone\s[Aa]ge\b': 'stone age'
+  '(?<=[a-z,;]\s)Ice\s[Aa]ge\b': 'ice age'
+  '(?<=[a-z,;]\s)Copper\s[Aa]ge\b': 'copper age'
+  '(?<=[a-z,;]\s)Missile\s[Aa]ge\b': 'missile age'
+  '\bwar\sof\s1812\b': 'War of 1812'
+  '\bwar\son\s(?=drugs\b)': 'War on '
+  '\brevolutionary\swar\b|Revolutionary\swar\b': 'Revolutionary War'
+  '\b[Ss]panish[\s-]american\swar\b|\bSpanish-American\swar\b': 'Spanish-American War'
+  '\bdark\sages\b': 'Dark Ages'
+  '(?<=\bAmerican\s)civil\swar\b': 'Civil War'
+tests:
+  - name: fires
+    input: |
+      Built after World War 2 and the Vietnam War.
+    contains:
+      - "Write 'World War II'"
+      - "Write 'Vietnam war'"
+  - name: clean
+    input: |
+      Built after World War II and the Vietnam war.
+    want: ''
+  - name: ages and wars
+    input: |
+      It was built in the Space Age. They fought in the war of 1812 and the American civil war.
+    contains:
+      - "Write 'space age'"
+      - "Write 'War of 1812'"
+      - "Write 'Civil War'"

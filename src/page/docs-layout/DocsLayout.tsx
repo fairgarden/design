@@ -54,7 +54,7 @@ interface DocsLayoutContextValue extends PageFrameContextValue {}
 /** Provided by DocsLayout; read by DocsLayoutDrawer. */
 export const DocsLayoutContext: React.Context<DocsLayoutContextValue | null> = PageFrameContext
 
-/** Props for DocsLayout: `div` props, the frame's slots, the page ground and the color axes. */
+/** Props for DocsLayout: `div` props, the frame's slots, the page ground, and the color axes. */
 export type DocsLayoutProps = Omit<React.ComponentPropsWithRef<'div'>, 'children'> & {
     /**
      * The site header: a `NavigationBar` with `wide` (so its content box

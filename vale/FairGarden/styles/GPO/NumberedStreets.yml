@@ -1,0 +1,37 @@
+# Rule 12.13: a street from First to Ninth is a word, and from 10th on a figure.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(?:1st)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'First'
+  '\b(?:2d|2nd)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Second'
+  '\b(?:3d|3rd)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Third'
+  '\b(?:4th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Fourth'
+  '\b(?:5th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Fifth'
+  '\b(?:6th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Sixth'
+  '\b(?:7th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Seventh'
+  '\b(?:8th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Eighth'
+  '\b(?:9th)(?=\s(?:Street|Avenue|St\.|Ave\.))': 'Ninth'
+  '\b(?:Tenth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '10th'
+  '\b(?:Eleventh)(?=\s(?:Street|Avenue|St\.|Ave\.))': '11th'
+  '\b(?:Twelfth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '12th'
+  '\b(?:Thirteenth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '13th'
+  '\b(?:Fourteenth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '14th'
+  '\b(?:Fifteenth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '15th'
+  '\b(?:Sixteenth)(?=\s(?:Street|Avenue|St\.|Ave\.))': '16th'
+tests:
+  - name: fires
+    input: |
+      From 5th Avenue to Eleventh Street.
+    contains:
+      - "Write 'Fifth', not '5th'"
+      - "Write '11th', not 'Eleventh'"
+  - name: clean
+    input: |
+      From Fifth Avenue to 11th Street.
+    want: ''

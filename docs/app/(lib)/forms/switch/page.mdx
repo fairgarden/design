@@ -1,6 +1,6 @@
 # Switch
 
-A setting that takes effect the moment it is changed, with “On” or “Off” beside it.
+A setting that takes effect the moment it is changed, with "On" or "Off" beside it.
 
 import { DemoSwitchBasic } from './demos/basic'
 
@@ -14,7 +14,7 @@ import { Switch } from '@fairgarden/design/forms/switch'
 
 `stateLabels` gives those two words. In a form that is sent later, use a [Checkbox](../checkbox/page.mdx) instead.
 
-With JavaScript off, the browser’s own checkbox takes its place, without the words. A pointer can use it, and the form posts it. A keyboard and a screen reader can’t reach it yet.
+With JavaScript off, the browser's own checkbox takes its place, without the words. A pointer can use it, and the form posts it. A keyboard and a screen reader can't reach it yet.
 
 ## States
 
@@ -24,7 +24,7 @@ import { DemoSwitchStates } from './demos/states'
 
 A list of rows, two of them disabled, and then a switch by itself, with `kind="inline"`.
 
-The first row takes a moment to save. While it does, pass `aria-busy`: the word reads `busyLabel` (“Saving…”), and the switch can’t be changed. If saving fails, set `checked` back and say why in a [Toast](../../feedback/toast/page.mdx).
+The first row takes a moment to save. While it does, pass `aria-busy`: the word reads `busyLabel` ("Saving…"), and the switch can't be changed. If saving fails, set `checked` back and say why in a [Toast](../../feedback/toast/page.mdx).
 
 <DemoSwitchStates />
 
@@ -48,7 +48,7 @@ import { DemoSwitchGrounds } from './demos/grounds'
 
 <DemoSwitchGrounds.Title />
 
-On is green on `paper`, and filled with the ground’s light ink on `forest`.
+On is green on `paper`, and filled with the ground's light ink on `forest`.
 
 <DemoSwitchGrounds />
 
@@ -60,17 +60,17 @@ On is green on `paper`, and filled with the ground’s light ink on `forest`.
 
 <Rule id="SWITCH-1">**A switch is one thing that is on or off.** Two choices of equal weight, such as miles and kilometers, are a [Toggle Group](../../actions/toggle/page.mdx).</Rule>
 
-<Rule id="SWITCH-2">**The label names the setting, and a word says its state.** “Email Alerts”, then “On” beside the switch. The label never changes with the state.</Rule>
+<Rule id="SWITCH-2">**The label names the setting, and a word says its state.** "Email Alerts", then "On" beside the switch. The label never changes with the state.</Rule>
 
-<Rule id="SWITCH-3">**On is a place, a shape, an edge and a fill.** The thumb goes to the end, its ring becomes a disc, the edge goes from 2 to 3 px and the track is filled.</Rule>
+<Rule id="SWITCH-3">**On is a place, a shape, an edge, and a fill.** The thumb goes to the end, its ring becomes a disc, the edge goes from 2 to 3 px and the track is filled.</Rule>
 
-<Rule id="SWITCH-4">**While a change is saved, the word says “Saving…”.** The switch can’t be pressed until it is.</Rule>
+<Rule id="SWITCH-4">**While a change is saved, the word says "Saving…".** The switch can't be pressed until it is.</Rule>
 
-<Rule id="SWITCH-5">**A list of settings is a list of rows.** Label at the start, word and switch at the end, a hairline under each. `inline` puts the switch first, for one that stands by itself.</Rule>
+<Rule id="SWITCH-5">**A list of settings is a list of rows.** The label is at the start, the word and the switch are at the end, and a hairline is under each. `inline` puts the switch first, for one that stands by itself.</Rule>
 
 <Rule id="SWITCH-6">**In very large text the switch goes under its label.** That happens where the page is less than 20em wide. The word stays beside it.</Rule>
 
-<Rule id="SWITCH-7">**It prints as its label and its state.** “Email Alerts: On”, without the drawing. A disabled one is left out.</Rule>
+<Rule id="SWITCH-7">**It prints as its label and its state.** "Email Alerts: On", without the drawing. A disabled one is left out.</Rule>
 
 </Rules>
 

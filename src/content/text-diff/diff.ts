@@ -154,7 +154,7 @@ function compareWords(before: string, after: string): TextDiffSegment[] {
     op.type === 'inserted' ? { type: 'inserted', text: b[op.b] } : { type: op.type, text: a[op.a] }
   )
 
-  // Merge neighbours of a kind, then fold lone white space between changes into both sides.
+  // Merge neighbors of a kind, then fold lone white space between changes into both sides.
   const merged: TextDiffSegment[] = []
   for (const segment of raw) {
     const last = merged[merged.length - 1]

@@ -5,7 +5,7 @@ import { resolve, type Read } from '../../utils/email/scope'
 import { px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle } from '../../utils/email/type'
 
-/** Props for List: its markers, its type role and its items. */
+/** Props for List: its markers, its type role, and its items. */
 export interface ListProps {
   /** `bullet` (default) or `number`. */
   kind?: 'bullet' | 'number'

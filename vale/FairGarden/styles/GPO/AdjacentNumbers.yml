@@ -1,0 +1,21 @@
+# Rule 8.38: a comma between two figures or words that would run together, as in “In
+# 2026, 40 beds were built”.
+extends: existence
+message: "Put a comma after '%s', before the next figure."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:[Ii]n|[Bb]y|[Ss]ince|[Uu]ntil|[Dd]uring)\s(?:19|20)\d\d(?=\s\d)'
+  - '(?<=\b[Ii]nstead\sof\s)\d+(?=\s\d)'
+tests:
+  - name: fires
+    input: |
+      In 2026 40 beds were built.
+    contains:
+      - "comma after 'In 2026'"
+  - name: clean
+    input: |
+      In 2026, 40 beds were built.
+    want: ''

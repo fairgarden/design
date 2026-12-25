@@ -1,0 +1,126 @@
+# Rules 12.4, 12.5, 12.9 and 12.23: words from one to nine and figures from 10. A
+# measure, a time, an age or a sum of money is always a figure and doesn't count.
+# Where another number in the sentence is 10 or more, all of them are figures.
+extends: script
+message: "Write '%s', not '%s': words from one to nine, figures from 10."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: sentence
+setup: |
+  text := import("text")
+  names := ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+  small := {two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9}
+  large := {ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+    eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90}
+  units := {}
+  for word in text.fields(`
+    second seconds minute minutes hour hours day days week weeks month months year years quarter quarters am pm a.m p.m noon
+    inch inches foot feet yard yards mile miles acre acres gallon gallons pint pints quart quarts cup cups ounce ounces
+    pound pounds ton tons bushel bushels block blocks degree degrees percent cent cents dollar dollars euro euros
+    px pixel pixels em ems en ens rem rems pica picas ms pt mm cm m km g kg mg ml l ft in lb lbs oz mi yd s h min mph kb mb gb tb
+    millimeter millimeters centimeter centimeters meter meters kilometer kilometers gram grams kilogram kilograms liter liters
+    square cubic by times x million billion trillion unit units point points characters lines
+  `) { units[word] = true }
+  // What a figure after it is the number of: step 3, page 5.
+  serial := {}
+  for word in text.fields(`
+    age ages appendix article book building bus chapter class column day district exhibit fig figure grade group item
+    layer level line lot no nos note number october page pages paragraph part phase plate plot question room route row subsection article item zone precinct
+    rule rules section sections size slot stage step steps street suite table title type unit version volume ward week year
+    war version webpack node react next typescript vite firefox chrome safari ios android python postgres tailwind eslint http ipv
+    schedule form area channel light region station bus gate track slip bay bed
+    january february march april may june july august september november december jan feb mar apr jun jul aug sept oct nov dec
+  `) { serial[word] = true }
+  functions := {}
+  for word in text.fields("to from of on off in at for with below above under over and or but by is are was if when as than then so a an the not only each") { functions[word] = true }
+  marks := {"×": true, "=": true, "≥": true, "≤": true, "<": true, ">": true, "+": true, "±": true, "≈": true}
+  opens := {to: true, or: true, and: true, by: true, of: true}
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  // What is quoted is as it is on the screen or in the document it comes from.
+  quoted := func(at) { return text.last_index(scope[:at], "“") > text.last_index(scope[:at], "”") || text.count(scope[:at], "\"") % 2 == 1 }
+  big := false
+  counts := []
+  found := text.re_find("(?:^|[\\s(“\"])([0-9][0-9,]*)( [A-Za-z.]+)?", scope, -1)
+  if found {
+    for m in found {
+      digits := text.replace(m[1].text, ",", "", -1)
+      if digits == "" || len(digits) > 9 || (m[1].end < len(scope) && scope[m[1].end] != ' ') { continue }
+      after := len(m) > 2 && !is_undefined(m[2].text) ? text.to_lower(text.trim(m[2].text, " .")) : ""
+      if units[after] { continue }
+      before := text.fields(scope[:m[1].begin])
+      last := len(before) > 0 ? text.trim(before[len(before)-1], "“‘\"'(,") : ""
+      n := text.atoi(digits)
+      if is_error(n) { continue }
+      if marks[last] || quoted(m[1].begin) { continue }
+      // One of two figures that go together: 3 to 24, 1 or 2, 5 of 12.
+      if text.re_match("^ (?:to|or|and|by|of) [0-9]", scope[m[1].end:]) || (opens[last] && len(before) > 1 && text.re_match("[0-9]$", before[len(before)-2])) {
+        if n >= 10 { big = true }
+        continue
+      }
+      if n >= 10 && !(len(digits) == 4 && n >= 1500 && n < 2100) && !serial[text.to_lower(last)] { big = true }
+      if n >= 1 && n < 10 && after != "" && !small[after] && !functions[after] && last != "hundred" && last != "" && !text.re_match("^ [A-Z]", scope[m[1].end:]) && !serial[text.to_lower(last)] && !(last[:1] >= "A" && last[:1] <= "Z") {
+        counts = append(counts, {begin: m[1].begin, end: m[1].end, args: [names[n], m[1].text], fix: names[n]})
+      }
+    }
+  }
+  if !big { matches = counts }
+  // Beside a figure of 10 or more, a word is one too: 12 trees and 9 shrubs.
+  words := big ? text.re_find("\\b(two|three|four|five|six|seven|eight|nine)( [a-z]+)", scope, -1) : undefined
+  if words {
+    for m in words {
+      after := text.trim_space(m[2].text)
+      if functions[after] || units[after] || after == "hundred" || after == "thousand" || quoted(m[1].begin) { continue }
+      figure := string(small[m[1].text])
+      matches = append(matches, {begin: m[1].begin, end: m[1].end, args: [figure, m[1].text], fix: figure})
+    }
+  }
+  spelled := text.re_find("(?i)\\b(ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(one|two|three|four|five|six|seven|eight|nine))?\\b", scope, -1)
+  if spelled {
+    for m in spelled {
+      // One that opens the sentence is spelled out (12.16), and so is one before “hundred” or a hyphen.
+      // A name keeps its word: “the Thirteen Original States”, “the Ten Commandments”.
+      if m[0].text[:1] >= "A" && m[0].text[:1] <= "Z" && text.re_match("^ [A-Z]", scope[m[0].end:]) { continue }
+      if text.trim(scope[:m[0].begin], " “‘\"'(") == "" || quoted(m[0].begin) || text.re_match("(?i)(?:hundred|thousand)(?: and)? $", scope[:m[0].begin]) { continue }
+      rest := scope[m[0].end:]
+      if text.re_match("^(?:-| (?:hundred|thousand|million|commandments|times))", text.to_lower(rest)) { continue }
+      // “Measures” has the ones before a unit.
+      following := text.fields(rest)
+      if len(following) > 0 && (units[text.to_lower(text.trim(following[0], ".,;:)"))] || (len(following) > 1 && text.re_match("^(?:calendar|business|working|consecutive|full|more|fiscal)$", following[0]))) { continue }
+      n := large[text.to_lower(m[1].text)]
+      parts := text.split(text.to_lower(m[0].text), "-")
+      if len(parts) == 2 && !is_undefined(small[parts[1]]) {
+        n += small[parts[1]]
+      } else if len(parts) == 2 && parts[1] == "one" { n += 1 }
+      figure := string(n)
+      matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [figure, m[0].text], fix: figure})
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      The garden has 6 beds.
+
+      The garden has twenty-four beds.
+    contains:
+      - "Write 'six', not '6'"
+      - "Write '24', not 'twenty-four'"
+  - name: measures, times, serial numbers and a sentence with a larger number are left alone
+    input: |
+      The garden has six beds, each 4 feet wide, and opens for 3 hours.
+
+      Of the 24 beds, 6 are empty. See step 3 on page 5. Twenty people came, in groups of 3 to 12.
+
+      The button says “Delete 3 Photos”.
+    want: ''
+  - name: clean with straight marks
+    input: |
+      The badge says "3 plots left", and "5 people joined" is under it.
+    want: ''
+  - name: all figures beside a figure of 10
+    input: We planted 12 trees and nine shrubs. We planted two trees and nine shrubs. Of 40 members, six of them moved in two cars.
+    contains:
+      - "1:25:GPO.Numbers:Write '9', not 'nine'"
+      - "1:112:GPO.Numbers:Write '2', not 'two'"

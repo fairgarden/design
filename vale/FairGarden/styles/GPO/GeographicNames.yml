@@ -1,0 +1,21 @@
+# Rules 3.6 and 3.7 and the list of geographic terms in chapter 4: the common noun that
+# belongs to a name takes a capital with it, as in “the Hudson River”.
+extends: existence
+message: "Write '%s' with a capital where it is part of the name before it: 'the Hudson River'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z,;]\s(?:[Tt]he\s)?(?:[A-Z][a-z]+\s){1,2})(?<!\b(?:The|This|That|Our|Their|Your|His|Her|Its|Every|Each|One|New\sYork|American|English|French|Bronx|Brooklyn|Manhattan|Queens|Harlem|January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s)(?:river|ocean|mountains?|valley|lake|island|islands|bay|creek|bridge|tunnel|avenue|boulevard|parkway|expressway|thruway|turnpike|harbor|canyon|peninsula|desert|canal|high\sschool|university|borough)(?=[,.;:?!)]|\s(?:is|was|are|and|in|at|to|from|for|near|floods|runs|opened|has|by|or|on|that|which|where|between|after|before)\b)'
+tests:
+  - name: fires
+    input: |
+      They swim in the Hudson river, near the Lincoln tunnel.
+    contains:
+      - "Write 'river'"
+      - "Write 'tunnel'"
+  - name: clean
+    input: |
+      They swim in the Hudson River. The river is cold, and a Bronx river is colder. We met in June near the lake.
+    want: ''

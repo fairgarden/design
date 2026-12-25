@@ -1,0 +1,60 @@
+# Rules 9.3, 9.5 and 9.56 to 9.62: the symbol of a unit has one form, with no “s”
+# and no capital but the liter's: “5 lb”, “3 hr” is “3 h”, “2 L”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=\d\s?)(?:Kw|KW|kw)\b': 'kW'
+  '(?<=\d\s?)(?:KWH|kwh|Kwh|KWh|kWH)\b': 'kWh'
+  '(?<=\d\s?)(?:Khz|KHz|khz|KHZ)\b': 'kHz'
+  '(?<=\d\s?)(?:mhz|Mhz|MHZ)\b': 'MHz'
+  '(?<=\d\s?)(?:ghz|Ghz|GHZ)\b': 'GHz'
+  '(?<=\d\s?)(?:Kb|kb)\b': 'kB'
+  '(?<=\d\s?)(?:Mb|mb)\b(?!ps|/)': 'MB'
+  '(?<=\d\s?)(?:Gb|gb)\b(?!ps|/)': 'GB'
+  '(?<=\d\s?)(?:KM|Km|kms|Kms)\b': 'km'
+  '(?<=\d\s?)(?:CM|Cm|cms)\b': 'cm'
+  '(?<=\d\s?)(?:MM|Mm|mms)\b': 'mm'
+  '(?<=\d\s?)(?:KG|Kg|kgs|Kgs|kilos?)\b': 'kg'
+  '(?<=\d\s?)(?:ML|Ml|ml|mls)\b': 'mL'
+  '(?<=\d\s?)l\b': 'L'
+  '(?<=\d\s?)lbs\b': 'lb'
+  '(?<=\d\s?)ozs\b': 'oz'
+  '(?<=\d\s?)yds\b': 'yd'
+  '(?<=\d\s?)(?:hrs?)\b': 'h'
+  '(?<=\d\s?)(?:mins)\b': 'min'
+  '(?<=\d\s?)(?:secs?)\b': 's'
+  '(?<=\d\s?)(?:yrs)\b': 'yr'
+  '(?<=\d\s?)(?:gals)\b': 'gal'
+  '(?<=\d\s?)(?:pts)\b': 'pt'
+  '(?<=\d\s?)(?:sq\.?\s?ft)\b': 'ft²'
+  '(?<=\d\s?)(?:kmh|kph)\b': 'km/h'
+  '(?<=\d\s?)(?:mph|MPH|m\.p\.h\.)(?!\w)': 'mi/h|miles per hour'
+  '(?<=\d\s?)(?:rpm|RPM|r\.p\.m\.)(?!\w)': 'r/min|revolutions per minute'
+  '(?<=\d\s?)(?:mpg|MPG|m\.p\.g\.)(?!\w)': 'mi/gal|miles per gallon'
+  '(?<=\d\s?)(?:cc)(?!\w)': 'cm³'
+  '(?<=\d\s?)(?:psi\.(?=\s[a-z])|p\.s\.i\.(?!\w))': 'psi'
+  '(?<=\d\s?)(?:cu\.?\sft)\.?(?!\w)': 'ft³'
+  '(?<=\d\s?)(?:sq\.?\smi)\.?(?!\w)': 'mi²'
+tests:
+  - name: fires
+    input: |
+      Bring 5 lbs of soil and 2 l of water.
+    contains:
+      - "Write 'lb', not 'lbs'"
+      - "Write 'L', not 'l'"
+  - name: clean
+    input: |
+      Bring 5 lb of soil, 2 L of water, and 300 mL of feed.
+    want: ''
+  - name: speeds
+    input: |
+      Drive at 25 mph, at 40 rpm.
+    contains:
+      - "miles per hour"
+      - "revolutions per minute"

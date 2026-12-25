@@ -39,7 +39,7 @@ function atEnd(root: Element | null): boolean {
  * once the root is scrolled to its end). The heading a link just landed on
  * (the URL's hash) stays current while it sits above the line, so a short
  * section chosen from the contents is the one marked. A `scrollend` pass
- * re-reads the positions after jumps that cross no line.
+ * reads the positions again after jumps that cross no line.
  *
  * It only reads layout and returns an id: nothing it drives changes size
  * (the list reserves each entry's current weight), so it causes no layout

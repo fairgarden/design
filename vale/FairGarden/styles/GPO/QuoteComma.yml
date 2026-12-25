@@ -1,0 +1,19 @@
+# Rule 8.39: a comma between the words that introduce a quotation and the quotation.
+extends: existence
+message: "Put a comma after '%s', before the quotation."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:said|says|asked|replied|answered|added|wrote|shouted|insisted)(?=\s[“"][A-Z][^”"]*(?:[.!?,][”"]))'
+tests:
+  - name: fires
+    input: |
+      She said “Come early.”
+    contains:
+      - "comma after 'said'"
+  - name: clean
+    input: |
+      She said, “Come early.” She said that “early” is best.
+    want: ''

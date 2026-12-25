@@ -12,12 +12,12 @@ import { DemoSpecSheetBasic } from './demos/basic'
 import { SpecGridItem, SpecListItem, SpecSheet } from '@fairgarden/design/data/spec-sheet'
 ```
 
-It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading. You can add a few lines before it, a line on where the facts came from, a figure and a “More Details” fold. For a few facts beside other content, use one of those two alone.
+It sets a [Spec Grid](../spec-grid/page.mdx) or a [Spec List](../spec-list/page.mdx) under a heading. You can add a few lines before it, a line on where the facts came from, a figure and a "More Details" fold. For a few facts beside other content, use one of those two alone.
 
 | `kind` | What it is | Holds |
 | --- | --- | --- |
 | `glance` (default) | The At a Glance grid | `SpecGridItem`s |
-| `leader` | One column of label, leader and value | `SpecListItem`s |
+| `leader` | One column of label, leader, and value | `SpecListItem`s |
 | `form-box` | The grid in a ruled box | `SpecGridItem`s |
 | `manual` | A page of its own, in a double frame | Either |
 
@@ -29,13 +29,13 @@ import { DemoSpecSheetGlance } from './demos/glance'
 
 <DemoSpecSheetGlance.Title />
 
-On a reference page `identity` opens the sheet, with a portrait, the common name and the second name in italics. `split` sets the first lines beside the grid. `more` adds the “More Details” fold. In the line on where the facts came from, a book is a Link around a `cite`.
+On a reference page `identity` opens the sheet, with a portrait, the common name and the second name in italics. `split` sets the first lines beside the grid. `more` adds the "More Details" fold. In the line on where the facts came from, a book is a Link around a `cite`.
 
 <DemoSpecSheetGlance phone />
 
 [See Demo](./demos/glance/)
 
-## Leader, form box and manual
+## Leader, form box, and manual
 
 import { DemoSpecSheetKinds } from './demos/kinds'
 
@@ -55,9 +55,9 @@ The list of `leader` is no wider than the reading column. `form-box` puts a rule
 
 <Rule id="SPEC-SHEET-2">**It says where its facts came from.** One line in small type, before the grid, names the work, or the person and the date.</Rule>
 
-<Rule id="SPEC-SHEET-3">**The `manual` sheet is the page’s one double frame.** Use it for a page that is one item. `form-box` has a 1 px box, for a sheet people copy or fill in.</Rule>
+<Rule id="SPEC-SHEET-3">**The `manual` sheet is the page's one double frame.** Use it for a page that is one item. `form-box` has a 1 px box, for a sheet people copy or fill in.</Rule>
 
-<Rule id="SPEC-SHEET-4">**Its home is a page ground.** On `forest` or the night band its rules and labels take that ground’s colors. On a solid field it holds four facts at most, as a list of quick facts.</Rule>
+<Rule id="SPEC-SHEET-4">**Its home is a page ground.** On `forest` or the night band its rules and labels take that ground's colors. On a solid field it holds four facts at most, as a list of quick facts.</Rule>
 
 <Rule id="SPEC-SHEET-5">**From a 1024 px window the lead and the grid may stand side by side.** `split` gives each half of the reading span, and the grid keeps two columns. Below that the lead stands over the grid.</Rule>
 
@@ -65,7 +65,7 @@ The list of `leader` is no wider than the reading column. `form-box` puts a rule
 
 <Rule id="SPEC-SHEET-7">**Nothing in it is sticky.** Neither the name nor a list of sections follows the reader down.</Rule>
 
-<Rule id="SPEC-SHEET-8">**It prints as it looks, in one stack.** “More Details” prints open, and no fact splits across two sheets.</Rule>
+<Rule id="SPEC-SHEET-8">**It prints as it looks, in one stack.** "More Details" prints open, and no fact splits across two sheets.</Rule>
 
 </Rules>
 

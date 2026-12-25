@@ -130,7 +130,7 @@ type SidebarNavRailProps =
     }
   | { rail?: false; collapseLabel?: React.ReactNode; expandLabel?: React.ReactNode }
 
-/** Props for SidebarNav: `nav` props, the page tree, the current path, the rail and the color axes. */
+/** Props for SidebarNav: `nav` props, the page tree, the current path, the rail, and the color axes. */
 export type SidebarNavProps = SidebarNavOwnProps & SidebarNavCollapsibleProps & SidebarNavRailProps
 
 type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> & {
@@ -145,7 +145,7 @@ type SidebarNavOwnProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'> &
     /** The landmark's name: "Documentation". */
     label: string
     /**
-     * Builds each anchor, e.g. `(href) => <NextLink href={href} />`.
+     * Builds each anchor, such as `(href) => <NextLink href={href} />`.
      * Default: a plain `<a href>`.
      */
     renderLink?: (href: string) => React.ReactElement
@@ -210,7 +210,7 @@ function scrollParent(element: HTMLElement): HTMLElement | null {
  * (`typeLabel`, a link to the group's index page when it has one) over its
  * pages on a --role-hairline guide, groups split by hairline rules. The
  * current page takes `aria-current="page"`, the --border-size-2-25
- * start-edge bar and weight 700. The same component, from the same data,
+ * start-edge bar, and weight 700. The same component, from the same data,
  * fills the docs layout's column from --fgd-nav-inline-n-above and the
  * drawer below it. On mount, and when the current page changes, the
  * current link is scrolled into view inside the nearest scrolling

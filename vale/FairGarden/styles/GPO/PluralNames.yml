@@ -1,0 +1,28 @@
+# Rule 3.9: the common noun that two names share keeps its capital, as in “Seventh
+# and I Streets” and “Lakes Erie and Ontario”.
+extends: existence
+message: "Write '%s' with a capital for the noun the names share."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?:\b[A-Z][a-z]+|\b\d+(?:st|d|nd|rd|th))\sand\s(?:[A-Z][a-z]*|\d+(?:st|d|nd|rd|th))\s(?:streets|avenues|rivers|counties|lakes|departments)\b'
+  - '(?<=[a-z,]\s)(?:lakes|presidents|senators|professors|mounts|counties)\s[A-Z][a-z]+\sand\s[A-Z][a-z]+\b'
+  - '\b(?:Atlantic|Pacific|Indian|Arctic)\sand\s(?:[A-Z][a-z]+)\soceans\b'
+tests:
+  - name: fires
+    input: |
+      Between 11th and 12th streets, by lakes Erie and Ontario.
+    contains:
+      - "Write '11th and 12th streets' with"
+      - "Write 'lakes Erie and Ontario' with"
+  - name: clean
+    input: |
+      Between 11th and 12th Streets, by Lakes Erie and Ontario. The streets are quiet.
+    want: ''
+  - name: oceans
+    input: |
+      The Atlantic and Pacific oceans meet.
+    contains:
+      - "Atlantic and Pacific oceans"

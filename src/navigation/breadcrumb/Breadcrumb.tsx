@@ -101,14 +101,14 @@ type BreadcrumbKindProps =
       /**
        * `inline` (default): the in-page breadcrumb, a module that reflows on its
        * own width (parent link only, then one line). `staircase`: the section-bar
-       * breadcrumb, the staircase below `--md-n-above` and one line from it,
+       * breadcrumb, a staircase below `--md-n-above`, one line from there up,
        * the current crumb at `--font-weight-7` acting as the title.
        * `parent`: always the single "‹ Parent" link.
        */
       kind?: BreadcrumbKind | null
       /**
        * `kind="staircase"` only: render the staircase's own Collapsible (toggle,
-       * truncated title and rows) below `--md-n-above`. Pass `false` when a host
+       * truncated title, and rows) below `--md-n-above`. Pass `false` when a host
        * reveals the staircase itself, as the SectionBar does across its
        * whole bar; the breadcrumb then renders only its one line. Default `true`.
        */
@@ -158,13 +158,13 @@ interface BreadcrumbOwnProps
   /** An optional solid domain glyph at `--size-px-3`, drawn before the root in `--primary12`. */
   domainGlyph?: React.ReactNode
   /**
-   * Builds each anchor, e.g. `(href) => <NextLink href={href} />`. Default: a
+   * Builds each anchor, such as `(href) => <NextLink href={href} />`. Default: a
    * plain `<a href>`.
    */
   renderLink?: (href: string) => React.ReactElement
   /**
    * Builds the one line's ancestor links in place of `renderLink`; the "…"
-   * menu's items, the staircase rows and the parent link keep `renderLink`.
+   * menu's items, the staircase rows, and the parent link keep `renderLink`.
    * The SectionBar passes a Toolbar link here, so its crumbs join the
    * toolbar's arrow-key roving.
    */
@@ -423,7 +423,7 @@ function Staircase({
 
 /**
  * A `nav` holding the ancestors in order, then the
- * current page, unlinked and marked `aria-current="page"`. Crumbs are
+ * current page, which has no link and is marked `aria-current="page"`. Crumbs are
  * `typeLabel` caps; ancestors are `--role-muted` at `--font-weight-4`, the
  * current page `--primary12` at `--font-weight-6`, and › chevrons separate
  * them. Crumbs never wrap: the middle collapses into a "…" menu instead.

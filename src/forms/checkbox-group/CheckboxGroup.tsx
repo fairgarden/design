@@ -71,7 +71,7 @@ export type CheckboxGroupProps = BaseCheckboxGroup.Props & {
   primary?: CheckboxGroupVariants['primary']
   /**
    * Secondary Radix scale for every checkbox inside: the checked fill,
-   * mark and edge. Never defaulted, and never the danger scale.
+   * mark, and edge. Never defaulted, and never the danger scale.
    */
   secondary?: CheckboxGroupVariants['secondary']
 }

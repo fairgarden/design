@@ -17,9 +17,9 @@ import {
 } from '@fairgarden/design/content/profile'
 ```
 
-Compose it of a portrait, a name and what there is to say. `ProfileNameLink` links the whole profile, and the links in `ProfileLinks` still work by themselves. For a species use a [Card](../card/page.mdx), and for what somebody said a [Quote](../quote/page.mdx).
+Compose it of a portrait, a name, and what there is to say. `ProfileNameLink` links the whole profile, and the links in `ProfileLinks` still work by themselves. For a species use a [Card](../card/page.mdx), and for what somebody said a [Quote](../quote/page.mdx).
 
-## Byline, author block and bio row
+## Byline, author block, and bio row
 
 import { DemoProfileKinds } from './demos/kinds'
 
@@ -27,8 +27,8 @@ import { DemoProfileKinds } from './demos/kinds'
 
 `kind` is required:
 
-- **`byline`** is one line: “By”, the name and the date.
-- **`author`** stacks the portrait, the name and a few lines, at the end of an article.
+- **`byline`** is one line: "By", the name and the date.
+- **`author`** stacks the portrait, the name, and a few lines, at the end of an article.
 - **`bio`** has the portrait beside the words.
 
 <DemoProfileKinds phone />
@@ -55,13 +55,13 @@ import { DemoProfileTeamDemo } from './demos/team'
 
 <Rule id="PROFILE-2">**A name is in the serif, and a role in sans capitals.** In a byline the name is sans too, in bold, since it runs with the line.</Rule>
 
-<Rule id="PROFILE-3">**The kind sets the portrait’s size.** It is 32 px in a byline, 40 px for an author and 64 px in a bio row, which steps to 128 px from 768 px of its own width.</Rule>
+<Rule id="PROFILE-3">**The kind sets the portrait's size.** It is 32 px in a byline, 40 px for an author and 64 px in a bio row, which steps to 128 px from 768 px of its own width.</Rule>
 
-<Rule id="PROFILE-4">**Somebody who has left is said to have, in a word.** “Former treasurer”. Never dim them.</Rule>
+<Rule id="PROFILE-4">**Somebody who has left is said to have, in a word.** "Former treasurer". Never dim them.</Rule>
 
 <Rule id="PROFILE-5">**A solid field holds one author or one bio, never a team.**</Rule>
 
-<Rule id="PROFILE-6">**A bio’s portrait stays beside its words, down to 360 px.** Below that it stands above them.</Rule>
+<Rule id="PROFILE-6">**A bio's portrait stays beside its words, down to 360 px.** Below that it stands above them.</Rule>
 
 <Rule id="PROFILE-7">**A team is one to a row below 360 px, then two, four from 768 px and up to five from 1024 px.** Its photos are square, in a hairline frame.</Rule>
 
@@ -91,7 +91,7 @@ import { TypesProfile, TypesProfileAdditional } from './types'
 
 <TypesProfile.ProfileNameLink />
 
-### ProfileDetails, ProfileRole, ProfileBio, ProfileLinks and ProfileDate
+### ProfileDetails, ProfileRole, ProfileBio, ProfileLinks, and ProfileDate
 
 <TypesProfile.ProfileDetails />
 

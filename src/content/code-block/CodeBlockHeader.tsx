@@ -17,7 +17,7 @@ import { useCodeBlockWords } from './CodeBlockWords'
  * tabs' native scroll row, the ⋮ always hanging outside the frame (with
  * one named file, the quiet inline icon Buttons sit beside the label; a
  * nameless file has no header row, only the hanging ⋮), and the status
- * laid over the tabs; its labels are mono (`mono`: file names). This
+ * laid over the tabs; its labels are mono (`mono`: filenames). This
  * passes the actions as its `controls` and, as its `status`, the "-ing…"
  * busy label while useCode's `pendingTransform` is set [D84] (no
  * spinner). Copies confirm with a toast instead, never here. The loaded

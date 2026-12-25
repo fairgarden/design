@@ -1,0 +1,26 @@
+# Rules 8.11, 12.19 and 12.22: a number that isn't exact is a word, as in “in her
+# eighties” and “twofold”, and “odd” and “plus” take a hyphen: “40-odd people”.
+extends: existence
+message: "Write '%s' as in 'in her eighties', 'twofold' or '40-odd'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:his|her|their|my|your|our)\s(?:early\s|mid-?|late\s)?[2-9]0s\b'
+  - '\b[2-9]-fold\b'
+  - '\b\d+\sodd(?=\s(?:people|[a-z]+s)\b)'
+  - '(?<=\b(?:the|early|late)\s)[2-9]0s\b'
+  - '\bday\s1\b|\bsquare\s1\b'
+tests:
+  - name: fires
+    input: |
+      Some 40 odd people, most in their 60s, and a 2-fold gain.
+    contains:
+      - "Write '40 odd' as"
+      - "Write 'their 60s' as"
+      - "Write '2-fold' as"
+  - name: clean
+    input: |
+      Some 40-odd people, most in their sixties, a twofold gain since the 1960s.
+    want: ''

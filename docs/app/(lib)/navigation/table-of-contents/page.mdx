@@ -1,6 +1,6 @@
 # Table of Contents
 
-The headings of a long page as links, with the one in view marked: “On this page”.
+The headings of a long page as links, with the one in view marked: "On this page".
 
 import { DemoTableOfContentsBasic } from './demos/contents'
 
@@ -15,11 +15,11 @@ import {
 } from '@fairgarden/design/navigation/table-of-contents'
 ```
 
-Pass `items`, the page’s headings in order, as `{ id, title, level }`. With none it renders nothing. The [Docs Layout](../../page/docs-layout/page.mdx) puts it in a column of its own on wide screens and in a bar on narrow ones.
+Pass `items`, the page's headings in order, as `{ id, title, level }`. With none it renders nothing. The [Docs Layout](../../page/docs-layout/page.mdx) puts it in a column of its own on wide screens and in a bar on narrow ones.
 
 Pass `activeId` to mark the heading in view. `useActiveHeading` finds it as the page scrolls, or it can come from anywhere else. The links are plain `#id` anchors unless you pass `renderLink`.
 
-It is a `nav` named by its heading, `label` (“On this page”), over a list of links. The section in view has `aria-current="location"`.
+It is a `nav` named by its heading, `label` ("On this page"), over a list of links. The section in view has `aria-current="location"`.
 
 ## The compact bar
 
@@ -29,7 +29,7 @@ import { DemoTableOfContentsBar } from './demos/bar'
 
 With `kind="bar"` it is one line that names the section in view, and pressing it opens the whole list under it. The [Docs Layout](../../page/docs-layout/page.mdx) draws its `toc` as this bar below 1440 px, so you pass one element for both widths.
 
-Give the headings a `scroll-margin-block-start`, so that the one somebody jumps to isn’t hidden under the bar ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)). The list grows out of the bar by the [Outline Morph](../../foundations/outline-morph/page.mdx), which `morph={false}` turns off.
+Give the headings a `scroll-margin-block-start`, so that the one somebody jumps to isn't hidden under the bar ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)). The list grows out of the bar by the [Outline Morph](../../foundations/outline-morph/page.mdx), which `morph={false}` turns off.
 
 <DemoTableOfContentsBar />
 
@@ -53,15 +53,15 @@ import { DemoTableOfContentsScrollspy } from './demos/scrollspy'
 
 <Rule id="TABLE-OF-CONTENTS-1">**A page with three headings or more has one.** The pages of a site or an app go in a [Sidebar Nav](../sidebar-nav/page.mdx).</Rule>
 
-<Rule id="TABLE-OF-CONTENTS-2">**It lists the page’s own headings, in their order and their words.** `h2` at the top, `h3` and `h4` a step in under theirs. It is an ordered list.</Rule>
+<Rule id="TABLE-OF-CONTENTS-2">**It lists the page's own headings, in their order and their words.** `h2` at the top, and `h3` and `h4` a step in under theirs. It is an ordered list.</Rule>
 
 <Rule id="TABLE-OF-CONTENTS-3">**It looks like the sidebar, a size smaller.** A caps heading on a 44 px row, then links at the caption size on 44 px rows, hung on a hairline.</Rule>
 
 <Rule id="TABLE-OF-CONTENTS-4">**Marking a section moves nothing.** It takes a 3 px bar over the guide and bold, and every entry keeps room for its bold. The list never scrolls the page.</Rule>
 
-<Rule id="TABLE-OF-CONTENTS-5">**The bar names the section in view, on one line.** It is a box like a field’s, 40 px tall whichever section it names, and a long title is cut short. It starts with the first section, and changes as the page scrolls. A screen reader hears it from the bar, never as an announcement ([ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11)).</Rule>
+<Rule id="TABLE-OF-CONTENTS-5">**The bar names the section in view, on one line.** It is a box like a field's, 40 px tall whichever section it names, and a long title is cut short. It starts with the first section, and changes as the page scrolls. A screen reader hears it from the bar, never as an announcement ([ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11)).</Rule>
 
-<Rule id="TABLE-OF-CONTENTS-6">**The bar’s panel is a third of the window tall.** At least 240 px, and never more than the room below the bar. It opens with the section in view in the middle, marked and in focus.</Rule>
+<Rule id="TABLE-OF-CONTENTS-6">**The bar's panel is a third of the window tall.** At least 240 px, and never more than the room below the bar. It opens with the section in view in the middle, marked and in focus.</Rule>
 
 <Rule id="TABLE-OF-CONTENTS-7">**Following an entry closes the panel and puts focus on the heading.** Escape or a press outside puts it back on the bar.</Rule>
 

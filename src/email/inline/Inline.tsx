@@ -5,7 +5,7 @@ import { emailScope, expandItems } from '../../utils/email/expand'
 import { px, sizePx } from '../../utils/email/tokens'
 import type { StackGap } from '../stack/Stack'
 
-/** Props for Inline: the gap, the alignment and the narrow behavior. */
+/** Props for Inline: the gap, the alignment, and the narrow behavior. */
 export interface InlineProps {
   /** The space between items, a `--size-px-*` step. Default `2-5` (12 px, the gap of a row of buttons). */
   gap?: StackGap
@@ -19,8 +19,8 @@ export interface InlineProps {
 
 /**
  * Items at their own width in one row (email only): a row of buttons or
- * links, as a flex row with a gap lays them out on the web, built on React
- * Email's Row and Column. An email table can't wrap, so a row that might not
+ * links, as a flex row with a gap lays them out on the web. It is built on React
+ * Email's `Row` and `Column`. An email table can't wrap, so a row that might not
  * fit a phone takes `stack`.
  */
 export function Inline(props: InlineProps) {

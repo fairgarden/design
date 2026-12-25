@@ -1,0 +1,54 @@
+# Rule 8.11: a contraction takes its apostrophe.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'dont': 'don’t'
+  'doesnt': 'doesn’t'
+  'didnt': 'didn’t'
+  'isnt': 'isn’t'
+  'arent': 'aren’t'
+  'wasnt': 'wasn’t'
+  'werent': 'weren’t'
+  'hasnt': 'hasn’t'
+  'havent': 'haven’t'
+  'hadnt': 'hadn’t'
+  'wouldnt': 'wouldn’t'
+  'couldnt': 'couldn’t'
+  'shouldnt': 'shouldn’t'
+  'youre': 'you’re'
+  'youll': 'you’ll'
+  'youve': 'you’ve'
+  'theyre': 'they’re'
+  'theyll': 'they’ll'
+  'theyve': 'they’ve'
+  'weve': 'we’ve'
+  'thats': 'that’s'
+  'whats': 'what’s'
+  'theres': 'there’s'
+  'ive': 'I’ve'
+  '(?<!-)im': 'I’m'
+  '(?-i:\bIts(?=\s(?:an?|the|not(?!-)|been|going\sto)\s))': 'It’s'
+  '(?-i:(?<=[a-z,]\s)its(?=\s(?:an?|the|not(?!-)|been|going\sto)\s))': 'it’s'
+tests:
+  - name: fires
+    input: |
+      It doesnt matter that youre late.
+    contains:
+      - "Write 'doesn’t'"
+      - "Write 'you’re'"
+  - name: clean
+    input: |
+      It doesn’t matter that you’re late.
+    want: ''
+  - name: it is
+    input: |
+      Its a new day, and its not over.
+    contains:
+      - "Write 'It’s'"
+      - "Write 'it’s'"

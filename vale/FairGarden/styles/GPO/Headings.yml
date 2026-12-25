@@ -1,0 +1,33 @@
+# Rule 3.50: a heading inside the text is a sentence, so its first word and its
+# names take capitals. The title of the page itself is left alone, as it may be a
+# name. A person has to look, as a program knows few names: HeadingWords is sure.
+extends: capitalization
+message: "Write '%s' in sentence case."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: [heading.h2, heading.h3, heading.h4, heading.h5, heading.h6]
+match: $sentence
+threshold: 0.6
+vocab: true
+exceptions:
+  # A name in code, an abbreviation, a proper name.
+  - '[A-Z]?[a-z]+[A-Z]\w*'
+  - '[A-Z]{2,}s?'
+  - (?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?
+  - January|February|March|April|May|June|July|August|September|October|November|December
+  - American|English|French|Spanish|Chinese|Arabic|Hebrew|Federal|State
+  - New\sYork|Manhattan|Brooklyn|Queens|Bronx|Style\sManual
+tests:
+  - name: fires
+    input: |
+      ## How To Join The Garden
+    contains:
+      - "Write 'How To Join The Garden' in sentence case."
+  - name: clean
+    input: |
+      # FairGarden Membership System
+
+      ## How to join the garden with FairGarden
+
+      ## CardTitle and NFC tags
+    want: ''

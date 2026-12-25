@@ -80,7 +80,7 @@ type SliderThumbProps<Value extends number | readonly number[]> = Value extends 
 
 /**
  * Props for Slider: Base UI Slider.Root props plus the stepped and color
- * axes, the label, the value readout and the tick scale.
+ * axes, the label, the value readout, and the tick scale.
  */
 export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
   Omit<BaseSlider.Root.Props<Value>, 'children'> & {
@@ -96,12 +96,12 @@ export type SliderProps<Value extends number | readonly number[] = number | read
     /** The field label, above the track; title case up to about four words. */
     label?: React.ReactNode
     /**
-     * Formats the value readout at the right end of the label row, e.g. a
+     * Formats the value readout at the right end of the label row, such as a
      * unit or a derived rate in parentheses ("1M (≈24 WPM)"). Default: the
      * formatted values joined by " – ".
      */
     formatValue?: (formattedValues: readonly string[], values: readonly number[]) => React.ReactNode
-    /** `stepped` only: the major ticks. Default: `min`, the midpoint and `max`. */
+    /** `stepped` only: the major ticks. Default: `min`, the midpoint, and `max`. */
     marks?: readonly SliderMark[]
     /** `stepped` only: the minor tick spacing. Default `step`. */
     minorStep?: number
@@ -121,7 +121,7 @@ function percentOf(value: number, min: number, max: number) {
 
 /**
  * A Base UI Slider for approximate values where relative position
- * matters: an outlined track, a --primary12 indicator and a tall
+ * matters: an outlined track, a --primary12 indicator, and a tall
  * --role-halo thumb, with the value always shown in text. Exact values use
  * a Number Field. A range passes an array `value` / `defaultValue`.
  */

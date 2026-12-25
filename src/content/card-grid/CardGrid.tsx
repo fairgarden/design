@@ -60,11 +60,11 @@ type CardGridVariants = VariantProps<typeof cardGrid>
 /** The four grid builds. */
 export type CardGridKind = 'editorial' | 'compact' | 'block' | 'lead'
 
-/** Props for CardGrid: `section` props, `render`, the kind and the color axes. */
+/** Props for CardGrid: `section` props, `render`, the kind, and the color axes. */
 export type CardGridProps = useRender.ComponentProps<'section'> & {
   /**
    * Required. `editorial`: articles and programs, 1 → 2 → 3 columns.
-   * `compact`: species, products and team, 1 → 2 → 4 columns. `block`: the
+   * `compact`: species, products, and team, 1 → 2 → 4 columns. `block`: the
    * block-edge featured cards (1–3 per page, one card family), 1 → 2 → 3
    * columns with extra clearance for the heavy edge. `lead`: one lead card
    * across the grid, followed by Index Rows.
@@ -82,7 +82,7 @@ export type CardGridProps = useRender.ComponentProps<'section'> & {
   secondary?: CardGridVariants['secondary']
   /**
    * The module header, rendered in the header slot before the
-   * children: a `SectionHeader` props object (the section is then labelled
+   * children: a `SectionHeader` props object (the section is then labeled
    * by its heading), or any node, such as a `SectionHeader` element. Omit it
    * to compose `CardGridHeader` yourself.
    */

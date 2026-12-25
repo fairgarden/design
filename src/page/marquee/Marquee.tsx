@@ -67,7 +67,7 @@ type MarqueeVariants = VariantProps<typeof marquee>
 export type MarqueeField = 'forest' | 'leaf' | 'amber'
 
 interface MarqueeCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
-  /** The section's accessible name, e.g. "What we stand for". */
+  /** The section's accessible name, such as "What we stand for". */
   label: string
   /**
    * The phrases, each shown whole, separated by dots. Short brand phrases
@@ -82,7 +82,7 @@ interface MarqueeCommonProps extends Omit<React.ComponentPropsWithRef<'section'>
    */
   drawing?: React.ReactNode
   /**
-   * Primary Radix scale: the phrases, dots and rules. Never defaulted;
+   * Primary Radix scale: the phrases, dots, and rules. Never defaulted;
    * omitted, it inherits the scope or the field's defaults.
    */
   primary?: MarqueeVariants['primary']
@@ -124,7 +124,7 @@ function Dot() {
 }
 
 /**
- * The marquee band. It never scrolls, clips or animates: every
+ * The marquee band. It never scrolls, clips, or animates: every
  * phrase shows whole. In print the phrases print once, centered, between two
  * 1.5 pt rules, and the field's fill drops.
  */

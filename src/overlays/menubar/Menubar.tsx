@@ -37,7 +37,7 @@ import styles from './menubar.module.css'
  *   popups are portaled `white` scopes.
  * - Container: none; below --lg-n-above (the viewport tier of the page
  *   frame) the bar collapses into one "Menu" trigger whose popup lists the
- *   former menus as labelled groups.
+ *   former menus as labeled groups.
  * - Outline morph [D204]: on by default (`morph={false}` on the bar or a
  *   menu opts out). A press opens a menu with the trigger's ring (or box)
  *   growing into its popup, and Escape, a choice or an outside press
@@ -57,7 +57,7 @@ type MenubarVariants = VariantProps<typeof menubar>
 /** The page frame's --lg-n-above tier, restated for matchMedia. */
 const WIDE_QUERY = '(min-width: 1024px)'
 
-/** Inside the collapsed "Menu", each MenubarMenu renders as a labelled group. */
+/** Inside the collapsed "Menu", each MenubarMenu renders as a labeled group. */
 const CollapsedContext = React.createContext(false)
 
 /** The bar's `morph`, the default for each of its menus. */
@@ -65,13 +65,13 @@ const MorphContext = React.createContext(true)
 
 /** Props for Menubar: Base UI Menubar props plus the color axes and the collapsed label. */
 export type MenubarProps = BaseMenubar.Props & {
-  /** Primary Radix scale for the bar: triggers, rule, open bar and ring. Never defaulted. */
+  /** Primary Radix scale for the bar: triggers, rule, open bar, and ring. Never defaulted. */
   primary?: MenubarVariants['primary']
   /** Secondary Radix scale for the bar. Never defaulted. */
   secondary?: MenubarVariants['secondary']
   /**
    * The single trigger's label below --lg-n-above, where the menus collapse
-   * into one menu of labelled groups: "Menu". Title case.
+   * into one menu of labeled groups: "Menu". Title case.
    */
   collapsedLabel: React.ReactNode
   /** Props for the collapsed menu's popup. */
@@ -89,7 +89,7 @@ export type MenubarProps = BaseMenubar.Props & {
  * The bar (Base UI Menubar): --fgd-size-hit tall with a --border-size-1
  * --role-rule under it, holding `MenubarMenu`s. Below --lg-n-above it
  * collapses into one `collapsedLabel` trigger whose popup lists each menu
- * as a labelled group.
+ * as a labeled group.
  */
 export function Menubar(props: MenubarProps) {
   const {

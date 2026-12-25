@@ -86,7 +86,7 @@ const FeatureGridContext = React.createContext<FeatureGridContextValue>({
 })
 FeatureGridContext.displayName = 'FeatureGridContext'
 
-/** Props for FeatureGrid: `section` props, `render`, the kind and the color axes. */
+/** Props for FeatureGrid: `section` props, `render`, the kind, and the color axes. */
 export type FeatureGridProps = useRender.ComponentProps<'section'> & {
   /**
    * `icon` (default): block icon → serif heading → body, whitespace only.
@@ -98,7 +98,7 @@ export type FeatureGridProps = useRender.ComponentProps<'section'> & {
    */
   kind?: FeatureGridKind
   /**
-   * Primary Radix scale: numerals, headings, text, rules and the frame.
+   * Primary Radix scale: numerals, headings, text, rules, and the frame.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: FeatureGridVariants['primary']
@@ -109,7 +109,7 @@ export type FeatureGridProps = useRender.ComponentProps<'section'> & {
   secondary?: FeatureGridVariants['secondary']
   /**
    * The module header, rendered in the header slot before the
-   * children: a `SectionHeader` props object (the section is then labelled
+   * children: a `SectionHeader` props object (the section is then labeled
    * by its heading), or any node, such as a `SectionHeader` element. Omit it
    * to compose `FeatureGridHeader` yourself.
    */
@@ -321,7 +321,7 @@ export type FeatureGridLinkProps = Omit<LinkProps, 'kind'>
 
 /**
  * The cell's one link, inside `FeatureGridHeading`: a title Link whose
- * hit area stretches over the cell. Hover, focus and press underline the
+ * hit area stretches over the cell. Hover, focus, and press underline the
  * heading; the cell draws the focus ring.
  */
 export function FeatureGridLink(props: FeatureGridLinkProps) {

@@ -1,0 +1,19 @@
+extends: existence
+message: "Write 'Not recorded', or what is missing, in place of '%s'."
+link: https://design.fairgarden.org/system/voice#microcopy
+level: warning
+nonword: true
+tokens: ['\bN/A\b', '\bn/a\b', '\bTB[AD]\b']
+tests:
+  - name: fires
+    input: |
+      | Plot | Soil |
+      | --- | --- |
+      | 4 | N/A |
+    contains: "in place of 'N/A'"
+  - name: clean
+    input: |
+      | Plot | Soil |
+      | --- | --- |
+      | 4 | Not recorded |
+    want: ''
