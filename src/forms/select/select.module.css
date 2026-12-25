@@ -69,6 +69,12 @@
     text-overflow: ellipsis;
   }
 
+  .placeholder {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* A swatch before its name, in the trigger and in the list; the name is cut in the trigger and wraps in the list. */
   .swatched {
     display: flex;

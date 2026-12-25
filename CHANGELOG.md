@@ -10,7 +10,7 @@
 - A chosen `Radio` prints with its ●. Before, a browser that leaves backgrounds off paper, as most do unless told otherwise, printed it like the others ([#39](https://github.com/fairgarden/design/pull/39))
 - With backgrounds printed, the words on a solid `Button` or `Badge` and the marks of a `Radio`, a `Checkbox`, a `Stepper` and a `Calendar` no longer stand black on black ([#39](https://github.com/fairgarden/design/pull/39))
 - An empty `Select` or `DateField` prints an empty frame, not its placeholder. A textarea that comes with words prints them before the scripts have run too, not blank lines ([#39](https://github.com/fairgarden/design/pull/39))
-- `AmountPicker` shows its `label` once ([#39](https://github.com/fairgarden/design/pull/39))
+- `AmountPicker` prints the amount picked, and shows its `label` once ([#39](https://github.com/fairgarden/design/pull/39))
 - The `SelectionBar` counts as docked at the foot of the window: a toast stands on it, and it stands on an open `DockedPanel` ([#39](https://github.com/fairgarden/design/pull/39))
 - A `Button` that goes somewhere prints its address without `https://`, `www.` or tracking parameters, at any length, under its label where a line doesn't hold both ([#39](https://github.com/fairgarden/design/pull/39))
 - `data-print="long-form"` starts a sheet at every chapter but the first, also where each `h2` is in a `section` of its own. A `SectionHeader` takes its eyebrow along, and the headings of a `CTABlock`, a `Newsletter`, a `nav`, an `aside` or a `footer` start none ([#39](https://github.com/fairgarden/design/pull/39))

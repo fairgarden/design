@@ -261,6 +261,7 @@ export function AmountPicker(props: AmountPickerProps) {
         ))}
         <Toggle value={OTHER}>{otherLabel}</Toggle>
       </ToggleGroup>
+      {preset ? <p className={styles.printed}>{money(value)}</p> : null}
       {other ? (
         <CurrencyField
           className={styles.other}

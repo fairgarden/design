@@ -70,6 +70,15 @@ test('an amount is checked as somebody leaves it, and then as it changes', async
   await expect(dues).not.toHaveAttribute('aria-invalid', 'true')
 })
 
+test('the amount picked prints in place of the buttons', async ({ page }) => {
+  const preview = await openPreview(page)
+  const printed = preview.getByRole('paragraph').filter({ hasText: /^\$50$/, visible: true })
+  await expect(printed).toHaveCount(0)
+  await page.emulateMedia({ media: 'print' })
+  await expect(printed).toHaveCount(1)
+  await expect(preview.getByRole('button', { name: '$50' })).toHaveCount(0)
+})
+
 test('gift makes an OpenGraph image', { tag: '@og' }, async ({ page }) => {
   await expectOpenGraph(page)
 })

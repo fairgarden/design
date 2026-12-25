@@ -1,8 +1,13 @@
 /*
  * Currency Field and Amount Picker (§10.25) [D232]. Parts: field, symbol
  * (the Input's affix), picker (the Fieldset), amounts (the Toggle Group),
- * other. Colors are role variables only.
+ * other, printed (the amount picked, on paper alone). Colors are role
+ * variables only.
  */
+
+.printed {
+  composes: typeData from '../../utils/type.module.css';
+}
 
 @layer base {
   .field {
@@ -28,5 +33,19 @@
 
   .other {
     max-inline-size: 24ch;
+  }
+
+  .printed {
+    display: none;
+    margin: 0;
+  }
+}
+
+@layer print {
+  @media print {
+    /* Toggles are for the screen, so the amount picked stands in their place. */
+    .printed {
+      display: block;
+    }
   }
 }

@@ -3,6 +3,7 @@ declare const styles: {
   readonly "field": string;
   readonly "other": string;
   readonly "picker": string;
+  readonly "printed": string;
   readonly "symbol": string;
 };
 export = styles;
