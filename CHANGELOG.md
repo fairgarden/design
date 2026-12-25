@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.13
+
 ## 0.1.0-alpha.12
 
 - In Chrome on Android, what is docked at the foot of the window stands clear of Touch to Search while words are selected: a phone's `TextToolbar`, a `DockedPanel`, a `SelectionBar`, a toast, and a bar of your own that reads `--fgd-docked-foot`. A tap on marked words no longer starts a search ([#49](https://github.com/fairgarden/design/pull/49))
