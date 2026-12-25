@@ -1,6 +1,6 @@
 import path from 'node:path'
-import { devices, test, expect, type Page } from '@playwright/test'
-import { selectByTouch, selectWords, wordsAt } from '../../../../../selecting'
+import { devices, test, expect, type Locator, type Page } from '@playwright/test'
+import { asChromeOnAndroid, selectByTouch, selectWords, TOUCH_TO_SEARCH, wordsAt } from '../../../../../selecting'
 
 const route = `/preview${path
   .dirname(import.meta.filename)
@@ -79,13 +79,13 @@ for (const dir of ['ltr', 'rtl'] as const) {
   })
 }
 
-test('the column is kept from the first paint, so 40 rem of text is what it is with the panel shut too', async ({ page }) => {
+test('the column is kept from the first paint, so the text is as wide with the panel shut as with it open', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await open(page)
   const { width } = (await page.locator('main article').boundingBox())!
-  // The window less its scrollbar's room, the margins, two columns of 240 px and the gaps.
+  // The window less its scrollbar's room, the margins, two columns of 240 px and the gaps, and what the buttons beside the words lack in the last.
   const across = () => page.evaluate(() => Math.round(document.body.getBoundingClientRect().width))
-  expect(Math.round(width)).toBe((await across()) - 640)
+  expect(Math.round(width)).toBe((await across()) - 640 - 32)
   // From 1440 px of room it is all of a text page's 48 rem.
   await page.setViewportSize({ width: 1500, height: 800 })
   await expect.poll(async () => Math.round((await page.locator('main article').boundingBox())!.width)).toBe(768)
@@ -104,15 +104,134 @@ test('on a page that keeps no column for it, it lies over the end of the page', 
   expect(await places(page)).toEqual(before)
 })
 
-test('from 1440 px it stands over the contents, which are back once it is shut', async ({ page }) => {
+test('from 1440 px it has the column of the contents, which take the sidebar’s until it is shut', async ({ page }) => {
   await page.setViewportSize({ width: 1500, height: 800 })
   await open(page)
   const contents = page.getByRole('navigation', { name: 'Contents' })
-  await expect(contents).toBeVisible()
+  const pages = page.getByRole('navigation', { name: 'Garden' })
+  const [at, sidebar, before] = [await contents.boundingBox(), await pages.boundingBox(), await places(page)]
+  const open3 = () => threadOn(page, 'Section 3').click()
+  for (const [take, giveBack] of [
+    [open3, () => page.keyboard.press('Escape')],
+    [() => all(page).click(), () => all(page).click()],
+  ]) {
+    await take()
+    await expect(pages).toBeHidden()
+    await expect(contents).toBeVisible()
+    const now = (await contents.boundingBox())!
+    expect([now.x, now.y]).toEqual([sidebar!.x, sidebar!.y])
+    expect(await places(page)).toEqual(before)
+    await giveBack()
+    await expect(pages).toBeVisible()
+    expect(await contents.boundingBox()).toEqual(at)
+  }
+})
+
+/** The button that shows every comment, and the notes it shows. */
+const all = (page: Page) => page.getByRole('button', { name: 'All Comments' })
+const noteOf = (page: Page, author: string) => page.locator('[data-fgd-note]').filter({ hasText: author })
+
+/** Whose note is seen where a point of one note is. */
+const onTopAt = (note: Locator, down: number) =>
+  note.evaluate((element, y) => {
+    const { left, top, width } = element.getBoundingClientRect()
+    return document.elementFromPoint(left + width / 2, top + y)?.closest('[data-fgd-note]')?.getAttribute('data-fgd-note')
+  }, down)
+
+for (const dir of ['ltr', 'rtl'] as const) {
+  test(`every comment stands beside its paragraph, in the column kept for a panel, ${dir}`, async ({ page }) => {
+    for (const width of [1280, 1440, 1700]) {
+      await page.setViewportSize({ width, height: 1000 })
+      await open(page, dir)
+      const [before, button] = [await places(page), await all(page).boundingBox()]
+      await all(page).click()
+      expect(await places(page), `${width} px: no word has moved`).toEqual(before)
+      expect((await all(page).boundingBox())!.width, `${width} px: as wide pressed as not`).toBe(button!.width)
+      const at = await page.evaluate(() => {
+        const rtl = getComputedStyle(document.documentElement).direction === 'rtl'
+        const { left, right } = document.querySelector('[data-fgd-panel-area]')!.getBoundingClientRect()
+        const body = document.body.getBoundingClientRect()
+        return {
+          notes: [...document.querySelectorAll('[data-fgd-margin-notes]')].map((note) => {
+            const box = note.getBoundingClientRect()
+            return [rtl ? left - box.right : box.left - right, box.width, box.top - note.parentElement!.getBoundingClientRect().top].map(Math.round)
+          }),
+          past: [...document.querySelectorAll('[data-fgd-note]')].some((note) => note.getBoundingClientRect().right > body.right || note.getBoundingClientRect().left < body.left),
+        }
+      })
+      // After the buttons, 52 px, and half the gap, which is where the contents' column begins.
+      expect(at, `${width} px`).toEqual({ notes: [[72, 240, 0], [72, 240, 0], [72, 240, 0]], past: false })
+    }
+  })
+}
+
+test('notes that lie on each other come to the front one by one: by a press on one, on its words, or on the count', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await open(page)
+  await all(page).click()
+  const [ana, nora] = [noteOf(page, 'Ana Díaz'), noteOf(page, 'Nora Kim')]
+  const words = (id: string) => page.locator(`mark[data-fgd-marks="${id}"]`).first()
+  // How far down the first the second begins; and it is on top of it there.
+  const lap = (await nora.boundingBox())!.y - (await ana.boundingBox())!.y + 10
+  expect(lap).toBeLessThan((await ana.boundingBox())!.height)
+  expect(await onTopAt(ana, lap)).toBe('comment-remote')
+
+  await ana.click({ position: { x: 100, y: 20 } })
+  expect(await onTopAt(ana, lap)).toBe('comment-notice')
+  const deep = await words('comment-notice').evaluate((mark) => getComputedStyle(mark).backgroundColor)
+  await expect(words('comment-remote')).not.toHaveCSS('background-color', deep)
+
+  // Its words, or the count beside them, as the panel is opened where there are no notes.
+  await words('comment-remote').click({ position: { x: 20, y: 8 } })
+  expect(await onTopAt(ana, lap)).toBe('comment-remote')
+  await expect(words('comment-remote')).toHaveCSS('background-color', deep)
+  await expect(words('comment-notice')).not.toHaveCSS('background-color', deep)
   await threadOn(page, 'Section 3').click()
-  await expect(contents).toBeHidden()
+  await expect(ana).toBeFocused()
+  expect(await onTopAt(ana, lap)).toBe('comment-notice')
+  await expect(panel(page)).toBeHidden()
+
+  // It stays there once somebody goes on to something else, and its words are not left lit once it is gone.
+  await page.getByRole('heading', { level: 1 }).click()
+  expect(await onTopAt(ana, lap)).toBe('comment-notice')
+  await all(page).click()
+  await expect(ana).toHaveCount(0)
+  await expect(words('comment-notice')).not.toHaveCSS('background-color', deep)
+})
+
+test('a note is reached and brought to the front by keyboard, and opens its thread in the panel and takes focus back', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await open(page)
+  await all(page).focus()
+  await page.keyboard.press('Enter')
+  await expect(all(page)).toHaveAttribute('aria-pressed', 'true')
+  await threadOn(page, 'Section 3').focus()
+  await page.keyboard.press('Tab')
+  const answers = page.getByRole('group', { name: 'Comments on Section 3' }).getByRole('button', { name: '1 Reply' })
+  await expect(answers).toBeFocused()
+  expect(await onTopAt(noteOf(page, 'Ana Díaz'), 100)).toBe('comment-notice')
+  await page.keyboard.press('Enter')
+  await expect(panel(page)).toContainText('Maya Ortiz')
+  // Under the panel nothing is left to tab to.
+  await expect(page.getByRole('group', { name: /^Comments on/ })).toHaveCount(0)
   await page.keyboard.press('Escape')
-  await expect(contents).toBeVisible()
+  await expect(panel(page)).toBeHidden()
+  await expect(answers).toBeFocused()
+})
+
+test('on a window with no column for them there is no button, and a comment is read in the panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page)
+  await all(page).click()
+  await expect(noteOf(page, 'Ana Díaz')).toBeVisible()
+  // Made narrower with every comment showing.
+  await page.setViewportSize({ width: 1279, height: 900 })
+  await expect(all(page)).toBeHidden()
+  await expect(noteOf(page, 'Ana Díaz')).toBeHidden()
+  await threadOn(page, 'Section 3').click()
+  await expect(panel(page)).toContainText('Ana Díaz')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#article-4-3 [data-add]')).toBeFocused()
 })
 
 test('what it holds can be read to its end in a low window, under the header', async ({ page }) => {
@@ -286,13 +405,119 @@ test.describe('on a phone', () => {
   })
 })
 
+test.describe('on a phone, in Chrome', () => {
+  test.use({ viewport: devices['Pixel 7'].viewport, hasTouch: true, isMobile: true })
+
+  /** How far an element ends over the window's foot. */
+  const under = (target: Locator) => target.evaluate((element) => Math.round(window.innerHeight - element.getBoundingClientRect().bottom))
+
+  test('all that is docked stands on Touch to Search, and comes down as somebody writes', async ({ page }) => {
+    await asChromeOnAndroid(page)
+    await open(page)
+    await threadOn(page, 'Section 3').tap()
+    await expect(panel(page)).toBeVisible()
+    expect(await under(panel(page))).toBe(0)
+
+    await selectByTouch(page, 'constitutes a quorum')
+    const bar = page.getByRole('toolbar', { name: 'Selected words' }).locator('xpath=..')
+    await expect(bar).toBeVisible()
+    expect(await under(panel(page))).toBe(TOUCH_TO_SEARCH)
+    const [over, on] = await Promise.all([bar, panel(page)].map((element) => element.evaluate((node) => [node.getBoundingClientRect().top, node.getBoundingClientRect().bottom].map(Math.round))))
+    expect(over[1]).toBe(on[0])
+    expect(await page.evaluate(() => Number.parseFloat(document.documentElement.style.getPropertyValue('--fgd-docked-foot')))).toBe(on[1] - over[0] + TOUCH_TO_SEARCH)
+
+    // The browser drops the words, and its bar with them, as focus goes to the box.
+    await page.getByRole('button', { name: 'Comment', exact: true }).tap()
+    await expect(panel(page)).toHaveAccessibleName('New comment')
+    await expect(panel(page).getByRole('textbox')).toBeFocused()
+    expect(await under(panel(page))).toBe(0)
+  })
+
+  test('words in the panel stay under the finger that selects them', async ({ page }) => {
+    await asChromeOnAndroid(page)
+    await open(page)
+    await threadOn(page, 'Section 3').tap()
+    const words = panel(page).locator('p').last()
+    await expect(words).toBeVisible()
+    const select = () => words.evaluate((element) => document.getSelection()!.selectAllChildren(element))
+    const client = await page.context().newCDPSession(page)
+    const { x, y } = (await words.boundingBox())!
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x + 10, y: y + 10 }] })
+    await select()
+    await page.waitForTimeout(300)
+    expect(await under(panel(page))).toBe(0)
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    // As the phone leaves it, once the finger has lifted.
+    await select()
+    await expect.poll(() => under(panel(page))).toBe(TOUCH_TO_SEARCH)
+  })
+
+  test('a tap on marked words is no search: Chrome passes over what can have focus', async ({ page }) => {
+    await open(page)
+    await expect(page.locator('#article-4-3 mark').first()).toHaveAttribute('tabindex', '-1')
+  })
+})
+
+for (const width of [360, 820, 1280]) {
+  test(`what stands beside a paragraph hangs in the page's margin, the count under the way to comment, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await open(page)
+    const at = await page.locator('#article-4-3').evaluate((row) => {
+      const [words, aside] = [...row.children].map((element) => element.getBoundingClientRect())
+      const icons = [...row.children[1].querySelectorAll('svg')].map((icon) => icon.getBoundingClientRect())
+      const page = row.closest('[data-fgd-panel-area]')!.getBoundingClientRect()
+      return { words: words.right, aside: [aside.left, aside.right], icons: icons.map(({ left, top }) => [Math.round(left), Math.round(top)]), end: page.right }
+    })
+    // Its room begins where the words end. On a phone that is the page's margin, and what that has not; from 768 px all of it is past the page.
+    const margin = { 360: 24, 820: 52, 1280: 52 }[width]!
+    expect(at.aside[0]).toBeCloseTo(at.words, 0)
+    expect(at.aside[1]).toBeCloseTo(at.end + margin, 0)
+    expect(at.end - at.words).toBeCloseTo(52 - margin, 0)
+    // One under the other, in line.
+    expect(at.icons).toHaveLength(2)
+    expect(at.icons[1][0]).toBe(at.icons[0][0])
+    expect(at.icons[1][1] - at.icons[0][1]).toBeGreaterThanOrEqual(32)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+}
+
+test('from 768 px the headings and the lines end where the words do, and only the buttons are past that', async ({ page }) => {
+  const ends = () =>
+    page.evaluate(() => {
+      const end = (element: Element) => Math.round(element.getBoundingClientRect().right)
+      const row = document.querySelector('[data-fgd-text-toolbar]')!
+      // The line under the toolbar: its edge, or one drawn in it while it is over what hangs in the margin.
+      const line = getComputedStyle(row, '::after')
+      const contents = [...document.querySelectorAll('main nav button')].filter((one) => one.checkVisibility())
+      const place = document.querySelector('#article-4-3')!
+      return {
+        ends: [...document.querySelectorAll('h1, h2'), place.children[0], ...contents].map(end).concat(line.content === 'none' ? end(row) : end(row) - parseFloat(line.right)),
+        buttons: end(place.children[1]),
+        row: end(row),
+        window: document.body.getBoundingClientRect().right,
+      }
+    })
+  for (const width of [768, 820, 1100, 1280, 1440, 1700]) {
+    await page.setViewportSize({ width, height: 844 })
+    await open(page)
+    const rest = await ends()
+    expect(new Set(rest.ends).size, `${width} px: ${rest.ends}`).toBe(1)
+    expect(rest.buttons, `${width} px`).toBe(rest.ends[0] + 52)
+    expect(rest.buttons, `${width} px`).toBeLessThanOrEqual(rest.window)
+    await selectWords(page, 'A majority', 'directors in')
+    await expect(page.locator('[data-fgd-text-toolbar="active"]')).toBeAttached()
+    // The row covers the buttons as they go under it, and its line is no longer than before.
+    expect(await ends(), `${width} px, with words selected`).toEqual({ ...rest, row: rest.buttons })
+  }
+})
+
 test('in large text on a phone the box to write in is seen as the panel opens, and all of the panel can be read', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const client = await page.context().newCDPSession(page)
   await client.send('Page.setFontSizes', { fontSizes: { standard: 48, fixed: 39 } })
   await open(page)
   const scrolled = async () => page.evaluate(() => window.scrollY)
-  await page.locator('#article-4-4').getByRole('link').click()
+  await page.locator('#article-4-4 [data-add]').click()
   const box = panel(page).getByRole('textbox', { name: 'Your comment' })
   await expect(box).toBeFocused()
   // Its top at the least: three lines this large are more than there is.
@@ -374,6 +599,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await threadOn(page, 'Section 3').click()
         await expect(panel(page)).toBeVisible()
         await expect(page).toHaveScreenshot(`review-open-${width}-${colorScheme}.png`)
+        if (width < 1280) return
+        await page.keyboard.press('Escape')
+        await all(page).click()
+        await threadOn(page, 'Section 3').click()
+        await expect(page).toHaveScreenshot(`review-all-${width}-${colorScheme}.png`)
       })
     })
   }

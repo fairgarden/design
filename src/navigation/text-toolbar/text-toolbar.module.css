@@ -3,8 +3,8 @@
  * TextToolbar.tsx. Parts: base (the row at the top of the text; on a phone
  * the hint's place in it), bar (the tools; on a phone the bar at the window's
  * foot, with the status), tools (the Toolbar), said (hint and status, one on
- * the other), hint, status, announcer (heard only), noScript (in its place
- * where scripting is off). State: active.
+ * the other), hint, status, announcer (heard only), end (what is for all of
+ * the text), noScript (in its place where scripting is off). State: active.
  *
  * Nothing in the page moves for it: from --md-n-above its row is always
  * there, one height, and sticks once there are words to act on; below, the
@@ -38,7 +38,8 @@
     clip-path: inset(50%);
   }
 
-  .noScript {
+  .noScript,
+  .end {
     display: none;
   }
 
@@ -113,7 +114,7 @@
   /*
    * From --md-n-above: a row at the top of the text, as tall as the App
    * Layout's strip of contents, whose place it takes at the window's top. It
-   * runs over the page's safe margins there, as the strip does. The tools
+   * runs on there over what hangs off the page's end. The tools
    * never shrink: where a few words don't fit beside them, in larger text or
    * after many tools, those go under them.
    */
@@ -147,6 +148,11 @@
       align-items: center;
       min-inline-size: 0;
     }
+
+    .end {
+      flex: none;
+      display: flex;
+    }
   }
 }
 
@@ -179,8 +185,19 @@
     .active {
       position: sticky;
       inset-block-start: 0;
-      margin-inline: calc(-1 * var(--fgd-page-safe-margin, 0px));
-      padding-inline: var(--fgd-page-safe-margin, 0px);
+      margin-inline-end: calc(-1 * var(--fgd-page-hang, 0px));
+      padding-inline-end: var(--fgd-page-hang, 0px);
+      padding-block-end: calc(var(--size-px-1) + var(--border-size-1));
+      border-block-end-width: 0;
+    }
+
+    /* Its line stays as wide as the text: what hangs off that goes under the row, and only the row's ground is past the end. */
+    .active::after {
+      content: '';
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0 var(--fgd-page-hang, 0px);
+      border-block-end: var(--border-size-1) solid var(--role-rule);
     }
 
     /* The status stands where the hint did. */

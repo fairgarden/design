@@ -17,7 +17,7 @@ const src = path.join(import.meta.dirname, '../src')
 const HANGS = /^calc\(env\(safe-area-inset-bottom, 0px\) - var\(--fgd-safe-block-end-max\)( \+ var\(--fgd-docked-panel, 0px\))?\)$/
 
 /** The most there can be, less what a bar stands on: on a panel it is not at the screen's edge [D281]. */
-const ON_ANOTHER = /^max\(0px, calc\(var\(--fgd-safe-block-end-max\) - var\(--fgd-docked-(foot|panel), 0px\)\)\)$/
+const ON_ANOTHER = /^max\(0px, calc\(var\(--fgd-safe-block-end-max\) - var\(--fgd-docked-(foot|panel|browser), 0px\)\)\)$/
 
 /** Every bar docked at the foot of a page that scrolls, by the rule it docks in: `[offset's rule, padding's rule]`. */
 const docked = {

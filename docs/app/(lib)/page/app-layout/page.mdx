@@ -144,7 +144,7 @@ A page that is a document takes its contents in `toc`: a [Table of Contents](../
 
 ## A panel beside the page
 
-What people said of some words, or anything else about the page that leaves it in use, goes in a [Docked Panel](../../overlays/docked-panel/page.mdx). Render it anywhere in the page, and the layout gives it its place. From 1280 px that is the last column, over the contents where there are any. Below that it is at the foot of the window, from the sidebar to its end.
+What people said of some words, or anything else about the page that leaves it in use, goes in a [Docked Panel](../../overlays/docked-panel/page.mdx). Render it anywhere in the page, and the layout gives it its place. From 1280 px that is the last column. Where the contents have that column, they take the sidebar's place until the panel closes. Below that it is at the foot of the window, from the sidebar to its end.
 
 A page with an [Annotated Text](../../content/annotated-text/page.mdx) keeps that column free from the start, so the panel moves no word as it opens. Any other page has its whole width, and the panel lies over its end.
 
@@ -191,6 +191,7 @@ The layout sets these for anything inside it. Each is a length.
 | Property | What it is |
 | --- | --- |
 | `--fgd-page-safe-margin` | The margin at each side of the page. The Navigation Bar, the drawer, and File Tabs read it too |
+| `--fgd-page-hang` | How far something can hang off the page's end: the margin. On a page with an Annotated Text it is 52 px from 768 px, and the page is narrower by what the margin lacks |
 | `--fgd-page-width` | How wide the page can be. Yours to set |
 | `--fgd-page-header` | How far down the header ends. With a Navigation Bar of one row: 63 px, and 71 px from 1024 px. Without a `header`: 1 px. Inside a page ground of your own, such as the body's, 1 px more |
 | `--fgd-page-pinned` | How much is pinned at the top of the window: the line of contents, or 0. Something `sticky` in the page starts under it |
@@ -222,7 +223,7 @@ That is where scripting is turned off. Where it is on and the scripts haven't lo
 
 <Rule id="APP-LAYOUT-1">**Every page of an app is in the same App Layout.** The header and the sidebar stay as they are from page to page, and only the page between the margins changes.</Rule>
 
-<Rule id="APP-LAYOUT-2">**The page has one margin, the same on both sides.** Only a ⋮ may hang in it, off the end of what it belongs to. Nothing else there can be pressed. To leave it room the margin is never under 24 px, an exception to [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) on a window narrower than 480 px.</Rule>
+<Rule id="APP-LAYOUT-2">**The page has one margin, the same on both sides.** Only two things may hang in it, off the end of what they belong to: a ⋮, and the buttons to comment on a paragraph. The page's lines and headings end where its words do. Nothing else there can be pressed. To leave it room the margin is never under 24 px, an exception to [LAYOUT-3](../../system/layout/page.mdx#LAYOUT-3) on a window narrower than 480 px.</Rule>
 
 <Rule id="APP-LAYOUT-3">**A step has no sidebar and no menu.** It is one column 30 units wide, in the middle, under a header with the logo alone. There is nothing to wander off to.</Rule>
 
@@ -234,7 +235,9 @@ That is where scripting is turned off. Where it is on and the scripts haven't lo
 
 <Rule id="APP-LAYOUT-7">**A panel beside the page moves no word as it opens.** It has the last column from 1280 px, which a page people comment on keeps free from the start. Below that it is at the foot of the window.</Rule>
 
-<Rule id="APP-LAYOUT-8">**On paper only the page is left, across the whole sheet.** The sidebar, the contents, the panel and a stand-in don't print, and the header is no more than its logo.</Rule>
+<Rule id="APP-LAYOUT-8">**What takes the contents' column sends the contents to the sidebar's.** That is a panel, or every comment at once. Somebody who reads comments needs their place in the document more than the app's other pages. Both are back as it closes.</Rule>
+
+<Rule id="APP-LAYOUT-9">**On paper only the page is left, across the whole sheet.** The sidebar, the contents, the panel and a stand-in don't print, and the header is no more than its logo.</Rule>
 
 </Rules>
 

@@ -71,3 +71,16 @@ export async function selectByTouch(page: Page, words: string) {
     throw new Error(`No text on the page has “${wanted}”`)
   }, words)
 }
+
+/** Makes a page take the browser for Chrome on Android, whose Touch to Search it keeps clear of. Before the page is opened. */
+export async function asChromeOnAndroid(page: Page) {
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'userAgentData', {
+      configurable: true,
+      get: () => ({ platform: 'Android', mobile: true, brands: [{ brand: 'Chromium', version: '143' }, { brand: 'Google Chrome', version: '143' }] }),
+    })
+  })
+}
+
+/** How tall Touch to Search is at its tallest. */
+export const TOUCH_TO_SEARCH = 110

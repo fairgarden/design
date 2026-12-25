@@ -34,13 +34,15 @@ for (const width of [360, 1000]) {
           .map((place) => {
             const [words, aside] = [place.children[0], place.children[1]].map((element) => element.getBoundingClientRect())
             const control = place.children[1].firstElementChild!.getBoundingClientRect()
-            const lines = place.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(place.children[0]).lineHeight)
+            const line = Number.parseFloat(getComputedStyle(place.children[0]).lineHeight)
+            const lines = place.getBoundingClientRect().height / line
             return {
               words: words.width,
               // As tall as its lines, and no taller for its control.
               extra: Math.abs(lines - Math.round(lines)),
               inside: control.left >= aside.left - 1 && control.right <= aside.right + 1,
-              level: Math.abs((control.top + control.bottom) / 2 - (aside.top + aside.bottom) / 2),
+              // On the first line.
+              level: Math.abs((control.top + control.bottom) / 2 - (words.top + line / 2)),
             }
           })
       )
@@ -60,7 +62,7 @@ test('in large text on a phone what stands beside a paragraph is under it, and t
   await client.send('Page.setFontSizes', { fontSizes: { standard: 48, fixed: 39 } })
   await page.goto(route)
   const row = preview(page).locator('#section-4')
-  const [words, link, all] = await Promise.all([row.locator('p').boundingBox(), row.getByRole('link').boundingBox(), row.boundingBox()])
+  const [words, link, all] = await Promise.all([row.locator('p').boundingBox(), row.getByRole('link').first().boundingBox(), row.boundingBox()])
   expect(words!.width).toBeCloseTo(all!.width, 0)
   expect(link!.y).toBeGreaterThanOrEqual(words!.y + words!.height - 1)
 })

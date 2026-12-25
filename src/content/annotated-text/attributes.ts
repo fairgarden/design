@@ -11,6 +11,9 @@ export const PARAGRAPH = 'data-fgd-paragraph'
 /** On anything in a paragraph that is no part of its text, such as words only read out: `data-fgd-aside`. */
 export const ASIDE = 'data-fgd-aside'
 
+/** On a note beside the text, the id of the mark it is about: `data-fgd-note` (MarginNotes.tsx). */
+export const NOTE = 'data-fgd-note'
+
 /** Says that an element holds a text people can select words of. Its name is what a range gives back as its `source`. */
 export const textSource = (name: string) => ({ [TEXT]: name })
 

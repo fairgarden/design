@@ -51,6 +51,10 @@ status={(range) => (range !== null && range.last > range.first + 1 ? 'That is to
 
 In an [App Layout](../../page/app-layout/page.mdx) it takes the place of the line of contents while words are selected. In larger text, or beside many tools, the hint and the status go under the tools.
 
+**Chrome on Android has a bar of its own there.** Touch to Search comes to the foot of the window with every selection, over the page, and a page can neither turn it off nor see it. So in that browser the toolbar stands 110 px higher while words are selected, and so does everything else that is docked ([OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4)). Somebody who has turned Touch to Search off sees the page under it.
+
+What is for the whole text and not for selected words goes in `end`, at the other end of the row from 768 px: the button that shows [every comment](../../content/annotated-text/page.mdx#every-comment-at-once), say.
+
 ## Several
 
 import { DemoTextToolbarSeveral } from './demos/several'

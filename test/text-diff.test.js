@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup as render } from 'react-dom/server'
 
+import { MarginNote, MarginNotes } from '../src/content/annotated-text/index.ts'
 import { diffText, rowText, TextDiff } from '../src/content/text-diff/index.ts'
 
 /** A row as a line of text: [-deleted-] and {+inserted+}. */
@@ -200,6 +201,18 @@ test('what stands beside a paragraph is there by its number, in a fold too, and 
     places.map((place) => place.replace(/<div id="(l-\d)".*<div class="aside">(.*)<\/div><\/div>/, '$1:$2')),
     ['l-1:1', 'l-2:', 'l-3:3', 'l-4:']
   )
+})
+
+test('what was said of a paragraph is in its place, beside the asides or alone', () => {
+  const rows = diffText('A.\n\nB.', 'A.\n\nB, as amended.')
+  const notes = [null, h(MarginNotes, { label: 'Comments on B' }, h(MarginNote, { about: 'b' }, 'Why?'))]
+  const drawn = (props) => render(h(TextDiff, { rows, rowIdPrefix: 'l', notes, ...words, ...props }))
+  for (const html of [drawn(), drawn({ asides: ['1', '2'] })]) {
+    assert.match(html, /<div id="l-2" class="place">.*<div role="group" aria-label="Comments on B" data-fgd-margin-notes="".*<div tabindex="-1" data-fgd-note="b".*Why\?<\/div><\/div><\/div>/)
+    assert.equal(html.match(/data-fgd-margin-notes/g).length, 1)
+  }
+  // It takes no room from the words, which an aside does.
+  assert.doesNotMatch(drawn(), /withAsides|class="aside"/)
 })
 
 test('a paragraph somebody marked stays in view, and what is around it', () => {

@@ -6,7 +6,7 @@
  * side that lacks a paragraph), paragraph, deleted (`del`; `replaced` when
  * its insertion follows at once, `markRunsOn` when a mark goes on into that),
  * inserted (`ins`), place (a paragraph and
- * what is beside it), aside, withAsides (the root's), fold (a Collapsible,
+ * what is beside it), aside, withAsides (the root's, with how wide that is), fold (a Collapsible,
  * §10.13) and foldPanel. A change is a line on its words (struck or
  * double-underlined), never a fill: it reads in one ink, in print and under
  * forced colors [D15]. Colors are role variables only.
@@ -77,34 +77,75 @@
 
   /*
    * A paragraph and the place beside it: one width for all of them, whatever
-   * is in it, so the words don't move when something comes. What is there is
-   * centred on the paragraph's first line and makes no row taller.
+   * is in it, so the words don't move when something comes. It has room for
+   * a control, or an icon and two figures, and hangs off the page's end by
+   * all that has room there (App Layout, --fgd-page-hang), as the ⋮ of File
+   * Tabs does. Only the rest is taken from the words.
    */
-  .place {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--fgd-text-diff-aside, calc(4.5 * var(--fgd-rem)));
-    column-gap: var(--size-px-2);
+  .withAsides {
+    --text-diff-aside: var(--fgd-text-diff-aside, calc(var(--fgd-size-hit) + var(--size-px-2)));
+    --text-diff-reach: max(0px, calc(var(--text-diff-aside) - var(--fgd-page-hang, 0px)));
   }
 
+  /* What is said of it, in the column beside the page (Margin Notes), is placed by it. */
+  .place {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--text-diff-reach, 0px);
+  }
+
+  /*
+   * One under another, each --size-px-7 tall at least: the first, an icon
+   * Button of that size, is centred on the paragraph's first line, and alone
+   * it makes no row taller. Its hit area begins where the words end. A
+   * second has the next line, so with one a paragraph is two lines tall at
+   * least, and starts under the icon in the first.
+   */
   .aside {
-    display: flex;
+    /* How far a control's box is over the line it is centred on. */
+    --text-diff-rise: calc((var(--size-px-7) - 1lh) / 2);
+
+    display: grid;
+    grid-auto-rows: minmax(var(--size-px-7), auto);
+    align-content: start;
     align-items: center;
-    justify-content: flex-end;
-    gap: var(--size-px-1);
-    block-size: 1lh;
+    justify-items: start;
+    row-gap: var(--size-px-1);
+    box-sizing: border-box;
+    inline-size: var(--text-diff-aside);
+    block-size: calc(1lh + var(--text-diff-rise));
+    margin-block-start: calc(-1 * var(--text-diff-rise));
+    padding-inline-start: calc((var(--fgd-size-hit) - var(--size-px-7)) / 2);
     white-space: nowrap;
     user-select: none;
   }
 
-  /* In large text there is no room beside the words: what goes with a paragraph is under it. */
+  .aside > * + * {
+    margin-inline-start: var(--size-px-2);
+  }
+
+  .aside:has(> :nth-child(2)) {
+    block-size: calc(2lh + var(--text-diff-rise));
+  }
+
+  .aside:has(> :nth-child(3)) {
+    block-size: auto;
+  }
+
+  /* In large text there is no room beside the words: what goes with a paragraph is under it, in a row. */
   @container (width < 12em) {
     .place {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .aside {
-      justify-content: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--size-px-1) var(--size-px-3);
+      inline-size: auto;
       block-size: auto;
+      margin-block-start: 0;
+      padding-inline-start: 0;
     }
   }
 
@@ -156,7 +197,7 @@
 
   /* Beside a split row, on the first line of its versions. */
   .split .aside {
-    margin-block-start: var(--size-px-3);
+    margin-block-start: calc(var(--size-px-3) - var(--text-diff-rise));
   }
 
   .split .row + .row,
@@ -181,7 +222,7 @@
 
     /* The labels stand over the versions, not over what is beside them. */
     .split.withAsides .head {
-      padding-inline-end: calc(var(--fgd-text-diff-aside, calc(4.5 * var(--fgd-rem))) + var(--size-px-2));
+      padding-inline-end: var(--text-diff-reach);
     }
 
     .split .row {

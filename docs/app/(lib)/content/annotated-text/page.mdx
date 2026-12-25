@@ -38,7 +38,39 @@ Select some words, by mouse or by touch, and press Comment. Or press the button 
 
 A Text Diff in it needs a `source`: the name your app knows the text by.
 
+In Chrome on Android a tap on a word looks it up. A tap on marked words is yours alone.
+
 While somebody writes, pass the range as `held`. The browser drops a selection as the focus goes to a text box, and this keeps the words painted. A browser that can't do it paints nothing, and the text is untouched either way.
+
+## Every comment at once
+
+From 1280 px, an [App Layout](../../page/app-layout/page.mdx) can show everything that was said, each comment beside its paragraph in the last column. Try it in [the review demo](../../overlays/docked-panel/demos/review/), with All Comments at the top of the text.
+
+- `MarginNotesToggle` is the button, for the `end` of the Text Toolbar.
+- `MarginNotes` holds what was said of one paragraph. Pass them to the Text Diff as its `notes` while the button is pressed.
+- `MarginNote` is one comment. Its `about` is the `id` of the mark.
+
+```tsx
+<TextDiff
+  notes={
+    everything
+      ? rows.map((row, index) => (
+          <MarginNotes label={`Comments on ${nameOf(row)}`}>
+            {commentsAt(index).map((comment) => (
+              <MarginNote about={comment.id}>…</MarginNote>
+            ))}
+          </MarginNotes>
+        ))
+      : undefined
+  }
+/>
+```
+
+Comments on short paragraphs lie on each other. The later one is on top, and who wrote the earlier one stays in sight over it. A press on a comment or on its words brings it to the front, and its words light up. So does Tab, as it reaches a control in the comment: give each one a Reply button.
+
+`bringMarginNote(ids)` does the same from the count beside a paragraph. It returns `false` where no comment shows, on a phone for one, and then you open the panel.
+
+Outside an App Layout nothing keeps a column for them, so neither the comments nor the button show. If your page keeps 240 px there, set `--fgd-margin-notes: inline-flex` on it. Beside a paragraph of your own, put the `MarginNotes` after the paragraph, in an element around both that is `position: relative`.
 
 ## The range
 
@@ -103,7 +135,9 @@ Somebody who selects with the keyboard, through caret browsing (F7), gets the to
 
 <Rule id="ANNOTATED-TEXT-4">**The words somebody is writing about stay in sight.** They stand beside the box, and are painted in the text too while it is open, where the browser can ([BUILD-13](../../overview/building/page.mdx#BUILD-13)).</Rule>
 
-<Rule id="ANNOTATED-TEXT-5">**On paper the text prints with its marks, and without the toolbar.**</Rule>
+<Rule id="ANNOTATED-TEXT-5">**Every comment at once stands beside its paragraph, in the last column.** It moves no word. Where comments lie on each other, the one somebody goes into comes to the front, with its words highlighted. Below 1280 px there is no room for them, so there is no button either.</Rule>
+
+<Rule id="ANNOTATED-TEXT-6">**On paper the text prints with its marks, and without the toolbar or the comments beside it.** Print the discussion under the text.</Rule>
 
 </Rules>
 
@@ -116,6 +150,18 @@ import { TypesAnnotatedText, TypesAnnotatedTextAdditional } from './types'
 ### AnnotatedText
 
 <TypesAnnotatedText.AnnotatedText />
+
+### MarginNotes, MarginNote, and MarginNotesToggle
+
+<TypesAnnotatedText.MarginNotes />
+
+<TypesAnnotatedText.MarginNote />
+
+<TypesAnnotatedText.MarginNotesToggle />
+
+### bringMarginNote
+
+<TypesAnnotatedText.bringMarginNote />
 
 ### useTextRange
 

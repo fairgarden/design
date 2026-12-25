@@ -35,7 +35,8 @@ import styles from './text-toolbar.module.css'
  *   tools, and on a phone the status), tools (the Toolbar), said (beside
  *   them on a wide window: hint and status in one place, so that the row is
  *   as tall as the taller of them and stays so), hint, status (seen) and
- *   announcer (heard), noScript.
+ *   announcer (heard), end (what is for all of the text, on a wide window),
+ *   noScript.
  * - Scope: none. Container: none; page frame, on the viewport media.
  */
 export const textToolbar = cva(styles.base, {
@@ -81,6 +82,12 @@ export type TextToolbarProps = Omit<React.ComponentPropsWithRef<'div'>, 'childre
    */
   children?: React.ReactNode
   /**
+   * At the other end of the row, from --md-n-above: a control for all of the
+   * text and not for selected words, such as a MarginNotesToggle. It is no
+   * part of the toolbar, and never off for want of a selection.
+   */
+  end?: React.ReactNode
+  /**
    * Whether there is anything to act on. Default: whether words are selected
    * in the AnnotatedText around it. An editor, which has a selection of its
    * own, says so here: all the toolbar has to know of it.
@@ -103,7 +110,7 @@ const keepSelection = (event: React.MouseEvent) => event.preventDefault()
  * Alt+F10 goes to it from the text, and Escape back.
  */
 export function TextToolbar(props: TextToolbarProps) {
-  const { label, hint, status, noScript, children, active: activeProp, primary, secondary, className, ...rest } = props
+  const { label, hint, status, noScript, children, end, active: activeProp, primary, secondary, className, ...rest } = props
   const scope = useScopeAttributes()
   const selection = React.useContext(TextSelectionContext)
   const range = selection?.range ?? null
@@ -164,6 +171,7 @@ export function TextToolbar(props: TextToolbarProps) {
             {said}
           </p>
         </div>
+        {end != null ? <div className={styles.end}>{end}</div> : null}
       </div>
       {noScript != null ? <p className={styles.noScript}>{noScript}</p> : null}
     </>

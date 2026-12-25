@@ -576,7 +576,7 @@ Two versions of a text, with what was taken out and what was put in: an amendmen
   - rowText
     - Parameters: row, version
   - TextDiff
-    - Props: after, afterLabel, asides, before, beforeLabel, context, deletedLabel, insertedLabel, kind, markLabel, marks, primary, rowIdPrefix, rows, secondary, source, unchangedLabel, unchangedOpenLabel
+    - Props: after, afterLabel, asides, before, beforeLabel, context, deletedLabel, insertedLabel, kind, markLabel, marks, notes, primary, rowIdPrefix, rows, secondary, source, unchangedLabel, unchangedOpenLabel
 - Types: TextDiffKind, TextDiffProps, TextDiffRow, TextDiffSegment, textDiff
 
 </details>
@@ -817,12 +817,15 @@ A text people can say something about, word by word: a draft, an amendment, a po
 - Sections:
   - When to use it
   - Commenting on an amendment
+  - Every comment at once
   - The range
   - Your own paragraphs
   - Without a mouse, and without JavaScript
   - System
   - API Reference
     - AnnotatedText
+    - MarginNotes, MarginNote, and MarginNotesToggle
+    - bringMarginNote
     - useTextRange
     - textSource, textParagraph, and textAside
     - selectedRange and domRanges
@@ -830,8 +833,16 @@ A text people can say something about, word by word: a draft, an amendment, a po
 - Exports:
   - AnnotatedText
     - Props: current, held, onMarkPress, onRangeChange, panelArea
+  - bringMarginNote
+    - Parameters: ids
   - domRanges
     - Parameters: root, \_\_1
+  - MarginNote
+    - Props: about
+  - MarginNotes
+    - Props: label
+  - MarginNotesToggle
+    - Props: children, className, pressed, primary, secondary, size
   - selectedRange
     - Parameters: root, selection
   - textAside
@@ -840,7 +851,7 @@ A text people can say something about, word by word: a draft, an amendment, a po
   - textSource
     - Parameters: name
   - useTextRange
-- Types: AnnotatedTextProps, TextRange, TextRangePlace
+- Types: AnnotatedTextProps, MarginNoteProps, MarginNotesProps, MarginNotesToggleProps, TextRange, TextRangePlace
 
 </details>
 

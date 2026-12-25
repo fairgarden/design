@@ -27,11 +27,13 @@
    * ends, and less than half as tall as the window, so the page is still
    * there over it. Padded by the most the bottom safe area can be, and
    * hanging below the screen by what isn't there yet [D272]; over an
-   * on-screen keyboard, lifted by what that covers.
+   * on-screen keyboard, or a bar the browser lays there itself, lifted by
+   * what that covers, and then clear of nothing.
    */
   .base {
     --docked-at: foot;
     --docked-inset: max(var(--fgd-page-safe-margin, var(--fgd-space-margin)), calc((100% - 40 * var(--fgd-rem)) / 2));
+    --docked-safe: max(0px, calc(var(--fgd-safe-block-end-max) - var(--fgd-docked-browser, 0px)));
 
     position: fixed;
     inset-inline: var(--app-layout-panel-start, 0px) 0;
@@ -41,8 +43,8 @@
     flex-direction: column;
     box-sizing: border-box;
     max-block-size: min(45dvh, var(--docked-room, 45dvh));
-    margin-block-end: var(--docked-lift, 0px);
-    padding-block-end: var(--fgd-safe-block-end-max);
+    margin-block-end: calc(var(--docked-lift, 0px) + var(--fgd-docked-browser, 0px));
+    padding-block-end: var(--docked-safe);
     border: 0 solid var(--primary12);
     border-block-start-width: var(--border-size-2);
     background-color: var(--primary1);

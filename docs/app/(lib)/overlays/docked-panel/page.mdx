@@ -34,9 +34,9 @@ import { DemoDockedPanelReview } from './demos/review'
 
 <DemoDockedPanelReview.Title />
 
-Everything for commenting on a text, on one page of an app. Select some words, or press the button beside a paragraph, and say something of them. Press marked words to read what was said. It is made of an [App Layout](../../page/app-layout/page.mdx), an [Annotated Text](../../content/annotated-text/page.mdx) around three [Text Diffs](../../content/text-diff/page.mdx), a [Text Toolbar](../../navigation/text-toolbar/page.mdx), and [Comments](../../content/comments/page.mdx) in the panel.
+Everything for commenting on a text, on one page of an app. Select some words, or press the button beside a paragraph, and say something of them. Press marked words to read what was said, or All Comments to see every comment beside its paragraph. It is made of an [App Layout](../../page/app-layout/page.mdx), an [Annotated Text](../../content/annotated-text/page.mdx) around three [Text Diffs](../../content/text-diff/page.mdx), a [Text Toolbar](../../navigation/text-toolbar/page.mdx), and [Comments](../../content/comments/page.mdx) in the panel.
 
-Open the full page to see it at the width of your window. What you say is kept for a day, in a cookie of yours. With JavaScript off, the button beside a paragraph goes to a page with an ordinary form, and the replies are at the end of the page.
+Open the full page to see it at the width of your window: from 1280 px it has room for All Comments. What you say is kept for a day, in a cookie of yours. With JavaScript off, the button beside a paragraph goes to a page with an ordinary form, and the replies are at the end of the page.
 
 <DemoDockedPanelReview frame="scroll" />
 
@@ -48,9 +48,9 @@ Open the full page to see it at the width of your window. What you say is kept f
 | --- | --- | --- |
 | Up to 1279 px | At the foot of the window, from the sidebar to its end, less than half as tall | The same, across the window |
 | From 1280 px | In the last column, beside the page | At the end side, over the page |
-| From 1440 px, on a page with contents | Over the contents, which are back once it closes | The same |
+| From 1440 px, on a page with contents | In their column. The contents take the sidebar's place until it closes | The same, over the contents |
 
-An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the start, so opening the panel moves no word. At 1280 px that leaves 640 px for the text. With `panelArea={false}` a `wide` page has all its width back, and the panel lies over the page's end.
+An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the start, so opening the panel moves no word. At 1280 px that leaves 608 px for the text, and room past its end for the buttons beside each paragraph. With `panelArea={false}` a `wide` page has all its width back, and the panel lies over the page's end.
 
 The 1280 px are fixed when the package is built (`--fgd-panel-beside-n-above` in its source).
 
@@ -60,7 +60,7 @@ The 1280 px are fixed when the package is built (`--fgd-panel-beside-n-above` in
 
 **It stands on an on-screen keyboard** while somebody writes in it.
 
-A bar of your own at the foot of the window can stay clear as well. Read two lengths from the page's root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall the panel and the package's own bar are together. A toast stands on that. Neither is set while nothing is.
+A bar of your own at the foot of the window can stay clear as well. Read two lengths from the page's root: `--fgd-docked-panel`, how far up the panel reaches, and `--fgd-docked-foot`, how far the package's own bar on it does. A toast stands on that. Both count what [the browser itself](../../navigation/text-toolbar/page.mdx#where-it-stands) has under the panel. Neither is set while nothing is there.
 
 ## Focus and Escape
 

@@ -12,13 +12,31 @@ The region round texts people comment on: Text Diffs with a
 
 **AnnotatedText Props:**
 
-| Prop          | Type                                   | Default | Description                                                                                                                                                                                                                                 |
-| :------------ | :------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| current       | `string[]`                             | -       | The ids of the marks being read, such as those of an open thread.                                                                                                                                                                           |
-| held          | `TextRangePlace \| null`               | -       | The words something is being written about: painted for as long as they&#xA;are given, since the browser drops a selection as focus goes to a field.&#xA;A browser that can't paints nothing, so show the `words` beside the field&#xA;too. |
-| onMarkPress   | `((ids: string[]) => void)`            | -       | What a press on a mark does, with the ids of every mark under it: open&#xA;what was said. For a pointer only, so the same is to be reached from a&#xA;link or a button beside the paragraph.                                                |
-| onRangeChange | `((range: TextRange \| null) => void)` | -       | Called with the words somebody selects, once they stay as they are for a&#xA;moment, and with `null` once they are let go. A TextToolbar inside needs&#xA;none of this.                                                                     |
-| panelArea     | `boolean`                              | -       | In an AppLayout, keeps the column a DockedPanel takes beside the page,&#xA;from 1280 px, so that opening one moves no word. Default `true`. `false`&#xA;leaves a `wide` page its whole width, and the panel lies over its end.              |
+| Prop          | Type                                   | Default | Description                                                                                                                                                                                                                                                                                             |
+| :------------ | :------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| current       | `string[]`                             | -       | The ids of the marks being read, such as those of an open thread. The one&#xA;whose MarginNote is at the front is among them by itself.                                                                                                                                                                 |
+| held          | `TextRangePlace \| null`               | -       | The words something is being written about: painted for as long as they&#xA;are given, since the browser drops a selection as focus goes to a field.&#xA;A browser that can't paints nothing, so show the `words` beside the field&#xA;too.                                                             |
+| onMarkPress   | `((ids: string[]) => void)`            | -       | What a press on a mark does, with the ids of every mark under it: open&#xA;what was said. For a pointer only, so the same is to be reached from a&#xA;link or a button beside the paragraph. While a MarginNote about one of&#xA;them shows, the press brings that to the front, and this isn't called. |
+| onRangeChange | `((range: TextRange \| null) => void)` | -       | Called with the words somebody selects, once they stay as they are for a&#xA;moment, and with `null` once they are let go. A TextToolbar inside needs&#xA;none of this.                                                                                                                                 |
+| panelArea     | `boolean`                              | -       | In an AppLayout, keeps the column a DockedPanel takes beside the page,&#xA;from 1280 px, so that opening one moves no word. Default `true`. `false`&#xA;leaves a `wide` page its whole width, and the panel lies over its end.                                                                          |
+
+### bringMarginNote
+
+Brings the note about one of these marks to the front, with focus in it, and
+says whether there was one to be seen. For the control beside a paragraph:
+where there is none, open the panel.
+
+**Parameters:**
+
+| Parameter | Type       | Default | Description |
+| :-------- | :--------- | :------ | :---------- |
+| ids       | `string[]` | -       | -           |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = boolean;
+```
 
 ### domRanges
 
@@ -36,6 +54,48 @@ Where some words are on the page: a DOM range in each of their paragraphs, since
 ```tsx
 type ReturnValue = Range[];
 ```
+
+### MarginNote
+
+One thing that was said: a Comment, and a control to answer it or to open
+the rest. It comes to the front as somebody presses it or tabs into it, so
+one with nothing to press in it can't be brought there by keyboard.
+
+**MarginNote Props:**
+
+| Prop    | Type     | Default | Description                                                                             |
+| :------ | :------- | :------ | :-------------------------------------------------------------------------------------- |
+| about\* | `string` | -       | The id of the mark it is about, whose words are highlighted while this is at the front. |
+
+### MarginNotes
+
+What was said of one paragraph, in the column beside the page:
+MarginNotes one under another. Give a TextDiff one for each such paragraph
+in its `notes`. Beside a paragraph of your own, put it after the paragraph
+in an element round both that is `position: relative` and as wide as the
+text.
+
+**MarginNotes Props:**
+
+| Prop    | Type     | Default | Description                                                  |
+| :------ | :------- | :------ | :----------------------------------------------------------- |
+| label\* | `string` | -       | What they are, for a screen reader: "Comments on Section 3". |
+
+### MarginNotesToggle
+
+The button that shows every note and hides them again: a Toggle, there only
+where there is a column for them. Put it in the `end` of the TextToolbar.
+
+**MarginNotesToggle Props:**
+
+| Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| pressed   | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | Whether the notes show: whether the app passes them.                                                                                    |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: edges, label, the inverse pair, and the ring. Never defaulted.                                                     |
+| secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: drives only the selected chip (--role-select). Never defaulted.                                                  |
+| size      | `'sm' \| 'md' \| null`                                                                                                                                                                                                                                                                                                                             | -       | Height: `sm` 32 px (chips, toolbars; hit area extended to 44) or `md`&#xA;40 px (segments, standalone; default, chips default to `sm`). |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | What it shows, the same pressed and not: "All Comments".                                                                                |
+| className | `string`                                                                                                                                                                                                                                                                                                                                           | -       | -                                                                                                                                       |
 
 ### selectedRange
 
@@ -129,6 +189,99 @@ type AnnotatedTextProps = React.ClassAttributes<HTMLDivElement> &
   };
 ```
 
+### MarginNoteProps
+
+Props for MarginNote: `div` props and the mark it is about.
+
+```typescript
+type MarginNoteProps = React.ClassAttributes<HTMLDivElement> &
+  React.HTMLAttributes<HTMLDivElement> & { about: string };
+```
+
+### MarginNotesProps
+
+Props for MarginNotes: `div` props and its name.
+
+```typescript
+type MarginNotesProps = React.ClassAttributes<HTMLDivElement> &
+  React.HTMLAttributes<HTMLDivElement> & { label: string };
+```
+
+### MarginNotesToggleProps
+
+Props for MarginNotesToggle: a Toggle's, less its look, and whether the notes show.
+
+```typescript
+type MarginNotesToggleProps = {
+  /** Primary Radix scale: edges, label, the inverse pair, and the ring. Never defaulted. */
+  primary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | null;
+  /** Secondary Radix scale: drives only the selected chip (--role-select). Never defaulted. */
+  secondary?:
+    | 'ruby'
+    | 'olive'
+    | 'sage'
+    | 'slate'
+    | 'sand'
+    | 'gray'
+    | 'mauve'
+    | 'brown'
+    | 'bronze'
+    | 'gold'
+    | 'red'
+    | 'crimson'
+    | 'tomato'
+    | 'pink'
+    | 'plum'
+    | 'indigo'
+    | 'iris'
+    | 'violet'
+    | 'purple'
+    | 'amber'
+    | 'blue'
+    | 'cyan'
+    | 'grass'
+    | 'green'
+    | 'jade'
+    | 'lime'
+    | 'mint'
+    | 'orange'
+    | 'sky'
+    | 'teal'
+    | 'yellow'
+    | null;
+  /**
+   * Height: `sm` 32 px (chips, toolbars; hit area extended to 44) or `md`
+   * 40 px (segments, standalone; default, chips default to `sm`).
+   */
+  size?: 'sm' | 'md' | null;
+  className?: string;
+  /** Whether the notes show: whether the app passes them. */
+  pressed: boolean;
+  /** What it shows, the same pressed and not: "All Comments". */
+  children: React.ReactNode;
+};
+```
+
 ### TextRange
 
 Some words of a text: from somewhere in one of its paragraphs to somewhere in the same, or in a later one.
@@ -175,10 +328,14 @@ type TextRangePlace = {
 
 ## Export Groups
 
-- `AnnotatedText`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `useTextRange`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `textSource`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `textParagraph`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `textAside`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `selectedRange`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
-- `domRanges`: `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`
+- `AnnotatedText`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `MarginNotes`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `MarginNote`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `MarginNotesToggle`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `bringMarginNote`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `useTextRange`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `textSource`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `textParagraph`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `textAside`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `selectedRange`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`
+- `domRanges`: `bringMarginNote`, `useTextRange`, `textAside`, `textParagraph`, `textSource`, `domRanges`, `selectedRange`, `TextRange`, `TextRangePlace`, `AnnotatedText`, `AnnotatedTextProps`, `MarginNotes`, `MarginNote`, `MarginNotesToggle`, `MarginNotesProps`, `MarginNoteProps`, `MarginNotesToggleProps`

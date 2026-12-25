@@ -2,7 +2,14 @@
 
 import * as React from 'react'
 import { Button } from '@fairgarden/design/actions/button'
-import { AnnotatedText, type TextRange } from '@fairgarden/design/content/annotated-text'
+import {
+  AnnotatedText,
+  bringMarginNote,
+  MarginNote,
+  MarginNotes,
+  MarginNotesToggle,
+  type TextRange,
+} from '@fairgarden/design/content/annotated-text'
 import { CommentComposer } from '@fairgarden/design/content/comments'
 import { TextDiff } from '@fairgarden/design/content/text-diff'
 import { TextToolbar, TextToolbarButton } from '@fairgarden/design/navigation/text-toolbar'
@@ -12,7 +19,7 @@ import { articles, sectionOf } from './amendment'
 import { firstSaid, MOST, paragraphRange, type Said } from './comments'
 import { postAndReturn, postComment } from './postComment'
 import { ReviewFrame } from './ReviewFrame'
-import { Quoted, Threads } from './Threads'
+import { FirstWords, Quoted, Threads } from './Threads'
 import styles from './review.module.css'
 
 /** What the panel is about: words somebody is writing about, or what was said of some. */
@@ -32,6 +39,8 @@ export interface DockedPanelReviewProps {
 export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-panel/demos/review' }: DockedPanelReviewProps) {
   const [added, setAdded] = React.useState(mine)
   const [showing, setShowing] = React.useState<Showing>(null)
+  /** Whether every comment stands beside its paragraph, where the window has room for that. */
+  const [everything, setEverything] = React.useState(false)
   const all = [...firstSaid, ...added]
   const comments = all.filter(({ on }) => on !== undefined)
   const writing = showing && 'writing' in showing ? showing.writing : null
@@ -39,6 +48,11 @@ export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-pa
   const threads = comments.filter(({ id }) => reading.includes(id))
   /** The words it is about, for the way back to them. */
   const about = writing ?? threads[0]?.on
+
+  /** What was said of some words: the note beside them, where there is one, or the panel. */
+  const read = (ids: readonly string[]) => {
+    if (!bringMarginNote(ids)) setShowing({ reading: ids })
+  }
 
   const post = async (form: FormData, body: string) => {
     form.set('body', body)
@@ -61,6 +75,11 @@ export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-pa
             hint="Select words to comment on them."
             status="You can comment on what you selected."
             noScript="To comment on a paragraph, use the button beside it."
+            end={
+              <MarginNotesToggle pressed={everything} onPressedChange={setEverything}>
+                All Comments
+              </MarginNotesToggle>
+            }
           >
             <TextToolbarButton icon="add_comment" onAction={(range) => range && setShowing({ writing: range })}>
               Comment
@@ -84,19 +103,6 @@ export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-pa
                   const here = comments.filter(({ on }) => on!.source === id && on!.first <= index && index <= on!.last)
                   return (
                     <React.Fragment key={index}>
-                      {here.length > 0 ? (
-                        <Button
-                          variant="text"
-                          size="sm"
-                          icon="comment"
-                          aria-label={`${here.length === 1 ? 'One comment' : `${here.length} comments`} on ${sectionOf(row)}`}
-                          render={<a href={`#${here[0].id}`} />}
-                          nativeButton={false}
-                          onClick={onPlainPress(() => setShowing({ reading: here.map((comment) => comment.id) }))}
-                        >
-                          {here.length}
-                        </Button>
-                      ) : null}
                       <Button
                         variant="text"
                         size="sm"
@@ -108,9 +114,39 @@ export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-pa
                       >
                         Comment on {sectionOf(row)}
                       </Button>
+                      {here.length > 0 ? (
+                        <Button
+                          variant="text"
+                          size="sm"
+                          icon="comment"
+                          aria-label={`${here.length === 1 ? 'One comment' : `${here.length} comments`} on ${sectionOf(row)}`}
+                          render={<a href={`#${here[0].id}`} />}
+                          nativeButton={false}
+                          onClick={onPlainPress(() => read(here.map((comment) => comment.id)))}
+                        >
+                          {here.length}
+                        </Button>
+                      ) : null}
                     </React.Fragment>
                   )
                 })}
+                notes={
+                  everything
+                    ? rows.map((row, index) => {
+                        const begun = comments.filter(({ on }) => on!.source === id && on!.first === index)
+                        if (begun.length === 0) return null
+                        return (
+                          <MarginNotes key={index} label={`Comments on ${sectionOf(row)}`}>
+                            {begun.map((comment) => (
+                              <MarginNote key={comment.id} about={comment.id}>
+                                <FirstWords comment={comment} all={all} onOpen={() => setShowing({ reading: [comment.id] })} />
+                              </MarginNote>
+                            ))}
+                          </MarginNotes>
+                        )
+                      })
+                    : undefined
+                }
               />
             </section>
           ))}
@@ -131,7 +167,12 @@ export function DockedPanelReview({ mine = [], at = '/preview/overlays/docked-pa
         closeLabel="Close"
         about={writing ? nameOf(writing) : reading.join(' ')}
         initialFocus={writing ? 'field' : 'panel'}
-        finalFocus={() => (about ? document.querySelector<HTMLElement>(`#${about.source}-${about.first + 1} [data-add]`) : null)}
+        finalFocus={() => {
+          if (!about) return null
+          // The note beside the words, where every comment shows; or the control there.
+          const note = document.querySelector<HTMLElement>(`[data-open="${threads[0]?.id}"]`)
+          return note?.checkVisibility() ? note : document.querySelector<HTMLElement>(`#${about.source}-${about.first + 1} [data-add]`)
+        }}
       >
         {writing ? (
           <div className={styles.thread}>

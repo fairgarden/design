@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { Button } from '@fairgarden/design/actions/button'
 import { Link } from '@fairgarden/design/actions/link'
 import { Comment, CommentThread } from '@fairgarden/design/content/comments'
 import type from '@fairgarden/design/utils/type.module.css'
@@ -19,6 +20,26 @@ export function Quoted({ words }: { words: string }) {
     <p className={`${type.typeCaption} ${styles.quoted}`}>
       On “{line.length > QUOTED ? `${line.slice(0, QUOTED).trimEnd()}…` : line}”
     </p>
+  )
+}
+
+/** A comment by itself, for beside its paragraph, with the way to its answers. */
+export function FirstWords({ comment, all, onOpen }: { comment: Said; all: readonly Said[]; onOpen: () => void }) {
+  const answers = all.filter((one) => one.answers === comment.id).length
+  return (
+    <CommentThread>
+      <Comment
+        author={comment.author}
+        time={when(comment.day)}
+        actions={
+          <Button variant="text" size="sm" onClick={onOpen} data-open={comment.id}>
+            {answers === 0 ? `Reply to ${comment.author}` : answers === 1 ? '1 Reply' : `${answers} Replies`}
+          </Button>
+        }
+      >
+        <p>{comment.body}</p>
+      </Comment>
+    </CommentThread>
   )
 }
 
