@@ -1,0 +1,31 @@
+# Rules 3.20 and 3.21: Federal and State take a capital where they mean the
+# governments, and not where they mean a condition or government in general.
+extends: substitution
+message: "Write '%s', not '%s', for the government of a country or a State."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bfederal(?=\s(?:agenc|aid|census|court|employee|fund|government|grant|holiday|income|law|poverty|program|regulation|statute|tax))': Federal
+  '\bstate(?=\s(?:agenc|attorney\sgeneral|court|employment|funds|government|grant|income\stax|law|legislature|park|regulation|statute|tax))': State
+  '\bstate(?=[''’]s\s(?:law|court|attorney|government))': State
+  '\bpresidential(?=\s(?:election|candidate|proclamation|order|appointment)s?\b)': 'Presidential'
+  '(?<=\b(?:the|a|a\sFederal|White\sHouse)\s)cabinet(?=\s(?:officer|member|meeting|secretary)s?\b)': 'Cabinet'
+  '\b(?:the\s)?capital\s(?:building|dome|grounds)\b(?=\sin\s(?:Washington|Albany))': 'the Capitol'
+tests:
+  - name: fires
+    input: The bylaws yield to state law and to federal law.
+    contains:
+      - "Write 'State', not 'state'"
+      - "Write 'Federal', not 'federal'"
+  - name: clean
+    input: The bylaws yield to State law and to Federal law. The beds are in a poor state.
+    want: ''
+  - name: the President and the Cabinet
+    input: |
+      A Cabinet officer spoke in a presidential election year.
+    contains:
+      - "Write 'Presidential'"

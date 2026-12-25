@@ -1,0 +1,36 @@
+# Rule 6.14: two points of the compass are one word, and a third is joined with a
+# hyphen.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'north[-\s]east': 'northeast'
+  'north[-\s]west': 'northwest'
+  'south[-\s]east': 'southeast'
+  'south[-\s]west': 'southwest'
+  'north[-\s]eastern': 'northeastern'
+  'north[-\s]western': 'northwestern'
+  'south[-\s]eastern': 'southeastern'
+  'south[-\s]western': 'southwestern'
+  'north\snortheast': 'north-northeast'
+  'north\snorthwest': 'north-northwest'
+  'south\ssoutheast': 'south-southeast'
+  'south\ssouthwest': 'south-southwest'
+  'east\snortheast': 'east-northeast'
+  'west\snorthwest': 'west-northwest'
+tests:
+  - name: fires
+    input: |
+      The north-east corner faces south west.
+    contains:
+      - "Write 'northeast'"
+      - "Write 'southwest'"
+  - name: clean
+    input: |
+      The northeast corner faces north-northwest.
+    want: ''

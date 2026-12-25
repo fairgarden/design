@@ -68,7 +68,7 @@ export type FAQProps = useRender.ComponentProps<'section'> & {
    * `ruled` (default): bare rows between `--role-rule` rules. `keyed`: a
    * leading block icon per row (`FAQItem icon`), answers indented to the
    * question column. `split`: from 1024 px of viewport, header and intro in
-   * the left third and the list in the right two thirds.
+   * the left third and the list in the right two-thirds.
    */
   kind?: FAQVariants['kind']
   /**
@@ -77,7 +77,7 @@ export type FAQProps = useRender.ComponentProps<'section'> & {
    */
   barred?: FAQVariants['barred']
   /**
-   * Primary Radix scale: rules, questions, glyph and answers. Never
+   * Primary Radix scale: rules, questions, glyph, and answers. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: FAQVariants['primary']
@@ -156,7 +156,7 @@ export function FAQIntro(props: FAQIntroProps) {
 /** Props for FAQContact: paragraph props and `render`. */
 export type FAQContactProps = useRender.ComponentProps<'p'>
 
-/** The optional closing contact line, e.g. "Still stuck? Write to us." with a Link. */
+/** The optional closing contact line, such as "Still stuck? Write to us." with a Link. */
 export function FAQContact(props: FAQContactProps) {
   const { render, ref, className, ...rest } = props
   return useRender({

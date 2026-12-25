@@ -1,0 +1,23 @@
+# Rules 8.119, 13.18 and 13.26: no period after a heading or at the head of a
+# table's column.
+extends: existence
+message: "Leave out the period at the end of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: [heading, table.header]
+ignorecase: false
+nonword: true
+tokens:
+  - '\w+(?<!\b(?:etc|Inc|Jr|Sr|Co|No|Ave|St|vs|a\.m|p\.m|U\.S|Ph\.D|D\.C))\.$'
+tests:
+  - name: fires
+    input: |
+      # How to join.
+    contains:
+      - "end of 'join.'"
+  - name: clean
+    input: |
+      # How to join
+
+      ## Before 9 a.m.
+    want: ''

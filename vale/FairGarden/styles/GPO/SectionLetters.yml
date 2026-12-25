@@ -1,0 +1,23 @@
+# Rule 8.102: no space between a number and the letter in parentheses that follows
+# it, as in “section 7(a)”.
+extends: existence
+message: "Close up '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', ' \(', '(']
+tokens:
+  - '\b(?:[Ss]ections?|[Rr]ules?|[Pp]aragraphs?|[Ss]ubsections?|[Aa]rticles?|[Cc]lauses?)\s\d+(?:\.\d+)*\s\((?:[a-z]|\d{1,2}|[ivx]+)\)'
+tests:
+  - name: fires
+    input: |
+      See section 7 (a).
+    contains:
+      - "Close up 'section 7 (a)'"
+  - name: clean
+    input: |
+      See section 7(a), and section 8 (the budget).
+    want: ''

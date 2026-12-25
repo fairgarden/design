@@ -93,7 +93,7 @@ export const hero = cva(styles.base, {
 
 type HeroVariants = VariantProps<typeof hero>
 
-/** The four builds: A editorial, B illustrated, C split photo, D technical. */
+/** The four builds: `editorial` (A), `illustrated` (B), `split` (C), and `technical` (D). */
 export type HeroKind = NonNullable<HeroVariants['kind']>
 
 /** One compact entry card, rendered as `Card kind="entry"`: square image, caps category, item-head link. */
@@ -119,7 +119,7 @@ export type HeroEntries =
 export interface HeroRail {
   /** Where the rail goes, usually an in-page anchor. */
   href: string
-  /** The label, e.g. "Explore the garden". */
+  /** The label, such as "Explore the garden". */
   label: React.ReactNode
   /** An optional compass: an icon-only Button that scrolls with the hero, never a fixed launcher. */
   compass?: React.ReactNode
@@ -141,9 +141,9 @@ type HeroCommonProps = Omit<React.ComponentPropsWithRef<'header'>, 'title' | 'ch
   transactional?: boolean
   /** Primary Radix scale for the hero's scope. Never defaulted; omitted, the preset's default. */
   primary?: HeroVariants['primary']
-  /** Secondary Radix scale for the hero's scope: the title, the trail and the accents. */
+  /** Secondary Radix scale for the hero's scope: the title, the trail, and the accents. */
   secondary?: HeroVariants['secondary']
-  /** Wayfinding above the title: a Breadcrumb, an eyebrow, a pill badge or a topic tag. */
+  /** Wayfinding above the title: a Breadcrumb, an eyebrow, a pill badge, or a topic tag. */
   wayfinding?: React.ReactNode
   /** The `h1`: `typeDisplay`, about 20ch, in 2–3 lines. Real text, never on a photo. */
   title: React.ReactNode
@@ -156,11 +156,11 @@ type HeroCommonProps = Omit<React.ComponentPropsWithRef<'header'>, 'title' | 'ch
   /**
    * The page ground of the band below the hero, which the exit seam takes
    * (the stacked photo's lower half and caption, the entry cards, the
-   * trail and the hill all land on it). Default: the enclosing page
+   * trail, and the hill all land on it). Default: the enclosing page
    * ground, else `paper`. Open the next band on the same preset.
    */
   next?: PageGroundPreset
-  /** Builds each anchor (rail, entry cards), e.g. `(href) => <NextLink href={href} />`. */
+  /** Builds each anchor (rail, entry cards), such as `(href) => <NextLink href={href} />`. */
   renderLink?: (href: string) => React.ReactElement
 }
 
@@ -199,9 +199,9 @@ type HeroPhotoProps = {
 }
 
 type HeroEditorialProps = HeroPhotoProps & {
-  /** A: type only, or the media hero's photo figure (centred, on `night`). */
+  /** A: type only, or the media hero's photo figure (centered, on `night`). */
   kind?: 'editorial'
-  /** The photo, usually an `img` with its `alt`, at 3:2. With a photo the text centres. */
+  /** The photo, usually an `img` with its `alt`, at 3:2. With a photo the text centers. */
   photo?: React.ReactNode
   /** Up to 3 entry cards straddling the hero's bottom edge from `--lg-n-above` (with a photo). */
   entries?: HeroEntries
@@ -279,7 +279,7 @@ type HeroTechnicalProps = {
 
 /**
  * Props for Hero: `header` props, the kind with its parts, the preset (and
- * the night hero's `edge`), `next`, the flags and the color axes.
+ * the night hero's `edge`), `next`, the flags, and the color axes.
  */
 export type HeroProps = HeroCommonProps &
   (
@@ -365,7 +365,7 @@ function RailTrail() {
  * on a flat ground, the photo as its own captioned figure.
  *
  * - `editorial` (A): type only on the page ground; with a `photo`, the
- *   centred media hero, on `preset="night"`.
+ *   centered media hero, on `preset="night"`.
  * - `illustrated` (B): text and a sticker drawing; `field` sets them in a
  *   campaign field; `HeroLockup` is its Display Lockup.
  * - `split` (C): text beside the photo from `--lg-n-above`; `stacked` puts

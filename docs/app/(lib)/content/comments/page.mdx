@@ -12,7 +12,7 @@ import { DemoCommentsBasic } from './demos/basic'
 import { Comment, CommentComposer, CommentFields, CommentThread, keepUntilPosted } from '@fairgarden/design/content/comments'
 ```
 
-Each `Comment` takes its author, their [Avatar](../../feedback/avatar/page.mdx), the time, its words, its `actions` and its `replies`. `CommentComposer` is where a new one is written: an [Input](../../forms/input/page.mdx) of several lines and its [Button](../../actions/button/page.mdx). The Button is busy while your app posts, and the box is cleared once it has.
+Each `Comment` takes its author, their [Avatar](../../feedback/avatar/page.mdx), the time, its words, its `actions`, and its `replies`. `CommentComposer` is where a new one is written: an [Input](../../forms/input/page.mdx) of several lines and its [Button](../../actions/button/page.mdx). The Button is busy while your app posts, and the box is cleared once it has.
 
 For what was done rather than said, use an [Activity Feed](../activity/page.mdx). For comments on particular words, put the text in an [Annotated Text](../annotated-text/page.mdx).
 
@@ -46,7 +46,7 @@ import { DemoCommentsPlainForm } from './demos/plain-form'
 
 <DemoCommentsPlainForm.Title />
 
-With an `action`, a URL or a server action, the composer is a form that the browser posts by itself, with or without the page’s JavaScript. The words are its `body`, or the `name` you give. The box is required, and the server still checks: a blank gets by the browser.
+With an `action`, a URL or a server action, the composer is a form that the browser posts by itself, with or without the page's JavaScript. The words are its `body`, or the `name` you give. The box is required, and the server still checks: a blank gets by the browser.
 
 Say why in `error` when the server could not take the words. With JavaScript they are still in the box. Without, give them back as `defaultValue`. Words typed while it posts stay.
 
@@ -60,7 +60,7 @@ The box is required there too, so the browser stops every button of that form wh
 
 ## Begun, and not posted
 
-In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under that name while the panel is shut, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser’s memory only.
+In a [Docked Panel](../../overlays/docked-panel/page.mdx), give each composer a `keepAs`, a name of yours for what is written there. What somebody has begun is kept under that name while the panel is shut, and is there when it opens again. Another name is another box. The words last as long as the page, in the browser's memory only.
 
 It follows the sending too, whether or not the box is still there when the answer comes:
 
@@ -79,7 +79,7 @@ It follows the sending too, whether or not the box is still there when the answe
 
 | Your form | Pass |
 | --- | --- |
-| Has a function for its `action`, whose state is kept over the panel | `error`, and the state’s `isPending` as `busy` |
+| Has a function for its `action`, whose state is kept over the panel | `error`, and the state's `isPending` as `busy` |
 | Has a handler of its own | `error` and `busy`, or wrap what posts the words |
 | Is in a panel that forgets the `error` as it closes | Wrap what posts them: that always knows |
 
@@ -99,7 +99,7 @@ const [state, act] = useActionState(keepUntilPosted('reply-42', postReply), {})
 </Form>
 ```
 
-An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser. Keep the server’s own on a form that has to post without JavaScript.
+An answer with an `error` is a refusal. For answers of another shape, say which are refusals in a third argument. The wrapped action runs in the browser. Keep the server's own on a form that has to post without JavaScript.
 
 **A handler that calls `form.reset()` empties the box of whatever is in it,** words typed meanwhile too. The box stops a reset that would lose any, or that is for another comment. It knows by `busy` that something is posting. Without `busy`, reset the form only if the box still holds what was sent. A `type="reset"` button always empties the box.
 

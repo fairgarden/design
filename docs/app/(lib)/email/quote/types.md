@@ -8,14 +8,14 @@
 
 The Quote in email: a `figure` holding `QuoteText` (the
 `blockquote`) and, for testimonials, a `QuoteAttribution` (`figcaption`)
-with `QuoteName`, `QuoteRole`, an optional `QuotePortrait` and an
+with `QuoteName`, `QuoteRole`, an optional `QuotePortrait`, and an
 optional `QuoteSource`. Keep band and framed testimonials to 40 words, and
 never fabricate or anonymize an attribution.
 
 What differs from the web: the band's 45ch measure never binds at the
 email's widths, so it is left out; the pull quote's hanging punctuation
 shows only where the client supports it (Apple Mail); the framed glyph
-is the display face's “ clipped to 0.75 em, which Outlook on Windows
+is the display face's opening mark, clipped to 0.75 em, which Outlook on Windows
 shows whole. It moves above the words by the screen's width, not the
 frame's: below 360 px, or 480 px in a field. The web's `render` (the
 element) is not taken.
@@ -26,7 +26,7 @@ element) is not taken.
 | :-------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
 | duplicate | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The pull quote repeats text from the email: it renders as an&#xA;`aside` hidden from assistive technology and is hidden in print. Default `false`. |
 | kind\*    | `'pull' \| 'band' \| 'framed' \| 'block' \| 'epigraph'`                                                                                                                                                                                                                                                                                    | -       | A pull quote: `typeQuote` followed by a short rule, no attribution.                                                                                |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame and attribution. Never defaulted; omitted, it inherits the scope.                                    |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame, and attribution. Never defaulted; omitted, it inherits the scope.                                   |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: only a linked source's underline (`--role-accent`). Never defaulted.                                                        |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `QuoteText`, then for testimonials a `QuoteAttribution`.                                                                                           |
 
@@ -59,8 +59,8 @@ The portrait: an Avatar at 40 px (`md`) with its `--role-rule`
 ring, taking the quote's `primary` and `secondary` unless given its own.
 A photo (`src`), set through the email Image with `radius="round"`, or
 the initials face: `--primary1` with `--primary12` caps in the UI sans at
-weight 700, a nested white face. Blocked, a photo keeps its ring
-and size. Outlook on Windows draws it square. In print the ring is
+weight 700, a nested white face. Where the photo is blocked, the
+ring and the size stay. Outlook on Windows draws it square. In print the ring is
 `--border-size-1` and the photo grayscale, as Profile's portrait prints.
 
 **QuotePortrait Props:**
@@ -96,7 +96,7 @@ The source title in a `cite` (`typeCaption`, upright).
 
 ### QuoteText
 
-The quoted words, a `blockquote`: `typeQuote` for band, framed and pull;
+The quoted words, a `blockquote`: `typeQuote` for band, framed, and pull;
 `typeBody` behind the left rule for block; display bold italic for
 epigraph. Paragraphs sit `--size-px-3` apart. A pull quote closes with
 its short rule.
@@ -139,7 +139,7 @@ type QuoteNameProps = { children?: React.ReactNode };
 
 ### QuotePortraitProps
 
-Props for QuotePortrait: the photo or the initials, the size and the color axes.
+Props for QuotePortrait: the photo or the initials, the size, and the color axes.
 
 ```typescript
 type QuotePortraitProps = {
@@ -220,7 +220,7 @@ type QuoteProps = (
   | { kind: 'pull'; duplicate?: boolean }
   | { kind: 'band' | 'framed' | 'block' | 'epigraph'; duplicate?: undefined }
 ) & {
-  /** Primary Radix scale: text, mark, rules, frame and attribution. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: text, mark, rules, frame, and attribution. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

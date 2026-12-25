@@ -1,0 +1,28 @@
+# Rules 6.42 and 6.43: a chemical name is written open before a noun too, as in
+# “carbon monoxide poisoning”, and an element and its number take a hyphen, as in
+# “uranium-235”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bcarbon-(monoxide|dioxide)\b': 'carbon $1'
+  '\bhydrogen-(peroxide|sulfide)\b': 'hydrogen $1'
+  '\b(nitrous|nitric|sulfur|calcium|zinc|iron|magnesium)-(oxide|dioxide|carbonate|sulfate|chloride)\b': '$1 $2'
+  '\b(sulfuric|nitric|citric|acetic|humic|lactic|amino|folic|boric)-(acids?)\b': '$1 $2'
+  '\b([Uu]ranium|[Cc]arbon|[Cc]obalt|[Cc]esium|[Ii]odine|[Pp]lutonium|[Pp]olonium|[Ss]trontium|[Rr]adium|[Tt]horium)\s(\d{2,3})\b(?!\s?(?:%|percent|atoms))': '$1-$2'
+tests:
+  - name: fires
+    input: |
+      A carbon-monoxide alarm, and carbon 14 dating.
+    contains:
+      - "Write 'carbon monoxide'"
+      - "Write 'carbon-14'"
+  - name: clean
+    input: |
+      A carbon monoxide alarm, and carbon-14 dating.
+    want: ''

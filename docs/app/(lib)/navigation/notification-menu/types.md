@@ -22,7 +22,7 @@ One notification: a row that leads where its title does.
 | unread      | `boolean \| false`                                 | -       | Not yet seen: a heavier title, a solid dot, and `unreadLabel` read before the title. |
 | unreadLabel | `React.ReactNode`                                  | -       | Read before an unread notification's title, hidden on screen: "Unread:".             |
 | children    | `React.ReactNode`                                  | -       | -                                                                                    |
-| render      | `ReactElement \| ComponentRenderFn<HTMLProps, {}>` | -       | A router link for the title, e.g. `<NextLink href={href} />`.                        |
+| render      | `ReactElement \| ComponentRenderFn<HTMLProps, {}>` | -       | A router link for the title, such as `<NextLink href={href} />`.                     |
 
 ### NotificationList
 
@@ -75,7 +75,7 @@ type NotificationItemProps = (
   time?: React.ReactNode;
   /** Where the notification leads; the whole row follows it. */
   href?: string;
-  /** A router link for the title, e.g. `<NextLink href={href} />`. */
+  /** A router link for the title, such as `<NextLink href={href} />`. */
   render?: ReactElement | ComponentRenderFn<HTMLProps, {}>;
   /** More detail, under the title. */
   children?: React.ReactNode;

@@ -1,0 +1,23 @@
+# Rules 8.43, 8.124, and 9.32: the figure of a name takes no comma before it and no period after
+# it: “John Smith 2d” and “King George V spoke”.
+extends: existence
+message: "Leave out the mark in '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b[A-Z][a-z]+\s(?:[A-Z]\.\s)?[A-Z][a-z]+),\s(?:II|III|IV|2d|3d|4th)\b(?!\s[A-Z])'
+  - '(?<=\b(?:King|Queen|Pope|Emperor)\s[A-Z][a-z]+\s)[IVXL]+\.(?=\s[a-z])'
+  - '(?<=\b(?:Super\sBowl|Apollo|World\sWar|Title)\s)[IVXL]+\.(?=\s[a-z])'
+tests:
+  - name: fires
+    input: |
+      John Smith, 3d, met King George V. at the gate.
+    contains:
+      - "in ', 3d'"
+      - "in 'V.'"
+  - name: clean
+    input: |
+      John Smith 3d met King George V at the gate. Smith, John, II, met Henry Smith, Jr., too.
+    want: ''

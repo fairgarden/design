@@ -26,7 +26,7 @@ which reads no media queries, keeps the row.
 
 ### ColumnsProps
 
-Props for Columns: the gap, the alignment and the narrow behavior.
+Props for Columns: the gap, the alignment, and the narrow behavior.
 
 ```typescript
 type ColumnsProps = {

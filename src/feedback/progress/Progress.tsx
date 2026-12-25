@@ -72,7 +72,7 @@ type ProgressVariants = VariantProps<typeof progress>
 /** A status beside the value: complete (`success`), near a limit (`warning`), failed or over (`danger`). */
 export type ProgressStatus = 'success' | 'warning' | 'danger'
 
-/** Props for Progress: Base UI Progress Root props plus the kind and color axes, the label and the status. */
+/** Props for Progress: Base UI Progress Root props plus the kind and color axes, the label, and the status. */
 export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
   /**
    * `bar` (default): an outlined 8 px track with a solid indicator; label
@@ -81,7 +81,7 @@ export type ProgressProps = Omit<BaseProgress.Root.Props, 'children'> & {
    */
   kind?: ProgressVariants['kind']
   /**
-   * Primary Radix scale: track, indicator, label and value. Never defaulted;
+   * Primary Radix scale: track, indicator, label, and value. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: ProgressVariants['primary']

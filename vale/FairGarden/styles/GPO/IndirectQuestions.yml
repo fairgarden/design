@@ -1,0 +1,20 @@
+# Rule 8.108: an indirect question ends in a period.
+extends: existence
+message: "End '%s…' with a period: it tells, and doesn't ask."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '\A(?:Tell\s(?:me|us)|Let\s(?:me|us)\sknow|I\swonder|We\swonder|They\sasked|She\sasked|He\sasked|Ask|I\sasked)\s(?:if|whether|how|what|why|when|where|who)\b(?=[^.?!:“"]*\?$)'
+tests:
+  - name: fires
+    input: |
+      Tell us how you heard about it?
+    contains:
+      - "End 'Tell us how…'"
+  - name: clean
+    input: |
+      Tell us how you heard about it. How did you hear about it?
+    want: ''

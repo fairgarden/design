@@ -165,12 +165,12 @@ export function AvatarFallback(props: AvatarFallbackProps) {
   )
 }
 
-/** Props for AvatarStatus: `span` props, the status and its word. */
+/** Props for AvatarStatus: `span` props, the status, and its word. */
 export type AvatarStatusProps = Omit<React.ComponentPropsWithRef<'span'>, 'children'> & {
-  /** The presence or state: info, success, warning or danger. */
+  /** The presence or state: info, success, warning, or danger. */
   status: Status
   /**
-   * The state in words, e.g. "Away": what the glyph says to assistive
+   * The state in words, such as "Away": what the glyph says to assistive
    * technology. Show the word beside the avatar too; presence is never a
    * color dot alone. `null` when that word is already in the text.
    */
@@ -199,7 +199,7 @@ export function AvatarStatus(props: AvatarStatusProps) {
   )
 }
 
-/** Props for AvatarGroup: `div` props, `render`, the size, the total and the color axes. */
+/** Props for AvatarGroup: `div` props, `render`, the size, the total, and the color axes. */
 export type AvatarGroupProps = useRender.ComponentProps<'div'> & {
   /** Size of every avatar in the group. Default `md`. */
   size?: AvatarVariants['size']
@@ -217,7 +217,7 @@ export type AvatarGroupProps = useRender.ComponentProps<'div'> & {
 }
 
 /**
- * Overlapping avatars (−25%) separated by a `--size-px-1` ring in
+ * Avatars that overlap by 25 percent, separated by a `--size-px-1` ring in
  * `--role-halo`, ending in a "+N" initials avatar: 3 avatars at base, up to
  * 5 from 1024 px.
  */

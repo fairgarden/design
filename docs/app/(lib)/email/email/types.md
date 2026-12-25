@@ -6,8 +6,8 @@
 
 ### Email
 
-An email document in the design system: React Email's Html, Head and
-Preview around a body painted with the page ground. Email resolves the
+An email document in the design system: React Email's `Html`, `Head`,
+and `Preview` around a body painted with the page ground. Email resolves the
 ground's roles for every component inside it, inlines their light-mode
 styles, and writes what an inline style can't say (dark mode, hover, the
 narrow layout) into the head. Its children are bands: Sections and
@@ -26,7 +26,7 @@ Grounds, each with the email's 600 px column inside.
 | lang\*     | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The language of the email, a BCP 47 locale such as `fr` or `en-US`. Its numbers are written in it too.                                                                                                                                                                                                                                                                                                                                                                                                              |
 | preview    | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The line an inbox shows after the subject, up to 200 characters: the&#xA;hidden preheader at the top of the body, and the first line of the&#xA;plain-text version, which clients such as Thunderbird read their preview&#xA;from. It is also the document's title unless `title` is set.                                                                                                                                                                                                                           |
 | primary    | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Override the page ground's primary scale.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| print      | `PrintMode`                                                                                                                                                                                                                                                                                                                                | -       | How the email prints, from a mail client or to post as a letter:&#xA;`mono` (default), as the web prints, black inks and edges on white and&#xA;no fills, photos in gray; `color`, the light-mode colors with their&#xA;grounds, fills and photos in color, for a color printer. Either way it prints light, whatever the reader's&#xA;mode, with the print type sizes. The email carries that mode's print&#xA;rules only: to post a color letter of an email sent in mono, render it&#xA;again with `color`.      |
+| print      | `PrintMode`                                                                                                                                                                                                                                                                                                                                | -       | How the email prints, from a mail client or to post as a letter:&#xA;`mono` (default), as the web prints: black inks and edges on white, no&#xA;fills, and photos in gray; `color`, the light-mode colors with their&#xA;grounds, fills, and photos in color, for a color printer. Either way it prints light, whatever the reader's&#xA;mode, with the print type sizes. The email carries that mode's print&#xA;rules only: to post a color letter of an email sent in mono, render it&#xA;again with `color`.    |
 | secondary  | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Override the page ground's secondary scale.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | title      | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The document's `<title>`. Default: `preview`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | children   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The email's bands: Sections, and Grounds holding Sections. Every&#xA;component inside is expanded by Email, which hands it its ground scope;&#xA;a component of your own inside it can't use hooks (as with React Email's&#xA;Tailwind).                                                                                                                                                                                                                                                                            |
@@ -41,7 +41,7 @@ type Appearance = 'auto' | 'light';
 
 ### EmailProps
 
-Props for Email: the document, its page ground and its scales.
+Props for Email: the document, its page ground, and its scales.
 
 ```typescript
 type EmailProps = {
@@ -177,9 +177,9 @@ type EmailProps = {
   fontOrigin?: string | null;
   /**
    * How the email prints, from a mail client or to post as a letter:
-   * `mono` (default), as the web prints, black inks and edges on white and
-   * no fills, photos in gray; `color`, the light-mode colors with their
-   * grounds, fills and photos in color, for a color printer. Either way it prints light, whatever the reader's
+   * `mono` (default), as the web prints: black inks and edges on white, no
+   * fills, and photos in gray; `color`, the light-mode colors with their
+   * grounds, fills, and photos in color, for a color printer. Either way it prints light, whatever the reader's
    * mode, with the print type sizes. The email carries that mode's print
    * rules only: to post a color letter of an email sent in mono, render it
    * again with `color`.
@@ -201,8 +201,8 @@ type EmailProps = {
 
 The plain-text version's options, for React Email's `render`:
 `render(email, { plainText: true, htmlToTextOptions: plainTextOptions })`.
-html-to-text sets headings in capitals by default ("SPRING PLANTING IS
-ON"); these keep the case the email was written in, as the design system
+html-to-text sets headings in capitals by default (`SPRING PLANTING IS
+ON`); these keep the case the email was written in, as the design system
 does, which sets caps only by style.
 
 ```typescript

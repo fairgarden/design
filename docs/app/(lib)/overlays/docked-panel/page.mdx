@@ -1,6 +1,6 @@
 # Docked Panel
 
-A panel at the window’s edge that leaves the page in use: comments on a text, notes on a row, the details of what somebody picked.
+A panel at the window's edge that leaves the page in use: comments on a text, notes on a row, the details of what somebody picked.
 
 import { DemoDockedPanelBasic } from './demos/basic'
 
@@ -50,7 +50,7 @@ Open the full page to see it at the width of your window. What you say is kept f
 | From 1280 px | In the last column, beside the page | At the end side, over the page |
 | From 1440 px, on a page with contents | Over the contents, which are back once it closes | The same |
 
-An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the start, so opening the panel moves no word. At 1280 px that leaves 640 px for the text. With `panelArea={false}` a `wide` page has all its width back, and the panel lies over the page’s end.
+An [Annotated Text](../../content/annotated-text/page.mdx) in an App Layout keeps the column free from the start, so opening the panel moves no word. At 1280 px that leaves 640 px for the text. With `panelArea={false}` a `wide` page has all its width back, and the panel lies over the page's end.
 
 The 1280 px are fixed when the package is built (`--fgd-panel-beside-n-above` in its source).
 
@@ -60,7 +60,7 @@ The 1280 px are fixed when the package is built (`--fgd-panel-beside-n-above` in
 
 **It stands on an on-screen keyboard** while somebody writes in it.
 
-A bar of your own at the foot of the window can stay clear as well. Read two lengths from the page’s root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall the panel and the package’s own bar are together. A toast stands on that. Neither is set while nothing is.
+A bar of your own at the foot of the window can stay clear as well. Read two lengths from the page's root: `--fgd-docked-panel`, how tall the panel is, and `--fgd-docked-foot`, how tall the panel and the package's own bar are together. A toast stands on that. Neither is set while nothing is.
 
 ## Focus and Escape
 
@@ -80,19 +80,19 @@ Escape does nothing while words would be lost: words in a text box that keeps no
 
 <Rule id="DOCKED-PANEL-2">**It stays until somebody closes it.** With the X or Escape, and never by a press beside it.</Rule>
 
-<Rule id="DOCKED-PANEL-3">**Its one edge is a 2 px rule on the page’s side.** It is square and opaque, and lies against the window’s edge: 19 units wide at the end side, or across the foot.</Rule>
+<Rule id="DOCKED-PANEL-3">**Its one edge is a 2 px rule on the page's side.** It is square and opaque, and lies against the window's edge: 19 units wide at the end side, or across the foot.</Rule>
 
 <Rule id="DOCKED-PANEL-4">**Escape never throws away words somebody has begun.** They are kept for when the panel opens again. Where nothing keeps them, Escape does nothing.</Rule>
 
 <Rule id="DOCKED-PANEL-5">**Its title and its actions stay in reach.** Only what is between them scrolls.</Rule>
 
-<Rule id="DOCKED-PANEL-6">**Below a 1280 px window it is at the foot.** It is at most 45% of the window’s height. The page can still be used above it, and what a link or focus goes to is scrolled clear of it.</Rule>
+<Rule id="DOCKED-PANEL-6">**Below a 1280 px window it is at the foot.** It is at most 45 percent of the window's height. The page can still be used above it, and what a link or focus goes to is scrolled clear of it.</Rule>
 
 <Rule id="DOCKED-PANEL-7">**What opens it is a link to the same thing.** Without scripting there is no panel, and none prints either. So the link leads to a list on the page or to a page with a form, and a plain press on it opens the panel.</Rule>
 
 </Rules>
 
-See also [OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4) (a toast stands on the panel), [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a dialog, a panel or a popover) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (focus goes back).
+See also [OVERLAY-4](../../system/overlays/page.mdx#OVERLAY-4) (a toast stands on the panel), [OVERLAY-7](../../system/overlays/page.mdx#OVERLAY-7) (a dialog, a panel, or a popover) and [OVERLAY-11](../../system/overlays/page.mdx#OVERLAY-11) (focus goes back).
 
 ## API Reference
 

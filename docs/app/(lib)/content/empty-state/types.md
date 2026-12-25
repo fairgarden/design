@@ -8,7 +8,7 @@
 
 The empty state, rendered in place of a list or grid: an optional
 `EmptyStateDrawing` or `EmptyStateTrail` (one, never both), an
-`EmptyStateHeading`, an `EmptyStateText` and an `EmptyStateAction` (an
+`EmptyStateHeading`, an `EmptyStateText`, and an `EmptyStateAction` (an
 outline Button, or the solid one when it is the page's main next step).
 Pass `role="status"` when it replaces dynamic results (automatic with
 `filtered`). Never set its text lighter than the scope's ink.
@@ -19,7 +19,7 @@ Pass `role="status"` when it replaces dynamic results (automatic with
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | filtered  | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | A filter caused it: the root becomes a polite status region&#xA;(`role="status"`), and it is not printed (print the unfiltered list, or&#xA;"No items" once). Name the filter and offer "Clear Filters". Default&#xA;`false`.                                                       |
 | kind      | `EmptyStateKind`                                                                                                                                                                                                                                                                                                                                   | -       | `framed` (default): a centered stack in a `line-dashed` frame (dashed&#xA;means provisional: a place not yet filled). `inline`: one sentence in&#xA;place of the content, no frame, inside dense panels. `illustrated`:&#xA;framed, plus a sticker (S size) in `EmptyStateDrawing`. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the frame, heading and text. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                              |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the frame, heading, and text. Never defaulted;&#xA;omitted, it inherits the scope.                                                                                                                                                                             |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only the trail ornament (`--role-accent`). Never&#xA;defaulted.                                                                                                                                                                                              |
 
 ### EmptyStateAction
@@ -31,17 +31,17 @@ page's main next step; "Clear Filters" after a filter (title case).
 
 The drawing (`illustrated`): a Sticker at `--fgd-size-art-s` with its
 halo, decorative (`aria-hidden`); the spot size `--size-px-9` below
-360 px. Pass the asset's `viewBox`, its pre-expanded `halo` path and its
+360 px. Pass the asset's `viewBox`, its `halo` path, already expanded, and its
 line art as children. The sticker brings its own `white` scope, so it
 looks the same on every ground and ignores the empty state's props.
 
 **EmptyStateDrawing Props:**
 
-| Prop     | Type              | Default | Description                                                                                                                                                                                                                                                                                    |
-| :------- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| halo     | `React.ReactNode` | -       | The halo layer: the asset's pre-expanded path, 8 px (`--fgd-space-halo`)&#xA;outside every part, merged into one silhouette with rounded concave&#xA;bridges and no sharp outer corners. Never a runtime stroke, outline or&#xA;blur. Filled `--primary1`; no edge, ever. Ignored with `bare`. |
-| viewBox  | `string`          | -       | The asset's viewBox, drawn at its native size: `0 0 152 152` for S,&#xA;`0 0 312 312` for L (other aspect ratios keep the width).                                                                                                                                                              |
-| children | `React.ReactNode` | -       | The line art, stroked in `--role-heading` at the silhouette weight&#xA;(`--border-size-2-25` at S, `--border-size-2-75` at L), round caps and joins, no&#xA;fill; give ink-spot parts `fill="currentColor"`, and wrap interior lines&#xA;in `StickerDetail`. No text inside the art.           |
+| Prop     | Type              | Default | Description                                                                                                                                                                                                                                                                                            |
+| :------- | :---------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| halo     | `React.ReactNode` | -       | The halo layer: the asset's path, already expanded by 8 px (`--fgd-space-halo`)&#xA;outside every part, merged into one silhouette with rounded concave&#xA;bridges and no sharp outer corners. Never a runtime stroke, outline, or&#xA;blur. Filled `--primary1`; no edge, ever. Ignored with `bare`. |
+| viewBox  | `string`          | -       | The asset's viewBox, drawn at its native size: `0 0 152 152` for S,&#xA;`0 0 312 312` for L (other aspect ratios keep the width).                                                                                                                                                                      |
+| children | `React.ReactNode` | -       | The line art, stroked in `--role-heading` at the silhouette weight&#xA;(`--border-size-2-25` at S, `--border-size-2-75` at L), round caps and joins, no&#xA;fill; give ink-spot parts `fill="currentColor"`, and wrap interior lines&#xA;in `StickerDetail`. No text inside the art.                   |
 
 ### EmptyStateHeading
 
@@ -94,9 +94,9 @@ type EmptyStateDrawingProps = {
    */
   viewBox: string;
   /**
-   * The halo layer: the asset's pre-expanded path, 8 px (`--fgd-space-halo`)
+   * The halo layer: the asset's path, already expanded by 8 px (`--fgd-space-halo`)
    * outside every part, merged into one silhouette with rounded concave
-   * bridges and no sharp outer corners. Never a runtime stroke, outline or
+   * bridges and no sharp outer corners. Never a runtime stroke, outline, or
    * blur. Filled `--primary1`; no edge, ever. Ignored with `bare`.
    */
   halo?: React.ReactNode;
@@ -121,7 +121,7 @@ type EmptyStateKind = 'framed' | 'inline' | 'illustrated';
 
 ### EmptyStateProps
 
-Props for EmptyState: `div` props, `render`, the kind, `filtered` and the color axes.
+Props for EmptyState: `div` props, `render`, the kind, `filtered`, and the color axes.
 
 ```typescript
 type EmptyStateProps = React.ClassAttributes<HTMLDivElement> &

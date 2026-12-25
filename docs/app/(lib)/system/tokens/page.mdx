@@ -1,32 +1,32 @@
 # Tokens
 
-Every value that isn’t a color, by name: the spacing, strokes, radii, sizes, breakpoints, times and print measures that components are built from.
+Every value that isn't a color, by name: the spacing, strokes, radii, sizes, breakpoints, times, and print measures that components are built from.
 
 ## Rules
 
 <Rules>
 
-<Rule id="TOKEN-1">**A size, a stroke, a radius or a time is a token.** Never write a raw value a token has. A number that belongs to one part alone, such as a ratio, is a custom property on its root.</Rule>
+<Rule id="TOKEN-1">**A size, a stroke, a radius, or a time is a token.** Never write a raw value a token has. A number that belongs to one part alone, such as a ratio, is a custom property on its root.</Rule>
 
-<Rule id="TOKEN-2">**No token holds a color.** Colors come only from the role variables of the [color contract](../color/page.mdx). Open Props’ own colors aren’t loaded.</Rule>
+<Rule id="TOKEN-2">**No token holds a color.** Colors come only from the role variables of the [color contract](../color/page.mdx). Open Props' own colors aren't loaded.</Rule>
 
 <Rule id="TOKEN-3">**Pick a token by its job, not by its value.** `--radius-1` is for fields and `--border-size-2` for control edges. If the job moves to another value, every part with that job follows.</Rule>
 
 <Rule id="TOKEN-4">**Open Props steps are used as they come.** A step between two of them is named by its place, to the nearest quarter. Everything else the system defines takes `--fgd-`.</Rule>
 
-<Rule id="TOKEN-5">**Text is measured in `--fgd-rem`, everything around it in px.** Type grows with the reader’s text size, and space, strokes and radii don’t. A width that holds a length of text is in `--fgd-rem` too.</Rule>
+<Rule id="TOKEN-5">**Text is measured in `--fgd-rem`, everything around it in px.** Type grows with the reader's text size, and space, strokes and radii don't. A width that holds a length of text is in `--fgd-rem` too.</Rule>
 
-<Rule id="TOKEN-6">**Spacing comes from the px series.** Never from Open Props’ rem, fluid or relative sizes. The exceptions have names: `--fgd-space-stack`, `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content`.</Rule>
+<Rule id="TOKEN-6">**Spacing comes from the px series.** Never from Open Props' rem, fluid, or relative sizes. The exceptions have names: `--fgd-space-stack`, `--fgd-space-eyebrow-rule`, and `--fgd-space-eyebrow-content`.</Rule>
 
-<Rule id="TOKEN-7">**No shadow, gradient, mask or fade comes from a token.** Open Props has presets for them, and they aren’t loaded. What says rank and depth instead is on [Surfaces](../surfaces/page.mdx).</Rule>
+<Rule id="TOKEN-7">**No shadow, gradient, mask, or fade comes from a token.** Open Props has presets for them, and they aren't loaded. What says rank and depth instead is on [Surfaces](../surfaces/page.mdx).</Rule>
 
-<Rule id="TOKEN-8">**A token’s print value is set once, in `print.css`.** A component never sets one again for paper.</Rule>
+<Rule id="TOKEN-8">**A token's print value is set once, in `print.css`.** A component never sets one again for paper.</Rule>
 
 <Rule id="TOKEN-9">**A number a script needs has one mirror.** It is in `utils/tokens.ts`, beside the name of its token. Change the two together.</Rule>
 
 <Rule id="TOKEN-10">**A switch is read, never set.** Tokens such as `--fgd-link-hover-line` belong to the role maps, which set them for each ground. A component that sets one breaks on the next ground.</Rule>
 
-<Rule id="TOKEN-11">**A token that isn’t always there is read with a fallback.** `var(--fgd-docked-foot, 0px)`, since it is on the page only while something is docked.</Rule>
+<Rule id="TOKEN-11">**A token that isn't always there is read with a fallback.** `var(--fgd-docked-foot, 0px)`, since it is on the page only while something is docked.</Rule>
 
 </Rules>
 
@@ -65,8 +65,8 @@ These are named for their job:
 
 | Token | Value |
 | --- | --- |
-| `--fgd-space-margin` | 16 px, then 24, 32 and 40 px [as the window widens](../layout/page.mdx#breakpoints-and-columns) |
-| `--fgd-space-section` | 56 px, and 80 px from 1024 px. A Ground’s `density` changes it, and the padding of table cells, for everything inside ([Density](../layout/page.mdx#density)) |
+| `--fgd-space-margin` | 16 px, then 24, 32, and 40 px [as the window widens](../layout/page.mdx#breakpoints-and-columns) |
+| `--fgd-space-section` | 56 px, and 80 px from 1024 px. A Ground's `density` changes it, and the padding of table cells, for everything inside ([Density](../layout/page.mdx#density)) |
 | `--fgd-space-halo` | 8 px |
 | `--fgd-space-stack` | 36 px |
 | `--fgd-space-eyebrow-rule`, `--fgd-space-eyebrow-content` | 14 px, 19 px |
@@ -86,13 +86,13 @@ These are named for their job:
 
 What each weight is for is on [Lines and patterns](../lines/page.mdx#how-heavy). The 0.75, 1.25 and 4 px ones are for [drawings](../drawing/page.mdx#line) and [icons](../../foundations/icon/page.mdx#weights) alone.
 
-Line weights and borders are one scale: the in-between `--border-size-*` steps sit between Open Props’ `--border-size-1` (1 px), `--border-size-2` (2 px), `--border-size-3` (5 px) and `--border-size-4` (10 px).
+Line weights and borders are one scale: the in-between `--border-size-*` steps sit between Open Props' `--border-size-1` (1 px), `--border-size-2` (2 px), `--border-size-3` (5 px) and `--border-size-4` (10 px).
 
 ## Radii
 
-The radii, and what each is for, are on [Surfaces](../surfaces/page.mdx#radii). The in-between ones sit between Open Props’ `--radius-2` (5 px), `--radius-3` (16 px) and `--radius-4` (32 px).
+The radii, and what each is for, are on [Surfaces](../surfaces/page.mdx#radii). The in-between ones sit between Open Props' `--radius-2` (5 px), `--radius-3` (16 px) and `--radius-4` (32 px).
 
-`--radius-conditional-2-25` and `--radius-conditional-3-25` follow Open Props’ `--radius-conditional-*` pattern: they keep the full radius while a surface is narrower than the viewport and drop to 0 when it runs full-bleed.
+`--radius-conditional-2-25` and `--radius-conditional-3-25` follow Open Props' `--radius-conditional-*` pattern: they keep the full radius while a surface is narrower than the viewport and drop to 0 when it runs full-bleed.
 
 ## Sizes
 
@@ -100,11 +100,11 @@ The radii, and what each is for, are on [Surfaces](../surfaces/page.mdx#radii). 
 | --- | --- | --- |
 | `--fgd-size-hit` | 44 px | The least a target may be ([CONTROL-1](../controls/page.mdx#CONTROL-1)) |
 | `--fgd-size-control-md`, `--fgd-size-control-xl` | 40 px, 56 px | Two of the four heights of [controls](../controls/page.mdx#sizes). The others are `--size-px-7` and `--size-px-8` |
-| `--fgd-size-bar-header` | 56 px, and 64 px from 1024 px | The header’s bar, without its brand strip and its rule |
-| `--fgd-size-logo` | 40 px, 48 px from 1024 px, and 32 px where the page is under 22.5em | A logo’s mark, as tall as the bar’s controls |
+| `--fgd-size-bar-header` | 56 px, and 64 px from 1024 px | The header's bar, without its brand strip and its rule |
+| `--fgd-size-logo` | 40 px, 48 px from 1024 px, and 32 px where the page is under 22.5em | A logo's mark, as tall as the bar's controls |
 | `--fgd-size-file-tabs-control` | 24 px | The room past its frame that a ⋮ needs. A page leaves it free beside every code block ([File Tabs](../../navigation/file-tabs/page.mdx)) |
 
-The widths of a page, a form and a line of text are on [Layout](../layout/page.mdx#containers-and-measure). The [App Layout](../../page/app-layout/page.mdx) also publishes `--fgd-page-safe-margin` and a few more to the page inside it.
+The widths of a page, a form, and a line of text are on [Layout](../layout/page.mdx#containers-and-measure). The [App Layout](../../page/app-layout/page.mdx) also publishes `--fgd-page-safe-margin` and a few more to the page inside it.
 
 ## Breakpoints
 
@@ -118,7 +118,7 @@ The widths of a page, a form and a line of text are on [Layout](../layout/page.m
 | `--fgd-panel-beside-n-above` | From 1280 px, where a [Docked Panel](../../overlays/docked-panel/page.mdx) stands beside the page |
 | `--fgd-hover` | With a pointer that can hover |
 
-What changes at each is on [Layout](../layout/page.mdx#breakpoints-and-columns). An app’s own CSS [writes the query itself](../../overview/installation/page.mdx#media-queries-in-your-own-css).
+What changes at each is on [Layout](../layout/page.mdx#breakpoints-and-columns). An app's own CSS [writes the query itself](../../overview/installation/page.mdx#media-queries-in-your-own-css).
 
 ## Edges of the screen
 
@@ -129,10 +129,10 @@ What changes at each is on [Layout](../layout/page.mdx#breakpoints-and-columns).
 | `--fgd-safe-block-end-max` | The most it can be at the foot |
 | `--fgd-docked-foot` | How tall all that is docked at the foot of the window is |
 | `--fgd-docked-panel` | A Docked Panel alone |
-| `--fgd-docked-over` | What of it lies over the page, only where that is less: a selection bar has a place of its own at its list’s end |
+| `--fgd-docked-over` | What of it lies over the page, only where that is less: a selection bar has a place of its own at its list's end |
 
-- **The foot of the screen changes as an Android page scrolls.** A bar docked there is padded by `--fgd-safe-block-end-max` and set at `calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))`, so it moves with the browser’s own strip without changing size.
-- **The three `--fgd-docked-*` ones are on the page’s root while something is docked**, and not set otherwise ([TOKEN-11](#TOKEN-11)).
+- **The foot of the screen changes as an Android page scrolls.** A bar docked there is padded by `--fgd-safe-block-end-max` and set at `calc(env(safe-area-inset-bottom, 0px) - var(--fgd-safe-block-end-max))`, so it moves with the browser's own strip without changing size.
+- **The three `--fgd-docked-*` ones are on the page's root while something is docked**, and not set otherwise ([TOKEN-11](#TOKEN-11)).
 
 ## Times
 
@@ -141,7 +141,7 @@ What changes at each is on [Layout](../layout/page.mdx#breakpoints-and-columns).
 | `--fgd-duration-quick` | 120 ms |
 | `--fgd-duration-disclosure` | 200 ms |
 | `--fgd-duration-swap` | 350 ms |
-| `--fgd-duration-skeleton` | 900 ms, from one color of a Skeleton’s marks to the other |
+| `--fgd-duration-skeleton` | 900 ms, from one color of a Skeleton's marks to the other |
 | `--fgd-delay-tooltip` | 500 ms |
 | `--fgd-delay-nav-open`, `--fgd-delay-nav-close` | 150 ms, 300 ms |
 
@@ -161,10 +161,10 @@ Set by the role maps on each ground, and read by components:
 
 | Token | Value | Job |
 | --- | --- | --- |
-| `--fgd-print-margin-inline`, `--fgd-print-margin-block` | 18 mm, 20 mm | The sheet’s margins |
+| `--fgd-print-margin-inline`, `--fgd-print-margin-block` | 18 mm, 20 mm | The sheet's margins |
 | `--fgd-print-live-width` | 174 mm | The widest anything prints |
-| `--fgd-print-figure-max` | 100 mm | A photo’s or a map’s height |
-| `--fgd-print-hero-max` | 60 mm | A hero photo’s height |
+| `--fgd-print-figure-max` | 100 mm | A photo's or a map's height |
+| `--fgd-print-hero-max` | 60 mm | A hero photo's height |
 | `--fgd-print-qr` | 22 mm | A QR code beside its address |
 | `--fgd-measure-print` | 66ch | Reading text |
 

@@ -1,0 +1,23 @@
+# Rule 3.11: the names of works on water and roads end in small letters, even with a
+# name or a number: aqueduct, breakwater, dock, levee, lock, pier, turnpike,
+# watershed, wharf.
+extends: existence
+message: "Write '%s' with a small letter, even after a name."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:the|The|a|at|on|to|near|by|from|of|and)\s(?:[A-Z][a-z]+\s){1,3})(?:Aqueduct|Breakwater|Buoy|Chute|Dike|Dock|Drydock|Irrigation\sProject|Jetty|Levee|Pier|Reclamation\sProject|Ship\sCanal|Shipway|Slip|Spillway|Watershed|Weir|Wharf)\b(?!\s[A-Z])'
+  - '(?<=[a-z]\s)(?:Pier|Dock|Slip|Lock)\s(?=\d)'
+tests:
+  - name: fires
+    input: |
+      Meet at the Canal Dock, or by Pier 45.
+    contains:
+      - "Write 'Dock' with"
+      - "Write 'Pier ' with"
+  - name: clean
+    input: |
+      Meet at the Canal dock, or by pier 45. Dock of the Bay plays.
+    want: ''

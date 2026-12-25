@@ -1,0 +1,84 @@
+# Rules 5.11, 5.13, 5.14 and 5.15: “ible” or “able”, “cede” or “ceed”, and the
+# consonant that doubles.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'accessable': 'accessible'
+  'permissable': 'permissible'
+  'responsable': 'responsible'
+  'eligable': 'eligible'
+  'flexable': 'flexible'
+  'visable': 'visible'
+  'possable': 'possible'
+  'reversable': 'reversible'
+  'collapsable': 'collapsible'
+  'convertable': 'convertible'
+  'edable': 'edible'
+  'feasable': 'feasible'
+  'compatable': 'compatible'
+  'incompatable': 'incompatible'
+  'discernable': 'discernible'
+  'divisable': 'divisible'
+  'irresistable': 'irresistible'
+  'legable': 'legible'
+  'negligable': 'negligible'
+  'plausable': 'plausible'
+  'susceptable': 'susceptible'
+  'tangable': 'tangible'
+  'suggestable': 'suggestible'
+  'dependible': 'dependable'
+  'supercedes': 'supersedes'
+  'superceded': 'superseded'
+  'supercedeing|superceding': 'superseding'
+  'procede': 'proceed'
+  'proceding': 'proceeding'
+  'preceed': 'precede'
+  'preceeds': 'precedes'
+  'preceeding': 'preceding'
+  'preceeded': 'preceded'
+  'succede': 'succeed'
+  'exceded': 'exceeded'
+  'conceed': 'concede'
+  'receed': 'recede'
+  'interceed': 'intercede'
+  'targetted': 'targeted'
+  'targetting': 'targeting'
+  'budgetted': 'budgeted'
+  'budgetting': 'budgeting'
+  'occuring': 'occurring'
+  'refered': 'referred'
+  'refering': 'referring'
+  'referal': 'referral'
+  'referals': 'referrals'
+  'prefered': 'preferred'
+  'transfered': 'transferred'
+  'transfering': 'transferring'
+  'commited': 'committed'
+  'commiting': 'committing'
+  'permited': 'permitted'
+  'submited': 'submitted'
+  'submiting': 'submitting'
+  'admited': 'admitted'
+  'controled': 'controlled'
+  'formating': 'formatting'
+  'inputing': 'inputting'
+  'begining': 'beginning'
+  'equiped': 'equipped'
+tests:
+  - name: fires
+    input: |
+      It was targetted in an accessable room, and supercedes the plan.
+    contains:
+      - "Write 'targeted'"
+      - "Write 'accessible'"
+      - "Write 'supersedes'"
+  - name: clean
+    input: |
+      It occurred in an accessible room, and supersedes the plan.
+    want: ''

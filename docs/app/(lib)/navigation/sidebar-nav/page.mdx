@@ -1,6 +1,6 @@
 # Sidebar Nav
 
-The pages of a handbook, a documentation site or an app, down the side: groups, their pages, and the current one marked.
+The pages of a handbook, a documentation site, or an app, down the side: groups, their pages, and the current one marked.
 
 import { DemoSidebarNavGroups } from './demos/groups'
 
@@ -15,10 +15,10 @@ import { SidebarNav } from '@fairgarden/design/navigation/sidebar-nav'
 Pass `items` as plain data, `{ title, href, items }`. The [Docs Layout](../../page/docs-layout/page.mdx) and the [App Layout](../../page/app-layout/page.mdx) show the same Sidebar Nav in their column and in the drawer on small screens. A docs site builds the items from its sitemap with `toSidebarItems` from `@fairgarden/design/utils/docs`.
 
 - `currentPath` marks the page whose path matches.
-- `label` names the navigation, such as “Documentation”.
+- `label` names the navigation, such as "Documentation".
 - `renderLink` builds each link, such as `(href) => <NextLink href={href} />`. Without it they are plain anchors.
 
-Each top-level item with `items` is a group. With an `href`, its title links to the group’s own page. The current page’s link is scrolled into view inside the column, when the page loads and whenever it changes, and the page itself never scrolls.
+Each top-level item with `items` is a group. With an `href`, its title links to the group's own page. The current page's link is scrolled into view inside the column, when the page loads and whenever it changes, and the page itself never scrolls.
 
 ## Collapsible groups
 
@@ -26,7 +26,7 @@ import { DemoSidebarNavCollapsible } from './demos/collapsible'
 
 <DemoSidebarNavCollapsible.Title />
 
-With `collapsible`, groups open and close. A group with a page of its own keeps its title as a link, and gets a button beside it. In a group without one, the whole title is the button. `defaultOpen` on an item says whether it starts open, and `toggleLabel` names the button after its group (“Garden care pages”).
+With `collapsible`, groups open and close. A group with a page of its own keeps its title as a link, and gets a button beside it. In a group without one, the whole title is the button. `defaultOpen` on an item says whether it starts open, and `toggleLabel` names the button after its group ("Garden care pages").
 
 <DemoSidebarNavCollapsible />
 
@@ -38,7 +38,7 @@ import { DemoSidebarNavApp } from './demos/workspace'
 
 <DemoSidebarNavApp.Title />
 
-An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button at the top closes the column to a strip of icons. Pass `rail` to the column’s Sidebar Nav, never to the drawer’s. Keep `collapsed` where the server can read it, such as a cookie, so that the page never shows the column first and then the strip.
+An app's pages take an `icon`, a `count`, and a `status`. With `rail`, a button at the top closes the column to a strip of icons. Pass `rail` to the column's Sidebar Nav, never to the drawer's. Keep `collapsed` where the server can read it, such as a cookie, so that the page never shows the column first and then the strip.
 
 <DemoSidebarNavApp />
 
@@ -48,23 +48,23 @@ An app’s pages take an `icon`, a `count` and a `status`. With `rail`, a button
 
 <Rules>
 
-<Rule id="SIDEBAR-NAV-1">**It lists the pages of an app or a documentation site.** A public site’s main navigation is the [Navigation Bar](../navigation-bar/page.mdx)’s, and the sections of one page are its [Table of Contents](../table-of-contents/page.mdx).</Rule>
+<Rule id="SIDEBAR-NAV-1">**It lists the pages of an app or a documentation site.** A public site's main navigation is the [Navigation Bar](../navigation-bar/page.mdx)'s, and the sections of one page are its [Table of Contents](../table-of-contents/page.mdx).</Rule>
 
-<Rule id="SIDEBAR-NAV-2">**It is three levels deep at most.** A group, its pages and their subpages. A fourth level is a page of its own that lists them.</Rule>
+<Rule id="SIDEBAR-NAV-2">**It is three levels deep at most.** A group, its pages, and their subpages. A fourth level is a page of its own that lists them.</Rule>
 
 <Rule id="SIDEBAR-NAV-3">**A group is a heading in capitals over pages on a hairline.** Headings and pages stand on 44 px rows. A subpage is one step in, on a guide of its own, and a hairline divides two groups.</Rule>
 
-<Rule id="SIDEBAR-NAV-4">**The current page’s bar lies over the guide.** It is 3 px at the start edge, with the title in bold. Every title keeps room for its bold, so no line breaks anew as somebody moves on. A current group heading is underlined instead.</Rule>
+<Rule id="SIDEBAR-NAV-4">**The current page's bar lies over the guide.** It is 3 px at the start edge, with the title in bold. Every title keeps room for its bold, so no line breaks anew as somebody moves on. A current group heading is underlined instead.</Rule>
 
-<Rule id="SIDEBAR-NAV-5">**Groups fold one by one, and the current page’s is open.** None closes another. How somebody left them lasts for the session only.</Rule>
+<Rule id="SIDEBAR-NAV-5">**Groups fold one by one, and the current page's is open.** None closes another. How somebody left them lasts for the session only.</Rule>
 
-<Rule id="SIDEBAR-NAV-6">**A count or a status ends its row, and is said in words.** The count is in the reader’s own digits, with `countLabel` for its words. A status glyph has its `statusLabel`.</Rule>
+<Rule id="SIDEBAR-NAV-6">**A count or a status ends its row, and is said in words.** The count is in the reader's own digits, with `countLabel` for its words. A status glyph has its `statusLabel`.</Rule>
 
-<Rule id="SIDEBAR-NAV-7">**The rail is 64 px of icons, each over its count.** The title is in a tooltip and stays the link’s name, and a page without an icon shows its first letter. Group headings and subpages wait for the open column.</Rule>
+<Rule id="SIDEBAR-NAV-7">**The rail is 64 px of icons, each over its count.** The title is in a tooltip and stays the link's name, and a page without an icon shows its first letter. Group headings and subpages wait for the open column.</Rule>
 
 </Rules>
 
-See also [PAGE-5](../../overview/guidelines/page.mdx#PAGE-5) (the sidebar lists the app’s pages, by their titles), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves by itself), [STATE-4](../../system/states/page.mdx#STATE-4) (current is a place) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (it is left out on paper).
+See also [PAGE-5](../../overview/guidelines/page.mdx#PAGE-5) (the sidebar lists the app's pages, by their titles), [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing moves by itself), [STATE-4](../../system/states/page.mdx#STATE-4) (current is a place) and [PRINT-8](../../system/print/page.mdx#PRINT-8) (it is left out on paper).
 
 ## API Reference
 

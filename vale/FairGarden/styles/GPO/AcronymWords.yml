@@ -1,0 +1,28 @@
+# Rule 9.48 and the list of 9.61: an acronym that has become a word takes small letters.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bRADAR\b': 'radar'
+  '\bSONAR\b': 'sonar'
+  '\bLASER\b': 'laser'
+  '\bLASERS\b': 'lasers'
+  '\bLORAN\b': 'loran'
+  '\bSCUBA\b': 'scuba'
+  '\bHAZMAT\b': 'hazmat'
+tests:
+  - name: fires
+    input: |
+      They used RADAR and a LASER.
+    contains:
+      - "Write 'radar'"
+      - "Write 'laser'"
+  - name: clean
+    input: |
+      They used radar and a laser. NASA has a name.
+    want: ''

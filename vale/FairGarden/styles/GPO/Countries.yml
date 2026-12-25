@@ -1,0 +1,24 @@
+# Rule 9.11: the name of a country is written out.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bthe\sU\.?K\.?(?!\w)': 'the United Kingdom'
+  '\bthe\sU\.?A\.?E\.?(?!\w)': 'the United Arab Emirates'
+  '\bthe\sD\.?R\.?C\.?(?!\w)': 'the Democratic Republic of the Congo'
+  '\bN\.?\s?Z\.(?!\w)': 'New Zealand'
+tests:
+  - name: fires
+    input: |
+      She came from the UK.
+    contains:
+      - "Write 'the United Kingdom'"
+  - name: clean
+    input: |
+      She came from the United Kingdom.
+    want: ''

@@ -1,6 +1,6 @@
 # Section Divider
 
-What stands between two bands, or breaks up a long one: a rule, a small ornament, or the page’s one shaped edge.
+What stands between two bands, or breaks up a long one: a rule, a small ornament, or the page's one shaped edge.
 
 import { DemoSectionDividerBasic } from './demos/basic'
 
@@ -14,7 +14,7 @@ import { SectionDivider } from '@fairgarden/design/page/section-divider'
 
 Where the ground changes, the change itself is the cut, and you need no divider. For the others:
 
-- **Between two bands** (`seam`, `page-seam`, `hill`, `fringe`): put it as the **first child of the lower band**, a `<Ground kind="band">` with `--fgd-space-section` as its block padding. It takes that band’s colors and sits on its top edge.
+- **Between two bands** (`seam`, `page-seam`, `hill`, `fringe`): put it as the **first child of the lower band**, a `<Ground kind="band">` with `--fgd-space-section` as its block padding. It takes that band's colors and sits on its top edge.
 - **Inside a band** (`pause`, `chrome`): put it where the pause is.
 
 The default, `straight`, draws nothing.
@@ -37,7 +37,7 @@ import { DemoSectionDividerHill } from './demos/hill'
 
 <DemoSectionDividerHill.Title />
 
-The page ground below rises into the night band as one long curve, highest at two thirds of the width. It is taller on a wide window, from 12 to 64 px, and the lower band makes room for it by itself.
+The page ground below rises into the night band as one long curve, highest at two-thirds of the width. It is taller on a wide window, from 12 to 64 px, and the lower band makes room for it by itself.
 
 <DemoSectionDividerHill />
 
@@ -49,7 +49,7 @@ import { DemoSectionDividerFringe } from './demos/fringe'
 
 <DemoSectionDividerFringe.Title />
 
-Short ticks hang from the night band’s edge: at the top of the footer, or under a hero on the night ground. They keep their distance at every width.
+Short ticks hang from the night band's edge: at the top of the footer, or under a hero on the night ground. They keep their distance at every width.
 
 <DemoSectionDividerFringe />
 
@@ -59,7 +59,7 @@ Short ticks hang from the night band’s edge: at the top of the footer, or unde
 
 <Rules>
 
-<Rule id="SECTION-DIVIDER-1">**Two page grounds meet at `page-seam`, two bands on one ground at `seam`.** The first is a hairline in the lower band’s color, in light mode and in dark. Use neither where the lower band opens with an eyebrow and its rule.</Rule>
+<Rule id="SECTION-DIVIDER-1">**Two page grounds meet at `page-seam`, two bands on one ground at `seam`.** The first is a hairline in the lower band's color, in both modes. Use neither where the lower band opens with an eyebrow and its rule.</Rule>
 
 <Rule id="SECTION-DIVIDER-2">**A `pause` breaks up one long band, once.** It never stands where two bands meet, and never takes the place of a heading.</Rule>
 
@@ -69,7 +69,7 @@ Short ticks hang from the night band’s edge: at the top of the footer, or unde
 
 <Rule id="SECTION-DIVIDER-5">**No rule runs along a hill or a fringe.** The change of tone is the line there.</Rule>
 
-<Rule id="SECTION-DIVIDER-6">**Where tone doesn’t separate, a shaped edge is a straight rule.** That is on a dark page, on paper and in forced colors. The Divider makes the change itself.</Rule>
+<Rule id="SECTION-DIVIDER-6">**Where tone doesn't separate, a shaped edge is a straight rule.** That is on a dark page, on paper and in forced colors. The Divider makes the change itself.</Rule>
 
 </Rules>
 

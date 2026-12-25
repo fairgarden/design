@@ -12,7 +12,7 @@ import { DemoSearchDialogBasic } from './demos/basic'
 import { SearchDialog } from '@fairgarden/design/overlays/search-dialog'
 ```
 
-It searches the site’s own index, which `@fairgarden/docs` builds, so install that to use it. It is an optional peer dependency. A site without such an index takes [Search](../../forms/search/page.mdx) with `kind="trigger"`.
+It searches the site's own index, which `@fairgarden/docs` builds, so install that to use it. It is an optional peer dependency. A site without such an index takes [Search](../../forms/search/page.mdx) with `kind="trigger"`.
 
 With `keyboardShortcut`, ⌘K or Ctrl K opens it as well. The trigger looks like a field, and grows into the dialog.
 
@@ -40,15 +40,15 @@ export function HeaderSearch() {
 }
 ```
 
-The demo at the top searches these docs. Type “button” to see groups and the line of statistics, or a word with no match to see what it says then. The arrow keys move through the results, and Enter opens one. Escape, the “Close search” button or a press outside closes the dialog.
+The demo at the top searches these docs. Type "button" to see groups and the line of statistics, or a word with no match to see what it says then. The arrow keys move through the results, and Enter opens one. Escape, the "Close search" button, or a press outside closes the dialog.
 
 That demo leaves `keyboardShortcut` off. A page has one listener for ⌘K, and here it belongs to the search in the header.
 
 ## Results and timing
 
-Before anything is typed, the list shows the site’s first ten pages. New results replace it as soon as they come, and an empty list waits a moment (`emptyDelay`, 400 ms), so it doesn’t flash between keys. The line of statistics (“Found 12 in 0.4ms”) and the message for no results are read out. While you develop, each row also shows its score (`showScores`).
+Before anything is typed, the list shows the site's first ten pages. New results replace it as soon as they come, and an empty list waits a moment (`emptyDelay`, 400 ms), so it doesn't flash between keys. The line of statistics ("Found 12 in 0.4ms") and the message for no results are read out. While you develop, each row also shows its score (`showScores`).
 
-`searchOptions` passes options to the engine’s search, over the defaults: `maxDefaultResults: 10`, `tolerance: 1`, `limit: 20` and `enableStemming: true`. Its `searchBy` replaces what each query runs with: `{ groupBy: { properties: ['group'], maxResult: 5 } }`.
+`searchOptions` passes options to the engine's search, over the defaults: `maxDefaultResults: 10`, `tolerance: 1`, `limit: 20`, and `enableStemming: true`. Its `searchBy` replaces what each query runs with: `{ groupBy: { properties: ['group'], maxResult: 5 } }`.
 
 Opening takes 333 ms and closing 200 ms. The dialog opens and closes at once under reduced motion, in forced colors, in a browser without View Transitions, and with `morph={false}` or `--fgd-outline-morph: none`. It is an [Expanding Box](../../foundations/expanding-box/page.mdx).
 
@@ -64,13 +64,13 @@ Opening takes 333 ms and closing 200 ms. The dialog opens and closes at once und
 
 <Rule id="SEARCH-DIALOG-4">**The first result is highlighted from the start.** Enter goes to it, and focus never leaves the input.</Rule>
 
-<Rule id="SEARCH-DIALOG-5">**Results stand in groups, five to each at most.** A group’s label stays at the top while its rows scroll under it, and every row has an icon for the kind of thing it is.</Rule>
+<Rule id="SEARCH-DIALOG-5">**Results stand in groups, five to each at most.** A group's label stays at the top while its rows scroll under it, and every row has an icon for the kind of thing it is.</Rule>
 
-<Rule id="SEARCH-DIALOG-6">**“No results” waits until somebody stops typing.** It comes 400 ms after the last change, as a plain sentence.</Rule>
+<Rule id="SEARCH-DIALOG-6">**"No results" waits until somebody stops typing.** It comes 400 ms after the last change, as a plain sentence.</Rule>
 
-<Rule id="SEARCH-DIALOG-7">**One way to close it is always in view.** That is a “Close search” button, or an esc key cap from 1024 px where the shortcut is on.</Rule>
+<Rule id="SEARCH-DIALOG-7">**One way to close it is always in view.** That is a "Close search" button, or an esc key cap from 1024 px where the shortcut is on.</Rule>
 
-<Rule id="SEARCH-DIALOG-8">**On a phone it keeps the page’s margin on every side.** So it has its frame and its corners there too, unlike a [Dialog](../dialog/page.mdx). From 768 px it is 66 characters wide, 24 px below the top of the window.</Rule>
+<Rule id="SEARCH-DIALOG-8">**On a phone it keeps the page's margin on every side.** So it has its frame and its corners there too, unlike a [Dialog](../dialog/page.mdx). From 768 px it is 66 characters wide, 24 px below the top of the window.</Rule>
 
 <Rule id="SEARCH-DIALOG-9">**None of it prints.** Neither does its trigger.</Rule>
 

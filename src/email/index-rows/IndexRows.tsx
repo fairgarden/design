@@ -79,7 +79,7 @@ function part(scope: EmailScope, readers: Readers, paint: (read: Read) => React.
 const balanced = { textWrap: 'balance', overflowWrap: 'break-word' } as React.CSSProperties
 const pretty = { textWrap: 'pretty', overflowWrap: 'break-word' } as React.CSSProperties
 
-/** Props for IndexRows: the kind, the color axes and the parts. */
+/** Props for IndexRows: the kind, the color axes, and the parts. */
 export interface IndexRowsProps {
   /**
    * Required. `ranked`: a muted rank numeral column, labels with counts,
@@ -89,12 +89,12 @@ export interface IndexRowsProps {
    * dividers.
    */
   kind: IndexRowsKind
-  /** Primary Radix scale: titles, keys and rules. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: titles, keys, and rules. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the title links' hover underline (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
   id?: string
-  /** An optional `IndexRowsHeader`, the `IndexRowsList` and an optional `IndexRowsFooter`. */
+  /** An optional `IndexRowsHeader`, the `IndexRowsList`, and an optional `IndexRowsFooter`. */
   children?: React.ReactNode
 }
 
@@ -169,7 +169,7 @@ export function IndexRowsList(props: IndexRowsListProps) {
 export interface IndexRowProps {
   /** Ranked rows: the rank numeral, with no period ("1", "2" …); `--role-muted`, tabular, right-aligned in a 2.5ch column. */
   rank?: React.ReactNode
-  /** Event rows: the date key, e.g. `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title. */
+  /** Event rows: the date key, such as `<time dateTime="2027-01-17">17 / 01</time>`, in `typeData`, above the title. */
   date?: React.ReactNode
   /**
    * Related rows: the thumbnail, an email `Image` 72 × 72 with `radius="frame"`
@@ -182,7 +182,7 @@ export interface IndexRowProps {
 }
 
 /**
- * One row: an optional key column (`rank`, `date` or `thumb`) and the text
+ * One row: an optional key column (`rank`, `date`, or `thumb`) and the text
  * column, its parts `--size-px-1` apart. The row rule runs under the text
  * column to the module edge, never under the key column. Rows never split
  * in print.
@@ -326,7 +326,7 @@ export interface IndexRowTitleProps {
 
 /**
  * The row's title in `--primary12`: `typeItemhead` for article and event
- * rows, `typeBodyUi` at `--font-weight-6` for ranked and related rows.
+ * rows, and `typeBodyUi` at `--font-weight-6` for ranked and related rows.
  * Renders `<h3>`.
  */
 export function IndexRowTitle(props: IndexRowTitleProps) {

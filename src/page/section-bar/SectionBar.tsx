@@ -112,7 +112,7 @@ type SectionBarVariants = VariantProps<typeof sectionBar>
 /** The three builds. */
 export type SectionBarKind = NonNullable<SectionBarVariants['kind']>
 
-/** One in-page section: the target's `id` and the label the Jump list, title and tabs show. */
+/** One in-page section: the target's `id` and the label the Jump list, title, and tabs show. */
 export interface SectionBarSection {
   /** The section's element `id`; its first heading takes focus when the section is followed. */
   id: string
@@ -122,7 +122,7 @@ export interface SectionBarSection {
 
 /** The guide bar's `listen` jump: a standalone link with an opaque count badge. */
 export interface SectionBarListen {
-  /** The recordings' anchor, e.g. "#recordings"; following it moves focus to that heading. */
+  /** The recordings' anchor, such as "#recordings"; following it moves focus to that heading. */
   href: string
   /** The link's words: "Listen". */
   label: React.ReactNode
@@ -132,7 +132,7 @@ export interface SectionBarListen {
 
 /** The tab strip's way back up. */
 export interface SectionBarToTop {
-  /** The skip link's target, e.g. "#main". Focus moves there. */
+  /** The skip link's target, such as "#main". Focus moves there. */
   href: string
   /** The cell's accessible name: "Back to top". */
   label: React.ReactNode
@@ -151,7 +151,7 @@ type SectionBarItemsProps =
 
 type SectionBarSectionsProps =
   | {
-      /** The page's sections, in order: the Jump list, the base title and the tab strip. */
+      /** The page's sections, in order: the Jump list, the base title, and the tab strip. */
       sections: readonly SectionBarSection[] | undefined
       /** The Jump trigger's words, which also name its panel: "Jump to". */
       jumpLabel: React.ReactNode
@@ -169,7 +169,7 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   docked?: boolean
   /** Primary Radix scale for the bar's scope. Never defaulted. */
   primary?: SectionBarVariants['primary']
-  /** Secondary Radix scale: the Jump indicator, tab hover and link hover. Never defaulted. */
+  /** Secondary Radix scale: the Jump indicator, tab hover, and link hover. Never defaulted. */
   secondary?: SectionBarVariants['secondary']
   /** The page ground of the band the bar covers. Default: the enclosing page ground, else `paper`. */
   preset?: PageGroundPreset
@@ -185,14 +185,14 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
   onActiveSectionChange?: (id: string) => void
   /**
    * Called when the sentinel at the bar's in-flow position leaves (`true`)
-   * or re-enters (`false`) the viewport top. Pass it to wire `docked`.
+   * or comes back into (`false`) the viewport top. Pass it to wire `docked`.
    */
   onDockChange?: (docked: boolean) => void
   /** End tools, such as the audio Toggle at `--size-px-7`. Below 360 px they move into the staircase panel. */
   tools?: React.ReactNode
   /** Share links (inline-tier icon links), from `--xl-n-above`. */
   share?: React.ReactNode
-  /** Builds each crumb anchor, e.g. `(href) => <NextLink href={href} />`. */
+  /** Builds each crumb anchor, such as `(href) => <NextLink href={href} />`. */
   renderLink?: (href: string) => React.ReactElement
   /**
    * The outline morph for the Jump panel and the breadcrumb's "…" menu:
@@ -206,9 +206,9 @@ type SectionBarCommonProps = Omit<React.ComponentPropsWithRef<'nav'>, 'children'
 type SectionBarKindProps =
   | {
       /**
-       * `section` (default): glyph, caps title and Jump to at base; from
+       * `section` (default): glyph, caps title, and Jump to at base; from
        * `--md-n-above` the inline breadcrumb and the live Jump label.
-       * `guide`: an optional start `search`, the centred breadcrumb, and
+       * `guide`: an optional start `search`, the centered breadcrumb, and
        * Jump to with an optional `listen` jump at the end. `tabs`: from
        * `--lg-n-above`, with 6 or fewer sections, the tab strip replaces
        * Jump to.
@@ -234,7 +234,7 @@ type SectionBarKindProps =
       listen?: never
     }
 
-/** Props for SectionBar: `nav` props, the kind with its parts, the path, the sections and the color axes. */
+/** Props for SectionBar: `nav` props, the kind with its parts, the path, the sections, and the color axes. */
 export type SectionBarProps = SectionBarCommonProps &
   SectionBarItemsProps &
   SectionBarSectionsProps &
@@ -335,7 +335,7 @@ function useSectionInView(
  * - `kind="tabs"`: from `--lg-n-above`, with 6 or fewer sections, equal
  *   cells of at least `--size-px-12` replace Jump to, with scrollspy
  *   (`aria-current="location"`) and an optional `toTop` cell at the start.
- * - `kind="guide"`: an optional start `search`, the centred breadcrumb, and
+ * - `kind="guide"`: an optional start `search`, the centered breadcrumb, and
  *   Jump to with an optional `listen` jump at the end.
  *
  * Docking: pass `onDockChange` and feed `docked`; bring the header back in
@@ -435,7 +435,7 @@ export function SectionBar(props: SectionBarProps) {
   }
 
   const hasStair = items.length > 0
-  // The guide bar ends on Jump to and the tools, so its breadcrumb centres on the bar.
+  // The guide bar ends on Jump to and the tools, so its breadcrumb centers on the bar.
   const guide = resolvedKind === 'guide'
 
   // The §9.8 Breadcrumb's one line (from --md-n-above); the bar reveals the

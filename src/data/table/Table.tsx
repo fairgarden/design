@@ -133,7 +133,7 @@ type TableStrategyProps =
 export type TableProps = TableOwnProps & TableStrategyProps
 
 type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
-  /** Class for the root wrapper (the container that holds the cue, the Scroll Area and the notes). */
+  /** Class for the root wrapper (the container that holds the cue, the Scroll Area, and the notes). */
   className?: string
   /** The full matrix grid (`--border-size-1` `--role-rule`), for matrices only: marks in cells, centered headers. */
   grid?: boolean
@@ -153,14 +153,14 @@ type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
    */
   onSolid?: boolean
   /**
-   * Primary Radix scale: every rule, text and the row bar. Never defaulted;
+   * Primary Radix scale: every rule, text, and the row bar. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: TableVariants['primary']
   /** Secondary Radix scale: unused by the table itself. Never defaulted. */
   secondary?: TableVariants['secondary']
   /**
-   * A text cue above a table that scrolls, e.g. "Scroll for 3 more columns
+   * A text cue above a table that scrolls, such as "Scroll for 3 more columns
    * →". Shown only while the table overflows; its line is reserved either
    * way, so the table never moves when the cue shows or hides.
    */
@@ -174,14 +174,14 @@ type TableOwnProps = Omit<React.ComponentPropsWithRef<'table'>, 'className'> & {
 }
 
 /**
- * A three-rule data table: a `--border-size-2` `--primary12` frame above and
- * below, a `--border-size-1` `--primary12` header rule and hairline row rules,
+ * A three-rule data table: a `--border-size-2` `--primary12` line at the
+ * top and the bottom, a `--border-size-1` `--primary12` header rule, and hairline row rules,
  * with no verticals and no zebra stripes. More than 10 body rows switch
  * to the five-row cadence. Text cells wrap and are never truncated; numbers
  * are right-aligned lining tabular figures; an empty cell shows "—".
  *
- * Compose `TableCaption`, `TableHead`, `TableBody` and `TableFoot` inside;
- * rows are `TableRow`, cells `TableHeaderCell` and `TableCell`.
+ * Compose `TableCaption`, `TableHead`, `TableBody`, and `TableFoot` inside;
+ * rows are `TableRow`, cells `TableHeaderCell`, and `TableCell`.
  */
 export function Table(props: TableProps) {
   const {
@@ -258,7 +258,7 @@ export function Table(props: TableProps) {
 
 /** Props for TableCaption: `caption` props plus the label and the scope note. */
 export type TableCaptionProps = React.ComponentPropsWithRef<'caption'> & {
-  /** The table label, e.g. "Table 2", in `typeData`. */
+  /** The table label, such as "Table 2", in `typeData`. */
   label?: React.ReactNode
   /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode
@@ -388,7 +388,7 @@ export type TableHeaderCellProps = React.ComponentPropsWithRef<'th'> &
   CellCommonProps & {
     /**
      * Makes the column header a sort button: its label keeps the header's
-     * caps, a ▲ or ▼ follows it (in a `numeric` column it leads, so
+     * caps, a sort glyph follows it (in a `numeric` column it leads, so
      * the label ends on its figures' edge), and `aria-sort` carries the state.
      */
     sort?: TableSort

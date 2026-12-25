@@ -24,7 +24,7 @@ import styles from './motion.module.css'
  * on. The motion's head (reference, what was moved, its status as a Badge,
  * §10.10: adopted success, failed danger, the rest info, each with its word)
  * is the Motion's; what follows is composed: `MotionFacts`, a `MotionTally`
- * of labelled, counted bars, so the result never rests on a bar's length
+ * of labeled, counted bars, so the result never rests on a bar's length
  * alone, and the text, an amendment's as a Text Diff (§12.23).
  *
  * Implementation (CSS Modules + CVA)
@@ -124,7 +124,7 @@ export type MotionTallyProps = {
   className?: string
 }
 
-/** The vote, a labelled and counted bar per choice. */
+/** The vote: a bar for each choice, with its label and its count. */
 export function MotionTally(props: MotionTallyProps) {
   const { children, threshold, total: totalProp, className } = props
   const { locale } = useLocale()

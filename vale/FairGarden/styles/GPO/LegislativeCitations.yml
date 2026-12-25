@@ -1,0 +1,33 @@
+# Rules 9.41 to 9.43: how a bill, a resolution, a statute, and a regulation are cited.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(?:HR|H\.\sR\.|H\.R)\s(?=\d)': 'H.R. '
+  '(?<=\b(?:and|see|See|in|under|bill|of)\s)S(?=\s\d{2,4}\b(?!\s?[a-z%]))': 'S.'
+  '\b(?:HRes|H\.?\s?Res)\s(?=\d)|\bH\.R\.\sRes\.': 'H. Res.'
+  '\b(?!H\.J\.\sRes\.)H\.?\s?J\.?\sRes\b\.?': 'H.J. Res.'
+  '\b(?!S\.J\.\sRes\.)S\.?\s?J\.?\sRes\b\.?': 'S.J. Res.'
+  '(?<=\d\s)(?:USC|U\.\sS\.\sC\.|U\.S\.\sCode)(?=\s§?\s?\d)': 'U.S.C.'
+  '(?<=\d\s)C\.\s?F\.\s?R\.': 'CFR'
+  '\b(?!Rev\.\sStat\.)[Rr]ev\.?\s[Ss]tats?\b\.?': 'Rev. Stat.'
+  '(?<=\([^()]*\d(?:st|d|nd|rd|th)\s)Congress(?=[,)])': 'Cong.'
+  '(?<=\([^()]*\d(?:st|d|nd|rd|th)\s)session(?=[,)])': 'sess.'
+tests:
+  - name: fires
+    input: |
+      See HR 416 and 18 USC 38 (98th Congress, 1st session).
+    contains:
+      - "Write 'H.R. '"
+      - "Write 'U.S.C.'"
+      - "Write 'Cong.'"
+      - "Write 'sess.'"
+  - name: clean
+    input: |
+      See H.R. 416, S. 116, H.J. Res. 21, 43 Rev. Stat. 801, 18 U.S.C. 38, and 45 CFR 46 (98th Cong., 1st sess.). The 98th Congress met.
+    want: ''

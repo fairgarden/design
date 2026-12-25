@@ -7,14 +7,14 @@
 ### Hero
 
 The email's one hero, with its single `h1`: the opening statement of a
-receipt, a confirmation or an appeal, in the web Hero's parts, type, inks
+receipt, a confirmation or an appeal, in the web Hero's parts, type, inks,
 and gaps, resolved in the hero's own scope. Place it first in the
 email's first Section (in a `Ground` band for another preset): the
 Section is the web hero's band and container, so the band's own padding
 and `preset` are the Section's and the Ground's.
 
-- `editorial` (A): wayfinding, the display title, the lede and the
-  actions; with a `photo`, the media hero, its text centred over the
+- `editorial` (A): wayfinding, the display title, the lede, and the
+  actions; with a `photo`, the media hero, its text centered over the
   captioned photo.
 - `split` (C): the same text, start-aligned, over the captioned photo.
   The web sets them side by side from `--lg-n-above` (1024 px), wider
@@ -22,8 +22,8 @@ and `preset` are the Section's and the Ground's.
   Below 480 px the photo is inset 8 px, as the web's is at 360 px.
 
 Left out, as email can't draw them: the `illustrated` (B, the sticker
-drawing, the campaign field and `HeroLockup`) and `technical` (D, the
-double-ruled frame and info cells) kinds; `stacked` and `entries`
+drawing, the campaign field, and `HeroLockup`) and `technical` (D, a
+double-ruled frame with info cells) kinds; `stacked` and `entries`
 (straddling the band's edge, `--lg-n-above` only); the explore `rail`
 and its trail; the night hero's shaped `edge` and the exit seam (`next`);
 the `photoAction` and `plate` over the photo; `landing` (display-xl from
@@ -37,10 +37,10 @@ client supports `ch` (Outlook on Windows lets them run the column).
 | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | actions       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The action Buttons (email `Button`s): one `solid` pill (`size="lg"`)&#xA;and at most its outline twin, in an email `Inline` 12 px apart. Below&#xA;480 px they stack, primary first.                                                                                |
 | caption       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The photo's caption: description, then "Photo: Name"; right-flush 8 px below the photo.                                                                                                                                                                             |
-| kind          | `'editorial' \| 'split'`                                                                                                                                                                                                                                                                                                                   | -       | A (default): type only; with a `photo`, the media hero, its text&#xA;centred over the captioned photo (on the web, on the `night`&#xA;band: put it in a night `Ground` for that).                                                                                   |
+| kind          | `'editorial' \| 'split'`                                                                                                                                                                                                                                                                                                                   | -       | A (default): type only; with a `photo`, the media hero, its text&#xA;centered over the captioned photo (on the web, on the `night`&#xA;band: put it in a night `Ground` for that).                                                                                  |
 | lede          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The lede: `typeLead` in `--primary12`.                                                                                                                                                                                                                              |
 | photo         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The photo: an email `Image` (or an `<img>`) with an absolute `src`,&#xA;its `alt` (`''` when it only decorates: then it doesn't print) and&#xA;its `width` and `height` at the column's full width (552 × 368),&#xA;cropped to 3:2 at the source. Never text on it. |
-| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the hero's scope: the lede, the eyebrow and the outline twin. Never defaulted; omitted, it inherits the scope.                                                                                                                              |
+| primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the hero's scope: the lede, the eyebrow, and the outline twin. Never defaulted; omitted, it inherits the scope.                                                                                                                             |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale for the hero's scope: the title (`--role-heading`). Never defaulted.                                                                                                                                                                          |
 | title\*       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The `h1`: `typeDisplay` in `--role-heading`, about 20ch, in 2–3 lines. Real text, never on a photo.                                                                                                                                                                 |
 | titleId       | `string`                                                                                                                                                                                                                                                                                                                                   | -       | The title's `id`.                                                                                                                                                                                                                                                   |
@@ -51,7 +51,7 @@ client supports `ch` (Outlook on Windows lets them run the column).
 
 ### HeroKind
 
-The builds an email takes: A editorial (type only, or the media hero with its photo) and C split photo.
+The builds an email takes: `editorial` (type only, or the media hero with its photo) and `split`, with the photo at one side.
 
 ```typescript
 type HeroKind = 'editorial' | 'split';
@@ -59,7 +59,7 @@ type HeroKind = 'editorial' | 'split';
 
 ### HeroProps
 
-Props for Hero: the kind with its photo, the text parts, the actions, `transactional` and the color axes.
+Props for Hero: the kind with its photo, the text parts, the actions, `transactional`, and the color axes.
 
 ```typescript
 type HeroProps = (
@@ -71,7 +71,7 @@ type HeroProps = (
    * pill (pass `size="xl"` to its Button). Default `false`.
    */
   transactional?: boolean;
-  /** Primary Radix scale for the hero's scope: the lede, the eyebrow and the outline twin. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale for the hero's scope: the lede, the eyebrow, and the outline twin. Never defaulted; omitted, it inherits the scope. */
   primary?:
     | 'olive'
     | 'sage'

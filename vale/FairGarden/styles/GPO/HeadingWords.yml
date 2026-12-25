@@ -1,0 +1,49 @@
+# Rule 3.50: a heading inside the text is a sentence. A word that is never a part of a name shows
+# that it was written in title case.
+extends: existence
+message: "Write '%s' with a small letter: a heading is a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: [heading.h2, heading.h3, heading.h4, heading.h5, heading.h6]
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\A[^\n]*[\w,)]\s)(?:We|Us|Our|You|Your|Their|It|Its|This|These|Those|Do|Does|Is|Are|Was|Be|Can|Should|Will|Have|Has|Get|Getting|Started|Start|Starting|Use|Uses|Used|Using|Make|Making|Made|Give|Giving|Keep|Keeping|Know|Learn|Need|Needs|Send|Sending|Take|Taking|Try|Write|Writing|Create|Creating|Install|Installing|Update|Updating|Remove|Removing|Delete|Add|Adding|Choose|Choosing|Find|Finding|Join|Joining|Apply|Applying|Become|Becoming|Ask|Asked|Asking|(?:Questions?|Answers?|Examples?|Options?|Settings?|Details?|Features?|Steps?)(?![\w’''-])(?!\s(?:\d|page\b|tab\b|screen\b|menu\b|panel\b|section\b|button\b))|Things|What|When|Where|Why|How|Who|With|From|Into|Before|After|Between|About|Without|Of|To|For|In|On|At|By|And|Or|But|The|An|A(?=\s[A-Z][a-z]))(?![\w’''-])(?!\s?[A-Z]?[.)])'
+exceptions: ['On\sBase']
+tests:
+  - name: fires
+    input: |
+      ## How We Use Your Dues
+
+      ### Getting Started with Vale
+    contains:
+      - "Write 'We'"
+      - "Write 'Your'"
+      - "Write 'Started'"
+  - name: names stay
+    input: |
+      ## Meet Maria Lopez
+
+      ## The East Village and the Lower East Side
+
+      ## How we use Google Analytics
+
+      ## What to bring
+    want: ''
+  - name: a letter that names something
+    input: |
+      ## Schedule A
+
+      ## Plan A and plan B
+    want: ''
+  - name: the name of a page or a thing with a number
+    input: |
+      ## Vote on Question 2 in November
+
+      ## Open the Settings page
+    want: ''
+  - name: a small word before a number
+    input: |
+      ## Customizing The 404 page
+    contains:
+      - '1:16:GPO.HeadingWords'

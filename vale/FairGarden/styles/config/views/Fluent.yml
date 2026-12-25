@@ -1,0 +1,20 @@
+# The words of a Fluent file (`.ftl`): each message, term, attribute and
+# variant, without its name. A line of them is a `message` to a rule.
+engine: textfsm
+template: |
+  Value List Words (\S.*?)
+
+  Start
+    ^\s*#
+    ^\s*\}
+    ^\s*(?:-?[A-Za-z][\w-]*\s*=|\.[\w-]+\s*=|\*?\[) -> Continue.Record
+    ^-?[A-Za-z][\w-]*\s*=\s*\{[^}]*-[>]\s*$$
+    ^-?[A-Za-z][\w-]*\s*=\s*${Words}\s*(?:\{[^}]*-[>])?\s*$$
+    ^\s+\.[\w-]+\s*=\s*${Words}\s*$$
+    ^\s+\*?\[[^\]]*\]\s*${Words}\s*$$
+    ^\s+${Words}\s*(?:\{[^}]*-[>])?\s*$$
+scopes:
+  - name: message
+    expr: Words
+    # Read as Markdown, so that a rule about sentences reaches it.
+    type: md

@@ -8,7 +8,7 @@
 
 The quote: a `figure` holding `QuoteText` (the `blockquote`) and, for
 testimonials, a `QuoteAttribution` (`figcaption`) with `QuoteName`,
-`QuoteRole`, an optional `QuotePortrait` and an optional `QuoteSource`.
+`QuoteRole`, an optional `QuotePortrait`, and an optional `QuoteSource`.
 Keep band and framed testimonials to 40 words; never put quotes in a
 carousel.
 
@@ -18,7 +18,7 @@ carousel.
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | duplicate | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The pull quote repeats text from the article: it renders as an&#xA;`aside` hidden from assistive technology and is hidden in print. Default `false`: a pull quote with unique text is a `figure`&#xA;and prints. |
 | kind\*    | `'pull' \| 'band' \| 'framed' \| 'block' \| 'epigraph'`                                                                                                                                                                                                                                                                                            | -       | A pull quote: `typeQuote` followed by a short rule, no attribution.                                                                                                                                              |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame and attribution. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                              |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: text, mark, rules, frame, and attribution. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                             |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only a linked source's underline&#xA;(`--role-accent`). Never defaulted.                                                                                                                  |
 
 ### QuoteAttribution
@@ -58,7 +58,7 @@ The source title in a `cite` (`typeCaption`, upright). Link it with a
 ### QuoteText
 
 The quoted words, a `blockquote` (pass `cite` for a source URL):
-`typeQuote` for band, framed and pull; `typeBody` behind the left rule
+`typeQuote` for band, framed, and pull; `typeBody` behind the left rule
 for block; display bold italic for epigraph. Curly quotes only; pull
 quotes hang their punctuation. A pull quote closes with its short rule.
 

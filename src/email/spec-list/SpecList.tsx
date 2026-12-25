@@ -18,7 +18,7 @@ import { LeaderLine, stacks } from './leader'
 
 /** Props for SpecList: the color axes and the items. */
 export interface SpecListProps {
-  /** Primary Radix scale: labels, leaders and values. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: labels, leaders, and values. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused. Never defaulted. */
   secondary?: RadixScale

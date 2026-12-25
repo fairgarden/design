@@ -1,6 +1,6 @@
 # Table
 
-Rows and columns in an email: a year’s gifts with their total, or a schedule.
+Rows and columns in an email: a year's gifts with their total, or a schedule.
 
 import { DemoEmailTableBasic } from './demos/basic'
 
@@ -21,7 +21,7 @@ import {
 } from '@fairgarden/design/email/table'
 ```
 
-Two of the web [Table](../../data/table/page.mdx)’s strategies are here. `stack`, the default, turns every row into a block, since an email is narrow. `fit` keeps a table at every width. Both print as a table.
+Two of the web [Table](../../data/table/page.mdx)'s strategies are here. `stack`, the default, turns every row into a block, since an email is narrow. `fit` keeps a table at every width. Both print as a table.
 
 There is no sorting, selection or pinned column. Rows and cells may come from components of your own: Table reads the parts they return.
 
@@ -55,7 +55,7 @@ import { DemoEmailTableSchedule } from './demos/schedule'
 
 <Rule id="EMAIL-TABLE-1">**`fit` is for four short columns at most.** They have to fit 328 px on a phone 360 px wide, and 294 px in a field. A wider table scrolls only in some clients, and widens the email in the others.</Rule>
 
-<Rule id="EMAIL-TABLE-2">**In a `stack` table every value is short.** Text doesn’t wrap on a leader line. A value that doesn’t fit stands under its label instead.</Rule>
+<Rule id="EMAIL-TABLE-2">**In a `stack` table every value is short.** Text doesn't wrap on a leader line. A value that doesn't fit stands under its label instead.</Rule>
 
 <Rule id="EMAIL-TABLE-3">**A long table is `fit`, or a link.** A `stack` table carries the printed table as well, so its rows weigh twice. After five rows or so, link to the full one.</Rule>
 

@@ -1,0 +1,23 @@
+# One of these alone leaves the reader to ask what is waiting, and for whom.
+extends: existence
+message: "Say what is so in place of '%s', as in 'Payment declined' or 'Closed today'."
+link: https://design.fairgarden.org/system/voice#microcopy
+level: warning
+scope: message
+nonword: true
+tokens: ['\A(?:Active|Error|Failed|Failure|Inactive|Pending|Disabled|Unavailable|Unknown)$']
+tests:
+  - name: fires
+    format: ftl
+    view: Fluent
+    rule: Status.yml
+    input: |
+      state = Pending
+    contains: "1:9:FairGarden.Status:Say what is so in place of 'Pending'"
+  - name: clean
+    format: ftl
+    view: Fluent
+    rule: Status.yml
+    input: |
+      state = Waiting for the treasurer
+    want: ''

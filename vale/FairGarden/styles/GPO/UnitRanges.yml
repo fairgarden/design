@@ -1,0 +1,48 @@
+# Rule 8.76: an en dash in a range that names its unit at both ends, or the word before its
+# numbers. In Markdown remark-punctuation puts it there, so this is off there.
+extends: script
+message: "Write '%s' with an en dash."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+setup: |
+  text := import("text")
+  amount := func(figure) { return float(text.replace(text.trim_left(figure, "$£€"), ",", "", -1), 0) }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  // What a longer number or a code goes on with is no range.
+  alone := func(m) {
+    return (m.begin == 0 || !text.re_match("[A-Za-z0-9_./:#+–-]$", scope[:m.begin])) && !text.re_match("^[A-Za-z0-9_/–-]", scope[m.end:])
+  }
+  found := text.re_find("([$£€]?[0-9][0-9,]*(?:\\.[0-9]+)?) ?([A-Za-z°]+\\.?) ?- ?([$£€]?[0-9][0-9,]*(?:\\.[0-9]+)?) ?([A-Za-z°]+\\.?)", scope, -1)
+  ordinals := {st: true, nd: true, rd: true, th: true}
+  if found {
+    for m in found {
+      unit := text.trim_right(m[2].text, ".")
+      last := text.trim_right(m[4].text, ".")
+      if !alone(m[0]) || text.re_match("^(?i:[ap]m)$", unit) { continue }
+      same := unit == last && amount(m[1].text) < amount(m[3].text)
+      if same || (ordinals[unit] && ordinals[last]) { matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [m[0].text]}) }
+    }
+  }
+  found = text.re_find("([A-Za-z]+) ?([0-9]+) - ([A-Za-z]+) ?([0-9]+)", scope, -1)
+  if found {
+    for m in found {
+      if m[1].text == m[3].text && alone(m[0]) && int(m[2].text, 0) < int(m[4].text, 0) { matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [m[0].text]}) }
+    }
+  }
+tests:
+  - name: fires
+    input: Beds of 5 ft - 8 ft, $5M-$10M, 5th - 8th grade, Week 1 - Week 4, Q1 - Q3, and 2 mi - 3 mi.
+    contains:
+      - "Write '5 ft - 8 ft'"
+      - "Write '$5M-$10M'"
+      - "Write '5th - 8th'"
+      - "Write 'Week 1 - Week 4'"
+      - "Write 'Q1 - Q3'"
+      - "Write '2 mi - 3 mi"
+  - name: clean
+    input: Beds of 5 ft–8 ft. A 10-year-old, 2 weeks - 1 month, Phase 1 - Spring 2026, Week 4 - Week 1, a B2-B5 key.
+    want: ''

@@ -1,0 +1,47 @@
+# Rule 5.3: a word English has taken in loses its accents. A foreign word, and a
+# person's or a place's name, keep theirs (5.4).
+extends: substitution
+message: "Write '%s', not '%s': English has taken the word in."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+matchcase: true
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<!\w)apéritif(?!\w)': aperitif
+  '(?<!\w)blasé(?!\w)': blase
+  '(?<!\w)(?!(?-i:Café\s[A-Z]))(?<!(?-i:[A-Z][a-z]+\s(?=C)))café(?!\w)': cafe
+  '(?<!\w)cafés(?!\w)': cafes
+  '(?<!\w)château(?!\w)': chateau
+  '(?<!\w)cliché(?!\w)': cliche
+  '(?<!\w)clichés(?!\w)': cliches
+  '(?<!\w)communiqué(?!\w)': communique
+  '(?<!\w)crème(?!\w)': creme
+  '(?<!\w)crêpe(?!\w)': crepe
+  '(?<!\w)crêpes(?!\w)': crepes
+  '(?<!\w)débris(?!\w)': debris
+  '(?<!\w)début(?!\w)': debut
+  '(?<!\w)décolleté(?!\w)': decollete
+  '(?<!\w)dépôt(?!\w)': depot
+  '(?<!\w)éclair(?!\w)': eclair
+  '(?<!\w)élite(?!\w)': elite
+  '(?<!\w)entrée(?!\w)': entree
+  '(?<!\w)entrées(?!\w)': entrees
+  '(?<!\w)étude(?!\w)': etude
+  '(?<!\w)façade(?!\w)': facade
+  '(?<!\w)façades(?!\w)': facades
+  '(?<!\w)fête(?!\w)': fete
+  '(?<!\w)fiancé(?!\w)': fiance
+  '(?<!\w)fiancée(?!\w)': fiancee
+  '(?<!\w)garçon(?!\w)': garcon
+tests:
+  - name: fires
+    input: Meet at the café, by the façade.
+    contains:
+      - "Write 'cafe', not 'café'"
+      - "Write 'facade', not 'façade'"
+  - name: clean
+    input: Meet at the cafe with José, by the facade.
+    want: ''

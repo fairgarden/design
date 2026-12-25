@@ -106,8 +106,8 @@ const dateParts = {
 } as const
 
 /**
- * When the event is, as one range in the locale ("Sunday, March 14, 2027,
- * 7:00 – 9:00 PM ET"), in its own time zone and with the zone's name: a
+ * When the event is, as one range in the locale (`Sunday, March 14, 2027,
+ * 7:00 – 9:00 PM ET`), in its own time zone and with the zone's name: a
  * server that writes an email or a page for any reader has no reader's zone
  * to go by, and a reader elsewhere has to know whose clock it is. The name is
  * the locale's own ("New York Time" in British English).

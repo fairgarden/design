@@ -1,0 +1,26 @@
+# Rules 8.74, 8.120 and 8.152: one mark where one will do.
+extends: existence
+message: "Write one mark in place of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '[!?]{2,}'
+  - '(?<!,),,(?!,)|;;|(?<!:)::(?!:)(?<=[a-z]\s::|[a-z]::)(?=\s)'
+  - '[,:;]\s?—'
+  - '(?<=[.!?])[”"]\.(?!\.)'
+  - '\?[”"]?[,.](?=\s|$)'
+  - '(?<=\b(?:etc|Jr|Sr|Inc|Co|a\.m|p\.m))\.\.(?!\.)'
+tests:
+  - name: fires
+    input: |
+      Really?! She said “Come early.”. Yes:—no.
+    contains:
+      - "in place of '?!'"
+      - "in place of '”.'"
+      - "in place of ':—'"
+  - name: clean
+    input: |
+      Really? She said, “Come early.” Yes—no. The gate opens at 9 a.m.
+    want: ''

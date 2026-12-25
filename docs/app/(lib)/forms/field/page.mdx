@@ -1,6 +1,6 @@
 # Field
 
-The label, the help and the error of one question, wired to its control.
+The label, the help, and the error of one question, wired to its control.
 
 import { DemoFieldBasic } from './demos/basic'
 
@@ -17,10 +17,10 @@ import {
 } from '@fairgarden/design/forms/field'
 ```
 
-Put any control of these pages inside, one to a Field: an [Input](../input/page.mdx), a [Select](../select/page.mdx), a [Combobox](../combobox/page.mdx). Assistive technology then reads the label, the description and the error with it.
+Put any control of these pages inside, one to a Field: an [Input](../input/page.mdx), a [Select](../select/page.mdx), a [Combobox](../combobox/page.mdx). Assistive technology then reads the label, the description, and the error with it.
 
-- Say “(optional)” in the label, with `marker`.
-- Give `FieldError` words of its own. Without them it shows the browser’s message, in the browser’s language rather than the page’s.
+- Say "(optional)" in the label, with `marker`.
+- Give `FieldError` words of its own. Without them it shows the browser's message, in the browser's language rather than the page's.
 - Label a Select or a Combobox with `<FieldLabel nativeLabel={false}>`.
 
 A field is checked when the form is sent, and one that failed again as it changes. To show what your server found, pass `invalid` to the Field and `match` to its `FieldError`.
@@ -43,7 +43,7 @@ import { DemoFieldColor } from './demos/color'
 
 <DemoFieldColor.Title />
 
-`primary` recolors the label, and with it the control’s edge, value and focus ring. While the field is invalid, red replaces `secondary` on the error and on a text field or a select. A Checkbox, Radio, Switch or Slider keeps its own color.
+`primary` recolors the label, and with it the control's edge, value and focus ring. While the field is invalid, red replaces `secondary` on the error and on a text field or a select. A Checkbox, Radio, Switch, or Slider keeps its own color.
 
 <DemoFieldColor />
 
@@ -55,7 +55,7 @@ import { DemoFieldGrounds } from './demos/grounds'
 
 <DemoFieldGrounds.Title />
 
-The same markup reads on `paper` and on `forest`: the edges, the muted text and the error take the colors of the ground.
+The same markup reads on `paper` and on `forest`: the edges, the muted text, and the error take the colors of the ground.
 
 <DemoFieldGrounds />
 
@@ -65,17 +65,17 @@ The same markup reads on `paper` and on `forest`: the edges, the muted text and 
 
 <Rules>
 
-<Rule id="FIELD-1">**A Field asks for one thing.** It ties the label, the help and the error to its control, so all of them are read out with it. What several controls ask together is a [Fieldset](../fieldset/page.mdx).</Rule>
+<Rule id="FIELD-1">**A Field asks for one thing.** It ties the label, the help, and the error to its control, so all of them are read out with it. What several controls ask together is a [Fieldset](../fieldset/page.mdx).</Rule>
 
-<Rule id="FIELD-2">**Label, control, help, error, always in that order.** 8 px under the label, 4 px over the help and the error. An error joins the help and never takes its place.</Rule>
+<Rule id="FIELD-2">**Label, control, help, error, always in that order.** They stand 8 px under the label, and 4 px over the help and the error. An error joins the help and never takes its place.</Rule>
 
-<Rule id="FIELD-3">**The marker is part of the label.** “(optional)” comes after its words and has their ink, so it is read out with them.</Rule>
+<Rule id="FIELD-3">**The marker is part of the label.** "(optional)" comes after its words and has their ink, so it is read out with them.</Rule>
 
 <Rule id="FIELD-4">**In an error only the edge and the ◆ change color.** The label, the value and the message keep the text ink, and the message is semibold.</Rule>
 
-<Rule id="FIELD-5">**A disabled field mutes its label and its value.** The edge is dotted. Its help says why it can’t be changed: “Assigned when your membership starts.”</Rule>
+<Rule id="FIELD-5">**A disabled field mutes its label and its value.** The edge is dotted. Its help says why it can't be changed: "Assigned when your membership starts."</Rule>
 
-<Rule id="FIELD-6">**A Field stays whole on one sheet of paper.** Its label, value, help and error all print.</Rule>
+<Rule id="FIELD-6">**A Field stays whole on one sheet of paper.** Its label, value, help, and error all print.</Rule>
 
 </Rules>
 

@@ -7,10 +7,10 @@
 ### Lockup
 
 An organization's lockup (email only; the docs site's header lockup):
-its mark on a round plate and its name in `typeKicker`, a `--size-px-2-5`
-gap apart and centred on each other, for the head of an email or its
+its mark on a round plate and its name in `typeKicker`, centered on each
+other with a `--size-px-2-5` gap, for the head of an email or its
 footer. The mark's `alt` is empty by default, since the name beside it
-says the same; blocked, the mark leaves its plate and the name reads.
+says the same; blocked, the mark leaves its plate, and the name reads.
 
 **Lockup Props:**
 

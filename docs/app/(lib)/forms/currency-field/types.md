@@ -180,7 +180,7 @@ type AmountPickerProps = (
 
 ### CurrencyFieldProps
 
-Props for CurrencyField: the label, the currency, the amount and its limits.
+Props for CurrencyField: the label, the currency, the amount, and its limits.
 
 ```typescript
 type CurrencyFieldProps = {

@@ -7,8 +7,8 @@
 ### Table
 
 The Table in email: the three-rule data table, a `--border-size-2`
-`--primary12` frame above and below, a `--border-size-1` `--primary12`
-header rule and hairline row rules, no verticals and no zebra; more
+`--primary12` line at the top and the bottom, a `--border-size-1` `--primary12`
+header rule and hairline row rules, no verticals, and no zebra; more
 than 10 body rows take the five-row cadence; the total row opens on the
 double hair. Numbers are right-aligned lining tabular figures. Colors
 resolve where the table sits.
@@ -22,7 +22,7 @@ the web's round dots. A `fit` table wider than the column scrolls where
 the client allows (`overflow-x`), as in the web's Scroll Area, and
 widens the email elsewhere: keep it to columns that fit a phone (328 px,
 294 px in a field). Sorting, selection, interactive rows, the scroll
-cue, pinned columns and optional columns are interactive and have no
+cue, pinned columns, and optional columns are interactive and have no
 email equivalent.
 
 In print (table.module.css) the full table prints at every width, its
@@ -44,7 +44,7 @@ black, the frame at `--border-size-2`, the rest at `--border-size-1`
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: unused by the table itself. Never defaulted.                                                                                                                                                                                                                                                                                                                                |
 | strategy  | `'stack' \| 'fit'`                                                                                                                                                                                                                                                                                                                         | -       | The responsive strategy. `stack` (default, for records): the&#xA;email's column is always under the 768 px where the web's records turn&#xA;back into a table, so each row is a block, its row header over a&#xA;leader list of header → value. `fit`: ≤ 4 short columns, a table at&#xA;every width. (The web's `scroll` and `prioritize` need scrolling and a&#xA;toggle; an email has neither.) |
 | id        | `string`                                                                                                                                                                                                                                                                                                                                   | -       | -                                                                                                                                                                                                                                                                                                                                                                                                  |
-| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `TableCaption`, `TableHead`, `TableBody` and `TableFoot`.                                                                                                                                                                                                                                                                                                                                          |
+| children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | `TableCaption`, `TableHead`, `TableBody`, and `TableFoot`.                                                                                                                                                                                                                                                                                                                                         |
 
 ### TableBody
 
@@ -65,7 +65,7 @@ The caption block above the table: label ("Table 2"), title (the children) and a
 
 | Prop     | Type              | Default | Description                                            |
 | :------- | :---------------- | :------ | :----------------------------------------------------- |
-| label    | `React.ReactNode` | -       | The table label, e.g. "Table 2", in `typeData`.        |
+| label    | `React.ReactNode` | -       | The table label, such as "Table 2", in `typeData`.     |
 | note     | `React.ReactNode` | -       | A scope note for units or time zone, in `typeCaption`. |
 | children | `React.ReactNode` | -       | The title, in `typeSubhead`.                           |
 
@@ -116,7 +116,7 @@ in the body or foot it is a row header (`typeBodyUi` at weight 600).
 | colSpan  | `number`                                     | -       | -                                                                                    |
 | numeric  | `boolean`                                    | -       | Right-aligned lining tabular figures that never wrap; use fixed decimals per column. |
 | rowSpan  | `number`                                     | -       | -                                                                                    |
-| scope    | `'col' \| 'row' \| 'colgroup' \| 'rowgroup'` | -       | Default `col` in the head, `row` in the body and foot.                               |
+| scope    | `'col' \| 'row' \| 'colgroup' \| 'rowgroup'` | -       | Default `col` in the head, and `row` in the body and the foot.                       |
 | children | `React.ReactNode`                            | -       | -                                                                                    |
 
 ### TableRow
@@ -150,11 +150,11 @@ type TableBodyProps = {
 
 ### TableCaptionProps
 
-Props for TableCaption: the label, the title and the scope note.
+Props for TableCaption: the label, the title, and the scope note.
 
 ```typescript
 type TableCaptionProps = {
-  /** The table label, e.g. "Table 2", in `typeData`. */
+  /** The table label, such as "Table 2", in `typeData`. */
   label?: React.ReactNode;
   /** A scope note for units or time zone, in `typeCaption`. */
   note?: React.ReactNode;
@@ -165,7 +165,7 @@ type TableCaptionProps = {
 
 ### TableCellProps
 
-Props for TableCell: alignment, span and the stacked label.
+Props for TableCell: alignment, span, and the stacked label.
 
 ```typescript
 type TableCellProps = {
@@ -189,11 +189,11 @@ type TableFootProps = { children?: React.ReactNode };
 
 ### TableHeaderCellProps
 
-Props for TableHeaderCell: alignment, span and scope.
+Props for TableHeaderCell: alignment, span, and scope.
 
 ```typescript
 type TableHeaderCellProps = {
-  /** Default `col` in the head, `row` in the body and foot. */
+  /** Default `col` in the head, and `row` in the body and the foot. */
   scope?: 'col' | 'row' | 'colgroup' | 'rowgroup';
   /** Right-aligned lining tabular figures that never wrap; use fixed decimals per column. */
   numeric?: boolean;
@@ -301,7 +301,7 @@ type TableProps = {
    */
   notes?: React.ReactNode;
   id?: string;
-  /** `TableCaption`, `TableHead`, `TableBody` and `TableFoot`. */
+  /** `TableCaption`, `TableHead`, `TableBody`, and `TableFoot`. */
   children?: React.ReactNode;
 };
 ```

@@ -29,7 +29,7 @@ ground. Never color-code initials backgrounds.
 
 ### AvatarGroup
 
-Overlapping avatars (−25%) separated by a `--size-px-1` ring in
+Avatars that overlap by 25 percent, separated by a `--size-px-1` ring in
 `--role-halo`, ending in a "+N" initials avatar: 3 avatars at base, up to
 5 from 1024 px.
 
@@ -55,10 +55,10 @@ scale.
 
 **AvatarStatus Props:**
 
-| Prop   | Type              | Default | Description                                                                                                                                                                                                   |
-| :----- | :---------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label  | `React.ReactNode` | -       | The state in words, e.g. "Away": what the glyph says to assistive&#xA;technology. Show the word beside the avatar too; presence is never a&#xA;color dot alone. `null` when that word is already in the text. |
-| status | `Status`          | -       | The presence or state: info, success, warning or danger.                                                                                                                                                      |
+| Prop   | Type              | Default | Description                                                                                                                                                                                                      |
+| :----- | :---------------- | :------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| label  | `React.ReactNode` | -       | The state in words, such as "Away": what the glyph says to assistive&#xA;technology. Show the word beside the avatar too; presence is never a&#xA;color dot alone. `null` when that word is already in the text. |
+| status | `Status`          | -       | The presence or state: info, success, warning, or danger.                                                                                                                                                        |
 
 ## Additional Types
 
@@ -86,7 +86,7 @@ type avatarGroup = avatarGroup;
 
 ### AvatarGroupProps
 
-Props for AvatarGroup: `div` props, `render`, the size, the total and the color axes.
+Props for AvatarGroup: `div` props, `render`, the size, the total, and the color axes.
 
 ```typescript
 type AvatarGroupProps = React.ClassAttributes<HTMLDivElement> &
@@ -240,14 +240,14 @@ type avatarStatus = avatarStatus;
 
 ### AvatarStatusProps
 
-Props for AvatarStatus: `span` props, the status and its word.
+Props for AvatarStatus: `span` props, the status, and its word.
 
 ```typescript
 type AvatarStatusProps = {
-  /** The presence or state: info, success, warning or danger. */
+  /** The presence or state: info, success, warning, or danger. */
   status: Status;
   /**
-   * The state in words, e.g. "Away": what the glyph says to assistive
+   * The state in words, such as "Away": what the glyph says to assistive
    * technology. Show the word beside the avatar too; presence is never a
    * color dot alone. `null` when that word is already in the text.
    */

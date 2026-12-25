@@ -1,0 +1,31 @@
+# Rules 8.150 and 9.63: “i.e.” and “e.g.” take their points and a comma, “et al.”
+# one point, and “viz” none.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bi\.\s?e\.(?!,)|\bi\.e(?=[,\s])': 'i.e.,'
+  '\be\.\s?g\.(?!,)|\be\.g(?=[,\s])': 'e.g.,'
+  '(?<=[(,;]\s?)ie(?=[,.\s])\.?,?': 'i.e.,'
+  '(?<=[(,;]\s?)eg(?=[,.\s])\.?,?': 'e.g.,'
+  '\bet\.\s?al\.?(?!\w)': 'et al.'
+  '\bet\sal\b(?!\.)': 'et al.'
+  '\bviz\.': 'viz'
+  '\bibid\b(?!\.)': 'ibid.'
+  '\bect\.|\betcetera\b|\betc\b(?!\.)': 'etc.'
+tests:
+  - name: fires
+    input: |
+      Tools (e.g. rakes) and Ruiz et al wrote it.
+    contains:
+      - "Write 'e.g.,'"
+      - "Write 'et al.'"
+  - name: clean
+    input: |
+      Tools (e.g., rakes), as Ruiz et al. wrote.
+    want: ''

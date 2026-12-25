@@ -1,0 +1,29 @@
+# Rule 3.12 and the table of countries in chapter 17: “The” belongs to the names of The Hague
+# and The Gambia, not to the Netherlands or the Bronx, and Ukraine has none.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bthe\sHague\b(?!\s(?:Court|Conference|Convention|region|streets|[A-Z]))': 'The Hague'
+  '\bthe\sGambia\b': 'The Gambia'
+  '\bthe\sDalles\b(?!\s(?:Dam|region))': 'The Dalles'
+  '(?<=[a-z,;]\s)The(?=\s(?:Netherlands|Bronx|Congo|Sudan|Philippines|Bahamas|Maldives|Seychelles|Vatican|United\s(?:States|Kingdom|Nations)|Czech\sRepublic|Dominican\sRepublic|Ivory\sCoast)\b)': 'the'
+  '\b[Tt]he\sUkraine\b': 'Ukraine'
+  '\b[Ee]l\sSalvador\b(?<!El\sSalvador)': 'El Salvador'
+tests:
+  - name: fires
+    input: |
+      They left the Hague for The Netherlands, and then the Ukraine.
+    contains:
+      - "Write 'The Hague'"
+      - "Write 'the', not 'The'"
+      - "Write 'Ukraine'"
+  - name: clean
+    input: |
+      They left The Hague for the Netherlands, and Ukraine. The Bronx is home. She read of the Hague Court.
+    want: ''

@@ -265,7 +265,7 @@ const MOUNT_TONES: ReadonlySet<Tone> = new Set<Tone>(['light-base', 'tinted', 'd
 /** Props for OrnamentBlob: `span` props, the mark and the secondary override. */
 export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'children'> & {
   /**
-   * The mark centred on the front disc, drawn in the text-safe ink on step 9
+   * The mark centered on the front disc, drawn in the text-safe ink on step 9
    * (`currentColor` is `--role-solid-label`): a logo, a block icon or
    * a stat numeral, about 42% of the disc's width (57 px).
    */
@@ -281,7 +281,7 @@ export type OrnamentBlobProps = Omit<React.ComponentPropsWithRef<'span'>, 'child
 /**
  * `ornament-blob`: the blob mount, a flat hand-cut disc
  * in `--secondary9` over a larger, turned under-disc in `--secondary7`,
- * holding a centred mark in `--role-solid-label`. Once per page, at a
+ * holding a centered mark in `--role-solid-label`. Once per page, at a
  * fixed 136 × 130 px. On `forest` and the solid fields the mount is omitted
  * and the bare mark takes the scope's one ink. In print the
  * discs drop and the mark prints black. Decorative: the discs are

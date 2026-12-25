@@ -102,7 +102,7 @@ export type EventCalendarProps = EventCalendarMonthProps & {
   headingLevel?: 2 | 3
   /** An event's content, inside its link: default its time, then its title. */
   renderEvent?: (event: CalendarEvent) => React.ReactNode
-  /** Builds each event's link, e.g. `(href) => <NextLink href={href} />`. Default: `<a href>`. */
+  /** Builds each event's link, such as `(href) => <NextLink href={href} />`. Default: `<a href>`. */
   renderLink?: (href: string) => React.ReactElement<{ className?: string; children?: React.ReactNode }>
   /** The day the week starts on. Default: the locale region's. */
   weekStart?: number
@@ -277,7 +277,7 @@ export type AddToCalendarProps = {
   outlookLabel: React.ReactNode
   /** The calendar file's words: "Download (.ics)". */
   fileLabel: React.ReactNode
-  /** The downloaded file's name. Default: the event's title, as a file name, with `.ics`. */
+  /** The downloaded file's name. Default: the event's title, as a filename, with `.ics`. */
   fileName?: string
   /** The button's variant. Default `outline`. */
   variant?: 'solid' | 'outline' | 'text'

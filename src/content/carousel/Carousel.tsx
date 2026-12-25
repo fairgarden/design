@@ -96,7 +96,7 @@ export const carousel = cva(styles.base, {
 type CarouselVariants = VariantProps<typeof carousel>
 
 interface CarouselCommonProps extends Omit<React.ComponentPropsWithRef<'section'>, 'children'> {
-  /** The carousel's accessible name, e.g. "Similar species". */
+  /** The carousel's accessible name, such as "Similar species". */
   label: string
   /** The module header, above the track. */
   header?: React.ReactNode
@@ -145,7 +145,7 @@ interface CarouselPhotosProps extends CarouselCommonProps {
   post?: never
 }
 
-/** Props for Carousel: `section` props, the kind (and `post` for cards), label, header, slides and the color axes. */
+/** Props for Carousel: `section` props, the kind (and `post` for cards), label, header, slides, and the color axes. */
 export type CarouselProps = CarouselCardsProps | CarouselPhotosProps
 
 interface CarouselState {
@@ -442,7 +442,7 @@ function firstInView(viewport: HTMLElement | null, list: HTMLElement | null): nu
 /** Props for CarouselSlide: `li` props and, for photo slides, the photo's ratio. */
 export type CarouselSlideProps = React.ComponentPropsWithRef<'li'> & {
   /**
-   * The photo's width ÷ height (e.g. `3 / 2`). From 1024 px of container
+   * The photo's width ÷ height (such as `3 / 2`). From 1024 px of container
    * the photo strip sizes the slide from it at the 480 px track height, so
    * nothing is cropped.
    */
@@ -463,19 +463,19 @@ export function CarouselSlide(props: CarouselSlideProps) {
   )
 }
 
-/** Props for CarouselPhoto: the image, its ratio and the caption. */
+/** Props for CarouselPhoto: the image, its ratio, and the caption. */
 export interface CarouselPhotoProps {
   /** The image source. */
   src: string
   /** The alternative text; empty only for a decorative photo. */
   alt: string
-  /** The photo's own width ÷ height (e.g. `3 / 2`), so the strip never crops it. */
+  /** The photo's own width ÷ height (such as `3 / 2`), so the strip never crops it. */
   ratio: number
   /** The caption: what to notice. Always visible, right-flush. */
   caption?: React.ReactNode
   /** The credit, in the same run: "Photo: Name / Program". */
   credit?: React.ReactNode
-  /** Image `srcSet`, `sizes`, `loading` and other attributes. */
+  /** Image `srcSet`, `sizes`, `loading`, and other attributes. */
   imgProps?: Omit<React.ComponentPropsWithRef<'img'>, 'src' | 'alt'>
 }
 

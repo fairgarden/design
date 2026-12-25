@@ -1,6 +1,6 @@
 # Add to Calendar
 
-Offers an event to the reader’s calendar from an email: Google Calendar, Outlook, or the calendar file.
+Offers an event to the reader's calendar from an email: Google Calendar, Outlook, or the calendar file.
 
 import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
 
@@ -12,7 +12,7 @@ import { DemoEmailAddToCalendarInvitation } from './demos/invitation'
 import { AddToCalendar, eventTime } from '@fairgarden/design/email/add-to-calendar'
 ```
 
-The web’s menu becomes a row of small Buttons, one under another on a phone. Google Calendar and Outlook open their own form for a new event, and the calendar file opens in every other app.
+The web's menu becomes a row of small Buttons, one under another on a phone. Google Calendar and Outlook open their own form for a new event, and the calendar file opens in every other app.
 
 Serve the file from a route of your app that returns `calendarFile(event)` as `text/calendar`, or link it as an attachment with `cid:`. `fileHref` refuses a `data:` address.
 
@@ -26,19 +26,19 @@ export function GET() {
 }
 ```
 
-Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` is a client module, which a route can’t call.
+Import it from `data/event-calendar/calendar`, as here. `data/event-calendar` is a client module, which a route can't call.
 
-`eventTime` writes the event’s date and time as one range, in the locale you pass. The time is in the event’s own `timeZone`, and says so: “Sunday, March 14, 2027, 7:00 – 9:00 PM ET”.
+`eventTime` writes the event's date and time as one range, in the locale you pass. The time is in the event's own `timeZone`, and says so: "Sunday, March 14, 2027, 7:00 – 9:00 PM ET".
 
 ## System
 
 <Rules>
 
-<Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event’s date, time and place stand before the row.** Set them in a [Spec Grid](../spec-grid/page.mdx). The buttons don’t print, so on paper those facts are all there is.</Rule>
+<Rule id="EMAIL-ADD-TO-CALENDAR-1">**The event's date, time, and place stand before the row.** Set them in a [Spec Grid](../spec-grid/page.mdx). The buttons don't print, so on paper those facts are all there is.</Rule>
 
-<Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event’s own zone.** A server that writes an email doesn’t know the reader’s, so the zone is named after the time. `eventTime` does both, once the event has a `timeZone`.</Rule>
+<Rule id="EMAIL-ADD-TO-CALENDAR-2">**The time is in the event's own zone.** A server that writes an email doesn't know the reader's, so the zone is named after the time. `eventTime` does both, once the event has a `timeZone`.</Rule>
 
-<Rule id="EMAIL-ADD-TO-CALENDAR-3">**The buttons stay `outline`.** They are three ways to do one thing, and the email’s one `solid` Button is for what it asks.</Rule>
+<Rule id="EMAIL-ADD-TO-CALENDAR-3">**The buttons stay `outline`.** They are three ways to do one thing, and the email's one `solid` Button is for what it asks.</Rule>
 
 </Rules>
 

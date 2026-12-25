@@ -103,8 +103,8 @@ type CardKindProps =
        */
       faced?: boolean
       /**
-       * The single lead card of a grid: horizontal, media 5 columns and
-       * text 7, once its `card-grid` container reaches 944 px (viewport
+       * The single lead card of a grid: horizontal, with 5 columns of
+       * media to 7 of text, once its `card-grid` container reaches 944 px (viewport
        * fallback `--lg-n-above`); stacked below. Editorial only. Default
        * `false`.
        */
@@ -137,7 +137,7 @@ type CardKindProps =
 /** Props for Card: `article` props, `render`, and the kind, face and color axes. */
 export type CardProps = useRender.ComponentProps<'article'> & {
   /**
-   * Primary Radix scale for the card and its face: text, rules and edges.
+   * Primary Radix scale for the card and its face: text, rules, and edges.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: CardVariants['primary']
@@ -158,7 +158,7 @@ export type CardProps = useRender.ComponentProps<'article'> & {
 /**
  * The card frame. Plain children are fine (`<Card>…</Card>`); the optional
  * parts `CardMedia`, `CardKicker`, `CardTitle` (+ `CardTitleLink`),
- * `CardMeta`, `CardBody`, `CardChoice` and `CardFooter` give the
+ * `CardMeta`, `CardBody`, `CardChoice`, and `CardFooter` give the
  * anatomy and rhythm. Put a
  * leading `CardMedia` first (a direct child) to run it flush to the frame.
  * In a grid row, cards share one height and the footer sits at the bottom.
@@ -298,7 +298,7 @@ export type CardTitleLinkProps = Omit<LinkProps, 'kind'>
 
 /**
  * The card's one primary link, inside `CardTitle`. A title Link: its
- * hit area stretches over the whole card; hover, focus and press underline
+ * hit area stretches over the whole card; hover, focus, and press underline
  * the title; the card draws the focus ring outside its frame.
  */
 export function CardTitleLink(props: CardTitleLinkProps) {
@@ -359,7 +359,7 @@ export type CardFooterProps = useRender.ComponentProps<'div'>
 
 /**
  * The action row (part `action`): a sm outline Button, or a
- * "READ MORE ›" standalone Link. Pinned to the card's bottom, so a grid
+ * standalone "Read more ›" Link. Pinned to the card's bottom, so a grid
  * row's actions align; sits above the stretched title link; stacks
  * below 360 px of card width; removed while the card is `disabled`.
  */

@@ -12,7 +12,7 @@ import { DemoEmailMeterBasic } from './demos/basic'
 import { Meter } from '@fairgarden/design/email/meter'
 ```
 
-Its kinds are the web [Meter](../../feedback/meter/page.mdx)’s. The label and the value are text above it, which a screen reader reads.
+Its kinds are the web [Meter](../../feedback/meter/page.mdx)'s. The label and the value are text above it, which a screen reader reads.
 
 ## Campaign progress
 
@@ -20,7 +20,7 @@ import { DemoEmailMeterCampaign } from './demos/campaign'
 
 <DemoEmailMeterCampaign.Title />
 
-`max` is the goal. `format` takes the options of `Intl.NumberFormat` for the value, and `formatValue` words the whole of it: “$32,400 of $50,000”. `threshold` draws a tick at a milestone, such as the amount that unlocks a match.
+`max` is the goal. `format` takes the options of `Intl.NumberFormat` for the value, and `formatValue` words the whole of it: "$32,400 of $50,000". `threshold` draws a tick at a milestone, such as the amount that unlocks a match.
 
 <DemoEmailMeterCampaign />
 
@@ -45,11 +45,11 @@ import { DemoEmailMeterKinds } from './demos/kinds'
 
 <Rules>
 
-<Rule id="EMAIL-METER-1">**The value says how much, and of what.** “$32,400 of $50,000”. Gmail and Outlook on Windows don’t draw the ring’s arc or the pointer of an `ordinal`, and there the words are the meter.</Rule>
+<Rule id="EMAIL-METER-1">**The value says how much, and of what.** "$32,400 of $50,000". Gmail and Outlook on Windows don't draw the ring's arc or the pointer of an `ordinal`, and there the words are the meter.</Rule>
 
-<Rule id="EMAIL-METER-2">**A `steps` meter has 20 cells at most.** They don’t wrap: 20 fill a phone 320 px wide, and 23 one of 360 px. A longer range is a `bar`.</Rule>
+<Rule id="EMAIL-METER-2">**A `steps` meter has 20 cells at most.** They don't wrap: 20 fill a phone 320 px wide, and 23 one of 360 px. A longer range is a `bar`.</Rule>
 
-<Rule id="EMAIL-METER-3">**A limit is said in `statusText`.** “Near limit”, “Goal met”. The glyph that `status` puts beside it may not be drawn, and the bar never changes color.</Rule>
+<Rule id="EMAIL-METER-3">**A limit is said in `statusText`.** "Near limit", "Goal met". The glyph that `status` puts beside it may not be drawn, and the bar never changes color.</Rule>
 
 </Rules>
 

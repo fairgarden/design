@@ -11,22 +11,22 @@ export type { TypeRole }
 
 type TextElement = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'div'
 
-/** Props for Text: the type role, the element, `muted` and the scales. */
+/** Props for Text: the type role, the element, `muted`, and the scales. */
 export interface TextProps {
   /**
    * The type role (utils/type.module.css): `displayXl`, `display`,
    * `h2`, `itemhead`, `kicker`, `subhead`, `lead`, `quote`, `body`
    * (default), `bodyUi`, `secondaryName`, `footnote`, `buttonLg`, `button`,
    * `buttonSm`, `fieldLabel`, `label`, `eyebrow`, `caption`, `small`,
-   * `data`, `readout`, `stat`, `statCompact` or `marquee`.
+   * `data`, `readout`, `stat`, `statCompact`, or `marquee`.
    */
   type?: TypeRole
-  /** The element. Default: `h1` for `displayXl` and `display`, `h2` for `h2`, `h3` for `itemhead` and `kicker`, else `p`. */
+  /** The element. Default: `h1` for `displayXl` and `display`, `h2` for `h2`, and `h3` for `itemhead` and `kicker`. Any other is a `p`. */
   as?: TextElement
   /**
    * Sets the text in `--role-muted`, one weight lighter in dark scopes.
    * Without it the role picks the ink: `--role-heading` for `displayXl`,
-   * `display` and `h2`, else `--primary12`.
+   * `display`, and `h2`, else `--primary12`.
    */
   muted?: boolean
   /** Text alignment. Default: the Section's. */
@@ -60,7 +60,7 @@ function defaultElement(type: TypeRole): TextElement {
  * Text in one of the system's type roles (email only; on the web the roles
  * are the classes of utils/type.module.css). Sizes follow the web at a
  * 600 px viewport, and at 360 px below the email's width, and at the role's
- * print size (pt) in print. No margins: space text with Section, Stack or
+ * print size (pt) in print. No margins: space text with Section, Stack, or
  * `style`.
  */
 export function Text(props: TextProps) {

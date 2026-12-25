@@ -101,7 +101,7 @@ type budgetLines = budgetLines;
 
 ### BudgetLinesProps
 
-Props for BudgetLines: `ul` props, the list's name and the color axes.
+Props for BudgetLines: `ul` props, the list's name, and the color axes.
 
 ```typescript
 type BudgetLinesProps = React.ClassAttributes<HTMLUListElement> &

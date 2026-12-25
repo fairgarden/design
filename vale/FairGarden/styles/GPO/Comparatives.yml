@@ -1,0 +1,24 @@
+# Rule 6.19: no hyphen where the first word compares, as in “better drained soil”
+# and “highest priced”.
+extends: existence
+message: "Write '%s' without its hyphen: a word that compares takes none."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+nonword: true
+action:
+  name: edit
+  params: ['regex', '-', ' ']
+tokens:
+  - '\b(?:better|best|higher|highest|lower|lowest|larger|largest|smaller|smallest|longer|longest|older|oldest|newer|newest|less|least|more|most|worst|worse)-(?:[a-z]+ed|[a-z]+ing|known|kept|paid|sold|grown|built|made|loved|level|income|quality|risk|grade|end)\b(?!-)'
+tests:
+  - name: fires
+    input: |
+      The best-kept bed has better-drained soil.
+    contains:
+      - "Write 'best-kept' without"
+      - "Write 'better-drained' without"
+  - name: clean
+    input: |
+      The best kept bed has better drained soil, under a most-favored-nation clause.
+    want: ''

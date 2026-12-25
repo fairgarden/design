@@ -1,6 +1,6 @@
 # Account Menu
 
-Who is signed in, on every page: an avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx) that opens their name, their links and the way out.
+Who is signed in, on every page: an avatar at the end of the [Navigation Bar](../navigation-bar/page.mdx) that opens their name, their links, and the way out.
 
 import { DemoAccountMenuBasic } from './demos/basic'
 
@@ -19,7 +19,7 @@ import {
 } from '@fairgarden/design/navigation/account-menu'
 ```
 
-Put it in the Navigation Bar’s `search` slot, with the icon buttons at the bar’s end. `avatar` takes an `AvatarImage` and its initials. Without one, a person glyph stands in. Following a link closes the panel, so it never stays open over the next page.
+Put it in the Navigation Bar's `search` slot, with the icon buttons at the bar's end. `avatar` takes an `AvatarImage` and its initials. Without one, a person glyph stands in. Following a link closes the panel, so it never stays open over the next page.
 
 ## Signed in
 
@@ -27,7 +27,7 @@ import { DemoAccountMenuSignedIn } from './demos/signed-in'
 
 <DemoAccountMenuSignedIn.Title />
 
-`AccountMenuLinks` holds the person’s links, and `AccountMenuAction` after them is a form that posts to its `action`, such as signing out.
+`AccountMenuLinks` holds the person's links, and `AccountMenuAction` after them is a form that posts to its `action`, such as signing out.
 
 `AccountMenuPreferences` comes last, under a rule: how this browser shows the site. Each `AccountMenuPreference` names its control. The app keeps the choices itself: a language in a cookie, a theme that never reloads the page.
 
@@ -39,7 +39,7 @@ import { DemoAccountMenuSignedIn } from './demos/signed-in'
 
 <Rules>
 
-<Rule id="ACCOUNT-MENU-1">**The avatar at the bar’s end is the button.** It is a 32 px circle with a 1 px `--role-rule` ring, which turns `--primary12` on hover, on a press and while the panel is open. It has no caret and no name beside it.</Rule>
+<Rule id="ACCOUNT-MENU-1">**The avatar at the bar's end is the button.** It is a 32 px circle with a 1 px `--role-rule` ring, which turns `--primary12` on hover, on a press, and while the panel is open. It has no caret and no name beside it.</Rule>
 
 <Rule id="ACCOUNT-MENU-2">**It opens a Popover, never a Menu.** It holds links and choices, and a [Menu](../../overlays/menu/page.mdx) is for actions alone.</Rule>
 
@@ -61,7 +61,7 @@ import { TypesAccountMenu, TypesAccountMenuAdditional } from './types'
 
 <TypesAccountMenu.AccountMenu />
 
-### AccountMenuLinks, AccountMenuLink and AccountMenuAction
+### AccountMenuLinks, AccountMenuLink, and AccountMenuAction
 
 <TypesAccountMenu.AccountMenuLinks />
 

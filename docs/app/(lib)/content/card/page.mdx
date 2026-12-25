@@ -18,9 +18,9 @@ import {
 } from '@fairgarden/design/content/card'
 ```
 
-Reach for a Card where a picture or a few lines help somebody choose. Where the title alone does, use [Index Rows](../index-rows/page.mdx), and for one thing’s facts a [Spec Sheet](../../data/spec-sheet/page.mdx). Several cards go in a [Card Grid](../card-grid/page.mdx).
+Reach for a Card where a picture or a few lines help somebody choose. Where the title alone does, use [Index Rows](../index-rows/page.mdx), and for one thing's facts a [Spec Sheet](../../data/spec-sheet/page.mdx). Several cards go in a [Card Grid](../card-grid/page.mdx).
 
-Put the title’s link in `CardTitleLink`: the whole card then goes there. In a layout that shrinks to its content, such as a flex row, give the card a width.
+Put the title's link in `CardTitleLink`: the whole card then goes there. In a layout that shrinks to its content, such as a flex row, give the card a width.
 
 ## Kinds
 
@@ -30,21 +30,21 @@ import { DemoCardKinds } from './demos/kinds'
 
 | `kind` | What it is |
 | --- | --- |
-| `editorial` | The default: a photo, a title and a few lines, straight on the ground. `faced` gives it a face and an edge |
+| `editorial` | The default: a photo, a title, and a few lines, straight on the ground. `faced` gives it a face and an edge |
 | `block` | The featured card, everything in the middle, inside a heavy edge |
-| `entry` | A small card for a hero: a square picture, a `CardKicker` category and the title link. [Hero](../../page/hero/page.mdx) lays them across its lower edge |
+| `entry` | A small card for a hero: a square picture, a `CardKicker` category, and the title link. [Hero](../../page/hero/page.mdx) lays them across its lower edge |
 
 <DemoCardKinds phone />
 
 [See Demo](./demos/kinds/)
 
-## Lead, footers and unavailable
+## Lead, footers, and unavailable
 
 import { DemoCardLead } from './demos/lead'
 
 <DemoCardLead.Title />
 
-`lead` is the one wide card of a grid. `CardFooter` holds a card’s actions, at its foot, so those of a row of cards line up. `disabled` marks one that isn’t available, such as a sold-out product or a past event. `CardChoice` holds the Checkbox or Radio of a card that is an option.
+`lead` is the one wide card of a grid. `CardFooter` holds a card's actions, at its foot, so those of a row of cards line up. `disabled` marks one that isn't available, such as a sold-out product or a past event. `CardChoice` holds the Checkbox or Radio of a card that is an option.
 
 <DemoCardLead phone />
 
@@ -56,7 +56,7 @@ import { DemoCardColor } from './demos/color'
 
 <DemoCardColor.Title />
 
-`primary` and `secondary` recolor the card’s text, its lines and the underline of its title together.
+`primary` and `secondary` recolor the card's text, its lines, and the underline of its title together.
 
 <DemoCardColor phone />
 
@@ -68,7 +68,7 @@ import { DemoCardGrounds } from './demos/grounds'
 
 <DemoCardGrounds.Title />
 
-A card with a face stands on `white` on a page ground, and on `paper` inside a field (`forest`, `leaf`) or the night band. Its edge is that face’s own, so it shows on every ground.
+A card with a face stands on `white` on a page ground, and on `paper` inside a field (`forest`, `leaf`) or the night band. Its edge is that face's own, so it shows on every ground.
 
 <DemoCardGrounds phone />
 
@@ -82,13 +82,13 @@ A card with a face stands on `white` on a page ground, and on `paper` inside a f
 
 <Rule id="CARD-2">**Its title is its one link, and covers the whole card.** The focus ring goes around the card. An action in it is a small `outline` Button, above that link. See [MODULE-3](../../system/modules/page.mdx#MODULE-3) for why.</Rule>
 
-<Rule id="CARD-3">**Its parts keep one order: picture, title, facts, text, actions.** Leave out what it doesn’t need. The facts are one muted line, joined by “·”, and the text is two to four lines.</Rule>
+<Rule id="CARD-3">**Its parts keep one order: picture, title, facts, text, actions.** Leave out what it doesn't need. The facts are one muted line, joined by "·", and the text is two to four lines.</Rule>
 
 <Rule id="CARD-4">**An entry card belongs to a hero, three at most.** Its square photo is as tall as the card. Under 288 px wide the photo is 72 px and the title smaller, so that its words stay whole.</Rule>
 
 <Rule id="CARD-5">**A faced card that is pressed or chosen has a 2 px edge, and nothing in it moves.** The edge is `--primary12` when pressed and `--role-select-edge` when chosen.</Rule>
 
-<Rule id="CARD-6">**A card that isn’t available has a dotted edge, muted words and no actions.** Its photo stays as it is, and a [Badge](../../feedback/badge/page.mdx) says why: “Sold out”.</Rule>
+<Rule id="CARD-6">**A card that isn't available has a dotted edge, muted words, and no actions.** Its photo stays as it is, and a [Badge](../../feedback/badge/page.mdx) says why: "Sold out".</Rule>
 
 <Rule id="CARD-7">**Only a `lead` or an `entry` card has its picture beside its words.** A lead does from 944 px of its grid, with 5 of 12 columns for the picture. Every other card stacks at every width.</Rule>
 
@@ -96,7 +96,7 @@ A card with a face stands on `white` on a page ground, and on `paper` inside a f
 
 </Rules>
 
-See also [PAGE-3](../../overview/guidelines/page.mdx#PAGE-3) (a card is one of several), [SURFACE-11](../../system/surfaces/page.mdx#SURFACE-11) (the block edge), [SURFACE-5](../../system/surfaces/page.mdx#SURFACE-5) (a face is a ground) and [TYPE-3](../../system/typography/page.mdx#TYPE-3) (an item’s name is in the serif).
+See also [PAGE-3](../../overview/guidelines/page.mdx#PAGE-3) (a card is one of several), [SURFACE-11](../../system/surfaces/page.mdx#SURFACE-11) (the block edge), [SURFACE-5](../../system/surfaces/page.mdx#SURFACE-5) (a face is a ground) and [TYPE-3](../../system/typography/page.mdx#TYPE-3) (an item's name is in the serif).
 
 ## API Reference
 
@@ -112,7 +112,7 @@ import { TypesCard, TypesCardAdditional } from './types'
 
 <TypesCard.CardTitleLink />
 
-### CardMeta, CardBody and CardFooter
+### CardMeta, CardBody, and CardFooter
 
 <TypesCard.CardMeta />
 

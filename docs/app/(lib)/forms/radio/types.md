@@ -17,8 +17,8 @@ target. Always inside a RadioGroup. Checked is a --role-select fill, an
 | description | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Optional helper text under the label, in sentence case.                                                                                                                                                                            |
 | feedback    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | Quiz feedback shown after the label: a RadioFeedback.                                                                                                                                                                              |
 | kind        | `'standard' \| 'pill' \| 'swatch' \| null`                                                                                                                                                                                                                                                                                                         | -       | `standard` (default): circle plus label. `pill`: a stacked&#xA;`--size-px-8` option pill. `swatch`: a color disc whose name is the&#xA;accessible label (shown in print). Inside a RadioGroup the group's kind&#xA;is the default. |
-| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: circle edge, labels, swatch rings and focus ring.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                        |
-| secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the checked fill, dot and edge through&#xA;--role-select. Omitted, it inherits the scope. Never the danger scale.                                                                                           |
+| primary     | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: circle edge, labels, swatch rings, and focus ring.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                       |
+| secondary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the checked fill, dot, and edge through&#xA;--role-select. Omitted, it inherits the scope. Never the danger scale.                                                                                          |
 | swatch      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | `swatch` only: the disc's color or image, as a CSS `background` value.&#xA;The color is content, not a role; its name is `children`.                                                                                               |
 | children    | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The label, authored in title case up to about four words; a swatch's color name.                                                                                                                                                   |
 | className   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class for the row (the `base` part).                                                                                                                                                                                               |
@@ -40,7 +40,7 @@ always paired with a word, so fill is never the only signal.
 
 ### RadioGroup
 
-One choice from 2–7 visible options (Base UI Radio Group). Arrow keys
+One choice of two to seven visible options (Base UI Radio Group). Arrow keys
 move the selection; Tab leaves the group. Preselect a sensible default
 unless the choice must be deliberate. Eight or more options are a Select.
 For swatches, let the legend name the choice ("Color: Forest"). The root
@@ -70,7 +70,7 @@ type radioFeedback = radioFeedback;
 
 ### RadioFeedbackProps
 
-Props for RadioFeedback: `span` props, the status, the word and the color axes.
+Props for RadioFeedback: `span` props, the status, the word, and the color axes.
 
 ```typescript
 type RadioFeedbackProps = {
@@ -235,7 +235,7 @@ type RadioKindContext = React.Context<RadioKind | undefined>;
 ### RadioProps
 
 Props for Radio: Base UI Radio.Root props (on the circle) plus the kind,
-color axes and the row's content. `className` goes on the row.
+color axes, and the row's content. `className` goes on the row.
 
 ```typescript
 type RadioProps<Value = unknown> = {
@@ -247,7 +247,7 @@ type RadioProps<Value = unknown> = {
    */
   kind?: 'standard' | 'pill' | 'swatch' | null;
   /**
-   * Primary Radix scale: circle edge, labels, swatch rings and focus ring.
+   * Primary Radix scale: circle edge, labels, swatch rings, and focus ring.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?:
@@ -272,7 +272,7 @@ type RadioProps<Value = unknown> = {
     | 'purple'
     | null;
   /**
-   * Secondary Radix scale: the checked fill, dot and edge through
+   * Secondary Radix scale: the checked fill, dot, and edge through
    * --role-select. Omitted, it inherits the scope. Never the danger scale.
    */
   secondary?:

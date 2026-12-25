@@ -1,0 +1,248 @@
+# Rule 8.46: a comma after each member of a series, before “and”, “or” or “nor” too.
+# After two commas a series is sure. After one it is told from an opening phrase, and
+# from a pair inside the last member, by how the clause and its parts begin.
+extends: script
+message: "Put a comma before '%s': each member of a series takes one."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence
+setup: |
+  text := import("text")
+  set := func(words) {
+    out := {}
+    for word in text.fields(words) {
+      out[word] = true
+      out[text.replace(word, "’", "'", -1)] = true
+    }
+    return out
+  }
+  // A sentence that begins with one of these has an opening phrase before its comma.
+  opens := set(`
+    after also although and another any as at because before besides but by consequently despite during
+    either even eventually except finally for from given here how however if in instead later like meanwhile
+    moreover next now of off hello hi dear welcome thanks rain on once otherwise out over per rather say second see since so still such than that then
+    there therefore these they third this those though through throughout thus to today together tomorrow too under
+    unless unlike until up upon usually what whatever when whenever where wherever whether which while who with
+    within without yes yesterday yet near past below above beside
+  `)
+  // A member that begins with one of these, and not the member before it, holds a pair of its own.
+  pairs := set(`
+    about across after against along also among around as at because before being between both but by depending
+    during either especially even every except for from if in including instead into just like mostly neither not of often on
+    only onto or over particularly per plus rather so sometimes such than that then this those through to too
+    under unless until upon usually versus via what when where whether which while who whose with within without
+    each choose never always none once past near
+  `)
+  verbs := set(`
+    am are be been can cannot could did do does had has have is isn’t may might must shall should was were will
+    would don’t doesn’t won’t can’t aren’t it they we you he she i which who that
+  `)
+  owners := set("its their the your our")
+  states := set("light dark open closed loading loaded on off")
+  phrases := set("in on under with without if only for from by beside behind when")
+  inside := set("of with for from to in on between by at than as into")
+  days := set("day week weekend month year night morning evening time spring summer fall autumn winter monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december")
+  spans := set("last next one this each every most some many several all")
+  people := set("i we you he she they it")
+  // Of two words before a comma that say what follows is like: “a warm, dry coat”.
+  adjectives := set(`
+    warm cool cold hot dry wet quiet calm safe clean clear bright dark light big small large short long wide narrow old new young
+    good bad simple plain easy strong soft hard fresh green red blue white black brown yellow friendly deep low high free open
+    sunny shady rich poor fair kind happy healthy loud rough smooth flat thick thin heavy tall busy full empty early late lively
+  `)
+  determiners := set("a an the my our its their his her your")
+  openers := "^(?:no|sorry|please|well|hey|oops|ok|okay|great|sure|congratulations|selected|heads up|many thanks|good (?:morning|afternoon|evening|news)|" +
+    "(?:open|closed) (?:since|until|from|on|for) .*|(?:on )?the (?:first|second|third|last|next) (?:day|week|month|weekend) .*|happy [a-z]+|(?:going|moving) forward|(?:including|excluding) .*|using (?:the|a|an|your|this|our) .*|.* (?:minute|hour|day|week|month|year)s? (?:before|after|from|since) .*|best wishes|yours truly|(?:best|most|worst) of all|(?:more|most) important|better yet|not long after|no matter .*|(?:once|twice) .*|.* (?:ago|later|earlier|aside)|" +
+    "(?:[a-z]+ed|built|led|born|made|seen|held|kept|grown|set|found|tired|wet) (?:in|on|at|by|of|to|from|with|for|near|under|over|after|as|into|through|along|around|about|outside|inside|since|last|this|next|before|earlier) .*|" +
+    "(?:[a-z]{2,}[^aeiou]ing|being|seeing|going|given) (?:in|on|at|by|to|from|with|for|near|under|over|after|into|through|along|around|the|a|an|its|their|this|that|these|all)(?: .*)|[a-z]{2,}[^aeiou]ing (?:home|back|on|in|up|along))$"
+  item := "[^\\s,;:.!?()—–]+"
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find(item + ", (?:" + item + " ){1,6}?(?:and|or|nor) " + item, scope, -1)
+  if found {
+    for m in found {
+      span := m[0].text
+      comma := text.index(span, ", ")
+      rest := span[comma+2:]
+      at := -1
+      word := ""
+      for w in [" and ", " or ", " nor "] {
+        i := text.index(rest, w)
+        if i >= 0 && (at < 0 || i < at) {
+          at = i
+          word = text.trim_space(w)
+        }
+      }
+      if at < 0 { continue }
+      middle := text.fields(rest[:at])
+      stop := false
+      for w in middle {
+        lower := text.to_lower(w)
+        if verbs[lower] || lower == "and" || lower == "or" || lower == "but" || lower == "then" { stop = true }
+      }
+      if stop { continue }
+      // Where the series goes on after the pair, the pair is one of its members.
+      if text.re_match("^[^,;:.!?()—–]{0,40}, (?:[^,;:.!?()—–]{1,40}, )*(?:and|or) ", scope[m[0].end:]) { continue }
+      // So it is where two more follow, and nothing has been said of them yet.
+      more := text.re_find("^([^,;:.!?()—–]{0,40}), [^,;:.!?()—–]{1,40}, ", scope[m[0].end:])
+      if more {
+        said := false
+        for w in text.fields(more[0][1].text) { if verbs[text.to_lower(w)] { said = true } }
+        if !said { continue }
+      }
+      // “With or without”, “more and more”: one thing said with two words.
+      next := text.to_lower(text.trim_space(rest[at+len(word)+2:]))
+      last := text.to_lower(middle[len(middle)-1])
+      if (next == last && !text.contains(next, "*")) || next == "not" || next == "more" || next == "less" || next == "so" || next == "fewer" || (last == "with" && next == "without") || (last == "whether" && next == "not") { continue }
+      // “A dish and its allergens”: the second belongs to the first.
+      if (next == "its" || next == "their") && !owners[text.to_lower(middle[0])] { continue }
+      // The clause the series is in, from the last mark before it.
+      before := scope[:m[0].begin+comma]
+      start := 0
+      for mark in [";", ":", "(", ")", "—", ". "] {
+        i := text.last_index(before, mark)
+        if i >= 0 && i + len(mark) > start { start = i + len(mark) }
+      }
+      clause := before[start:]
+      words := text.fields(clause)
+      if len(words) == 0 { continue }
+      single := !text.contains(clause, ", ")
+      first := text.to_lower(text.trim(words[0], "“”‘’\"'"))
+      opening := opens[first] || text.has_suffix(words[0], "ly") || days[first]
+      // “First, …” and “Last year, …” open a sentence, and “First name, last name” doesn't.
+      if first == "first" && (len(words) == 1 || text.to_lower(words[1]) == "of") { opening = true }
+      if spans[first] {
+        for w in words { if days[text.trim_right(text.to_lower(w), "s")] { opening = true } }
+      }
+      // “Two weeks ago, …”, “Built in 1985, …” and “Sorry, …” open a sentence as well.
+      lead := text.to_lower(text.trim_space(clause))
+      after := scope[m[0].end:]
+      kind := text.has_suffix(lead, "ing") || text.re_match("^[a-z]+ing ", lead) ? "ing" : "ed"
+      if single && !text.has_suffix(text.to_lower(middle[0]), kind) && text.re_match(openers, lead) { continue }
+      if text.re_match("^rain or shine", rest) { continue }
+      // “{ $name }, your plot and key are ready” speaks to somebody.
+      if single && text.re_match("^\\*+$", lead) && text.re_match("^(?:your?|you[’']re)$", text.to_lower(middle[0])) { continue }
+      if text.re_match("(?:^| )(?:said|says|asked|wrote|added|reads|read|replied)$", lead) && text.re_match("^[\"“]", rest) { continue }
+      // “Ana, a nurse and gardener, came”: who Ana is.
+      if single && determiners[text.to_lower(middle[0])] && !text.contains(" " + lead + " ", " " + text.to_lower(middle[0]) + " ") && text.re_match("^[a-z’' -]*, [a-z]", after) && !text.re_match("^[a-z’' -]*, (?:and|or|nor) ", after) { continue }
+      // “We, the members and the board, …”: who we are.
+      if single && people[first] && len(words) == 1 { continue }
+      follows := text.re_find("^, ([A-Za-z’']+)", scope[m[0].end:])
+      // “Members, new and old, are welcome” and “Maria Lopez, chair and founder, spoke”: an aside.
+      if single && len(middle) == 1 && follows && (verbs[text.to_lower(follows[0][1].text)] || text.has_suffix(follows[0][1].text, "ed") || text.re_match("^[A-Z][a-z]+(?: [A-Z][.a-z]*)+$", clause)) { continue }
+      if adjectives[last] && adjectives[next] && !adjectives[text.to_lower(words[len(words)-1])] { continue }
+      // “A warm, dry coat and hat”: two words about the pair.
+      describes := text.to_lower(words[len(words)-1])
+      if len(middle) > 1 && (adjectives[describes] || text.re_match("(?:ful|ous|ive|ible|less)$", describes)) { continue }
+      if single && opening { continue }
+      if single && text.re_match("^(?i:two|three|four|five|six|seven|eight|nine|[0-9]+) [^ ]+$", clause) { continue }
+      // “An amount, typed or picked”: two words about the one thing before them.
+      if single && len(middle) == 1 && ((states[last] && states[next]) || (text.has_suffix(last, "ed") && text.has_suffix(next, "ed") && !text.has_suffix(clause, "ed") && !people[first])) { continue }
+      // The members of a series are alike. Where only the last opens with “with” or “removing”, it is
+      // a phrase about the whole, and the pair in it is its own.
+      if !single { words = text.fields(clause[text.last_index(clause, ", ")+2:]) }
+      if len(words) == 0 { continue }
+      starts := text.to_lower(words[0])
+      ends := text.to_lower(words[len(words)-1])
+      // After an “and”, a series goes on only within what follows it: “and the words for links, …”.
+      if ((starts == "and" || starts == "or") && (len(words) < 4 || !inside[text.to_lower(words[len(words)-2])])) || inside[ends] || (starts == "that" && ends == "is") { continue }
+      if !single && opening && pairs[starts] && !pairs[text.to_lower(middle[0])] { continue }
+      begins := text.to_lower(middle[0])
+      shared := {}
+      joined := false
+      ings := false
+      for w in words {
+        shared[text.to_lower(w)] = true
+        if w == "and" || w == "or" { joined = true }
+        if text.has_suffix(w, "ing") { ings = true }
+      }
+      // “Large and in the middle”: a phrase after a word is no member of the series.
+      if phrases[next] && !pairs[begins] && !inside[begins] { continue }
+      // “In person, by mail or by proxy”: each member opens with a word of its own.
+      each := len(words) > 1 && pairs[text.to_lower(words[len(words)-2])] && next == begins && !people[text.to_lower(words[len(words)-1])] && text.to_lower(words[len(words)-1]) != "them"
+      if (pairs[begins] || text.has_suffix(begins, "ly")) && !shared[begins] && !each { continue }
+      if text.has_suffix(begins, "ing") && len(middle) > 1 && (!ings || joined) { continue }
+      crossed := false
+      alike := false
+      for i, w in middle {
+        lower := text.to_lower(w)
+        if i > 0 && (inside[lower] || lower == "either" || lower == "both") {
+          crossed = true
+          if shared[lower] { alike = true }
+        }
+      }
+      if crossed && !alike { continue }
+      begin := m[0].begin + comma + 2 + at
+      matches = append(matches, {begin: begin + 1, end: begin + 1 + len(word), args: [word]})
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      Bring gloves, a hat and water.
+
+      Members plant beds, pull weeds, turn compost and share tools.
+
+      Check the size of the bed, the depth of the soil and the light.
+    contains:
+      - "1:21:GPO.SerialComma:Put a comma before 'and'"
+      - "3:46:GPO.SerialComma:Put a comma before 'and'"
+      - "5:50:GPO.SerialComma:Put a comma before 'and'"
+  - name: clean
+    input: |
+      Bring gloves, a hat, and water.
+
+      If it rains, stay home and read. The gate is open, and the hose is on. Trees and shrubs, too.
+
+      The range runs from the start, between 0 and 100. Reset the page, removing margins and padding. Set it in caps, caps and small caps, or italic. Write an amount, typed or picked. It is a view, never a section or a comparison. A species, a dish and its allergens. Show their number and level, the date, a photo, and a code. The gate is open, with or without a key.
+    want: ''
+  - name: with straight marks
+    input: |
+      Bring gloves, water and the gardeners' tools.
+    contains: comma
+  - name: an opening phrase, an aside, and two adjectives
+    input: |
+      Every Saturday, volunteers and staff clean the paths. Last year, members and friends gave $500. Rain or shine, volunteers and staff come. Members, new and old, are welcome. Maria Lopez, chair and founder, spoke. Bring a warm, dry coat and hat.
+    want: ''
+  - name: after we, you, and first
+    input: |
+      We need gloves, rakes and shovels.
+      
+      You can vote in person, by mail or by proxy.
+      
+      First name, last name and email.
+      
+      She dug, planted and watered.
+    contains:
+      - "1:23:"
+      - "3:33:"
+      - "5:23:"
+      - "7:18:"
+  - name: each of three
+    input: |
+      Each director, principal officer and member signs. We, the members and stewards of the garden, agree.
+    contains:
+      - "1:34:"
+  - name: what opens a sentence or stands aside
+    input: |
+      Two weeks ago, members and staff met. Built in 1985, the shed and fence need paint. Twice a year, members and guests share a meal.
+
+      Walking home, members and guests sang. Sorry, dues and fees can't be paid here. She said, "Come and see." Ana, a nurse and gardener, came. We are open every day, rain or shine.
+    want: ''
+  - name: a series that begins like an opening phrase
+    input: |
+      Watering cans, hoses and gloves are in the shed. Added a map, a list and a search. Watering the beds, pulling weeds and sweeping take an hour.
+    contains:
+      - '1:22:'
+      - '1:70:'
+      - '1:117:'
+  - name: more of what opens a sentence
+    input: |
+      Three days before the sale, members and staff clean up. Using the form, members and guests can write to us. Opened last May, the garden and shed are new. Happy birthday, Ana and Luis!
+    want: ''
+  - name: still more of it
+    input: |
+      Open since May, the shed and pond draw crowds. The first week of May, tulips and lilacs bloom.
+    want: ''

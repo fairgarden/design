@@ -1,0 +1,21 @@
+# Rule 8.138: a semicolon or a colon goes outside the quotation marks, unless it is
+# part of what they hold, such as the label “Source:”.
+extends: existence
+message: "Put the mark in '%s' after the quotation marks."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\w;[”"](?=\s|$)'
+  - '(?<![“"][A-Z][^“”"\n]{0,60})\w:[”"](?=\s|$)'
+tests:
+  - name: fires
+    input: |
+      They call it “home;” we call it ours.
+    contains:
+      - "mark in 'e;”'"
+  - name: clean
+    input: |
+      They call it “home”; we call it ours. The line starts with “Source:” and the work.
+    want: ''

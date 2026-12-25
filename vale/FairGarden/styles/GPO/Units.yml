@@ -1,0 +1,19 @@
+# Rule 9.56: a space between a figure and the symbol of its unit. A degree sign and
+# a prime take none.
+extends: existence
+message: "Put a space in '%s', between the figure and its unit."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+tokens: ['(?<![\w.#-])\d+(?:\.\d+)?(?:mm|cm|km|kg|mg|ml|mL|lbs?|oz|ft|mi|yd|mph|KB|MB|GB|TB|px|ms)\b(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))']
+tests:
+  - name: fires
+    input: A bed 120cm wide.
+    contains: "Put a space in '120cm'"
+  - name: clean
+    input: A bed 120 cm wide, at 25 °C.
+    want: ''
+  - name: clean with straight marks
+    input: |
+      The cell reads "12cm wide" or "12cm".
+    want: ''

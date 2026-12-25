@@ -20,7 +20,7 @@ import {
 
 Every price also has its plain number as `value`, for machines to read. For many things with a price each, use a [Table](../../data/table/page.mdx) and put these prices in it.
 
-## Inline, sale and menu prices
+## Inline, sale, and menu prices
 
 import { DemoPricingPrices } from './demos/prices'
 
@@ -29,10 +29,10 @@ import { DemoPricingPrices } from './demos/prices'
 `kind` is required:
 
 - **`inline`** goes in running text, with the figure in bold. Pass `render={<span />}`.
-- **`sale`** strikes out the old price and shows the new one and the saving. `label` says which is which to assistive technology (“Was”, “Now”).
+- **`sale`** strikes out the old price and shows the new one and the saving. `label` says which is which to assistive technology ("Was", "Now").
 - **`menu`** is a mono figure at the end of a dotted line, with small raised cents if you like.
 
-Write the spaces between the parts as your locale has them. `PricingPeriod` adds the one before “/ month” itself.
+Write the spaces between the parts as your locale has them. `PricingPeriod` adds the one before "/ month" itself.
 
 <DemoPricingPrices phone />
 
@@ -46,7 +46,7 @@ import { DemoPricingTiers } from './demos/tiers'
 
 `tiers` holds a `PricingTierList` of `PricingTier`s, each a [Card](../card/page.mdx) with a face. `recommended` frames one, with its `badge` across the top edge. If the plans are a choice in a form, wrap the list in a `RadioGroup` and put each `Radio` in its `PricingChoice`.
 
-`matrix` is a table of prices, with a double line over the total. Each `PricingCell` repeats its column’s name for narrow widths, where the rows become blocks. Put a `PricingAsOf` under either, to say when the prices were true.
+`matrix` is a table of prices, with a double line over the total. Each `PricingCell` repeats its column's name for narrow widths, where the rows become blocks. Put a `PricingAsOf` under either, to say when the prices were true.
 
 <DemoPricingTiers phone />
 
@@ -56,19 +56,19 @@ import { DemoPricingTiers } from './demos/tiers'
 
 <Rules>
 
-<Rule id="PRICING-1">**A price has its currency, its unit and its period beside it.** Fees are on the same line, never in a note.</Rule>
+<Rule id="PRICING-1">**A price has its currency, its unit, and its period beside it.** Fees are on the same line, never in a note.</Rule>
 
-<Rule id="PRICING-2">**A sale is said in words.** “Save $30” stands beside the new price, and the old one is struck through in muted ink. Red alone never marks one.</Rule>
+<Rule id="PRICING-2">**A sale is said in words.** "Save $30" stands beside the new price, and the old one is struck through in muted ink. Red alone never marks one.</Rule>
 
-<Rule id="PRICING-3">**There are two to four tiers, and the recommended one comes first in the source.** It has a 3 px frame, and its word across the top edge. The others have the card’s own 1 px.</Rule>
+<Rule id="PRICING-3">**There are two to four tiers, and the recommended one comes first in the source.** It has a 3 px frame, and its word across the top edge. The others have the card's own 1 px.</Rule>
 
-<Rule id="PRICING-4">**A chosen tier looks like any other chosen card.** It has a 2 px edge in `--role-select-edge`, and its Radio is on. A recommended one keeps its 3 px frame, in that color. One that can’t be had has a dotted edge and muted words, and says “Unavailable”.</Rule>
+<Rule id="PRICING-4">**A chosen tier looks like any other chosen card.** It has a 2 px edge in `--role-select-edge`, and its Radio is on. A recommended one keeps its 3 px frame, in that color. One that can't be had has a dotted edge and muted words, and says "Unavailable".</Rule>
 
-<Rule id="PRICING-5">**A solid field holds a single price, never tiers.** On `forest` and the night band the tiers’ faces are light islands.</Rule>
+<Rule id="PRICING-5">**A solid field holds a single price, never tiers.** On `forest` and the night band the tiers' faces are light islands.</Rule>
 
 <Rule id="PRICING-6">**Tiers stand side by side from 1024 px of their own width.** Below it they stack. A matrix keeps its columns down to 360 px, then each row is a block.</Rule>
 
-<Rule id="PRICING-7">**Prices say what day they are from.** “Prices as of September 1, 2026” goes under tiers and under a matrix.</Rule>
+<Rule id="PRICING-7">**Prices say what day they are from.** "Prices as of September 1, 2026" goes under tiers and under a matrix.</Rule>
 
 <Rule id="PRICING-8">**A tier lists what it has.** What it lacks is left out, never struck through or grayed.</Rule>
 

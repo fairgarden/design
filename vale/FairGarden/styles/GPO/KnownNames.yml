@@ -1,0 +1,98 @@
+# Rules 3.3, 3.6 and 3.8, and the list of chapter 4: a document, a place, a prize or a body
+# known by its name takes capitals. A common noun that only looks like it doesn't.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(?!Declaration\sof\sIndependence\b)[Dd]eclaration\sof\s[Ii]ndependence\b': 'Declaration of Independence'
+  '\b(?!Emancipation\sProclamation\b)[Ee]mancipation\s[Pp]roclamation\b': 'Emancipation Proclamation'
+  '\b(?!Articles\sof\sConfederation\b)[Aa]rticles\sof\s[Cc]onfederation\b': 'Articles of Confederation'
+  '\b(?!Constitutional\sConvention\b)[Cc]onstitutional\s[Cc]onvention\b': 'Constitutional Convention'
+  '\b(?!Library\sof\sCongress\b)[Ll]ibrary\sof\s[Cc]ongress\b': 'Library of Congress'
+  '\b(?!Statue\sof\sLiberty\b)[Ss]tatue\sof\s[Ll]iberty\b': 'Statue of Liberty'
+  '\b(?!Liberty\sBell\b)[Ll]iberty\s[Bb]ell\b': 'Liberty Bell'
+  '\b(?!Pledge\sof\sAllegiance\b)[Pp]ledge\sof\s[Aa]llegiance\b': 'Pledge of Allegiance'
+  '\b(?!Ten\sCommandments\b)[Tt]en\s[Cc]ommandments\b': 'Ten Commandments'
+  '\b(?!Sermon\son\sthe\sMount\b)[Ss]ermon\son\sthe\s[Mm]ount\b': 'Sermon on the Mount'
+  '\b(?!Golden\sRule\b)[Gg]olden\s[Rr]ule\b': 'Golden Rule'
+  '\b(?!Nobel\sPrize\b)[Nn]obel\s[Pp]rize\b': 'Nobel Prize'
+  '\b(?!Nobel\sPeace\sPrize\b)[Nn]obel\s[Pp]eace\s[Pp]rize\b': 'Nobel Peace Prize'
+  '\b(?!Pulitzer\sPrize\b)[Pp]ulitzer\s[Pp]rize\b': 'Pulitzer Prize'
+  '\b(?!Academy\sAward\b)[Aa]cademy\s[Aa]ward\b': 'Academy Award'
+  '\b(?!Gallup\sPoll\b)[Gg]allup\s[Pp]oll\b': 'Gallup Poll'
+  '\b(?!Manhattan\sProject\b)[Mm]anhattan\s[Pp]roject\b': 'Manhattan Project'
+  '\b(?!Marshall\sPlan\b)[Mm]arshall\s[Pp]lan\b': 'Marshall Plan'
+  '\b(?!Monroe\sDoctrine\b)[Mm]onroe\s[Dd]octrine\b': 'Monroe Doctrine'
+  '\b(?!Louisiana\sPurchase\b)[Ll]ouisiana\s[Pp]urchase\b': 'Louisiana Purchase'
+  '\b(?!Gadsden\sPurchase\b)[Gg]adsden\s[Pp]urchase\b': 'Gadsden Purchase'
+  '\b(?!Medal\sof\sHonor\b)[Mm]edal\sof\s[Hh]onor\b': 'Medal of Honor'
+  '\b(?!Bronze\sStar\sMedal\b)[Bb]ronze\s[Ss]tar\s[Mm]edal\b': 'Bronze Star Medal'
+  '\b(?!United\sNations\b)[Uu]nited\s[Nn]ations\b': 'United Nations'
+  '\b(?!World\sSeries\b)[Ww]orld\s[Ss]eries\b': 'World Series'
+  '\b(?!World\sBank\b)[Ww]orld\s[Bb]ank\b': 'World Bank'
+  '\b(?!World\sHealth\sOrganization\b)[Ww]orld\s[Hh]ealth\s[Oo]rganization\b': 'World Health Organization'
+  '\b(?!Internal\sRevenue\sService\b)[Ii]nternal\s[Rr]evenue\s[Ss]ervice\b': 'Internal Revenue Service'
+  '\b(?!Social\sSecurity\sAdministration\b)[Ss]ocial\s[Ss]ecurity\s[Aa]dministration\b': 'Social Security Administration'
+  '\b(?!Peace\sCorps\b)[Pp]eace\s[Cc]orps\b': 'Peace Corps'
+  '\b(?!Job\sCorps\b)[Jj]ob\s[Cc]orps\b': 'Job Corps'
+  '\b(?!Marine\sCorps\b)[Mm]arine\s[Cc]orps\b': 'Marine Corps'
+  '\b(?!Coast\sGuard\b)[Cc]oast\s[Gg]uard\b': 'Coast Guard'
+  '\b(?!Founding\sFathers\b)[Ff]ounding\s[Ff]athers\b': 'Founding Fathers'
+  '\b(?!Iron\sCurtain\b)[Ii]ron\s[Cc]urtain\b': 'Iron Curtain'
+  '\b(?!Continental\sDivide\b)[Cc]ontinental\s[Dd]ivide\b': 'Continental Divide'
+  '\b(?!Continental\sCongress\b)[Cc]ontinental\s[Cc]ongress\b': 'Continental Congress'
+  '\b(?!Capitol\sHill\b)[Cc]apitol\s[Hh]ill\b': 'Capitol Hill'
+  '\b(?!Olympic\sGames\b)[Oo]lympic\s[Gg]ames\b': 'Olympic Games'
+  '\b(?!Supreme\sCourt\sof\sthe\sUnited\sStates\b)[Ss]upreme\s[Cc]ourt\sof\sthe\s[Uu]nited\s[Ss]tates\b': 'Supreme Court of the United States'
+  '\b(?!Star\sof\sBethlehem\b)[Ss]tar\sof\s[Bb]ethlehem\b': 'Star of Bethlehem'
+  '\b(?!Star-Spangled\sBanner\b)[Ss]tar-[Ss]pangled\s[Bb]anner\b': 'Star-Spangled Banner'
+  '\b(?!Tropic\sof\sCancer\b)[Tt]ropic\sof\s[Cc]ancer\b': 'Tropic of Cancer'
+  '\b(?!Tropic\sof\sCapricorn\b)[Tt]ropic\sof\s[Cc]apricorn\b': 'Tropic of Capricorn'
+  '\b(?!Equal\sEmployment\sOpportunity\sCommission\b)[Ee]qual\s[Ee]mployment\s[Oo]pportunity\s[Cc]ommission\b': 'Equal Employment Opportunity Commission'
+  '(?<=\b[Tt]he\s)(?!Bill\sof\sRights\b)[Bb]ill\sof\s[Rr]ights\b(?!\s(?:for|of))': 'Bill of Rights'
+  '\b[Mm]agna\s[Cc]harta\b|\bmagna\s[Cc]arta\b': 'Magna Carta'
+  '\bWhite\shouse\b(?=[,.;]|\s(?:said|announced|lawn|staff|press))': 'White House'
+  '\bRed\scross\b|(?<=\b[Tt]he\s)red\scross\b(?=[,.;]|\s(?:came|sent|gave|is|has|opened|volunteers?))': 'Red Cross'
+  '\bPurple\sheart\b|\bpurple\sheart\b(?=\smedal)': 'Purple Heart'
+  '(?<=\bState\sof\sthe\s)union\b|(?<=\b)state\sof\sthe\sunion(?=\s(?:address|message)\b)': 'Union|State of the Union'
+  '\bU\.S\.\sconstitution\b': 'U.S. Constitution'
+  '\bUnited\sStates\sconstitution\b': 'United States Constitution'
+  '\b(?:U\.S\.\ssupreme\s[Cc]ourt|U\.S\.\sSupreme\scourt)\b': 'U.S. Supreme Court'
+  '\bSupreme\scourt\b': 'Supreme Court'
+  '\bCivil\swar\b': 'Civil War'
+  '(?<=\b[Tt]he\s)equator\b': 'Equator'
+  '(?<=\b[Tt]he\s)holocaust\b(?!\sof\b)': 'Holocaust'
+  '(?<=\b[Tt]he\s)renaissance\b': 'Renaissance'
+  '\bnorth\sstar\b': 'North Star'
+  '\b(?:olympics)\b': 'Olympics'
+  '(?<=\b[Tt]he\s)twin\scities\b(?=[,.;]|\s(?:of\sMinn|area))': 'Twin Cities'
+  '\bgeneration\s(?=[XYZ]\b)': 'Generation '
+  '\bDemocrat\sParty\b|\bdemocratic\sparty\b|\bDemocratic\sparty\b': 'Democratic Party'
+  '\brepublican\sparty\b|\bRepublican\sparty\b': 'Republican Party'
+  '\blibertarian\sparty\b|\bLibertarian\sparty\b': 'Libertarian Party'
+  '\bnazi(?=s?\b)': 'Nazi'
+  '\bLatter[\s-][Dd]ay\s[Ss]aints\b(?<!Latter-day\sSaints)|\blatter-day\ssaints\b': 'Latter-day Saints'
+  '\bSeventh\sDay\sAdventist(?=s?\b)': 'Seventh-day Adventist'
+  '\bMason\s(?:and\s)?Dixon\sline\b|\bMason[\s-]Dixon\sLine\b': 'Mason-Dixon line'
+  '(?<=\bthe\s)(?:great\s[Ll]akes|Great\slakes)\b': 'Great Lakes'
+  '(?<=\bthe\s)(?:great\s[Pp]lains|Great\splains)\b': 'Great Plains'
+  '\b(?:Brooklyn|Manhattan|Williamsburg|Verrazano|Verrazzano|Golden\sGate|George\sWashington|Triborough|Queensboro)\sbridge\b': 'the bridge’s name with a capital Bridge'
+tests:
+  - name: fires
+    input: |
+      The declaration of independence and the bill of rights are in the library of congress. She won the nobel prize. The Democrat Party met.
+    contains:
+      - "Write 'Declaration of Independence'"
+      - "Write 'Bill of Rights'"
+      - "Write 'Library of Congress'"
+      - "Write 'Nobel Prize'"
+      - "Write 'Democratic Party'"
+  - name: clean
+    input: |
+      The Declaration of Independence is in the National Archives. Tenants wrote a bill of rights for their building. A white house stands on the corner, with a purple heart on its door. The first civil war there ended early.
+    want: ''

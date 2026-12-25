@@ -40,7 +40,7 @@ paragraphs, as the web's folds print open.
 
 ### TextDiffProps
 
-Props for the email Text Diff: the two texts, the words for a change, the kind and the folds.
+Props for the email Text Diff: the two texts, the words for a change, the kind, and the folds.
 
 ```typescript
 type TextDiffProps = {

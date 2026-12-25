@@ -1,0 +1,29 @@
+# The layout moves, on a phone and on paper: name the section.
+extends: existence
+message: "Name the section or the control in place of '%s': the layout moves."
+link: https://design.fairgarden.org/system/voice#VOICE-4
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bthe\s(?:above|below)\b(?!\s?(?:ground|average|\d|\$))(?=\s[a-z])'
+  - '\b(?:see|listed|shown|described|defined|mentioned|given|provided|noted|stated|set\sout|outlined|named|written|tables?|list|figures?|examples?|sections?|images?|pictures?|code|snippets?|conditions?|buttons?|field|forms?|details|information|instructions|notes?|toggles?|setup|text(?=\s\w+[,.;:)])|steps?|links?|options?|demos?|fields?)\s(?:just\s|right\s|directly\s)?(?:above|below)\b(?!\s?(?:ground|average|zero|which|\d|\$|\{))'
+  - '\A(?:above|below)[,:]|\bas\s(?:above|below)(?=[.,;:])'
+  - '\b(?:on|to|at)\sthe\s(?:right|left)(?:-hand)?(?:\sside)?\b(?=[.,;:!?)]|\s(?:of|and|or|is|are|to|shows?|opens?|lists?|holds?|has|have)\b|\s?\Z)'
+  - '\bat\sthe\s(?:top|bottom)\sof\s(?:the|this|your)\s(?:page|screen|window)\b'
+tests:
+  - name: fires
+    input: |
+      Use the form below.
+
+      The map is on the right.
+    contains:
+      - "in place of 'form below'"
+      - "in place of 'on the right'"
+  - name: clean
+    input: Use the form under “Dates”. Cover the beds below 40 degrees.
+    want: ''
+  - name: right as in fitting
+    input: |
+      Water at the right time, and talk to the right person. The dead branches above, near the wall, must go.
+    want: ''

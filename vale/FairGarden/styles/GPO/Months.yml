@@ -1,0 +1,41 @@
+# Rules 9.44 and 9.46: months and weekdays are spelled out in text.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text & ~table
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bJan\b\.?(?=\s\d)': 'January'
+  '\bFeb\b\.?(?=\s\d)': 'February'
+  '\bMar\b\.?(?=\s\d)': 'March'
+  '\bApr\b\.?(?=\s\d)': 'April'
+  '\bJun\b\.?(?=\s\d)': 'June'
+  '\bJul\b\.?(?=\s\d)': 'July'
+  '\bAug\b\.?(?=\s\d)': 'August'
+  '\bSept?\b\.?(?=\s\d)': 'September'
+  '\bOct\b\.?(?=\s\d)': 'October'
+  '\bNov\b\.?(?=\s\d)': 'November'
+  '\bDec\b\.?(?=\s\d)': 'December'
+  '\bMon\b\.?(?=,|\s[A-Z\d]|$)(?<!\.\sMon)': 'Monday'
+  '\bTues?\b\.?(?=,|\s[A-Z\d]|$)(?<!\.\sTue)': 'Tuesday'
+  '\bWed\b\.?(?=,|\s[A-Z\d]|$)(?<!\.\sWed)': 'Wednesday'
+  '\bThurs?\b\.?(?=,|\s[A-Z\d]|$)(?<!\.\sThu)': 'Thursday'
+  '\bFri\b\.?(?=,|\s[A-Z\d]|$)(?<!\.\sFri)': 'Friday'
+  '\bSat\b\.(?!$)(?=,|\s[A-Z\d]|$)(?<!\.\sSat)': 'Saturday'
+  '\bSun\b\.(?!$)(?=,|\s[A-Z\d]|$)(?<!\.\sSun)': 'Sunday'
+tests:
+  - name: fires
+    input: |
+      The gate opens on Apr. 4 and closes on Tues, Oct 31.
+    contains:
+      - "Write 'April', not 'Apr.'"
+      - "Write 'Tuesday', not 'Tues'"
+      - "Write 'October', not 'Oct'"
+  - name: clean
+    input: |
+      The gate opens on April 4 and closes on Tuesday, October 31. We sat in the sun.
+    want: ''

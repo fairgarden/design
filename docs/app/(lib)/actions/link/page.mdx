@@ -1,6 +1,6 @@
 # Link
 
-Goes somewhere: a word in running text, a link that stands alone, a navigation item or the title of a card.
+Goes somewhere: a word in running text, a link that stands alone, a navigation item, or the title of a card.
 
 import { DemoLinkBasic } from './demos/basic'
 
@@ -12,7 +12,7 @@ import { DemoLinkBasic } from './demos/basic'
 import { Link } from '@fairgarden/design/actions/link'
 ```
 
-Pass an `href`, or your router’s link as `render`: `render={<NextLink href="/trails" />}`. These docs do that for every internal link. For what does something instead, use a [Button](../button/page.mdx).
+Pass an `href`, or your router's link as `render`: `render={<NextLink href="/trails" />}`. These docs do that for every internal link. For what does something instead, use a [Button](../button/page.mdx).
 
 ## Kinds
 
@@ -22,14 +22,14 @@ import { DemoLinkKinds } from './demos/kinds'
 
 - **`inline`** (the default) is underlined, in running text.
 - **`standalone`** stands alone under a module: capitals, with a chevron after it.
-- **`nav`** has no underline at rest, and marks the current page with `aria-current="page"` or `data-active`. Add `list` for a link in a list, such as a navigation panel, a footer or a drawer.
+- **`nav`** has no underline at rest, and marks the current page with `aria-current="page"` or `data-active`. Add `list` for a link in a list, such as a navigation panel, a footer, or a drawer.
 - **`title`** stretches over the card or list item around it, which has to be positioned.
-- **`noteref`** and **`backref`** are a note’s number in the text and the ↩ back from it.
+- **`noteref`** and **`backref`** are a note's number in the text and the ↩ back from it.
 
 More props, for any kind:
 
-- `muted` is quieter, as a breadcrumb’s ancestors are.
-- `external` adds the arrow, and `externalLabel` says what it means to assistive technology (“(external site)”).
+- `muted` is quieter, as a breadcrumb's ancestors are.
+- `external` adds the arrow, and `externalLabel` says what it means to assistive technology ("(external site)").
 - `index` marks what has been visited with a ✓, in a long list of links.
 
 How each kind looks under a pointer is on [States and motion](../../system/states/page.mdx#hover).
@@ -68,19 +68,19 @@ The underline follows the ground: green on `paper`, amber on `forest`, and the s
 
 <Rule id="LINK-1">**A Link goes somewhere.** What changes something is a [Button](../button/page.mdx), even where it should look like a link.</Rule>
 
-<Rule id="LINK-2">**The words have the text’s ink, and only the line has the accent.** The line is 1.5 px in `--role-accent`. Never color the words at rest to make them look like a link.</Rule>
+<Rule id="LINK-2">**The words have the text's ink, and only the line has the accent.** The line is 1.5 px in `--role-accent`. Never color the words at rest to make them look like a link.</Rule>
 
 <Rule id="LINK-3">**A `standalone` link stands at the end of a module or beside its heading.** It is in capitals with a ›, and never inside a sentence.</Rule>
 
 <Rule id="LINK-4">**An item has one `title` link, and it covers the whole item.** That is a card, a row or an entry. [MODULE-3](../../system/modules/page.mdx#MODULE-3) says what else in it may be pressed.</Rule>
 
-<Rule id="LINK-5">**A link to another site ends in ↗ and says so.** Give it an `externalLabel` for those who can’t see the mark. It opens in the same tab, like any other.</Rule>
+<Rule id="LINK-5">**A link to another site ends in ↗ and says so.** Give it an `externalLabel` for those who can't see the mark. It opens in the same tab, like any other.</Rule>
 
 <Rule id="LINK-6">**A link is never disabled.** Where there is nowhere to go yet, write plain words.</Rule>
 
 <Rule id="LINK-7">**A visited link looks like any other.** Only a long index, such as an archive, marks what was read, with a ✓ after the words.</Rule>
 
-<Rule id="LINK-8">**A note’s number has no underline.** It keeps the ink of the words around it and turns bold under a pointer, an exception to [STATE-1](../../system/states/page.mdx#STATE-1): it has no underline to thicken. So does the ↩ that leads back.</Rule>
+<Rule id="LINK-8">**A note's number has no underline.** It keeps the ink of the words around it and turns bold under a pointer, an exception to [STATE-1](../../system/states/page.mdx#STATE-1): it has no underline to thicken. So does the ↩ that leads back.</Rule>
 
 <Rule id="LINK-9">**On paper the ✓ and the ↩ are left out.** They only help on a screen.</Rule>
 

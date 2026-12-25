@@ -25,7 +25,7 @@ web's do.
 | primary       | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale. Never defaulted; omitted, it inherits the scope.     |
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the tally's bars (`--role-pill`). Never defaulted. |
 | status\*      | `MotionStatus`                                                                                                                                                                                                                                                                                                                             | -       | Where it stands; the badge's status follows it.                           |
-| statusLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The status's words: "Adopted".                                            |
+| statusLabel\* | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The status' words: "Adopted".                                             |
 | title\*       | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | What it moves: "To adopt the 2027 budget".                                |
 | children      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | Its parts: `MotionFacts`, `MotionTally`, Text.                            |
 
@@ -52,7 +52,7 @@ A motion's facts, wrapping in a row: who moved it, who seconded, when.
 
 ### MotionTally
 
-The tally: each choice's words, count and bar, in one table so the columns line up.
+The tally: each choice's words, count, and bar, in one table so the columns line up.
 
 **MotionTally Props:**
 
@@ -109,7 +109,7 @@ type MotionProps = {
   number?: React.ReactNode;
   /** Where it stands; the badge's status follows it. */
   status: MotionStatus;
-  /** The status's words: "Adopted". */
+  /** The status' words: "Adopted". */
   statusLabel: React.ReactNode;
   /** Its parts: `MotionFacts`, `MotionTally`, Text. */
   children?: React.ReactNode;
@@ -180,7 +180,7 @@ type MotionStatus = 'pending' | 'adopted' | 'failed' | 'withdrawn' | 'tabled';
 
 ### MotionTallyProps
 
-Props for MotionTally: its rows, the threshold's words and the total.
+Props for MotionTally: its rows, the threshold's words, and the total.
 
 ```typescript
 type MotionTallyProps = {

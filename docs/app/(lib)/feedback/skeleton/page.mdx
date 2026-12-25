@@ -20,13 +20,13 @@ import { DemoSkeletonRows } from './demos/rows'
 
 <DemoSkeletonRows.Title />
 
-One component lays out the rows that have loaded and the ones that haven’t. A row is as tall while it loads as it is afterwards, and there is no second layout to keep in step with the first.
+One component lays out the rows that have loaded and the ones that haven't. A row is as tall while it loads as it is afterwards, and there is no second layout to keep in step with the first.
 
 <DemoSkeletonRows />
 
 [See Demo](./demos/rows/)
 
-## Text, boxes and controls
+## Text, boxes, and controls
 
 import { DemoSkeletonShapes } from './demos/shapes'
 
@@ -35,7 +35,7 @@ import { DemoSkeletonShapes } from './demos/shapes'
 - **`Skeleton`** is one line of text unless told otherwise. It is as tall as a line of the type it is in, so give it only a `width`, in `ch`.
 - **`SkeletonText`** is a paragraph: `lines` of it, the last one shorter. Or give it words about as long as the text that is loading, and it wraps as they would.
 - **`shape="box"`** is a picture, a chart or a map, and takes a `height`. **`shape="round"`** is a circle, or the pill of a Button.
-- **Around a control** it takes the control’s size, so put the real one inside: `<Skeleton><Input /></Skeleton>`. A control that leaves some of its row empty, such as a postal code, also takes `width="fit-content"`.
+- **Around a control** it takes the control's size, so put the real one inside: `<Skeleton><Input /></Skeleton>`. A control that leaves some of its row empty, such as a postal code, also takes `width="fit-content"`.
 
 <DemoSkeletonShapes />
 
@@ -43,7 +43,7 @@ import { DemoSkeletonShapes } from './demos/shapes'
 
 ## Say that it is loading
 
-A skeleton says nothing to someone who can’t see it. Wrap what is loading in one `SkeletonGroup`, with a `label` that names it: “Loading your services…”. It is read out once, if loading takes longer than a second. Nothing in the group can be focused, pressed or read.
+A skeleton says nothing to someone who can't see it. Wrap what is loading in one `SkeletonGroup`, with a `label` that names it: "Loading your services…". It is read out once, if loading takes longer than a second. Nothing in the group can be focused, pressed, or read.
 
 The group takes no part in layout, so it can go wherever the loaded content will.
 
@@ -63,19 +63,19 @@ A skeleton pulses slowly between two colors, each the ground with a little of it
 
 <Rules>
 
-<Rule id="SKELETON-1">**A part loads as itself.** Use the same component, class names and type as when it is loaded, with a Skeleton wherever the data will go. Never draw a second layout for loading.</Rule>
+<Rule id="SKELETON-1">**A part loads as itself.** Use the same component, class names, and type as when it is loaded, with a Skeleton wherever the data will go. Never draw a second layout for loading.</Rule>
 
-<Rule id="SKELETON-2">**It is there from the first paint.** Put it in the server’s HTML, so it shows before any script has run.</Rule>
+<Rule id="SKELETON-2">**It is there from the first paint.** Put it in the server's HTML, so it shows before any script has run.</Rule>
 
-<Rule id="SKELETON-3">**As many rows as there usually are.** Three, if you can’t tell. Keep what may or may not be there, such as an [Alert](../alert/page.mdx), off the top of a list.</Rule>
+<Rule id="SKELETON-3">**As many rows as there usually are.** Three, if you can't tell. Keep what may or may not be there, such as an [Alert](../alert/page.mdx), off the top of a list.</Rule>
 
 <Rule id="SKELETON-4">**What loads together is one `SkeletonGroup`, with words.** Each group says its label, so one for every row would read out a list of them.</Rule>
 
-<Rule id="SKELETON-5">**Use one only where you know the shape of what is coming.** A step with no shape yet says what is happening in its title, “Signing you in…”. A pressed button says “Saving…” itself, and a task with a length takes [Progress](../progress/page.mdx).</Rule>
+<Rule id="SKELETON-5">**Use one only where you know the shape of what is coming.** A step with no shape yet says what is happening in its title, "Signing you in…". A pressed button says "Saving…" itself, and a task with a length takes [Progress](../progress/page.mdx).</Rule>
 
 <Rule id="SKELETON-6">**Something always takes its place, in the same spot.** That is the content, an [Empty State](../../content/empty-state/page.mdx) if there is none, or an Alert if it failed.</Rule>
 
-<Rule id="SKELETON-7">**It pulses between two solid colors of its ground.** 900 ms each way, and still under reduced motion. As both are solid, never put one straight on a pattern.</Rule>
+<Rule id="SKELETON-7">**It pulses between two solid colors of its ground.** It takes 900 ms each way, and is still under reduced motion. As both are solid, never put one straight on a pattern.</Rule>
 
 <Rule id="SKELETON-8">**In forced colors it is an outline, and on paper it is nothing.** Paper has nothing on its way.</Rule>
 

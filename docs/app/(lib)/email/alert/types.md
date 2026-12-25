@@ -28,14 +28,14 @@ always a link, where the web Alert's may be something to press, and drops.
 | secondary     | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale: the bar and glyph. Omitted, the status scale (info indigo, success green, warning amber, danger red). |
 | status        | `AlertStatus`                                                                                                                                                                                                                                                                                                                              | -       | Required (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders.             |
 | statusLabel\* | `string \| null`                                                                                                                                                                                                                                                                                                                           | -       | The glyph's accessible name: the status word ("Error"). Pass `null` only&#xA;when the words beside it already say it.        |
-| title         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The `typeRunin` word lead, e.g. "Payment declined." It runs into the message.                                                |
+| title         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The `typeRunin` word lead, such as "Payment declined." It runs into the message.                                             |
 | children      | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The message, in `typeBodyUi`.                                                                                                |
 
 ## Additional Types
 
 ### AlertProps
 
-Props for Alert: the status, lead, message, action and color axes of the web Alert.
+Props for Alert: the status, lead, message, action, and color axes of the web Alert.
 
 ```typescript
 type AlertProps = {
@@ -44,7 +44,7 @@ type AlertProps = {
    * `<Alert />` compiles; without it nothing renders.
    */
   status?: AlertStatus;
-  /** The `typeRunin` word lead, e.g. "Payment declined." It runs into the message. */
+  /** The `typeRunin` word lead, such as "Payment declined." It runs into the message. */
   title?: React.ReactNode;
   /** An optional action, normally one Button (`variant="outline"`, `size="md"`). */
   action?: React.ReactNode;

@@ -10,19 +10,19 @@ import { TypesEmailStack } from '../../email/stack/types'
 import { TypesTable, TypePre } from '@fairgarden/design/content/types-table'
 ```
 
-The one above has the props of an email’s [Stack](../../email/stack/page.mdx). Every table under “API Reference” on this site is one too. Make one with `createTypes` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx), or with `createMultipleTypes` for a component made of parts. `@fairgarden/docs` reads the types when the site is built. It is an optional peer dependency, so install it to use this.
+The one above has the props of an email's [Stack](../../email/stack/page.mdx). Every table under "API Reference" on this site is one too. Make one with `createTypes` from [`@fairgarden/design/utils/docs`](../../foundations/docs-utilities/page.mdx), or with `createMultipleTypes` for a component made of parts. `@fairgarden/docs` reads the types when the site is built. It is an optional peer dependency, so install it to use this.
 
 ## Anatomy
 
-A component’s table lists its props, then its data attributes and its CSS variables, each with its type, its default and what its comment says. A hook or a function lists its parameters and what it returns. Any other type shows its code.
+A component's table lists its props, then its data attributes and its CSS variables, each with its type, its default, and what its comment says. A hook or a function lists its parameters and what it returns. Any other type shows its code.
 
-The types it uses are under the table, each folded under its name. A link to a type’s `#slug` goes there.
+The types it uses are under the table, each folded under its name. A link to a type's `#slug` goes there.
 
-`TypePre` is what draws a type inside its cell, in the Code Block’s colors.
+`TypePre` is what draws a type inside its cell, in the Code Block's colors.
 
 ## Words
 
-The column heads and the labels come from `TypesTableWordsProvider`, once, in the site’s root layout. Without it the table throws. See [Localization](../../system/localization/page.mdx).
+The column heads and the labels come from `TypesTableWordsProvider`, once, in the site's root layout. Without it the table throws. See [Localization](../../system/localization/page.mdx).
 
 ## System
 

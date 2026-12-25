@@ -1,0 +1,22 @@
+# Rules 8.132, 8.142 and 8.143: no quotation marks after “so-called” or “known as”,
+# or around the name of a newspaper.
+extends: existence
+message: "Leave out the quotation marks in '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:so-called|known\sas)\s[“"][^”"\n]+[”"]'
+  - '[“"](?:The\s|the\s)?(?:New\sYork\sTimes|Daily\sNews|New\sYork\sPost|Washington\sPost|Wall\sStreet\sJournal|Village\sVoice|Gothamist|El\sDiario)[”"]'
+tests:
+  - name: fires
+    input: |
+      The so-called “shed” was in the “New York Times.” It is known as “the barn”.
+    contains:
+      - "in 'known as “the barn”'"
+      - "in 'so-called “shed”'"
+  - name: clean
+    input: |
+      The so-called shed was in the New York Times.
+    want: ''

@@ -1,0 +1,17 @@
+extends: existence
+message: "Name where the link goes in place of '%s': its words make sense read alone."
+link: https://design.fairgarden.org/system/voice#VOICE-10
+level: error
+scope: link
+ignorecase: true
+nonword: true
+tokens: ['\A(?:click\s(?:here|this)|here|this|this\s(?:page|link|one)|(?:read|learn|see|find\sout|view)?\s?more(?:\sinfo(?:rmation)?)?|details|website)[.…]?$']
+tests:
+  - name: fires
+    input: '[Click here](/census) or [read more](/census).'
+    contains:
+      - "in place of 'Click here'"
+      - "in place of 'read more'"
+  - name: clean
+    input: '[Read the river census](/census).'
+    want: ''

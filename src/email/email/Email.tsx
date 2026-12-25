@@ -14,7 +14,7 @@ import { EMAIL_WIDTH } from '../../utils/email/tokens'
 
 export type { Appearance, PrintMode }
 
-/** Props for Email: the document, its page ground and its scales. */
+/** Props for Email: the document, its page ground, and its scales. */
 export interface EmailProps {
   /**
    * The line an inbox shows after the subject, up to 200 characters: the
@@ -67,9 +67,9 @@ export interface EmailProps {
   fontOrigin?: string | null
   /**
    * How the email prints, from a mail client or to post as a letter:
-   * `mono` (default), as the web prints, black inks and edges on white and
-   * no fills, photos in gray; `color`, the light-mode colors with their
-   * grounds, fills and photos in color, for a color printer. Either way it prints light, whatever the reader's
+   * `mono` (default), as the web prints: black inks and edges on white, no
+   * fills, and photos in gray; `color`, the light-mode colors with their
+   * grounds, fills, and photos in color, for a color printer. Either way it prints light, whatever the reader's
    * mode, with the print type sizes. The email carries that mode's print
    * rules only: to post a color letter of an email sent in mono, render it
    * again with `color`.
@@ -142,8 +142,8 @@ function schemeCss(appearance: Appearance) {
 }
 
 /**
- * An email document in the design system: React Email's Html, Head and
- * Preview around a body painted with the page ground. Email resolves the
+ * An email document in the design system: React Email's `Html`, `Head`,
+ * and `Preview` around a body painted with the page ground. Email resolves the
  * ground's roles for every component inside it, inlines their light-mode
  * styles, and writes what an inline style can't say (dark mode, hover, the
  * narrow layout) into the head. Its children are bands: Sections and

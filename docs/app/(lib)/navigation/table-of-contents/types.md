@@ -12,10 +12,10 @@ The page's contents.
 over an `ol` of in-page links in `typeCaption`, H2s at the top level and
 H3 and H4 nested on the --role-hairline guide. The section in view
 (`activeId`) takes `aria-current="location"`, the --border-size-2-25
-start-edge bar and weight 700; every entry reserves that weight's box, so
+start-edge bar, and weight 700; every entry reserves that weight's box, so
 marking a section never moves the list.
 
-`kind="bar"`: one field-box line, the label and the section in view
+`kind="bar"`: one field-box line with the label and the section in view
 (the first before scrollspy runs), truncated, with a chevron. It opens
 the same list in an anchored panel about a third of the viewport tall,
 scrolled inside so the section in view sits centered and marked, with
@@ -34,9 +34,9 @@ in print.
 | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | label      | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The visible heading (the bar's label) and the landmark's name: "On this page".                                                                                                                                       |
 | activeId   | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The id of the section in view: its entry takes `aria-current="location"`,&#xA;and the bar names it. Pass `useActiveHeading(ids)` for scrollspy.&#xA;Omitted, no entry is marked and the bar names the first section. |
-| items      | `TableOfContentsItem[]`                                                                                                                                                                                                                                                                                                                            | -       | The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it).                                                                                                                              |
+| items      | `TableOfContentsItem[]`                                                                                                                                                                                                                                                                                                                            | -       | The page's headings in order, levels 2–4 (a level 3 nests under the level 2 before it).                                                                                                                              |
 | kind       | `'list' \| 'bar' \| null`                                                                                                                                                                                                                                                                                                                          | -       | `list` (default): the full list. `bar`: one line naming the section in&#xA;view, which opens the list in an anchored panel. Omitted, a host's&#xA;`TableOfContentsContext` may set it (the docs layout does).        |
-| morph      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | With `kind="bar"`: the outline morph, the bar's ring or edge growing&#xA;into the panel's frame on open and back on close. Default&#xA;`true`; it never runs under reduced motion, in forced colors or in&#xA;print. |
+| morph      | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | With `kind="bar"`: the outline morph. The bar's ring or edge grows&#xA;into the panel's frame on open, and back on close. Default&#xA;`true`; it never runs under reduced motion, in forced colors or in&#xA;print.  |
 | primary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted.                                                                                                                                                                       |
 | renderLink | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor. Default: a plain `<a href="#id">`, which scrolls and writes the hash.                                                                                                                            |
 | secondary  | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                                                     |
@@ -51,7 +51,7 @@ the last heading above it (the first while none has passed, the last
 once the root is scrolled to its end). The heading a link just landed on
 (the URL's hash) stays current while it sits above the line, so a short
 section chosen from the contents is the one marked. A `scrollend` pass
-re-reads the positions after jumps that cross no line.
+reads the positions again after jumps that cross no line.
 
 It only reads layout and returns an id: nothing it drives changes size
 (the list reserves each entry's current weight), so it causes no layout
@@ -127,7 +127,7 @@ type TableOfContentsKind = NonNullable<'list' | 'bar' | null | undefined>;
 
 ### TableOfContentsLevel
 
-Heading levels the list shows: H2 at its top level, H3 and H4 nested under it.
+Heading levels the list shows: H2 at its top level, and H3 and H4 nested under it.
 
 ```typescript
 type TableOfContentsLevel = 2 | 3 | 4;
@@ -135,11 +135,11 @@ type TableOfContentsLevel = 2 | 3 | 4;
 
 ### TableOfContentsProps
 
-Props for TableOfContents: `nav` props, the headings, the section in view, the kind and the color axes.
+Props for TableOfContents: `nav` props, the headings, the section in view, the kind, and the color axes.
 
 ```typescript
 type TableOfContentsProps = {
-  /** The page's headings in order, levels 2–4 (a level-3 nests under the level-2 before it). */
+  /** The page's headings in order, levels 2–4 (a level 3 nests under the level 2 before it). */
   items: TableOfContentsItem[];
   /**
    * The id of the section in view: its entry takes `aria-current="location"`,
@@ -156,8 +156,8 @@ type TableOfContentsProps = {
    */
   kind?: 'list' | 'bar' | null;
   /**
-   * With `kind="bar"`: the outline morph, the bar's ring or edge growing
-   * into the panel's frame on open and back on close. Default
+   * With `kind="bar"`: the outline morph. The bar's ring or edge grows
+   * into the panel's frame on open, and back on close. Default
    * `true`; it never runs under reduced motion, in forced colors or in
    * print.
    */

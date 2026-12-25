@@ -1,0 +1,29 @@
+# Rule 3.49: in a resolution the word after “Resolved,” takes a capital, and the one
+# after “Whereas” doesn't.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'Resolved,\sthat': 'Resolved, That'
+  'RESOLVED,\sthat': 'RESOLVED, That'
+  'Ordered,\sthat': 'Ordered, That'
+  'Provided,\sthat': 'Provided, That'
+  'Provided\sfurther,\sthat': 'Provided further, That'
+  'Whereas,?\sThe': 'Whereas the'
+  'Whereas,\sthe': 'Whereas the'
+  'WHEREAS,?\s[Tt]he': 'WHEREAS the'
+tests:
+  - name: fires
+    input: |
+      Whereas, the gate is broken: Resolved, that it be mended.
+    contains:
+      - "Write 'Whereas the'"
+      - "Write 'Resolved, That'"
+  - name: clean
+    input: |
+      Whereas the gate is broken: Resolved, That it be mended.
+    want: ''

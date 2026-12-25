@@ -71,11 +71,11 @@ export type PaginationKind = NonNullable<PaginationVariants['kind']>
 
 /** The items on the current page, for the printed state line. */
 export interface PaginationItems {
-  /** The first item's position on this page, e.g. 41. */
+  /** The first item's position on this page, such as 41. */
   first: number
-  /** The last item's position on this page, e.g. 50. */
+  /** The last item's position on this page, such as 50. */
   last: number
-  /** The item count across every page, e.g. 118. */
+  /** The item count across every page, such as 118. */
   total: number
 }
 
@@ -89,12 +89,12 @@ interface PaginationCommonProps
   /** The page (or item) count. */
   count: number
   /**
-   * Builds each anchor, e.g. `(href) => <NextLink href={href} />`. Default: a
+   * Builds each anchor, such as `(href) => <NextLink href={href} />`. Default: a
    * plain `<a href>`.
    */
   renderLink?: (href: string) => React.ReactElement
   /**
-   * Primary Radix scale: numerals, labels, the current bar and the focus
+   * Primary Radix scale: numerals, labels, the current bar, and the focus
    * ring. Never defaulted; omitted, it inherits the scope.
    */
   primary?: PaginationVariants['primary']
@@ -306,7 +306,7 @@ function StepButton({
  * the end; Previous and Next are `typeLabel` caps with Material Symbols
  * `chevron_left` / `chevron_right` at the inline tier; page numerals are
  * mono at `typeLabel` size with tabular figures, so a changing count never
- * shifts the row. The current page is unlinked, bold and
+ * shifts the row. The current page is unlinked, bold, and
  * barred. `step` and `dots`: icon-only ‹ › circles around a mono "3 of 12"
  * (plus up to 8 dots). `more`: "Showing 20 of 54" over a "Show More"
  * Button. At the ends a control is omitted and its space kept, never

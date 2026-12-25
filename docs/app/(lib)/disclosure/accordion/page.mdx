@@ -34,9 +34,9 @@ import { DemoAccordionForm } from './demos/form'
 
 <DemoAccordionForm.Title />
 
-`description` is a line under a row’s title. It is read after the title in the row’s button, and the panel is named by the title alone.
+`description` is a line under a row's title. It is read after the title in the row's button, and the panel is named by the title alone.
 
-A closed row opens by itself when a field inside it fails, so that the field can take the focus. This works in a `Form` and in a plain `<form>`. It goes by the browser’s `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
+A closed row opens by itself when a field inside it fails, so that the field can take the focus. This works in a `Form` and in a plain `<form>`. It goes by the browser's `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
 
 <DemoAccordionForm />
 
@@ -82,7 +82,7 @@ import { DemoAccordionGrounds } from './demos/grounds'
 
 <Rule id="ACCORDION-1">**It holds what people look up, never what a task depends on.** Somebody who opens no row misses nothing they had to know.</Rule>
 
-<Rule id="ACCORDION-2">**A row says what is inside before it is opened.** The title names it, and `description` adds one line where the title isn’t enough, in the caption size.</Rule>
+<Rule id="ACCORDION-2">**A row says what is inside before it is opened.** The title names it, and `description` adds one line where the title isn't enough, in the caption size.</Rule>
 
 <Rule id="ACCORDION-3">**A 1 px rule lies over every row and closes the last.** The one at the end shows where an open panel ends, so this is one of the lists that [LINE-7](../../system/lines/page.mdx#LINE-7) lets have it. Right after a heading, `headed` makes the first 2 px of ink. An open row takes no fill.</Rule>
 
@@ -90,9 +90,9 @@ import { DemoAccordionGrounds } from './demos/grounds'
 
 <Rule id="ACCORDION-5">**Opening a row leaves the others open.** Take `multiple={false}` only where the rows are alternatives. An accordion may hold another, one level deep at most.</Rule>
 
-<Rule id="ACCORDION-6">**A closed row’s words stay in the page.** The browser’s own search finds them and opens the row, where the browser can search closed rows ([BUILD-13](../../overview/building/page.mdx#BUILD-13)).</Rule>
+<Rule id="ACCORDION-6">**A closed row's words stay in the page.** The browser's own search finds them and opens the row, where the browser can search closed rows ([BUILD-13](../../overview/building/page.mdx#BUILD-13)).</Rule>
 
-<Rule id="ACCORDION-7">**It is an accordion at every width.** It never turns into tabs. The glyph stays level with the title’s first line, and a leading icon goes below 360 px.</Rule>
+<Rule id="ACCORDION-7">**It is an accordion at every width.** It never turns into tabs. The glyph stays level with the title's first line, and a leading icon goes below 360 px.</Rule>
 
 </Rules>
 

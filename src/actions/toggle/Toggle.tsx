@@ -41,7 +41,7 @@ import styles from './toggle.module.css'
  *   drop); off chip: edge --role-rule → --primary12 at the same weight
  *   [D140] plus the soft fill; icon toggle: the glyph at the next tier's
  *   weight; on: fill --primary11 (chip: --role-select-hover), label, mark
- *   and edge unchanged; :focus-visible → the ring above neighbours;
+ *   and edge unchanged; :focus-visible → the ring above neighbors;
  *   data-disabled → dotted edge, fill removed, --role-muted label.
  * - Parts: base, label, icon, glyph (✓, ● or the swapped icon), and edge /
  *   edgeLine (the disabled dotted edge).
@@ -102,7 +102,7 @@ type ToggleCommonProps = Omit<BaseToggle.Props<string>, 'children'> & {
    * sets it.
    */
   variant?: ToggleVariants['variant']
-  /** Primary Radix scale: edges, label, the inverse pair and the ring. Never defaulted. */
+  /** Primary Radix scale: edges, label, the inverse pair, and the ring. Never defaulted. */
   primary?: ToggleVariants['primary']
   /** Secondary Radix scale: drives only the selected chip (--role-select). Never defaulted. */
   secondary?: ToggleVariants['secondary']
@@ -118,7 +118,7 @@ type LabelledToggleProps = {
   size?: ToggleVariants['size']
   /** One optional leading glyph, inline tier, FILL 0. */
   icon?: IconName
-  /** Not used on a labelled toggle: it shows ✓ or ● when pressed. */
+  /** Not used on a labeled toggle: it shows ✓ or ● when pressed. */
   pressedIcon?: never
   /** The label, authored in title case ("Grid View"). */
   children?: React.ReactNode
@@ -138,8 +138,8 @@ type IconOnlyToggleProps = {
 }
 
 /**
- * Props for Toggle: Base UI Toggle props plus the variant, size and color
- * axes. With `iconOnly`, `icon`, `pressedIcon` and an accessible-name
+ * Props for Toggle: Base UI Toggle props plus the variant, size, and color
+ * axes. With `iconOnly`, `icon`, `pressedIcon`, and an accessible-name
  * `children` are required.
  */
 export type ToggleProps = ToggleCommonProps & (LabelledToggleProps | IconOnlyToggleProps)
@@ -155,7 +155,7 @@ function DisabledEdge() {
 /**
  * A Base UI Toggle: an on/off button for immediate, reversible changes to
  * how content is shown (view, units, formatting, filters). Selection is a
- * heavier inside edge, a glyph and a weight change; fill is extra.
+ * heavier inside edge, a glyph, and a weight change; fill is extra.
  * Values a form submits use Radio or Checkbox Group; panels use Tabs.
  */
 export function Toggle(props: ToggleProps) {

@@ -39,7 +39,7 @@ Bar's `drawer` slot.
 | nav              | `React.ReactNode \| string \| number \| bigint \| ReactElement \| Iterable<React.ReactNode, any, any> \| React.ReactPortal \| Promise<AwaitedReactNode>`                                                                                                                                                                                           | -       | A complete navigation shown in the Scroll Area in place of the drawer's&#xA;own list: the docs layout's `SidebarNav`. It carries its own&#xA;`nav` landmark, so `sections` and `children` go unused, and&#xA;focus moves to its current page's link (`aria-current="page"`), else&#xA;its first link.                 |
 | navLabel         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The name of the drawer's own `nav`, shown when you pass none: "Main".                                                                                                                                                                                                                                                 |
 | primary          | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the header scope's primary. Never defaulted.                                                                                                                                                                                                                                                                 |
-| renderLink       | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds the logo link, e.g. `(href) => <NextLink href={href} />`.&#xA;Default: the Navigation Bar's, else a plain `<a href>`.                                                                                                                                                                                          |
+| renderLink       | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds the logo link, such as `(href) => <NextLink href={href} />`.&#xA;Default: the Navigation Bar's, else a plain `<a href>`.                                                                                                                                                                                       |
 | secondary        | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the header scope's secondary. Never defaulted.                                                                                                                                                                                                                                                               |
 | sections         | `SitemapSection[]`                                                                                                                                                                                                                                                                                                                                 | -       | The top-level rows from the shared navigation data (utils/navigation),&#xA;the object that also feeds `NavigationMenuSections` and `Footer`'s&#xA;`sitemap`. A section with links is a group (its landing page&#xA;first, then its links); one with only an `href` is a direct link. They&#xA;come before `children`. |
 | triggerClassName | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Class names for the menu Button, added after its own.                                                                                                                                                                                                                                                                 |
@@ -82,7 +82,7 @@ A drawer link. At the top level it is a direct link, styled as a group
 row without the glyph (the bare-text underline on hover); in a group, a
 `typeBodyUi` child link on the indent guide; in the footer, a utility
 link. Child and footer links are list links, whose hover is color only. The current page takes `aria-current="page"`, the --border-size-2-25
-start-edge bar and weight 700.
+start-edge bar, and weight 700.
 
 **NavDrawerLink Props:**
 
@@ -94,7 +94,7 @@ start-edge bar and weight 700.
 
 ### NavDrawerFooterProps
 
-Props for NavDrawerFooter: `div` props, the action and the locale Select.
+Props for NavDrawerFooter: `div` props, the action, and the locale Select.
 
 ```typescript
 type NavDrawerFooterProps = {
@@ -109,7 +109,7 @@ type NavDrawerFooterProps = {
 
 ### NavDrawerGroupProps
 
-Props for NavDrawerGroup: Base UI Collapsible Root props, the row label and its links.
+Props for NavDrawerGroup: Base UI Collapsible Root props, the row label, and its links.
 
 ```typescript
 type NavDrawerGroupProps = {
@@ -178,7 +178,7 @@ type NavDrawerProps = (
   /** The logo link's accessible name. Default: the Navigation Bar's. */
   logoLabel?: string;
   /**
-   * Builds the logo link, e.g. `(href) => <NextLink href={href} />`.
+   * Builds the logo link, such as `(href) => <NextLink href={href} />`.
    * Default: the Navigation Bar's, else a plain `<a href>`.
    */
   renderLink?: (href: string) => ReactElement;

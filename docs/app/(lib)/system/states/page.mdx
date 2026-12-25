@@ -6,27 +6,27 @@ How a control looks at rest, under a pointer, pressed, chosen, unavailable, wron
 
 <Rules>
 
-<Rule id="STATE-1">**Hover changes a fill or an ink.** A link or bare text may gain an underline or thicken the one it has, and a glyph may take its next weight. Nothing lifts, grows or casts a shadow. No edge gets heavier, though one may turn `--primary12` at its own weight.</Rule>
+<Rule id="STATE-1">**Hover changes a fill or an ink.** A link or bare text may gain an underline or thicken the one it has, and a glyph may take its next weight. Nothing lifts, grows, or casts a shadow. No edge gets heavier, though one may turn `--primary12` at its own weight.</Rule>
 
 <Rule id="STATE-2">**Nothing needs a hover.** What a hover shows is there on focus too, and on touch unless it is only an extra ([OVERLAY-12](../overlays/page.mdx#OVERLAY-12)). Every `:hover` rule sits inside [`@media (--fgd-hover)`](../../overview/installation/page.mdx#media-queries-in-your-own-css), since a touch browser keeps it on the last thing tapped.</Rule>
 
 <Rule id="STATE-3">**Pressed shows what the press will bring.** A control about to turn on already looks on, a step lighter. Where a press leaves nothing behind, it is the inverse pair (a `--primary12` fill under a `--role-inverse` label), or a `--border-size-2` line under a link.</Rule>
 
-<Rule id="STATE-4">**Selected is a choice, and current is a place.** A choice takes a mark, a heavier edge and bold, with a fill as an extra. A place, such as the page or tab somebody is on, takes a 3 px `--primary12` bar and bold, with no fill.</Rule>
+<Rule id="STATE-4">**Selected is a choice, and current is a place.** A choice takes a mark, a heavier edge, and bold, with a fill as an extra. A place, such as the page or tab somebody is on, takes a 3 px `--primary12` bar and bold, with no fill.</Rule>
 
-<Rule id="STATE-5">**Disabled is a dotted edge and muted ink, with no fill.** Prefer to leave the control on and say what is missing when it is pressed, or to leave it out. Where the reason matters, add it in words: “Sold out (unavailable)”. See [VOICE-12](../voice/page.mdx#VOICE-12) for saying why.</Rule>
+<Rule id="STATE-5">**Disabled is a dotted edge and muted ink, with no fill.** Prefer to leave the control on and say what is missing when it is pressed, or to leave it out. Where the reason matters, add it in words: "Sold out (unavailable)". See [VOICE-12](../voice/page.mdx#VOICE-12) for saying why.</Rule>
 
-<Rule id="STATE-6">**Read-only isn’t disabled.** The value stands under its label with no box and no rule, in the text ink, since a rule alone is how an `underline` field looks. It can still be focused, selected and copied.</Rule>
+<Rule id="STATE-6">**Read-only isn't disabled.** The value stands under its label with no box and no rule, in the text ink, since a rule alone is how an `underline` field looks. It can still be focused, selected, and copied.</Rule>
 
-<Rule id="STATE-7">**An error is a heavier edge, the ◆ glyph and words.** The field’s edge becomes 2 px in `--role-status`. A checkbox, radio or switch never turns red: its message goes under the group’s legend.</Rule>
+<Rule id="STATE-7">**An error is a heavier edge, the ◆ glyph, and words.** The field's edge becomes 2 px in `--role-status`. A checkbox, radio, or switch never turns red: its message goes under the group's legend.</Rule>
 
-<Rule id="STATE-8">**A busy control says what it is doing, at its own width.** “Send Invite” becomes “Sending…”, and can’t be pressed again. No spinner.</Rule>
+<Rule id="STATE-8">**A busy control says what it is doing, at its own width.** "Send Invite" becomes "Sending…", and can't be pressed again. No spinner.</Rule>
 
-<Rule id="STATE-9">**A confirmation is a toast, not a state.** Say it in a [Toast](../../feedback/toast/page.mdx), and let the control go back to rest at once. Never swap its label for “Copied” or its icon for a check.</Rule>
+<Rule id="STATE-9">**A confirmation is a toast, not a state.** Say it in a [Toast](../../feedback/toast/page.mdx), and let the control go back to rest at once. Never swap its label for "Copied" or its icon for a check.</Rule>
 
 <Rule id="STATE-10">**Focus is a 2 px ring in `--primary12`, 2 px outside the edge.** Everything that can be used has it, and nothing removes it. A field one types in shows it on any focus, every other control on keyboard focus. See [ACCESS-3](../accessibility/page.mdx#ACCESS-3) for its contrast.</Rule>
 
-<Rule id="STATE-11">**Nothing moves by itself.** Motion answers something a person did. No entrance on load, no reveal on scroll, no parallax and no autoplay. A Skeleton’s pulse and a Progress of unknown length are the only loops.</Rule>
+<Rule id="STATE-11">**Nothing moves by itself.** Motion answers something a person did. No entrance on load, no reveal on scroll, no parallax, and no autoplay. A Skeleton's pulse and a Progress of unknown length are the only loops.</Rule>
 
 <Rule id="STATE-12">**Nothing fades in or out.** Opacity is never animated. A panel is uncovered from an edge, or it is there at once. [OVERLAY-10](../overlays/page.mdx#OVERLAY-10) says how an overlay arrives.</Rule>
 
@@ -36,17 +36,17 @@ How a control looks at rest, under a pointer, pressed, chosen, unavailable, wron
 
 </Rules>
 
-See also [PRINCIPLE-2](../../overview/principles/page.mdx#PRINCIPLE-2) (a lasting state changes a line, a weight, an underline or a glyph), [COLOR-6](../color/page.mdx#COLOR-6) (no opacity, not for a disabled control either) and [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing a reader is looking at moves).
+See also [PRINCIPLE-2](../../overview/principles/page.mdx#PRINCIPLE-2) (a lasting state changes a line, a weight, an underline, or a glyph), [COLOR-6](../color/page.mdx#COLOR-6) (no opacity, not for a disabled control either) and [PAGE-8](../../overview/guidelines/page.mdx#PAGE-8) (nothing a reader is looking at moves).
 
 ## Every state
 
-| State | Read from | Line, weight or glyph | Fill and ink |
+| State | Read from | Line, weight, or glyph | Fill and ink |
 | --- | --- | --- | --- |
-| Hover | `:hover` | None, or an underline under bare text | A lighter fill, or the link’s hover ink |
+| Hover | `:hover` | None, or an underline under bare text | A lighter fill, or the link's hover ink |
 | Focus | `:focus-visible`, `data-focused` in a text field | The 2 px ring | Unchanged |
-| Pressed | `:active` | The line the press will bring | That state’s fill, a step lighter, or the inverse pair |
-| Selected toggle or segment | `data-pressed` | 3 px edge, ✓ or ●, weight 700 | The inverse pair |
-| Checked box, radio, switch, chip | `data-checked`, `data-pressed` on a chip | 3 px edge and a mark: ✓, ●, a bar or the thumb’s place | `--role-select` |
+| Pressed | `:active` | The line the press will bring | That state's fill, a step lighter, or the inverse pair |
+| Selected toggle or segment | `data-pressed` | 3 px edge, weight 700, and a ✓ or a ● | The inverse pair |
+| Checked box, radio, switch, chip | `data-checked`, `data-pressed` on a chip | 3 px edge and a mark: ✓, ●, a bar, or the thumb's place | `--role-select` |
 | Selected row in a list | `data-selected`, `data-checked` | ✓ or ● at the start, weight 600 | None |
 | Highlighted row in a list | `data-highlighted` | 3 px bar at the start | `--primary4` |
 | Chosen card or option pill | `data-checked` | 2 px edge, and a mark where it has one | `--role-select-edge` |
@@ -54,86 +54,86 @@ See also [PRINCIPLE-2](../../overview/principles/page.mdx#PRINCIPLE-2) (a lastin
 | Open | `data-popup-open`, `aria-expanded` | An underline or bar for as long as it is open, a turned chevron | A Button keeps its hover fill |
 | Disabled | `data-disabled` | Dotted edge | No fill, `--role-muted` ink |
 | Read-only | `readonly`, `data-readonly` | No box and no rule | Text ink |
-| Invalid | `data-invalid` | 2 px edge, ◆ and a message | `--role-status` on the edge and the glyph, text ink for the words |
-| Busy | `aria-busy` | “Saving…” at the resting width | Unchanged |
-| Loading | A [Skeleton](../../feedback/skeleton/page.mdx) in the content’s place | | Two solid mixes of ground and ink |
+| Invalid | `data-invalid` | 2 px edge, ◆, and a message | `--role-status` on the edge and the glyph, text ink for the words |
+| Busy | `aria-busy` | "Saving…" at the resting width | Unchanged |
+| Loading | A [Skeleton](../../feedback/skeleton/page.mdx) in the content's place | | Two solid mixes of ground and ink |
 
-- States come from Base UI’s data attributes and from pseudo-classes, never from a prop of your own.
+- States come from Base UI's data attributes and from pseudo-classes, never from a prop of your own.
 - On `forest` and the solid fields there is no muted ink, so a disabled control keeps the text ink, and its dotted edge alone tells. Leave the control out there if you can.
 
 ## Hover
 
 It runs for `--fgd-duration-quick` with `--ease-out-3`, and never applies to a disabled or busy control.
 
-- **Contained buttons lighten.** A solid [Button](../../actions/button/page.mdx)’s fill moves to `--role-action-hover`, and a contained selection fill to `--role-select-hover`. Label and edge stay, with no underline. A destructive button darkens instead in a light scope, to `--danger12`.
+- **Contained buttons lighten.** A solid [Button](../../actions/button/page.mdx)'s fill moves to `--role-action-hover`, and a contained selection fill to `--role-select-hover`. Label and edge stay, with no underline. A destructive button darkens instead in a light scope, to `--danger12`.
 - **Outline buttons tint** to `--role-soft-hover`. Where soft fills drop, the label underlines instead.
 - **Chevron links change color.** A `standalone` [Link](../../actions/link/page.mdx) and a `text` Button take `--role-link-hover`, and the glyph swaps to its next weight.
-- **Body links** (`inline`) keep their underline, take `--role-link-hover` and thicken the underline to `--border-size-2`.
+- **Body links** (`inline`) keep their underline, take `--role-link-hover`, and thicken the underline to `--border-size-2`.
 - **Bare text underlines.** A `nav` Link (bar and utility items, page numbers, toolbar links) and a tab take a `--border-size-2` `--role-accent` underline.
-- **List links change color only.** `kind="nav" list` (footers, drawers), `muted` breadcrumb ancestors and card `title` links take `--role-link-hover`. In a navigation menu’s panel they underline as well.
+- **List links change color only.** `kind="nav" list` (footers, drawers), `muted` breadcrumb ancestors and card `title` links take `--role-link-hover`. In a navigation menu's panel they underline as well.
 - **Fields and option cards** turn their 1 px edge from `--role-rule` to `--primary12`.
 
 | Role | Holds |
 | --- | --- |
-| `--role-action-hover` | The action’s lighter neighbor: `--amber6` in light scopes, `--amber10` in dark ones, `--primary11` for the ink pill |
+| `--role-action-hover` | The action's lighter neighbor: `--amber6` in light scopes, `--amber10` in dark ones, `--primary11` for the ink pill |
 | `--role-select-hover` | A selected fill on hover; `--primary11` where selection is the inverse pair |
-| `--role-link-hover` | The secondary’s step 12 on light grounds, step 9 on dark grounds where it reaches 4.5:1, and `--primary12` on the solid fields and on dark `rose` and `heather` |
-| `--role-soft-hover` | The outline button’s `--primary3` fill, or the ground where soft fills drop (the pastels, `forest`, the solid fields) |
+| `--role-link-hover` | The secondary's step 12 on light grounds, step 9 on dark grounds where it reaches 4.5:1, and `--primary12` on the solid fields and on dark `rose` and `heather` |
+| `--role-soft-hover` | The outline button's `--primary3` fill, or the ground where soft fills drop (the pastels, `forest`, the solid fields) |
 | `--role-soft-hover-face` | The same hover for a part whose face is `--role-halo`, such as the slider thumb: `--primary3`, or the unchanged face where soft fills drop |
 
-Wherever `--role-link-hover` is `--primary12`, an ink-only hover also underlines (`--fgd-link-hover-line`). Where soft fills drop, `--fgd-soft-hover-line` underlines the outline button’s label. Forced colors flatten fills and inks, so there a hover adds an underline to links and text, and an outline to buttons.
+Wherever `--role-link-hover` is `--primary12`, an ink-only hover also underlines (`--fgd-link-hover-line`). Where soft fills drop, `--fgd-soft-hover-line` underlines the outline button's label. Forced colors flatten fills and inks, so there a hover adds an underline to links and text, and an outline to buttons.
 
 ## Pressed
 
-Hover and pressed are the way into what a press brings. Rest, hover, pressed and the new state are one change in one direction.
+Hover and pressed are the way into what a press brings. Rest, hover, pressed, and the new state are one change in one direction.
 
 | The press | Pressed looks like |
 | --- | --- |
 | Turns something on: a Toggle, a Checkbox, a Switch, a day | The state it brings, its fill a step lighter. The mark comes with the state |
 | Turns it off | The way back: the soft fill and the resting edge |
-| Can’t change it: the chosen radio, the chosen segment of a group that needs one | No change |
-| Opens something | The open look, which then stays: a Button’s label underlined, a trigger’s bar |
+| Can't change it: the chosen radio, the chosen segment of a group that needs one | No change |
+| Opens something | The open look, which then stays: a Button's label underlined, a trigger's bar |
 | Folds or unfolds | The disclosure glyph, already turned |
 | Sends, saves, removes, copies | The inverse pair |
 | Follows a link | A `--border-size-2` underline |
 
-Pressed never shows a state the press won’t bring.
+Pressed never shows a state the press won't bring.
 
 ## Focus
 
 - The ring is `outline: var(--border-size-2) solid var(--primary12)` with an `outline-offset` of the same size, so the ground shows between it and the edge. Never the accent, and never a glow.
 - A `text` Button has no edge of its own, so its ring is as tall as the other Buttons of its size. In running text it keeps to the line.
-- A card’s ring goes round the card, though only its title is the link.
+- A card's ring goes round the card, though only its title is the link.
 - Focus never moves by itself, except into what a person opened, back when they close it, and to the list of errors when a form fails. How it moves through a page is on [Accessibility](../accessibility/page.mdx).
 
 ## Motion
 
 | Kind | What moves | Time | Curve |
 | --- | --- | --- | --- |
-| State | A color. A control’s own mark: a switch’s thumb, a chevron, the tabs’ bar | `--fgd-duration-quick` (120 ms) | `--ease-out-3` |
+| State | A color. A control's own mark: a switch's thumb, a chevron, the tabs' bar | `--fgd-duration-quick` (120 ms) | `--ease-out-3` |
 | Reveal | A panel unfolding in place. A line growing to its new length, as in a Progress | `--fgd-duration-disclosure` (200 ms) | `--ease-out-3` |
-| Swap | A code block’s lines, from one version to another | `--fgd-duration-swap` (350 ms) | `--ease-out-3` |
+| Swap | A code block's lines, from one version to another | `--fgd-duration-swap` (350 ms) | `--ease-out-3` |
 | Morph | The outline of a control, growing into the frame of what it opens | 333 ms open, 200 ms closed. A dialog or drawer 400 ms, 240 ms | `--fgd-ease-expand` |
-| Scroll | The page, going to a link’s target | The browser’s own | The browser’s own |
+| Scroll | The page, going to a link's target | The browser's own | The browser's own |
 | None | Tooltips, preview cards, tab panels, a list that filters, a page that loads | At once | |
 
-- **[Outline Morph](../../foundations/outline-morph/page.mdx) does the growing** for lists, menus, popovers, dialogs and drawers. [Overlay rules](../overlays/page.mdx#motion) lists what appears at once.
-- **Only solid colors change gradually.** A fill that starts from none, an edge or underline that gets heavier and a focus ring all step at once.
-- **No bounce.** The elastic, spring and squish easings of Open Props aren’t used, nor are its fade, blink and ping animations.
-- **A Chart, a Carousel and a Marquee never run by themselves.** Only a Chart may be told to ([CHART-7](../../data/chart/page.mdx#CHART-7)).
+- **[Outline Morph](../../foundations/outline-morph/page.mdx) does the growing** for lists, menus, popovers, dialogs, and drawers. [Overlay rules](../overlays/page.mdx#motion) lists what appears at once.
+- **Only solid colors change gradually.** A fill that starts from none, an edge or underline that gets heavier, and a focus ring all step at once.
+- **No bounce.** The elastic, spring, and squish easings of Open Props aren't used, nor are its fade, blink, and ping animations.
+- **A Chart, a Carousel, and a Marquee never run by themselves.** Only a Chart may be told to ([CHART-7](../../data/chart/page.mdx#CHART-7)).
 
 ## Waiting and failing
 
 | What is happening | Show |
 | --- | --- |
 | Data is on its way | The component itself, with a [Skeleton](../../feedback/skeleton/page.mdx) wherever the data goes. See [Load without moving](../../overview/guidelines/page.mdx#load-without-moving) |
-| Somebody pressed a button | The button’s “-ing…” label. What is on the page stays |
+| Somebody pressed a button | The button's "-ing…" label. What is on the page stays |
 | A task has a length | [Progress](../../feedback/progress/page.mdx), with its value in words |
 | It went well | The new content, or a Toast where nothing on the page shows it |
 | There is nothing to show | [Empty State](../../content/empty-state/page.mdx) |
-| It failed | An [Alert](../../feedback/alert/page.mdx) in the same place: what failed, what to do, and an outline “Retry” |
+| It failed | An [Alert](../../feedback/alert/page.mdx) in the same place: what failed, what to do, and an outline "Retry" |
 | Part of it failed | What did load, then the Alert at its end |
-| A picture is on its way, or failed | Its frame, at its own ratio, with the caption already there. If it fails, the frame says “Image unavailable”. An [Avatar](../../feedback/avatar/page.mdx) shows initials |
+| A picture is on its way, or failed | Its frame, at its own ratio, with the caption already there. If it fails, the frame says "Image unavailable". An [Avatar](../../feedback/avatar/page.mdx) shows initials |
 | A field is wrong | The error under that field. See [CONTROL-7](../controls/page.mdx#CONTROL-7) |
 
-A page that failed as a whole ([an example](../../overview/examples/page.mdx#page-not-found)) says so in a plain title (“Page not found”), then what happened and two or three places to go. Its code is a small line under them, never the title. One of the places is Home, and the page stands on `paper`, with no field and no photograph. Only a site that works offline has a page for that, and it says what still works.
+A page that failed as a whole ([an example](../../overview/examples/page.mdx#page-not-found)) says so in a plain title ("Page not found"), then what happened and two or three places to go. Its code is a small line under them, never the title. One of the places is Home, and the page stands on `paper`, with no field and no photograph. Only a site that works offline has a page for that, and it says what still works.

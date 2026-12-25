@@ -22,7 +22,7 @@ import styles from './file-tabs.module.css'
  * standalone document sharing one panel, with optional controls and a busy
  * status at the header's end. Tabs (§9.5) switch views or sections of one
  * thing; these take any number of documents, can be deep links, and label
- * them in the UI face (`mono` for file names). Code Block and Demo render
+ * them in the UI face (`mono` for filenames). Code Block and Demo render
  * their headers through it for code files, with `mono`. It is
  * presentational and needs no docs engine.
  *
@@ -41,7 +41,7 @@ import styles from './file-tabs.module.css'
  *   radii (the paper-tab radius, as the first and last tabs' outer
  *   corners), open at its foot into the panel with no rule between, a
  *   --primary12 label at --font-weight-7 (weight and the joined edge carry
- *   the state, not color alone), its neighbours tucked under it; `:active`
+ *   the state, not color alone), its neighbors tucked under it; `:active`
  *   on it → the radii grow (motion OK only); `:hover` on the others → the
  *   bare-text underline (--role-accent at --border-size-2, offset
  *   --size-px-1) [D181]; `:active` on the others → already the
@@ -99,9 +99,9 @@ export type FileTabsFrame = 'top' | 'joined' | 'none'
 
 /** One tab: a document in the package. */
 export type FileTab = {
-  /** The tab's value, unique within `tabs`. A code block passes the file name. */
+  /** The tab's value, unique within `tabs`. A code block passes the filename. */
   id: string
-  /** The label: the document's short title (a file name in a code block). UI face at the caption size, not caps; mono with `mono`. */
+  /** The label: the document's short title (a filename in a code block). UI face at the caption size, not caps; mono with `mono`. */
   name: string
   /**
    * Deep-link slug. The tab renders as `<a href="#slug">` (`nativeButton={false}`).
@@ -131,15 +131,15 @@ export type FileTabsProps = Omit<
   /** Disables every tab: `--role-muted` label plus a `line-dotted-fine` underline, no opacity. Default `false`. */
   disabled?: boolean
   /**
-   * Labels in mono (`typeData`) instead of the UI face: for file
-   * names, e.g. code. Mono labels are left to right (`dir="ltr"`) on any
-   * page, since file names are, while the tabs and header still mirror in
+   * Labels in mono (`typeData`) instead of the UI face, for
+   * filenames. Mono labels are left to right (`dir="ltr"`) on any
+   * page, since filenames are, while the tabs and header still mirror in
    * RTL. Code Block and Demo set it. Default `false`.
    */
   mono?: boolean
   /**
    * Where the header sits. Its host is the bordered box it opens: a
-   * `--border-size-1` edge, no padding, a `--primary1` face and no clip,
+   * `--border-size-1` edge, no padding, a `--primary1` face, and no clip,
    * such as Code Block's frame, or the Root itself given a frame class.
    * `'top'`: at the top of the host, whose top corners take
    * `--radius-2-25` (a host with another radius sets `--file-tabs-host-radius`
@@ -241,7 +241,7 @@ function handleLinkClick(event: React.MouseEvent<HTMLAnchorElement>) {
  * The root of a set of file tabs: it holds the selection and the header's
  * `frame`, `controls`, `status` and `mono`, and wraps both the header
  * (`FileTabsList`) and `FileTabsPanel`. Tabs with a `slug` are deep links:
- * a plain click selects the document, a modifier click opens the link and
+ * a plain click selects the document, and a modifier click opens the link and
  * leaves the selection.
  */
 export function FileTabs(props: FileTabsProps) {
@@ -300,7 +300,7 @@ export function FileTabs(props: FileTabsProps) {
   )
 }
 
-/** Props for FileTabsList: Base UI Tabs List props; the tabs, controls and status come from the Root. */
+/** Props for FileTabsList: Base UI Tabs List props; the tabs, controls, and status come from the Root. */
 export type FileTabsListProps = Omit<BaseTabs.List.Props, 'children'> & {
   /** The tablist's accessible name: "Documents", "Files". */
   'aria-label': string
@@ -313,7 +313,7 @@ const staticListState: BaseTabs.List.State = { orientation: 'horizontal', tabAct
  * across its full width under 12 px of room, standing on the rule, and the
  * Root's `status` and `controls` at its end. The labels take the UI face
  * (mono with `mono`); the selected tab takes its panel's face and opens
- * into it, the others recessed behind it with its neighbours tucked
+ * into it, the others recessed behind it with its neighbors tucked
  * under it. When they overflow, their row scrolls sideways with its native
  * scrollbar, which hangs just below the header (or overlays the strip's
  * foot, where scrollbars overlay), so the tabs never lift off the rule.
@@ -479,7 +479,7 @@ const staticPanelState: BaseTabs.Panel.State = {
 }
 
 /**
- * The panel for the selected tab: `role="tabpanel"`, labelled by the selected
+ * The panel for the selected tab: `role="tabpanel"`, labeled by the selected
  * tab, which `aria-controls` it. Its element stays the same across selections,
  * so the content inside is never remounted; empty hidden panels stand in for
  * the other tabs, so every tab's `aria-controls` resolves. With fewer than

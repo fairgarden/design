@@ -1,0 +1,21 @@
+# Rule 8.47: a comma before the conjunction that joins two clauses, each of which
+# could stand alone.
+extends: existence
+message: "Put a comma before '%s' where it joins two whole clauses."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\A(?:The|A|An|Our|Your|It|He|She|We|They|You|I|This|That|Members|Each)\s[^,;:()“”"]{12,})(?<!,)(?<!\b(?:if|when|because|that|while|where|before|after|unless|since|until|though|although|who|what|how|whether|so|both|between)\b[^,;:]*)\s(?:and|but)\s(?=(?:he|she|it|they|we|I|there)\s(?:is|are|was|were|has|have|had|will|would|can|could|may|might|must|should|do|does|did|[a-z]+s|[a-z]+ed)\b)'
+tests:
+  - name: fires
+    input: |
+      The boy went home alone and he remained with the crowd.
+    contains:
+      - "GPO.CompoundSentence"
+  - name: clean
+    input: |
+      The boy went home alone, and he remained with the crowd. She said that it rained and it poured.
+    want: ''

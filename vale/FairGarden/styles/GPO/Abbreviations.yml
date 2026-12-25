@@ -1,0 +1,71 @@
+# Rules 9.8 to 9.19, and the list of 9.61: which abbreviations take points, and which words are
+# written out.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bPhD\b': Ph.D.
+  '\bPhDs\b': Ph.D.s
+  '\bN\.W\.': NW
+  '\bN\.E\.': NE
+  '(?<![\w.])S\.W\.(?![A-Z])': SW
+  '\bS\.E\.': SE
+  '\bU\.S\.A\.|\bUSA\b': United States
+  '\bin\sthe\sU\.?S\.?(?=[\s,.;:)]|$)(?!\s[A-Z])': in the United States
+  '\bUS(?=\s(?:[Gg]overnment|[Dd]ollars?|citizens?|[Ss]tates?|residents?|law|office|branch|address|market|company|bank|customers?|members?|team|phone|tax|mail|Army|Navy|Senate|House|Congress|Treasury|Department)\b)|\bUS(?=-(?:based|only|born|made)\b)|(?<=\b(?:the|The)\s)US\b(?!\s?\$|-|\s[A-Z]{2})': U.S.
+  '\bMt\.(?=\s[A-Z])': Mount
+  '\bFt\.(?=\s[A-Z])': Fort
+  '\bN\.G\.O\.': NGO
+  '\bF\.A\.Q\.': FAQ
+  '\bPh\.?\s?D\.?\''?s\b(?<!Ph\.D\.s)': 'Ph.D.s'
+  '(?<=\b(?:[Ss]ent?|[Ss]end|paid|ship|shipped|order|ordered)\s(?:it\s|them\s)?)C\.?O\.?D\.?(?!\w)': 'c.o.d.'
+  '(?<=\b(?:a|the|our|your|as\sa)\s)CPA\b': 'C.P.A.'
+  '\b(?:DBA|dba|d/b/a|D/B/A|D\.B\.A\.)(?!\w)': 'd.b.a.'
+  '\bO\.K\.(?!\w)|\b[Oo]kay\b|\bok\b|\bOk\b(?!\s[A-Z])': 'OK'
+  '\bOK[''’]?d\b|\bokayed\b': 'OKed'
+  '\bOK[''’]ing\b|\bokaying\b': 'OKing'
+  '\bT\.V\.(?!\w)|\bt\.v\.(?!\w)|(?<=\b(?:on|the|a|by|watch)\s)tv\b': 'TV'
+  '\bI\.D\.(?!\w)|(?<=\b(?:photo|your|an|State|student|member)\s)id(?=\s(?:card|badge)s?\b)': 'ID'
+  '\bE\.U\.(?!\w)': 'EU'
+  '(?<=\b[Tt]he\s)UN\b': 'U.N.'
+  '\bR\s&\sD\b': 'R&D'
+  '\bS\s&\sL\b': 'S&L'
+  '\bQ\s&\sA\b': 'Q&A'
+  '\bI\.Q\.(?!\w)': 'IQ'
+  '\bA\.T\.M\.(?!\w)': 'ATM'
+  '\bHarry\sS\sTruman\b': 'Harry S. Truman'
+  '\bpro\stem\.(?=\s[a-z])': 'pro tem'
+  '\bDOD\b': 'DoD'
+  '(?<=\b(?:a|the)\s)[Mm]\.?[Cc]\.?(?=\s(?:of|for)\sthe\s(?:evening|night|event)\b)': 'emcee'
+  '\bS\.S\.(?=\s[A-Z][a-z])': 'SS'
+  '\bR\.R\.(?!\w)': 'RR'
+tests:
+  - name: fires
+    input: A US citizen with a PhD, born in the USA.
+    contains:
+      - "Write 'U.S.', not 'US'."
+      - "Write 'Ph.D.', not 'PhD'."
+      - "Write 'United States', not 'USA'."
+  - name: clean
+    input: A U.S. citizen with a Ph.D., born in the United States, on 14th Street NW.
+    want: ''
+  - name: chapter 9’s list
+    input: |
+      It is okay to send it COD. She OK’d it on T.V., as a CPA. The UN agreed.
+    contains:
+      - "Write 'OK'"
+      - "Write 'c.o.d.'"
+      - "Write 'OKed'"
+      - "Write 'TV'"
+      - "Write 'C.P.A.'"
+      - "Write 'U.N.'"
+  - name: a ship and a railroad
+    input: |
+      The S.S. America sailed.
+    contains:
+      - "Write 'SS'"

@@ -1,0 +1,22 @@
+# Rules 8.98 and 8.109: a letter or a number that counts a series stands in two
+# parentheses, “(1)”, or before a period, “1.”.
+extends: existence
+message: "Write '%s' as '(1)' in a sentence or '1.' in a list."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!\([^()]*)(?<![\w.,:;$/=-])(?:[a-h]|i{1,3}|iv|vi{0,3}|\d{1,2})\)(?=\s[A-Za-z])'
+tests:
+  - name: fires
+    input: |
+      Bring 1) gloves and 2) a hat.
+    contains:
+      - "Write '1)' as"
+      - "Write '2)' as"
+  - name: clean
+    input: |
+      Bring (1) gloves and (2) a hat (see section 4) by 9 (or 10) today.
+    want: ''

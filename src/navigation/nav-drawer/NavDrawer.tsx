@@ -152,7 +152,7 @@ type NavDrawerOwnProps = {
   /** The logo link's accessible name. Default: the Navigation Bar's. */
   logoLabel?: string
   /**
-   * Builds the logo link, e.g. `(href) => <NextLink href={href} />`.
+   * Builds the logo link, such as `(href) => <NextLink href={href} />`.
    * Default: the Navigation Bar's, else a plain `<a href>`.
    */
   renderLink?: (href: string) => React.ReactElement
@@ -413,7 +413,7 @@ function sectionRow(section: SitemapSection) {
   )
 }
 
-/** Props for NavDrawerGroup: Base UI Collapsible Root props, the row label and its links. */
+/** Props for NavDrawerGroup: Base UI Collapsible Root props, the row label, and its links. */
 export type NavDrawerGroupProps = Omit<BaseCollapsible.Root.Props, 'children'> & {
   /** The group row's label, in the display serif (`typeItemhead`). */
   label: React.ReactNode
@@ -465,7 +465,7 @@ export type NavDrawerLinkProps = React.ComponentProps<'a'> & {
  * row without the glyph (the bare-text underline on hover); in a group, a
  * `typeBodyUi` child link on the indent guide; in the footer, a utility
  * link. Child and footer links are list links, whose hover is color only. The current page takes `aria-current="page"`, the --border-size-2-25
- * start-edge bar and weight 700.
+ * start-edge bar, and weight 700.
  */
 export function NavDrawerLink(props: NavDrawerLinkProps) {
   const { active, href, className, children, ...rest } = props
@@ -490,7 +490,7 @@ export function NavDrawerLink(props: NavDrawerLinkProps) {
   )
 }
 
-/** Props for NavDrawerFooter: `div` props, the action and the locale Select. */
+/** Props for NavDrawerFooter: `div` props, the action, and the locale Select. */
 export type NavDrawerFooterProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   /** The primary pill: a `solid` Button at `size="lg"`, hugging its label. */
   action?: React.ReactNode

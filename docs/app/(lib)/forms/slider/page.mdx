@@ -12,7 +12,7 @@ import { DemoSliderBasic } from './demos/basic'
 import { Slider } from '@fairgarden/design/forms/slider'
 ```
 
-The value is always shown in words beside it. `formatValue` adds a unit to it, or says what it comes to (“1M (≈24 WPM)”). The arrow keys step, Page Up and Page Down go by ten steps, and Home and End to the ends. Where the exact value matters, use a [Number Field](../number-field/page.mdx).
+The value is always shown in words beside it. `formatValue` adds a unit to it, or says what it comes to ("1M (≈24 WPM)"). The arrow keys step, Page Up and Page Down go by ten steps, and Home and End to the ends. Where the exact value matters, use a [Number Field](../number-field/page.mdx).
 
 ## States
 
@@ -35,7 +35,7 @@ import { DemoSliderColor } from './demos/color'
 
 <DemoSliderColor.Title />
 
-`primary` colors every part: the track, the thumb, the ticks and the value. `secondary` is accepted, as on every component, and does nothing here.
+`primary` colors every part: the track, the thumb, the ticks, and the value. `secondary` is accepted, as on every component, and does nothing here.
 
 <DemoSliderColor />
 
@@ -47,7 +47,7 @@ import { DemoSliderGrounds } from './demos/grounds'
 
 <DemoSliderGrounds.Title />
 
-The thumb is filled with the ground’s lightest color, or its darkest in dark mode, so it stands out from the track on every ground.
+The thumb is filled with the ground's lightest color, or its darkest in dark mode, so it stands out from the track on every ground.
 
 <DemoSliderGrounds />
 
@@ -59,19 +59,19 @@ The thumb is filled with the ground’s lightest color, or its darkest in dark m
 
 <Rule id="SLIDER-1">**Use it for about how much, never for an exact number.** It may stand beside a Number Field for the same value, never in place of one.</Rule>
 
-<Rule id="SLIDER-2">**The value is always there in text.** It stands at the end of the label’s row with its unit, “6 km”. While somebody drags, a chip over the thumb says it too.</Rule>
+<Rule id="SLIDER-2">**The value is always there in text.** It stands at the end of the label's row with its unit, "6 km". While somebody drags, a chip over the thumb says it too.</Rule>
 
 <Rule id="SLIDER-3">**It is drawn in the text ink alone.** An open track with a 1 px `--role-rule` edge, filled with `--primary12` up to the thumb. The thumb is 20 × 28 px with a 2 px edge. No accent and no status color.</Rule>
 
-<Rule id="SLIDER-4">**Each thumb of a range has its own name.** “Minimum price” and “Maximum price”.</Rule>
+<Rule id="SLIDER-4">**Each thumb of a range has its own name.** "Minimum price" and "Maximum price".</Rule>
 
-<Rule id="SLIDER-5">**Tick labels give way before they touch.** All of them show from a 768 px window, the ends and the midpoint below that, and the ends alone below 360 px. Labelled ticks are 12 px long, the others 6 px.</Rule>
+<Rule id="SLIDER-5">**Tick labels give way before they touch.** All of them show from a 768 px window, the ends and the midpoint below that, and the ends alone below 360 px. Labeled ticks are 12 px long, the others 6 px.</Rule>
 
-<Rule id="SLIDER-6">**Dragging makes the thumb’s edge 3 px.** Hover changes only its face.</Rule>
+<Rule id="SLIDER-6">**Dragging makes the thumb's edge 3 px.** Hover changes only its face.</Rule>
 
 <Rule id="SLIDER-7">**Disabled, it keeps its value and loses its fill.** The track and the thumb have dotted edges.</Rule>
 
-<Rule id="SLIDER-8">**It prints as its label and value.** “Walking Distance: 6 km”, without the track.</Rule>
+<Rule id="SLIDER-8">**It prints as its label and value.** "Walking Distance: 6 km", without the track.</Rule>
 
 </Rules>
 

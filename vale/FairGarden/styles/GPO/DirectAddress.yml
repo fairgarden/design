@@ -1,0 +1,24 @@
+# Rule 8.48: a comma, or a semicolon after yes or no, sets off the person spoken to.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'yes\ssir|yes,\ssir,': 'yes, sir'
+  'no\ssir|no,\ssir,': 'no, sir'
+  'yes\sma[''’]am|yes,\sma[''’]am,': 'yes, ma’am'
+  'no\sma[''’]am|no,\sma[''’]am,': 'no, ma’am'
+tests:
+  - name: fires
+    input: |
+      Yes sir.
+    contains:
+      - "Write 'Yes, sir'"
+  - name: clean
+    input: |
+      Yes, sir; he did see it.
+    want: ''

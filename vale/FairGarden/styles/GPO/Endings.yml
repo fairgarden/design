@@ -1,0 +1,29 @@
+# Rules 5.12 and 5.13: “ize” and “yze”, not “ise” and “yse”, in all but the few
+# words the manual lists, such as “advertise” and “supervise”.
+extends: existence
+message: "Spell '%s' with a 'z'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+nonword: true
+action:
+  name: edit
+  params: ['regex', 's(?=e|i|a)(?=(?:e[sdr]?|ers|ing|ations?|able)$)', 'z']
+tokens:
+  - '\b(?:agon|apolog|author|capital|categor|central|character|civil|colon|commercial|critic|crystall|custom|decentral|demoral|destabil|digit|disorgan|dramat|econom|emphas|energ|equal|fertil|final|formal|galvan|general|harmon|hospital|human|hypnot|ideal|idol|immun|industrial|initial|internal|international|italic|item|jeopard|legal|liberal|local|magnet|marginal|material|maxim|mechan|memor|militar|minim|mobil|modern|monopol|moral|national|natural|neutral|normal|optim|organ|oxid|partial|pasteur|patron|penal|personal|philosoph|plagiar|polar|political|popular|prior|priorit|privat|public|radical|random|rational|real|recogn|regular|reorgan|revital|revolution|sanit|scrutin|sensit|serial|social|special|stabil|standard|steril|subsid|summar|symbol|sympath|synchron|system|terror|tranquil|trivial|urban|util|vandal|verbal|visual|vocal|winter)is(?:e[sdr]?|ers|ing|ations?|able)\b'
+  - '\b(?:anal|paral|catal|dial|hydrol)ys(?:e[dr]?|ing)\b'
+tests:
+  - name: fires
+    input: |
+      We organise a census and analyse it.
+    contains:
+      - "Spell 'organise' with"
+      - "Spell 'analyse' with"
+  - name: clean
+    input: |
+      We organize a census, advertise it, and supervise the exercise.
+    want: ''
+  - name: the plural of analysis
+    input: |
+      The analyses are in.
+    want: ''

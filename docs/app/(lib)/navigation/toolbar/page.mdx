@@ -19,7 +19,7 @@ import {
 } from '@fairgarden/design/navigation/toolbar'
 ```
 
-One Tab stop enters it, the arrow keys move within it, and it remembers where you were. `ToolbarButton` is a `text` Button. A Toggle or a Menu’s trigger goes in a `ToolbarItem`, as its `render`, and a link is a `ToolbarLink`. For words somebody has selected, use the [Text Toolbar](../text-toolbar/page.mdx).
+One Tab stop enters it, the arrow keys move within it, and it remembers where you were. `ToolbarButton` is a `text` Button. A Toggle or a Menu's trigger goes in a `ToolbarItem`, as its `render`, and a link is a `ToolbarLink`. For words somebody has selected, use the [Text Toolbar](../text-toolbar/page.mdx).
 
 ## Kinds
 
@@ -32,7 +32,7 @@ import { DemoToolbarKinds } from './demos/kinds'
 - **`format`** is a row of icon toggles and buttons in groups, from the start.
 - **`context`** has tools at the start, a breadcrumb in the middle and a toggle at the end. With `docked` it stays at the top of the window, where it takes turns with the header.
 
-The demo has the first two. Mark the items the row can do without `lowPriority`, and list them again in the menu of `ToolbarMore`. The row answers to its own width: drag a frame’s corner to watch.
+The demo has the first two. Mark the items the row can do without `lowPriority`, and list them again in the menu of `ToolbarMore`. The row answers to its own width: drag a frame's corner to watch.
 
 <DemoToolbarKinds phone />
 
@@ -44,7 +44,7 @@ import { DemoToolbarGrounds } from './demos/grounds'
 
 <DemoToolbarGrounds.Title />
 
-On every ground the labels are in the text ink, the glyphs in the accent or the ground’s one ink, and the separators and the bottom rule in the line color.
+On every ground the labels are in the text ink, the glyphs in the accent or the ground's one ink, and the separators and the bottom rule in the line color.
 
 <DemoToolbarGrounds phone />
 
@@ -52,7 +52,7 @@ On every ground the labels are in the text ink, the glyphs in the accent or the 
 
 ## Outline morph
 
-The menu of the “…” grows out of its button. `ToolbarMore` takes `morph={false}`, which opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+The menu of the "…" grows out of its button. `ToolbarMore` takes `morph={false}`, which opens and closes it at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -64,15 +64,15 @@ The menu of the “…” grows out of its button. `ToolbarMore` takes `morph={f
 
 <Rule id="TOOLBAR-3">**Its tools are quiet.** Each is a `text` Button with an icon and a word. Take `outline` for one whose word has to stay on a phone.</Rule>
 
-<Rule id="TOOLBAR-4">**Tools in a group stand 4 px apart.** The group reads as one control, so [LAYOUT-13](../../system/layout/page.mdx#LAYOUT-13)’s 8 px don’t apply inside it. A short rule divides two groups. It is 1 px in `--role-rule`, 20 px tall, and hides beside a Toggle that is on.</Rule>
+<Rule id="TOOLBAR-4">**Tools in a group stand 4 px apart.** The group reads as one control, so [LAYOUT-13](../../system/layout/page.mdx#LAYOUT-13)'s 8 px don't apply inside it. A short rule divides two groups. It is 1 px in `--role-rule`, 20 px tall, and hides beside a Toggle that is on.</Rule>
 
 <Rule id="TOOLBAR-5">**A tool that is off can still be focused.** That way its name can be read, and somebody learns that it is there.</Rule>
 
-<Rule id="TOOLBAR-6">**Where it is narrow, icons stay and words go.** Below 768 px of its own width a word becomes a tooltip and stays the name, and what matters least goes into the “…” menu.</Rule>
+<Rule id="TOOLBAR-6">**Where it is narrow, icons stay and words go.** Below 768 px of its own width a word becomes a tooltip and stays the name, and what matters least goes into the "…" menu.</Rule>
 
 <Rule id="TOOLBAR-7">**It never scrolls sideways.** It wraps onto another row only on a phone in large text.</Rule>
 
-<Rule id="TOOLBAR-8">**On paper only what it had set is printed.** Pass that as `caption`: “54 items · Sorted by name”. Without one, nothing prints.</Rule>
+<Rule id="TOOLBAR-8">**On paper only what it had set is printed.** Pass that as `caption`: "54 items · Sorted by name". Without one, nothing prints.</Rule>
 
 </Rules>
 
@@ -102,7 +102,7 @@ import { TypesToolbar, TypesToolbarAdditional } from './types'
 
 <TypesToolbar.ToolbarLink />
 
-### ToolbarCount, ToolbarMore and ToolbarBottomRule
+### ToolbarCount, ToolbarMore, and ToolbarBottomRule
 
 <TypesToolbar.ToolbarCount />
 

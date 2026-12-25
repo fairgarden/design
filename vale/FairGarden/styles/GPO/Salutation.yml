@@ -1,0 +1,25 @@
+# Rule 8.30: a colon after a salutation.
+extends: existence
+message: "End '%s' with a colon."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: paragraph
+ignorecase: false
+nonword: true
+tokens:
+  - '^(?:Dear|To|Hello|Hi) [A-Z][^,:!?\n]{1,50},$'
+  - '^To [Ww]hom [Ii]t [Mm]ay [Cc]oncern,'
+tests:
+  - name: fires
+    input: |
+      Dear Ms. Ruiz,
+
+      The gate is open.
+    contains:
+      - "End 'Dear Ms. Ruiz,'"
+  - name: clean
+    input: |
+      Dear Ms. Ruiz:
+
+      The gate is open.
+    want: ''

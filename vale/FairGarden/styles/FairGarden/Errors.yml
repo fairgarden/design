@@ -1,0 +1,26 @@
+extends: existence
+message: "Say how to fix it, and what happened, in place of '%s'."
+link: https://design.fairgarden.org/system/voice#VOICE-6
+level: warning
+ignorecase: true
+tokens:
+  - 'invalid(?=[.!?]|\s(?:input|value|date|email|address|password|code|link|request|token|number|character|format|entry|name|file|phone|username|login)\b)'
+  - illegal\s(?:character|value|input)
+  - you\sentered
+  - oops
+  - whoops
+  - uh-oh
+  - something\swent\swrong
+  - (?:an\s)?(?:unknown|unexpected)\serror
+  - an\serror\s(?:has\s)?occurred
+  - error\s(?:code\s)?\d+
+  - bad\srequest
+tests:
+  - name: fires
+    input: Oops, something went wrong. Invalid date.
+    contains:
+      - "in place of 'something went wrong'"
+      - "in place of 'Invalid'"
+  - name: clean
+    input: Enter a date after April 1, 2027. This email already has an account. Sign in instead.
+    want: ''

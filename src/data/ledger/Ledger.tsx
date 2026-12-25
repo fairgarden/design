@@ -50,7 +50,7 @@ type Variants = VariantProps<typeof budgetLines>
 const money = (locale: string, currency: string, value: number, sign: Intl.NumberFormatOptions['signDisplay'] = 'auto') =>
   new Intl.NumberFormat(locale, { style: 'currency', currency, signDisplay: sign }).format(value)
 
-/** Props for BudgetLines: `ul` props, the list's name and the color axes. */
+/** Props for BudgetLines: `ul` props, the list's name, and the color axes. */
 export type BudgetLinesProps = React.ComponentPropsWithRef<'ul'> & {
   /** The list's accessible name: "Spring budget". */
   'aria-label'?: string

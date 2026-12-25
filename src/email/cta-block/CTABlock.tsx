@@ -60,7 +60,7 @@ interface CTABlockPageProps extends CTABlockCommonProps {
 
 interface CTABlockSaturatedProps extends CTABlockCommonProps {
   kind: 'saturated'
-  /** The campaign field: `amber` (default), `leaf`, `clay`, `royal` or `brick`. */
+  /** The campaign field: `amber` (default), `leaf`, `clay`, `royal`, or `brick`. */
   field?: CTASaturatedField
 }
 
@@ -70,7 +70,7 @@ interface CTABlockDeepProps extends CTABlockCommonProps {
   field?: CTADeepField
 }
 
-/** Props for CTABlock: the kind (with its field for the field kinds), the headline and its companions, the actions and the color axes. */
+/** Props for CTABlock: the kind (with its field for the field kinds), the headline and its companions, the actions, and the color axes. */
 export type CTABlockProps = CTABlockPageProps | CTABlockSaturatedProps | CTABlockDeepProps
 
 /** `--size-content-2` (45ch) of the support line's `typeBody`: Source Serif 4's 0 is 9 px at the email's sizes. */
@@ -100,7 +100,7 @@ function Actions({ above, children }: { above: number; children: React.ReactNode
 /**
  * The CTA block in email: a donation appeal or the email's one
  * closing invitation. The kicker, the centered serif headline, the support
- * line and the `solid` pill (an email Button, `lg`, with its leading arrow)
+ * line, and the `solid` pill (an email Button, `lg`, with its leading arrow)
  * with an optional `outline` twin, in the web CTABlock's type, inks and
  * gaps; the saturated and deep kinds sit on their CTA field (a fixed-mode
  * Ground field, `--radius-3-25`, `--size-px-7` of padding, its edge in
@@ -108,7 +108,7 @@ function Actions({ above, children }: { above: number; children: React.ReactNode
  *
  * What email can't draw is left out: the `sunburst` pattern and any other
  * `decor`, the kicker's `ornament-trail` (so `trail` is gone, and the
- * kicker starts at 15% as on the web with no trail), and the `mission`
+ * kicker starts at 15 percent as on the web with no trail), and the `mission`
  * blob mount (`mount`). `framed` (the dashed crop-mark box) is left out. The
  * deep kind's 7 / 5 split needs a 768 px container, wider than an email: it
  * stacks centered, as the web does below that. The actions wrap as they

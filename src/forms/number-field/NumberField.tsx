@@ -89,7 +89,7 @@ interface NumberFieldOwnProps {
    */
   roleDescription?: string
   /**
-   * Primary Radix scale: group edge, dividers, glyphs and value. Never
+   * Primary Radix scale: group edge, dividers, glyphs, and value. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: NumberFieldVariants['primary']
@@ -118,7 +118,7 @@ type KindProps =
   | ({ kind: 'amount'; plate?: boolean } & Partial<StepperProps>)
   | ({ kind: 'readout'; plate?: false } & StepperProps)
 
-/** Props for NumberField: Base UI NumberField.Root props plus the kind, units and color axes. */
+/** Props for NumberField: Base UI NumberField.Root props plus the kind, units, and color axes. */
 export type NumberFieldProps = RootProps & NumberFieldOwnProps & KindProps
 
 /**

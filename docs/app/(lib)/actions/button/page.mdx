@@ -20,7 +20,7 @@ import { DemoButtonVariants } from './demos/variants'
 
 <DemoButtonVariants.Title />
 
-- **`variant`**: `outline` (the default); `solid`, for the page’s main action; `text`, the quietest.
+- **`variant`**: `outline` (the default); `solid`, for the page's main action; `text`, the quietest.
 - **`size`**: `sm` (32 px, with a hit area of 44), `md` (40 px, the default), `lg` (48 px) and `xl` (56 px, for the one action a page exists for, such as paying).
 - **`icon`** adds one glyph. With `iconOnly` the label is hidden, and stays the accessible name.
 - **`disabled`** draws a dotted edge.
@@ -35,7 +35,7 @@ import { DemoButtonColor } from './demos/color'
 
 <DemoButtonColor.Title />
 
-The solid fill is the action color of the ground, until `secondary` overrides it. `primary` recolors outline edges, labels and the focus ring.
+The solid fill is the action color of the ground, until `secondary` overrides it. `primary` recolors outline edges, labels, and the focus ring.
 
 <DemoButtonColor />
 
@@ -71,11 +71,11 @@ An action that destroys something for good, such as Delete or Discard, takes `de
 
 <Rule id="BUTTON-1">**A label stays on one line.** It wraps only in large text on a phone. [VOICE-5](../../system/voice/page.mdx#VOICE-5) says how to word it.</Rule>
 
-<Rule id="BUTTON-2">**The solid Button takes the scope’s action color.** Amber on a page ground, `night`, `forest`, `royal` and `brick`; the ink pill on `leaf`, `amber`, `clay` and `pink`. Don’t pass `secondary` to make one stand out.</Rule>
+<Rule id="BUTTON-2">**The solid Button takes the scope's action color.** Amber on a page ground, `night`, `forest`, `royal`, and `brick`; the ink pill on `leaf`, `amber`, `clay`, and `pink`. Don't pass `secondary` to make one stand out.</Rule>
 
-<Rule id="BUTTON-3">**Its outline twin has the same height and a 2 px ink edge.** Side by side while both labels fit, stacked with the solid one first when they don’t. One that stands alone is as wide as its label, never as wide as its column. A form’s actions on a phone are the exception ([CONTROL-14](../../system/controls/page.mdx#CONTROL-14)).</Rule>
+<Rule id="BUTTON-3">**Its outline twin has the same height and a 2 px ink edge.** Side by side while both labels fit, stacked with the solid one first when they don't. One that stands alone is as wide as its label, never as wide as its column. A form's actions on a phone are the exception ([CONTROL-14](../../system/controls/page.mdx#CONTROL-14)).</Rule>
 
-<Rule id="BUTTON-4">**An action that destroys is red in every variant.** It destroys if it can’t be undone. Taking something off a list, or removing it with an Undo, isn’t that. Where red words would fall below 4.5:1, on `leaf`, `clay` and `royal`, the label keeps the ink and the red stays in the edge and the glyph. It is the solid one only where confirming it is all the view is for.</Rule>
+<Rule id="BUTTON-4">**An action that destroys is red in every variant.** It destroys if it can't be undone. Taking something off a list, or removing it with an Undo, isn't that. Where red words would fall below 4.5:1, on `leaf`, `clay`, and `royal`, the label keeps the ink and the red stays in the edge and the glyph. It is the solid one only where confirming it is all the view is for.</Rule>
 
 <Rule id="BUTTON-5">**A press shows the inverse pair.** A `text` Button thickens its line instead. A Button that opens something underlines its label, and stays that way while what it opened is open.</Rule>
 

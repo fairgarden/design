@@ -81,7 +81,7 @@ export const popover = cva(styles.base, {
   },
 })
 
-/** The trigger that isn't a Button: a small “?” (`hint`) or a dotted word of a text (`term`). */
+/** The trigger that isn't a Button: a small "?" (`hint`) or a dotted word of a text (`term`). */
 export const popoverTrigger = cva('', {
   variants: {
     kind: {
@@ -138,7 +138,7 @@ export type PopoverTriggerKind = 'button' | 'hint' | 'term'
 /** Props for PopoverTrigger: Button props plus its form and Base UI's trigger options. */
 export type PopoverTriggerProps = ButtonProps & {
   /**
-   * `button` (default): a Button. `hint`: a small “?” beside a label; the
+   * `button` (default): a Button. `hint`: a small "?" beside a label; the
    * children are its visually hidden name. `term`: the children, a word of
    * the text around them, underlined in fine dots. The last two take none of
    * the Button's own props, such as `variant`.
@@ -152,7 +152,7 @@ export type PopoverTriggerProps = ButtonProps & {
 
 /**
  * Opens the popover on press, never on hover, so it works on touch as well.
- * Renders a Button, a “?” or a dotted word; its data-popup-open shows the expanded state.
+ * Renders a Button, a "?" or a dotted word; its data-popup-open shows the expanded state.
  */
 export function PopoverTrigger(props: PopoverTriggerProps) {
   const { handle, payload, kind = 'button', ...buttonProps } = props
@@ -190,9 +190,9 @@ export function PopoverTrigger(props: PopoverTriggerProps) {
 
 type PositionerProps = BasePopover.Positioner.Props
 
-/** Props for PopoverPopup: Base UI Popover.Popup props plus placement, kind, color axes and portal options. */
+/** Props for PopoverPopup: Base UI Popover.Popup props plus placement, kind, color axes, and portal options. */
 export type PopoverPopupProps = BasePopover.Popup.Props & {
-  /** `panel` (default): a padded panel. `definition`: a term, its definition and an optional source. */
+  /** `panel` (default): a padded panel. `definition`: a term, its definition, and an optional source. */
   kind?: PopoverVariants['kind']
   /** Primary Radix scale inside the popup's `white` scope. Omitted, the white preset's default. */
   primary?: PopoverVariants['primary']

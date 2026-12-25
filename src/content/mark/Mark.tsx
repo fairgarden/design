@@ -89,7 +89,7 @@ function Piece({ piece, label }: { piece: MarkPiece; label: React.ReactNode }) {
   )
 }
 
-/** Props for MarkedText: the text, its marks and where it is in its paragraph. */
+/** Props for MarkedText: the text, its marks, and where it is in its paragraph. */
 export type MarkedTextProps = TextPlace & {
   /** The words, as the app has them: a paragraph, or a part of one. */
   text: string

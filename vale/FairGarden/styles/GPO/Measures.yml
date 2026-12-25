@@ -1,0 +1,26 @@
+# Rules 12.6, 12.9 and 12.9 n: time, distance, weight, money, percent and age are
+# figures, even below 10: “3 days”, “5 miles”, “6 years old”.
+extends: existence
+message: "Write '%s' with a figure: a measure of time, size or money always takes one."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!\A)(?<!\A[“‘"''(])(?<![.!?]\s)\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?\s(?:(?:full|calendar|business|working|consecutive|more|square|cubic|fiscal)\s)?(?:years?|months?|weeks?|days?|hours?|minutes?|seconds?|miles?|feet|foot|inch(?:es)?|yards?|acres?|gallons?|quarts?|pints?|pounds?|ounces?|tons?|meters?|kilometers?|centimeters?|percent|dollars?|cents?|degrees?|bushels?)\b(?!\sof\s(?:one|the\ssame)\skind)'
+  - '(?<!\A)(?<!\A[“‘"''(])(?<![.!?]\s)(?<!\b(?:any|no|every|each|some|the|or|year|day)\s)\bone\s(?:year|month|week|hour|minute|mile|acre|gallon|pound|inch|foot|percent)\b(?!\s(?:or|of\sthese)\b)'
+  - '(?<!\A)\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(?:day|week|month|year|hour|minute|mile|foot|inch|acre|gallon|pound|percent)(?:-old)?\b'
+  - '\baged?\s(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b'
+tests:
+  - name: fires
+    input: |
+      The bed is six feet long, and the lease runs for five years, on a four-day week.
+    contains:
+      - "Write 'six feet' with"
+      - "Write 'five years' with"
+      - "Write 'four-day' with"
+  - name: clean
+    input: |
+      The bed is 6 feet long, for three members, in a year or two. Five years ago it was a two-story house. It took three decades.
+    want: ''

@@ -20,7 +20,7 @@ slides names them otherwise.
 
 | Prop            | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                 |
 | :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| label\*         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The carousel's accessible name, e.g. "Similar species".                                                                                                                                                                                     |
+| label\*         | `string`                                                                                                                                                                                                                                                                                                                                           | -       | The carousel's accessible name, such as "Similar species".                                                                                                                                                                                  |
 | controlLabels\* | `[React.ReactNode, React.ReactNode]`                                                                                                                                                                                                                                                                                                               | -       | The buttons' accessible names: "Previous" and "Next".                                                                                                                                                                                       |
 | countText       | `Words<[number, number]>`                                                                                                                                                                                                                                                                                                                          | -       | The count beside the buttons: "3 of 12", from a function given both. Default: the figures alone, "3/12".                                                                                                                                    |
 | header          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The module header, above the track.                                                                                                                                                                                                         |
@@ -40,14 +40,14 @@ the caption right-flush under it.
 
 **CarouselPhoto Props:**
 
-| Prop     | Type                                                                                                         | Default | Description                                                                 |
-| :------- | :----------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------- |
-| alt\*    | `string`                                                                                                     | -       | The alternative text; empty only for a decorative photo.                    |
-| caption  | `React.ReactNode`                                                                                            | -       | The caption: what to notice. Always visible, right-flush.                   |
-| credit   | `React.ReactNode`                                                                                            | -       | The credit, in the same run: "Photo: Name / Program".                       |
-| imgProps | `Omit<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, 'src' \| 'alt'>` | -       | Image `srcSet`, `sizes`, `loading` and other attributes.                    |
-| ratio\*  | `number`                                                                                                     | -       | The photo's own width ÷ height (e.g. `3 / 2`), so the strip never crops it. |
-| src\*    | `string`                                                                                                     | -       | The image source.                                                           |
+| Prop     | Type                                                                                                         | Default | Description                                                                    |
+| :------- | :----------------------------------------------------------------------------------------------------------- | :------ | :----------------------------------------------------------------------------- |
+| alt\*    | `string`                                                                                                     | -       | The alternative text; empty only for a decorative photo.                       |
+| caption  | `React.ReactNode`                                                                                            | -       | The caption: what to notice. Always visible, right-flush.                      |
+| credit   | `React.ReactNode`                                                                                            | -       | The credit, in the same run: "Photo: Name / Program".                          |
+| imgProps | `Omit<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, 'src' \| 'alt'>` | -       | Image `srcSet`, `sizes`, `loading`, and other attributes.                      |
+| ratio\*  | `number`                                                                                                     | -       | The photo's own width ÷ height (such as `3 / 2`), so the strip never crops it. |
+| src\*    | `string`                                                                                                     | -       | The image source.                                                              |
 
 ### CarouselSlide
 
@@ -55,9 +55,9 @@ One slide. It snaps to its start; slides are focusable only through their own li
 
 **CarouselSlide Props:**
 
-| Prop  | Type     | Default | Description                                                                                                                                                             |
-| :---- | :------- | :------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ratio | `number` | -       | The photo's width ÷ height (e.g. `3 / 2`). From 1024 px of container&#xA;the photo strip sizes the slide from it at the 480 px track height, so&#xA;nothing is cropped. |
+| Prop  | Type     | Default | Description                                                                                                                                                                |
+| :---- | :------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ratio | `number` | -       | The photo's width ÷ height (such as `3 / 2`). From 1024 px of container&#xA;the photo strip sizes the slide from it at the 480 px track height, so&#xA;nothing is cropped. |
 
 ## Additional Types
 
@@ -69,7 +69,7 @@ type carousel = carousel;
 
 ### CarouselPhotoProps
 
-Props for CarouselPhoto: the image, its ratio and the caption.
+Props for CarouselPhoto: the image, its ratio, and the caption.
 
 ```typescript
 type CarouselPhotoProps = {
@@ -77,13 +77,13 @@ type CarouselPhotoProps = {
   src: string;
   /** The alternative text; empty only for a decorative photo. */
   alt: string;
-  /** The photo's own width ÷ height (e.g. `3 / 2`), so the strip never crops it. */
+  /** The photo's own width ÷ height (such as `3 / 2`), so the strip never crops it. */
   ratio: number;
   /** The caption: what to notice. Always visible, right-flush. */
   caption?: React.ReactNode;
   /** The credit, in the same run: "Photo: Name / Program". */
   credit?: React.ReactNode;
-  /** Image `srcSet`, `sizes`, `loading` and other attributes. */
+  /** Image `srcSet`, `sizes`, `loading`, and other attributes. */
   imgProps?: Omit<
     React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>,
     'src' | 'alt'
@@ -93,7 +93,7 @@ type CarouselPhotoProps = {
 
 ### CarouselProps
 
-Props for Carousel: `section` props, the kind (and `post` for cards), label, header, slides and the color axes.
+Props for Carousel: `section` props, the kind (and `post` for cards), label, header, slides, and the color axes.
 
 ```typescript
 type CarouselProps = CarouselCardsProps | CarouselPhotosProps;

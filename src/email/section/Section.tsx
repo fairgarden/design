@@ -5,7 +5,7 @@ import { emailScope } from '../../utils/email/expand'
 import { px, sizePx, spaceMargin, spaceSection } from '../../utils/email/tokens'
 import { Stack, type StackGap } from '../stack/Stack'
 
-/** Props for Section: its block space, its gap and its alignment. */
+/** Props for Section: its block space, its gap, and its alignment. */
 export interface SectionProps {
   /**
    * The space above and below (`--fgd-space-section`), by the web's density

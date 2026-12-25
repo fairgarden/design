@@ -12,7 +12,7 @@ import { DemoCarouselBasic } from './demos/basic'
 import { Carousel, CarouselPhoto, CarouselSlide } from '@fairgarden/design/content/carousel'
 ```
 
-It is a [Scroll Area](../../data/scroll-area/page.mdx) with Previous and Next buttons and a count. `trackLabel` names it, and `controlLabels` its buttons. It scrolls without JavaScript. The buttons, the count and the arrow, Home and End keys come once its scripts run, and nothing moves when they do.
+It is a [Scroll Area](../../data/scroll-area/page.mdx) with Previous and Next buttons and a count. `trackLabel` names it, and `controlLabels` its buttons. It scrolls without JavaScript. The buttons, the count, and the keys (the arrows, Home, and End) come once its scripts run, and nothing moves when they do.
 
 For things people have to see or compare, use a [Card Grid](../card-grid/page.mdx), where nothing is out of sight.
 
@@ -22,7 +22,7 @@ import { DemoCarouselCards } from './demos/cards'
 
 <DemoCarouselCards.Title />
 
-`kind="cards"` holds `CarouselSlide`s: cards with a picture, or with `post` the wider ones for articles. How many show depends on the carousel’s own width. A part of the next one always shows, so it is plain that there is more:
+`kind="cards"` holds `CarouselSlide`s: cards with a picture, or with `post` the wider ones for articles. How many show depends on the carousel's own width. A part of the next one always shows, so it is plain that there is more:
 
 | Width | Cards | `post` cards |
 | --- | --- | --- |
@@ -53,13 +53,13 @@ import { DemoCarouselPhotos } from './demos/photos'
 
 <Rule id="CAROUSEL-1">**It is for secondary things, four or more of them.** For what people came to see, or for fewer, use a [Card Grid](../card-grid/page.mdx).</Rule>
 
-<Rule id="CAROUSEL-2">**It stops at both ends, and has no dots.** It never loops. The count says where somebody is, “3 of 8”, and the scrollbar shows it.</Rule>
+<Rule id="CAROUSEL-2">**It stops at both ends, and has no dots.** It never loops. The count says where somebody is, "3 of 8", and the scrollbar shows it.</Rule>
 
-<Rule id="CAROUSEL-3">**The next slide is always cut off at the container’s edge.** The peek says that there is more. It stays inside the page’s margin, never running to the window’s edge.</Rule>
+<Rule id="CAROUSEL-3">**The next slide is always cut off at the container's edge.** The peek says that there is more. It stays inside the page's margin, never running to the window's edge.</Rule>
 
-<Rule id="CAROUSEL-4">**However it is moved, it comes to rest at the start of a slide.** A swipe, a button and a key all land there. A vertical wheel scrolls the page, never the track.</Rule>
+<Rule id="CAROUSEL-4">**However it is moved, it comes to rest at the start of a slide.** A swipe, a button, and a key all land there. A vertical wheel scrolls the page, never the track.</Rule>
 
-<Rule id="CAROUSEL-5">**Its controls have a row of their own, never over the slides.** The count is at the start, Previous and Next at the end. A button that leads nowhere is hidden, and its room stays, so nothing moves.</Rule>
+<Rule id="CAROUSEL-5">**Its controls have a row of their own, never over the slides.** The count is at the start, and Previous and Next are at the end. A button that leads nowhere is hidden, and its room stays, so nothing moves.</Rule>
 
 <Rule id="CAROUSEL-6">**A photo is never cropped, and its caption always shows.** A photo is 480 px tall at most. From 1024 px every one is that tall, 12 px apart.</Rule>
 

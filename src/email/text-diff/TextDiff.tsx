@@ -11,7 +11,7 @@ import { typeNarrow, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import type { Words } from '../../utils/words'
 
-/** Props for the email Text Diff: the two texts, the words for a change, the kind and the folds. */
+/** Props for the email Text Diff: the two texts, the words for a change, the kind, and the folds. */
 export interface TextDiffProps {
   /** The earlier version. Paragraphs are separated by a blank line; a single line break stays a line break. */
   before: string

@@ -12,9 +12,9 @@ import { DemoSectionBarBasic } from './demos/basic'
 import { SectionBar } from '@fairgarden/design/page/section-bar'
 ```
 
-Pass `items`, the ancestors, the root first; `current`, the page; and `sections`, each section’s element `id` and label, in order. The bar follows the section in view by itself, unless you pass `activeSection`. Documentation uses the contents of a [Docs Layout](../docs-layout/page.mdx) instead, and an app’s page those of an [App Layout](../app-layout/page.mdx).
+Pass `items`, the ancestors, the root first; `current`, the page; and `sections`, each section's element `id` and label, in order. The bar follows the section in view by itself, unless you pass `activeSection`. Documentation uses the contents of a [Docs Layout](../docs-layout/page.mdx) instead, and an app's page those of an [App Layout](../app-layout/page.mdx).
 
-**Staying in sight.** The bar reports when its own place leaves the top of the window, through `onDockChange`. Pass that value back as `docked`, and it docks there. It can take turns with the site’s header: scrolling up brings the header back, and scrolling down the bar. Give the page’s sections a `scroll-margin-block-start` of the bar’s height, so a jump stops clear of it ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)).
+**Staying in sight.** The bar reports when its own place leaves the top of the window, through `onDockChange`. Pass that value back as `docked`, and it docks there. It can take turns with the site's header: scrolling up brings the header back, and scrolling down the bar. Give the page's sections a `scroll-margin-block-start` of the bar's height, so a jump stops clear of it ([ACCESS-15](../../system/accessibility/page.mdx#ACCESS-15)).
 
 ## Section bar
 
@@ -22,7 +22,7 @@ import { DemoSectionBarSection } from './demos/section'
 
 <DemoSectionBarSection.Title />
 
-On a phone the bar names the section in view. Its glyph opens the breadcrumb as rows, and “Jump to” opens the list of sections. From 768 px the breadcrumb is in the bar itself, with the page’s title in bold, and a long one folds its middle into “…”. `capped` adds a rule at the top.
+On a phone the bar names the section in view. Its glyph opens the breadcrumb as rows, and "Jump to" opens the list of sections. From 768 px the breadcrumb is in the bar itself, with the page's title in bold, and a long one folds its middle into "…". `capped` adds a rule at the top.
 
 <DemoSectionBarSection frame="scroll" />
 
@@ -36,7 +36,7 @@ import { DemoSectionBarTabs } from './demos/tabs'
 
 `kind="tabs"` puts the sections themselves in the bar. A click scrolls to the section and puts it in the address. `toTop` adds a button at the start that goes back to the top, named by its `label`.
 
-The bar follows the window, so these demos run in a frame that is its own window. The tabs show once the frame is 1024 px wide, and “Full page” opens it at the window’s width.
+The bar follows the window, so these demos run in a frame that is its own window. The tabs show once the frame is 1024 px wide, and "Full page" opens it at the window's width.
 
 <DemoSectionBarTabs frame="scroll" />
 
@@ -48,7 +48,7 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 <DemoSectionBarGuide.Title />
 
-`kind="guide"` has room for a `search` at its start, from 768 px, with the breadcrumb in the middle. It ends on “Jump to” and an optional `listen` link to the page’s recordings, with their number.
+`kind="guide"` has room for a `search` at its start, from 768 px, with the breadcrumb in the middle. It ends on "Jump to" and an optional `listen` link to the page's recordings, with their number.
 
 <DemoSectionBarGuide frame="scroll" />
 
@@ -56,7 +56,7 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 ## Outline morph
 
-“Jump to” and the breadcrumb’s “…” grow out of their buttons, and shrink back as they close. `morph={false}` opens and closes them at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
+"Jump to" and the breadcrumb's "…" grow out of their buttons, and shrink back as they close. `morph={false}` opens and closes them at once; see [Outline Morph](../../foundations/outline-morph/page.mdx).
 
 ## System
 
@@ -64,7 +64,7 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 <Rule id="SECTION-BAR-1">**It takes turns with the header.** Scrolling down shows the bar and scrolling up the header, in one quick cut. The two never stack.</Rule>
 
-<Rule id="SECTION-BAR-2">**It is one line, at least 44 px tall.** It stands on the page ground of the band it covers, with a 1 px `--role-rule` line under it. `capped` adds a 2 px one over it in `--secondary9`, a thinner cousin of the header’s brand strip.</Rule>
+<Rule id="SECTION-BAR-2">**It is one line, at least 44 px tall.** It stands on the page ground of the band it covers, with a 1 px `--role-rule` line under it. `capped` adds a 2 px one over it in `--secondary9`, a thinner cousin of the header's brand strip.</Rule>
 
 <Rule id="SECTION-BAR-3">**It always names the section in view.** On a phone the title says it, from 768 px the Jump to label. A screen reader hears it there, never as an announcement while somebody reads.</Rule>
 
@@ -78,7 +78,7 @@ import { DemoSectionBarGuide } from './demos/guide'
 
 </Rules>
 
-See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [STATE-4](../../system/states/page.mdx#STATE-4) (selected is a choice, and current is a place) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (what follows from reading isn’t announced).
+See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [STATE-4](../../system/states/page.mdx#STATE-4) (selected is a choice, and current is a place) and [ACCESS-11](../../system/accessibility/page.mdx#ACCESS-11) (what follows from reading isn't announced).
 
 ## API Reference
 

@@ -1,0 +1,22 @@
+# Rules 9.53, 10.4 and 10.6: the degree mark stands against its letter, with a space
+# after the figure, and once for a range: “45 to 65 °F”.
+extends: existence
+message: "Write '%s' as in '65 °F'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\d+(?:°\s?[CF]\b|°\s[CF]\b|\s°\s?[CF]\b(?<!\s°[CF]))'
+  - '\d+\sdegrees?\s[CF]\b'
+tests:
+  - name: fires
+    input: |
+      It froze at 32°F and at 0 ° C.
+    contains:
+      - "Write '32°F'"
+      - "Write '0 ° C'"
+  - name: clean
+    input: |
+      It froze at 32 °F, or 32 degrees Fahrenheit.
+    want: ''

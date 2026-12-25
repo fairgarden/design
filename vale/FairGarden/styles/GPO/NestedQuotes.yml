@@ -1,0 +1,28 @@
+# Rules 8.131 and 8.141: quotation marks alternate, double, single and double.
+extends: existence
+message: "Use single marks for the quotation inside '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '“[^“”\n]*“[^“”\n]*”'
+  - '(?<=\A|[\s(])"\w[^"\n]*[\s(]"(?=\w)[^"\n]*"'
+tests:
+  - name: fires
+    input: |
+      He said, “John said, “No.”” She said ‘come early’.
+    contains:
+      - "quotation inside '“John said, “No.”'"
+  - name: clean
+    input: |
+      He said, “John said, ‘No.’ ” It’s the gardens’ gate.
+    want: ''
+  - name: with straight marks
+    input: |
+      He said, "John said, "No."" She said 'come early'.
+    contains: '"John said, "No."'
+  - name: clean with straight marks
+    input: |
+      He said, "John said, 'No.'" The members' plots and Alma's "own" bed, then "another" one, joined by " · ". It says "Past" here.
+    want: ''

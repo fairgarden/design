@@ -1,0 +1,26 @@
+# Chapter 4 and rule 9.61: “P.O. Box 12” with its number, and “post office box” without one. A
+# room or a suite takes its number alone.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\b(?:PO|P\.\sO\.|P\.O|p\.o\.|po)\s[Bb]ox(?=\s#?\d)|\bP\.O\.\sbox(?=\s#?\d)|\b[Pp]ost\s[Oo]ffice\s[Bb]ox(?=\s#?\d)': 'P.O. Box'
+  '\bP\.?O\.?\s[Bb]ox(?=(?:es)?(?:[.,;?!]|\s[a-z]))(?!\s\d)': 'post office box'
+  '(?<=\b(?:Suite|suite|Apt\.|[Aa]partment|[Rr]oom|[Uu]nit|Box)\s)(?:#|No\.)\s?(?=\d)': 'the number alone'
+tests:
+  - name: fires
+    input: |
+      Write to PO Box 12, Suite #3. Rent a P.O. Box today.
+    contains:
+      - "Write 'P.O. Box'"
+      - "Write 'post office box'"
+      - "the number alone"
+  - name: clean
+    input: |
+      Write to P.O. Box 12, Suite 3. Rent a post office box today.
+    want: ''

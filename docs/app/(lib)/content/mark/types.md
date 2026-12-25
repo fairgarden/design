@@ -62,7 +62,7 @@ type mark = mark;
 
 ### MarkedTextProps
 
-Props for MarkedText: the text, its marks and where it is in its paragraph.
+Props for MarkedText: the text, its marks, and where it is in its paragraph.
 
 ```typescript
 type MarkedTextProps = {

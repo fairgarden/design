@@ -97,7 +97,7 @@ export function MembershipCardFacts({ children, className }: PartProps) {
 
 /** Props for MembershipCardFact: its name, and its value or a date. */
 export type MembershipCardFactProps = {
-  /** Its name: "Member no.", "Valid through". */
+  /** Its name, such as "Member no." or "Valid through". */
   label: React.ReactNode
   /** Its value. */
   children?: React.ReactNode
@@ -150,7 +150,7 @@ export type MembershipCardLinkProps = {
   href: string
   /** The words before it: "Can't scan? Go to". */
   label?: React.ReactNode
-  /** The address as shown. Default: `href` without its protocol, `www.` or trailing slash. */
+  /** The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. */
   children?: React.ReactNode
   className?: string
 }

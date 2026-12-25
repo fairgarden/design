@@ -1,0 +1,33 @@
+# Rules 5.5 to 5.10: plurals. The manual prefers the English one.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  appendices: appendixes
+  aquaria: aquariums
+  cacti: cactuses
+  criterions: criteria
+  fora: forums
+  formulae: formulas
+  indices: indexes
+  octopi: octopuses
+  phenomenons: phenomena
+  podia: podiums
+  referenda: referendums
+  sanatoria: sanatoriums
+  stadia: stadiums
+  syllabi: syllabuses
+tests:
+  - name: fires
+    input: Two referenda, by two criterions.
+    contains:
+      - "Write 'referendums', not 'referenda'."
+      - "Write 'criteria', not 'criterions'."
+  - name: clean
+    input: Two referendums, by two criteria.
+    want: ''

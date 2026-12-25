@@ -12,7 +12,7 @@ import type { PrimaryScale, RadixScale } from './scales'
  * and retired (lichen) presets are not accepted.
  */
 
-/** The six step-3 pastel page grounds. */
+/** The six pastel page grounds, at step 3. */
 export const pastelPresets = ['tide', 'meadow', 'pollen', 'apricot', 'rose', 'heather'] as const
 
 export type PastelPreset = (typeof pastelPresets)[number]
@@ -134,7 +134,7 @@ export const companionFields: Record<PageGroundPreset, FieldPreset> = {
   rose: 'brick',
 }
 
-/** The companion field of a page ground, e.g. `companionField('tide')` is `royal`. */
+/** The companion field of a page ground, such as `companionField('tide')` is `royal`. */
 export function companionField(preset: PageGroundPreset): FieldPreset {
   return companionFields[preset]
 }

@@ -10,14 +10,14 @@ import { StatusGlyph, statusScales, type Status } from '../../utils/StatusGlyph'
 
 export type AlertStatus = Status
 
-/** Props for Alert: the status, lead, message, action and color axes of the web Alert. */
+/** Props for Alert: the status, lead, message, action, and color axes of the web Alert. */
 export interface AlertProps {
   /**
    * Required (no default). Optional in the type only so a bare
    * `<Alert />` compiles; without it nothing renders.
    */
   status?: AlertStatus
-  /** The `typeRunin` word lead, e.g. "Payment declined." It runs into the message. */
+  /** The `typeRunin` word lead, such as "Payment declined." It runs into the message. */
   title?: React.ReactNode
   /** An optional action, normally one Button (`variant="outline"`, `size="md"`). */
   action?: React.ReactNode
@@ -38,7 +38,7 @@ export interface AlertProps {
 const bar = borderPx['2-25']
 const glyphSize = sizePx[4]
 
-/** The glyph's height: the message's first line box (`block-size: 1lh`), the 20 px shape centred in it by its viewBox. */
+/** The glyph's height: the message's first line box (`block-size: 1lh`), the 20 px shape centered in it by its viewBox. */
 function glyphHeight(width: 'wide' | 'narrow') {
   const { size, leading } = typeRoles.bodyUi
   return size[width] * leading

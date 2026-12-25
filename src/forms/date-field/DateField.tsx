@@ -80,7 +80,7 @@ type FieldWords = {
   className?: string
 }
 
-/** Props for DateField: the label, the value, its limits and the calendar's words. */
+/** Props for DateField: the label, the value, its limits, and the calendar's words. */
 export type DateFieldProps = FieldWords &
   CalendarWords &
   DateLimits &
@@ -313,7 +313,7 @@ export interface DateRange {
   end: PlainDate | null
 }
 
-/** Props for DateRangeField: the label, the range, its limits and the calendar's words. */
+/** Props for DateRangeField: the label, the range, its limits, and the calendar's words. */
 export type DateRangeFieldProps = FieldWords &
   CalendarWords &
   DateLimits &

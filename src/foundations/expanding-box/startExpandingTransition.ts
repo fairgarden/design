@@ -77,10 +77,10 @@ function canMorph(options: StartExpandingTransitionOptions): boolean {
  * `prefers-reduced-motion: reduce`, in forced colors or print, with
  * `enabled: false`, where `--fgd-outline-morph: none` applies to the source,
  * or with the direction's duration token at 0 (read at call time), it calls
- * `update()` directly and the change is instant. Otherwise it sets
+ * `update()` directly and the change is instant. Otherwise, it sets
  * `<html data-fgd-expanding="open|close">` and calls
  * `document.startViewTransition(() => flushSync(update))`, removing the flag
- * when the last running morph settles. Re-entry guards are the owner's.
+ * when the last running morph settles. The owner keeps it from starting twice.
  */
 export function startExpandingTransition(
   update: () => void,

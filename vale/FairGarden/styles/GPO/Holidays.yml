@@ -1,0 +1,54 @@
+# Rule 3.25: the names of holidays take capitals, each with the apostrophe the
+# manual gives it. Election day is no holiday.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'President[''’]s\sDay|Presidents[''’]\sDay|presidents[''’]?\sday': 'Presidents Day'
+  'Veteran[''’]s\sDay|Veterans[''’]\sDay|veterans[''’]?\sday': 'Veterans Day'
+  'Mothers[''’]?\sDay|mother[''’]?s[''’]?\sday': 'Mother’s Day'
+  'Fathers[''’]?\sDay|father[''’]?s[''’]?\sday': 'Father’s Day'
+  'New\sYears[''’]?\sDay|new\syear[''’]?s[''’]?\sday': 'New Year’s Day'
+  'New\sYears[''’]?\sEve|new\syear[''’]?s[''’]?\seve': 'New Year’s Eve'
+  'Valentines[''’]?\sDay|valentine[''’]?s[''’]?\sday': 'St. Valentine’s Day'
+  'labor\sday': 'Labor Day'
+  'memorial\sday': 'Memorial Day'
+  'independence\sday': 'Independence Day'
+  'columbus\sday': 'Columbus Day'
+  'arbor\sday': 'Arbor Day'
+  'flag\sday': 'Flag Day'
+  'inauguration\sday': 'Inauguration Day'
+  'thanksgiving(?:\sday)?': 'Thanksgiving Day'
+  'christmas': 'Christmas'
+  'halloween|Hallowe[''’]en': 'Halloween'
+  'hanukkah|chanukah|Chanukah': 'Hanukkah'
+  'ramadan': 'Ramadan'
+  'rosh\shashanah': 'Rosh Hashanah'
+  'yom\skippur': 'Yom Kippur'
+  'passover': 'Passover'
+  'Election\sDay': 'election day'
+  'Primary\sDay': 'primary day'
+  'Christmas\seve': 'Christmas Eve'
+  '(?<=\b(?:on|for|before|after|until)\s)new\syear[\''’]?s(?!\s(?:day|eve|resolution))': 'New Year’s'
+tests:
+  - name: fires
+    input: |
+      Closed on President’s Day and labor day. Vote on Election Day.
+    contains:
+      - "Write 'Presidents Day', not 'President’s Day'"
+      - "Write 'Labor Day', not 'labor day'"
+      - "Write 'election day', not 'Election Day'"
+  - name: clean
+    input: |
+      Closed on Presidents Day, Mother’s Day, and Labor Day. Vote on election day.
+    want: ''
+  - name: eves
+    input: |
+      We rest on new year’s and Christmas eve.
+    contains:
+      - "Write 'Christmas Eve'"
+      - "Write 'New Year’s'"

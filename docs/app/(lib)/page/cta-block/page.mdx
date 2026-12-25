@@ -1,6 +1,6 @@
 # CTA Block
 
-The invitation that closes a page, just before the footer: “Keep exploring”, “Find a garden near you”.
+The invitation that closes a page, just before the footer: "Keep exploring", "Find a garden near you".
 
 import { DemoCTABlockBasic } from './demos/basic'
 
@@ -22,14 +22,14 @@ import { DemoCTABlockKinds } from './demos/kinds'
 
 | `kind` | What it is | Stands on |
 | --- | --- | --- |
-| `sunburst` (default) | A dashed trail that leads in to the line above, a headline in the middle, and the dotted sunburst rising behind it | Its band’s page ground |
-| `mission` | A mark on a hand-cut disc over the headline | Its band’s page ground |
-| `deep` | The brand’s own panel | A `forest` field, or `royal` |
-| `saturated` | A campaign, in one ink | An `amber` field, or `leaf`, `clay`, `royal` or `brick` |
-| `framed` | A dashed box with crop marks at its corners | Its band’s page ground |
+| `sunburst` (default) | A dashed trail that leads in to the line above, a headline in the middle, and the dotted sunburst rising behind it | Its band's page ground |
+| `mission` | A mark on a hand-cut disc over the headline | Its band's page ground |
+| `deep` | The brand's own panel | A `forest` field, or `royal` |
+| `saturated` | A campaign, in one ink | An `amber` field, or `leaf`, `clay`, `royal`, or `brick` |
+| `framed` | A dashed box with crop marks at its corners | Its band's page ground |
 
 - `field` picks the color of `deep` and `saturated`.
-- `mount` holds the mark of `mission`. Its speckle belongs on the band’s Ground (`patternSpeckle`), so that it runs the full width.
+- `mount` holds the mark of `mission`. Its speckle belongs on the band's Ground (`patternSpeckle`), so that it runs the full width.
 - `trail` and `decor` put art of your own in place of the trail and the sunburst. Pass `null` to leave one out.
 
 <DemoCTABlockKinds phone />
@@ -42,13 +42,13 @@ import { DemoCTABlockKinds } from './demos/kinds'
 
 <Rule id="CTA-BLOCK-1">**One CTA Block to a page, just before the footer.** Never repeat it halfway down, float it as a bar or put a form in it.</Rule>
 
-<Rule id="CTA-BLOCK-2">**A headline, a line of support and one `solid` action.** The headline is centered, 45 characters wide and four lines at most. The action is a 48 px Button with an arrow before its words, and a second one is its outline twin.</Rule>
+<Rule id="CTA-BLOCK-2">**A headline, a line of support and one `solid` action.** The headline is centered, 45 characters wide, and four lines at most. The action is a 48 px Button with an arrow before its words, and a second one is its outline twin.</Rule>
 
 <Rule id="CTA-BLOCK-3">**A page has one sunburst or one blob, never both.** The sunburst rises from 40 px under the block and is cut off at that line. The blob is a hand-cut disc in `--secondary9` over a turned one in `--secondary7`. Leave 80 px of plain band between the block and any other band with ornament.</Rule>
 
-<Rule id="CTA-BLOCK-4">**The `sunburst` kicker starts 15% of the way in.** It leads the eye to the headline, which stays centered. It is the one start edge that differs from its band’s, an exception to [LAYOUT-10](../../system/layout/page.mdx#LAYOUT-10).</Rule>
+<Rule id="CTA-BLOCK-4">**The `sunburst` kicker starts 15 percent of the way in.** It leads the eye to the headline, which stays centered. It is the one start edge that differs from its band's, an exception to [LAYOUT-10](../../system/layout/page.mdx#LAYOUT-10).</Rule>
 
-<Rule id="CTA-BLOCK-5">**`deep` and `saturated` are fields, never full-width bands.** They have a 20 px radius and their own ink edge, with a gutter to the next field and the band’s padding before the footer.</Rule>
+<Rule id="CTA-BLOCK-5">**`deep` and `saturated` are fields, never full-width bands.** They have a 20 px radius and their own ink edge, with a gutter to the next field and the band's padding before the footer.</Rule>
 
 <Rule id="CTA-BLOCK-6">**`framed` is for technical pages.** Its frame is 1 px dashed, square, with a crop mark across each corner.</Rule>
 

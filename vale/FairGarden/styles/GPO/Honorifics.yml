@@ -1,0 +1,29 @@
+# Rules 9.29, 9.31 and 9.33: Dr., Mr. and Ms. are shortened before a name,
+# “Reverend” isn't before a last name alone or after “the”, and nobody has a title
+# at both ends.
+extends: existence
+message: "Write '%s' as the manual does: 'Dr. Ruiz', 'Rev. Ana Ruiz', 'Reverend Ruiz', and no title at both ends of a name."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:Doctor|Mister|Missus|Mistress)(?=\s[A-Z][a-z]+)'
+  - '\b[Tt]he\sRev\.'
+  - '\bRev\.\s(?!Stat|Dr|Msgr|Mr|Ms)[A-Z][a-z]+(?=\s(?:is|was|said|has|will|spoke|and)\b|[,.;])'
+  - '\b(?:Mr|Mrs|Ms|Dr)\.\s(?:[A-Z][a-z.]+\s){1,3}?[A-Z][a-z]+,\s(?:Esq|M\.D|Ph\.D|D\.D\.S|A\.B|J\.D)\.'
+tests:
+  - name: fires
+    input: |
+      Doctor Ruiz met Dr. George Gray, M.D.
+    contains:
+      - "Write 'Doctor' as"
+      - "Write 'Dr. George Gray, M.D.' as"
+  - name: clean
+    input: |
+      Dr. Ruiz met George Gray, M.D., and the Reverend Dr. King.
+    want: ''
+  - name: the forms of rule 9.31
+    input: |
+      Rev. Dr. King, Reverend King, the Reverend Dr. King, and Rt. Rev. Msgr. John Bird came.
+    want: ''

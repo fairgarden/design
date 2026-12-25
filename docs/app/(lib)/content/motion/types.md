@@ -61,7 +61,7 @@ A motion's facts: `MotionFact`s (moved by, seconded by, date).
 
 ### MotionTally
 
-The vote, a labelled and counted bar per choice.
+The vote: a bar for each choice, with its label and its count.
 
 **MotionTally Props:**
 

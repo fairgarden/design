@@ -82,9 +82,9 @@ export const specSheet = cva(styles.base, {
 
 type SpecSheetVariants = Omit<VariantProps<typeof specSheet>, 'figured'>
 
-/** The reference-page identity block: portrait, common name and secondary name. */
+/** The reference-page identity block: portrait, common name, and secondary name. */
 export interface SpecSheetIdentity {
-  /** An Avatar at one of its fixed steps (e.g. `size="xl"`, 128 px). */
+  /** An Avatar at one of its fixed steps (such as `size="xl"`, 128 px). */
   portrait?: React.ReactNode
   /** The common name, `typeItemhead` in `--primary12`. */
   commonName: React.ReactNode
@@ -96,7 +96,7 @@ export interface SpecSheetIdentity {
 export interface SpecSheetMore {
   /** The trigger label, title case: "More Details". */
   label: React.ReactNode
-  /** The label while open, e.g. "Fewer Details". Omitted, `label` stays. */
+  /** The label while open, such as "Fewer Details". Omitted, `label` stays. */
   openLabel?: React.ReactNode
   /** The further spec rows (SpecGridItems, or SpecListItems in a leader sheet). */
   children: React.ReactNode
@@ -130,7 +130,7 @@ interface SpecSheetCommonProps extends Omit<React.ComponentPropsWithRef<'section
   /** The "More Details" disclosure for long sheets; it prints expanded. */
   more?: SpecSheetMore
   /**
-   * Primary Radix scale: rules, labels, values, frames and focus rings.
+   * Primary Radix scale: rules, labels, values, frames, and focus rings.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: SpecSheetVariants['primary']
@@ -180,8 +180,8 @@ interface SpecSheetFormBoxProps extends SpecSheetCommonProps {
 }
 
 /**
- * Props for SpecSheet: `section` props, the kind and split, the sheet's
- * parts and the color axes. `split` is accepted only with `kind="glance"`.
+ * Props for SpecSheet: `section` props, the `kind`, the `split`, the
+ * sheet's parts, and the color axes. `split` is accepted only with `kind="glance"`.
  */
 export type SpecSheetProps =
   SpecSheetGlanceProps | SpecSheetLeaderProps | SpecSheetManualProps | SpecSheetFormBoxProps

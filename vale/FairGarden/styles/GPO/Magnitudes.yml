@@ -1,0 +1,31 @@
+# Rules 12.14 and 12.24: a figure and “million” for whole millions, figures alone below, and no
+# letter for either: “$12 million”, “300,000”. An amount such as $2,700,000 stays in figures.
+extends: existence
+message: "Write '%s' as in '12 million', '$2.7 million' or '300,000'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![\w$])\$?\d{1,3}(?:,\d{3})*,000,000\b'
+  - '\b\d[\d.,]*\sthousand\b'
+  - '(?<![\w.])\$\d[\d.,]*(?:[KkMB]|MM|[Bb]n|[Mm]n)\b(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))'
+  - '(?<![\w.#-])\d[\d.,]*[KM]\b(?=\s[a-z]+s\b)'
+  - '(?<!\A)(?<![.!?]\s)\b(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s(?:million|billion|trillion)\b'
+  - '\b[Aa]\smillion\sdollars\b'
+tests:
+  - name: fires
+    input: |
+      The grant came to $12,000,000, then $5M, for 300 thousand people.
+    contains:
+      - "Write '$12,000,000' as"
+      - "Write '$5M' as"
+      - "Write '300 thousand' as"
+  - name: clean
+    input: |
+      The grant came to $12 million, then $5 million, for 300,000 people, and $1,250 of it is left.
+    want: ''
+  - name: clean with straight marks
+    input: |
+      The chart says "$3M raised".
+    want: ''

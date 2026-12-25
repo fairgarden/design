@@ -60,7 +60,7 @@ type RecordHeaderFactProps = {
 
 ### RecordHeaderProps
 
-Props for RecordHeader: the record's name, where it sits, its status, facts, actions and tabs.
+Props for RecordHeader: the record's name, where it sits, its status, facts, actions, and tabs.
 
 ```typescript
 type RecordHeaderProps = {

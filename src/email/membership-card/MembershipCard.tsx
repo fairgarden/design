@@ -306,7 +306,7 @@ export function MembershipCardFacts(props: MembershipCardTextProps) {
 
 /** Props for a fact: its name, and its value or a date. */
 export interface MembershipCardFactProps {
-  /** Its name: "Member no.". */
+  /** Its name, such as "Member no." */
   label: React.ReactNode
   children?: React.ReactNode
   /** A date, `YYYY-MM-DD`, in the email's locale and the medium style, instead of children. */
@@ -352,7 +352,7 @@ export interface MembershipCardLinkProps {
   href: string
   /** The words before it: "Can't scan? Go to". */
   label?: React.ReactNode
-  /** The address as shown. Default: `href` without its protocol, `www.` or trailing slash. */
+  /** The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. */
   children?: React.ReactNode
 }
 

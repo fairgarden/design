@@ -1,0 +1,28 @@
+# Rules 8.116 and 9.40: a legend reads “Figure 1.—The north gate.”, and a figure with no words takes
+# no period.
+extends: existence
+message: "Write '%s' as in 'Figure 1.—The north gate.'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '\A(?:Figure|Fig\.|Plate|Chart|Map|Table|Exhibit)\s\d+(?:\.\d+)?(?:\s?:|\s?--?|\s?–|\s?—|\.)\s(?=["“‘]?[A-Z])'
+  - '\A(?:Figure|Plate|Chart|Map|Table)\s\d+\.\Z'
+tests:
+  - name: fires
+    input: |
+      Figure 1: The north gate
+      
+      Table 2.
+    contains:
+      - "Write 'Figure 1: '"
+      - "Write 'Table 2.'"
+  - name: clean
+    input: |
+      Figure 1.—The north gate.
+      
+      Table 2
+      
+      Table 2 lists the gates.
+    want: ''

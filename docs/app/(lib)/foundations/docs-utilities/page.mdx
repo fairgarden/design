@@ -1,6 +1,6 @@
 # Docs Utilities
 
-Ready-made parts for a documentation site built on `@fairgarden/docs`: demos, API tables and the MDX component map, already in the design system’s look.
+Ready-made parts for a documentation site built on `@fairgarden/docs`: demos, API tables, and the MDX component map, already in the design system's look.
 
 ```ts
 import {
@@ -12,21 +12,21 @@ import {
 } from '@fairgarden/design/utils/docs'
 ```
 
-Each one wraps the engine’s own factory and fills in the design system’s [Code Block](../../content/code-block/page.mdx), [Demo](../../content/demo/page.mdx) or [Types Table](../../content/types-table/page.mdx). Every option still passes through, so an app can replace any of them. They run on the server and hold no framework code: pass your router’s link in. This site is built with them.
+Each one wraps the engine's own factory and fills in the design system's [Code Block](../../content/code-block/page.mdx), [Demo](../../content/demo/page.mdx), or [Types Table](../../content/types-table/page.mdx). Every option still passes through, so an app can replace any of them. They run on the server and hold no framework code: pass your router's link in. This site is built with them.
 
-Install `@fairgarden/docs` to use them; it is an optional peer dependency. Each also has a path of its own, so an app imports only what it uses: `@fairgarden/design/utils/docs/createDemo`, `…/createTypes`, `…/createMdxComponents`, `…/serverSourceEnhancers` and `…/toSidebarItems`.
+Install `@fairgarden/docs` to use them; it is an optional peer dependency. Each also has a path of its own, so an app imports only what it uses: `@fairgarden/design/utils/docs/createDemo`, `…/createTypes`, `…/createMdxComponents`, `…/serverSourceEnhancers`, and `…/toSidebarItems`.
 
 ## createDemo
 
-`createDemo` shows a component running, with its source under it. `createDemoWithVariants` adds a choice between versions of the same demo. Both are the engine’s factories with these filled in:
+`createDemo` shows a component running, with its source under it. `createDemoWithVariants` adds a choice between versions of the same demo. Both are the engine's factories with these filled in:
 
 - `DemoFrame`, the frame around the running component of a [Demo](../../content/demo/page.mdx).
-- `DemoLazy`, the demo’s code, in a chunk of its own that loads once the page has painted.
+- `DemoLazy`, the demo's code, in a chunk of its own that loads once the page has painted.
 - `DemoLoading`, what stands there until then.
 - `DemoTitle`, for `<DemoX.Title />`.
 - The links to the source, which `withDeploymentConfig` sets up (`SOURCE_CODE_ROOT_DIR`, `SOURCE_CODE_ROOT_URL`).
 
-The server’s HTML has the plain code, and its colors come once the browser is idle: that is `highlightAfter: 'idle'`, the engine’s default. Pass `'init'` only for a demo that is about highlighting on the server, since it costs server work and page weight. A demo with variants has all of them in its loading state, so a link to any variant’s file finds it.
+The server's HTML has the plain code, and its colors come once the browser is idle: that is `highlightAfter: 'idle'`, the engine's default. Pass `'init'` only for a demo that is about highlighting on the server, since it costs server work and page weight. A demo with variants has all of them in its loading state, so a link to any variant's file finds it.
 
 ```ts filename=demos/variants/index.ts
 import { createDemoWithVariants } from '@fairgarden/design/utils/docs'
@@ -50,7 +50,7 @@ export const createDemoWithVariants = createDemoWithVariantsFactory(options)
 
 ## createTypes
 
-`createTypes` reads an export’s props from its TypeScript when the site is built, and shows them in the [Types Table](../../content/types-table/page.mdx). `createMultipleTypes` does it for a component made of parts. Pass your MDX map as `components`, so the descriptions look like the rest of your pages. Without it they are plain elements.
+`createTypes` reads an export's props from its TypeScript when the site is built, and shows them in the [Types Table](../../content/types-table/page.mdx). `createMultipleTypes` does it for a component made of parts. Pass your MDX map as `components`, so the descriptions look like the rest of your pages. Without it they are plain elements.
 
 ```ts filename=functions/createTypes.ts
 import { createMultipleTypesFactory, createTypesFactory } from '@fairgarden/design/utils/docs/createTypes'
@@ -69,20 +69,20 @@ export const TypesButton = createTypes(import.meta.url, Button)
 
 ## createMdxComponents
 
-`createMdxComponents(options)` returns the map from what MDX writes to the design system’s parts:
+`createMdxComponents(options)` returns the map from what MDX writes to the design system's parts:
 
 - a fenced block is a [Code Block](../../content/code-block/page.mdx), loaded in a chunk of its own, and inline code takes its syntax colors;
 - `h1` to `h4` take the type roles, and a heading with an id (rehype-slug gives each one) links to itself;
-- a link is the design system’s [Link](../../actions/link/page.mdx), with the external mark on an absolute address;
-- paragraphs, lists, tables, quotes and rules follow the design system’s prose.
+- a link is the design system's [Link](../../actions/link/page.mdx), with the external mark on an absolute address;
+- paragraphs, lists, tables, quotes, and rules follow the design system's prose.
 
 The options:
 
-- `Link`: renders links to internal paths (`/…`), such as next/link, as the Link’s element. Default: a plain `a`.
-- `externalLabel`: what the external mark says to assistive technology, “(external site)”. There is one map for every page, so a site in several languages passes an element that finds the page’s own words.
+- `Link`: renders links to internal paths (`/…`), such as next/link, as the Link's element. Default: a plain `a`.
+- `externalLabel`: what the external mark says to assistive technology, "(external site)". There is one map for every page, so a site in several languages passes an element that finds the page's own words.
 - `Image`: renders `img`, such as next/image. Default: the plain element.
-- `Content`, `ContentLoading` and `highlightAfter`: what a fenced block is shown with. Defaults: `CodeBlockLazy`, `CodeBlockLoading` and `'idle'`.
-- `sourceEnhancers`: what the server does to a block’s code before it is sent. Default: [`serverSourceEnhancers`](#serversourceenhancers). Pass `[]` for nothing.
+- `Content`, `ContentLoading`, and `highlightAfter`: what a fenced block is shown with. Defaults: `CodeBlockLazy`, `CodeBlockLoading`, and `'idle'`.
+- `sourceEnhancers`: what the server does to a block's code before it is sent. Default: [`serverSourceEnhancers`](#serversourceenhancers). Pass `[]` for nothing.
 - `components`: more components, or replacements for any in the map, merged last.
 
 ```tsx filename=mdx-components.tsx
@@ -97,11 +97,11 @@ export function useMDXComponents(components) {
 }
 ```
 
-The map’s `pre` is also exported alone as `Pre`, and the demo heading as `DemoTitle`.
+The map's `pre` is also exported alone as `Pre`, and the demo heading as `DemoTitle`.
 
 ## serverSourceEnhancers
 
-A long Code Block shows only the lines its comments mark, and hides the rest behind a button. `serverSourceEnhancers` does that work on the server, so the block has its final height from the start and nothing moves once the page’s scripts run. Without it, the block would shrink in front of the reader. Only the colors come later.
+A long Code Block shows only the lines its comments mark, and hides the rest behind a button. `serverSourceEnhancers` does that work on the server, so the block has its final height from the start and nothing moves once the page's scripts run. Without it, the block would shrink in front of the reader. Only the colors come later.
 
 `Pre` and `createMdxComponents` already pass it. Pass it yourself as `sourceEnhancers` where a page renders `CodeHighlighter` directly, with code the build has not seen: inline `code`, or a string as its child. The [Code Block](../../content/code-block/page.mdx) page has examples.
 
@@ -131,9 +131,9 @@ export function SeedPacketCode({ source }: { source: string }) {
 
 ## toSidebarItems
 
-`toSidebarItems(sitemap)` turns the engine’s sitemap into the page tree that the [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) of a [Docs Layout](../../page/docs-layout/page.mdx) takes: each section’s title over its pages, in the order of the section’s index, with the title linking to that index. It returns plain data. Build it on the server, where the sitemap is imported, and hand it to `SidebarNav`, as this site’s layout does.
+`toSidebarItems(sitemap)` turns the engine's sitemap into the page tree that the [Sidebar Nav](../../navigation/sidebar-nav/page.mdx) of a [Docs Layout](../../page/docs-layout/page.mdx) takes: each section's title over its pages, in the order of the section's index, with the title linking to that index. It returns plain data. Build it on the server, where the sitemap is imported, and hand it to `SidebarNav`, as this site's layout does.
 
-`sitemapHref(prefix, path)` is the address it gives a page: `/actions/button` for `./button/page.mdx` under `/actions/`. Pass `toHref` to build addresses another way, or `groupLinks: false` for section titles that aren’t links.
+`sitemapHref(prefix, path)` is the address it gives a page: `/actions/button` for `./button/page.mdx` under `/actions/`. Pass `toHref` to build addresses another way, or `groupLinks: false` for section titles that aren't links.
 
 ```tsx filename=layout.tsx
 import { toSidebarItems } from '@fairgarden/design/utils/docs/toSidebarItems'
@@ -142,25 +142,25 @@ import { sitemap } from '../sitemap'
 const sidebarItems = toSidebarItems(sitemap)
 ```
 
-## The engine’s client side
+## The engine's client side
 
-Code Block and Demo show code that was colored when the site was built. Code that changes in the browser, such as an edited demo, needs the engine’s parser there too. Put `CodeProviderLazy` from `@fairgarden/docs/CodeProvider` in the root layout, as this site does. It loads the parser only when a block needs it.
+Code Block and Demo show code that was colored when the site was built. Code that changes in the browser, such as an edited demo, needs the engine's parser there too. Put `CodeProviderLazy` from `@fairgarden/docs/CodeProvider` in the root layout, as this site does. It loads the parser only when a block needs it.
 
 ## System
 
 <Rules>
 
-<Rule id="DOCS-UTILITIES-1">**A block of code keeps its height when the scripts run.** Its emphasis and its collapsed window are in the server’s HTML, and only the colors arrive late. A page that renders `CodeHighlighter` itself passes it [`serverSourceEnhancers`](#serversourceenhancers).</Rule>
+<Rule id="DOCS-UTILITIES-1">**A block of code keeps its height when the scripts run.** Its emphasis and its collapsed window are in the server's HTML, and only the colors arrive late. A page that renders `CodeHighlighter` itself passes it [`serverSourceEnhancers`](#serversourceenhancers).</Rule>
 
 <Rule id="DOCS-UTILITIES-2">**Every section and every demo links to itself.** Its heading is the link, so a reader can send somebody to the exact place.</Rule>
 
 <Rule id="DOCS-UTILITIES-3">**An API table comes from the code.** Describe a prop in its doc comment, never in a table written by hand.</Rule>
 
-<Rule id="DOCS-UTILITIES-4">**On paper a heading stays with what follows it.** A table’s row and a callout are never split between two sheets. A callout loses its fill and keeps its edge.</Rule>
+<Rule id="DOCS-UTILITIES-4">**On paper a heading stays with what follows it.** A table's row and a callout are never split between two sheets. A callout loses its fill and keeps its edge.</Rule>
 
 </Rules>
 
-See also [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server’s HTML is the final layout) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (a page can be read before its scripts run).
+See also [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server's HTML is the final layout) and [ACCESS-13](../../system/accessibility/page.mdx#ACCESS-13) (a page can be read before its scripts run).
 
 ## API Reference
 

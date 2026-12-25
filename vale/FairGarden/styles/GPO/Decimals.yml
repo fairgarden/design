@@ -1,0 +1,24 @@
+# Rules 8.113 and 12.9 d: a zero before a decimal point that has no whole number.
+extends: existence
+message: "Write '%s' with a point for its decimals, and a zero before the point."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![\w.$/\\*-])\.\d+\b(?![.\w-])(?!\scaliber)'
+  - '(?<![\d,.])\d{1,2},\d{1,2}(?=\s(?:percent|meters?|km|kg|feet|miles?|inches|hours|acres|pounds|liters?)\b)'
+tests:
+  - name: fires
+    input: |
+      Set it .25 inch deep.
+    contains:
+      - "Write '.25' with a point"
+  - name: clean
+    input: |
+      Set it 0.25 inch deep.
+    want: ''
+  - name: a comma for a point
+    input: "It grew 2,5 meters."
+    contains:
+      - "Write '2,5' with"

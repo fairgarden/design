@@ -71,7 +71,7 @@ type FieldVariants = VariantProps<typeof field>
 export type FieldProps = BaseField.Root.Props & {
   /**
    * Primary Radix scale: the label, description and, by inheritance, the
-   * control's edge, value and focus ring. Never defaulted.
+   * control's edge, value, and focus ring. Never defaulted.
    */
   primary?: FieldVariants['primary']
   /**
@@ -82,7 +82,7 @@ export type FieldProps = BaseField.Root.Props & {
 }
 
 /**
- * A Base UI Field.Root: the stack of label, control, description and error.
+ * A Base UI Field.Root: the stack of label, control, description, and error.
  * Validation runs on submit, then on blur for a field
  * that has already failed (`validationMode` on the Form).
  */

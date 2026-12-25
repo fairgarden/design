@@ -12,7 +12,7 @@ import { DemoLedgerBudget } from './demos/budget'
 import { BudgetLine, BudgetLines, Transaction, TransactionList } from '@fairgarden/design/data/ledger'
 ```
 
-`BudgetLines` holds `BudgetLine`s, each with what was budgeted and what was spent. `TransactionList` holds `Transaction`s, each with what it was for, a category and an optional `end`, such as a receipt. Amounts and dates are written in the reader’s locale.
+`BudgetLines` holds `BudgetLine`s, each with what was budgeted and what was spent. `TransactionList` holds `Transaction`s, each with what it was for, a category and an optional `end`, such as a receipt. Amounts and dates are written in the reader's locale.
 
 For amounts to compare across several columns use a [Table](../table/page.mdx), and for a plain list of prices a [Spec List](../spec-list/page.mdx).
 
@@ -20,13 +20,13 @@ For amounts to compare across several columns use a [Table](../table/page.mdx), 
 
 <Rules>
 
-<Rule id="LEDGER-1">**A budget line says what is left, in words.** “$160 left”, or “$40 over”. The note stands under the bar, so nobody has to judge a length or do a sum.</Rule>
+<Rule id="LEDGER-1">**A budget line says what is left, in words.** "$160 left", or "$40 over". The note stands under the bar, so nobody has to judge a length or do a sum.</Rule>
 
-<Rule id="LEDGER-2">**The bar has the accent’s fill, in an outlined track 8 px tall.** Its length is the share that was spent. It never runs past the end of the track.</Rule>
+<Rule id="LEDGER-2">**The bar has the accent's fill, in an outlined track 8 px tall.** Its length is the share that was spent. It never runs past the end of the track.</Rule>
 
 <Rule id="LEDGER-3">**Over budget, the bar is full and hatched.** The ◆ glyph and the words follow in the danger ink. The hatch and the words still say it without color.</Rule>
 
-<Rule id="LEDGER-4">**Every transaction has its sign.** “+$40.00” came in and “−$120.00” went out, with a true minus. The amount is never red or green.</Rule>
+<Rule id="LEDGER-4">**Every transaction has its sign.** "+$40.00" came in and "−$120.00" went out, with a true minus. The amount is never red or green.</Rule>
 
 <Rule id="LEDGER-5">**The amount stands at the end of its row.** It is in tabular mono, and the date is over the description, in the muted ink. It is the same on a phone.</Rule>
 
@@ -34,7 +34,7 @@ For amounts to compare across several columns use a [Table](../table/page.mdx), 
 
 </Rules>
 
-See also [DATA-11](../../system/information/page.mdx#DATA-11) (how to write a change), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word and a color).
+See also [DATA-11](../../system/information/page.mdx#DATA-11) (how to write a change), [DATA-9](../../system/information/page.mdx#DATA-9) (numbers line up at the end) and [COLOR-13](../../system/color/page.mdx#COLOR-13) (status is a glyph, a word, and a color).
 
 ## API Reference
 

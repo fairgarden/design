@@ -1,0 +1,14 @@
+# Rules 8.64 to 8.74: no comma, colon or semicolon stands before an em dash.
+extends: existence
+message: "Write one mark in place of '%s': a dash takes no other before it."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+tokens: ['[,;:]\s?—|[,;:]\s?--(?=\s)']
+tests:
+  - name: fires
+    input: The gate,—the north one—is open.
+    contains: "in place of ',—'"
+  - name: clean
+    input: The gate—the north one—is open, and the variable, --color, is a name.
+    want: ''

@@ -81,7 +81,7 @@ export const navigationMenu = cva(styles.base, {
   },
 })
 
-/** Panel classes: `kind` → dropdown (default) | overview | index. */
+/** Panel classes: `kind` → `dropdown` (default), `overview`, or `index`. */
 export const navigationMenuContent = cva(styles.content, {
   variants: {
     kind: {
@@ -185,7 +185,7 @@ export type NavigationMenuProps = Omit<
   'delay' | 'closeDelay' | 'orientation' | 'children'
 > & {
   /**
-   * Primary Radix scale for the bar's parts: labels, bars and focus ring.
+   * Primary Radix scale for the bar's parts: labels, bars, and focus ring.
    * Never defaulted; omitted, it inherits the scope. The panels keep
    * the `white` preset's scales.
    */
@@ -216,7 +216,7 @@ export type NavigationMenuProps = Omit<
  * leaves); focus alone never opens one. Opening from the keyboard moves
  * focus to the panel's first link; Escape closes and returns focus to the
  * trigger. Panels attach at 0 offset under the bar's bottom rule, switch
- * instantly and scroll in a Scroll Area when taller than the viewport.
+ * instantly, and scroll in a Scroll Area when taller than the viewport.
  */
 export function NavigationMenu(props: NavigationMenuProps) {
   const {
@@ -474,7 +474,7 @@ export type NavigationMenuTriggerProps = BaseNavigationMenu.Trigger.Props & {
 /**
  * A bar trigger: a button with a caps label (`typeLabel`,) and the
  * `expand_more` chevron in `--role-glyph`, which flips while open. It opens
- * its panel on click, Enter, Space, ArrowDown or mouse hover intent, never
+ * its panel on click, Enter, Space, ArrowDown, or mouse hover intent, never
  * on focus alone; the section's landing page is the panel's first link.
  */
 export function NavigationMenuTrigger(props: NavigationMenuTriggerProps) {
@@ -711,7 +711,7 @@ export function NavigationMenuFeatured(props: NavigationMenuFeaturedProps) {
   )
 }
 
-/** Props for NavigationMenuGroup: `div` props, the heading and its optional link. */
+/** Props for NavigationMenuGroup: `div` props, the heading, and its optional link. */
 export type NavigationMenuGroupProps = Omit<React.ComponentProps<'div'>, 'children'> & {
   /** The group heading, set in `typeLabel` caps. */
   heading: React.ReactNode

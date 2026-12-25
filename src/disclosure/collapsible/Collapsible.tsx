@@ -114,7 +114,7 @@ export function DisclosureGlyph({ size, className, ...rest }: DisclosureGlyphPro
 /** Props for Collapsible: Base UI Collapsible Root props plus the color axes. */
 export type CollapsibleProps = BaseCollapsible.Root.Props & {
   /**
-   * Primary Radix scale: label, glyph and panel text. Never defaulted;
+   * Primary Radix scale: label, glyph, and panel text. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: CollapsibleVariants['primary']
@@ -152,7 +152,7 @@ export function Collapsible(props: CollapsibleProps) {
 /** Props for CollapsibleTrigger: Base UI Collapsible Trigger props plus the open label. */
 export type CollapsibleTriggerProps = BaseCollapsible.Trigger.Props & {
   /**
-   * The label while the panel is open, e.g. "Show less". Omitted, the
+   * The label while the panel is open, such as "Show less". Omitted, the
    * children stay. Author it in sentence case.
    */
   openLabel?: React.ReactNode
@@ -160,7 +160,7 @@ export type CollapsibleTriggerProps = BaseCollapsible.Trigger.Props & {
 
 /**
  * The trigger: the disclosure glyph (16 px, `chrome` tier) then the label,
- * e.g. "Show 12 more". The whole trigger is the ≥ 44 px target; the glyph
+ * such as "Show 12 more". The whole trigger is the ≥ 44 px target; the glyph
  * alone never is.
  */
 export function CollapsibleTrigger(props: CollapsibleTriggerProps) {

@@ -1,0 +1,20 @@
+# One word, with two capitals. Packages, folders and addresses keep their small letters.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://design.fairgarden.org/system/writing#WRITE-2
+level: error
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bFair\sGardens?\b|\bfair\sgarden\b(?=\s(?:app|site|service|account|design))|\bFairgarden\b|\bFAIRGARDEN\b|(?<![@/\w.-])fairgarden\b(?![./\w-])': FairGarden
+tests:
+  - name: fires
+    input: Fair Garden, Fairgarden and fairgarden.
+    contains:
+      - "Write 'FairGarden', not 'Fair Garden'."
+      - "Write 'FairGarden', not 'Fairgarden'."
+  - name: clean
+    input: FairGarden is at fairgarden.dev, in @fairgarden/design and github.com/fairgarden.
+    want: ''

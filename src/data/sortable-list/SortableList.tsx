@@ -53,7 +53,7 @@ export type SortableListProps<Item> = {
   moveUpLabel: Words<[item: string]>
   /** The Move down button's name. */
   moveDownLabel: Words<[item: string]>
-  /** Said after a move: "Treasurer's report, 2 of 5", from a function given the name, the position and the count. */
+  /** Said after a move: "Treasurer's report, 2 of 5", from a function given the name, the position, and the count. */
   movedText: Words<[item: string, position: number, count: number]>
   /** Primary Radix scale. Never defaulted. */
   primary?: Variants['primary']

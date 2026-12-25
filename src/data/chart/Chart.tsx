@@ -188,13 +188,13 @@ export interface ChartSteps<Key extends string = string> {
   key: Key
   /** The step's name, for the tooltip and the data-table column head. */
   name: string
-  /** End labels of the stepped legend, e.g. `['0/8', '8/8 planted']`. */
+  /** End labels of the stepped legend, such as `['0/8', '8/8 planted']`. */
   labels?: readonly [React.ReactNode, React.ReactNode]
 }
 
 type FieldKey<Row> = Extract<keyof Row, string>
 
-/** Props for Chart: `div` props plus the data, the encoding and the figure text. */
+/** Props for Chart: `div` props plus the data, the encoding, and the figure text. */
 export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   React.ComponentPropsWithRef<'div'>,
   'children'
@@ -209,7 +209,7 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   kind?: ChartVariants['kind']
   /** The rows, one per category, in display order. */
   data: readonly Row[]
-  /** The row field naming each category (bar label, column or time tick). */
+  /** The row field naming each category (bar label, column, or time tick). */
   categoryKey: FieldKey<Row>
   /** Head of the category column in the data table: "Trail". */
   categoryLabel: string
@@ -220,14 +220,14 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
   series: readonly ChartSeries<FieldKey<Row>>[]
   /** The figure caption, which is the chart's title: say what to notice. */
   caption: React.ReactNode
-  /** The figure label, e.g. "Fig. 3", on its own line above the caption. */
+  /** The figure label, such as "Fig. 3", on its own line above the caption. */
   figureLabel?: React.ReactNode
-  /** Source and method notes, e.g. "Source: Trail counters, 2026." */
+  /** Source and method notes, such as "Source: Trail counters, 2026." */
   source?: React.ReactNode
-  /** Value axis title with its units, e.g. "Visitors (thousands)". */
+  /** Value axis title with its units, such as "Visitors (thousands)". */
   valueLabel?: string
   /**
-   * Formats every value: labels, ticks, tooltip and table. Default: grouped
+   * Formats every value: labels, ticks, tooltip, and table. Default: grouped
    * digits in the provider's locale.
    */
   formatValue?: (value: number) => string
@@ -245,8 +245,8 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    */
   steps?: ChartSteps<FieldKey<Row>>
   /**
-   * Direct labels (`LabelList`): values at bar ends, series names and last
-   * values at line ends, names inside areas. Default `true`.
+   * Direct labels (`LabelList`): values at the ends of bars, series names
+   * and last values at the ends of lines, and names inside areas. Default `true`.
    */
   labels?: boolean
   /**
@@ -270,7 +270,7 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    */
   oneInk?: ChartVariants['oneInk']
   /**
-   * Primary Radix scale: even slots, slot 6, edges, axes and labels. Never
+   * Primary Radix scale: even slots, slot 6, edges, axes, and labels. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: ChartVariants['primary']
@@ -294,8 +294,8 @@ export type ChartProps<Row extends object = Record<string, unknown>> = Omit<
    * (`ClientProvider`) or the chart's own `dir`. Right to left, the plot
    * mirrors like the rest of the page: categories, time included, run from
    * the right, and bars grow from it. `ltr` keeps one plot left to right
-   * there, its axis and arrow keys with it; the caption, the legend, the
-   * tooltip and the data table still read right to left.
+   * there, with its axis and its arrow keys; the caption, the legend, the
+   * tooltip, and the data table still read right to left.
    */
   plotDirection?: Direction
 }
@@ -1151,7 +1151,7 @@ function forwardArrowKeys(event: React.KeyboardEvent<HTMLDivElement>) {
  * A chart figure built with Recharts. Categories are told
  * apart by the `pattern-series` slots, on screen as in print: odd slots in
  * --secondary11, even in --primary12, slot 1 solid, slot 6 outline, every
- * shape edged in --border-size-1 --primary12. Values are labelled
+ * shape edged in --border-size-1 --primary12. Values are labeled
  * directly; the tooltip and the keyboard accessibility layer repeat them;
  * the data table's Collapsible holds them all. The chart follows its
  * container's width on screen and prints at a fixed 174 mm, animation off.
@@ -1219,7 +1219,7 @@ export function Chart<Row extends object = Record<string, unknown>>(props: Chart
   const showSeriesLegend = legend ?? (isBar && resolved.length > 1)
   const showLegend = showSeriesLegend || stepEncoding != null
   // Values that live only in the tooltip (every line point but the last,
-  // area values, unlabelled charts) print as the data table beside the chart.
+  // area values, unlabeled charts) print as the data table beside the chart.
   const printTable = !labels || resolvedKind === 'line' || resolvedKind === 'area'
 
   const groupSize = stack || stepEncoding ? 1 : Math.max(1, resolved.length)

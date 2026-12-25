@@ -1,0 +1,37 @@
+# Rules 8.7 and 8.15: no apostrophe after a plural that describes and doesn't own,
+# as in “teachers college” and “editors handbook”. A plural without an “s” keeps it:
+# “children’s hospital”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+matchcase: true
+nonword: true
+action:
+  name: replace
+swap:
+  '\bfarmer(?:[''’]s|s[''’])(?=\smarkets?\b)': 'farmers'
+  '\bgreenmarket(?:[''’]s|s[''’])(?=\sstands?\b)': 'greenmarkets'
+  '\bteacher(?:[''’]s|s[''’])(?=\s(?:college|union|lounge)\b)': 'teachers'
+  '\bvisitor(?:[''’]s|s[''’])(?=\s(?:center|guide|bureau)\b)': 'visitors'
+  '\buser(?:[''’]s|s[''’])(?=\s(?:guide|manual|group)\b)': 'users'
+  '\beditor(?:[''’]s|s[''’])(?=\shandbook\b)': 'editors'
+  '\btechnician(?:[''’]s|s[''’])(?=\sguide\b)': 'technicians'
+  '\bwriter(?:[''’]s|s[''’])(?=\s(?:guild|group|workshop|room)\b)': 'writers'
+  '\btenant(?:[''’]s|s[''’])(?=\s(?:association|union|council)\b)': 'tenants'
+  '\bresident(?:[''’]s|s[''’])(?=\s(?:association|council)\b)': 'residents'
+  '\bgrower(?:[''’]s|s[''’])(?=\sassociation\b)': 'growers'
+  '\bmerchant(?:[''’]s|s[''’])(?=\s(?:exchange|association)\b)': 'merchants'
+  '\bstate(?:[''’]s|s[''’])(?=\srights\b)': 'States'
+tests:
+  - name: fires
+    input: |
+      The farmers’ market is by the visitor’s center.
+    contains:
+      - "Write 'farmers'"
+      - "Write 'visitors'"
+  - name: clean
+    input: |
+      The farmers market is by the visitors center. The farmer’s stall, a children’s hospital.
+    want: ''

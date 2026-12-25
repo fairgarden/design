@@ -18,7 +18,7 @@ import {
 } from '@fairgarden/design/overlays/tooltip'
 ```
 
-Touch screens never show it, and it never prints, so an icon has to be plain without it. What explains something goes in a [Popover](../popover/page.mdx#hint-and-term), which a press opens: from a “?” beside a label, or from a term in the text.
+Touch screens never show it, and it never prints, so an icon has to be plain without it. What explains something goes in a [Popover](../popover/page.mdx#hint-and-term), which a press opens: from a "?" beside a label, or from a term in the text.
 
 ## Several side by side
 
@@ -38,7 +38,7 @@ import { DemoTooltipShared } from './demos/shared'
 
 <DemoTooltipShared.Title />
 
-Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`. A trigger’s `payload` is what the tooltip needs to say its words. The tooltip’s children are then a function of it.
+Where a page has the same button many times, such as one beside each paragraph, one tooltip serves them all. Make a handle with `createTooltipHandle`, once and outside a component, and give it to the `Tooltip` and to each `TooltipTrigger`. A trigger's `payload` is what the tooltip needs to say its words. The tooltip's children are then a function of it.
 
 <DemoTooltipShared />
 
@@ -50,7 +50,7 @@ import { DemoTooltipColor } from './demos/color'
 
 <DemoTooltipColor.Title />
 
-The tooltip has a face of its own, so it takes only the props passed to `TooltipPopup`, never the trigger’s colors.
+The tooltip has a face of its own, so it takes only the props passed to `TooltipPopup`, never the trigger's colors.
 
 <DemoTooltipColor />
 
@@ -70,9 +70,9 @@ import { DemoTooltipGrounds } from './demos/grounds'
 
 <Rules>
 
-<Rule id="TOOLTIP-1">**It names an icon, and does nothing else.** Never a hint, an instruction, an error or a link. What explains something opens on a press, in a [Popover](../popover/page.mdx).</Rule>
+<Rule id="TOOLTIP-1">**It names an icon, and does nothing else.** Never a hint, an instruction, an error, or a link. What explains something opens on a press, in a [Popover](../popover/page.mdx).</Rule>
 
-<Rule id="TOOLTIP-2">**An icon’s tooltip is its accessible name, word for word.** What is seen and what is read out are the same.</Rule>
+<Rule id="TOOLTIP-2">**An icon's tooltip is its accessible name, word for word.** What is seen and what is read out are the same.</Rule>
 
 <Rule id="TOOLTIP-3">**One line is best, and three are the most.** It is caption text, in a box up to 280 px wide.</Rule>
 

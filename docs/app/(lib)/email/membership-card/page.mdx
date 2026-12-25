@@ -1,6 +1,6 @@
 # Membership Card
 
-A member’s card in an email, to show at the gate or to print and cut out.
+A member's card in an email, to show at the gate or to print and cut out.
 
 import { DemoEmailMembershipCardWelcome } from './demos/welcome'
 
@@ -22,9 +22,9 @@ import {
 } from '@fairgarden/design/email/membership-card'
 ```
 
-Its parts are the web [Membership Card](../../content/membership-card/page.mdx)’s: put in what you have, and each finds its place. On paper it is the size of a bank card, 85.6 × 54 mm.
+Its parts are the web [Membership Card](../../content/membership-card/page.mdx)'s: put in what you have, and each finds its place. On paper it is the size of a bank card, 85.6 × 54 mm.
 
-The photo and the code are images. Serve the QR code as a PNG from your app, or attach it and link it by `cid:`. `MembershipCardPhoto` takes a photo’s `src`, or initials as its children.
+The photo and the code are images. Serve the QR code as a PNG from your app, or attach it and link it by `cid:`. `MembershipCardPhoto` takes a photo's `src`, or initials as its children.
 
 `MembershipCardSides` holds the front and a `MembershipCardBack`, which has the code and a `MembershipCardLink`. An email is too narrow for both, so the back is under the front. On paper they join side by side at a line to fold, where the mail app keeps print styles.
 
@@ -32,9 +32,9 @@ The photo and the code are images. Serve the QR code as a PNG from your app, or 
 
 <Rules>
 
-<Rule id="EMAIL-MEMBERSHIP-CARD-1">**The code’s address is written out beside it.** `MembershipCardLink` holds the address the code does, for whoever can’t scan it, and for a client that blocks the picture.</Rule>
+<Rule id="EMAIL-MEMBERSHIP-CARD-1">**The code's address is written out beside it.** `MembershipCardLink` holds the address the code does, for whoever can't scan it, and for a client that blocks the picture.</Rule>
 
-<Rule id="EMAIL-MEMBERSHIP-CARD-2">**A face holds what a bank card can.** A photo or a code, the name and about three facts. With more, the face grows taller than the card it is cut to be.</Rule>
+<Rule id="EMAIL-MEMBERSHIP-CARD-2">**A face holds what a bank card can.** A photo or a code, the name, and about three facts. With more, the face grows taller than the card it is cut to be.</Rule>
 
 </Rules>
 

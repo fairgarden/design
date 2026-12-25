@@ -73,7 +73,7 @@ interface AccordionContextValue {
 
 const AccordionContext = React.createContext<AccordionContextValue>({ glyph: 'disclosure' })
 
-/** Props for Accordion: Base UI Accordion Root props plus the glyph, headed and color axes. */
+/** Props for Accordion: Base UI Accordion Root props plus the glyph, headed, and color axes. */
 export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & {
   /**
    * `disclosure` (default): the expand/collapse glyph at the row's end. `plusminus`: the outline circle holding + or −, the documented
@@ -86,7 +86,7 @@ export type AccordionProps<Value = unknown> = BaseAccordion.Root.Props<Value> & 
    */
   headed?: AccordionVariants['headed']
   /**
-   * Primary Radix scale: rules, titles, glyph and panel text. Never
+   * Primary Radix scale: rules, titles, glyph, and panel text. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: AccordionVariants['primary']
@@ -164,8 +164,8 @@ export type AccordionItemProps = Omit<BaseAccordion.Item.Props, 'title'> & {
    */
   title: React.ReactNode
   /**
-   * One line under the title that says what is inside ("Elected, two-year
-   * terms"), so that nobody has to open the row to know: `typeCaption` in
+   * One line under the title that says what is inside ("Elected for 2
+   * years"), so that nobody has to open the row to know: `typeCaption` in
    * `--role-muted`. It is read after the title in the row's button, but the
    * panel is named by the title alone. Keep it to a line; the panel holds
    * the rest.

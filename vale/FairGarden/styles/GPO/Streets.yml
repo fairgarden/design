@@ -1,0 +1,24 @@
+# Rules 9.16 to 9.19: in running text Street, Avenue and the rest are written out,
+# and so are North, South, East and West. Lists, tables and addresses may shorten
+# the first.
+extends: existence
+message: "Write out '%s' in a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: sentence & ~table & ~list
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:\d+(?:st|d|nd|rd|th)|[A-Z][a-z]+)\s(?:St|Ave|Av|Blvd|Rd|Pl|Ct|Ln|Ter|Sq)\b\.?(?!\s[A-Z][a-z]+[''’]s)(?!\.[a-z])'
+  - '\b[NSEW]\.\s(?=\d+(?:st|d|nd|rd|th)\s|[A-Z][a-z]+\s(?:Street|Avenue|St|Ave))'
+tests:
+  - name: fires
+    input: |
+      We are on E. 11th St. by the park.
+    contains:
+      - "Write out '11th St.'"
+      - "Write out 'E. '"
+  - name: clean
+    input: |
+      We are on East 11th Street, by St. Mark’s Church.
+    want: ''

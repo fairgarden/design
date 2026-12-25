@@ -163,7 +163,7 @@ type StatDeltaProps =
     }
   | { delta?: undefined; deltaDirection?: 'up' | 'down'; deltaLabel?: React.ReactNode }
 
-/** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
+/** Props for Stat: the label, figure, unit, qualifier, delta, and source of one stat. */
 export type StatProps = StatOwnProps & StatDeltaProps
 
 interface StatOwnProps {
@@ -171,7 +171,7 @@ interface StatOwnProps {
   label?: React.ReactNode
   /**
    * The figure in lining tabular numerals, with locale separators and a
-   * stated rounding ("67,000,000", "15,000+", "≈ 2.4 M"). A currency symbol
+   * stated rounding (`67,000,000`, `15,000+`, `≈ 2.4 M`). A currency symbol
    * leads it at full size.
    */
   value: React.ReactNode
@@ -185,7 +185,7 @@ interface StatOwnProps {
 }
 
 /**
- * One stat inside a `StatBlock`: label, figure with unit, qualifier, delta
+ * One stat inside a `StatBlock`: label, figure with unit, qualifier, delta,
  * and source. Give every stat a label, a unit where one applies, and a
  * source.
  */
@@ -284,7 +284,7 @@ export function Stat(props: StatProps) {
 
 /*
  * The blob mount (§6.6): an irregular hand-cut disc (asset geometry, about
- * 136 × 130) and an under-disc about 4% larger, rotated 8°, that shows only
+ * 136 × 130) and a lower disc about 4 percent larger, rotated 8°, that shows only
  * thin crescents.
  */
 const FRONT_DISC =

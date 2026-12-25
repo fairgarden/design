@@ -59,7 +59,7 @@ One fact: its name in caps over its value in the data type.
 
 | Prop     | Type              | Default | Description                                                                            |
 | :------- | :---------------- | :------ | :------------------------------------------------------------------------------------- |
-| label\*  | `React.ReactNode` | -       | Its name: "Member no.".                                                                |
+| label\*  | `React.ReactNode` | -       | Its name, such as "Member no."                                                         |
 | date     | `string`          | -       | A date, `YYYY-MM-DD`, in the email's locale and the medium style, instead of children. |
 | children | `React.ReactNode` | -       | -                                                                                      |
 
@@ -79,11 +79,11 @@ The code's address written out, a link on screen and the address in print.
 
 **MembershipCardLink Props:**
 
-| Prop     | Type              | Default | Description                                                                           |
-| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------ |
-| label    | `React.ReactNode` | -       | The words before it: "Can't scan? Go to".                                             |
-| href\*   | `string`          | -       | The address the code holds.                                                           |
-| children | `React.ReactNode` | -       | The address as shown. Default: `href` without its protocol, `www.` or trailing slash. |
+| Prop     | Type              | Default | Description                                                                            |
+| :------- | :---------------- | :------ | :------------------------------------------------------------------------------------- |
+| label    | `React.ReactNode` | -       | The words before it: "Can't scan? Go to".                                              |
+| href\*   | `string`          | -       | The address the code holds.                                                            |
+| children | `React.ReactNode` | -       | The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. |
 
 ### MembershipCardName
 
@@ -206,7 +206,7 @@ Props for a fact: its name, and its value or a date.
 
 ```typescript
 type MembershipCardFactProps = {
-  /** Its name: "Member no.". */
+  /** Its name, such as "Member no." */
   label: React.ReactNode;
   children?: React.ReactNode;
   /** A date, `YYYY-MM-DD`, in the email's locale and the medium style, instead of children. */
@@ -224,7 +224,7 @@ type MembershipCardLinkProps = {
   href: string;
   /** The words before it: "Can't scan? Go to". */
   label?: React.ReactNode;
-  /** The address as shown. Default: `href` without its protocol, `www.` or trailing slash. */
+  /** The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. */
   children?: React.ReactNode;
 };
 ```

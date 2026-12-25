@@ -1,0 +1,128 @@
+# Rules 6.4 and 6.5 and chapter 7: compounds the manual prints as two words or with
+# a hyphen, found written as one, such as “rain forest” and “drop-down”. Left out
+# are those that make another word, such as “sundry”.
+extends: script
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+scope: text
+setup: |
+  text := import("text")
+  right := {}
+  for pair in text.fields(`
+    abovementioned=above-mentioned abovesaid=above-said antebellum=ante_bellum antilife=anti-life
+    armorplated=armor-plated backcountry=back-country ballgame=ball_game bandylegged=bandy-legged
+    beforementioned=before-mentioned birthdate=birth_date bitmapped=bit-mapped bitterender=bitter-ender
+    bleareyed=blear-eyed bloodpressure=blood_pressure bloodred=blood-red bobbysoxer=bobby-soxer
+    bogeyed=bog-eyed bonedry=bone-dry boogiewoogie=boogie-woogie bookend=book_end breastfed=breast-fed
+    breechloading=breech-loading brickred=brick-red bridgewall=bridge_wall broommaking=broom-making
+    brushup=brush_up buckeyed=buck-eyed bugeyed=bug-eyed builtin=built-in bullterrier=bull_terrier
+    cablelaid=cable-laid cavefish=cave_fish ceasefire=cease-fire chockfull=chock-full
+    choirmaster=choir_master clearsighted=clear-sighted coalmine=coal_mine cocktailed=cock-tailed
+    coffeegrowing=coffee-growing colorblindness=color_blindness copperplated=copper-plated
+    cornfed=corn-fed cornpone=corn_pone cowpony=cow_pony crosscheck=cross-check cutup=cut-up
+    cycloolefin=cyclo-olefin dayfly=day-fly deadcenter=dead_center deepfreeze=deep-freeze dialup=dial-up
+    diamondbacked=diamond-backed dishtowel=dish_towel divebomb=dive-bomb dogear=dog-ear dogeared=dog-eared
+    dollfaced=doll-faced driftnet=drift_net driveshaft=drive_shaft dropdown=drop-down dropforge=drop-forge
+    dryfarm=dry-farm duckfooted=duck-footed earmuff=ear_muff earthbred=earth-bred
+    earthshaking=earth-shaking eightball=eight_ball electrooptics=electro-optics
+    electroosmosis=electro-osmosis eyeopener=eye_opener faceharden=face-harden faceoff=face-off
+    failsafe=fail-safe falseface=false_face fanjet=fan-jet fantailed=fan-tailed
+    featherstitching=feather-stitching fencerow=fence_row fieldstrip=field-strip firstborn=first-born
+    fleabitten=flea-bitten flipflop=flip-flop floodplain=flood_plain floorshow=floor_show
+    flyspecked=fly-specked footpound=foot-pound footweary=foot-weary forestland=forest_land
+    formwork=form_work fourbagger=four-bagger frogeyed=frog-eyed frontooccipital=fronto-occipital
+    frontoorbital=fronto-orbital fulltime=full-time gemstone=gem_stone germfree=germ-free
+    gogetting=go-getting groundwater=ground_water gunbarrel=gun_barrel gyrohorizon=gyro_horizon
+    halfhourly=half-hourly halflife=half-life handbound=hand-bound handheld=hand-held harakiri=hara-kiri
+    hardboiled=hard-boiled hardshell=hard_shell hardworking=hard-working hatchetfaced=hatchet-faced
+    hawknosed=hawk-nosed heatwave=heat_wave heavyset=heavy-set highhat=high-hat hogtie=hog-tie
+    homebuyer=home_buyer homeownership=home_ownership homepage=home_page homolegalis=homo_legalis
+    hotblooded=hot-blooded hotpress=hot-press housecleaning=house-cleaning illbred=ill-bred
+    illhumored=ill-humored inbeing=in-being inflight=in-flight inlaw=in-law isooctane=iso-octane
+    isooleic=iso-oleic isoosmosis=iso-osmosis jackplane=jack-plane jerrybuild=jerry-build
+    jerrybuilt=jerry-built junglegym=jungle_gym juryrigged=jury-rigged kissoff=kiss-off knowhow=know-how
+    largehanded=large-handed launchpad=launch_pad leadin=lead-in lifebuoy=life_buoy liftoff=lift-off
+    likeminded=like-minded livestream=live_stream longhaired=long-haired magnetooptics=magneto-optics
+    majordomo=major-domo manchild=man-child manmade=man-made masterstroke=master_stroke
+    meanspirited=mean-spirited merrymeeting=merry-meeting microorganism=micro-organism midlevel=mid-level
+    muskox=musk_ox nasoorbital=naso-orbital newfashioned=new-fashioned newmown=new-mown
+    nineholes=nine_holes notepaper=note_paper nutbrown=nut-brown occipitootic=occipito-otic
+    oilwell=oil_well ovatooblong=ovato-oblong ovatoorbicular=ovato-orbicular pacesetter=pace_setter
+    pacesetting=pace-setting panbroil=pan-broil passerby=passer-by pearleyed=pearl-eyed penname=pen_name
+    percentum=per_centum perse=per_se pharyngoesophageal=pharyngo-esophageal
+    photooxidation=photo-oxidation photooxidative=photo-oxidative pinchhitter=pinch-hitter
+    pinecone=pine_cone plainspoken=plain-spoken plowtail=plow_tail plugin=plug-in pockmarked=pock-marked
+    porkchop=pork_chop porkpie=pork_pie postbellum=post_bellum postmortem=post_mortem
+    postpartum=post_partum pricefixing=price-fixing prizewinning=prize-winning
+    profitsharing=profit-sharing proforma=pro_forma prorata=pro_rata
+    pseudoorthorhombic=pseudo-orthorhombic psychoorganic=psycho-organic rainforest=rain_forest
+    rightheaded=right-headed ringtailed=ring-tailed ripoff=rip-off ripup=rip-up roadrunner=road_runner
+    roadshow=road_show rockribbed=rock-ribbed rosewater=rose_water sackmaking=sack-making
+    saddlebacked=saddle-backed scratchpad=scratch_pad seabird=sea_bird seafloor=sea_floor
+    sealevel=sea_level seascout=sea_scout secondsighted=second-sighted sheepdog=sheep_dog
+    shillyshally=shilly-shally shirtsleeve=shirt_sleeve shockwave=shock_wave shopsoiled=shop-soiled
+    shorebird=shore_bird shorthanded=short-handed sidewheeler=side-wheeler signon=sign-on
+    silkscreen=silk_screen simpleminded=simple-minded sitzbath=sitz_bath sledgehammer=sledge_hammer
+    sledgehammered=sledge-hammered slipup=slip-up slowwitted=slow-witted sluicegate=sluice_gate
+    smalltime=small-time smoothmouthed=smooth-mouthed snapperback=snapper-back sodawater=soda_water
+    softcoal=soft_coal softsoap=soft-soap soso=so-so spacetime=space_time spreadeagle=spread-eagle
+    spurgalled=spur-galled stagestruck=stage-struck standardbearer=standard_bearer stepup=step-up
+    sternwheel=stern_wheel sternwheeler=stern-wheeler stockcar=stock_car stomachache=stomach_ache
+    straightedged=straight-edged straightup=straight-up strikeover=strike-over sugarcoat=sugar-coat
+    sugarcoated=sugar-coated sunbaked=sun-baked sunbathed=sun-bathed sunhat=sun_hat surefire=sure-fire
+    surefooted=sure-footed surffish=surf_fish swallowtailed=swallow-tailed swaybacked=sway-backed
+    swiveleyed=swivel-eyed tailender=tail-ender tarpaper=tar_paper tarpaulinmaker=tarpaulin_maker
+    teargas=tear_gas tearstained=tear-stained temporooccipital=temporo-occipital terracotta=terra_cotta
+    thinclad=thin-clad thoughtfree=thought-free thumbhole=thumb_hole tightfitting=tight-fitting
+    timestamped=time-stamped timestamping=time-stamping tinclad=tin-clad tipup=tip-up townet=tow_net tradename=trade_name
+    treeline=tree_line treelined=tree-lined trueblue=true-blue tuboovarian=tubo-ovarian twinjet=twin-jet
+    twodecker=two-decker viceregency=vice-regency viceregent=vice_regent voicemail=voice_mail
+    waitlist=waiting_list watchfree=watch-free waterfree=water-free waterline=water_line
+    watermain=water_main watersoaked=water-soaked watthour=watt-hour wattsecond=watt-second
+    weatherstripped=weather-stripped webfooted=web-footed weekender=week-ender weekending=week-ending
+    weighin=weigh-in wellbeing=well-being wellborn=well-born wellbred=well-bred welldoer=well-doer
+    welldoing=well-doing wellknown=well-known wellnigh=well-nigh wellread=well-read wellspoken=well-spoken
+    whipgraft=whip-graft wideawake=wide-awake widespreading=wide-spreading wildland=wild_land
+    windgalled=wind-galled windowshade=window_shade windowshopping=window-shopping winepress=wine_press
+    winterfed=winter-fed wirehaired=wire-haired wirestitched=wire-stitched wolffish=wolf_fish
+    wonderstruck=wonder-struck woodturning=wood-turning wordperfect=word-perfect workshy=work-shy
+    wrapup=wrap-up xray=x_ray yellowbellied=yellow-bellied zygomaticoorbital=zygomatico-orbital
+  `) {
+    parts := text.split(pair, "=")
+    right[parts[0]] = text.replace(parts[1], "_", " ", -1)
+  }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("[A-Za-z]{4,}", scope, -1)
+  if found {
+    for m in found {
+      word := m[0].text
+      lower := text.to_lower(word)
+      form := right[lower]
+      if is_undefined(form) && text.has_suffix(lower, "s") {
+        form = right[lower[:len(lower)-1]]
+        if !is_undefined(form) { form += "s" }
+      }
+      if is_undefined(form) { continue }
+      // Part of a name, an address or a word with a hyphen.
+      if m[0].begin > 0 && text.contains("-_/.@#", scope[m[0].begin-1:m[0].begin]) { continue }
+      if m[0].end < len(scope) && text.contains("-_/@", scope[m[0].end:m[0].end+1]) { continue }
+      if word[:1] != lower[:1] { form = text.to_upper(form[:1]) + form[1:] }
+      matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [form, word], fix: form})
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      The rainforest has two floodplains. Timestamped notes help.
+    contains:
+      - "Write 'rain forest', not 'rainforest'"
+      - "Write 'flood plains', not 'floodplains'"
+      - "Write 'Time-stamped', not 'Timestamped'"
+  - name: clean
+    input: |
+      The rain forest has two flood plains. Time-stamped notes help, a timestamp, and sundry other things.
+    want: ''

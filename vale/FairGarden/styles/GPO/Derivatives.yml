@@ -1,0 +1,120 @@
+# Rules 3.4 and 3.5: a word made from a name loses its capital once it only means
+# the thing, as in “venetian blinds” and “mason jar”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '\bVenetian(?=\sblinds?\b)': 'venetian'
+  '\bFrench(?=\s(?:dressing|fries|chalk|toast|doors?|windows?)\b)': 'french'
+  '\bPlaster(?=\sof\s[Pp]aris\b)': 'plaster'
+  '\bIndia(?=\s(?:ink|rubber)\b)': 'india'
+  '\bManila(?=\s(?:paper|envelopes?|folders?)\b)': 'manila'
+  '\bPanama(?=\shats?\b)': 'panama'
+  '\bPetri(?=\sdish(?:es)?\b)': 'petri'
+  '\bDiesel(?=\s(?:engines?|fuel|oil)\b)': 'diesel'
+  '\bBunsen(?=\sburners?\b)': 'bunsen'
+  '\bAngora(?=\swool\b)': 'angora'
+  '\bCashmere(?=\s(?:shawls?|sweaters?)\b)': 'cashmere'
+  '\bCastile(?=\ssoap\b)': 'castile'
+  '\bEpsom(?=\ssalts?\b)': 'epsom'
+  '\bGraham(?=\scrackers?\b)': 'graham'
+  '\bHerculean(?=\s(?:task|effort)\b)': 'herculean'
+  '\bItalic(?=\stype\b)': 'italic'
+  '\bRoman(?=\s(?:type|candles?|cement)\b)': 'roman'
+  '\bGothic(?=\stype\b)': 'gothic'
+  '\bKraft(?=\spaper\b)': 'kraft'
+  '\bMason(?=\sjars?\b)': 'mason'
+  '\bMaraschino(?=\scherr(?:y|ies)\b)': 'maraschino'
+  '\bMelba(?=\stoast\b)': 'melba'
+  '\bMerino(?=\s(?:sheep|wool)\b)': 'merino'
+  '\bMorocco(?=\sleather\b)': 'morocco'
+  '\bMurphy(?=\sbeds?\b)': 'murphy'
+  '\bNavy(?=\sblue\b)': 'navy'
+  '\bNeon(?=\s(?:lights?|signs?)\b)': 'neon'
+  '\bOriental(?=\srugs?\b)': 'oriental'
+  '\bOxford(?=\sshoes?\b)': 'oxford'
+  '\bPrussian(?=\sblue\b)': 'prussian'
+  '\bQuonset(?=\s[Hh]uts?\b)': 'quonset'
+  '\bScotch(?=\splaid\b)': 'scotch'
+  '\bSpanish(?=\somelets?\b)': 'spanish'
+  '\bSwiss(?=\scheese\b)': 'swiss'
+  '\bTimothy(?=\sgrass\b)': 'timothy'
+  '\bTurkish(?=\s(?:towels?|bath)\b)': 'turkish'
+  '\bVienna(?=\sbread\b)': 'vienna'
+  '\bBordeaux(?=\swine\b)': 'bordeaux'
+  '\bBourbon(?=\swhiske?y\b)': 'bourbon'
+  '\bBrazil(?=\snuts?\b)': 'brazil'
+  '\bDerby(?=\shats?\b)': 'derby'
+  '\bDixie(?=\scups?\b)': 'dixie'
+  '\bMolotov(?=\scocktails?\b)': 'molotov'
+  '\bBrussels(?=\ssprouts?\b)': 'brussels'
+  '\bBermuda(?=\sshorts\b)': 'bermuda'
+  '\bBraille\b': 'braille'
+  '\bCesarean\b|\bCaesarean\b': 'cesarean'
+  '\bDraconian\b': 'draconian'
+  '\bDumpster(?=s?\b)': 'dumpster'
+  '\bUtopian\b': 'utopian'
+  '\bVaseline\b': 'vaseline'
+  '\bPasteurized\b(?<=[a-z]\sPasteurized)': 'pasteurized'
+  '\bjersey(?=\scattle\b)': 'Jersey'
+  '\bscotch(?=\stape\b)': 'Scotch'
+  '\birish(?=\spotato(?:es)?\b)': 'Irish'
+  '\bgeiger(?=\scounters?\b)': 'Geiger'
+  '\bheimlich(?=\smaneuver\b)': 'Heimlich'
+  '\bpyrrhic\b': 'Pyrrhic'
+  '\bPersian(?=\slamb\b)': 'persian'
+  '\bWilton(?=\srugs?\b)': 'wilton'
+  '\bMorris(?=\schairs?\b)': 'morris'
+  '\bArgyle(?=\s(?:wool|socks?)\b)': 'argyle'
+  '\bArtesian(?=\swells?\b)': 'artesian'
+  '\bChantilly(?=\slace\b)': 'chantilly'
+  '\bChesterfield(?=\s(?:coat|sofa)s?\b)': 'chesterfield'
+  '\bCordovan(?=\sleather\b)': 'cordovan'
+  '\bHolland(?=\scloth\b)': 'holland'
+  '\bJamaica(?=\sginger\b)': 'jamaica'
+  '\bJapan(?=\svarnish\b)': 'japan'
+  '\bJersey(?=\sfabric\b)': 'jersey'
+  '\bLeghorn(?=\shats?\b)': 'leghorn'
+  '\bLyonnaise(?=\spotatoes\b)': 'lyonnaise'
+  '\bMadras(?=\scloth\b)': 'madras'
+  '\bNissen(?=\s[Hh]uts?\b)': 'nissen'
+  '\bNorfolk(?=\sjackets?\b)': 'norfolk'
+  '\bParis(?=\sgreen\b)': 'paris'
+  '\bPitman(?=\sarms?\b)': 'pitman'
+  '\bPitot(?=\stubes?\b)': 'pitot'
+  '\bRussian(?=\sbaths?\b)': 'russian'
+  '\bSaratoga(?=\schips\b)': 'saratoga'
+  '\bStillson(?=\swrench(?:es)?\b)': 'stillson'
+  '\bVandyke(?=\scollars?\b)': 'vandyke'
+  '\bVenturi(?=\stubes?\b)': 'venturi'
+  '\bVirginia(?=\sreels?\b)': 'virginia'
+  '\bWheatstone(?=\sbridges?\b)': 'wheatstone'
+  '(?<=[a-z,;]\s)Cardigan(?=s?\b)': 'cardigan'
+  '(?<=[a-z,;]\s)Fedora(?=s?\b)': 'fedora'
+  '(?<=[a-z,;]\s)Frankfurter(?=s?\b)': 'frankfurter'
+  '(?<=[a-z,;]\s)Bologna(?=(?=\s(?:sandwich|sausage)|\sand\b|[.,]))': 'bologna'
+  '(?<=[a-z,;]\s)Zeppelin(?=s?\b)': 'zeppelin'
+  '(?<=[a-z,;]\s)Knickerbocker(?=s\b)': 'knickerbocker'
+tests:
+  - name: fires
+    input: |
+      Swiss cheese in a Mason jar, and a geiger counter.
+    contains:
+      - "Write 'swiss', not 'Swiss'"
+      - "Write 'mason', not 'Mason'"
+      - "Write 'Geiger', not 'geiger'"
+  - name: clean
+    input: |
+      Put swiss cheese in a mason jar, and take the french doors off a Roman house’s Swiss roof.
+    want: ''
+  - name: more of the list
+    input: |
+      They sat in a Morris chair on a Wilton rug.
+    contains:
+      - "Write 'morris'"
+      - "Write 'wilton'"

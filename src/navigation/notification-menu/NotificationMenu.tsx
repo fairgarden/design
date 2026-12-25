@@ -150,7 +150,7 @@ export type NotificationItemProps = Omit<React.ComponentPropsWithRef<'li'>, 'tit
     time?: React.ReactNode
     /** Where the notification leads; the whole row follows it. */
     href?: string
-    /** A router link for the title, e.g. `<NextLink href={href} />`. */
+    /** A router link for the title, such as `<NextLink href={href} />`. */
     render?: LinkProps['render']
     /** More detail, under the title. */
     children?: React.ReactNode

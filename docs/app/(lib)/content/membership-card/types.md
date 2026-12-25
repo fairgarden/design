@@ -51,7 +51,7 @@ One fact on the card.
 
 | Prop      | Type              | Default | Description                                                                   |
 | :-------- | :---------------- | :------ | :---------------------------------------------------------------------------- |
-| label\*   | `React.ReactNode` | -       | Its name: "Member no.", "Valid through".                                      |
+| label\*   | `React.ReactNode` | -       | Its name, such as "Member no." or "Valid through".                            |
 | date      | `string`          | -       | A date, `YYYY-MM-DD`, shown in the locale's medium style instead of children. |
 | children  | `React.ReactNode` | -       | Its value.                                                                    |
 | className | `string`          | -       | -                                                                             |
@@ -73,12 +73,12 @@ The code's address written out, a link on screen and the address in print, for w
 
 **MembershipCardLink Props:**
 
-| Prop      | Type              | Default | Description                                                                           |
-| :-------- | :---------------- | :------ | :------------------------------------------------------------------------------------ |
-| label     | `React.ReactNode` | -       | The words before it: "Can't scan? Go to".                                             |
-| href\*    | `string`          | -       | The address the code holds.                                                           |
-| children  | `React.ReactNode` | -       | The address as shown. Default: `href` without its protocol, `www.` or trailing slash. |
-| className | `string`          | -       | -                                                                                     |
+| Prop      | Type              | Default | Description                                                                            |
+| :-------- | :---------------- | :------ | :------------------------------------------------------------------------------------- |
+| label     | `React.ReactNode` | -       | The words before it: "Can't scan? Go to".                                              |
+| href\*    | `string`          | -       | The address the code holds.                                                            |
+| children  | `React.ReactNode` | -       | The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. |
+| className | `string`          | -       | -                                                                                      |
 
 ### MembershipCardName
 
@@ -194,7 +194,7 @@ Props for MembershipCardFact: its name, and its value or a date.
 
 ```typescript
 type MembershipCardFactProps = {
-  /** Its name: "Member no.", "Valid through". */
+  /** Its name, such as "Member no." or "Valid through". */
   label: React.ReactNode;
   /** Its value. */
   children?: React.ReactNode;
@@ -214,7 +214,7 @@ type MembershipCardLinkProps = {
   href: string;
   /** The words before it: "Can't scan? Go to". */
   label?: React.ReactNode;
-  /** The address as shown. Default: `href` without its protocol, `www.` or trailing slash. */
+  /** The address as shown. Default: `href` without its protocol, `www.`, or trailing slash. */
   children?: React.ReactNode;
   className?: string;
 };

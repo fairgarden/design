@@ -83,7 +83,7 @@ type QuoteKindProps =
 
 /** Props for Quote: the kind (and `duplicate`) and the color axes of the web Quote. */
 export type QuoteProps = QuoteKindProps & {
-  /** Primary Radix scale: text, mark, rules, frame and attribution. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: text, mark, rules, frame, and attribution. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: only a linked source's underline (`--role-accent`). Never defaulted. */
   secondary?: RadixScale
@@ -98,14 +98,14 @@ const markPrint = 3 * parseFloat(String(typePrint('quote').fontSize))
 /**
  * The Quote in email: a `figure` holding `QuoteText` (the
  * `blockquote`) and, for testimonials, a `QuoteAttribution` (`figcaption`)
- * with `QuoteName`, `QuoteRole`, an optional `QuotePortrait` and an
+ * with `QuoteName`, `QuoteRole`, an optional `QuotePortrait`, and an
  * optional `QuoteSource`. Keep band and framed testimonials to 40 words, and
  * never fabricate or anonymize an attribution.
  *
  * What differs from the web: the band's 45ch measure never binds at the
  * email's widths, so it is left out; the pull quote's hanging punctuation
  * shows only where the client supports it (Apple Mail); the framed glyph
- * is the display face's “ clipped to 0.75 em, which Outlook on Windows
+ * is the display face's opening mark, clipped to 0.75 em, which Outlook on Windows
  * shows whole. It moves above the words by the screen's width, not the
  * frame's: below 360 px, or 480 px in a field. The web's `render` (the
  * element) is not taken.
@@ -204,7 +204,7 @@ export interface QuoteTextProps {
 }
 
 /**
- * The quoted words, a `blockquote`: `typeQuote` for band, framed and pull;
+ * The quoted words, a `blockquote`: `typeQuote` for band, framed, and pull;
  * `typeBody` behind the left rule for block; display bold italic for
  * epigraph. Paragraphs sit `--size-px-3` apart. A pull quote closes with
  * its short rule.
@@ -406,7 +406,7 @@ function line(props: { children?: React.ReactNode }, role: TypeRole, Element: 'd
   )
 }
 
-/** Props for QuotePortrait: the photo or the initials, the size and the color axes. */
+/** Props for QuotePortrait: the photo or the initials, the size, and the color axes. */
 export interface QuotePortraitProps {
   /** The photo: an absolute URL, cropped to the circle. */
   src?: string
@@ -430,8 +430,8 @@ export interface QuotePortraitProps {
  * ring, taking the quote's `primary` and `secondary` unless given its own.
  * A photo (`src`), set through the email Image with `radius="round"`, or
  * the initials face: `--primary1` with `--primary12` caps in the UI sans at
- * weight 700, a nested white face. Blocked, a photo keeps its ring
- * and size. Outlook on Windows draws it square. In print the ring is
+ * weight 700, a nested white face. Where the photo is blocked, the
+ * ring and the size stay. Outlook on Windows draws it square. In print the ring is
  * `--border-size-1` and the photo grayscale, as Profile's portrait prints.
  */
 export function QuotePortrait(props: QuotePortraitProps) {

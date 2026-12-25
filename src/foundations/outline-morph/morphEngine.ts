@@ -34,7 +34,7 @@ import { EXPAND_DURATION_MS, EXPAND_EASE, SURFACE_DURATION_MS } from '../../util
 export const OUTLINE_MORPH_ATTRIBUTE = 'data-outline-morph'
 
 /**
- * The app-wide (and per-subtree) switch: `none` on the trigger or the popup
+ * The switch, for the whole app or a subtree: `none` on the trigger or the popup
  * (inherited, so `:root` turns every morph off) leaves every popup its own
  * open and close. Read at each open and close.
  */

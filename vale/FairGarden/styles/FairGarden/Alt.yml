@@ -1,0 +1,15 @@
+extends: existence
+message: "Leave out '%s': say what the picture shows and why it is there."
+link: https://design.fairgarden.org/system/voice#VOICE-11
+level: error
+scope: alt
+ignorecase: true
+nonword: true
+tokens: ['\A(?:an?\s|the\s)?(?:image|picture|photo|photograph|graphic|icon|screenshot|illustration|drawing)\s(?:of|showing)\b']
+tests:
+  - name: fires
+    input: '![Image of a bridge over the creek](bridge.jpg)'
+    contains: "Leave out 'Image of'"
+  - name: clean
+    input: '![The footbridge over the creek, reopened in May](bridge.jpg)'
+    want: ''

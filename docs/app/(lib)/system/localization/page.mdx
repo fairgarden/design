@@ -1,6 +1,6 @@
 # Localization
 
-How words, numbers, dates and writing direction reach a component, so an app in any language says everything in its own and no English is left behind.
+How words, numbers, dates, and writing direction reach a component, so an app in any language says everything in its own and no English is left behind.
 
 ## Rules
 
@@ -8,27 +8,27 @@ How words, numbers, dates and writing direction reach a component, so an app in 
 
 <Rule id="LOCALE-1">**A component holds no words.** It asks for every one it shows or announces in its props, with no English default. Text written into a component fails `pnpm lint`.</Rule>
 
-<Rule id="LOCALE-2">**A word the component can’t do without is a required prop.** That is a control’s only name, or a part’s only content. A word only an option needs is required with that option.</Rule>
+<Rule id="LOCALE-2">**A word the component can't do without is a required prop.** That is a control's only name, or a part's only content. A word only an option needs is required with that option.</Rule>
 
 <Rule id="LOCALE-3">**Drawn text and names are React nodes, attributes are strings.** A message component goes straight into the first. The second is for what only an HTML attribute can hold.</Rule>
 
 <Rule id="LOCALE-4">**A message is never put together from pieces.** Where words say a value only the component knows, the prop takes a function that returns the whole message, so order and plurals belong to the translation.</Rule>
 
-<Rule id="LOCALE-5">**Numbers and dates follow the reader’s locale.** Format them with `Intl` in the locale of `ClientProvider`. Never write a separator, a currency sign’s place or a date’s order by hand.</Rule>
+<Rule id="LOCALE-5">**Numbers and dates follow the reader's locale.** Format them with `Intl` in the locale of `ClientProvider`. Never write a separator, a currency sign's place, or a date's order by hand.</Rule>
 
 <Rule id="LOCALE-6">**A right-to-left page says so twice.** `dir` on `<html>` for the styles, and the locale of `ClientProvider` for the keyboard, the popups and the charts.</Rule>
 
 <Rule id="LOCALE-7">**Styles name start and end, never left and right.** Write `margin-inline-start` and `text-align: start`. Leave out `:dir()`: build tools turn it into a list of languages, which then decides in place of `dir`.</Rule>
 
-<Rule id="LOCALE-8">**What points along the text mirrors, and what pictures the world doesn’t.** Chevrons, arrows, trails and meters turn round. Maps, code, check marks and logos stay.</Rule>
+<Rule id="LOCALE-8">**What points along the text mirrors, and what pictures the world doesn't.** Chevrons, arrows, trails, and meters turn round. Maps, code, checkmarks, and logos stay.</Rule>
 
-<Rule id="LOCALE-9">**An address, a URL or a phone number keeps its own order.** In a sentence of your own, put it in `<bdi dir="ltr">`.</Rule>
+<Rule id="LOCALE-9">**An address, a URL, or a phone number keeps its own order.** In a sentence of your own, put it in `<bdi dir="ltr">`.</Rule>
 
 <Rule id="LOCALE-10">**Leave a third more room than English needs.** Try a page with every label a third longer: labels grow or wrap, and are never cut ([ACCESS-14](../accessibility/page.mdx#ACCESS-14)). A label is abbreviated only where its full form is shown nearby.</Rule>
 
 <Rule id="LOCALE-11">**A passage in another language says its `lang`.** It sets the voice a screen reader uses, and the leading of headings. Where it also runs the other way, add `dir`.</Rule>
 
-<Rule id="LOCALE-12">**Rules about capitals and length are written for English.** Sentence case, title case and a limit in words or characters ([VOICE-5](../voice/page.mdx#VOICE-5), [VOICE-9](../voice/page.mdx#VOICE-9)) hold there. Another language keeps its own custom.</Rule>
+<Rule id="LOCALE-12">**Rules about capitals and length are written for English.** Sentence case, title case, and a limit in words or characters ([VOICE-5](../voice/page.mdx#VOICE-5), [VOICE-9](../voice/page.mdx#VOICE-9)) hold there. Another language keeps its own custom.</Rule>
 
 </Rules>
 
@@ -38,19 +38,19 @@ What to say is on [Voice](../voice/page.mdx).
 
 Where a control would have no name without a word, or a part nothing to show, TypeScript asks for it: `onRemove` needs `removeLabel`, `loading` needs `loadingText`, a range `Slider` needs `thumbLabels`. Such a word is welcome while its option is off, so an option can be conditional and its words not.
 
-The other words are optional, since the component reads without them: the figures alone in a `Carousel`’s count, the status word beside a `Badge`’s glyph, which its own text may already say. Each prop says what shows when it’s omitted, so look through them when you translate an app.
+The other words are optional, since the component reads without them: the figures alone in a `Carousel`'s count, the status word beside a `Badge`'s glyph, which its own text may already say. Each prop says what shows when it's omitted, so look through them when you translate an app.
 
 ```tsx
 <DialogClose label="Close" />
 <Chip onRemove={remove} removeLabel="Remove Oak Savanna">Oak Savanna</Chip>
 ```
 
-## Text, names and attributes
+## Text, names, and attributes
 
 | The word is | Takes | Such as |
 | --- | --- | --- |
 | Drawn as text, or names a control | A React node | `label` on `DialogClose`, `removeLabel` |
-| Held by an HTML attribute | A string | A landmark’s `label` or `aria-label`, a `placeholder`, a `roleDescription` |
+| Held by an HTML attribute | A string | A landmark's `label` or `aria-label`, a `placeholder`, a `roleDescription` |
 | Both shown and used as a value | A string | The `stops` of an ordinal `Meter`, whose active one is its value |
 
 A message component goes straight in, from a server component too:
@@ -59,7 +59,7 @@ A message component goes straight in, from a server component too:
 <DialogClose label={<Locale.Close />} />
 ```
 
-For a string with `@fairgarden/localization`, a server component awaits the message’s `.text()` and a client component calls `useText`.
+For a string with `@fairgarden/localization`, a server component awaits the message's `.text()` and a client component calls `useText`.
 
 ## Words that say a value
 
@@ -75,11 +75,11 @@ Some words say what only the component knows: what the reader typed, the page in
 />
 ```
 
-They also take plain words, which is what a server component passes, since it can’t hand a function to a client component. Where figures say enough, the function is optional and the component shows them alone: a toast’s `queueText` is “1/3” without one.
+They also take plain words, which is what a server component passes, since it can't hand a function to a client component. Where figures say enough, the function is optional and the component shows them alone: a toast's `queueText` is "1/3" without one.
 
 ## Numbers and dates
 
-Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)’s labels, a [Meter](../../feedback/meter/page.mdx)’s percentage or an [Announcement Bar](../../page/announcement-bar/page.mdx)’s end date, follow the locale of [`ClientProvider`](../../overview/installation/page.mdx#clientprovider), on the server and in the browser alike. It takes `en-US` or `en_US`, and reads one it doesn’t know as `en-US`. `useLocale()` gives it to your own parts. An email follows its `lang`.
+Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'s labels, a [Meter](../../feedback/meter/page.mdx)'s percentage, or an [Announcement Bar](../../page/announcement-bar/page.mdx)'s end date, follow the locale of [`ClientProvider`](../../overview/installation/page.mdx#clientprovider), on the server and in the browser alike. It takes `en-US` or `en_US`, and reads one it doesn't know as `en-US`. `useLocale()` gives it to your own parts. An email follows its `lang`.
 
 ## Direction
 
@@ -106,18 +106,18 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
 | | Mirrors | Stays |
 | --- | --- | --- |
 | Layout | Columns, alignment, bars at the start edge | |
-| Glyphs | Chevrons, arrows, trails | Check marks, logos |
-| Data | A `Meter`, a `Slider`, a `Chart` and its categories, time included | A `Map`’s geography |
-| Text | Sentences in the page’s language | Code, file names, addresses, URLs, phone numbers |
+| Glyphs | Chevrons, arrows, trails | Checkmarks, logos |
+| Data | A `Meter`, a `Slider`, a `Chart` and its categories, time included | A `Map`'s geography |
+| Text | Sentences in the page's language | Code, filenames, addresses, URLs, phone numbers |
 
 - **One chart can keep its plot left to right** with `plotDirection="ltr"`, in a figure that still reads right to left.
-- **An address, a URL or a phone number** already keeps its order in an `Input`, in a `tel:` `Link` and in a `Footer`’s contacts.
+- **An address, a URL, or a phone number** already keeps its order in an `Input`, in a `tel:` `Link`, and in a `Footer`'s contacts.
 - **To flip a drawing of your own** that points along the text, give it `scale: var(--fgd-mirror)`.
 - **An [Email](../../email/email/page.mdx)** takes its direction from its `lang` and mirrors by itself, and its styles name sides differently ([EMAIL-11](../email/page.mdx#EMAIL-11)).
 
 ## Letters
 
-The four webfonts are Latin, so another script shows in the reader’s own system faces. To choose one, load it and name it in the family tokens, after the Latin face:
+The four webfonts are Latin, so another script shows in the reader's own system faces. To choose one, load it and name it in the family tokens, after the Latin face:
 
 ```css
 :root {
@@ -129,11 +129,11 @@ Headings in the Arabic script have more room between their lines, by the nearest
 
 ## Words from a provider
 
-The docs engine renders a [Code Block](../../content/code-block/page.mdx), a [Demo](../../content/demo/page.mdx) and a [Types Table](../../content/types-table/page.mdx) itself, where an app can’t pass props. They take their words from `CodeBlockWordsProvider` and `TypesTableWordsProvider`, once, in the site’s layout.
+The docs engine renders a [Code Block](../../content/code-block/page.mdx), a [Demo](../../content/demo/page.mdx), and a [Types Table](../../content/types-table/page.mdx) itself, where an app can't pass props. They take their words from `CodeBlockWordsProvider` and `TypesTableWordsProvider`, once, in the site's layout.
 
 ## What the platform says
 
-Some words are the browser’s or the screen reader’s, in the reader’s own language, and the components leave those to it: a sorted column is `aria-sort`, a carousel is a list. Two come from elsewhere and may not match the page:
+Some words are the browser's or the screen reader's, in the reader's own language, and the components leave those to it: a sorted column is `aria-sort`, a carousel is a list. Two come from elsewhere and may not match the page:
 
-- `FieldError` without children shows the browser’s validation message. Pass your own.
-- Base UI puts a hidden “Dismiss” button in an open [Combobox](../../forms/combobox/page.mdx), [Autocomplete](../../forms/autocomplete/page.mdx) and [Search](../../forms/search/page.mdx) for screen readers. It can’t be renamed.
+- `FieldError` without children shows the browser's validation message. Pass your own.
+- Base UI puts a hidden "Dismiss" button in an open [Combobox](../../forms/combobox/page.mdx), [Autocomplete](../../forms/autocomplete/page.mdx), and [Search](../../forms/search/page.mdx) for screen readers. It can't be renamed.

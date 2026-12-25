@@ -1,0 +1,24 @@
+# Rule 6.20: no hyphen after an adverb in “-ly”, which already leans on what follows.
+extends: existence
+message: "Write '%s' without its hyphen: an adverb ending in 'ly' takes none."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+action:
+  name: edit
+  params: [regex, '-', ' ']
+tokens: ['[a-z]{2,}ly-[a-z]+(?!-)']
+exceptions: ['(?i:holy|tally|hurly|shilly|dilly|willy|ally|anomaly|apply|assembly|belly|billy|brotherly|bubbly|bully|burly|butterfly|chilly|comply|costly|cowardly|crumbly|cuddly|curly|daily|deadly|disorderly|doily|early|earthly|elderly|emily|family|filly|firefly|fly|friendly|frilly|ghostly|gravelly|gully|heavenly|hilly|holly|homely|hourly|italy|jelly|jolly|july|kelly|leisurely|likely|lily|lively|lonely|lovely|lowly|measly|melancholy|molly|monopoly|monthly|multiply|neighborly|oily|only|orderly|pearly|philly|polly|prickly|quarterly|rally|reply|sally|scaly|scholarly|sickly|silly|sisterly|smelly|sparkly|sprightly|stately|steely|supply|surly|timely|ugly|unfriendly|unlikely|unruly|weekly|wily|woolly|worldly|wrinkly|yearly)-[A-Za-z]+']
+tests:
+  - name: fires
+    input: A newly-planted bed in a publicly-owned lot.
+    contains:
+      - "Write 'newly-planted' without its hyphen"
+      - "Write 'publicly-owned' without its hyphen"
+  - name: clean
+    input: A newly planted bed, a family-run stall and an early-morning walk.
+    want: ''
+  - name: an adjective in ly, at the start too
+    input: |
+      Family-friendly events run all year. Early-morning walks are free, by curly-leaf kale and a prickly-pear cactus.
+    want: ''

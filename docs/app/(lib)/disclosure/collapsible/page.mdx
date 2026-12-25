@@ -1,6 +1,6 @@
 # Collapsible
 
-One thing folded away in its place, such as “Show 12 more” under a short list.
+One thing folded away in its place, such as "Show 12 more" under a short list.
 
 import { DemoCollapsibleBasic } from './demos/basic'
 
@@ -16,7 +16,7 @@ import {
 } from '@fairgarden/design/disclosure/collapsible'
 ```
 
-`defaultOpen` says whether it starts open, and counts once. To follow data that changes later, pass `open` with `onOpenChange`. Everything in the panel prints, even while it is closed, so leave out what shouldn’t. For several folds one under another, use an [Accordion](../accordion/page.mdx).
+`defaultOpen` says whether it starts open, and counts once. To follow data that changes later, pass `open` with `onOpenChange`. Everything in the panel prints, even while it is closed, so leave out what shouldn't. For several folds one under another, use an [Accordion](../accordion/page.mdx).
 
 ## Show more
 
@@ -24,15 +24,15 @@ import { DemoCollapsibleVariants } from './demos/variants'
 
 <DemoCollapsibleVariants.Title />
 
-`openLabel` takes the label’s place while the panel is open. A disabled trigger is muted.
+`openLabel` takes the label's place while the panel is open. A disabled trigger is muted.
 
 <DemoCollapsibleVariants />
 
 [See Demo](./demos/variants/)
 
-## Around a form’s fields
+## Around a form's fields
 
-It opens by itself when a field inside it fails, so that the field can take the focus. It goes by the browser’s `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
+It opens by itself when a field inside it fails, so that the field can take the focus. It goes by the browser's `invalid` event, which `form.checkValidity()` fires too. To ask whether a form is complete while someone types, without opening anything, use `form.matches(':invalid')`.
 
 ## Primary scale
 
@@ -64,7 +64,7 @@ import { DemoCollapsibleGrounds } from './demos/grounds'
 
 <Rule id="COLLAPSIBLE-1">**It is one fold, in its place.** Several in a row are an [Accordion](../accordion/page.mdx). What opens over the page is a [Popover](../../overlays/popover/page.mdx).</Rule>
 
-<Rule id="COLLAPSIBLE-2">**The label says what will show, and how much.** “Show 12 more”, never “More”. While it is open, `openLabel` says the way back: “Show less”.</Rule>
+<Rule id="COLLAPSIBLE-2">**The label says what will show, and how much.** "Show 12 more", never "More". While it is open, `openLabel` says the way back: "Show less".</Rule>
 
 <Rule id="COLLAPSIBLE-3">**The glyph comes before the label, at 16 px.** The two are one target, at least 44 px tall, with no box around it.</Rule>
 

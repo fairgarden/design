@@ -1,0 +1,21 @@
+# Rule 3.24: months and days of the week take a capital.
+extends: existence
+message: "Write '%s' with a capital: a month or a day takes one."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b'
+  - '\b(?:january|february|april|june|july|august|september|october|november|december)\b'
+tests:
+  - name: fires
+    input: |
+      We meet on tuesday in april.
+    contains:
+      - "Write 'tuesday' with a capital"
+      - "Write 'april' with a capital"
+  - name: clean
+    input: |
+      We meet on Tuesday in April, and may meet again in spring.
+    want: ''

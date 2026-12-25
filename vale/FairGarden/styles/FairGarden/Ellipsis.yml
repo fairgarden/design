@@ -1,0 +1,20 @@
+# The manual sets three spaced periods (8.80). Here it is the one character, which
+# never breaks over a line.
+extends: existence
+message: "Write '…', one character, in place of '%s'."
+link: https://design.fairgarden.org/system/typography#TYPE-11
+level: error
+nonword: true
+tokens: ['\.\.\.\.?|\.\s\.\s\.(?:\s\.)?']
+action:
+  name: replace
+  params: ['…']
+tests:
+  - name: fires
+    input: Saving... and more . . . later.
+    contains:
+      - "in place of '...'"
+      - "in place of '. . .'"
+  - name: clean
+    input: Saving… and more… later.
+    want: ''

@@ -80,7 +80,7 @@ type BadgeVariants = VariantProps<typeof badge>
 export type BadgeStatus = Status
 
 /**
- * Scales with no step-9 text ink in a light scope: a solid pill on
+ * Scales with no step 9 text ink in a light scope: a solid pill on
  * them takes the static fill (`variant="static"`: `--secondary4`,
  * `--secondary11` edge, `--primary12` label) instead.
  */
@@ -100,8 +100,8 @@ type BadgeKindProps =
   | {
       /**
        * Omitted: the outline badge (`--border-size-1-5` `--primary12` edge and
-       * label). `solid`: the pill badge, a step-9 fill of the secondary with
-       * its edge and a contrast-ink label; on a scale with no step-9 text ink
+       * label). `solid`: the pill badge, a step 9 fill of the secondary with
+       * its edge and a contrast-ink label; on a scale with no step 9 text ink
        * (pink, red, crimson, gold, ruby, tomato) it takes the static fill.
        * `static`: the static fill, a `--secondary4` fill with a
        * `--secondary11` edge and a `--primary12` label. `sticker`: a
@@ -128,11 +128,11 @@ type BadgeKindProps =
       numeric: true
     }
 
-/** Props for Badge: `span` props, `render`, the kind (variant, status or numeric) and the color axes. */
+/** Props for Badge: `span` props, `render`, the kind (variant, status, or numeric) and the color axes. */
 export type BadgeProps = useRender.ComponentProps<'span'> &
   BadgeKindProps & {
     /**
-     * Primary Radix scale: the outline, sticker and count inks. Never
+     * Primary Radix scale: the outline, sticker, and count inks. Never
      * defaulted; omitted, it inherits the scope.
      */
     primary?: BadgeVariants['primary']

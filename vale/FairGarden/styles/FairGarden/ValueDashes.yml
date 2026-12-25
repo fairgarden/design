@@ -1,0 +1,24 @@
+# Beside a value that a message fills in, a hyphen may stand for a range or a break: which one,
+# only the writer knows. Vale reads such a value as asterisks.
+extends: existence
+message: "Write '%s' beside a value as a dash: '–' in a range, '—' in a sentence."
+link: https://design.fairgarden.org/system/writing#the-marks-you-type
+level: warning
+nonword: true
+tokens:
+  - '(?<=\*{3})[^\S\n]--?\s+(?=\S)|(?<=\S)[^\S\n]--?\s+(?=\*{3})'
+tests:
+  - name: fires
+    input: |
+      Open *** - *** today
+
+      Reply - ****
+
+      **** -- away
+    contains:
+      - '1:9:FairGarden.ValueDashes'
+      - '3:6:FairGarden.ValueDashes'
+      - '5:5:FairGarden.ValueDashes'
+  - name: clean
+    input: "Open ***–*** today, for ***—***"
+    want: ''

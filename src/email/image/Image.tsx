@@ -6,7 +6,7 @@ import { altText } from '../../utils/email/image'
 import { resolve, type Read } from '../../utils/email/scope'
 import { px, radiusPx } from '../../utils/email/tokens'
 
-/** Props for Image: the picture, its size and its frame. */
+/** Props for Image: the picture, its size, and its frame. */
 export interface ImageProps {
   /** The picture, at an absolute URL a mail client can fetch. */
   src: string

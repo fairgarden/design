@@ -1,0 +1,141 @@
+# Writing style
+
+Commas, capitals, numbers, and spelling, for everything FairGarden publishes. The style is the U.S. Government's, with a few changes of our own, and a checker finds what departs from it.
+
+## Rules
+
+<Rules>
+
+<Rule id="WRITE-1">**Follow the [GPO Style Manual](https://www.govinfo.gov/gpo-style-manual).** What these pages don't settle, it does. Where they disagree with it, these pages win, and [the list below](#where-we-differ) says where.</Rule>
+
+<Rule id="WRITE-2">**FairGarden is one word, with a capital F and a capital G.** So is a possessive: "FairGarden's docs". Only code writes it another way.</Rule>
+
+<Rule id="WRITE-3">**A series of three or more takes a comma before its "and" or "or".** "Seeds, tools, and gloves". Without it, the last two read as one thing.</Rule>
+
+<Rule id="WRITE-4">**After an "s", a possessive is the apostrophe alone.** "James' plot", "the boss' key", and "the members' vote". Any other word takes "'s": "the garden's gate".</Rule>
+
+<Rule id="WRITE-5">**Write one to nine as words, and 10 and up as figures.** Where one number in a sentence is 10 or more, all of them are figures: "We planted 4 trees and 12 shrubs."</Rule>
+
+<Rule id="WRITE-6">**A measure, a sum, a time, an age, or a percentage is always a figure.** "5 feet", "$3", "6 years old". So is a count on a screen, a badge, or a button, such as "3 unread".</Rule>
+
+<Rule id="WRITE-7">**A sentence never starts with a figure.** Write the number out, or turn the sentence round. Only a label or a value that is itself a count may start with one.</Rule>
+
+<Rule id="WRITE-8">**A date is "June 5, 2026", and a time "2:30 p.m."** Write "noon" and "midnight", and no "th" after a day. A date or a time the app formats follows the reader's locale ([LOCALE-5](../localization/page.mdx#LOCALE-5)).</Rule>
+
+<Rule id="WRITE-9">**A comma or a period goes inside the closing quotation marks.** After the exact words of a label, a key, or a field it goes outside, so that nobody types it.</Rule>
+
+<Rule id="WRITE-10">**Capitals are for names.** The full name takes them, and the word that stands for it afterward doesn't: "the Garden Committee", then "the committee".</Rule>
+
+<Rule id="WRITE-11">**A prefix joins its word, and a compound follows the manual's list.** "Nonprofit", "cooperate", and "rebuild", but "self-governing". Words that modify a noun together take a hyphen before it: "a well-kept path".</Rule>
+
+<Rule id="WRITE-12">**Take the short, common word.** "Use" in place of "utilize", "before" in place of "prior to", and "for example" in place of the Latin.</Rule>
+
+<Rule id="WRITE-13">**Someone else's words stay as they were written.** Never bring a quotation, a name, a law, or an organization's own bylaws into this style.</Rule>
+
+<Rule id="WRITE-14">**Type Markdown with plain keys, and messages with the real marks.** A page turns `"` into a curly quote and `3-5` into a range as it is built. Nothing does that for a message, so type it as it should read ([the marks](#the-marks-you-type)).</Rule>
+
+</Rules>
+
+These rules are for English. Another language keeps its own custom ([LOCALE-12](../localization/page.mdx#LOCALE-12)). How FairGarden sounds, and the words for labels and errors, are on [Voice](../voice/page.mdx). The marks themselves are on [Typography](../typography/page.mdx#numerals-and-punctuation).
+
+## What the manual settles
+
+These come up most. Each is the manual's own rule, by the number it has there.
+
+{/* vale off */}
+
+| Question | Write | Not | Manual |
+| --- | --- | --- | --- |
+| A part in percent, in a sentence | 5 percent | 5% | 10.5 |
+| A decade | the 1990s | the 1990's | 8.13 |
+| A large number | 1,200 | 1200 | 12.14 |
+| A fraction in a sentence | two-thirds of the plots | 2/3 of the plots | 12.26 |
+| An "-ly" word before another | a newly planted bed | a newly-planted bed | 6.20 |
+| A unit before a noun | a 5-foot fence | a 5 foot fence | 6.15 |
+| The seasons | spring, winter | Spring, Winter | 3.24 |
+| Spelling | labeled, center, canceled | labelled, centre, cancelled | 5.2 |
+| Words with two spellings | adviser, goodbye, email | advisor, good-bye, e-mail | 5.2 |
+
+{/* vale on */}
+
+## The marks you type
+
+In Markdown and MDX, the keys of a keyboard are enough. A plug-in puts the manual's marks in their place while the page is built, and leaves code alone. In a message in Fluent, type the character the page would show, and the checker finds what you missed.
+
+| Mark | Type | The page shows | Manual |
+| --- | --- | --- | --- |
+| Quotation marks and apostrophes | `"seeds" and it's` | "seeds" and it's | 8.131 |
+| A range of figures, days, or months | `3-5`, `June 3-5` | 3-5, June 3-5 | 8.76 |
+| A range of longer dates | `May 3 - June 12` | May 3 - June 12 | Ours |
+| A break in a sentence | `the gate -- the north one` | the gate -- the north one | 8.64 |
+| Words left out, or a thing not finished | `Loading...` | Loading... | Ours |
+| By, between two sizes | `4 x 4` | 4 x 4 | 10.3 |
+| Minus | `-4 °F` | -4 °F | 10.2 |
+| A chemical formula | `CO2` | CO2 | 12.15 |
+| A number and its unit, kept on one line | `24 px`, `9 a.m.` | 24 px, 9 a.m. | 9.56 |
+
+The real character is fine in Markdown too. Only curly quotes and no-break spaces are asked for as plain keys: the page looks the same either way, and a file that holds both is hard to search.
+
+The plug-in reads the text of a page, its headings, the alt text and the title of a picture or a link, the `title`, `description`, and `alt` of a component, and the page's own title and description. It leaves everything else in the braces and attributes of a component, and all code, keys in `<kbd>`, and web and email addresses.
+
+A hyphen that belongs to a number stays: 212-555-0100, 2027-04, Section 3-5. So does one between two measures in different units, such as `2 weeks - 1 month`, which could be a range or a break. Type `--` for a break and `–` with no spaces for a range. Where the plug-in guesses wrong, a backslash keeps the key as it is, such as `3\-5` or `\"`.
+
+Name the plug-in among the remark plug-ins of whatever builds the pages. In a FairGarden docs site that is one line of `next.config.ts`:
+
+```ts
+additionalRemarkPlugins: ['@fairgarden/design/vale/remark-punctuation.mjs'],
+```
+
+`punctuate`, from the same file, does it to a string, such as a page's title in an index. Never run either over someone else's words, and never check those with the rules below ([WRITE-13](#WRITE-13)).
+
+## Title case
+
+Buttons and short field labels take a capital on the first word, the last word, and every one between, except these: "a", "an", "the", "and", "as", "at", "but", "by", "for", "if", "in", "nor", "of", "on", "or", "per", "to", and "up". The "to" before a verb keeps its capital. Everything else is in sentence case ([VOICE-9](../voice/page.mdx#VOICE-9)).
+
+## Where we differ
+
+| The manual | FairGarden | Why |
+| --- | --- | --- |
+| Three spaced periods | One ellipsis character, "…" | It never parts at the end of a line |
+| "22d" and "23d" | "22nd" and "23rd" | It is read aloud as it is said |
+| An en dash in a phone number, and in a name such as COVID–19 | A hyphen | It can be searched for, copied, and dialed |
+| No italic for stress or the title of a work | Italic for both | [Typography](../typography/page.mdx#italic-bold-and-code) sets them that way |
+| No space at an en dash | A spaced one between longer dates: May 3 – June 12 | A closed one joins only "3–June" |
+| Words for a count under 10 | Figures on a screen: "3 unread" | A figure is found at a glance, and the app fills it in |
+
+## Check your words
+
+The rules are in the package as a style for [Vale](https://vale.sh), a checker that reads Markdown, MDX, and the messages of an app in [Fluent](https://projectfluent.org). It works in an editor, in a terminal, and before a pull request is merged. Install [Vale 3.33 or later](https://docs.vale.sh/topics/installation), and write this in `.vale.ini`, at the root of the repository:
+
+```ini
+StylesPath = .vale
+Packages = node_modules/@fairgarden/design/vale/FairGarden
+```
+
+Then fetch the styles, and check a folder. Keep `.vale` out of Git.
+
+```bash
+vale sync
+vale docs
+```
+
+`GPO` holds the manual's rules, and `FairGarden` those of [Voice](../voice/page.mdx) and this page. Messages in Fluent are checked where the file or its folder is named for English, such as `en.ftl`, `en-US.ftl`, or `en/members.ftl`.
+
+| Level | Means | Such as |
+| --- | --- | --- |
+| Error | It is wrong wherever it stands | A misspelling, "FairGarden" in two words, a link that says "click here" |
+| Warning | It is wrong nearly always. Change it, or turn the rule off there | The comma of a series, a hyphen after a prefix |
+| Suggestion | A person should look | "The Board" after its full name, a number that could be a word |
+
+To turn one rule off for a whole repository, name the files and the rule at the end of `.vale.ini`, with the reason:
+
+```ini
+[*.{md,mdx}]
+# Our tables of results are read in percent.
+GPO.Percent = NO
+```
+
+- **Turn a rule off for a passage** where its words are quoted, and say no more than that: `<!-- vale off -->` before it and `<!-- vale on -->` after it. In MDX that is `{/* vale off */}`.
+- **A rule the plug-in makes needless is off in Markdown** and on in Fluent. Where a repository's pages are built without the plug-in, turn those on too, and `FairGarden.StraightMarks` and `FairGarden.PlainSpaces` off. The package's `.vale.ini` lists them.
+- **It doesn't replace a reader.** It can't tell whether a comma is needed for the sense, whether a word is a name, or whether a sentence is true. The package's own readme lists what of the manual it checks.
+

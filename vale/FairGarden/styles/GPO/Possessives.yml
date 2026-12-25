@@ -1,0 +1,20 @@
+# Rule 8.3: a word that ends in “s”, or a name that ends in its sound, takes the
+# apostrophe alone.
+extends: existence
+message: "End '%s' with the apostrophe alone: after an 's' it takes no other."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+nonword: true
+tokens: ["\\b[A-Za-z]{2,}s['’]s\\b", "\\b[A-Z][a-z]+z['’]s\\b"]
+action:
+  name: edit
+  params: [regex, "s$", ""]
+tests:
+  - name: fires
+    input: In James’s garden, and Ms. Ortiz’s.
+    contains:
+      - "End 'James’s' with the apostrophe alone"
+      - "End 'Ortiz’s' with the apostrophe alone"
+  - name: clean
+    input: In James’ garden, by the officers’ shed. It’s Anna’s.
+    want: ''

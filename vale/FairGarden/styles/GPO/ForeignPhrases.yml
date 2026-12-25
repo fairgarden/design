@@ -1,0 +1,40 @@
+# Rule 6.24: no hyphen in a foreign phrase, before a noun either.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'ad-hoc': 'ad hoc'
+  'per-capita': 'per capita'
+  'per-diem': 'per diem'
+  'per-annum': 'per annum'
+  'bona-fide': 'bona fide'
+  'prima-facie': 'prima facie'
+  'ex-officio': 'ex officio'
+  'pro-rata': 'pro rata'
+  'pro-forma': 'pro forma'
+  'pro-tem': 'pro tem'
+  'pro-bono': 'pro bono'
+  'de-facto': 'de facto'
+  'de-jure': 'de jure'
+  'vice-versa': 'vice versa'
+  'status-quo': 'status quo'
+  'quid-pro-quo': 'quid pro quo'
+  'post-mortem': 'post mortem'
+  'en-route|enroute': 'en route'
+  'in-situ': 'in situ'
+tests:
+  - name: fires
+    input: |
+      An ad-hoc committee with ex-officio members.
+    contains:
+      - "Write 'ad hoc'"
+      - "Write 'ex officio'"
+  - name: clean
+    input: |
+      An ad hoc committee with ex officio members.
+    want: ''

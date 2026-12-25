@@ -74,7 +74,7 @@ type MeterVariants = VariantProps<typeof meter>
 /** A status beside the value: `warning` ▲ "Near limit", `danger` ◆ "Over limit", `success` ●. */
 export type MeterStatus = 'success' | 'warning' | 'danger'
 
-/** Props for Meter: Base UI Meter Root props plus the kind and color axes, the label, stops, threshold and status. */
+/** Props for Meter: Base UI Meter Root props plus the kind and color axes, the label, stops, threshold, and status. */
 export type MeterProps = Omit<BaseMeter.Root.Props, 'children' | 'value'> & {
   /** The measured value, between `min` and `max`; for `ordinal`, the index of the active stop. */
   value: number
@@ -82,11 +82,11 @@ export type MeterProps = Omit<BaseMeter.Root.Props, 'children' | 'value'> & {
    * `bar` (default): an outlined 8 px track with a solid indicator. `steps`:
    * one outlined 12 px cell per unit (`max` − `min` cells). `ordinal`: a
    * 1 px track with a tick and a caps label per stop, the active stop bold,
-   * larger and pointed to. `ring`: a 2 px arc beside its value.
+   * larger, and pointed to. `ring`: a 2 px arc beside its value.
    */
   kind?: MeterVariants['kind']
   /**
-   * Primary Radix scale: track, indicator, ticks, stops and text. Never
+   * Primary Radix scale: track, indicator, ticks, stops, and text. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: MeterVariants['primary']

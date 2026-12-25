@@ -40,7 +40,7 @@ type SpecListVariants = VariantProps<typeof specList>
 /** Props for SpecList: `dl` props and the color axes. */
 export type SpecListProps = React.ComponentPropsWithRef<'dl'> & {
   /**
-   * Primary Radix scale: labels, leaders and values. Never defaulted;
+   * Primary Radix scale: labels, leaders, and values. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: SpecListVariants['primary']

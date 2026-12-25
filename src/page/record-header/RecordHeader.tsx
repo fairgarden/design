@@ -34,7 +34,7 @@ export const recordHeader = cva(styles.base, {
 
 type RecordHeaderVariants = VariantProps<typeof recordHeader>
 
-/** Props for RecordHeader: the record's name, where it sits, its status, facts, actions and tabs. */
+/** Props for RecordHeader: the record's name, where it sits, its status, facts, actions, and tabs. */
 export type RecordHeaderProps = Omit<React.ComponentPropsWithRef<'header'>, 'title'> & {
   /** The record's name: the page's heading. */
   title: React.ReactNode

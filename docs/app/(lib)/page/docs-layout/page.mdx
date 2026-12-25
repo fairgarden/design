@@ -1,6 +1,6 @@
 # Docs Layout
 
-The frame of a documentation page: the site’s header, the tree of pages, the page, and its contents.
+The frame of a documentation page: the site's header, the tree of pages, the page, and its contents.
 
 import { DemoDocsLayoutBasic } from './demos/basic'
 
@@ -12,9 +12,9 @@ import { DemoDocsLayoutBasic } from './demos/basic'
 import { DocsLayout, DocsLayoutDrawer } from '@fairgarden/design/page/docs-layout'
 ```
 
-Use it for a component library’s reference, a handbook, or a guide read out of order. An app’s pages take the [App Layout](../app-layout/page.mdx), and articles and campaigns full-width bands with the text in the middle.
+Use it for a component library's reference, a handbook, or a guide read out of order. An app's pages take the [App Layout](../app-layout/page.mdx), and articles and campaigns full-width bands with the text in the middle.
 
-Compose it from the system’s own parts:
+Compose it from the system's own parts:
 
 - `header`: a [Navigation Bar](../../navigation/navigation-bar/page.mdx) with `wide`, whose `drawer` is a `DocsLayoutDrawer`;
 - `sidebar`: a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx), which the drawer shows too;
@@ -48,7 +48,7 @@ function Contents() {
 </DocsLayout>
 ```
 
-On a site made with the docs engine, `toSidebarItems(sitemap)` from `@fairgarden/design/utils/docs` makes the sidebar’s items from the site’s own index. Pass the page’s path to the Sidebar Nav as `currentPath`, and it marks the page.
+On a site made with the docs engine, `toSidebarItems(sitemap)` from `@fairgarden/design/utils/docs` makes the sidebar's items from the site's own index. Pass the page's path to the Sidebar Nav as `currentPath`, and it marks the page.
 
 ## The frame
 
@@ -62,7 +62,7 @@ import { DemoDocsLayoutHandbook } from './demos/handbook'
 | Page | What is left. At its end it keeps room for the ⋮ that hangs off a code block: 24 px, and 44 px from 768 px. Text inside keeps the reading measure |
 | Contents | 240 px, from 1440 px. They stay in the window, and scroll by themselves when they are long |
 
-The columns are inside `--fgd-container-wide`. The layout draws the page’s one skip link, so pass `skipLabel={null}` to the Navigation Bar in its header.
+The columns are inside `--fgd-container-wide`. The layout draws the page's one skip link, so pass `skipLabel={null}` to the Navigation Bar in its header.
 
 The demo runs in a frame that is its own window, so it shows the drawer and the contents as one line. Scroll the page, and the line names the section in view. Press it, and the whole list opens. Open the full page to see the columns.
 
@@ -72,26 +72,26 @@ The demo runs in a frame that is its own window, so it shows the drawer and the 
 
 ## Thresholds
 
-The layout uses the system’s own widths, and adds none.
+The layout uses the system's own widths, and adds none.
 
 - **The sidebar starts at 1024 px** (`--fgd-nav-inline-n-above`), where the header already shows its own menu. The page is still about 620 px wide there, more than the reading measure. At 768 px it would be about 430 px.
 - **The contents start at 1440 px** (`--xl-n-above`), where three columns fit: 240 px, a page of about 800 px, and 240 px. At 1024 px the page would drop below 400 px.
 
-Below 1440 px the contents are one line under the header, which stays at the top of the window once the header has scrolled away. It is in the page’s column, so it never covers the sidebar.
+Below 1440 px the contents are one line under the header, which stays at the top of the window once the header has scrolled away. It is in the page's column, so it never covers the sidebar.
 
 ### Zero layout shift
 
-The columns, the menu Button and the line of contents are placed by CSS alone. Nothing is measured and nothing waits for scripts, so the server’s HTML is already the final frame.
+The columns, the menu Button, and the line of contents are placed by CSS alone. Nothing is measured and nothing waits for scripts, so the server's HTML is already the final frame.
 
-- **The line of contents has one fixed height.** It names the first section in the server’s HTML. Naming another one never changes its size, and its list opens over the page.
+- **The line of contents has one fixed height.** It names the first section in the server's HTML. Naming another one never changes its size, and its list opens over the page.
 - **Headings keep a `scroll-margin`**, so a link stops with them clear of the line.
 - **The sidebar scrolls to the current page inside its own column**, and in newer browsers before the page is first painted.
 
 ## The drawer
 
-`DocsLayoutDrawer` is the [Nav Drawer](../../navigation/nav-drawer/page.mdx) with the layout’s own `sidebar` in it. Put it in the Navigation Bar’s `drawer` slot, which shows its menu Button wherever the sidebar’s column is missing.
+`DocsLayoutDrawer` is the [Nav Drawer](../../navigation/nav-drawer/page.mdx) with the layout's own `sidebar` in it. Put it in the Navigation Bar's `drawer` slot, which shows its menu Button wherever the sidebar's column is missing.
 
-It fills a phone’s screen, and is a sheet of 480 px from 768 px. It opens with the focus on the current page’s link. If the window becomes wide enough for the column while it is open, it closes, and the focus moves to the same link in the sidebar.
+It fills a phone's screen, and is a sheet of 480 px from 768 px. It opens with the focus on the current page's link. If the window becomes wide enough for the column while it is open, it closes, and the focus moves to the same link in the sidebar.
 
 ## The table of contents
 
@@ -101,23 +101,23 @@ The `toc` slot takes a [Table of Contents](../../navigation/table-of-contents/pa
 
 <Rules>
 
-<Rule id="DOCS-LAYOUT-1">**It is for pages read out of order.** Code, demos and a tree of pages need all three columns. An app, an article or a campaign doesn’t.</Rule>
+<Rule id="DOCS-LAYOUT-1">**It is for pages read out of order.** Code, demos, and a tree of pages need all three columns. An app, an article, or a campaign doesn't.</Rule>
 
-<Rule id="DOCS-LAYOUT-2">**Its edges are the header’s.** The logo stands over the sidebar, and the search ends where the contents do, at every width.</Rule>
+<Rule id="DOCS-LAYOUT-2">**Its edges are the header's.** The logo stands over the sidebar, and the search ends where the contents do, at every width.</Rule>
 
 <Rule id="DOCS-LAYOUT-3">**All the navigation is in the drawer, or all of it is inline.** Both change at one threshold, so no window shows the sidebar and the menu Button together.</Rule>
 
-<Rule id="DOCS-LAYOUT-4">**The line of contents is the page’s one sticky bar.** The header scrolls away. The line names the section in view, so a reader always knows where they are.</Rule>
+<Rule id="DOCS-LAYOUT-4">**The line of contents is the page's one sticky bar.** The header scrolls away. The line names the section in view, so a reader always knows where they are.</Rule>
 
 <Rule id="DOCS-LAYOUT-5">**Marking a place never moves a line.** The sidebar and the contents keep room for every entry in bold.</Rule>
 
-<Rule id="DOCS-LAYOUT-6">**The gutter at the page’s end is for the ⋮ alone.** Text, code and demos stop before it.</Rule>
+<Rule id="DOCS-LAYOUT-6">**The gutter at the page's end is for the ⋮ alone.** Text, code, and demos stop before it.</Rule>
 
-<Rule id="DOCS-LAYOUT-7">**On paper only the page is left.** The skip link, the columns, the drawer and the line of contents don’t print. The header prints as its logo.</Rule>
+<Rule id="DOCS-LAYOUT-7">**On paper only the page is left.** The skip link, the columns, the drawer, and the line of contents don't print. The header prints as its logo.</Rule>
 
 </Rules>
 
-See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server’s HTML is the final layout) and [TYPE-8](../../system/typography/page.mdx#TYPE-8) (how wide running text is).
+See also [OVERLAY-2](../../system/overlays/page.mdx#OVERLAY-2) (one bar at the top of the window), [BUILD-8](../../overview/building/page.mdx#BUILD-8) (the server's HTML is the final layout) and [TYPE-8](../../system/typography/page.mdx#TYPE-8) (how wide running text is).
 
 ## API Reference
 

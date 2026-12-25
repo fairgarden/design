@@ -9,7 +9,7 @@
 A Material Symbols Rounded UI icon, drawn as inline SVG in `currentColor`
 (FILL 0) at its tier's calibrated weight. The one FILL 1 instance,
 `circle`, is a selection mark only and must always travel with a second
-cue (a bar, a weight change, an edge change or a word): state is never
+cue (a bar, a weight change, an edge change, or a word): state is never
 shown by fill alone.
 
 **Icon Props:**
@@ -110,7 +110,7 @@ type IconName =
 
 ### IconProps
 
-Props for Icon: SVG props (without `children`, `color`, `fill` and `size`), the size tier, the name and the weight state.
+Props for Icon: SVG props (without `children`, `color`, `fill`, and `size`), the size tier, the name, and the weight state.
 
 ```typescript
 type IconProps = Omit<React.SVGProps<SVGSVGElement>, 'children' | 'color' | 'fill' | 'size'> &

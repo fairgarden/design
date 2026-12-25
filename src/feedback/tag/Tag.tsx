@@ -35,7 +35,7 @@ export const tag = cva(styles.base, {
 
 type TagVariants = VariantProps<typeof tag>
 
-/** Props for Tag: `span` props, `render`, the link target, the icon and the color axes. */
+/** Props for Tag: `span` props, `render`, the link target, the icon, and the color axes. */
 export type TagProps = useRender.ComponentProps<'span'> & {
   /** Makes the tag a link to its topic; it renders an `<a>` and gains the link states. */
   href?: string

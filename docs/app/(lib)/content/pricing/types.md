@@ -6,8 +6,8 @@
 
 ### Pricing
 
-The pricing module. Inline, menu and sale prices hold a `PricingPrice`
-(and, for a sale, a `PricingStruck` and a `PricingSave`); pass
+The pricing module. Inline, menu, and sale prices hold a `PricingPrice`
+(and for a sale a `PricingStruck` and a `PricingSave`); pass
 `render={<span />}` inside running text. A tier set holds a
 `PricingTierList` of `PricingTier`s; a matrix a `PricingMatrix`. Close a
 tier set or matrix with `PricingAsOf`. Show the unit and period with
@@ -18,7 +18,7 @@ every price, never mark a sale with red alone, and never hide fees.
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | kind\*    | `PricingKind`                                                                                                                                                                                                                                                                                                                                      | -       | Required. `inline`: "From $49" in running text, figure bold. `menu`: a&#xA;mono figure on its own line or at a leader row's end. `sale`:&#xA;the struck original in `--role-muted`, the current price bold, then&#xA;"Save $300" as a word. `tiers`: 2–4 plans as faced cards, stacked, as&#xA;columns from 1024 px of container. `matrix`: rows × columns of prices&#xA;in a table, one block per row below 360 px of container. |
-| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: prices, strikes, frames and checks. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                     |
+| primary   | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: prices, strikes, frames, and checks. Never&#xA;defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                                                                                                                    |
 | secondary | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: the tier Radio's selection (`--role-select`) and&#xA;the badge. Never defaulted.                                                                                                                                                                                                                                                                                                                           |
 
 ### PricingAction
@@ -33,7 +33,7 @@ The figure, in data numerals: bold in body text (inline, sale), mono
 
 ### PricingAsOf
 
-The provenance line, "Prices as of 1 Sep 2026 (short URL)": `typeCaption`
+The provenance line, "Prices as of September 1, 2026 (short URL)": `typeCaption`
 after a tier set or matrix, on screen and in print.
 
 ### PricingCell
@@ -48,7 +48,7 @@ A matrix value cell; its `label` repeats the column header in the block form.
 
 ### PricingCents
 
-Optional retail cents as a superscript at 60%, never below `--font-size-0`.
+Optional retail cents as a superscript at 60 percent, never below `--font-size-0`.
 
 ### PricingChoice
 
@@ -74,7 +74,7 @@ The feature list, in full under each tier. Omit excluded features; never strike 
 The price matrix: a table (rows by species or size × retail and
 wholesale columns) with `--role-rule` row rules and a `line-double-hair`
 total rule above the `tfoot` (the minimum order). Author `thead`,
-`tbody` and `tfoot`; use `PricingCell` with a `label` so each value keeps
+`tbody`, and `tfoot`; use `PricingCell` with a `label` so each value keeps
 its column name when rows become blocks below 360 px of container.
 
 **PricingMatrix Props:**
@@ -85,13 +85,13 @@ its column name when rows become blocks below 360 px of container.
 
 ### PricingPeriod
 
-The period or unit, e.g. "/ month", after a thin space the part adds; on
+The period or unit, such as "/ month", after a thin space the part adds; on
 the figure's line, `typeCaption` in a tier.
 
 ### PricingPrice
 
 One price, a `data` element: `PricingQualifier` ("From"), `PricingCurrency`,
-`PricingAmount`, `PricingCents` and `PricingPeriod`, in the locale's
+`PricingAmount`, `PricingCents`, and `PricingPeriod`, in the locale's
 order (author the spaces). Kept on one line.
 
 **PricingPrice Props:**
@@ -99,11 +99,11 @@ order (author the spaces). Kept on one line.
 | Prop  | Type               | Default | Description                                                                                            |
 | :---- | :----------------- | :------ | :----------------------------------------------------------------------------------------------------- |
 | label | `React.ReactNode`  | -       | Words for assistive technology only, read before the price: "Now" for&#xA;the current price of a sale. |
-| value | `string \| number` | -       | The machine-readable amount, e.g. `"49.00"`; written as the `data` element's `value`.                  |
+| value | `string \| number` | -       | The machine-readable amount, such as `"49.00"`; written as the `data` element's `value`.               |
 
 ### PricingQualifier
 
-The qualifier, e.g. "From": regular weight, before the figure.
+The qualifier, such as "From": regular weight, before the figure.
 
 ### PricingSave
 
@@ -179,7 +179,7 @@ type PricingAsOfProps = useRender.ComponentProps<'p'>;
 
 ### PricingCellProps
 
-Props for PricingCell: `td` props, `render` and the column name.
+Props for PricingCell: `td` props, `render`, and the column name.
 
 ```typescript
 type PricingCellProps = React.ClassAttributes<HTMLTableDataCellElement> &
@@ -221,7 +221,7 @@ type PricingKind = 'inline' | 'menu' | 'sale' | 'tiers' | 'matrix';
 
 ### PricingMatrixProps
 
-Props for PricingMatrix: `table` props, `render` and the scroll region's name.
+Props for PricingMatrix: `table` props, `render`, and the scroll region's name.
 
 ```typescript
 type PricingMatrixProps = React.ClassAttributes<HTMLTableElement> &
@@ -239,7 +239,7 @@ type PricingPartProps = useRender.ComponentProps<'span'>;
 
 ### PricingPriceProps
 
-Props for PricingPrice: `data` props, `render` and the hidden label.
+Props for PricingPrice: `data` props, `render`, and the hidden label.
 
 ```typescript
 type PricingPriceProps = React.ClassAttributes<HTMLDataElement> &
@@ -249,7 +249,7 @@ type PricingPriceProps = React.ClassAttributes<HTMLDataElement> &
 
 ### PricingProps
 
-Props for Pricing: `div` props, `render`, the kind and the color axes.
+Props for Pricing: `div` props, `render`, the kind, and the color axes.
 
 ```typescript
 type PricingProps = React.ClassAttributes<HTMLDivElement> &
@@ -315,7 +315,7 @@ type PricingProps = React.ClassAttributes<HTMLDivElement> &
 
 ### PricingStruckProps
 
-Props for PricingStruck: `s` props, `render` and the hidden label.
+Props for PricingStruck: `s` props, `render`, and the hidden label.
 
 ```typescript
 type PricingStruckProps = React.ClassAttributes<HTMLElement> &
@@ -357,7 +357,7 @@ type PricingTierNameProps = useRender.ComponentProps<'h3'>;
 
 ### PricingTierProps
 
-Props for PricingTier: list-item props, `render`, `recommended` and the badge word.
+Props for PricingTier: list-item props, `render`, `recommended`, and the badge word.
 
 ```typescript
 type PricingTierProps =

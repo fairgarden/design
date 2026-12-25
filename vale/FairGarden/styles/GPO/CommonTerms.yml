@@ -1,0 +1,93 @@
+# Rules 3.4 to 3.7 and the list of chapter 4: a term everybody knows is still no name,
+# and takes no capital inside a sentence: “the internet”, “the executive branch”, “the 21st
+# century”, “the Obama administration”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '(?<=[a-z,;]\s)Executive\sBranch\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'executive branch'
+  '(?<=[a-z,;]\s)Legislative\sBranch\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'legislative branch'
+  '(?<=[a-z,;]\s)Judicial\sBranch\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'judicial branch'
+  '(?<=[a-z,;]\s)Grand\sJury\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'grand jury'
+  '(?<=[a-z,;]\s)Electoral\sCollege\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'electoral college'
+  '(?<=[a-z,;]\s)Civil\sDefense\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'civil defense'
+  '(?<=[a-z,;]\s)Cold\sWar\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'cold war'
+  '(?<=[a-z,;]\s)National\sAnthem\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'national anthem'
+  '(?<=[a-z,;]\s)Political\sAction\sCommittee\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'political action committee'
+  '(?<=[a-z,;]\s)Savings\sBond\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'savings bond'
+  '(?<=[a-z,;]\s)Savings\sBonds\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'savings bonds'
+  '(?<=[a-z,;]\s)Space\sShuttle\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'space shuttle'
+  '(?<=[a-z,;]\s)Space\sStation\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'space station'
+  '(?<=[a-z,;]\s)White\sPaper\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'white paper'
+  '(?<=[a-z,;]\s)Baby\sBoomer\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'baby boomer'
+  '(?<=[a-z,;]\s)Baby\sBoomers\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'baby boomers'
+  '(?<=[a-z,;]\s)New\sWorld\sOrder\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'new world order'
+  '(?<=[a-z,;]\s)Free\sWorld\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'free world'
+  '(?<=[a-z,;]\s)Church\sand\sState\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'church and state'
+  '(?<=[a-z,;]\s)Civil\sService\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'civil service'
+  '(?<=[a-z,;]\s)Home\sPage\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'home page'
+  '(?<=[a-z,;]\s)High\sDefinition\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'high definition'
+  '(?<=[a-z,;]\s)Special\sAgent\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'special agent'
+  '(?<=[a-z,;]\s)(?<!Olympic\s)Gold\sMedal\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'gold medal'
+  '(?<=[a-z,;]\s)(?<!Olympic\s)Gold\sMedals\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'gold medals'
+  '(?<=[a-z,;]\s)Budget\sMessage\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'budget message'
+  '(?<=[a-z,;]\s)Armed\sServices\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'armed services'
+  '(?<=[a-z,;]\s)Flag\sCode\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'flag code'
+  '(?<=[a-z,;]\s)Civil\sCode\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'civil code'
+  '(?<=[a-z,;]\s)Tax\sCredit\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'tax credit'
+  '(?<=[a-z,;]\s)Daylight\sSaving\sTime\b(?!\s[A-Z])(?=[^\n]*[.?!])': 'daylight saving time'
+  '(?<=[a-z,;]\s)Internet\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'internet'
+  '(?<=[a-z,;]\s)Web\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'web'
+  '(?<=\b(?:an?|any|the|your|our|their|his|her|every|each|by|via|send|sends|sent|this|that)\s)(?<!React\s)Email\b(?![''’]s|\s[A-Z])(?=[^\n]*[.?!])': 'email'
+  '(?<=\b(?:an?|any|the|your|our|their|his|her|every|each|by|via|send|sends|sent|this|that)\s)(?<!React\s)Emails\b(?![''’]s|\s[A-Z])(?=[^\n]*[.?!])': 'emails'
+  '(?<=[a-z,;]\s)(?<!America\s)Online\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'online'
+  '(?<=[a-z,;]\s)Millennials\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'millennials'
+  '(?<=[a-z,;]\s)Gentile\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'gentile'
+  '(?<=[a-z,;]\s)Easterner\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'easterner'
+  '(?<=[a-z,;]\s)Southerner\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'southerner'
+  '(?<=[a-z,;]\s)Northerner\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'northerner'
+  '(?<=[a-z,;]\s)Westerner\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'westerner'
+  '(?<=[a-z,;]\s)Easterners\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'easterners'
+  '(?<=[a-z,;]\s)Southerners\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'southerners'
+  '(?<=[a-z,;]\s)Northerners\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'northerners'
+  '(?<=[a-z,;]\s)Westerners\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'westerners'
+  '(?<=[a-z,;]\s)Bicentennial\b(?!\s(?:of|[A-Z\d]))(?=[^\n]*[.?!])': 'bicentennial'
+  '\b(?:World\sWide\sWeb)\b': 'world wide web'
+  '(?<=[a-z,;]\s)SPAM\b': 'spam'
+  '(?<=\bRoman\s)Numerals?\b': 'numerals'
+  '\barabic\snumerals?|Arabic\sNumerals?\b': 'Arabic numerals'
+  '(?<=\b(?:\d+(?:st|d|nd|rd|th))\s)Century\b': 'century'
+  '(?<=\b(?:19|20)\d\d\s)Census\b(?!\sof\b)': 'census'
+  '\bMorse\sCode\b': 'Morse code'
+  '\b[Cc]atch\s22\b': 'catch-22'
+  '(?<=\bGI\s)Bill\s[Oo]f\s[Rr]ights\b|(?<=\bGI\s)Bill\b': 'bill|bill of rights'
+  '(?<=[a-z,;]\s)Gospel(?=\s(?:music|singer|choir)\b)': 'gospel'
+  '\bIrish\sPotato(?=(?:es)?\b)': 'Irish potato'
+  '\b[Aa]\sMarine\b(?!\s(?:Corps|[A-Z]))': 'a marine'
+  '(?<=\bHeimlich\s)Maneuver\b': 'maneuver'
+  '(?<=\b(?:Truman|Eisenhower|Nixon|Carter|Reagan|Bush|Clinton|Obama)\s)Doctrine\b': 'doctrine'
+  '(?<=\b(?:Roosevelt|Truman|Eisenhower|Kennedy|Johnson|Nixon|Ford|Carter|Reagan|Bush|Clinton|Obama|Trump|Biden)\s)Administration\b': 'administration'
+tests:
+  - name: fires
+    input: |
+      They read on the Internet about the Obama Administration, the Cold War, and the 21st Century. Send an Email to the Executive Branch.
+    contains:
+      - "Write 'internet'"
+      - "Write 'administration'"
+      - "Write 'cold war'"
+      - "Write 'century'"
+      - "Write 'email'"
+      - "Write 'executive branch'"
+  - name: clean
+    input: |
+      Internet access is free. The Internet of Things and the Web Content Accessibility Guidelines are names. The Food and Drug Administration agreed, and the executive branch did.
+    want: ''
+  - name: a label in title case is no sentence
+    input: |
+      Browse the Web
+    want: ''

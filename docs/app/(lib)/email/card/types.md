@@ -7,7 +7,7 @@
 ### Card
 
 The Card in email: a self-contained item among peers, in the web
-Card's kinds, face, edges, rhythm and inks, resolved in the card's own
+Card's kinds, face, edges, rhythm, and inks, resolved in the card's own
 scope. `CardTitleLink` is its one link.
 
 What email can't do: the title link's hit area doesn't stretch over the
@@ -27,7 +27,7 @@ web's `render` (the element) and `--card-frame` hook are not taken.
 | faced     | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Adds the face (a nested `white` Ground on a page ground, a `paper`&#xA;light island inside a field or the night band) and its&#xA;`--role-edge` edge. Editorial only. Default `false`: the open card.                                                                                                                        |
 | kind      | `'editorial' \| 'block' \| 'entry'`                                                                                                                                                                                                                                                                                                        | -       | Editorial (default): open (bare) by default; `faced` adds the face and edge.                                                                                                                                                                                                                                                 |
 | lead      | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | The single lead card of a grid. On the web it turns horizontal from&#xA;a 944 px `card-grid` (viewport fallback 1024 px) and stacks below;&#xA;an email never reaches that width, so the lead card stacks as any&#xA;card does. Editorial only. Default `false`.                                                             |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the card and its face: text, rules and edges.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                   |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple'`                                                                                                                               | -       | Primary Radix scale for the card and its face: text, rules, and edges.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                  |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow'` | -       | Secondary Radix scale for the card and its face: the accents, such as&#xA;the title link's hover underline. Never defaulted; omitted, it inherits&#xA;the scope.                                                                                                                                                             |
 | disabled  | `boolean`                                                                                                                                                                                                                                                                                                                                  | -       | Unavailable (a sold-out event, a closed appeal): body in `--role-muted`,&#xA;a `line-dotted-fine` edge, the footer removed; the photo is untouched&#xA;and nothing fades. As on the web, the title link keeps its own&#xA;`--primary12`; a title without a link turns `--role-muted`. Say why in&#xA;words. Default `false`. |
 | children  | `React.ReactNode`                                                                                                                                                                                                                                                                                                                          | -       | The parts, in order: `CardMedia`, `CardKicker`, `CardTitle`, `CardMeta`, `CardBody`, `CardFooter`; plain children are fine.                                                                                                                                                                                                  |
@@ -45,7 +45,7 @@ Two to four lines of `typeBodyUi` in `--primary12` (`--role-muted` on a disabled
 ### CardFooter
 
 The action row: a sm outline Button or a standalone
-Link, `--size-px-2` apart, centred in a block card. Below 480 px it
+Link, `--size-px-2` apart, centered in a block card. Below 480 px it
 stacks and its links fill the row, as the web's does in a card narrower
 than 360 px. Removed while the card is `disabled`.
 
@@ -68,7 +68,7 @@ The kicker above the title: a category in `typeLabel` caps in `--primary12`.
 ### CardMedia
 
 Photo or drawing: an email `Image` (or an `<img>`), whose `src`, `alt`,
-`width` and `height` the card frames. Flush when first in a faced card; inset in a block
+`width`, and `height` the card frames. Flush when first in a faced card; inset in a block
 card; the square at the start edge of an entry card. The web's `figure`
 is not kept: the Card lays the photo out as a row of its own.
 
@@ -167,7 +167,7 @@ type CardMediaProps = {
 
 ### CardMetaProps
 
-Props for CardMeta: the date, format and place.
+Props for CardMeta: the date, format, and place.
 
 ```typescript
 type CardMetaProps = { children?: React.ReactNode };
@@ -175,7 +175,7 @@ type CardMetaProps = { children?: React.ReactNode };
 
 ### CardProps
 
-Props for Card: the kind, face, state and color axes of the web Card.
+Props for Card: the kind, face, state, and color axes of the web Card.
 
 ```typescript
 type CardProps = (
@@ -184,7 +184,7 @@ type CardProps = (
   | { kind: 'entry'; faced?: undefined; lead?: undefined }
 ) & {
   /**
-   * Primary Radix scale for the card and its face: text, rules and edges.
+   * Primary Radix scale for the card and its face: text, rules, and edges.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?:

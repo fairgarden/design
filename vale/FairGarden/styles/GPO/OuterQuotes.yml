@@ -1,0 +1,20 @@
+# Rules 8.131 and 8.141: quotation marks alternate, double, single, and double, so the outer ones
+# are double.
+extends: existence
+message: "Use double marks for the quotation in %s."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![“\w])‘[^‘’\n]{2,}’(?!\w)(?<!“[^”\n]*)'
+  - '(?<![\w"“''’])''(?=[A-Za-z])(?!(?:tis|twas|til|em|cause|n|phone|round|bout)\b)[^''"\n]{2,80}(?<=\S)''(?!\w)(?<!(?:\A|[\s(])"[^"\n]*)'
+tests:
+  - name: fires
+    input: Choose 'Save changes' to keep it, and ‘Close’ to leave.
+    contains:
+      - "quotation in 'Save changes'"
+      - "quotation in ‘Close’"
+  - name: clean
+    input: Choose “Save”, or "the 'late' list", in the gardeners' shed.
+    want: ''

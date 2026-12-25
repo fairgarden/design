@@ -7,7 +7,7 @@
 ### Alert
 
 The inline status block: start bar, status glyph (custom shape with
-its inner mark), word lead, message and optional action, on the page
+its inner mark), word lead, message, and optional action, on the page
 ground with no fill.
 
 `role` defaults to `status` (polite) and to `alert` for danger;
@@ -23,13 +23,13 @@ Renders nothing when `status` is missing, or when there is neither a
 | action      | `React.ReactNode` | -       | An optional action, normally a Retry Button (`variant="outline"`, `size="md"`).                                                         |
 | status      | `AlertStatus`     | -       | Required (no default). Optional in the type only so a bare&#xA;`<Alert />` compiles; without it nothing renders.                        |
 | statusLabel | `React.ReactNode` | -       | What the glyph says, for assistive technology: the status word&#xA;("Error"). Pass `null` only when the words beside it already say it. |
-| title       | `React.ReactNode` | -       | The `typeRunin` word lead, e.g. "Couldn't load." It runs into the message.                                                              |
+| title       | `React.ReactNode` | -       | The `typeRunin` word lead, such as "Couldn't load." It runs into the message.                                                           |
 
 ## Additional Types
 
 ### AlertProps
 
-Props for Alert: `div` props (without `title`), `render`, the status, lead, action and color axes.
+Props for Alert: `div` props (without `title`), `render`, the status, lead, action, and color axes.
 
 ```typescript
 type AlertProps = Omit<useRender.ComponentProps<'div', {}, HTMLProps>, 'title'> &

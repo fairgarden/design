@@ -91,18 +91,18 @@ const portraitSizes: Record<Exclude<ProfileKind, 'team'>, AvatarSize> = {
   bio: 'lg',
 }
 
-/** Props for Profile: `div` props, `render`, the kind and the color axes. */
+/** Props for Profile: `div` props, `render`, the kind, and the color axes. */
 export type ProfileProps = useRender.ComponentProps<'div'> & {
   /**
-   * Required. `byline`: inline, a 32 px portrait, "By Name" and the date
-   * joined by "·". `author`: the end-of-article block, portrait → serif
+   * Required. `byline`: inline, a 32 px portrait, "By Name", and the
+   * date, joined by "·". `author`: the end-of-article block, portrait → serif
    * name → description. `bio`: portrait at the start (64 px, 128 px from
    * 768 px of container) beside the heading and body, even on phones.
    * `team`: a grid of square photos with names and roles.
    */
   kind: ProfileKind
   /**
-   * Primary Radix scale: rings, frames, initials and text. Never
+   * Primary Radix scale: rings, frames, initials, and text. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: ProfileVariants['primary']
@@ -114,11 +114,11 @@ export type ProfileProps = useRender.ComponentProps<'div'> & {
 }
 
 /**
- * The profile module. A byline holds `ProfilePortrait`, `ProfileName` and
+ * The profile module. A byline holds `ProfilePortrait`, `ProfileName`, and
  * `ProfileDate`; an author block `ProfilePortrait`, `ProfileName`,
  * `ProfileBio`; a bio row `ProfilePortrait` and `ProfileDetails` (name,
  * role, bio, links); a team `ProfileTeam` of `ProfileMember`s, each with a
- * `ProfileTeamPhoto`, `ProfileName` and `ProfileRole`. Use real portraits
+ * `ProfileTeamPhoto`, `ProfileName`, and `ProfileRole`. Use real portraits
  * or initials; never overlay names on photos, never dim former members.
  */
 export function Profile(props: ProfileProps) {
@@ -148,8 +148,8 @@ export type ProfilePortraitProps = AvatarProps
 
 /**
  * The portrait: an Avatar sized by the kind (byline 32 px, author 40 px,
- * bio 64 px stepping to 128 px from 768 px of container), with its ring,
- * taking the module's `primary` and `secondary` unless given its
+ * bio 64 px stepping to 128 px from 768 px of container), with its ring.
+ * It takes the module's `primary` and `secondary` unless given its
  * own. Compose `AvatarImage` (empty alt where the name is adjacent) and
  * `AvatarFallback` (1–2 initials) inside; the fallback keeps the spacing.
  */
@@ -189,7 +189,7 @@ export function ProfileTeamPhoto(props: ProfileTeamPhotoProps) {
 /** Props for ProfileDetails: `div` props and `render`. */
 export type ProfileDetailsProps = useRender.ComponentProps<'div'>
 
-/** The bio row's text column beside the portrait: name, role, bio and links. */
+/** The bio row's text column beside the portrait: name, role, bio, and links. */
 export function ProfileDetails(props: ProfileDetailsProps) {
   const { render, ref, className, ...rest } = props
   return useRender({
@@ -204,7 +204,7 @@ export function ProfileDetails(props: ProfileDetailsProps) {
 export type ProfileNameProps = useRender.ComponentProps<'h3'>
 
 /**
- * The name in `--primary12`: `typeItemhead` for the author block, bio row
+ * The name in `--primary12`: `typeItemhead` for the author block, bio row,
  * and team, `typeBodyUi` at `--font-weight-6` in a byline ("By Name").
  * Renders `<h3>`, or `<span>` in a byline. Wrap a `ProfileNameLink` inside
  * to link the profile.
@@ -229,7 +229,7 @@ export type ProfileNameLinkProps = Omit<LinkProps, 'kind'>
 
 /**
  * The profile's one link, inside `ProfileName`: a title Link whose hit
- * area stretches over the member (or the whole profile). Hover, focus and
+ * area stretches over the member (or the whole profile). Hover, focus, and
  * press underline the name; the item draws the focus ring.
  */
 export function ProfileNameLink(props: ProfileNameLinkProps) {

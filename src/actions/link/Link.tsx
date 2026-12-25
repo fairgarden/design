@@ -73,7 +73,7 @@ export interface LinkProps
    */
   externalLabel?: React.ReactNode
   /**
-   * With `kind="nav"`: a list link (nav-panel, footer, drawer and breadcrumb
+   * With `kind="nav"`: a list link (nav-panel, footer, drawer, and breadcrumb
    * lists), whose hover is `--role-link-hover` color only, plus the
    * `--border-size-1-5` `--role-accent` underline where that ink is
    * `--primary12`. Without it, `nav` is bare navigation text (bar and

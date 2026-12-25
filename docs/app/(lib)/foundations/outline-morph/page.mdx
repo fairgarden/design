@@ -1,6 +1,6 @@
 # Outline Morph
 
-The focus ring of a trigger grows into the frame of what it opens, and shrinks back onto the trigger as that closes. It is on by default in every component that opens a framed popup, dialog or drawer.
+The focus ring of a trigger grows into the frame of what it opens, and shrinks back onto the trigger as that closes. It is on by default in every component that opens a framed popup, dialog, or drawer.
 
 import { DemoOutlineMorphBasic } from './demos/basic'
 
@@ -17,32 +17,32 @@ import {
 } from '@fairgarden/design/foundations/outline-morph'
 ```
 
-You don’t have to do anything to get it, and most apps never import it. Import it only for a popup of your own.
+You don't have to do anything to get it, and most apps never import it. Import it only for a popup of your own.
 
 ## Where it runs
 
-- **Select:** the trigger’s ring or field edge grows into the list.
-- **Combobox, Autocomplete and Search** (the boxed, ruled and docked fields): the box’s ring grows into the suggestions. The ring stays while you type, since focus never leaves the input.
-- **Menu:** the ring, edge or box of `MenuTrigger` grows into the popup. So does every menu built on Menu: the Menubar’s menus, the Toolbar’s “…”, the Breadcrumb’s “…”, and the menu of a Code Block, which grows out of its hanging ⋮ tab.
-- **Popover:** a panel or a definition. Its tail, if it has one, comes out of the frame’s edge last.
+- **Select:** the trigger's ring or field edge grows into the list.
+- **Combobox, Autocomplete, and Search** (the boxed, ruled, and docked fields): the box's ring grows into the suggestions. The ring stays while you type, since focus never leaves the input.
+- **Menu:** the ring, edge, or box of `MenuTrigger` grows into the popup. So does every menu built on Menu: the Menubar's menus, the Toolbar's "…", the Breadcrumb's "…", and the menu of a Code Block, which grows out of its hanging ⋮ tab.
+- **Popover:** a panel or a definition. Its tail, if it has one, comes out of the frame's edge last.
 - **Section Bar:** the Jump to panel.
-- **Table of Contents:** the contents bar’s panel.
-- **Dialog and Alert Dialog:** the trigger’s ring or edge grows into the panel, or into the full-screen sheet on phones. An Alert Dialog opened from inside a Dialog grows from its trigger there.
-- **Nav Drawer and the docs drawer:** the menu Button’s ring grows into the side sheet, or into the full sheet on phones.
+- **Table of Contents:** the contents bar's panel.
+- **Dialog and Alert Dialog:** the trigger's ring or edge grows into the panel, or into the full-screen sheet on phones. An Alert Dialog opened from inside a Dialog grows from its trigger there.
+- **Nav Drawer and the docs drawer:** the menu Button's ring grows into the side sheet, or into the full sheet on phones.
 
-## Where it doesn’t run
+## Where it doesn't run
 
 - **Tooltip and Preview Card:** they open as the pointer passes, like hints, so a morph would be noise.
 - **Context Menu:** it opens at the pointer, and its trigger is a region with no edge.
 - **Navigation Menu panels:** a panel joins the bar and has no edge at its top, so there is no whole frame to grow into. They open and change at once.
-- **Toasts:** nothing on the page opens them, and they come in from the window’s edge.
+- **Toasts:** nothing on the page opens them, and they come in from the window's edge.
 - **Dialogs with no trigger and no `source`, or over the solid cover.** See [Dialogs and sheets](#dialogs-and-sheets).
 - **Submenus:** they open as the pointer passes over their row, which has no edge to grow from.
 - **A Menu opened by pointing at it,** and moving between the open menus of a Menubar.
 
 ## Turning it off
 
-Pass `morph={false}` to the component, and what it opens appears at once. Select, Combobox, Autocomplete, Search, Menu, Popover, Dialog, Alert Dialog, Nav Drawer, Breadcrumb, Section Bar, `ToolbarMore` and the Table of Contents bar all take it. Menubar takes it for all its menus, and `MenubarMenu` for one. The Search Dialog takes it too, for its own morph.
+Pass `morph={false}` to the component, and what it opens appears at once. Select, Combobox, Autocomplete, Search, Menu, Popover, Dialog, Alert Dialog, Nav Drawer, Breadcrumb, Section Bar, `ToolbarMore`, and the Table of Contents bar all take it. Menubar takes it for all its menus, and `MenubarMenu` for one. The Search Dialog takes it too, for its own morph.
 
 To turn it off for a whole app or part of a page, set `--fgd-outline-morph: none`. It inherits, so on `:root` it covers everything, the Search Dialog too. A component without a `morph` prop, such as the Code Block, takes it through its `className` or anything around it.
 
@@ -68,13 +68,13 @@ import { DemoOutlineMorphComponents } from './demos/components'
 
 <DemoOutlineMorphComponents.Title />
 
-Opened from the keyboard, the morph starts on the focus ring. Opened by pointer, where no ring shows, it starts on the trigger’s own edge:
+Opened from the keyboard, the morph starts on the focus ring. Opened by pointer, where no ring shows, it starts on the trigger's own edge:
 
-- a boxed trigger’s edge, in its own color;
-- a solid Button’s box, in its fill;
+- a boxed trigger's edge, in its own color;
+- a solid Button's box, in its fill;
 - for a trigger with no edge (a text Button, a bare glyph, a menubar item), the box where its ring would be, in its ink.
 
-A frame grows from there to the popup’s own, and changes its radius, color and weight on the way. The popup’s contents are revealed inside it at the same pace. When it lands, the popup’s border takes its place, so nothing changes on screen.
+A frame grows from there to the popup's own, and changes its radius, color and weight on the way. The popup's contents are revealed inside it at the same pace. When it lands, the popup's border takes its place, so nothing changes on screen.
 
 Closing runs the other way, and lands where focus ends up: on the ring when focus comes back with one, and otherwise on the edge, as after a click outside.
 
@@ -94,15 +94,15 @@ Combobox, Autocomplete and Search open as you type, and there the list has to ke
 - **The first open after the field takes focus morphs,** even when typing caused it.
 - **After that, typing is instant.** What it opens and closes does so at once.
 - **What you close yourself morphs back onto the ring:** Escape, a choice, a click outside.
-- **Filtering doesn’t morph.** An open list grows and shrinks with its results by itself.
+- **Filtering doesn't morph.** An open list grows and shrinks with its results by itself.
 
 ## Dialogs and sheets
 
-Dialogs and sheets travel further, so they take a little longer: `--fgd-duration-expand-surface` (400 ms) to open and `--fgd-duration-collapse-surface` (240 ms) to close, on the same curve. The frame is drawn over the whole window rather than beside a trigger, and it thickens from the ring’s 2 px to the panel’s 3 px early on.
+Dialogs and sheets travel further, so they take a little longer: `--fgd-duration-expand-surface` (400 ms) to open and `--fgd-duration-collapse-surface` (240 ms) to close, on the same curve. The frame is drawn over the whole window rather than beside a trigger, and it thickens from the ring's 2 px to the panel's 3 px early on.
 
-A sheet has no edge where it meets the side of the window. There the frame runs just past the side, so its edge leaves the screen instead of vanishing. A side sheet’s frame ends on its one inner edge, and a full-screen sheet’s just outside all four.
+A sheet has no edge where it meets the side of the window. There the frame runs just past the side, so its edge leaves the screen instead of vanishing. A side sheet's frame ends on its one inner edge, and a full-screen sheet's just outside all four.
 
-**What opened it.** A dialog can be opened by something that isn’t its trigger, such as a submit button that asks first, or a menu’s item. Pass that control as its `source`, and the dialog grows from there; for an item, pass the menu’s button.
+**What opened it.** A dialog can be opened by something that isn't its trigger, such as a submit button that asks first, or a menu's item. Pass that control as its `source`, and the dialog grows from there; for an item, pass the menu's button.
 
 **When there is no morph.** With neither a trigger nor a `source`, a dialog opens and closes at once. That goes for one whose trigger has left the page, and for one opened through a `handle` from elsewhere. So does a Dialog with the solid `cover` from 768 px up, because the cover hides the trigger straight away. The Search Dialog grows as an [Expanding Box](../expanding-box/page.mdx) instead.
 
@@ -117,7 +117,7 @@ A popup with a tail, such as a Popover with `PopoverArrow`, keeps it while it mo
 - `sourceRef` on the trigger, and `targetRef` on the popup;
 - `frameRef` on an `OutlineMorphFrame`, beside the popup, inside the element that places both. In Base UI that is the Positioner. The frame then moves with the popup and takes no room.
 
-Pass the popup’s open state as `open`. For a field whose ring shows on any focus, pass `ring: 'focus-within'` too.
+Pass the popup's open state as `open`. For a field whose ring shows on any focus, pass `ring: 'focus-within'` too.
 
 While the frame draws, the popup carries `data-outline-morph`. Its CSS has to answer: the border takes the color of the face, since the frame draws the edge, and a transition of its own is turned off.
 
@@ -128,9 +128,9 @@ While the frame draws, the popup carries `data-outline-morph`. Its CSS has to an
 }
 ```
 
-**A dialog, or anything that isn’t placed beside its trigger.** Render the `OutlineMorphFrame` inside an `OutlineMorphLayer`, after the popup in its portal, and pass `surface: true` for the longer durations. A side of the popup without a border has to meet the window’s edge, or the morph doesn’t run.
+**A dialog, or anything that isn't placed beside its trigger.** Render the `OutlineMorphFrame` inside an `OutlineMorphLayer`, after the popup in its portal, and pass `surface: true` for the longer durations. A side of the popup without a border has to meet the window's edge, or the morph doesn't run.
 
-**A tail.** Put `tailSourceRef` on the popup’s own tail, and `tailRef` on an `OutlineMorphTail` after the frame that holds the same drawing. That copy is placed over the tail and is given its `data-side`, so rotate it as you rotate the tail. Draw its line in `currentColor` and fill it with `var(--fgd-outline-morph-tail-fill)`. Hide the popup’s own tail while `data-outline-morph` is set.
+**A tail.** Put `tailSourceRef` on the popup's own tail, and `tailRef` on an `OutlineMorphTail` after the frame that holds the same drawing. That copy is placed over the tail and is given its `data-side`, so rotate it as you rotate the tail. Draw its line in `currentColor` and fill it with `var(--fgd-outline-morph-tail-fill)`. Hide the popup's own tail while `data-outline-morph` is set.
 
 ## System
 
@@ -138,15 +138,15 @@ While the frame draws, the popup carries `data-outline-morph`. Its CSS has to an
 
 <Rule id="OUTLINE-MORPH-1">**It runs where a press or a key opens a framed surface.** What opens on hover, or from a control that has left the page, appears at once.</Rule>
 
-<Rule id="OUTLINE-MORPH-2">**It starts and ends on the control’s own outline.** That is the focus ring where one shows, or else the control’s edge. A close lands where focus goes.</Rule>
+<Rule id="OUTLINE-MORPH-2">**It starts and ends on the control's own outline.** That is the focus ring where one shows, or else the control's edge. A close lands where focus goes.</Rule>
 
-<Rule id="OUTLINE-MORPH-3">**The control and the page don’t change while it runs.** The frame is drawn on top of them. The control’s rest, hover and focus styles stay, and nothing moves aside.</Rule>
+<Rule id="OUTLINE-MORPH-3">**The control and the page don't change while it runs.** The frame is drawn on top of them. The control's rest, hover and focus styles stay, and nothing moves aside.</Rule>
 
 <Rule id="OUTLINE-MORPH-4">**The line is crisp in every frame.** The frame moves and grows in whole pixels, and is never scaled. Where the two ends differ in weight it steps once, never through a fraction.</Rule>
 
-<Rule id="OUTLINE-MORPH-5">**A popup has no entrance of its own.** Give it no transition beside the morph, and none for when the morph doesn’t run.</Rule>
+<Rule id="OUTLINE-MORPH-5">**A popup has no entrance of its own.** Give it no transition beside the morph, and none for when the morph doesn't run.</Rule>
 
-<Rule id="OUTLINE-MORPH-6">**It never holds up typing.** The morph doesn’t touch the input, so no key is delayed or dropped. Once a list has opened, what typing opens and closes happens at once.</Rule>
+<Rule id="OUTLINE-MORPH-6">**It never holds up typing.** The morph doesn't touch the input, so no key is delayed or dropped. Once a list has opened, what typing opens and closes happens at once.</Rule>
 
 </Rules>
 
@@ -160,7 +160,7 @@ import { TypesOutlineMorph, TypesOutlineMorphAdditional } from './types'
 
 <TypesOutlineMorph.useOutlineMorph />
 
-### OutlineMorphFrame, OutlineMorphTail, OutlineMorphLayer and canOutlineMorph
+### OutlineMorphFrame, OutlineMorphTail, OutlineMorphLayer, and canOutlineMorph
 
 <TypesOutlineMorph.OutlineMorphFrame />
 

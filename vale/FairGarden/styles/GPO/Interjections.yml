@@ -1,0 +1,21 @@
+# Rules 3.60, 8.88 and 8.89: “O” before a name is a capital, and “oh” within a
+# sentence is not.
+extends: existence
+message: "Change the case of '%s': 'O' before a name, and 'oh' within a sentence."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z],\s)Oh\b'
+  - '(?<=[a-z,]\s)o\s(?=(?:Lord|God|Canada|Captain|King|Queen|Israel|come)\b)'
+tests:
+  - name: fires
+    input: |
+      But, Oh, how the roses grew.
+    contains:
+      - "case of 'Oh'"
+  - name: clean
+    input: |
+      But, oh, how the roses grew. Oh, look. Sail on, O Ship of State!
+    want: ''

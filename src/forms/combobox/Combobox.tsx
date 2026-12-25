@@ -146,7 +146,7 @@ type ComboboxChipsProps<Multiple extends boolean | undefined> = Multiple extends
     }
   : { removeLabel?: Words<[label: string]> }
 
-/** Props for Combobox: Base UI Combobox.Root props plus the options, rows and color axes. */
+/** Props for Combobox: Base UI Combobox.Root props plus the options, rows, and color axes. */
 export type ComboboxProps<Multiple extends boolean | undefined = false> =
   ComboboxOwnProps<Multiple> &
     ComboboxLoadingProps &
@@ -187,7 +187,7 @@ type ComboboxOwnProps<Multiple extends boolean | undefined> = RootProps<Multiple
   className?: string
   /** The box face becomes a nested `white` scope; patterned grounds only. */
   plate?: boolean
-  /** Primary Radix scale: edge, value, icons, chips and focus ring. Never defaulted. */
+  /** Primary Radix scale: edge, value, icons, chips, and focus ring. Never defaulted. */
   primary?: ComboboxVariants['primary']
   /** Secondary Radix scale. Unused at rest; the danger scale while invalid. */
   secondary?: ComboboxVariants['secondary']

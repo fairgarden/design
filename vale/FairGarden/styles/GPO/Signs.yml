@@ -1,0 +1,27 @@
+# Rule 10.3: the signs +, −, ±, × and ÷ are closed up against the figures beside
+# them, as in “4×4 miles” and “20,000±5,000”. In Markdown remark-punctuation closes them.
+extends: existence
+message: "Close up '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+scope: text
+ignorecase: false
+nonword: true
+action:
+  name: edit
+  params: ['regex', ' ', '']
+tokens:
+  - '(?<![\w.])\d+(?:[.,]\d+)*[''"′″]?(?:\s×\s?|×\s)\d+(?:[.,]\d+)*'
+  - '(?<=[\s(])(?<!\d\s)[+−±]\s\d+(?:[.,]\d+)*(?!\w)'
+  - '\*{3}\s×\s?\*{3,}'
+tests:
+  - name: fires
+    input: |
+      A bed of 4 × 8 feet, plus or minus ± 2.
+    contains:
+      - "Close up '4 × 8'"
+      - "Close up '± 2'"
+  - name: clean
+    input: |
+      A bed of 4×8 feet, ±2.
+    want: ''

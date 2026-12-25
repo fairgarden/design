@@ -25,11 +25,11 @@ import { JoinCrew } from './JoinCrew'
 export const DemoBasic = createDemo(import.meta.url, JoinCrew, { name: 'Basic', slug: 'basic' })
 ```
 
-Its words come from the same `CodeBlockWordsProvider` as a [Code Block](../code-block/page.mdx#words)’s.
+Its words come from the same `CodeBlockWordsProvider` as a [Code Block](../code-block/page.mdx#words)'s.
 
 ## One file
 
-With one file, the actions are in the header: the TS | JS switch, copy, and copy a link. On a phone they fold into one ⋮ button. A link to a demo’s file goes to the demo.
+With one file, the actions are in the header: the TS | JS switch, copy, and copy a link. On a phone they fold into one ⋮ button. A link to a demo's file goes to the demo.
 
 ## Variants
 
@@ -49,7 +49,7 @@ import { DemoDemoCollapsible } from './demos/collapsible'
 
 <DemoDemoCollapsible.Title />
 
-With `collapse`, the code shows only a part of itself until the reader presses “Show all *n* lines”, as a [collapsible Code Block](../code-block/page.mdx#collapsible-window) does. Comments in the source choose the part: `// @focus-start` and `// @focus-end`, or a highlighted run.
+With `collapse`, the code shows only a part of itself until the reader presses "Show all *n* lines", as a [collapsible Code Block](../code-block/page.mdx#collapsible-window) does. Comments in the source choose the part: `// @focus-start` and `// @focus-end`, or a highlighted run.
 
 <DemoDemoCollapsible collapse />
 
@@ -61,7 +61,7 @@ import { DemoDemoError } from './demos/error'
 
 <DemoDemoError.Title />
 
-When code that runs live fails, its message shows across the top of the preview. It is the engine’s `error` for the variant, reported through `CodeControllerContext`. Here the demo’s `ClientProvider` reports one, and the button clears it.
+When code that runs live fails, its message shows across the top of the preview. It is the engine's `error` for the variant, reported through `CodeControllerContext`. Here the demo's `ClientProvider` reports one, and the button clears it.
 
 <DemoDemoError />
 
@@ -73,10 +73,10 @@ import { DemoDemoFramed } from './demos/framed'
 
 <DemoDemoFramed.Title />
 
-`renderPreview`, a prop of `DemoFrame`, wraps or replaces what the preview shows. It is called with the component. This site’s demos of whole pages use it to show the component in a frame that is its own window, with “Full page” under it.
+`renderPreview` is a prop of `DemoFrame` that wraps or replaces what the preview shows. It is called with the component. This site's demos of whole pages use it to show the component in a frame that is its own window, with "Full page" under it.
 
 - It is a function, so pass it from a client component that wraps `DemoFrame`.
-- To run edge to edge, cancel the preview’s inset with `margin: calc(-1 * var(--demo-inset))`.
+- To run edge to edge, cancel the preview's inset with `margin: calc(-1 * var(--demo-inset))`.
 - The preview is drawn once, so a frame loads its page once.
 
 <DemoDemoFramed frame />
@@ -85,7 +85,7 @@ import { DemoDemoFramed } from './demos/framed'
 
 ## Phone width
 
-Pass `phone` to a demo whose layout changes on a phone, and its bar gets a “Phone Width” toggle (the words’ `phone`). Pressed, the preview narrows to 360 px, so a component that follows its own width shows its phone layout, and so does an email or a page in a frame. It shows from 768 px of window. A site that gives no `phone` word shows no toggle.
+Pass `phone` to a demo whose layout changes on a phone, and its bar gets a "Phone Width" toggle (the words' `phone`). Pressed, the preview narrows to 360 px, so a component that follows its own width shows its phone layout, and so does an email or a page in a frame. It shows from 768 px of window. A site that gives no `phone` word shows no toggle.
 
 ```mdx
 <DemoStepperSignup phone />
@@ -93,7 +93,7 @@ Pass `phone` to a demo whose layout changes on a phone, and its bar gets a “Ph
 
 ## How it loads
 
-The component is in the server’s HTML and stays as it is when the code loads. So it keeps its state, its focus and whatever it has loaded. `DemoLoading` draws the code section in its final size, with its buttons disabled, until `DemoContent` has loaded. `DemoLazy` is `DemoContent` in a chunk of its own.
+The component is in the server's HTML and stays as it is when the code loads. So it keeps its state, its focus and whatever it has loaded. `DemoLoading` draws the code section in its final size, with its buttons disabled, until `DemoContent` has loaded. `DemoLazy` is `DemoContent` in a chunk of its own.
 
 A variant with no component has no preview. For a content of your own, `useDemo().resetFocus()` sends the focus to just before the preview, so the next Tab enters it.
 
@@ -103,19 +103,19 @@ A variant with no component has no preview. For a content of your own, `useDemo(
 
 <Rule id="DEMO-1">**What runs above is what the source below says.** The preview is the component itself, never a picture of it, and the code is all of what draws it.</Rule>
 
-<Rule id="DEMO-2">**One frame holds the preview and its code.** The preview is on the page’s ground, with 32 px around it and 16 px between its parts. The frame is 1 px with 8 px corners, and a 1 px rule parts the two.</Rule>
+<Rule id="DEMO-2">**One frame holds the preview and its code.** The preview is on the page's ground, with 32 px around it and 16 px between its parts. The frame is 1 px with 8 px corners, and a 1 px rule parts the two.</Rule>
 
-<Rule id="DEMO-3">**Two or more variants are one Select in the preview’s top-start corner.** The preview changes at once and the code 350 ms later, while the page holds still around the Select.</Rule>
+<Rule id="DEMO-3">**Two or more variants are one Select in the preview's top-start corner.** The preview changes at once and the code 350 ms later, while the page holds still around the Select.</Rule>
 
 <Rule id="DEMO-4">**A demo whose layout changes on a phone has the Phone Width toggle.** Every component with container rules has one, and every email.</Rule>
 
-<Rule id="DEMO-5">**An error never moves the preview or the code.** It lies across the preview’s top edge, in the danger ink with a 2 px danger edge, and is an alert that a screen reader says.</Rule>
+<Rule id="DEMO-5">**An error never moves the preview or the code.** It lies across the preview's top edge, in the danger ink with a 2 px danger edge, and is an alert that a screen reader says.</Rule>
 
-<Rule id="DEMO-6">**On paper the preview prints whole, and the code in full.** The Select prints as its variant’s name, and an error above the preview.</Rule>
+<Rule id="DEMO-6">**On paper the preview prints whole, and the code in full.** The Select prints as its variant's name, and an error above the preview.</Rule>
 
 </Rules>
 
-See also [CODE-BLOCK-3](../code-block/page.mdx#CODE-BLOCK-3) (the header never grows) and [BUILD-12](../../overview/building/page.mdx#BUILD-12) (a part isn’t finished without its demos).
+See also [CODE-BLOCK-3](../code-block/page.mdx#CODE-BLOCK-3) (the header never grows) and [BUILD-12](../../overview/building/page.mdx#BUILD-12) (a part isn't finished without its demos).
 
 ## API Reference
 

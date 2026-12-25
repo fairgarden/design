@@ -1,0 +1,31 @@
+# Rules 8.54, 13.72, and 15.19: two notes in a row are parted by a space, not a comma.
+extends: existence
+message: "Part the notes in '%s' with a space."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+scope: raw
+tokens:
+  - '\[\^[\w-]+\](?:,\s?)?\[\^[\w-]+\](?!:)'
+  - '[¹²³⁴-⁹]+,\s?[¹²³⁴-⁹]+'
+tests:
+  - name: fires
+    input: |
+      It is shown twice.[^1],[^2] It is counted.[^3][^4]
+      
+      [^1]: One.
+      [^2]: Two.
+      [^3]: Three.
+      [^4]: Four.
+    contains:
+      - "in '[^1],[^2]'"
+      - "in '[^3][^4]'"
+  - name: clean
+    input: |
+      It is shown twice.[^1] [^2] Then it is counted.[^3]
+      
+      [^1]: One.
+      [^2]: Two.
+      [^3]: Three.
+    want: ''

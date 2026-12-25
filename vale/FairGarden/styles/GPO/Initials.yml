@@ -1,0 +1,20 @@
+# Rule 9.7: the initials of a name are set without a space, as in “J.F. Kennedy”,
+# and an initial takes a period.
+extends: existence
+message: "Close up the initials in '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b[A-Z]\.\s(?:[A-Z]\.\s?)+(?=[A-Z][a-z])'
+tests:
+  - name: fires
+    input: |
+      Read W. E. B. Du Bois.
+    contains:
+      - "initials in 'W. E. B. '"
+  - name: clean
+    input: |
+      Read W.E.B. Du Bois and Harry S. Truman.
+    want: ''

@@ -18,18 +18,18 @@ import { borderPx, px, sizePx, spaceMargin } from '../../utils/email/tokens'
 import { typeNarrow, typePrint, typeSize, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 
-/** Props for SpecGrid: the color axes, the accessible name, the column count and the items. */
+/** Props for SpecGrid: the color axes, the accessible name, the column count, and the items. */
 export interface SpecGridProps {
-  /** Primary Radix scale: rules, labels, icons and values. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: rules, labels, icons, and values. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused; the sheet carries no accents. Never defaulted. */
   secondary?: RadixScale
-  /** Accessible name for the grid, e.g. "At a glance", when no heading labels it. */
+  /** Accessible name for the grid, such as "At a glance", when no heading labels it. */
   label?: string
   /**
    * Columns at the email's width (email only: an email has no container
-   * queries). `2` (default): the web's grid in a 360–768 px container, the
-   * email's column or a field in it. `1`: a grid in a container under
+   * queries). `2` (default): the web's grid in a 360–768 px container, which is
+   * the email's column or a field in it. `1`: a grid in a container under
    * 360 px, such as one column of a Columns row (it prints 1-up too,
    * where the web's prints 2-up). Either way the cells stack below 480 px.
    */
@@ -39,7 +39,7 @@ export interface SpecGridProps {
   children?: React.ReactNode
 }
 
-/** Props for SpecGridItem: the label, an optional icon, the estimate flag and the value. */
+/** Props for SpecGridItem: the label, an optional icon, the estimate flag, and the value. */
 export interface SpecGridItemProps {
   /** The caps label (`typeLabel`); author it in sentence case. */
   label: React.ReactNode
@@ -238,7 +238,7 @@ function Cell(props: {
       }) as React.CSSProperties,
     typeNarrow('bodyUi', readers.light)
   )
-  // The icon, centred in the label's line as the flex row centres it.
+  // The icon, centered in the label's line as the flex row centers it.
   const iconOffset = (line: string | number | undefined) => `calc((${line} - ${px(glyphPx.inline)}) / 2)`
   const glyph = icon
     ? (() => {

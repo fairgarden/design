@@ -86,11 +86,11 @@ const FigureContext = React.createContext<FigureContextValue>({
 })
 FigureContext.displayName = 'FigureContext'
 
-/** Props for Figure: `figure` props and the kind, frame, caption-placement and color axes. */
+/** Props for Figure: `figure` props and the kind, frame, caption-placement, and color axes. */
 export type FigureProps = React.ComponentPropsWithRef<'figure'> & {
   /**
    * `photo` (default): an editorial photo, `--radius-2-25`, the caption
-   * right-flush below it. `technical`: a chart, diagram or drawing, square,
+   * right-flush below it. `technical`: a chart, diagram, or drawing, square,
    * the caption left-aligned below it with the label on its own line.
    * `plate`: a specimen plate on a nested `white` face over a fine dot
    * grid, framed in the face's `--role-edge`; a two-ink chart may sit on it
@@ -105,7 +105,7 @@ export type FigureProps = React.ComponentPropsWithRef<'figure'> & {
    */
   sideCaption?: boolean
   /**
-   * Primary Radix scale: caption, label, credit and frames. Never
+   * Primary Radix scale: caption, label, credit, and frames. Never
    * defaulted; omitted, it inherits the scope.
    */
   primary?: FigureVariants['primary']
@@ -144,7 +144,7 @@ export function Figure(props: FigureProps) {
 export type FigureMediaProps = React.ComponentPropsWithRef<'div'>
 
 /**
- * The media box: an `img`, `svg` or chart. Photos fill the column;
+ * The media box: an `img`, `svg`, or chart. Photos fill the column;
  * technical figures keep their native width and never scale up. A
  * decorative photo (empty `alt`) is left out of print. On a plate it is the
  * nested `white` face, which takes the figure's `primary` and `secondary`.
@@ -173,7 +173,7 @@ export function FigureMedia(props: FigureMediaProps) {
 export type FigureCaptionProps = React.ComponentPropsWithRef<'figcaption'> & {
   /**
    * The label, before the caption: "Fig. 3", or "Figure 001" in menus,
-   * specimen sets and product sheets; for a crop, "Figure 001 (detail)".
+   * specimen sets, and product sheets; for a crop, "Figure 001 (detail)".
    */
   label?: React.ReactNode
   /** The credit, in the same run: "Photo: Name / Program" (`typeSmall`). */

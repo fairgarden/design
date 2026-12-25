@@ -28,7 +28,7 @@ interface SectionHeaderCommonProps {
    * (an item head, not a section head).
    */
   level?: 'band' | 'module'
-  /** Primary Radix scale: the eyebrow, lede, module heading and rules. Never defaulted; omitted, it inherits the band or field. */
+  /** Primary Radix scale: the eyebrow, lede, module heading, and rules. Never defaulted; omitted, it inherits the band or field. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the band heading and kicker (`--role-heading`), the "See all" underline (`--role-accent`) and its hover ink. Never defaulted. */
   secondary?: RadixScale
@@ -54,7 +54,7 @@ type SectionHeaderKindProps =
       number?: never
     }
   | {
-      /** `trailed`: a display-serif kicker over the heading, both centred. */
+      /** `trailed`: a display-serif kicker over the heading, both centered. */
       kind: 'trailed'
       /** The kicker: `typeKicker` in `--role-heading`, a section head. */
       kicker: React.ReactNode
@@ -62,7 +62,7 @@ type SectionHeaderKindProps =
       number?: never
     }
   | {
-      /** `scene`: heading, lede and pill, all centred. */
+      /** `scene`: heading, lede and pill, all centered. */
       kind: 'scene'
       eyebrow?: never
       kicker?: never
@@ -71,14 +71,14 @@ type SectionHeaderKindProps =
   | {
       /** `technical`: a mono section number and a caps label with a colon, over a rule. */
       kind: 'technical'
-      /** The section number, e.g. "03", in `typeData`. */
+      /** The section number, such as "03", in `typeData`. */
       number: React.ReactNode
       /** The label, in `typeLabel` caps; the colon is added. */
       eyebrow: React.ReactNode
       kicker?: never
     }
 
-/** Props for SectionHeader: the kind with its parts, the level and the color axes of the web SectionHeader. */
+/** Props for SectionHeader: the kind with its parts, the level, and the color axes of the web SectionHeader. */
 export type SectionHeaderProps = SectionHeaderCommonProps & SectionHeaderKindProps
 
 type Width = keyof Responsive<number>
@@ -116,24 +116,24 @@ const both = (value: (width: Width) => number): Responsive<number> => ({ wide: v
 /** `--fgd-space-eyebrow-rule` and `--fgd-space-eyebrow-content`. */
 const eyebrowRule = 14
 const eyebrowContent = 19
-/** The trail kicker's row: the trail art's 56 px height, the kicker centred in it. */
+/** The trail kicker's row: the trail art's 56 px height, the kicker centered in it. */
 const trailRow = 56
 
 /**
  * The opener of an email section: eyebrow → heading → lede →
- * action, in the web SectionHeader's builds, inks and type, resolved in the
+ * action, in the web SectionHeader's builds, inks, and type, resolved in the
  * header's own scope. Gaps are the web's visual gaps: email clients
  * don't trim text boxes, so each margin takes off the half-leading the web
  * trims, and the header's first and last lines keep theirs (a few px more
  * space above and below than on the web).
  *
  * `trailed` drops its `ornament-trail` (dashed SVG art email clients don't
- * all show): the kicker sits centred over the heading in the trail's row.
+ * all show): the kicker sits centered over the heading in the trail's row.
  * Left out: `anchored` (the sticker drawing and its halo set on the cap
  * height) and `topic` (the Tag has no email twin). The heading row's
  * "See all" at `--lg-n-above` is a page-frame rule an email never reaches;
  * its arrow keeps its rest weight on hover. Dropped: `render`, the `div`
- * props and `seeAll.render` (no Base UI in email).
+ * props, and `seeAll.render` (no Base UI in email).
  *
  * In print (section-header.module.css) the header is kept whole and with
  * what follows, the parts print black at their print sizes; "See all" drops its arrow and its 44 px row and prints "Label
@@ -215,7 +215,7 @@ export function SectionHeader(props: SectionHeaderProps) {
       </>
     )
   } else if (kind === 'trailed') {
-    // The kicker centred in the trail's row, the heading --size-px-8-5 below the row.
+    // The kicker centered in the trail's row, the heading --size-px-8-5 below the row.
     const part = textPart('kicker', '--role-heading')
     headingAbove = both((width) => sizePx['8-5'] - trim(headingRole, width, light).top)
     top = (

@@ -1,6 +1,6 @@
 # App Layout
 
-The frame of an app’s page: the site’s header, the app’s pages in a sidebar, and the page beside it.
+The frame of an app's page: the site's header, the app's pages in a sidebar, and the page beside it.
 
 import { DemoAppLayoutBasic } from './demos/basic'
 
@@ -12,7 +12,7 @@ import { DemoAppLayoutBasic } from './demos/basic'
 import { AppLayout, AppLayoutDrawer } from '@fairgarden/design/page/app-layout'
 ```
 
-Compose it from the system’s own parts:
+Compose it from the system's own parts:
 
 - `header`: a [Navigation Bar](../../navigation/navigation-bar/page.mdx) with `wide`, whose `drawer` is an `AppLayoutDrawer`;
 - `sidebar`: a [Sidebar Nav](../../navigation/sidebar-nav/page.mdx), which the drawer shows too;
@@ -42,12 +42,12 @@ It adds the skip link itself. It stands on the page ground around it, or on the 
 
 | The page is | Frame |
 | --- | --- |
-| One of an app’s: a list, a form, a record, an editor, a document people act on | App Layout |
-| A step on the way somewhere: signing in, agreeing, confirming | App Layout with `width="step"`, no `sidebar` and no `drawer` |
-| Documentation: code blocks, demos and a tree of pages, read out of order | [Docs Layout](../docs-layout/page.mdx) |
-| A site’s: a home page, an article, a campaign | Neither: a [Navigation Bar](../../navigation/navigation-bar/page.mdx), full-width bands and a [Footer](../footer/page.mdx) |
+| One of an app's: a list, a form, a record, an editor, a document people act on | App Layout |
+| A step on the way somewhere: signing in, agreeing, confirming | App Layout with `width="step"`, no `sidebar`, and no `drawer` |
+| Documentation: code blocks, demos, and a tree of pages, read out of order | [Docs Layout](../docs-layout/page.mdx) |
+| A site's: a home page, an article, a campaign | Neither: a [Navigation Bar](../../navigation/navigation-bar/page.mdx), full-width bands, and a [Footer](../footer/page.mdx) |
 
-The two layouts share their columns, widths and drawer. They differ in the margin: the Docs Layout keeps more room at the page’s end, for the ⋮ of its many code blocks. An app’s page has the same margin on both sides.
+The two layouts share their columns, widths, and drawer. They differ in the margin: the Docs Layout keeps more room at the page's end, for the ⋮ of its many code blocks. An app's page has the same margin on both sides.
 
 Give a page the `sidebar` only if the sidebar lists it, or lists the page it is under. Without a sidebar leave out the `drawer` too, so no menu opens on nothing.
 
@@ -57,7 +57,7 @@ import { DemoAppLayoutWorkspace } from './demos/workspace'
 
 <DemoAppLayoutWorkspace.Title />
 
-From 1024 px the sidebar is a column of 240 px that stays in the window and scrolls by itself. Below that, the same `SidebarNav` is in the drawer, which the header’s menu Button opens. The demo runs in a frame that is its own window, so it shows the drawer. Open the full page to see the sidebar.
+From 1024 px the sidebar is a column of 240 px that stays in the window and scrolls by itself. Below that, the same `SidebarNav` is in the drawer, which the header's menu Button opens. The demo runs in a frame that is its own window, so it shows the drawer. Open the full page to see the sidebar.
 
 <DemoAppLayoutWorkspace frame="scroll" />
 
@@ -73,7 +73,7 @@ The margin at each side of the page is `--fgd-page-safe-margin`:
 | From 768 px | 32 px |
 | From 1024 px | 40 px |
 
-Something can hang in it, such as the ⋮ menu off a document’s frame in the demo above. The mark itself always fits. Its tap area stays 44 px wide: it fills the margin and takes the rest from what it hangs on. [File Tabs](../../navigation/file-tabs/page.mdx) do this by themselves: they read the property, and their tabs stop short of the ⋮. A control of your own that hangs there can do the same:
+Something can hang in it, such as the ⋮ menu off a document's frame in the demo above. The mark itself always fits. Its tap area stays 44 px wide: it fills the margin and takes the rest from what it hangs on. [File Tabs](../../navigation/file-tabs/page.mdx) do this by themselves: they read the property, and their tabs stop short of the ⋮. A control of your own that hangs there can do the same:
 
 ```css
 /* The control, past the end of what it belongs to. */
@@ -92,7 +92,7 @@ Something can hang in it, such as the ⋮ menu off a document’s frame in the d
 }
 ```
 
-The Navigation Bar and the drawer take the same margin inside the layout, so the logo is over the page’s edge at every width. The layout also keeps clear of what a phone held sideways draws over the sides of its screen.
+The Navigation Bar and the drawer take the same margin inside the layout, so the logo is over the page's edge at every width. The layout also keeps clear of what a phone held sideways draws over the sides of its screen.
 
 ## A step on the way
 
@@ -122,7 +122,7 @@ An app that needs another width sets `--fgd-page-width` on the layout, by `style
 <AppLayout style={{ '--fgd-page-width': 'calc(60 * var(--fgd-rem))' } as React.CSSProperties} …>
 ```
 
-In a router’s nested layouts, the frame is shared and only the page knows how wide it is. Give the layout the widest, and let a narrower page keep to a width of its own. The three are tokens too: `--fgd-container-step`, `--fgd-container-text` and `--fgd-container-editor`.
+In a router's nested layouts, the frame is shared and only the page knows how wide it is. Give the layout the widest, and let a narrower page keep to a width of its own. The three are tokens too: `--fgd-container-step`, `--fgd-container-text`, and `--fgd-container-editor`.
 
 ```css
 .textPage {
@@ -160,7 +160,7 @@ While the next page is on its way, pass what stands in for it as `pending`: its 
 
 The page being left stays under it, out of sight and out of reach (`inert`). Whoever turns back finds what they had typed, and is where they were. Type a phone number in the demo, follow a link, and follow the first one again.
 
-The `footer` goes out of sight until the page is there. A menu or a dialog that the old page opened is drawn outside it, so close it as the link in it is followed. The system’s own menus do.
+The `footer` goes out of sight until the page is there. A menu or a dialog that the old page opened is drawn outside it, so close it as the link in it is followed. The system's own menus do.
 
 <DemoAppLayoutPending frame="scroll" />
 
@@ -180,9 +180,9 @@ const goTo = (href: string) => {
 <AppLayout pending={moving && next ? <PageSkeleton page={next} /> : undefined} …>
 ```
 
-**The layout** looks after the focus. A link followed in the page goes out of reach with it, so the focus goes to `main`, without scrolling, and Tab goes on from there into the next page. A link in the sidebar keeps the focus, and so does anything the reader has moved to meanwhile. Reading out the new page’s title is the router’s to do, as Next.js does.
+**The layout** looks after the focus. A link followed in the page goes out of reach with it, so the focus goes to `main`, without scrolling, and Tab goes on from there into the next page. A link in the sidebar keeps the focus, and so does anything the reader has moved to meanwhile. Reading out the new page's title is the router's to do, as Next.js does.
 
-If only one of the two pages has a `toc`, pass the next one’s while it loads, or a stand-in for it: the title sits right under it.
+If only one of the two pages has a `toc`, pass the next one's while it loads, or a stand-in for it: the title sits right under it.
 
 ## What a page can read
 
@@ -190,13 +190,13 @@ The layout sets these for anything inside it. Each is a length.
 
 | Property | What it is |
 | --- | --- |
-| `--fgd-page-safe-margin` | The margin at each side of the page. The Navigation Bar, the drawer and File Tabs read it too |
+| `--fgd-page-safe-margin` | The margin at each side of the page. The Navigation Bar, the drawer, and File Tabs read it too |
 | `--fgd-page-width` | How wide the page can be. Yours to set |
-| `--fgd-page-header` | How far down the header ends. With a Navigation Bar of one row: 63 px, and 71 px from 1024 px. Without a `header`: 1 px. Inside a page ground of your own, such as the body’s, 1 px more |
+| `--fgd-page-header` | How far down the header ends. With a Navigation Bar of one row: 63 px, and 71 px from 1024 px. Without a `header`: 1 px. Inside a page ground of your own, such as the body's, 1 px more |
 | `--fgd-page-pinned` | How much is pinned at the top of the window: the line of contents, or 0. Something `sticky` in the page starts under it |
 | `--fgd-page-start` | How far down the window a page begins |
 
-CSS can’t measure your header. If it has more than a bar of one row, say how much more in `--fgd-page-header-extra`, and the other two take it in. From 1024 px the bar’s `utility` row is 37 px, and a `masthead` is 42 px taller than a bar:
+CSS can't measure your header. If it has more than a bar of one row, say how much more in `--fgd-page-header-extra`, and the other two take it in. From 1024 px the bar's `utility` row is 37 px, and a `masthead` is 42 px taller than a bar:
 
 ```css
 @media (width >= 1024px) {
@@ -206,15 +206,15 @@ CSS can’t measure your header. If it has more than a bar of one row, say how m
 }
 ```
 
-A header that isn’t a Navigation Bar sets `--fgd-page-header` itself, to where it ends.
+A header that isn't a Navigation Bar sets `--fgd-page-header` itself, to where it ends.
 
 ## Without JavaScript
 
-The frame is CSS alone, so the server’s HTML is the final layout, and nothing moves once scripts run.
+The frame is CSS alone, so the server's HTML is the final layout, and nothing moves once scripts run.
 
-With JavaScript off, a link of the same words takes the menu Button’s place, and shows the sidebar at the top of the page. A second link, in the words of `closeLabel`, closes it, and Back opens it again. Where there is no column for the contents, they are a list over the page.
+With JavaScript off, a link of the same words takes the menu Button's place, and shows the sidebar at the top of the page. A second link, in the words of `closeLabel`, closes it, and Back opens it again. Where there is no column for the contents, they are a list over the page.
 
-That is where scripting is turned off. Where it is on and the scripts haven’t loaded, the Button is there and does nothing yet, like any other part that waits for its scripts.
+That is where scripting is turned off. Where it is on and the scripts haven't loaded, the Button is there and does nothing yet, like any other part that waits for its scripts.
 
 ## System
 
@@ -228,13 +228,13 @@ That is where scripting is turned off. Where it is on and the scripts haven’t 
 
 <Rule id="APP-LAYOUT-4">**From 1024 px the sidebar is a column, and below that the drawer.** It is never both, and never stacked over the page. Only where JavaScript is off does a link show it there.</Rule>
 
-<Rule id="APP-LAYOUT-5">**From 1440 px a document’s contents are a column, and below that one line.** The line stays at the top of the window and names the part in view. It is the page’s one sticky bar.</Rule>
+<Rule id="APP-LAYOUT-5">**From 1440 px a document's contents are a column, and below that one line.** The line stays at the top of the window and names the part in view. It is the page's one sticky bar.</Rule>
 
-<Rule id="APP-LAYOUT-6">**The next page’s stand-in begins exactly where that page will.** Pass it as `pending`. Nothing moves when the page arrives, and what somebody had typed is still there if they turn back.</Rule>
+<Rule id="APP-LAYOUT-6">**The next page's stand-in begins exactly where that page will.** Pass it as `pending`. Nothing moves when the page arrives, and what somebody had typed is still there if they turn back.</Rule>
 
 <Rule id="APP-LAYOUT-7">**A panel beside the page moves no word as it opens.** It has the last column from 1280 px, which a page people comment on keeps free from the start. Below that it is at the foot of the window.</Rule>
 
-<Rule id="APP-LAYOUT-8">**On paper only the page is left, across the whole sheet.** The sidebar, the contents, the panel and a stand-in don’t print, and the header is no more than its logo.</Rule>
+<Rule id="APP-LAYOUT-8">**On paper only the page is left, across the whole sheet.** The sidebar, the contents, the panel and a stand-in don't print, and the header is no more than its logo.</Rule>
 
 </Rules>
 

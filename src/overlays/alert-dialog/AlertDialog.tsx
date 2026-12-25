@@ -78,7 +78,7 @@ export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Pay
 /**
  * Groups the parts of an alert dialog (Base UI AlertDialog.Root): always
  * modal, and an outside press never dismisses it. It may open over a
- * Dialog, never deeper; the Dialog stays visible, framed and inert.
+ * Dialog, never deeper; the Dialog stays visible, framed, and inert.
  */
 export function AlertDialog<Payload = unknown>(props: AlertDialogProps<Payload>) {
   const { morph = true, source, open, defaultOpen, onOpenChange, ...rest } = props

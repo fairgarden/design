@@ -88,8 +88,8 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
   /**
    * The outline morph: the trigger's focus ring (or edge)
    * grows into the panel as it opens and shrinks back onto the trigger as
-   * it closes. Default `true`. `false`, like `--fgd-outline-morph: none`
-   * on an ancestor, opens and closes at once; so does an open with no
+   * it closes. Default `true`. With `false`, or `--fgd-outline-morph: none`
+   * on an ancestor, it opens and closes at once. So does an open with no
    * rendered trigger and no `source`, or with the solid cover.
    */
   morph?: boolean
@@ -107,7 +107,7 @@ export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload> & {
 
 /**
  * Groups the parts of a dialog (Base UI Dialog.Root). Modal by default: the
- * page stays visible, inert and scroll-locked, never dimmed.
+ * page stays visible, inert, and scroll-locked, never dimmed.
  */
 export function Dialog<Payload = unknown>(props: DialogProps<Payload>) {
   const { morph = true, source, open, defaultOpen, onOpenChange, ...rest } = props
@@ -172,12 +172,12 @@ type InitialFocus = NonNullable<BaseDialog.Popup.Props['initialFocus']>
 type InitialFocusFunction = Extract<InitialFocus, (...args: never[]) => unknown>
 type OpenInteraction = Parameters<InitialFocusFunction>[0]
 
-/** Props for DialogPopup: Base UI Dialog.Popup props plus the panel axes, the cover and the portal options. */
+/** Props for DialogPopup: Base UI Dialog.Popup props plus the panel axes, the cover, and the portal options. */
 export type DialogPopupProps = BaseDialog.Popup.Props & {
   /** `true`: the detail-view width, --fgd-measure-reading, from --md-n-above. Default `false`. */
   wide?: DialogVariants['wide']
   /**
-   * Primary Radix scale inside the panel's `white` scope: text, frame and
+   * Primary Radix scale inside the panel's `white` scope: text, frame, and
    * rules. Omitted, the white preset's default; never the trigger's.
    */
   primary?: DialogVariants['primary']
@@ -185,7 +185,7 @@ export type DialogPopupProps = BaseDialog.Popup.Props & {
   secondary?: DialogVariants['secondary']
   /**
    * The optional solid cover, from --md-n-above: the page ground's
-   * companion field (paper, white, meadow and pollen → `forest`;
+   * companion field (paper, white, meadow, and pollen → `forest`;
    * tide and heather → `royal`; apricot and rose → `brick`; see
    * `companionField` from Ground). It renders as a `kind="field"` Ground of
    * that preset at full-viewport geometry with no edge, fully opaque,
@@ -291,7 +291,7 @@ function DialogCover({ preset }: { preset: FieldPreset }) {
 export type DialogTopBarProps = useRender.ComponentProps<'div'>
 
 /**
- * The titled top bar: an optional `DialogEyebrow`, the `DialogTitle` and the
+ * The titled top bar: an optional `DialogEyebrow`, the `DialogTitle`, and the
  * `DialogClose` X. At least --fgd-size-control-xl tall; on the sheet a
  * --border-size-2-25 --primary12 rule runs under it.
  */

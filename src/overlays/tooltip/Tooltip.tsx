@@ -102,7 +102,7 @@ export function createTooltipHandle<Payload = unknown>(): TooltipHandle<Payload>
 export type TooltipTriggerProps<Payload = unknown> = BaseTooltip.Trigger.Props<Payload>
 
 /**
- * The control the tooltip names, passed as `render`, e.g.
+ * The control the tooltip names, passed as `render`, such as
  * `render={<Button iconOnly icon="search">Search</Button>}`. The popup's
  * text is the control's accessible name.
  */
@@ -116,7 +116,7 @@ export function TooltipTrigger<Payload = unknown>(props: TooltipTriggerProps<Pay
 export type TooltipPopupProps = BaseTooltip.Popup.Props &
   Pick<BaseTooltip.Positioner.Props, 'side' | 'align'> & {
     /**
-     * Primary Radix scale inside the popup's scope: face, edge and text.
+     * Primary Radix scale inside the popup's scope: face, edge, and text.
      * Omitted, the overlay scope's default applies; the popup never inherits
      * the trigger's scales.
      */

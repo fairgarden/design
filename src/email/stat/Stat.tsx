@@ -52,7 +52,7 @@ type StatDeltaProps =
     }
   | { delta?: undefined; deltaDirection?: 'up' | 'down'; deltaLabel?: string }
 
-/** Props for Stat: the label, figure, unit, qualifier, delta and source of one stat. */
+/** Props for Stat: the label, figure, unit, qualifier, delta, and source of one stat. */
 export type StatProps = StatOwnProps & StatDeltaProps
 
 interface StatOwnProps {
@@ -181,7 +181,7 @@ function DeltaGlyph(props: { direction: 'up' | 'down'; label: string; ink: { lig
             width: 0,
             height: 0,
             verticalAlign: 'top',
-            // Centred in the line as the flex row centres the glyph box; the triangle sits 3 px into it.
+            // Centered in the line as the flex row centers the glyph box; the triangle sits 3 px into it.
             margin: `${px((lineHeight - deltaGlyph) / 2 + 3)} ${px(2 + deltaGap)} 0 2px`,
             borderStyle: 'solid',
             borderWidth: direction === 'up' ? '0 6px 10px' : '10px 6px 0',
@@ -201,7 +201,7 @@ interface Resolved extends Readers {
   compact: boolean
 }
 
-/** A stat's caption lines below its figure: qualifier, delta and source, each `gap` below the last. */
+/** A stat's caption lines below its figure: qualifier, delta, and source, each `gap` below the last. */
 function lines(stat: StatProps, ctx: Resolved, gap: number, align?: 'center') {
   const { scope, light, dark, print } = ctx
   const ink = (role: TypeRole) => (read: Read): React.CSSProperties => ({ ...typeStyle(role, read), color: read('--primary12') })
@@ -292,7 +292,7 @@ function label(stat: StatProps, ctx: Resolved, align?: 'center', marginTop = 0) 
   )
 }
 
-/** A row's cell: the label, figure, qualifier, delta and source under the hairline rule. */
+/** A row's cell: the label, figure, qualifier, delta, and source under the hairline rule. */
 function cell(stat: StatProps, ctx: Resolved) {
   const gap = ctx.compact ? cellGap.compact : cellGap.default
   return [label(stat, ctx), figure(stat, ctx, { marginTop: stat.label == null ? 0 : gap }), ...lines(stat, ctx, gap)]
@@ -313,14 +313,14 @@ function cell(stat: StatProps, ctx: Resolved) {
  *
  * In print (stat.module.css) two stats print 2-up, three 3-up and four
  * 4-up, long figures 2-up, each cell kept whole: the row's tables give way
- * to a grid where the client prints with CSS grid (Apple Mail, Gmail and
+ * to a grid where the client prints with CSS grid (Apple Mail, Gmail, and
  * Outlook.com in a browser; Outlook on Windows prints the screen's rows).
  * The hero's mount prints white, its numeral black.
  *
  * `hero` draws its mount as two ellipses, the front disc in `--secondary9`
- * on the under-disc in `--secondary7`: inline SVG doesn't survive Gmail or
+ * on the lower disc in `--secondary7`: inline SVG doesn't survive Gmail or
  * Outlook on Windows (which draws them square), so the hand-cut outline and
- * the under-disc's 8° crescents become an even rim. The delta's ▲ and ▼ are
+ * the lower disc's 8° crescents become an even rim. The delta's ▲ and ▼ are
  * border triangles, with the character for Outlook on Windows.
  */
 export function StatBlock(props: StatBlockProps) {
@@ -499,7 +499,7 @@ export function StatBlock(props: StatBlockProps) {
 }
 
 /**
- * One stat inside a `StatBlock`: label, figure with unit, qualifier, delta
+ * One stat inside a `StatBlock`: label, figure with unit, qualifier, delta,
  * and source. Give every stat a label, a unit where one applies, and a
  * source. On its own it renders as a block of one.
  */

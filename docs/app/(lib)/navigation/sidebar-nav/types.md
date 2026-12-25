@@ -10,7 +10,7 @@ The docs page tree: a `nav` of groups, each a caps heading
 (`typeLabel`, a link to the group's index page when it has one) over its
 pages on a --role-hairline guide, groups split by hairline rules. The
 current page takes `aria-current="page"`, the --border-size-2-25
-start-edge bar and weight 700. The same component, from the same data,
+start-edge bar, and weight 700. The same component, from the same data,
 fills the docs layout's column from --fgd-nav-inline-n-above and the
 drawer below it. On mount, and when the current page changes, the
 current link is scrolled into view inside the nearest scrolling
@@ -33,7 +33,7 @@ nothing moves around it. Hidden in print.
 | onCollapsedChange | `((collapsed: boolean) => void)`                                                                                                                                                                                                                                                                                                                   | -       | Called with the next state when the rail button is pressed.                                                                                                                                 |
 | primary           | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Override the scope's primary. Never defaulted.                                                                                                                                              |
 | rail              | `boolean \| false`                                                                                                                                                                                                                                                                                                                                 | -       | The column can close to a rail of icons, by a button at its top:&#xA;wide screens only, so pass it to the column's SidebarNav, never the&#xA;drawer's. Default `false`.                     |
-| renderLink        | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, e.g. `(href) => <NextLink href={href} />`.&#xA;Default: a plain `<a href>`.                                                                                             |
+| renderLink        | `((href: string) => ReactElement)`                                                                                                                                                                                                                                                                                                                 | -       | Builds each anchor, such as `(href) => <NextLink href={href} />`.&#xA;Default: a plain `<a href>`.                                                                                          |
 | secondary         | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Override the scope's secondary. Never defaulted.                                                                                                                                            |
 | toggleLabel       | `Words<[string]>`                                                                                                                                                                                                                                                                                                                                  | -       | The accessible name of a linked group's toggle: "Guides pages", from&#xA;a function given the group's title.                                                                                |
 
@@ -137,7 +137,7 @@ type SidebarNavItem = {
 
 ### SidebarNavProps
 
-Props for SidebarNav: `nav` props, the page tree, the current path, the rail and the color axes.
+Props for SidebarNav: `nav` props, the page tree, the current path, the rail, and the color axes.
 
 ```typescript
 type SidebarNavProps = (
@@ -181,7 +181,7 @@ type SidebarNavProps = (
   /** The landmark's name: "Documentation". */
   label: string;
   /**
-   * Builds each anchor, e.g. `(href) => <NextLink href={href} />`.
+   * Builds each anchor, such as `(href) => <NextLink href={href} />`.
    * Default: a plain `<a href>`.
    */
   renderLink?: (href: string) => ReactElement;

@@ -1,0 +1,24 @@
+# Rule 13.120: the unit a table is in stands in parentheses, in small letters and in the plural.
+extends: existence
+message: "Write '%s' in small letters: the unit of a table is no name."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+scope: table.header
+tokens:
+  - '(?<=\()(?:Feet|Inches|Yards|Miles|Acres|Pounds|Ounces|Gallons|Tons|Short\stons|Hours|Minutes|Seconds|Days|Weeks|Months|Years|Percent|Dollars|Millions|Thousands|Pixels)(?=\))'
+tests:
+  - name: fires
+    input: |
+      | Bed (Feet) | Gate |
+      | --- | --- |
+      | 4 | 3 |
+    contains:
+      - "Write 'Feet'"
+  - name: clean
+    input: |
+      | Bed (feet) | Gate |
+      | --- | --- |
+      | 4 | 3 |
+    want: ''

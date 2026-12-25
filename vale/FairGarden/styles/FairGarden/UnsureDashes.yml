@@ -1,0 +1,41 @@
+# A hyphen between two measures that differ may stand for a range or a break. Which one, only the
+# writer knows, so remark-punctuation leaves it, and it is flagged in Markdown too.
+extends: script
+message: "Write '%s' with '--' for a break, or '–' for a range: it could be either."
+link: https://design.fairgarden.org/system/writing#the-marks-you-type
+level: warning
+scope: text
+setup: |
+  text := import("text")
+  measures := {}
+  for word in text.fields("px em rem pt dpi ms s min h m cm mm km in ft yd mi g mg kg lb oz L mL K M B k KB MB GB TB kB Hz kHz MHz GHz W kW Wh kWh °C °F second seconds minute minutes hour hours day days week weeks month months year years inch inches yard yards mile miles acre acres gallon gallons pint pints quart quarts cup cups ounce ounces pound pounds ton tons degree degrees cent cents dollar dollars meter meters kilometer kilometers centimeter centimeters millimeter millimeters gram grams kilogram kilograms liter liters foot feet percent") { measures[word] = true }
+  amount := func(figure) { return float(text.replace(text.trim_left(figure, "$£€"), ",", "", -1), 0) }
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("([$£€]?[0-9][0-9,]*(?:\\.[0-9]+)?) ?([A-Za-z°]+) - ([$£€]?[0-9][0-9,]*(?:\\.[0-9]+)?) ?([A-Za-z°]+)", scope, -1)
+  counted := text.re_find("\\b(?:Step|Plot|Room|Bed|Lot|Day|Week|Phase|Chapter|Unit|Level|Row|Table|Page|Part|Section|Question|Item|Group|Grade|Floor|Gate|Stage|Round|Zone|Block) [0-9]+ - [0-9]+ [a-z]+", scope, -1)
+  if counted {
+    for m in counted { matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [m[0].text]}) }
+  }
+  if found {
+    for m in found {
+      unit := text.trim_right(m[2].text, ".")
+      last := text.trim_right(m[4].text, ".")
+      if !measures[unit] || !measures[last] { continue }
+      if unit != last || amount(m[1].text) >= amount(m[3].text) { matches = append(matches, {begin: m[0].begin, end: m[0].end, args: [m[0].text]}) }
+    }
+  }
+tests:
+  - name: fires
+    input: Ready in 2 weeks - 1 month.
+    contains:
+      - '1:10:FairGarden.UnsureDashes'
+  - name: one thing and a count
+    input: Step 1 - 5 minutes.
+    contains:
+      - '1:1:FairGarden.UnsureDashes'
+  - name: clean
+    input: Ready in 2 weeks - 3 weeks, or 5 ft - 8 ft. We have 12 members - 5 of them new.
+    want: ''

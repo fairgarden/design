@@ -8,7 +8,7 @@
 
 The signed-in person's menu: an avatar button in the Navigation
 Bar's end slot (`search`), opening a panel with their name, their links,
-the way out and their preferences. Following a link in it closes it: a
+the way out, and their preferences. Following a link in it closes it: a
 client-side router leaves the header, and an open panel with it, as it is.
 
 **AccountMenu Props:**
@@ -31,13 +31,13 @@ An action among the links ("Sign out"): the same row, a button rather than a lin
 
 **AccountMenuAction Props:**
 
-| Prop       | Type                                         | Default | Description                                                                                              |
-| :--------- | :------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------- |
-| onClick    | `React.MouseEventHandler<HTMLButtonElement>` | -       | Called on press, when there is no `action`.                                                              |
-| action     | `string`                                     | -       | Where the action's form posts, e.g. the sign-out endpoint. With it, the action works without JavaScript. |
-| method     | `'post' \| 'get'`                            | -       | The form's method. Default `post`.                                                                       |
-| children\* | `React.ReactNode`                            | -       | The action's words: "Sign out".                                                                          |
-| className  | `string`                                     | -       | -                                                                                                        |
+| Prop       | Type                                         | Default | Description                                                                                                 |
+| :--------- | :------------------------------------------- | :------ | :---------------------------------------------------------------------------------------------------------- |
+| onClick    | `React.MouseEventHandler<HTMLButtonElement>` | -       | Called on press, when there is no `action`.                                                                 |
+| action     | `string`                                     | -       | Where the action's form posts, such as the sign-out endpoint. With it, the action works without JavaScript. |
+| method     | `'post' \| 'get'`                            | -       | The form's method. Default `post`.                                                                          |
+| children\* | `React.ReactNode`                            | -       | The action's words: "Sign out".                                                                             |
+| className  | `string`                                     | -       | -                                                                                                           |
 
 ### AccountMenuLink
 
@@ -89,7 +89,7 @@ Props for AccountMenuAction: a form's `action` (sign out posts there), or a pres
 
 ```typescript
 type AccountMenuActionProps = {
-  /** Where the action's form posts, e.g. the sign-out endpoint. With it, the action works without JavaScript. */
+  /** Where the action's form posts, such as the sign-out endpoint. With it, the action works without JavaScript. */
   action?: string;
   /** The form's method. Default `post`. */
   method?: 'post' | 'get';

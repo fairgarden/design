@@ -18,9 +18,9 @@ import {
 } from '@fairgarden/design/feedback/avatar'
 ```
 
-`AvatarFallback` holds the initials, shown until the photo loads and if it never does. `AvatarStatus` adds a status at the bottom of the ring, and its `label` says it to assistive technology. To make an Avatar a link or a menu’s button, wrap it or pass `render`.
+`AvatarFallback` holds the initials, shown until the photo loads and if it never does. `AvatarStatus` adds a status at the bottom of the ring, and its `label` says it to assistive technology. To make an Avatar a link or a menu's button, wrap it or pass `render`.
 
-## Sizes, initials, status and groups
+## Sizes, initials, status, and groups
 
 import { DemoAvatarVariants } from './demos/variants'
 
@@ -38,7 +38,7 @@ import { DemoAvatarColor } from './demos/color'
 
 <DemoAvatarColor.Title />
 
-`primary` recolors the ring. The initials and the status stand on `white` faces of their own, so it doesn’t reach them.
+`primary` recolors the ring. The initials and the status stand on `white` faces of their own, so it doesn't reach them.
 
 <DemoAvatarColor />
 
@@ -58,17 +58,17 @@ import { DemoAvatarGrounds } from './demos/grounds'
 
 <Rules>
 
-<Rule id="AVATAR-1">**An Avatar is a person or an organization.** A place, a plant or a product is a photo with ordinary corners.</Rule>
+<Rule id="AVATAR-1">**An Avatar is a person or an organization.** A place, a plant, or a product is a photo with ordinary corners.</Rule>
 
-<Rule id="AVATAR-2">**The name is said once.** Where it is written beside the Avatar, the picture’s `alt` is empty. Where the Avatar stands alone, the `alt` is the name.</Rule>
+<Rule id="AVATAR-2">**The name is said once.** Where it is written beside the Avatar, the picture's `alt` is empty. Where the Avatar stands alone, the `alt` is the name.</Rule>
 
 <Rule id="AVATAR-3">**Initials are one or two letters on a plain face.** The face is `white` on every ground. Never give each person a color.</Rule>
 
 <Rule id="AVATAR-4">**Each size has its ring.** Up to 40 px it is 1 px in `--role-rule`, and from 64 px it is 2 px in `--primary12`. A size is the same at every width of the window.</Rule>
 
-<Rule id="AVATAR-5">**A state is written beside the Avatar too.** “Away”, in words. The glyph on its disc never says it alone.</Rule>
+<Rule id="AVATAR-5">**A state is written beside the Avatar too.** "Away", in words. The glyph on its disc never says it alone.</Rule>
 
-<Rule id="AVATAR-6">**A group shows three people, and five from 1024 px.** A last one, “+4”, counts the rest.</Rule>
+<Rule id="AVATAR-6">**A group shows three people, and five from 1024 px.** A last one, "+4", counts the rest.</Rule>
 
 <Rule id="AVATAR-7">**Where it can be pressed, only its ring changes.** Up to 40 px it turns `--primary12` at the same weight. From 64 px it has that ink already.</Rule>
 

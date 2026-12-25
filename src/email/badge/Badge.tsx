@@ -13,8 +13,8 @@ type BadgeKindProps =
   | {
       /**
        * Omitted: the outline badge (`--border-size-1-5` `--primary12` edge and
-       * label). `solid`: the pill badge, a step-9 fill of the secondary with
-       * its edge and a contrast-ink label; on a scale with no step-9 text ink
+       * label). `solid`: the pill badge, a step 9 fill of the secondary with
+       * its edge and a contrast-ink label; on a scale with no step 9 text ink
        * (pink, red, crimson, gold, ruby, tomato) it takes the static fill.
        * `static`: the static fill, a `--secondary4` fill with a
        * `--secondary11` edge and a `--primary12` label. `sticker`: a
@@ -41,9 +41,9 @@ type BadgeKindProps =
       numeric: true
     }
 
-/** Props for Badge: the kind (variant, status or numeric), the color axes and the label. */
+/** Props for Badge: the kind (variant, status, or numeric), the color axes and the label. */
 export type BadgeProps = BadgeKindProps & {
-  /** Primary Radix scale: the outline, sticker and count inks. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: the outline, sticker, and count inks. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: the solid pill's fill (the accent or taxonomy scale). With `status`, the status scale replaces it unless passed. */
   secondary?: RadixScale
@@ -56,7 +56,7 @@ export type BadgeProps = BadgeKindProps & {
   children?: React.ReactNode
 }
 
-/** Scales with no step-9 text ink in a light scope: a solid pill on them takes the static fill. */
+/** Scales with no step 9 text ink in a light scope: a solid pill on them takes the static fill. */
 const staticFillScales: ReadonlySet<RadixScale> = new Set<RadixScale>(['crimson', 'gold', 'pink', 'red', 'ruby', 'tomato'])
 
 // badge.module.css `.base`: --size-px-5 tall, a --border-size-1-5 edge, --radius-round.
@@ -67,8 +67,8 @@ const glyphSize = sizePx[3]
 /**
  * The Badge in email: a static label in caps (`typeLabel`), 24 px
  * tall, `--radius-round`, in the web Badge's builds and colors, resolved
- * where it sits: an inline table span, centred on the line as the web's
- * inline-flex pill is, its label centred in it by a table cell.
+ * where it sits: an inline table span, centered on the line as the web's
+ * inline-flex pill is, its label centered in it by a table cell.
  * The status glyph is inline SVG, which Gmail and Outlook on Windows drop:
  * the word carries the status. The web's `render` prop has no email
  * equivalent. In print the pill is its edge and label, black on white.
@@ -109,7 +109,7 @@ export function Badge(props: BadgeProps) {
   // --size-px-2-5 each side; the status badge --size-px-2 before its glyph; the count --size-px-2.
   const paddingLeft = status || numeric ? sizePx[2] : sizePx['2-5']
   const paddingRight = numeric ? sizePx[2] : sizePx['2-5']
-  // The label's (or count's) line box, the role's leading: the line the glyph centres on.
+  // The label's (or count's) line box, the role's leading: the line the glyph centers on.
   const line = typeRoles[role].size.wide * typeRoles[role].leading
 
   const glyphPaint = (read: Read): React.CSSProperties => ({
@@ -129,7 +129,7 @@ export function Badge(props: BadgeProps) {
         display: 'inline-block',
         width: px(glyphSize),
         height: px(glyphSize),
-        // Centred on the label's line, as the flex row centres it; --size-px-1 to the word.
+        // Centered on the label's line, as the flex row centers it; --size-px-1 to the word.
         verticalAlign: 'top',
         marginTop: px((line - glyphSize) / 2),
         marginRight: px(sizePx[1]),
@@ -148,7 +148,7 @@ export function Badge(props: BadgeProps) {
     </>
   )
 
-  // A table cell centres the line in the pill's inner height, as the flex row does, whatever width the 1.5 px edge snaps to.
+  // A table cell centers the line in the pill's inner height, as the flex row does, whatever width the 1.5 px edge snaps to.
   return (
     <span
       className={className}

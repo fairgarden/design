@@ -1,0 +1,42 @@
+extends: existence
+message: "Say it plainly in place of '%s': an idiom doesn't translate."
+link: https://design.fairgarden.org/system/voice#VOICE-13
+level: warning
+ignorecase: true
+tokens:
+  - at\sthe\send\sof\sthe\sday
+  - ball\s?park\s(?:figure|number|estimate)
+  - (?:break|breaking)\sthe\sice
+  - circle\sback
+  - deep\sdive
+  - down\sthe\sroad
+  - drop(?:ped|ping)?\sthe\sball
+  - (?:game|show)[-\s]?(?:changer|changing|stopper)
+  - (?:get|got|getting|keep)\sthe\sball\srolling
+  - heads[-\s]up
+  - hit(?:s|ting)?\sthe\sground\srunning
+  - home\srun
+  - in\sa\snutshell
+  - jump(?:ed|ing)?\sthe\sgun
+  - kill\stwo\sbirds
+  - level(?:ing)?\sthe\splaying\sfield
+  - low[-\s]hanging\sfruit
+  - mov(?:e|es|ing)\sthe\sneedle
+  - outside\sthe\sbox
+  - par\sfor\sthe\scourse
+  - piece\sof\scake
+  - rais(?:e|es|ing)\sthe\sbar
+  - rule\sof\sthumb
+  - slam\sdunk
+  - step(?:ped|ping)?\sup\sto\sthe\splate
+  - touch(?:ing)?\sbase
+  - up\sin\sthe\sair
+tests:
+  - name: fires
+    input: Hit the ground running, and touch base on Monday.
+    contains:
+      - "in place of 'Hit the ground running'"
+      - "in place of 'touch base'"
+  - name: clean
+    input: Get started, and write to us on Monday.
+    want: ''

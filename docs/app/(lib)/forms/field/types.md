@@ -6,7 +6,7 @@
 
 ### Field
 
-A Base UI Field.Root: the stack of label, control, description and error.
+A Base UI Field.Root: the stack of label, control, description, and error.
 Validation runs on submit, then on blur for a field
 that has already failed (`validationMode` on the Form).
 
@@ -14,7 +14,7 @@ that has already failed (`validationMode` on the Form).
 
 | Prop      | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                      |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------- |
-| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the label, description and, by inheritance, the&#xA;control's edge, value and focus ring. Never defaulted.  |
+| primary   | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: the label, description and, by inheritance, the&#xA;control's edge, value, and focus ring. Never defaulted. |
 | secondary | `'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'ruby' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale. Unused at rest; while the field is invalid the&#xA;danger scale replaces it on the error and the control. |
 
 ### FieldDescription

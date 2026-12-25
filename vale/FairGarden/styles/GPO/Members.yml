@@ -1,0 +1,35 @@
+# Rule 3.19: a member of an organized body takes its capitals.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  'boy\sscout': 'Boy Scout'
+  'boy\sscouts': 'Boy Scouts'
+  'girl\sscout': 'Girl Scout'
+  'girl\sscouts': 'Girl Scouts'
+  'eagle\sscout': 'Eagle Scout'
+  'eagle\sscouts': 'Eagle Scouts'
+  'cub\sscout': 'Cub Scout'
+  'cub\sscouts': 'Cub Scouts'
+  'rotarian': 'Rotarian'
+  'rotarians': 'Rotarians'
+  'freemason': 'Freemason'
+  'freemasons': 'Freemasons'
+  'democrats': 'Democrats'
+  'republicans': 'Republicans'
+  'socialists': 'Socialists'
+  'libertarians': 'Libertarians'
+tests:
+  - name: fires
+    input: |
+      The girl scouts plant on Saturday.
+    contains:
+      - "Write 'Girl Scouts'"
+  - name: clean
+    input: |
+      The Girl Scouts plant on Saturday, and democrat is no name here.
+    want: ''

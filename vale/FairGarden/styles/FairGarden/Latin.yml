@@ -1,0 +1,27 @@
+# The manual only punctuates these abbreviations (9.63). Here they are written in
+# English, which every reader and every screen reader knows.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://design.fairgarden.org/system/writing#WRITE-12
+level: warning
+ignorecase: true
+nonword: true
+action:
+  name: replace
+swap:
+  '\be\.\s?g\b\.?,?': 'for example,|such as'
+  '\bi\.\s?e\b\.?,?': 'that is,'
+  '\b(?:etc|ect)\.?(?=[\s,.;:)]|$)|\betcetera\b': 'and so on'
+  '\bviz\.': 'namely'
+  '\bet\.?\sal\b\.?': 'and others'
+  '\bper\sannum\b': 'a year'
+  '\bN\.B\.': 'Note:'
+tests:
+  - name: fires
+    input: Bring tools, e.g. a trowel, gloves, etc.
+    contains:
+      - "not 'e.g.'"
+      - "Write 'and so on', not 'etc.'"
+  - name: clean
+    input: Bring tools, such as a trowel and gloves.
+    want: ''

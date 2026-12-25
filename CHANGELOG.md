@@ -2,6 +2,12 @@
 
 ## 0.1.0-alpha.11
 
+- A style for [Vale](https://vale.sh) in `vale/FairGarden`: 177 rules from the U.S. GPO Style Manual and 26 of our own, most of them from the Voice page, for Markdown, MDX, and the English messages of an app. Point `Packages` at `node_modules/@fairgarden/design/vale/FairGarden` and run `vale sync` ([#47](https://github.com/fairgarden/design/pull/47))
+- `vale/remark-punctuation.mjs` is a remark plug-in that lets you type Markdown with plain keys: `"`, `3-5`, `--`, and `4 x 4` become the manual's marks as the page is built. The style asks for plain keys in Markdown and for the real marks in Fluent ([#47](https://github.com/fairgarden/design/pull/47))
+- A Writing style page in System says what we take from the manual, such as the comma before "and" in a series and the apostrophe alone after an "s", and where we differ ([#47](https://github.com/fairgarden/design/pull/47))
+- Voice follows the manual where it had only a habit: the short list of words that stay lowercase in title case, and "eastern time" ([#47](https://github.com/fairgarden/design/pull/47))
+- The docs and the comments behind the type tables are written in this style, and `pnpm lint:style` keeps them so ([#47](https://github.com/fairgarden/design/pull/47))
+
 ## 0.1.0-alpha.10
 
 - **Breaking:** the email `Text` takes `muted` in place of `tone`. Write `muted` for `tone="muted"`, and leave out `tone="ink"` and `tone="heading"`: the type role picks the ink, the heading color for `displayXl`, `display` and `h2` and the text color for the others ([#39](https://github.com/fairgarden/design/pull/39))

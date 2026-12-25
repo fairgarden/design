@@ -92,10 +92,10 @@ type CardKindProps =
       lead?: never
     }
 
-/** Props for Card: the kind, face, state and color axes of the web Card. */
+/** Props for Card: the kind, face, state, and color axes of the web Card. */
 export type CardProps = {
   /**
-   * Primary Radix scale for the card and its face: text, rules and edges.
+   * Primary Radix scale for the card and its face: text, rules, and edges.
    * Never defaulted; omitted, it inherits the scope.
    */
   primary?: PrimaryScale
@@ -216,7 +216,7 @@ interface Slot {
 
 /**
  * The Card in email: a self-contained item among peers, in the web
- * Card's kinds, face, edges, rhythm and inks, resolved in the card's own
+ * Card's kinds, face, edges, rhythm, and inks, resolved in the card's own
  * scope. `CardTitleLink` is its one link.
  *
  * What email can't do: the title link's hit area doesn't stretch over the
@@ -306,7 +306,7 @@ export function Card(props: CardProps) {
   }
 
   // Editorial: media → 16 → title → 12 → body → 24 → action, padding --size-px-3 when faced.
-  // Block: centred; padding --size-px-4; photo inset --size-px-2 → 12 → title → 16 → … → action → 12 → edge.
+  // Block: centered; padding --size-px-4; photo inset --size-px-2 → 12 → title → 16 → … → action → 12 → edge.
   const block = kind === 'block'
   const pad = block ? sizePx[4] : isFaced ? sizePx[3] : 0
   const gap = block ? sizePx[3] : sizePx['2-5']
@@ -402,7 +402,7 @@ export interface CardMediaProps {
 
 /**
  * Photo or drawing: an email `Image` (or an `<img>`), whose `src`, `alt`,
- * `width` and `height` the card frames. Flush when first in a faced card; inset in a block
+ * `width`, and `height` the card frames. Flush when first in a faced card; inset in a block
  * card; the square at the start edge of an entry card. The web's `figure`
  * is not kept: the Card lays the photo out as a row of its own.
  */
@@ -520,7 +520,7 @@ export function CardTitleLink(props: CardTitleLinkProps) {
   )
 }
 
-/** Props for CardMeta: the date, format and place. */
+/** Props for CardMeta: the date, format, and place. */
 export interface CardMetaProps {
   children?: React.ReactNode
 }
@@ -565,7 +565,7 @@ export interface CardFooterProps {
 
 /**
  * The action row: a sm outline Button or a standalone
- * Link, `--size-px-2` apart, centred in a block card. Below 480 px it
+ * Link, `--size-px-2` apart, centered in a block card. Below 480 px it
  * stacks and its links fill the row, as the web's does in a card narrower
  * than 360 px. Removed while the card is `disabled`.
  */
@@ -575,7 +575,7 @@ export function CardFooter(props: CardFooterProps) {
   const centered = cards.get(scope.chain)?.kind === 'block'
   const items = expandItems(props.children, scope)
   const gap = sizePx[2]
-  // Stacked, an editorial row fills the card; a block card's stays as wide as its widest action, centred.
+  // Stacked, an editorial row fills the card; a block card's stays as wide as its widest action, centered.
   const row = centered ? undefined : scope.styles.add({ light: {}, narrow: { width: '100%' } })
   const cell = (index: number) => {
     const name = scope.styles.add({

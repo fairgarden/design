@@ -1,0 +1,26 @@
+# In Markdown the marks are typed as on a keyboard, and the page shows curly ones: the
+# remark plugin beside this package turns them. One way of writing finds every “don't”.
+extends: substitution
+message: "Write %s in Markdown, not %s: the page shows it as a curly mark."
+link: https://design.fairgarden.org/system/typography#TYPE-11
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+swap:
+  '[“”]': '"'
+  '[‘’]': "'"
+tests:
+  - name: a curly quotation
+    input: Choose “Delete event” to remove it.
+    contains: 'in Markdown, not'
+  - name: a curly apostrophe
+    input: The garden’s gate is open.
+    contains: 'in Markdown, not'
+  - name: clean
+    input: Choose "Delete event" to remove it from the garden's calendar.
+    want: ''
+  - name: a mark in code is an example of one
+    input: "The mark for an apostrophe is `’`."
+    want: ''

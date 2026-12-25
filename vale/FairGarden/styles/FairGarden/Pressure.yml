@@ -1,0 +1,25 @@
+extends: existence
+message: "Leave out '%s': don't press the reader."
+link: https://design.fairgarden.org/system/voice#registers
+level: warning
+ignorecase: true
+tokens:
+  - act\snow
+  - before\sit[’']s\stoo\slate
+  - don[’']t\s(?:miss\s(?:out|this|your\schance)|wait)
+  - give\snow\sor
+  - 'hurry(?:\sup)?'
+  - last\schance
+  - 'limited[-\s]time(?:\soffer)?'
+  - "no,?\\sthanks,?\\sI(?:\\sdon[’']t|[’']d\\srather)"
+  - while\s(?:supplies|stocks)\slast
+  - you\swon[’']t\s(?:regret|believe)
+tests:
+  - name: fires
+    input: Hurry! Don’t miss out.
+    contains:
+      - "Leave out 'Hurry'"
+      - "Leave out 'Don’t miss out'"
+  - name: clean
+    input: Sign up by Friday. There are 3 places left.
+    want: ''

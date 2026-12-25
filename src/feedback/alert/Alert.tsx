@@ -37,7 +37,7 @@ const alert = cva(styles.base, {
 
 export type AlertStatus = Status
 
-/** Props for Alert: `div` props (without `title`), `render`, the status, lead, action and color axes. */
+/** Props for Alert: `div` props (without `title`), `render`, the status, lead, action, and color axes. */
 export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
   VariantProps<typeof alert> & {
     /**
@@ -45,7 +45,7 @@ export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
      * `<Alert />` compiles; without it nothing renders.
      */
     status?: AlertStatus
-    /** The `typeRunin` word lead, e.g. "Couldn't load." It runs into the message. */
+    /** The `typeRunin` word lead, such as "Couldn't load." It runs into the message. */
     title?: React.ReactNode
     /** An optional action, normally a Retry Button (`variant="outline"`, `size="md"`). */
     action?: React.ReactNode
@@ -58,7 +58,7 @@ export type AlertProps = Omit<useRender.ComponentProps<'div'>, 'title'> &
 
 /**
  * The inline status block: start bar, status glyph (custom shape with
- * its inner mark), word lead, message and optional action, on the page
+ * its inner mark), word lead, message, and optional action, on the page
  * ground with no fill.
  *
  * `role` defaults to `status` (polite) and to `alert` for danger;

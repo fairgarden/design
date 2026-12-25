@@ -1,0 +1,24 @@
+# Rules 8.24, 8.26, 8.27 and 8.28: a colon follows a whole clause, as in “These are
+# the rules:”, and doesn't part a verb or a preposition from its list.
+extends: existence
+message: "End the clause before the colon after '%s', or leave the colon out."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+scope: text & ~heading & ~table
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=[a-z]{2,}\s)(?:are|is|was|were|include|includes|included|including|such\sas|namely|with|to|by|and|of)(?=:(?:\s|$))(?<!(?:what\sit|what\sthis|who\sit|how\sit|as\sit|as\sthey)\s(?:is|was|are|were))'
+tests:
+  - name: fires
+    input: |
+      The tools are: a rake and a hoe.
+
+      Bring things such as:
+    contains:
+      - "after 'are'"
+      - "after 'such as'"
+  - name: clean
+    input: |
+      The tools are these: a rake and a hoe. The tools are a rake and a hoe.
+    want: ''

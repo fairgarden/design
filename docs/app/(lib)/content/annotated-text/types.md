@@ -43,7 +43,7 @@ The words somebody has selected in a text inside `root`, or none. Of a
 selection that runs on into another text, only what is in the one it began
 in; of one that begins and ends outside them, such as all of the page, the
 text it goes over, if that is one. Blanks at either end are left out: a
-double click takes one with it, and nobody means that.
+double-click takes one with it, and nobody means that.
 
 **Parameters:**
 

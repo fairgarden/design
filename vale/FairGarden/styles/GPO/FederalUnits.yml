@@ -1,0 +1,19 @@
+# Rule 9.26: “Corporation” is written out in the name of a unit of the Federal Government.
+extends: existence
+message: "Write 'Corporation' for '%s' in the name of a Federal unit."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<=\b(?:Commodity\sCredit|Federal\sDeposit\sInsurance|Federal\sSavings\sand\sLoan\sInsurance|Pension\sBenefit\sGuaranty|Federal\sCrop\sInsurance|Saint\sLawrence\sSeaway\sDevelopment|Legal\sServices|Tennessee\sValley)\s)Corp\.?(?!\w)'
+tests:
+  - name: fires
+    input: |
+      It is insured by the Federal Deposit Insurance Corp. today.
+    contains:
+      - "for 'Corp.'"
+  - name: clean
+    input: |
+      It is insured by the Federal Deposit Insurance Corporation. Alma Tools Corp. made it.
+    want: ''

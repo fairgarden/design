@@ -5,7 +5,7 @@ import { enhanceCodeEmphasis } from '@fairgarden/docs/pipeline/enhanceCodeEmphas
  * serverSourceEnhancers: the source enhancers for code the server parses
  * through CodeHighlighter (inline `code`, a string child, a `Pre`), so its
  * emphasis window is in the server HTML. Size-determining state belongs in
- * the first paint; colours may arrive late [D201].
+ * the first paint; colors may arrive late [D201].
  */
 
 /**

@@ -117,7 +117,7 @@ export type OutlineMorphRefs = {
  * Wire three refs: `sourceRef` on the trigger (several triggers may share
  * one popup; the one marked open is used), `targetRef` on the popup,
  * and `frameRef` on an `OutlineMorphFrame` rendered as the popup's sibling
- * inside the element that positions it (e.g. Base UI's Positioner), so the
+ * inside the element that positions it (such as Base UI's Positioner), so the
  * frame is out of flow and moves with the popup. The popup's CSS must
  * answer `[data-outline-morph]`: its border takes its face color and its
  * own enter and exit transition is dropped.
@@ -166,7 +166,7 @@ export type OutlineMorphFrameProps = {
 /**
  * The overlay the morph animates: an empty 2 px frame (the popup's own
  * weight and color, read at run time), absolutely positioned, hidden
- * unless a morph runs, `aria-hidden` and never hit-tested.
+ * unless a morph runs, `aria-hidden`, and never hit-tested.
  */
 export function OutlineMorphFrame(props: OutlineMorphFrameProps): React.JSX.Element {
   const { ref, className } = props
@@ -179,7 +179,7 @@ export type OutlineMorphTailProps = {
   ref: (element: HTMLElement | null) => void
   /** The adopter's class: the tail's size, and its rotation per `data-side` as the popup's own tail. */
   className?: string
-  /** The same drawing as the popup's tail (e.g. `OverlayTail`), its fill and stroke answering the cap. */
+  /** The same drawing as the popup's tail (such as `OverlayTail`), its fill and stroke answering the cap. */
   children?: React.ReactNode
 }
 
@@ -205,7 +205,7 @@ export function OutlineMorphTail(props: OutlineMorphTailProps): React.JSX.Elemen
 
 /** Props for `OutlineMorphLayer`. */
 export type OutlineMorphLayerProps = {
-  /** Extra class names, added after the module's own (e.g. a `z-index` other than the modal layer's). */
+  /** Extra class names, added after the module's own (such as a `z-index` other than the modal layer's). */
   className?: string
   /** The `OutlineMorphFrame`. */
   children?: React.ReactNode

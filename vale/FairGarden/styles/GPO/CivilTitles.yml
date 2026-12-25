@@ -1,0 +1,45 @@
+# Rules 6.40 and 6.41: the title of a single office takes no hyphen and a double one
+# does: “vice president”, “secretary-treasurer”, “president-elect”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'vice-president': 'vice president'
+  'vice-presidents': 'vice presidents'
+  'vice-chair': 'vice chair'
+  'vice-chairs': 'vice chairs'
+  'vice-chairman': 'vice chairman'
+  'vice-chairwoman': 'vice chairwoman'
+  'vice-chairperson': 'vice chairperson'
+  'attorney-general': 'attorney general'
+  'under-secretary': 'under secretary'
+  'commander-in-chief': 'commander in chief'
+  'notary-public': 'notary public'
+  'secretary-general': 'secretary general'
+  'sergeant-at-arms': 'sergeant at arms'
+  'editor-in-chief': 'editor in chief'
+  'major-general': 'major general'
+  'lieutenant-governor': 'lieutenant governor'
+  'secretary\streasurer|secretary/treasurer': 'secretary-treasurer'
+  'president\select': 'president-elect'
+  '(?<!\bthe\s)chair\select(?!\s(?:a|an|the|its|their|new|officers)\b)': 'chair-elect'
+  'governor\select': 'governor-elect'
+  'mayor\select': 'mayor-elect'
+  'treasurer\select': 'treasurer-elect'
+  '(?-i:(?<=\b(?:President|Governor|Mayor|Chair|Senator)-)Elect)': 'elect'
+tests:
+  - name: fires
+    input: |
+      The vice-president and the secretary treasurer.
+    contains:
+      - "Write 'vice president'"
+      - "Write 'secretary-treasurer'"
+  - name: clean
+    input: |
+      The vice president, the secretary-treasurer, and the president-elect. The vice-presidency is open.
+    want: ''

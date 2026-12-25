@@ -1,0 +1,36 @@
+# Rules 8.31, 9.54, 9.55 and 12.9 b: 2:30 p.m., 10 a.m. and 10 o’clock. What is
+# quoted stays as it is: a time an app formats follows the reader's locale.
+extends: existence
+message: "Write '%s' as in '2:30 p.m.', '10 a.m.' or 'noon'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '\b\d{1,2}(?::\d\d)?\s?(?:am|pm|AM|PM|A\.M\.|P\.M\.|a\.m(?!\.)|p\.m(?!\.))(?!\w)(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))'
+  - '\b\d{1,2}:00\s[ap]\.m\.(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))'
+  - "\\bo['’]clock\\s(?:[ap]\\.?m\\b\\.?|[AP]\\.?M\\b\\.?)(?![^“”\"\\n]*(?:”|(?<=\\S)\"(?!\\w)))"
+  - '\b12\s(?:noon|midnight)\b(?![^“”"\n]*(?:”|(?<=\S)"(?!\w)))'
+  - '\b\d{1,2}\.\d\d\s?[ap]\.?m\b\.?'
+tests:
+  - name: fires
+    input: Open from 9am to 2:30 PM, and until 6:00 p.m. on Fridays.
+    contains:
+      - "Write '9am' as in"
+      - "Write '2:30 PM' as in"
+      - "Write '6:00 p.m.' as in"
+  - name: clean
+    input: Open from 9 a.m. to 2:30 p.m., and until 10 o’clock on Fridays. I am here at noon. It reads “7:00 – 9:00 PM”.
+    want: ''
+  - name: a period in a clock time
+    input: "Open until 2.40 p.m. today."
+    contains:
+      - "Write '2.40 p.m.' as"
+  - name: clean with straight marks
+    input: |
+      It reads "7:00 – 9:00 PM", and the other "Closes at 12 noon".
+    want: ''
+  - name: with straight marks
+    input: |
+      Doors open at 7pm for "early" guests.
+    contains: 7pm

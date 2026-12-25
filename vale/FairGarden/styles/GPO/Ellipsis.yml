@@ -1,0 +1,23 @@
+# Rule 8.80: an ellipsis is three periods with a space between them.
+extends: existence
+message: "Write '. . .' in place of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: false
+nonword: true
+action:
+  name: replace
+  params: ['. . .']
+tokens:
+  - '\.\.\.\.?|…'
+tests:
+  - name: fires
+    input: |
+      The Senate... having tried him…
+    contains:
+      - "in place of '...'"
+      - "in place of '…'"
+  - name: clean
+    input: |
+      The Senate . . . having tried him.
+    want: ''

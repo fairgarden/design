@@ -26,7 +26,7 @@ see it: a Skeleton alone says nothing.
 
 Everything that loads together. Its children are laid out as if it were not
 there, so it can go wherever the loaded content will. Nobody can focus,
-press or be read what is in it.
+press, or be read what is in it.
 
 Render the content in its place once it has loaded, or an Empty State if
 there is none, or an Alert if it failed.
@@ -63,7 +63,7 @@ type skeleton = skeleton;
 
 ### SkeletonGroupProps
 
-Props for SkeletonGroup: `div` props, `render` and the words that say what is loading.
+Props for SkeletonGroup: `div` props, `render`, and the words that say what is loading.
 
 ```typescript
 type SkeletonGroupProps = React.ClassAttributes<HTMLDivElement> &
@@ -73,7 +73,7 @@ type SkeletonGroupProps = React.ClassAttributes<HTMLDivElement> &
 
 ### SkeletonProps
 
-Props for Skeleton: `span` props, `render`, the shape, its size and the color axes.
+Props for Skeleton: `span` props, `render`, the shape, its size, and the color axes.
 
 ```typescript
 type SkeletonProps = React.ClassAttributes<HTMLSpanElement> &
@@ -150,7 +150,7 @@ type SkeletonShape = NonNullable<'text' | 'box' | 'round' | null | undefined>;
 
 ### SkeletonTextProps
 
-Props for SkeletonText: `span` props, `render`, the lines and the color axes.
+Props for SkeletonText: `span` props, `render`, the lines, and the color axes.
 
 ```typescript
 type SkeletonTextProps = {

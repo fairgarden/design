@@ -1,6 +1,6 @@
 # Chart
 
-Numbers as a drawing: bars, columns, lines or stacked areas, with their labels on them and the same numbers as a table.
+Numbers as a drawing: bars, columns, lines, or stacked areas, with their labels on them and the same numbers as a table.
 
 import { DemoChartBasic } from './demos/basic'
 
@@ -12,7 +12,7 @@ import { DemoChartBasic } from './demos/basic'
 import { Chart } from '@fairgarden/design/data/chart'
 ```
 
-Give it the rows, the categories and the series. Each series takes the next of [the series patterns](../../system/information/page.mdx#charts), so the chart reads in black on white too. It follows the ground and the mode without a script. `tableLabel` names the button that shows the table.
+Give it the rows, the categories, and the series. Each series takes the next of [the series patterns](../../system/information/page.mdx#charts), so the chart reads in black on white too. It follows the ground and the mode without a script. `tableLabel` names the button that shows the table.
 
 For one or two numbers write a sentence, and for up to four that sum a page up use a [Stat](../stat/page.mdx) row. [Information design](../../system/information/page.mdx) says which form suits which data.
 
@@ -22,7 +22,7 @@ import { DemoChartBars } from './demos/bars'
 
 <DemoChartBars.Title />
 
-`kind="bar"` is the default, and the one to reach for: there is room for long labels, and each value is at its bar’s end. Two or more series need the legend. The caption is the chart’s title, and the source follows it.
+`kind="bar"` is the default, and the one to reach for: there is room for long labels, and each value is at its bar's end. Two or more series need the legend. The caption is the chart's title, and the source follows it.
 
 <DemoChartBars phone />
 
@@ -46,7 +46,7 @@ import { DemoChartLines } from './demos/lines'
 
 <DemoChartLines.Title />
 
-Each line has a marker of its own (● ○ ■ □ ▲), in one of the chart’s two inks, and ends in a label with the series’ name and its last value.
+Each line has a marker of its own (● ○ ■ □ ▲), in one of the chart's two inks, and ends in a label with the series' name and its last value.
 
 <DemoChartLines phone />
 
@@ -104,15 +104,15 @@ import { DemoChartAnimate } from './demos/animate'
 
 <Rules>
 
-<Rule id="CHART-1">**Every chart ends with the table of its values.** It is folded under “Show Data Table”, with the same names and units. The tooltip never shows a value the table doesn’t have.</Rule>
+<Rule id="CHART-1">**Every chart ends with the table of its values.** It is folded under "Show Data Table", with the same names and units. The tooltip never shows a value the table doesn't have.</Rule>
 
 <Rule id="CHART-2">**Bars come first, since they work on a phone.** Take `column` where there is room, `line` for change over time, and `area` for the parts of a total. Past eight categories stay with `bar`, whatever the width.</Rule>
 
-<Rule id="CHART-3">**Only grouped bars need a legend.** Bars have their values, lines their names and areas their labels on them. The legend stands above the chart, and beside it from 1024 px.</Rule>
+<Rule id="CHART-3">**Only grouped bars need a legend.** Bars have their values, lines their names, and areas their labels on them. The legend stands above the chart, and beside it from 1024 px.</Rule>
 
 <Rule id="CHART-4">**`steps` is for a rating, and `highlight` for one against the rest.** A rating has one series, and its steps take the place of the series patterns. A highlight leaves every other series in outline.</Rule>
 
-<Rule id="CHART-5">**The part somebody points at gets heavier, and nothing else fades.** Bars take a 2 px edge and markers grow a size. That is an exception to [STATE-1](../../system/states/page.mdx#STATE-1), since a chart’s colors already mean something. A thin outline marks the category on bars, a dotted line on lines and areas.</Rule>
+<Rule id="CHART-5">**The part somebody points at gets heavier, and nothing else fades.** Bars take a 2 px edge and markers grow a size. That is an exception to [STATE-1](../../system/states/page.mdx#STATE-1), since a chart's colors already mean something. A thin outline marks the category on bars, and a dotted line on lines and areas.</Rule>
 
 <Rule id="CHART-6">**It works from the keyboard.** The chart takes focus, and the arrow keys move the tooltip from category to category. The tooltip jumps there and never slides.</Rule>
 

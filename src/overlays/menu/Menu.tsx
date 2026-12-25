@@ -151,7 +151,7 @@ export function MenuPopup(props: MenuPopupProps) {
   )
 }
 
-/** Props for MenuItem: Base UI Menu.Item props plus the leading glyph, shortcut and destructive axis. */
+/** Props for MenuItem: Base UI Menu.Item props plus the leading glyph, shortcut, and destructive axis. */
 export type MenuItemProps = BaseMenu.Item.Props & {
   /** A leading Material Symbols glyph at the inline tier. */
   icon?: IconName
@@ -285,7 +285,7 @@ export function MenuGroupLabel(props: MenuGroupLabelProps) {
 /** Props for MenuSeparator: Base UI Menu.Separator props. */
 export type MenuSeparatorProps = BaseMenu.Separator.Props
 
-/** A full-width --border-size-1 --role-rule between groups, --size-px-1 above and below. */
+/** A full-width --border-size-1 --role-rule between groups, with --size-px-1 of space on each side. */
 export function MenuSeparator(props: MenuSeparatorProps) {
   const { className, ...rest } = props
   return (

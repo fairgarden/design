@@ -1,0 +1,22 @@
+# Rule 6.27: a combined color is two words, “bluish green”, with a hyphen only
+# before what it colors, “bluish-green leaves”.
+extends: existence
+message: "Write '%s' with a hyphen before a noun, and without one elsewhere."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:bluish|greenish|reddish|yellowish|purplish|brownish|grayish|pinkish|orangish)\s(?:green|blue|red|yellow|purple|brown|gray|orange|pink|white|black|silver)(?=\s(?:leaf|leaves|petals?|flowers?|feathers?|paint|walls?|doors?|gate|fence|stems?|cover|edge|background|border|text|ink|box|sign|paper)\b)'
+  - '(?<=\b(?:is|are|was|were|turn|turns|turned|in|of|to)\s)(?:bluish|greenish|reddish|yellowish|purplish|brownish|grayish|pinkish|orangish|dark|light|pale|deep|bright)-(?:green|blue|red|yellow|purple|brown|gray|orange|pink|white|black|silver)\b(?=[,.;:)]|$|\s(?:and|or|in|at|on|with|when)\b)'
+tests:
+  - name: fires
+    input: |
+      The leaves turn yellowish-green. Yellowish green leaves fall.
+    contains:
+      - "Write 'yellowish-green' with"
+      - "Write 'Yellowish green' with"
+  - name: clean
+    input: |
+      The leaves turn yellowish green. Yellowish-green leaves fall. A dark-green door.
+    want: ''

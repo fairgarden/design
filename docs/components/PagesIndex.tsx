@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { SitemapSectionData } from '@fairgarden/docs/createSitemap/types'
 import { sitemapHref } from '@fairgarden/design/utils/docs/toSidebarItems'
+import { punctuate } from '../../vale/remark-punctuation.mjs'
 import ActionsIntroduction from '../app/(lib)/actions/introduction.mdx'
 import ContentIntroduction from '../app/(lib)/content/introduction.mdx'
 import DataIntroduction from '../app/(lib)/data/introduction.mdx'
@@ -66,8 +67,8 @@ export function PagesIndex({ data }: { data?: SitemapSectionData; children?: Rea
                   className={styles.indexImage}
                 />
               ) : null}
-              <span className={styles.indexTitle}>{page.title}</span>
-              <span className={styles.indexDescription}>{page.description?.replaceAll('`', '')}</span>
+              <span className={styles.indexTitle}>{punctuate(page.title ?? '')}</span>
+              <span className={styles.indexDescription}>{punctuate(page.description?.replaceAll('`', '') ?? '')}</span>
             </Link>
           </li>
         ))}

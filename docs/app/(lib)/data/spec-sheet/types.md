@@ -47,7 +47,7 @@ and leaders; cells never split across pages.
 | kind         | `'glance' \| 'leader' \| 'manual' \| 'form-box'`                                                                                                                                                                                                                                                                                                   | -       | `glance` (default): the rule-topped At a Glance grid (SpecGrid; pass&#xA;`SpecGridItem`s). `leader`: one column of "Label ···· Value" rows&#xA;(SpecList; pass `SpecListItem`s). `manual`: a `line-double` frame for a&#xA;full-page item (title, figure, numbered list, price, allergen matrix).&#xA;`form-box`: a ruled box around the grid. |
 | lead         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The lead, `typeLead`. Beside the grid with `split`.                                                                                                                                                                                                                                                                                            |
 | more         | `SpecSheetMore`                                                                                                                                                                                                                                                                                                                                    | -       | The "More Details" disclosure for long sheets; it prints expanded.                                                                                                                                                                                                                                                                             |
-| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: rules, labels, values, frames and focus rings.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                       |
+| primary      | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| null`                                                                                                                               | -       | Primary Radix scale: rules, labels, values, frames, and focus rings.&#xA;Never defaulted; omitted, it inherits the scope.                                                                                                                                                                                                                      |
 | provenance   | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The provenance line, `typeSmall`: "Text adapted from _The Hedgerow&#xA;Bird Almanac_". Set book titles in `<cite>`; a linked title takes the&#xA;body link's underline.                                                                                                                                                                        |
 | secondary    | `'ruby' \| 'olive' \| 'sage' \| 'slate' \| 'sand' \| 'gray' \| 'mauve' \| 'brown' \| 'bronze' \| 'gold' \| 'red' \| 'crimson' \| 'tomato' \| 'pink' \| 'plum' \| 'indigo' \| 'iris' \| 'violet' \| 'purple' \| 'amber' \| 'blue' \| 'cyan' \| 'grass' \| 'green' \| 'jade' \| 'lime' \| 'mint' \| 'orange' \| 'sky' \| 'teal' \| 'yellow' \| null` | -       | Secondary Radix scale: only a linked provenance title's underline. Never defaulted.                                                                                                                                                                                                                                                            |
 | split        | `boolean`                                                                                                                                                                                                                                                                                                                                          | -       | The At a Glance split, on reference pages: from `--lg-n-above`&#xA;the lead and provenance take the first half of the reading span and the&#xA;grid the second, staying 2-up; below, the lead stacks above the grid.&#xA;Default `false`.                                                                                                      |
@@ -57,7 +57,7 @@ and leaders; cells never split across pages.
 
 ### SpecGridItemProps
 
-Props for SpecGridItem: `div` props, the label, an optional icon and the estimate flag.
+Props for SpecGridItem: `div` props, the label, an optional icon, and the estimate flag.
 
 ```typescript
 type SpecGridItemProps = React.ClassAttributes<HTMLDivElement> &
@@ -142,11 +142,11 @@ type specSheet = specSheet;
 
 ### SpecSheetIdentity
 
-The reference-page identity block: portrait, common name and secondary name.
+The reference-page identity block: portrait, common name, and secondary name.
 
 ```typescript
 type SpecSheetIdentity = {
-  /** An Avatar at one of its fixed steps (e.g. `size="xl"`, 128 px). */
+  /** An Avatar at one of its fixed steps (such as `size="xl"`, 128 px). */
   portrait?: React.ReactNode;
   /** The common name, `typeItemhead` in `--primary12`. */
   commonName: React.ReactNode;
@@ -163,7 +163,7 @@ The optional "More Details" disclosure.
 type SpecSheetMore = {
   /** The trigger label, title case: "More Details". */
   label: React.ReactNode;
-  /** The label while open, e.g. "Fewer Details". Omitted, `label` stays. */
+  /** The label while open, such as "Fewer Details". Omitted, `label` stays. */
   openLabel?: React.ReactNode;
   /** The further spec rows (SpecGridItems, or SpecListItems in a leader sheet). */
   children: React.ReactNode;
@@ -172,8 +172,8 @@ type SpecSheetMore = {
 
 ### SpecSheetProps
 
-Props for SpecSheet: `section` props, the kind and split, the sheet's
-parts and the color axes. `split` is accepted only with `kind="glance"`.
+Props for SpecSheet: `section` props, the `kind`, the `split`, the
+sheet's parts, and the color axes. `split` is accepted only with `kind="glance"`.
 
 ```typescript
 type SpecSheetProps =

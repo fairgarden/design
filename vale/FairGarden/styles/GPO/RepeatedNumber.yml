@@ -1,0 +1,21 @@
+# Rules 8.99 and 12.18: a number in words isn't said again in figures, except in a
+# legal document.
+extends: existence
+message: "Write the number once in place of '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?\s\(\$?\d[\d,]*\)'
+  - '\$?\d[\d,]*\s\((?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\)'
+tests:
+  - name: fires
+    input: |
+      Give thirty (30) days.
+    contains:
+      - "in place of 'thirty (30)'"
+  - name: clean
+    input: |
+      Give 30 days (see section 4).
+    want: ''

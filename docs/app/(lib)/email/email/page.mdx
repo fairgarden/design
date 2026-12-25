@@ -15,20 +15,20 @@ import { render } from 'react-email'
 const html = await render(<Receipt gift={gift} />)
 ```
 
-Install `react-email` beside the design system (`pnpm add react-email`), an optional peer dependency. Render the email with React Email’s `render` wherever React runs on a server, such as a route handler or a server action.
+Install `react-email` beside the design system (`pnpm add react-email`), an optional peer dependency. Render the email with React Email's `render` wherever React runs on a server, such as a route handler or a server action.
 
-Its children are bands: [Sections](../section/page.mdx), [Grounds](../ground/page.mdx) that hold Sections, and a [Footer](../footer/page.mdx). `preview` is the line an inbox shows after the subject, and `lang` the email’s language.
+Its children are bands: [Sections](../section/page.mdx), [Grounds](../ground/page.mdx) that hold Sections, and a [Footer](../footer/page.mdx). `preview` is the line an inbox shows after the subject, and `lang` the email's language.
 
 ## How it looks the same
 
-Mail apps don’t know CSS variables, and read few stylesheets. So `Email` works out every color and size for each part inside it, and writes them in two places:
+Mail apps don't know CSS variables, and read few stylesheets. So `Email` works out every color and size for each part inside it, and writes them in two places:
 
 - **On each element**, the light styles, which every mail app reads.
-- **In the head**, what an element’s own style can’t say: the dark colors, the hovers and the layout on a phone.
+- **In the head**, what an element's own style can't say: the dark colors, the hovers, and the layout on a phone.
 
 The four fonts load from jsDelivr, or from the `fontOrigin` you pass. The files for extended Latin letters (ő, ł, ș …) are named only when the email has such a letter, which keeps an email in English about 5 KB smaller.
 
-`Email` passes the ground’s colors to its parts before React renders them, since server components have no context. That is why [a component of your own](../../system/email/page.mdx#a-component-of-your-own) can’t use hooks.
+`Email` passes the ground's colors to its parts before React renders them, since server components have no context. That is why [a component of your own](../../system/email/page.mdx#a-component-of-your-own) can't use hooks.
 
 ## Right to left
 
@@ -42,7 +42,7 @@ An email whose `lang` is written right to left is mirrored: its text, columns, b
 
 ## Printing
 
-An email prints light, whatever the reader’s mode. By default it prints in black (`mono`), and with `print="color"` in color. It carries the rules of one of the two, which keeps it small. To post a color letter of an email that was sent for black and white, render it again:
+An email prints light, whatever the reader's mode. By default it prints in black (`mono`), and with `print="color"` in color. It carries the rules of one of the two, which keeps it small. To post a color letter of an email that was sent for black and white, render it again:
 
 ```tsx
 const html = await render(<Receipt gift={gift} />)
@@ -53,9 +53,9 @@ const forColor = await render(<Receipt gift={gift} print="color" />)
 
 <Rules>
 
-<Rule id="EMAIL-ROOT-1">**`lang` is the language the email is written in.** It sets the direction, how numbers and dates are written, and the voice that reads the email aloud. Take it from the reader’s choice, together with the words.</Rule>
+<Rule id="EMAIL-ROOT-1">**`lang` is the language the email is written in.** It sets the direction, how numbers and dates are written, and the voice that reads the email aloud. Take it from the reader's choice, together with the words.</Rule>
 
-<Rule id="EMAIL-ROOT-2">**A passage that runs the other way says both its `lang` and its `dir`.** Set them on any element around it: `<div lang="en" dir="ltr">` in an Arabic email, `<div lang="ar" dir="rtl">` in an English one. The components in it are laid out, set and numbered to match.</Rule>
+<Rule id="EMAIL-ROOT-2">**A passage that runs the other way says both its `lang` and its `dir`.** Set them on any element around it: `<div lang="en" dir="ltr">` in an Arabic email, `<div lang="ar" dir="rtl">` in an English one. The components in it are laid out, set, and numbered to match.</Rule>
 
 <Rule id="EMAIL-ROOT-3">**A phone number in a sentence goes in `<span dir="ltr">`.** Gmail and Outlook drop the `<bdi>` that a page uses. A `tel:` [Link](../link/page.mdx) sees to its own.</Rule>
 

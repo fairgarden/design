@@ -13,7 +13,7 @@ import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './stepper.module.css'
 
 /*
- * Stepper (§9.19) [D226]: where a multi-step form stands: a membership
+ * Stepper (§9.19) [D226]: where a multistep form stands: a membership
  * application, an onboarding, a donation. Composed of `StepperStep`s in
  * order: done (the selection fill with a check, a button back to it when
  * the stepper takes `onStepChange`), current (`aria-current="step"`, its
@@ -75,7 +75,7 @@ export type StepperProps = {
   className?: string
 }
 
-/** Where a multi-step form stands. */
+/** Where a multistep form stands. */
 export function Stepper(props: StepperProps) {
   const { label, current, onStepChange, positionLabel, doneLabel, children, primary, secondary, className } = props
   const { locale } = useLocale()

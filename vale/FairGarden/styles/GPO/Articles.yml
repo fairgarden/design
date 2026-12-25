@@ -1,0 +1,91 @@
+# Rules 5.16 to 5.19: the sound of what follows picks “a” or “an”, in a word, a
+# group of initials and a number: “a historic”, “an hour”, “an FCC ruling”, “an
+# 11-year-old”.
+extends: script
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+scope: text
+setup: |
+  text := import("text")
+  // A vowel that sounds as a consonant, and a silent “h”.
+  you := "^(?:uni(?:[^dimnrs]|son|sex|$)|unanim|us(?:[aeiu]|$)|ut(?:[ei]|op)|ur(?:[aio]n|e[at]|ol)|ubiq|uk(?:[er]|$)|ur[il]|usb|ui$|ux$|uuid|utc|udp|usd|uv$|ukulele|ugand|eu|ew|one(?:[^r]|$)|once|u[- ]|ufo|usurp)"
+  mute := "^(?:hour|hono|heir|honest|herb)"
+  yes := {f: true, h: true, l: true, m: true, n: true, r: true, s: true, x: true, a: true, e: true, i: true, o: true}
+script: |
+  // A line that is wrapped goes on.
+  scope = text.replace(scope, "\n", " ", -1)
+  matches := []
+  found := text.re_find("\\b([Aa]n?) [“\"(]?([A-Za-z0-9][A-Za-z0-9.’'-]*)", scope, -1)
+  if found {
+    for m in found {
+      article := m[1].text
+      word := m[2].text
+      // “A” may be a letter, as in “plan A and”, and a word may go on past a mask.
+      if article == "A" && m[1].begin > 1 && !text.re_match("[.!?:“”\"\n>] ?$", scope[:m[1].begin]) { continue }
+      if article == "a" && m[1].begin > 0 && text.re_match("[/&.’'-]$", scope[:m[1].begin]) { continue }
+      word = text.trim_right(word, ".’'-")
+      // “Item a of” and “A editorial, B illustrated” are letters that name something.
+      if text.re_match("^(?:of|and|or|is|to|as|in|for|from)$", word) || (article == "A" && text.re_match("[ (]B [a-z]", scope[m[0].end:])) { continue }
+      // Initials in small letters, such as “npm” and “html”, are said one by one.
+      // What follows a hyphen doesn't change the start: “an HTML-only page”.
+      if len(word) > 2 && word[1:2] != "-" && text.re_match("^[A-Za-z]", word) { word = text.split(word, "-")[0] }
+      if text.re_match("^[^aeiouyAEIOUY0-9]{3,}$", word) { word = text.to_upper(word) }
+      lower := text.to_lower(word)
+      vowel := false
+      if text.re_match("^[0-9]", word) {
+        vowel = text.re_match("^(?:8|1[18](?:[^0-9]|$)|1[18][0-9][0-9](?:[^0-9]|$))", word)
+      } else if text.re_match("^[A-Z]\\.", word) {
+        vowel = !is_undefined(yes[lower[:1]])
+      } else if len(word) > 1 && text.re_match("^[A-Z][A-Z0-9]+s?$", word) {
+        // Letters said one by one, or a word such as NASA. The second kind can't be told, so only
+        // a start that no word can have is judged.
+        if word == "SHA" || word == "SQL" || text.re_match("^[BCDFGHJKLMNPQRSTVWXYZ][AEIOUY]", word) || (len(word) > 3 && text.re_match("^.+[AEIOUY]", word)) { continue }
+        vowel = !is_undefined(yes[lower[:1]])
+      } else if len(word) == 1 || word[1:2] == "-" {
+        if word == lower { continue }
+        vowel = !is_undefined(yes[lower[:1]])
+      } else if text.re_match("^[aeiou]", lower) {
+        vowel = !text.re_match(you, lower)
+      } else {
+        vowel = text.re_match(mute, lower)
+      }
+      has := len(article) == 2
+      if has != vowel {
+        right := vowel ? article[:1] + "n" : article[:1]
+        matches = append(matches, {begin: m[1].begin, end: m[2].end, args: [right + " " + word, article + " " + word], fix: right + scope[m[1].end:m[2].end]})
+      }
+    }
+  }
+tests:
+  - name: fires
+    input: |
+      An historic garden is open for a hour to a 11-year-old with an unique key and a FCC license.
+    contains:
+      - "Write 'A historic', not 'An historic'"
+      - "Write 'an hour', not 'a hour'"
+      - "Write 'an 11-year-old'"
+      - "Write 'a unique'"
+      - "Write 'an FCC'"
+  - name: clean
+    input: |
+      A historic garden is open for an hour to an 8-year-old, a union member, a one-time guest, an uninvited friend, a 12-year-old, an NFC reader, a user of a URL, a U.S. citizen, and an F.B.I. agent.
+    want: ''
+  - name: letters
+    input: |
+      Show it on an x-axis, a y-axis, and a T-shirt.
+    want: ''
+  - name: the sound and not the letter
+    input: |
+      A unanimous vote, a Ukrainian song, and a utopian plan. An unidentified plant, an onerous task, an 1890s house, an HTML-only page, and a URL-only list. A STEM program and a FREE event.
+    want: ''
+  - name: a capital u and long words of capitals
+    input: |
+      An unanimous vote and a unidentified plant.
+    contains:
+      - "Write 'A unanimous'"
+      - "Write 'an unidentified'"
+  - name: initials in small letters
+    input: |
+      Give a url, a uri, a usb stick and an unirrigated bed.
+    want: ''

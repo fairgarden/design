@@ -110,7 +110,7 @@ export interface MapMarker {
   lon?: number
   /** Vector (PMTiles) maps: latitude in degrees. */
   lat?: number
-  /** The index group head (a category), e.g. "Gardens". */
+  /** The index group head (a category), such as "Gardens". */
   group?: string
   /** The marker's category shape. Default `circle`. */
   shape?: MapMarkerShape
@@ -122,7 +122,7 @@ export interface MapMarker {
 export interface MapLabel {
   /** Stable id. */
   id: string
-  /** The label text, e.g. "Lake". */
+  /** The label text, such as "Lake". */
   text: string
   /** Drawing maps: the label's center in drawing units. */
   x?: number
@@ -208,7 +208,7 @@ export interface MapMessages {
 
 type HeadingLevel = 2 | 3 | 4 | 5 | 6
 
-/** Props for Map: `div` props plus the base map, the markers, the figure text and the print extras. */
+/** Props for Map: `div` props plus the base map, the markers, the figure text, and the print extras. */
 export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'title'> & {
   /**
    * `technical` (default): --radius-0, a --border-size-1 --role-rule
@@ -220,7 +220,7 @@ export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'ti
   title: string
   /** The caption below the map: what to notice. */
   caption?: React.ReactNode
-  /** The figure label, e.g. "Fig. 4". */
+  /** The figure label, such as "Fig. 4". */
   figureLabel?: React.ReactNode
   /** The text address, mixed case; required with `kind="location"`. */
   address?: React.ReactNode
@@ -229,7 +229,7 @@ export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'ti
   /**
    * A vector base map: a Protomaps PMTiles archive drawn by MapLibre GL JS
    * in the role variables. Pass `drawing` or `pmtiles`. Needs the optional
-   * peers `maplibre-gl`, `pmtiles` and `@protomaps/basemaps`, and MapLibre's
+   * peers `maplibre-gl`, `pmtiles`, and `@protomaps/basemaps`, and MapLibre's
    * worker URL under bundlers (`pmtiles.workerUrl`).
    */
   pmtiles?: MapPmtiles
@@ -248,7 +248,7 @@ export type MapProps = Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'ti
   /** Heading level of the index entries. Default 3. */
   headingLevel?: HeadingLevel
   /**
-   * The static figure printed instead of the live base, e.g. a black-line
+   * The static figure printed instead of the live base, such as a black-line
    * export at the reset extent. Without it, a drawing prints at its reset
    * extent, and a vector map prints a snapshot of its reset extent in the
    * print palette, rendered once the map settles.
@@ -402,7 +402,7 @@ function ToolButton({ icon, label, disabled, onClick }: ToolButtonProps) {
  * A map figure with the pan-and-zoom interactive map of v1:
  * a caps title, an in-flow Toolbar (zoom in, zoom out, reset view), the
  * framed map with numbered index markers, the caption, and the index, an
- * Accordion that is the complete non-visual route to every place.
+ * Accordion that is the complete route without sight to every place.
  * Selecting an index entry pans its marker into view and opens its
  * details; selecting a marker opens its entry. Print shows the static map
  * at the reset extent (or `printFallback`), the full index, and the URL

@@ -37,7 +37,7 @@ export type MenuVariants = VariantProps<typeof menu>
 
 type PositionerProps = BaseMenu.Positioner.Props
 
-/** Props for a menu popup: Base UI Menu.Popup props plus placement, color axes and portal options. */
+/** Props for a menu popup: Base UI Menu.Popup props plus placement, color axes, and portal options. */
 export type MenuPopupProps = BaseMenu.Popup.Props & {
   /**
    * Primary Radix scale inside the popup's `white` scope. Omitted, the

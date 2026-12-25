@@ -8,9 +8,9 @@ Which color of paper a page, a section or a panel stands on, and how grounds fol
 
 <Rule id="BAND-1">**A section changes by its ground or its heading, never by a box.** A band runs the full width of the window. What is inside it stops at the content container.</Rule>
 
-<Rule id="BAND-2">**Reading and data sit on a page ground.** That is `paper`, `white` or a pastel. Articles, long forms, long tables and long lists never go in a field or on the night band. What a field does take is [listed below](#what-a-solid-field-holds).</Rule>
+<Rule id="BAND-2">**Reading and data sit on a page ground.** That is `paper`, `white` or a pastel. Articles, long forms, long tables, and long lists never go in a field or on the night band. What a field does take is [listed below](#what-a-solid-field-holds).</Rule>
 
-<Rule id="BAND-3">**A page has one pastel at most, and it is the page’s ground.** Its other bands are `paper` and `white`. Two pastels never meet.</Rule>
+<Rule id="BAND-3">**A page has one pastel at most, and it is the page's ground.** Its other bands are `paper` and `white`. Two pastels never meet.</Rule>
 
 <Rule id="BAND-4">**Strong color arrives only as a field.** A field is inset in the content container, with a radius and its own ink edge. It never runs the full width of the window.</Rule>
 
@@ -18,7 +18,7 @@ Which color of paper a page, a section or a panel stands on, and how grounds fol
 
 <Rule id="BAND-6">**Each field color appears once to a page.** Only one field on the page is `framed`.</Rule>
 
-<Rule id="BAND-7">**A field holds a headline, a few words and one action.** Up to 50 words of running text on a solid field (40 on `brick`), and 120 on `forest` or the night band. A picture, a short code sample or [one short module](#what-a-solid-field-holds) can take the words’ place.</Rule>
+<Rule id="BAND-7">**A field holds a headline, a few words, and one action.** Up to 50 words of running text on a solid field (40 on `brick`), and 120 on `forest` or the night band. A picture, a short code sample, or [one short module](#what-a-solid-field-holds) can take the words' place.</Rule>
 
 <Rule id="BAND-8">**The night band is for the footer and the media hero.** No other band takes `night`, and between the two there is always page ground. What lies on the hero follows it: the header that stands directly over it, the drawer that header opens, and the `onMedia` Button.</Rule>
 
@@ -28,7 +28,7 @@ Which color of paper a page, a section or a panel stands on, and how grounds fol
 
 <Rule id="BAND-11">**A photograph is never a ground.** No tint or gradient goes on it, and no text. [DRAWING-13](../drawing/page.mdx#DRAWING-13) says what else may lie on one.</Rule>
 
-<Rule id="BAND-12">**Override a ground’s scales only with a pair that has been checked.** Use one from the table below, or [check the new one](../color/page.mdx#check-a-new-pairing) first.</Rule>
+<Rule id="BAND-12">**Override a ground's scales only with a pair that has been checked.** Use one from the table below, or [check the new one](../color/page.mdx#check-a-new-pairing) first.</Rule>
 
 </Rules>
 
@@ -41,15 +41,15 @@ Which color of paper a page, a section or a panel stands on, and how grounds fol
 | A part of a site, or a topic, that should be known by its color | One pastel, as the page ground |
 | A second band on a page | `white` on `paper`, or `paper` or `white` on a pastel |
 | Related reading, or the call to action before the footer | `white`, as the last band |
-| A card, a plate or a panel | A `face`: `white` on a page ground ([Surfaces](../surfaces/page.mdx)) |
-| A campaign, a brand panel or a sign-up | One field |
+| A card, a plate, or a panel | A `face`: `white` on a page ground ([Surfaces](../surfaces/page.mdx)) |
+| A campaign, a brand panel, or a sign-up | One field |
 | The footer, and a hero that is all about its photograph | `night` |
 
 [Ground](../../foundations/ground/page.mdx) paints them all. Its page has the API, and each one live.
 
 ## The presets
 
-There are 16: eight page grounds, the `night` band and seven fields. Ground’s `kind` decides where each may go. `band` (the default, full-bleed) takes a page ground or `night`. `field` (inset) takes a field. `face` (a card, a plate or a panel) takes a page ground, and `night` only for the `onMedia` Button. Any other pair is a type error.
+There are 16: eight page grounds, the `night` band, and seven fields. Ground's `kind` decides where each may go. `band` (the default, full-bleed) takes a page ground or `night`. `field` (inset) takes a field. `face` (a card, a plate, or a panel) takes a page ground, and `night` only for the `onMedia` Button. Any other pair is a type error.
 
 | Preset | Family | Ground | Primary × secondary; action | Mode |
 | --- | --- | --- | --- | --- |
@@ -81,16 +81,16 @@ There are 16: eight page grounds, the `night` band and seven fields. Ground’s 
 | Field | Use it for | Keep in mind |
 | --- | --- | --- |
 | `forest` | The brand: a program panel, a call to action, the [Marquee](../../page/marquee/page.mdx) | The one field that holds a little more text |
-| `royal` | The [Newsletter](../../page/newsletter/page.mdx) card, or a media panel | The one field that may cross the footer’s seam |
+| `royal` | The [Newsletter](../../page/newsletter/page.mdx) card, or a media panel | The one field that may cross the footer's seam |
 | `amber` | A campaign, or a highlight | The action is the ink pill, since amber on amber would vanish |
 | `leaf` | One short call to action | Its ink reaches 5.2:1, so small words take weight 600 |
-| `clay` | A sub-brand or a topic | As `leaf` |
-| `pink` | One framed product, cut out of its photograph | Never an ink, a link or an action elsewhere |
-| `brick` | A short campaign or call to action, up to 40 words | No forms, and no data but the short kinds below. Green marks don’t show on it |
+| `clay` | A subbrand or a topic | As `leaf` |
+| `pink` | One framed product, cut out of its photograph | Never an ink, a link, or an action elsewhere |
+| `brick` | A short campaign or call to action, up to 40 words | No forms, and no data but the short kinds below. Green marks don't show on it |
 
 ### What a solid field holds
 
-The solid fields are `royal`, `leaf`, `amber`, `clay`, `pink` and `brick`. Besides its headline, a solid field holds one short module at most, in the one ink it has. It is one of these:
+The solid fields are `royal`, `leaf`, `amber`, `clay`, `pink`, and `brick`. Besides its headline, a solid field holds one short module at most, in the one ink it has. It is one of these:
 
 | Module | At most |
 | --- | --- |
@@ -108,24 +108,24 @@ The solid fields are `royal`, `leaf`, `amber`, `clay`, `pink` and `brick`. Besid
 | [Empty State](../../content/empty-state/page.mdx) | One |
 | [Form](../../forms/form/page.mdx) | One or two form fields, and none on `brick` |
 
-Whatever is longer goes on a page ground. `forest` and the night band take a little more: each module’s page says what.
+Whatever is longer goes on a page ground. `forest` and the night band take a little more: each module's page says what.
 
-**Every page ground has a companion field**, for a panel that should stand against it and for a Dialog’s solid cover: `forest` for `paper`, `white`, `meadow` and `pollen`, `royal` for `tide` and `heather`, `brick` for `apricot` and `rose`. `companionField(preset)` returns it.
+**Every page ground has a companion field**, for a panel that should stand against it and for a Dialog's solid cover: `forest` for `paper`, `white`, `meadow`, and `pollen`; `royal` for `tide` and `heather`; and `brick` for `apricot` and `rose`. `companionField(preset)` returns it.
 
 ## Pairings
 
-A ground’s own scales are the first choice. These have been checked as well:
+A ground's own scales are the first choice. These have been checked as well:
 
 | On | Primary × secondary | Gives |
 | --- | --- | --- |
 | `paper`, `white` | slate × indigo | A cooler, more official page |
 | `paper`, `white` | A neutral × itself, such as olive × olive | One ink, for technical pages |
-| Any pastel | Its own primary × green | The brand’s green heads on another hue |
+| Any pastel | Its own primary × green | The brand's green heads on another hue |
 | `night` | slate × amber, or slate × slate | Warm accents, or none |
 
-- **`paper`, `white` and `night`** take every primary and every secondary.
-- **The pastels** take every primary but `tomato`, which passes only on `pollen`, and every secondary in light mode. In dark mode these fall under 3:1 as an accent: on `tide` and `meadow` the neutrals, `indigo`, `iris`, `purple` and `violet`; on `pollen` `sage`, `sand`, `indigo`, `iris`, `purple` and `violet`; on `apricot` `iris` and `violet`.
-- **`forest`** takes a neutral primary, and `amber`, `yellow`, `lime`, `mint` or `sky` as its secondary. Any other sinks into it: green is 2.7:1.
+- **`paper`, `white`, and `night`** take every primary and every secondary.
+- **The pastels** take every primary but `tomato`, which passes only on `pollen`, and every secondary in light mode. In dark mode these fall under 3:1 as an accent: on `tide` and `meadow` the neutrals, `indigo`, `iris`, `purple`, and `violet`; on `pollen` `sage`, `sand`, `indigo`, `iris`, `purple`, and `violet`; on `apricot` `iris` and `violet`.
+- **`forest`** takes a neutral primary, and `amber`, `yellow`, `lime`, `mint`, or `sky` as its secondary. Any other sinks into it: green is 2.7:1.
 - **The solid fields** take a neutral primary. A secondary changes nothing there, since every accent is the one ink.
 - Nothing steps in when a pair is too pale, so stay with these or [check your own](../color/page.mdx#check-a-new-pairing).
 - Green and orange have nearly the same lightness, so never let them alone tell two things apart ([COLOR-5](../color/page.mdx#COLOR-5)).
@@ -134,14 +134,14 @@ A ground’s own scales are the first choice. These have been checked as well:
 
 | Seam | On screen |
 | --- | --- |
-| Page ground and page ground | A 1 px hairline in the lower band’s `--role-hairline`, in both modes. None where the lower band opens with an eyebrow rule |
+| Page ground and page ground | A 1 px hairline in the lower band's `--role-hairline`, in both modes. None where the lower band opens with an eyebrow rule |
 | Two bands on the same ground | A `seam` rule, or space and a heading alone |
-| Night band and page ground, on a light page | A straight cut, or the page’s one shaped edge ([Lines and patterns](../lines/page.mdx#shaped-edges)) |
+| Night band and page ground, on a light page | A straight cut, or the page's one shaped edge ([Lines and patterns](../lines/page.mdx#shaped-edges)) |
 | Night band and page ground, on a dark page | A 1 px ink rule, which Ground draws itself |
-| Field and page ground | The field’s own `--primary12` edge |
+| Field and page ground | The field's own `--primary12` edge |
 | Pastel and pastel, field and field, a full-width photograph and the night band | Never. Page ground goes between |
 
-A seam carries one device at most: a card that crosses it, a photograph, a drawing or a shaped edge.
+A seam carries one device at most: a card that crosses it, a photograph, a drawing, or a shaped edge.
 
 ## The rhythm of a page
 
@@ -154,8 +154,8 @@ A seam carries one device at most: a card that crosses it, a photograph, a drawi
 | Documentation | `paper` or `white` throughout, with one `forest` or `royal` panel at most → `night` footer |
 | App | One page ground and no bands, in an [App Layout](../../page/app-layout/page.mdx) |
 
-A band’s padding is `--fgd-space-section`: 56 px, and 80 px from 1024 px. A field is inset by the page margin at every width. Which grounds take a photograph is on [Drawing and icons](../drawing/page.mdx#photographs).
+A band's padding is `--fgd-space-section`: 56 px, and 80 px from 1024 px. A field is inset by the page margin at every width. Which grounds take a photograph is on [Drawing and icons](../drawing/page.mdx#photographs).
 
 ## On paper
 
-Every ground prints white. A seam prints as a black rule with space around it, and a field as its edge, a black frame. The order of the bands doesn’t change. See [Print](../print/page.mdx).
+Every ground prints white. A seam prints as a black rule with space around it, and a field as its edge, a black frame. The order of the bands doesn't change. See [Print](../print/page.mdx).

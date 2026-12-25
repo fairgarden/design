@@ -1,0 +1,20 @@
+# People press keys, speak and use switches, so no word for what a hand does.
+extends: existence
+message: "Write 'select', 'choose' or 'open' in place of '%s': not everybody does it with a hand."
+link: https://design.fairgarden.org/system/voice#VOICE-4
+level: error
+ignorecase: true
+tokens:
+  - '(?:double-|right-)?click(?:s|ed|ing)?(?:\s(?:on|here))?'
+  - tap(?:s|ped|ping)?\s(?:on|here|the|this|it|any|a|to)
+  - swip(?:e|es|ed|ing)
+exceptions: ['(?i:tap(?:s|ped|ping)?\s(?:the|a)\s(?:maple|barrel|tree|keg)s?)']
+tests:
+  - name: fires
+    input: Click the map, then tap on a plot.
+    contains:
+      - "in place of 'Click'"
+      - "in place of 'tap on'"
+  - name: clean
+    input: Choose a plot on the map. The water tap is by the gate.
+    want: ''

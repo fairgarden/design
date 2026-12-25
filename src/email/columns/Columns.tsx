@@ -5,7 +5,7 @@ import { emailScope, expandItems } from '../../utils/email/expand'
 import { px, sizePx } from '../../utils/email/tokens'
 import type { StackGap } from '../stack/Stack'
 
-/** Props for Columns: the gap, the alignment and the narrow behavior. */
+/** Props for Columns: the gap, the alignment, and the narrow behavior. */
 export interface ColumnsProps {
   /** The gutter between columns (and between stacked columns), a `--size-px-*` step. Default `5` (24 px). */
   gap?: StackGap

@@ -11,7 +11,7 @@ import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
 /** A status beside the value: `warning` ▲ "Near limit", `danger` ◆ "Over limit", `success` ●. */
 export type MeterStatus = 'success' | 'warning' | 'danger'
 
-/** Props for Meter: the value and range, the kind and color axes, the label, format, stops, threshold and status of the web Meter. */
+/** Props for Meter: the value and range, the kind and color axes, the label, format, stops, threshold, and status of the web Meter. */
 export interface MeterProps {
   /** The measured value, between `min` and `max`; for `ordinal`, the index of the active stop. */
   value: number
@@ -23,10 +23,10 @@ export interface MeterProps {
    * `bar` (default): an outlined 8 px track with a solid indicator. `steps`:
    * one outlined 12 px cell per unit (`max` − `min` cells). `ordinal`: a
    * 1 px track with a tick and a caps label per stop, the active stop bold,
-   * larger and pointed to. `ring`: a 2 px arc beside its value.
+   * larger, and pointed to. `ring`: a 2 px arc beside its value.
    */
   kind?: 'bar' | 'steps' | 'ordinal' | 'ring'
-  /** Primary Radix scale: track, indicator, ticks, stops and text. Never defaulted; omitted, it inherits the scope. */
+  /** Primary Radix scale: track, indicator, ticks, stops, and text. Never defaulted; omitted, it inherits the scope. */
   primary?: PrimaryScale
   /** Secondary Radix scale: unused, so a meter never reads as a chart series. Never defaulted. */
   secondary?: RadixScale
@@ -62,7 +62,7 @@ function lineOf(role: TypeRole) {
   return typeRoles[role].size.wide * typeRoles[role].leading
 }
 
-// The value's line box (type-data), which the readout's parts are centred on.
+// The value's line box (type-data), which the readout's parts are centered on.
 const readoutLine = lineOf('data')
 
 /**
@@ -137,7 +137,7 @@ function runs(fraction: number | null, threshold: number | null): Run[] {
 /**
  * The Meter in email: a measured value in a
  * known range, drawn in ink only, every part `--primary12` on the ground
- * and the value always in text — a campaign toward its goal ("$32,400 of
+ * and the value always in text: a campaign toward its goal ("$32,400 of
  * $50,000"), shifts filled, a level on an ordinal scale. Laid out as the web
  * Meter is below 768 px: the label and readout above a full-width track
  * (the ring inline, beside its value), in tables.
@@ -148,7 +148,7 @@ function runs(fraction: number | null, threshold: number | null): Run[] {
  * its own); steps don't wrap (keep `max` − `min` to what a phone fits, 23
  * cells at 360 px); the ring is a block, not inline; and the ring's arc, the
  * status glyph and the ordinal arrow are inline SVG, which Gmail and Outlook
- * on Windows drop: the value, the status word and the bold active stop carry
+ * on Windows drop: the value, the status word, and the bold active stop carry
  * the meaning. The web's `MeterPanel` (rows from 768 px) has no email
  * equivalent: an email is never that wide.
  *
@@ -550,7 +550,7 @@ function MeterStatusPart(props: { scope: EmailScope; status: MeterStatus; gap: b
         }}
       />
       {children == null ? null : (
-        // Its own line box, centred on the value's as the readout's flex row centres it.
+        // Its own line box, centered on the value's as the readout's flex row centers it.
         <span
           className={scope.styles.add({ light: word(light), dark: word(dark), print: word(print) })}
           style={{ ...word(light), display: 'inline-block', verticalAlign: 'top', marginTop: px((readoutLine - wordLine) / 2) }}

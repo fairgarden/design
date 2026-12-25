@@ -1,6 +1,6 @@
 # Spec Grid
 
-The facts about one thing, as short labels over their values: a species’ size and range, a product’s dimensions.
+The facts about one thing, as short labels over their values: a species' size and range, a product's dimensions.
 
 import { DemoSpecGridGlance } from './demos/glance'
 
@@ -12,9 +12,9 @@ import { DemoSpecGridGlance } from './demos/glance'
 import { SpecGrid, SpecGridItem } from '@fairgarden/design/data/spec-grid'
 ```
 
-Each `SpecGridItem` has a label, its value and an optional `icon`, which is decoration. For prices and other amounts use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a whole sheet with a picture a [Spec Sheet](../spec-sheet/page.mdx).
+Each `SpecGridItem` has a label, its value, and an optional `icon`, which is decoration. For prices and other amounts use a [Spec List](../spec-list/page.mdx), for several things side by side a [Table](../table/page.mdx), and for a whole sheet with a picture a [Spec Sheet](../spec-sheet/page.mdx).
 
-`estimated` marks a value that isn’t exact, such as the wingspan above. The grid follows its own width, so it folds the same way in a card or beside a photo.
+`estimated` marks a value that isn't exact, such as the wingspan above. The grid follows its own width, so it folds the same way in a card or beside a photo.
 
 ## System
 
@@ -22,15 +22,15 @@ Each `SpecGridItem` has a label, its value and an optional `icon`, which is deco
 
 <Rule id="SPEC-GRID-1">**A label is a few words in muted caps, over its value.** Four words at most. The value is a line or two in the text ink, and anything longer goes in the text.</Rule>
 
-<Rule id="SPEC-GRID-2">**A measurement gives the metric figure first.** “28–34 cm (11–13 in)”, with a no-break space before each unit.</Rule>
+<Rule id="SPEC-GRID-2">**A measurement gives the metric figure first.** "28–34 cm (11–13 in)", with a no-break space before each unit.</Rule>
 
 <Rule id="SPEC-GRID-3">**A cell has a hairline on top and no other line.** The line is as wide as its column. There is no box, no fill, and no rule after the last row.</Rule>
 
 <Rule id="SPEC-GRID-4">**It carries no ornament.** An icon before a label is muted and hidden from a screen reader. It never stands in for the label.</Rule>
 
-<Rule id="SPEC-GRID-5">**An estimate has a dotted line and “≈”.** `estimated` draws both, so it can be told from a measured value on paper too.</Rule>
+<Rule id="SPEC-GRID-5">**An estimate has a dotted line and "≈".** `estimated` draws both, so it can be told from a measured value on paper too.</Rule>
 
-<Rule id="SPEC-GRID-6">**It has one to four columns, by its own width.** One below 360 px, two from there, three from 768 px and four from 1024 px. The gutter is the page’s margin.</Rule>
+<Rule id="SPEC-GRID-6">**It has one to four columns, by its own width.** One below 360 px, two from there, three from 768 px, and four from 1024 px. The gutter is the page's margin.</Rule>
 
 <Rule id="SPEC-GRID-7">**It prints in two columns.** A cell never splits across two sheets.</Rule>
 

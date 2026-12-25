@@ -1,0 +1,27 @@
+# Nothing turns the marks of a message in Fluent, so they are typed as they are shown:
+# “ ” and ’. After a number, a straight one is a measure: 6' 2".
+extends: existence
+message: "Write a curly mark, “ ” or ’, not '%s': nothing turns it in a message."
+link: https://design.fairgarden.org/system/typography#TYPE-11
+level: error
+nonword: true
+tokens:
+  - "(?<!\\d)(?<!=[^\\s<>]*)'"
+  - '(?<!\d)(?<!=)(?<!="[^"<>]*)"'
+  - '(?<="[^"\d]*\d)"'
+tests:
+  - name: a straight apostrophe
+    input: You don't have a plot.
+    contains: 'curly mark'
+  - name: a possessive
+    input: The gardeners' plots are open.
+    contains: 'curly mark'
+  - name: a straight quotation
+    input: Choose "Delete event" to remove it.
+    contains: 'curly mark'
+  - name: a quotation that ends in a number
+    input: Choose "Section 4" to read it.
+    contains: 'curly mark'
+  - name: clean
+    input: You don’t have a plot. Choose “Delete event”. The bed is 6' 2" long.
+    want: ''

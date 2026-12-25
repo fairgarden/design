@@ -78,17 +78,17 @@ type ChipRemoveProps =
 
 /** Props for Chip: `span` props, `render`, the remove handler and label, and the color axes. */
 export type ChipProps = Omit<useRender.ComponentProps<'span'>, 'children'> & ChipRemoveProps & {
-  /** The chosen value, e.g. "Oak Savanna". Never truncated in print. */
+  /** The chosen value, such as "Oak Savanna". Never truncated in print. */
   children: React.ReactNode
   /**
-   * Replaces the × element, e.g. `<Combobox.ChipRemove />`, which then
-   * receives the module's class, the glyph and the accessible name.
+   * Replaces the × element, such as `<Combobox.ChipRemove />`, which then
+   * receives the module's class, the glyph, and the accessible name.
    */
   removeRender?: React.ReactElement
   /** The value can't be removed: muted label and ×, dotted edge. Default `false`. */
   disabled?: boolean
   /**
-   * Primary Radix scale: edge, label, × and focus rings. Never defaulted;
+   * Primary Radix scale: edge, label, ×, and focus rings. Never defaulted;
    * omitted, it inherits the scope.
    */
   primary?: ChipVariants['primary']

@@ -1,0 +1,49 @@
+# Rule 6.15: words that act together before a noun are joined with a hyphen, as in
+# “long-term loan” and “part-time job”. After the noun they are not. These are the
+# ones a garden's papers use most.
+extends: existence
+message: "Hyphenate '%s' before a noun."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\blong\sterm(?=\s(?:plan|loan|lease|goal|member|care|use|project|commitment|solution|resident|volunteer|effect|storage|view|vision|budget)s?\b)'
+  - '\bshort\sterm(?=\s(?:plan|loan|lease|goal|use|project|solution|effect|storage|view|rental|budget)s?\b)'
+  - '\bpart\stime(?=\s(?:job|staff|worker|gardener|work|employee|position|student)s?\b)'
+  - '\bfull\stime(?=\s(?:job|staff|worker|gardener|work|employee|position|student)s?\b)'
+  - '\blow\sincome(?=\s(?:household|family|families|neighbor|neighborhood|people|resident|tenant|housing|member)s?\b)'
+  - '\blow\scost(?=\s(?:housing|option|tool|loan|plan|way)s?\b)'
+  - '\bhigh\sspeed(?=\s(?:line|internet|connection|train|rail)s?\b)'
+  - '\blarge\sscale(?=\s(?:project|map|plan|farm|event|change)s?\b)'
+  - '\bsmall\sscale(?=\s(?:project|map|plan|farm|farming|event)s?\b)'
+  - '\bdecision\smaking(?=\s(?:process|power|body|authority|role)s?\b)'
+  - '\bfund\sraising(?=\s(?:event|campaign|drive|goal|committee|letter)s?\b)'
+  - '\brecord\skeeping(?=\s(?:system|rule|duty)s?\b)'
+  - '\bproblem\ssolving(?=\s(?:skill|session)s?\b)'
+  - '\bhands\son(?=\s(?:workshop|class|training|activity|work|experience)s?\b)'
+  - '\bface\sto\sface(?=\s(?:meeting|talk|visit)s?\b)'
+  - '\bdoor\sto\sdoor(?=\s(?:visit|campaign|delivery)s?\b)'
+  - '\bup\sto\sdate(?=\s(?:list|record|copy|map|roster|version|plan)s?\b)'
+  - '\bfirst\scome,\sfirst\sserved(?=\s(?:basis|rule|list)s?\b)'
+  - '\btwo\sthirds(?=\s(?:vote|majority|quorum|share)s?\b)'
+  - '\bone\stime(?=\s(?:fee|payment|code|password|event|gift|donation)s?\b)'
+  - '\bopen\sair(?=\s(?:market|theater|stage|class)s?\b)'
+  - '\bwell\sknown(?=\s(?:gardener|member|rule|garden|plant|fact|place)s?\b)'
+  - '\bdrought\stolerant(?=\s(?:plant|garden|grass|bed|species)s?\b)'
+  - '\bcommunity\sbased(?=\s(?:group|organization|program|project)s?\b)'
+  - '\bmember\sowned(?=\s(?:garden|business|store)s?\b)'
+  - '\btax\sexempt(?=\s(?:status|organization|group|number)s?\b)'
+  - '\bnot\sfor\sprofit(?=\s(?:corporation|organization|group)s?\b)'
+  - '\btax\sdeductible(?=\s(?:gift|donation|contribution)s?\b)'
+tests:
+  - name: fires
+    input: |
+      A long term plan, on a first come, first served basis.
+    contains:
+      - "Hyphenate 'long term'"
+      - "Hyphenate 'first come, first served'"
+  - name: clean
+    input: |
+      A long-term plan, for the long term. She works part time, in a part-time job.
+    want: ''

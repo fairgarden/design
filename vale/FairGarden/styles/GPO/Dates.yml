@@ -1,0 +1,23 @@
+# Rules 8.53, 8.56 and 12.9 c: June 2026, June 29, 2026, and a comma after the year
+# where the sentence goes on. A day has no “st”, “nd”, “rd” or “th”.
+extends: existence
+message: "Write '%s' as 'June 2026', 'June 29' or 'June 29, 2026,'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: warning
+nonword: true
+tokens:
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December),\s(?:19|20)\d\d\b'
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s\d{1,2}(?:st|nd|rd|th)\b'
+  - '\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s\d{1,2},\s(?:19|20)\d\d(?=\s[a-z])(?!\s(?:to|and|or|through)\b)'
+  - '\b(?:the\s)?\d{1,2}(?:st|nd|rd|th)\sof\s(?:January|February|March|April|May|June|July|August|September|October|November|December)\b(?!(?<=\b4th\sof\sJuly))'
+  - '\b\d{1,2}(?:\sday\sof)?\s(?:January|February|March|April|May|June|July|August|September|October|November|December),?\s(?:19|20)\d\d\b'
+tests:
+  - name: fires
+    input: In June, 2026, and on June 29th. On June 29, 2026 the gate opened.
+    contains:
+      - "Write 'June, 2026' as"
+      - "Write 'June 29th' as"
+      - "Write 'June 29, 2026' as"
+  - name: clean
+    input: In June 2026. On June 29, 2026, the gate opened. The 4th of July.
+    want: ''

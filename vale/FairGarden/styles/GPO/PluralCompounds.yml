@@ -1,0 +1,56 @@
+# Rules 5.6 to 5.9: the plural goes on the word that counts, so “attorneys general”
+# and “runners-up”.
+extends: substitution
+message: "Write '%s', not '%s'."
+link: https://www.govinfo.gov/gpo-style-manual
+level: error
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'attorney\sgenerals': 'attorneys general'
+  'notary\spublics': 'notaries public'
+  'sergeant\sat\sarms[''’]s|sergeant\sat\sarmses|sergeants-at-arms': 'sergeants at arms'
+  'passer-?bys|passers\sby': 'passers-by'
+  'runner-?ups|runners\sup': 'runners-up'
+  'hanger-?ons': 'hangers-on'
+  'looker-?ons': 'lookers-on'
+  'mother-in-laws': 'mothers-in-law'
+  'father-in-laws': 'fathers-in-law'
+  'brother-in-laws': 'brothers-in-law'
+  'sister-in-laws': 'sisters-in-law'
+  'daughter-in-laws': 'daughters-in-law'
+  'son-in-laws': 'sons-in-law'
+  'right-of-ways|right\sof\sways|rights\sof\sway': 'rights-of-way'
+  'grant-in-aids': 'grants-in-aid'
+  'court-?martials': 'courts-martial'
+  'commander\sin\schiefs': 'commanders in chief'
+  'chief\sof\sstaffs': 'chiefs of staff'
+  'bill\sof\sfares': 'bills of fare'
+  'surgeon\sgenerals': 'surgeons general'
+  'major\sgeneral[''’]s': 'major generals'
+  'vice\schairs?men[''’]s': 'vice chairmen'
+  'secretary\sgeneral[''’]?s': 'secretaries general'
+  'cupsful': 'cupfuls'
+  'spoonsful': 'spoonfuls'
+  'teaspoonsful': 'teaspoonfuls'
+  'tablespoonsful': 'tablespoonfuls'
+  'handsful': 'handfuls'
+  'bucketsful': 'bucketfuls'
+  'mouthsful': 'mouthfuls'
+  'armsful': 'armfuls'
+  'go-betweens[''’]': 'go-betweens'
+  'higher\sups': 'higher-ups'
+  'tie\sins': 'tie-ins'
+tests:
+  - name: fires
+    input: |
+      Two passer-bys and three cupsful.
+    contains:
+      - "Write 'passers-by'"
+      - "Write 'cupfuls'"
+  - name: clean
+    input: |
+      Two passers-by and three cupfuls. The notaries public signed.
+    want: ''

@@ -35,9 +35,9 @@ import { DemoDialogRename } from './demos/rename'
 
 <DemoDialogRename.Title />
 
-The top bar has an optional line above the title, the title, which is also the dialog’s name, and the X. The body scrolls when it is long, and the actions stay in reach.
+The top bar has an optional line above the title, the title, which is also the dialog's name, and the X. The body scrolls when it is long, and the actions stay in reach.
 
-With `disablePointerDismissal`, a press beside the dialog doesn’t close it. This one keeps the new name in the app, so after Escape or the X it is still there. Cancel lets it go.
+With `disablePointerDismissal`, a press beside the dialog doesn't close it. This one keeps the new name in the app, so after Escape or the X it is still there. Cancel lets it go.
 
 <DemoDialogRename />
 
@@ -49,7 +49,7 @@ import { DemoDialogCover } from './demos/cover'
 
 <DemoDialogCover.Title />
 
-`wide` is for a record or a long form. `cover` hides the page behind the dialog, from 768 px, in a solid color that suits the page’s ground: here `forest`. When the body scrolls, a rule marks the edge that has more behind it.
+`wide` is for a record or a long form. `cover` hides the page behind the dialog, from 768 px, in a solid color that suits the page's ground: here `forest`. When the body scrolls, a rule marks the edge that has more behind it.
 
 <DemoDialogCover />
 
@@ -69,11 +69,11 @@ The panel grows out of its trigger by the [Outline Morph](../../foundations/outl
 
 <Rule id="DIALOG-3">**The `solid` action comes first, then its outline twin.** They are at the foot, in one row from 768 px and stacked below it, each as wide as its label.</Rule>
 
-<Rule id="DIALOG-4">**It is 30 units wide, or 66 characters with `wide`.** 30 units are 480 px, and more in larger text. `wide` is for details to read or compare. At least 40 px stay free on every side.</Rule>
+<Rule id="DIALOG-4">**It is 30 units wide, or 66 characters with `wide`.** At the usual text size, 30 units are 480 px. `wide` is for details to read or compare. At least 40 px stay free on every side.</Rule>
 
-<Rule id="DIALOG-5">**A cover is the companion field of the page’s ground.** `companionField(preset)` returns it, and [Grounds and banding](../../system/grounds/page.mdx#what-a-solid-field-holds) lists all eight. No other ground is a cover.</Rule>
+<Rule id="DIALOG-5">**A cover is the companion field of the page's ground.** `companionField(preset)` returns it, and [Grounds and banding](../../system/grounds/page.mdx#what-a-solid-field-holds) lists all eight. No other ground is a cover.</Rule>
 
-<Rule id="DIALOG-6">**Below 768 px it is a sheet that fills the screen.** Square and without a frame, with a 3 px rule under its bar. The actions stay at its foot, clear of the phone’s own bars.</Rule>
+<Rule id="DIALOG-6">**Below 768 px it is a sheet that fills the screen.** Square and without a frame, with a 3 px rule under its bar. The actions stay at its foot, clear of the phone's own bars.</Rule>
 
 <Rule id="DIALOG-7">**An open dialog prints alone, at its full length.** The page behind it and the cover are left out.</Rule>
 
@@ -97,7 +97,7 @@ import { TypesDialog, TypesDialogAdditional } from './types'
 
 <TypesDialog.DialogPopup />
 
-### DialogTopBar, DialogEyebrow, DialogTitle and DialogClose
+### DialogTopBar, DialogEyebrow, DialogTitle, and DialogClose
 
 <TypesDialog.DialogTopBar />
 
@@ -107,7 +107,7 @@ import { TypesDialog, TypesDialogAdditional } from './types'
 
 <TypesDialog.DialogClose />
 
-### DialogBody, DialogDescription and DialogActions
+### DialogBody, DialogDescription, and DialogActions
 
 <TypesDialog.DialogBody />
 
