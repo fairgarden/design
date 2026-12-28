@@ -13,6 +13,7 @@ import { useInField } from '../field'
 import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './checkbox.module.css'
@@ -159,6 +160,7 @@ export function Checkbox(props: CheckboxProps) {
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
   const start = useFormReset<HTMLLabelElement, boolean | undefined>(defaultChecked)
+  useEarlyAnswer(start.ref, ':scope > input[type="checkbox"]')
   const inField = useInField()
   const words = useLabelParts(rest, { label: children != null, value: resolvedKind !== 'standard' && valueLabel != null, description: description != null })
 
@@ -180,7 +182,8 @@ export function Checkbox(props: CheckboxProps) {
         aria-describedby={words.describedBy}
         className={styles.box}
       >
-        <BaseCheckbox.Indicator className={styles.indicator}>
+        {/* Sent with every box, for one ticked before the page has its script. */}
+        <BaseCheckbox.Indicator keepMounted className={styles.indicator}>
           <svg
             className={styles.mark}
             viewBox="0 0 20 20"

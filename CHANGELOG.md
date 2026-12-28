@@ -2,6 +2,12 @@
 
 ## 0.1.0-alpha.13
 
+- What somebody types or picks before the page has its script stays. Before, on a slow phone, a multiline `Input` with a default, every `Checkbox`, `Radio`, and `Switch`, and any field whose `value` the app holds went back to what the page was sent with. A choice shows as soon as it is pressed, the count of a `limit` is right, and `onValueChange`, `onCheckedChange`, and `onFiles` are told once the script is there. Only a `Switch` on a page that was reloaded or opened again goes back to what was sent: the browser may have brought back an old setting, and a switch applies at once ([#51](https://github.com/fairgarden/design/pull/51))
+- The cursor stays where it is in a multiline `Input` that nobody has changed yet. Before, it went to the end or the start as the box was drawn again ([#51](https://github.com/fairgarden/design/pull/51))
+- `SidebarNav` leaves its column where it is when somebody has scrolled it before the page has its script ([#51](https://github.com/fairgarden/design/pull/51))
+- A `Form` is sent again while an answer from the server, given as `errors`, still stands at a field. Before, nothing was sent until that very field was changed, also where the field beside it was put right, or where somebody only wanted to try again. The old answer goes away as the form is sent ([#51](https://github.com/fairgarden/design/pull/51))
+- A field the server refused has focus also in an app that writes `errors={{}}` anew each time it draws the `Form` ([#51](https://github.com/fairgarden/design/pull/51))
+
 ## 0.1.0-alpha.12
 
 - In Chrome on Android, what is docked at the foot of the window stands clear of Touch to Search while words are selected: a phone's `TextToolbar`, a `DockedPanel`, a `SelectionBar`, a toast, and a bar of your own that reads `--fgd-docked-foot`. A tap on marked words no longer starts a search ([#49](https://github.com/fairgarden/design/pull/49))

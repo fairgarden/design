@@ -16,6 +16,8 @@ import { cx } from '../../utils/className'
 import { formatInteger } from '../../utils/numerals'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
+import { TextArea } from './TextArea'
 import styles from './input.module.css'
 
 /*
@@ -309,6 +311,8 @@ export function Input(props: InputProps) {
     [ref],
   )
 
+  useEarlyAnswer(controlRef)
+
   // Count against a soft limit (textarea only).
   const [length, setLength] = React.useState(() => String(value ?? defaultValue ?? '').length)
   React.useEffect(() => {
@@ -369,7 +373,7 @@ export function Input(props: InputProps) {
         defaultValue={defaultValue}
         onValueChange={handleValueChange}
         className={styles.control}
-        render={multiline ? <textarea rows={rows} /> : undefined}
+        render={multiline ? <TextArea rows={rows} /> : undefined}
       />
       {suffix != null ? <span className={styles.affix}>{suffix}</span> : null}
       {canReveal ? (

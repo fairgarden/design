@@ -164,7 +164,8 @@ export function Radio<Value>(props: RadioProps<Value>) {
             aria-hidden="true"
           />
         ) : null}
-        <BaseRadio.Indicator className={styles.indicator}>
+        {/* Sent with every radio, for one picked before the page has its script. */}
+        <BaseRadio.Indicator keepMounted className={styles.indicator}>
           {isSwatch ? (
             <Ground
               kind="face"

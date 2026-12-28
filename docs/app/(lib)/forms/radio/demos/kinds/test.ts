@@ -109,9 +109,8 @@ test.describe('without JavaScript', () => {
       .locator(`${part('circle')} > ${part('swatch')}`)
       .evaluateAll((discs) => discs.map((disc) => getComputedStyle(disc).outlineStyle !== 'none'))
     expect(rings).toEqual([false, true, false, false, false])
-    const dots = swatches.locator(part('indicator'))
-    await expect(dots).not.toHaveCount(0)
-    for (const dot of await dots.all()) await expect(dot).toBeHidden()
+    const dots = await swatches.locator(part('indicator')).evaluateAll((all) => all.map((dot) => dot.checkVisibility()))
+    expect(dots).toEqual([false, true, false, false, false])
   })
 })
 

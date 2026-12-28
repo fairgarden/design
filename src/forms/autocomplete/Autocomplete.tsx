@@ -18,6 +18,7 @@ import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './autocomplete.module.css'
 
@@ -209,6 +210,9 @@ export function Autocomplete(props: AutocompleteProps) {
     onValueChange?.(next, details)
   }
 
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  useEarlyAnswer(inputRef)
+
   const boxClassName = autocomplete({
     plate,
     primary: plate ? undefined : primary,
@@ -223,6 +227,7 @@ export function Autocomplete(props: AutocompleteProps) {
       </svg>
       {icon ? <Icon name={icon} className={styles.icon} /> : null}
       <BaseAutocomplete.Input
+        ref={inputRef}
         className={styles.input}
         placeholder={placeholder}
         aria-label={ariaLabel}

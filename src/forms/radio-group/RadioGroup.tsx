@@ -13,6 +13,7 @@ import {
   secondaryScaleVariants,
 } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 
 import styles from './radio-group.module.css'
 
@@ -85,6 +86,7 @@ export function RadioGroup<Value>(props: RadioGroupProps<Value>) {
   const scope = useScopeAttributes()
   const start = useFormReset<HTMLDivElement, typeof defaultValue>(defaultValue)
   const mergedRef = useMergedRef(ref, start.ref)
+  useEarlyAnswer(start.ref, 'input[type="radio"]')
 
   const variants = { kind, primary, secondary }
   const resolvedClassName = resolveClassName(className, (extra) =>

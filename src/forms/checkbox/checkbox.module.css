@@ -76,6 +76,10 @@
     color: var(--role-select-mark);
   }
 
+  .indicator[data-unchecked] {
+    display: none;
+  }
+
   /* ✓ or bar at --border-size-2 with round caps, in the mark's ink; never a knockout. */
   .mark {
     display: block;
@@ -332,6 +336,55 @@
     /* The unchecked card edge steps --role-rule → --primary12 at the same weight [D140]. */
     .card:not(:has([data-disabled], [data-readonly], [data-checked], [data-indeterminate])):hover {
       border-color: var(--primary12);
+    }
+  }
+
+  /*
+   * Before the page has its script, a press changes only the browser's own
+   * checkbox, hidden beside the drawn one. So wherever the two differ, what is
+   * drawn follows the browser's. With the script they never do.
+   */
+  .base:has(> input:checked) .box[data-unchecked]:not([data-readonly]) {
+    --checkbox-edge: var(--border-size-2-25);
+
+    border-color: var(--role-select-edge);
+    background-color: var(--role-select);
+  }
+
+  .base:has(> input:checked) .box:not([data-readonly]) > .indicator[data-unchecked] {
+    display: block;
+  }
+
+  .base:has(> input:not(:checked)) .box[data-checked]:not([data-readonly]) {
+    --checkbox-edge: var(--border-size-2);
+
+    border-color: var(--primary12);
+    background-color: transparent;
+  }
+
+  .base:has(> input:not(:checked)) .box:not([data-readonly]) > .indicator[data-checked] {
+    display: none;
+  }
+
+  .card:has(> input:checked):has(.box[data-unchecked]:not([data-readonly])) {
+    --checkbox-card-edge: var(--border-size-2);
+
+    border-color: var(--role-select-edge);
+  }
+
+  .card:has(> input:not(:checked)):has(.box[data-checked]:not([data-readonly])) {
+    --checkbox-card-edge: var(--border-size-1);
+
+    border-color: var(--role-rule);
+  }
+
+  @media (--fgd-hover) {
+    .base:hover:has(> input:checked) .box[data-unchecked]:not([data-readonly]) {
+      background-color: var(--role-select-hover);
+    }
+
+    .base:hover:has(> input:not(:checked)) .box[data-checked]:not([data-readonly]) {
+      background-color: var(--role-soft-hover);
     }
   }
 

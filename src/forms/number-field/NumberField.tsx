@@ -10,6 +10,7 @@ import { Icon, iconHost } from '../../foundations/icon'
 import { useLocale } from '../../utils/ClientProvider'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { VisuallyHidden } from '../../utils/words'
 import styles from './number-field.module.css'
 
@@ -162,6 +163,9 @@ export function NumberField(props: NumberFieldProps) {
         : styles.valueText
   const unitClass = readout ? styles.unitCaption : styles.unitText
 
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  useEarlyAnswer(inputRef)
+
   const labelNode =
     label == null ? null : scrub ? (
       <BaseNumberField.ScrubArea className={styles.scrub}>
@@ -201,6 +205,7 @@ export function NumberField(props: NumberFieldProps) {
         </span>
       ) : null}
       <BaseNumberField.Input
+        ref={inputRef}
         className={[styles.input, valueClass].join(' ')}
         placeholder={placeholder}
         // Base UI's own words here are English.

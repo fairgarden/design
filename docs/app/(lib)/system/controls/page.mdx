@@ -36,6 +36,8 @@ The sizes of controls, the box every field shares, labels and errors, how a form
 
 <Rule id="CONTROL-15">**The browser can fill in what it knows about the reader.** Give every field for their name, address, email, phone, birthday, or password its `autoComplete` token. A field about somebody else, such as a person to invite, has none.</Rule>
 
+<Rule id="CONTROL-16">**A field keeps what is put in it before the page has its script.** On a slow phone people start at once. Each control takes up what was typed or picked, and tells `onValueChange` or `onCheckedChange` of it as the script arrives. Answer that as you would any other change, and never set a field again as the page starts.</Rule>
+
 </Rules>
 
 See also [VOICE-5](../voice/page.mdx#VOICE-5) (an action is a verb and its object), [STATE-7](../states/page.mdx#STATE-7) (how an error looks) and [STATE-8](../states/page.mdx#STATE-8) (how a busy control looks).
