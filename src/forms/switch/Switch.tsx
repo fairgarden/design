@@ -11,6 +11,7 @@ import {
 import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './switch.module.css'
@@ -135,6 +136,7 @@ export function Switch(props: SwitchProps) {
   // underneath; an uncontrolled caller keeps `defaultChecked` semantics. What
   // it was set to counts until its form is reset; then the default does again.
   const start = useFormReset<HTMLLabelElement, boolean>(defaultChecked ?? false)
+  useEarlyAnswer(start.ref, ':scope > input[type="checkbox"]', { atOnce: true })
   const [chosen, setChosen] = React.useState<{ key: number; checked: boolean } | null>(null)
   const isControlled = checkedProp !== undefined
   const checked = isControlled ? checkedProp : chosen?.key === start.key ? chosen.checked : start.from

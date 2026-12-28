@@ -19,6 +19,7 @@ import { StatusGlyph } from '../../utils/StatusGlyph'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { say, VisuallyHidden, type Words } from '../../utils/words'
 import styles from './combobox.module.css'
 
@@ -306,6 +307,9 @@ export function Combobox<Multiple extends boolean | undefined = false>(
     onInputValueChange?.(next, details)
   }
 
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  useEarlyAnswer(inputRef)
+
   const boxClassName = combobox({
     multiple,
     plate,
@@ -319,6 +323,7 @@ export function Combobox<Multiple extends boolean | undefined = false>(
   const chipsRef = React.useRef<HTMLDivElement | null>(null)
   const inputNode = (
     <BaseCombobox.Input
+      ref={inputRef}
       className={styles.input}
       placeholder={placeholder}
       aria-label={ariaLabel}

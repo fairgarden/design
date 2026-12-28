@@ -205,6 +205,13 @@ function scrollParent(element: HTMLElement): HTMLElement | null {
   return null
 }
 
+const neverChanges = () => () => {}
+
+/** Whether a column has been put in its place already, before the page had its script: by its CSS, the reader, or a browser that opened the page again. */
+function placed(scroller: HTMLElement, link: HTMLElement): boolean {
+  return scroller.scrollTop !== 0 || getComputedStyle(link).getPropertyValue('scroll-initial-target') === 'nearest'
+}
+
 /**
  * The docs page tree: a `nav` of groups, each a caps heading
  * (`typeLabel`, a link to the group's index page when it has one) over its
@@ -262,13 +269,19 @@ export function SidebarNav(props: SidebarNavProps) {
   // Bring the current page into view inside the scroller that holds the
   // nav, never the page. A scroll offset moves nothing in layout, so it is
   // no layout shift; in the docs layout's column, browsers with
-  // `scroll-initial-target` (its CSS) have done it before first paint.
+  // `scroll-initial-target` (its CSS) have done it before first paint. A
+  // page that only now gets its script may have been read for a while: its
+  // column stays where it is.
+  const asSent = React.useSyncExternalStore(neverChanges, () => false, () => true)
+  const waking = React.useRef(asSent)
   React.useLayoutEffect(() => {
+    const first = waking.current
+    waking.current = false
     const nav = navRef.current
     const link = nav?.querySelector<HTMLElement>('[aria-current="page"]')
     if (nav == null || link == null) return
     const scroller = scrollParent(link)
-    if (scroller == null) return
+    if (scroller == null || (first && placed(scroller, link))) return
     const box = scroller.getBoundingClientRect()
     const target = link.getBoundingClientRect()
     if (target.top >= box.top && target.bottom <= box.bottom) return

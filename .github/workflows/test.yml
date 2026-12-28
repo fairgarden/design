@@ -2,8 +2,7 @@ name: Test
 
 # What can be told without a browser: the lint rules (words, inline styles,
 # optional peers), the writing style, the types of the package and of its docs, and the unit
-# tests. The browser tests in docs/ compare screenshots, so they run in the
-# Playwright image (`pnpm test:e2e` in docs/).
+# tests. The browser tests in docs/ are in browser.yml.
 
 on:
   push:

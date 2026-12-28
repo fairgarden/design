@@ -5,6 +5,7 @@ import { Slider as BaseSlider } from '@base-ui/react/slider'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { Ground } from '../../foundations/ground'
+import { useMergedRef } from '../../utils/assignRef'
 import { resolveClassName } from '../../utils/className'
 import { useLocale } from '../../utils/ClientProvider'
 import {
@@ -12,6 +13,7 @@ import {
   secondaryScaleVariants,
 } from '../../utils/scales'
 import { overlayScope, useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 
 import styles from './slider.module.css'
 
@@ -142,6 +144,7 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
     format,
     locale: localeProp,
     orientation,
+    ref,
     ...rest
   } = props
 
@@ -152,6 +155,11 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
   const initial = rest.value ?? rest.defaultValue
   const thumbCount = Array.isArray(initial) ? initial.length : 1
   const thumbs = Array.from({ length: thumbCount }, (_, index) => index)
+
+  // The thumbs are range inputs, which the arrow keys move before the page has its script.
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const mergedRef = useMergedRef(ref, rootRef)
+  useEarlyAnswer(rootRef, 'input[type="range"]')
 
   const variants = { stepped, primary, secondary }
   const resolvedClassName = resolveClassName(className, (extra) =>
@@ -217,6 +225,7 @@ export function Slider<Value extends number | readonly number[]>(props: SliderPr
     <BaseSlider.Root<Value>
       {...rest}
       {...scope}
+      ref={mergedRef}
       min={min}
       max={max}
       step={step}

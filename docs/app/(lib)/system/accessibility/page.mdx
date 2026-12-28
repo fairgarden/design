@@ -121,7 +121,7 @@ Reduced motion is `@media (--motionNotOK)`. Write a transition inside `@media (-
 - **Folds are open.** Under `@media (scripting: none)` the [Accordion](../../disclosure/accordion/page.mdx), [Collapsible](../../disclosure/collapsible/page.mdx), [FAQ](../../disclosure/faq/page.mdx), and [Tabs](../../navigation/tabs/page.mdx) show every panel.
 - **Choices are the browser's own.** A Checkbox, a Radio, and a Switch show the browser's control in place of the drawn one. A pointer reaches it, but the keyboard and a screen reader don't yet, so a form that must work without scripts needs a native field there.
 - **What opens a list or reads what was typed needs a script.** A [Select](../../forms/select/page.mdx), a [Combobox](../../forms/combobox/page.mdx), a [Date Field](../../forms/date-field/page.mdx), and a [Currency Field](../../forms/currency-field/page.mdx) can't be filled in without one, so there too such a form needs a native field.
-- **Nothing moves when scripts arrive.** Never measure a part to lay it out. CSS does, from the first paint.
+- **Nothing moves when scripts arrive.** Never measure a part to lay it out. CSS does, from the first paint. What was typed or picked by then stays, with the cursor where it was ([CONTROL-16](../controls/page.mdx#CONTROL-16)), and a sidebar that was scrolled is left alone.
 - **What only works with a script says so,** or isn't there, as a Text Toolbar's words for this case do.
 
 ## How to test

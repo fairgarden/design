@@ -13,6 +13,7 @@ import { cx } from '../../utils/className'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { StatusMark } from '../../utils/StatusMark'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import styles from './file-upload.module.css'
 
 /*
@@ -102,6 +103,7 @@ export function FileUpload(props: FileUploadProps) {
   const { label, description, browseLabel, dropLabel, onFiles, onReject, accept, multiple, name, disabled, primary, secondary, className } = props
   const scope = useScopeAttributes()
   const input = React.useRef<HTMLInputElement | null>(null)
+  useEarlyAnswer(input)
   const labelId = React.useId()
   const descriptionId = React.useId()
   const [dragging, setDragging] = React.useState(false)

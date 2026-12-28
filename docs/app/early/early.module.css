@@ -1,0 +1,12 @@
+.page {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: var(--size-px-5);
+  align-items: start;
+  padding: var(--size-px-5);
+}
+
+.column {
+  block-size: 20rem;
+  overflow-y: auto;
+}

@@ -1,0 +1,200 @@
+name: Browser tests
+
+# Every page and demo of the docs in Chromium: how the components behave, and
+# how they look. A picture is only the same from the same browser and fonts,
+# so this runs in the Playwright image, as `pnpm test:e2e` in docs/ does.
+#
+# A picture that was meant to change is taken again with
+# `pnpm test:screenshots:update` or `pnpm test:og:update` in docs/, and
+# committed. Of what failed, each part uploads a report with the pictures.
+#
+# Make the job "Browser tests" a required status check on main, or it only
+# advises.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The image has to be of the version of Playwright that is installed. It is said once, in docs/package.json.
+  # The pictures are in Git LFS, which that image doesn't have, so they are fetched here, once for all of the jobs.
+  image:
+    name: Image and pictures
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+          lfs: true
+
+      - name: Read its version
+        id: version
+        run: |
+          version=$(node -p "require('./docs/package.json').scripts['test:e2e'].match(/--playwright-version (\d+\.\d+\.\d+)/)[1]")
+          echo "name=mcr.microsoft.com/playwright:v$version-noble" >> "$GITHUB_OUTPUT"
+
+      - name: Pack the pictures
+        run: git lfs ls-files --name-only | tar -czf pictures.tar.gz -T -
+
+      - name: Share them
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: pictures.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+  # The package and the docs are built once, in the same image and at the same path as the parts have them.
+  build:
+    name: Build
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    container:
+      image: ${{ needs.image.outputs.name }}
+      # The user the checkout belongs to.
+      options: --user 1001 --ipc=host
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      # Pin these to a commit sha once Renovate is watching the repository.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the package
+        run: pnpm build
+
+      - name: Take the pictures
+        uses: actions/download-artifact@v4
+        with:
+          name: pictures
+
+      - name: Unpack them
+        run: tar -xzf pictures.tar.gz
+
+      # What was compiled the last time, of this branch or else of main. On main itself the build starts from nothing.
+      - name: Take what is compiled already
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: docs/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('pnpm-lock.yaml') }}-
+
+      - name: Build the docs
+        working-directory: docs
+        run: pnpm build
+
+      # What git ignores outside docs/ and node_modules/ is what the package's build wrote.
+      - name: Pack both
+        run: |
+          git ls-files -z --others --ignored --exclude-standard -- ':!node_modules' ':!docs' ':!*.tar.gz' > built.txt
+          tar --exclude=docs/.next/cache -czf built.tar.gz docs/.next --null -T built.txt
+
+      - name: Share them
+        uses: actions/upload-artifact@v4
+        with:
+          name: built
+          path: built.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+      - name: Keep what is compiled for the next time
+        uses: actions/cache/save@v4
+        with:
+          path: docs/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.run_attempt }}
+
+  part:
+    name: Part ${{ matrix.part }} of 12
+    needs: [image, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    container:
+      image: ${{ needs.image.outputs.name }}
+      # The user the checkout belongs to.
+      options: --user 1001 --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      # Pin these to a commit sha once Renovate is watching the repository.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Take the pictures
+        uses: actions/download-artifact@v4
+        with:
+          name: pictures
+
+      - name: Unpack them
+        run: tar -xzf pictures.tar.gz
+
+      - name: Take what is built
+        uses: actions/download-artifact@v4
+        with:
+          name: built
+
+      - name: Unpack it
+        run: tar -xzf built.tar.gz
+
+      - name: Test
+        working-directory: docs
+        env:
+          PREBUILT: 'true'
+        run: pnpm test:e2e:unconfined --reporter=dot,html --shard=${{ matrix.part }}/12
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-report-${{ matrix.part }}
+          path: docs/playwright-report
+          retention-days: 7
+
+  browser:
+    name: Browser tests
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.part.result }}" = success

@@ -9,12 +9,16 @@ export default defineConfig({
   testDir: './app',
   testMatch: '**/test.ts',
   forbidOnly: !!process.env.CI,
+  // Each test opens a page of its own, so those of one file run beside each other too, and CI can share them out evenly.
+  fullyParallel: true,
   // `trace: 'on-first-retry'` below only ever produces a trace if retries are
   // allowed, and shared CI runners are slow enough that interactions race with
   // re-rendering component trees. A test that passes on retry is still reported
   // as flaky rather than green, and one that keeps failing now leaves a trace to
   // diagnose from.
   retries: process.env.CI ? 2 : 0,
+  // By itself it uses half of the cores, and GitHub's computers have four with nothing else to do.
+  workers: process.env.CI ? '100%' : undefined,
   reporter: 'html',
   // Screenshots sit beside the test that takes them (`test.ts-snapshots/`),
   // named without the platform: the browser always runs in the Playwright
@@ -58,7 +62,8 @@ export default defineConfig({
     // `exec`, not `pnpm exec`: pnpm 12 starts what it runs in a process group
     // of its own, which Playwright's shutdown never reaches, so the server
     // outlived the run and the run waited on it.
-    command: `pnpm build && exec next start -p ${PORT}`,
+    // CI builds once for all of its parts, and says so with PREBUILT.
+    command: `${process.env.PREBUILT ? '' : 'pnpm build && '}exec next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     stdout: 'pipe',

@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { flushSync } from 'react-dom'
 import { Form as BaseForm } from '@base-ui/react/form'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -72,6 +73,33 @@ interface Submission {
   /** Where focus was handed back to after `busy`. */
   returned: HTMLElement | null
 }
+
+type Errors = NonNullable<BaseForm.Props['errors']>
+
+/** What the server said of the last submit, and what is left of it to be shown now that the form was submitted again. */
+interface Answered {
+  errors: Errors
+  left: Errors
+}
+
+const NONE: Errors = {}
+const isEmpty = (errors: Errors): boolean => Object.keys(errors).length === 0
+
+/** The same words for the same fields. An app may well write the object anew each time it draws. */
+const isSame = (one: Errors, other: Errors): boolean => {
+  const names = Object.keys(one)
+  return names.length === Object.keys(other).length && names.every((name) => String(one[name]) === String(other[name]))
+}
+
+/** What was said of the fields that are still as they were: Base UI takes it away as one is changed. */
+const unchanged = (form: HTMLFormElement, errors: Errors): Errors =>
+  Object.fromEntries(
+    Object.entries(errors).filter(([name]) => {
+      const named = form.elements.namedItem(name)
+      const control = named instanceof RadioNodeList ? named[0] : named
+      return !(control instanceof Element) || control.closest('[data-invalid]') !== null
+    }),
+  )
 
 /** How long after `busy` what the submit changed may still take focus away: a row leaving, a panel closing. */
 const SETTLING = 600
@@ -200,6 +228,31 @@ export function Form<Values extends Record<string, unknown> = Record<string, unk
   }
   React.useEffect(() => () => forget.current?.(), [])
 
+  /*
+   * `errors` is what the server said of what was sent then. To Base UI a field
+   * is wrong until it is changed itself, and it submits nothing while one is:
+   * not where the field beside it was put right, nor to try again. So on a
+   * submit the old answer goes away, right before Base UI looks. It stays away
+   * while the form is busy, until the next answer. Where nothing was sent, a
+   * field having failed its own check, what is left of it is back before
+   * anything is drawn.
+   */
+  const { errors } = rest
+  const [answered, setAnswered] = React.useState<Answered | null>(null)
+  const isOld =
+    answered !== null && errors !== undefined && (errors === answered.errors || (busy === true && isSame(errors, answered.errors)))
+  // One object for none: Base UI moves focus to what failed at the first new one after a submit, which has to be the answer.
+  const said = isOld ? answered.left : errors
+  const shown = said === undefined || isEmpty(said) ? NONE : said
+  const submitAgain = (form: HTMLFormElement) => {
+    if (errors === undefined || isEmpty(errors)) return
+    const left = unchanged(form, shown)
+    flushSync(() => setAnswered({ errors, left: NONE }))
+    requestAnimationFrame(() => {
+      if (!form.inert) flushSync(() => setAnswered({ errors, left }))
+    })
+  }
+
   /** Whether the failures of the last submit (or of the first render) are still to be shown: once, so a panel closed again stays closed. */
   const unshown = React.useRef(true)
 
@@ -271,11 +324,13 @@ export function Form<Values extends Record<string, unknown> = Record<string, unk
             if (event.target !== event.currentTarget) return
             remember(event.currentTarget)
             unshown.current = true
+            submitAgain(event.currentTarget)
             requestAnimationFrame(showFailures)
           },
         },
         rest as React.ComponentPropsWithRef<'form'>,
       )}
+      errors={shown}
       ref={mergedRef}
       {...scope}
       aria-busy={busy || undefined}

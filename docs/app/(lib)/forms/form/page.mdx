@@ -33,6 +33,8 @@ import { DemoFormStates } from './demos/states'
 
 While the form is being sent, pass `busy`. Nothing in it can be changed, and the submit reads "Sending…". Once it is over, focus goes back to where it was, without scrolling, unless the person has gone elsewhere since.
 
+Give the form what the server said of a field as `errors`, by the field's name. It stands there until the field is changed or the form is sent again. It never keeps the form from being sent: what was refused may be right once another field is changed, or may only need another try. A field that the app itself knows is wrong is `invalid`, and that does stop it.
+
 <DemoFormStates phone />
 
 [See Demo](./demos/states/)
@@ -116,6 +118,8 @@ On `forest` the fields follow the ground, and the submit stays amber.
 <Rule id="FORM-5">**Its own width decides how its fields stand.** A short pair always shares a row from 480 px of form. Below 360 px, framed groups tighten, and a submit joined to its field shows its icon alone.</Rule>
 
 <Rule id="FORM-6">**On paper the action row is left out.** The summary prints if there is one.</Rule>
+
+<Rule id="FORM-7">**What the server said never keeps a form from being sent again.** The old answer goes away as the form is sent, and is back only if the server says it again.</Rule>
 
 </Rules>
 

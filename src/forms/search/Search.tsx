@@ -19,6 +19,7 @@ import { highlightMatch } from '../../utils/highlightMatch'
 import { OverlayScope, overlayAttributes, overlayScaleClassName } from '../../utils/overlay'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
+import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { say, type Words } from '../../utils/words'
 import styles from './search.module.css'
 
@@ -314,6 +315,9 @@ function SearchField(props: SearchFieldProps) {
   const query = value !== undefined ? value : innerQuery
   const trimmed = query.trim()
 
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  useEarlyAnswer(inputRef)
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     if (!onSubmit) return
     event.preventDefault()
@@ -379,6 +383,7 @@ function SearchField(props: SearchFieldProps) {
           ) : null}
           <Icon name="search" className={styles.magnifier} />
           <BaseAutocomplete.Input
+            ref={inputRef}
             className={inputParts.control}
             placeholder={placeholder}
             aria-label={labelVisible ? undefined : label}
