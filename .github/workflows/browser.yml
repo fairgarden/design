@@ -1,0 +1,101 @@
+name: Browser tests
+
+# Every page and demo of the docs in Chromium: how the components behave, and
+# how they look. A picture is only the same from the same browser and fonts,
+# so this runs in the Playwright image, as `pnpm test:e2e` in docs/ does.
+#
+# A picture that was meant to change is taken again with
+# `pnpm test:screenshots:update` or `pnpm test:og:update` in docs/, and
+# committed. Of what failed, each part uploads a report with the pictures.
+#
+# Make the job "Browser tests" a required status check on main, or it only
+# advises.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The image has to be of the version of Playwright that is installed. It is said once, in docs/package.json.
+  image:
+    name: Playwright image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Read its version
+        id: version
+        run: |
+          version=$(node -p "require('./docs/package.json').scripts['test:e2e'].match(/--playwright-version (\d+\.\d+\.\d+)/)[1]")
+          echo "name=mcr.microsoft.com/playwright:v$version-noble" >> "$GITHUB_OUTPUT"
+
+  part:
+    name: Part ${{ matrix.part }} of 8
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    container:
+      image: ${{ needs.image.outputs.name }}
+      # The user the checkout belongs to.
+      options: --user 1001 --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      # Pin these to a commit sha once Renovate is watching the repository.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the package
+        run: pnpm build
+
+      # Playwright builds the docs and starts them.
+      - name: Test
+        working-directory: docs
+        run: pnpm test:e2e:unconfined --reporter=dot,html --shard=${{ matrix.part }}/8
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-report-${{ matrix.part }}
+          path: docs/playwright-report
+          retention-days: 7
+
+  browser:
+    name: Browser tests
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.part.result }}" = success
