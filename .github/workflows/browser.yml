@@ -57,7 +57,7 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-  # The docs are built once, in the same image and at the same path as the parts have them.
+  # The package and the docs are built once, in the same image and at the same path as the parts have them.
   build:
     name: Build
     needs: image
@@ -96,23 +96,41 @@ jobs:
       - name: Unpack them
         run: tar -xzf pictures.tar.gz
 
+      # What was compiled the last time, of this branch or else of main. On main itself the build starts from nothing.
+      - name: Take what is compiled already
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: docs/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - name: Build the docs
         working-directory: docs
         run: pnpm build
 
-      - name: Pack .next
-        run: tar --exclude=docs/.next/cache -czf next.tar.gz docs/.next
+      # What git ignores outside docs/ and node_modules/ is what the package's build wrote.
+      - name: Pack both
+        run: |
+          git ls-files -z --others --ignored --exclude-standard -- ':!node_modules' ':!docs' ':!*.tar.gz' > built.txt
+          tar --exclude=docs/.next/cache -czf built.tar.gz docs/.next --null -T built.txt
 
-      - name: Share it
+      - name: Share them
         uses: actions/upload-artifact@v4
         with:
-          name: next
-          path: next.tar.gz
+          name: built
+          path: built.tar.gz
           compression-level: 0
           retention-days: 1
 
+      - name: Keep what is compiled for the next time
+        uses: actions/cache/save@v4
+        with:
+          path: docs/.next/cache
+          key: next-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}-${{ github.run_attempt }}
+
   part:
-    name: Part ${{ matrix.part }} of 8
+    name: Part ${{ matrix.part }} of 12
     needs: [image, build]
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -125,7 +143,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -142,10 +160,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # What a test reads from it; the docs are built already.
-      - name: Build the package
-        run: pnpm build
-
       - name: Take the pictures
         uses: actions/download-artifact@v4
         with:
@@ -154,19 +168,19 @@ jobs:
       - name: Unpack them
         run: tar -xzf pictures.tar.gz
 
-      - name: Take .next
+      - name: Take what is built
         uses: actions/download-artifact@v4
         with:
-          name: next
+          name: built
 
       - name: Unpack it
-        run: tar -xzf next.tar.gz
+        run: tar -xzf built.tar.gz
 
       - name: Test
         working-directory: docs
         env:
           PREBUILT: 'true'
-        run: pnpm test:e2e:unconfined --reporter=dot,html --shard=${{ matrix.part }}/8
+        run: pnpm test:e2e:unconfined --reporter=dot,html --shard=${{ matrix.part }}/12
 
       - name: Upload the report
         if: failure()

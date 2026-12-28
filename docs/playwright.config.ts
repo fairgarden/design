@@ -17,6 +17,8 @@ export default defineConfig({
   // as flaky rather than green, and one that keeps failing now leaves a trace to
   // diagnose from.
   retries: process.env.CI ? 2 : 0,
+  // By itself it uses half of the cores, and GitHub's computers have four with nothing else to do.
+  workers: process.env.CI ? '100%' : undefined,
   reporter: 'html',
   // Screenshots sit beside the test that takes them (`test.ts-snapshots/`),
   // named without the platform: the browser always runs in the Playwright
