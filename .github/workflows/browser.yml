@@ -25,8 +25,9 @@ concurrency:
 
 jobs:
   # The image has to be of the version of Playwright that is installed. It is said once, in docs/package.json.
+  # The pictures are in Git LFS, which that image doesn't have, so they are fetched here, once for all of the jobs.
   image:
-    name: Playwright image
+    name: Image and pictures
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,6 +38,7 @@ jobs:
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
+          lfs: true
 
       - name: Read its version
         id: version
@@ -44,9 +46,74 @@ jobs:
           version=$(node -p "require('./docs/package.json').scripts['test:e2e'].match(/--playwright-version (\d+\.\d+\.\d+)/)[1]")
           echo "name=mcr.microsoft.com/playwright:v$version-noble" >> "$GITHUB_OUTPUT"
 
+      - name: Pack the pictures
+        run: git lfs ls-files --name-only | tar -czf pictures.tar.gz -T -
+
+      - name: Share them
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: pictures.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+  # The docs are built once, in the same image and at the same path as the parts have them.
+  build:
+    name: Build
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    container:
+      image: ${{ needs.image.outputs.name }}
+      # The user the checkout belongs to.
+      options: --user 1001 --ipc=host
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      # Pin these to a commit sha once Renovate is watching the repository.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the package
+        run: pnpm build
+
+      - name: Take the pictures
+        uses: actions/download-artifact@v4
+        with:
+          name: pictures
+
+      - name: Unpack them
+        run: tar -xzf pictures.tar.gz
+
+      - name: Build the docs
+        working-directory: docs
+        run: pnpm build
+
+      - name: Pack .next
+        run: tar --exclude=docs/.next/cache -czf next.tar.gz docs/.next
+
+      - name: Share it
+        uses: actions/upload-artifact@v4
+        with:
+          name: next
+          path: next.tar.gz
+          compression-level: 0
+          retention-days: 1
+
   part:
     name: Part ${{ matrix.part }} of 8
-    needs: image
+    needs: [image, build]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -75,12 +142,30 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # What a test reads from it; the docs are built already.
       - name: Build the package
         run: pnpm build
 
-      # Playwright builds the docs and starts them.
+      - name: Take the pictures
+        uses: actions/download-artifact@v4
+        with:
+          name: pictures
+
+      - name: Unpack them
+        run: tar -xzf pictures.tar.gz
+
+      - name: Take .next
+        uses: actions/download-artifact@v4
+        with:
+          name: next
+
+      - name: Unpack it
+        run: tar -xzf next.tar.gz
+
       - name: Test
         working-directory: docs
+        env:
+          PREBUILT: 'true'
         run: pnpm test:e2e:unconfined --reporter=dot,html --shard=${{ matrix.part }}/8
 
       - name: Upload the report

@@ -58,7 +58,8 @@ test('a step gone back to keeps the focus that pressed it', async ({ page }) => 
 /** The demo on its docs page, where the page gives it `phone`; the standalone route renders it without. */
 async function openOnPage(page: Page) {
   await page.goto(route.replace(/\/demos\/[^/]+$/, ''))
-  const demo = page.locator('.demo').first()
+  // The page has another demo of a stepper before this one.
+  const demo = page.locator('.demo').filter({ hasText: 'Step 2 of 4' }).first()
   await expect(demo.getByRole('button', { name: /^(Copy .+ source|Copy code|More actions)$/ }).first()).toBeEnabled({ timeout: 30000 })
   return demo
 }
