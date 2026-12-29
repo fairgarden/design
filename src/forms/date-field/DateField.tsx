@@ -14,6 +14,7 @@ import { cx } from '../../utils/className'
 import { secondaryScaleVariants, type PrimaryScale, type RadixScale } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
+import { usePosted } from '../../utils/usePosted'
 import { Calendar } from './Calendar'
 import { dateFormat, toDate, type PlainDate } from './dates'
 import { parseDate } from './parseDate'
@@ -25,7 +26,7 @@ import styles from './date-field.module.css'
  * or in words, and is written in its medium style once somebody leaves the
  * field; the button at the Input's end opens a Popover (§10.15) holding the
  * Calendar, which picks and closes. A range is picked from the calendar
- * alone. The value is a plain ISO date, posted by a hidden input under
+ * alone. The value is a plain ISO date, which is what a form posts under
  * `name`. The time field is the browser's own time input in the field box:
  * on a phone it opens the system's picker.
  *
@@ -108,7 +109,11 @@ export type DateFieldProps = FieldWords &
     required?: boolean
     /** What the browser may fill in: "bday" for the reader's own birthday. */
     autoComplete?: string
-    /** Posts the date under this name, as `YYYY-MM-DD`. */
+    /**
+     * Posts the date under this name, as `YYYY-MM-DD`. Before the page has its
+     * script, or without one, what was typed is posted as it is: read both
+     * with `readDate`.
+     */
     name?: string
   }
 
@@ -218,6 +223,7 @@ export function DateField(props: DateFieldProps) {
   const complaint = [limitError, description, label].find((words) => typeof words === 'string' && words !== '') as string | undefined
   const mark = (date: PlainDate | null | undefined) => control.current?.setCustomValidity(date === undefined ? (complaint ?? '✕') : '')
   useIsoLayoutEffect(() => mark(typed))
+  usePosted(control, typed ?? '')
 
   /** Takes a date as the field's own, and writes it out. */
   const take = (date: PlainDate | null) => {
@@ -239,15 +245,19 @@ export function DateField(props: DateFieldProps) {
           <Input
             ref={control}
             value={shown}
+            name={name}
             placeholder={placeholder}
             required={required}
             disabled={disabled}
             autoComplete={autoComplete}
             {...(hasError(error) ? refusedControl : null)}
             onChange={(event) => {
-              const text = event.currentTarget.value
-              mark(parseDate(text, locale, accepts))
-              setDraft(text)
+              const box = event.currentTarget
+              const date = parseDate(box.value, locale, accepts)
+              mark(date)
+              // Nobody is in the box: it was filled in before the page had its script, or by the browser, and is left already.
+              if (date !== undefined && (box.getRootNode() as Document | ShadowRoot).activeElement !== box) take(date)
+              else setDraft(box.value)
             }}
             onBlur={settle}
             // Enter sends the form, with the date as it was read.
@@ -302,7 +312,6 @@ export function DateField(props: DateFieldProps) {
       </Popover>
       {description != null ? <FieldDescription>{description}</FieldDescription> : null}
       <FieldMessages error={error} emptyError={emptyError} limitError={limitError} />
-      {name != null ? <input type="hidden" name={name} value={typed ?? ''} /> : null}
     </Field>
   )
 }

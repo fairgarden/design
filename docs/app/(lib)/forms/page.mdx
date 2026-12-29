@@ -161,6 +161,7 @@ A quantity somebody can type or step up and down: people, meters, copies.
 <summary>Outline</summary>
 
 - Sections:
+  - Reading the form
   - Kinds and states
   - Primary and secondary
   - On grounds
@@ -168,7 +169,9 @@ A quantity somebody can type or step up and down: people, meters, copies.
   - API Reference
 - Exports:
   - NumberField
-    - Props: className, decrementLabel, incrementLabel, kind, label, placeholder, plate, prefix, primary, roleDescription, scrub, secondary, suffix
+    - Props: className, decrementLabel, incrementLabel, kind, label, name, placeholder, plate, prefix, primary, roleDescription, scrub, secondary, suffix
+  - readNumber
+    - Parameters: posted, locale, format
 - Types: NumberFieldProps, numberField
 
 </details>
@@ -415,6 +418,7 @@ A date, a range of dates or a time, written the way the page's language writes i
 <summary>Outline</summary>
 
 - Sections:
+  - Reading the form
   - Errors
   - Dates
   - System
@@ -437,6 +441,8 @@ A date, a range of dates or a time, written the way the page's language writes i
     - Props: className, clearLabel, defaultValue, description, disabled, endName, error, isDateDisabled, label, max, min, nextLabel, onValueChange, placeholder, previousLabel, primary, secondary, startName, value, weekStart
   - isPlainDate
     - Parameters: value
+  - readDate
+    - Parameters: posted, locale, accepts
   - TimeField
     - Props: description, emptyError, error, label, limitError, primary, secondary
   - today
@@ -518,6 +524,7 @@ An amount of money, typed or picked: a dues payment, a donation, a budget line.
 <summary>Outline</summary>
 
 - Sections:
+  - Reading the form
   - A gift
   - System
   - API Reference
@@ -531,6 +538,8 @@ An amount of money, typed or picked: a dues payment, a donation, a budget line.
     - Props: className, currency, defaultValue, description, disabled, emptyError, error, label, limitError, max, min, name, onValueChange, primary, required, secondary, value
   - parseAmount
     - Parameters: text, locale, currency
+  - readAmount
+    - Parameters: posted, locale, currency
 - Types: AmountPickerProps, CurrencyFieldProps
 
 </details>

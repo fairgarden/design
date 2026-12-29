@@ -5,6 +5,7 @@ declare const styles: {
   readonly "edgeLine": string;
   readonly "inline": string;
   readonly "label": string;
+  readonly "own": string;
   readonly "row": string;
   readonly "state": string;
   readonly "thumb": string;

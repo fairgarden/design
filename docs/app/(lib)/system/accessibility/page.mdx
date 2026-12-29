@@ -137,7 +137,7 @@ Reduced motion is `@media (--motionNotOK)`. Write a transition inside `@media (-
 | Reduced motion | `prefers-reduced-motion: reduce` | Every change is a cut |
 | Targets | Measure the hit area, not the drawing | 44 by 44 px, but for the exceptions in [CONTROL-1](../controls/page.mdx#CONTROL-1) |
 | Right to left | `dir="rtl"` and a right-to-left locale ([LOCALE-6](../localization/page.mdx#LOCALE-6)) | It is the mirror image, but for what stays |
-| No scripts | Turn JavaScript off and reload | It reads whole, its links work, and the layout is the same |
+| No scripts | Turn JavaScript off and reload | It reads whole, its links work, its forms can be filled in by keyboard and sent, and the layout is the same |
 | No color | Grayscale, then print | No two things are told apart by hue alone |
 
 The browser suites in `docs/app` cover much of this for every demo: `text-scale`, `apple-text`, `rtl`, `states`, `safe-area`, and `print`. Add a new demo to the list in `text-scale/checks.ts`. A new one is mirrored and compared without being listed. Screen readers, contrast themes, and text spacing are still checked by hand.

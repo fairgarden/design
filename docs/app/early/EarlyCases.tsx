@@ -6,7 +6,8 @@ import { Autocomplete } from '@fairgarden/design/forms/autocomplete'
 import { Checkbox } from '@fairgarden/design/forms/checkbox'
 import { CheckboxGroup } from '@fairgarden/design/forms/checkbox-group'
 import { Combobox } from '@fairgarden/design/forms/combobox'
-import { CurrencyField } from '@fairgarden/design/forms/currency-field'
+import { AmountPicker, CurrencyField } from '@fairgarden/design/forms/currency-field'
+import { DateField } from '@fairgarden/design/forms/date-field'
 import { Field, FieldLabel } from '@fairgarden/design/forms/field'
 import { Fieldset, FieldsetLegend } from '@fairgarden/design/forms/fieldset'
 import { FileUpload } from '@fairgarden/design/forms/file-upload'
@@ -34,6 +35,7 @@ export function EarlyCases() {
   const [notes, setNotes] = React.useState('Kept ')
   const [key, setKey] = React.useState(false)
   const [gift, setGift] = React.useState<number | null>(null)
+  const [share, setShare] = React.useState<number | null>(15)
   const awake = React.useSyncExternalStore(neverChanges, () => true, () => false)
 
   return (
@@ -130,6 +132,9 @@ export function EarlyCases() {
           <Field name="hours">
             <NumberField label="Hours" decrementLabel="Fewer" incrementLabel="More" roleDescription="Number" onValueChange={tell('hours')} />
           </Field>
+          <Field name="width">
+            <NumberField label="Width" suffix="m" defaultValue={3.5} step="any" decrementLabel="Narrower" incrementLabel="Wider" onValueChange={tell('width')} />
+          </Field>
           <Field name="plant">
             <FieldLabel>Plant</FieldLabel>
             <Autocomplete clearLabel="Clear" triggerLabel="Open" emptyText="None" items={plants} onValueChange={tell('plant')} />
@@ -147,6 +152,28 @@ export function EarlyCases() {
               setGift(next)
               tell('gift')(next)
             }}
+          />
+          <CurrencyField name="dues" label="Dues" currency="USD" defaultValue={40} onValueChange={tell('dues')} />
+          <AmountPicker
+            name="share"
+            label="Share of the Water"
+            otherLabel="Other share"
+            currency="USD"
+            amounts={[10, 25]}
+            value={share}
+            onValueChange={(next) => {
+              setShare(next)
+              tell('share')(next)
+            }}
+          />
+          <DateField
+            name="starts"
+            label="Starts"
+            calendarLabel="Choose a date"
+            previousLabel="Previous month"
+            nextLabel="Next month"
+            defaultValue="2027-03-14"
+            onValueChange={tell('starts')}
           />
           <Field name="water">
             <Slider label="Water" defaultValue={20} onValueChange={tell('water')} />

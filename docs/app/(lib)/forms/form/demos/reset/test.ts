@@ -111,7 +111,7 @@ test('a control of another form stays as it is when the form around it is reset'
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test("a pointer uses the browser's own checkboxes and radios, and sees them change", async ({ page }) => {
+  test("a pointer uses the browser's own checkboxes and radios, which the drawn ones follow", async ({ page }) => {
     await page.goto(route)
     const demo = page.locator('[class*="_preview"]').first()
     const inputs = demo.locator('input[type="checkbox"], input[type="radio"]')
@@ -130,16 +130,15 @@ test.describe('without JavaScript', () => {
     expect(await posted(demo)).toEqual(['plot=North 4', 'tools=borrow', 'reminders=on'])
   })
 
-  // What does not work yet, as the docs say: Base UI's markup would have to change. When this fails, say so there.
-  test('a keyboard passes them by, and a box that started unticked posts no value', async ({ page }) => {
+  test('a keyboard uses them, and a box that started unticked posts its value', async ({ page }) => {
     await page.goto(route)
     const demo = page.locator('[class*="_preview"]').first()
     await demo.getByRole('textbox', { name: 'Plot' }).focus()
     await page.keyboard.press('Tab')
-    await expect(demo.getByRole('button', { name: 'Start Again' })).toBeFocused()
-
-    await demo.getByText('Sunday').click()
-    await expect(demo.locator('input[type="checkbox"]').nth(1)).toBeChecked()
-    expect(await posted(demo)).toEqual(['plot=North 4', 'days=saturday', 'days=', 'tools=own'])
+    await expect(demo.getByRole('checkbox', { name: 'Saturday' })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Space')
+    await expect(demo.getByRole('checkbox', { name: 'Sunday' })).toBeChecked()
+    expect(await posted(demo)).toEqual(['plot=North 4', 'days=saturday', 'days=sunday', 'tools=own'])
   })
 })

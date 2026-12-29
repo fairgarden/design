@@ -13,6 +13,7 @@ declare const styles: {
   readonly "leaderLine": string;
   readonly "ledger": string;
   readonly "mark": string;
+  readonly "own": string;
   readonly "standard": string;
   readonly "thumb": string;
   readonly "title": string;

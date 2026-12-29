@@ -4,7 +4,7 @@ import { Column, Row, Section } from 'react-email'
 import { dateFormat, toDate, type PlainDate } from '../../forms/date-field/dates'
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { painter } from '../../utils/email/painter'
-import { componentNode, type EmailScope } from '../../utils/email/scope'
+import { componentNode, localeOf, type EmailScope } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -38,7 +38,7 @@ export function TransactionList(props: TransactionListProps) {
   const { label, currency, locale, children, primary, secondary } = props
   const scope = emailScope(props)
   const inner: EmailScope = { ...scope, chain: [...scope.chain, componentNode(scope, { primary, secondary })] }
-  lists.set(inner.chain, { currency, locale: locale ?? scope.lang ?? 'en' })
+  lists.set(inner.chain, { currency, locale: locale ?? localeOf(scope) })
   return (
     <Section role="list" aria-label={label} style={{ width: '100%' }}>
       <ScopeChildren scope={inner}>{children}</ScopeChildren>
@@ -66,7 +66,7 @@ export interface TransactionProps {
 export function Transaction(props: TransactionProps) {
   const { date, amount, currency, children, category, end } = props
   const scope = emailScope(props)
-  const list = lists.get(scope.chain) ?? { currency: currency ?? 'USD', locale: scope.lang ?? 'en' }
+  const list = lists.get(scope.chain) ?? { currency: currency ?? 'USD', locale: localeOf(scope) }
   const paint = painter(scope)
   const caption = paint((read) => ({ ...typeStyle('caption', read), color: read('--role-muted'), margin: 0 }), typeNarrow('caption', paint.light))
   const name = paint(

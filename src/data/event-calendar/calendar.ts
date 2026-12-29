@@ -4,6 +4,7 @@
  * so the web's AddToCalendar and the email's share them. This module has no
  * 'use client', so a route handler can import it and answer with the file.
  */
+import { localeTag } from '../../utils/direction'
 
 /** An event to add to a calendar. */
 export interface CalendarEntry {
@@ -116,7 +117,7 @@ export function eventTime(
   event: Pick<CalendarEntry, 'start' | 'end'> & Required<Pick<CalendarEntry, 'timeZone'>>,
   options: { locale: string; dateStyle?: 'full' | 'long' | 'medium' },
 ): string {
-  const format = new Intl.DateTimeFormat(options.locale, {
+  const format = new Intl.DateTimeFormat(localeTag(options.locale), {
     ...dateParts[options.dateStyle ?? 'full'],
     hour: 'numeric',
     minute: '2-digit',

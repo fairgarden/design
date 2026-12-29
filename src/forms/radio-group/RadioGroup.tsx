@@ -13,7 +13,7 @@ import {
   secondaryScaleVariants,
 } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
-import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
+import { FieldPartsContext, RadioGroupStateContext } from '../../utils/fieldParts'
 
 import styles from './radio-group.module.css'
 
@@ -86,7 +86,9 @@ export function RadioGroup<Value>(props: RadioGroupProps<Value>) {
   const scope = useScopeAttributes()
   const start = useFormReset<HTMLDivElement, typeof defaultValue>(defaultValue)
   const mergedRef = useMergedRef(ref, start.ref)
-  useEarlyAnswer(start.ref, 'input[type="radio"]')
+  // A browser knows radios for a group by their name. Without one they get their own, and are of no form, so it isn't posted.
+  const ownName = React.useId()
+  const name = React.useContext(FieldPartsContext).name ?? rest.name
 
   const variants = { kind, primary, secondary }
   const resolvedClassName = resolveClassName(className, (extra) =>
@@ -108,7 +110,18 @@ export function RadioGroup<Value>(props: RadioGroupProps<Value>) {
           }}
           className={resolvedClassName}
         >
-          {children}
+          <RadioGroupStateContext.Provider
+            value={{
+              value: rest.value === undefined ? start.from : rest.value,
+              name: name ?? ownName,
+              form: name === undefined ? '' : rest.form,
+              disabled: rest.disabled,
+              readOnly: rest.readOnly,
+              required: rest.required,
+            }}
+          >
+            {children}
+          </RadioGroupStateContext.Provider>
         </BaseRadioGroup>
       </KeepFocus>
     </RadioKindContext.Provider>

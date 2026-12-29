@@ -10,6 +10,7 @@ import { Progress } from '../../feedback/progress'
 import { Icon } from '../../foundations/icon'
 import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
+import { localeTag } from '../../utils/direction'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { StatusMark } from '../../utils/StatusMark'
@@ -236,7 +237,7 @@ export function formatFileSize(bytes: number, locale: string): string {
     value /= 1000
     unit += 1
   }
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(localeTag(locale), {
     style: 'unit',
     unit: UNITS[unit],
     unitDisplay: 'short',

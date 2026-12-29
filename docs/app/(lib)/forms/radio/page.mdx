@@ -15,7 +15,7 @@ import { RadioGroup } from '@fairgarden/design/forms/radio-group'
 
 Radios always stand in a `RadioGroup`, with a [Fieldset](../fieldset/page.mdx) or a label that asks the question. The whole row can be pressed. The arrow keys move the choice, and Tab leaves the group. With eight or more options use a [Select](../select/page.mdx), and to switch views a [Toggle Group](../../actions/toggle/page.mdx) or [Tabs](../../navigation/tabs/page.mdx).
 
-With JavaScript off, the browser's own radio takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can't reach it yet.
+Until the page has its script, and with JavaScript off, the browser's own radio does the work, and the drawn one follows it. A keyboard and a screen reader can use it, and the form posts it. A `ref` has the browser's own radio first and then the drawn one, so add a listener in a callback ref, not in an effect. Firefox doesn't bring back what was picked on a page that is opened again.
 
 ## States and quiz feedback
 

@@ -7,11 +7,16 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { dangerScale, FieldLabel, useFieldInvalid } from '../field'
 import { Ground } from '../../foundations/ground'
 import { Icon, iconHost } from '../../foundations/icon'
+import { useScripted } from '../../utils/BrowserFirst'
 import { useLocale } from '../../utils/ClientProvider'
+import { FieldPartsContext } from '../../utils/fieldParts'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
+import { usePosted } from '../../utils/usePosted'
 import { VisuallyHidden } from '../../utils/words'
+import { AnyDigits, readable } from './AnyDigits'
+import { plainNumber, wholeFormat } from './readNumber'
 import styles from './number-field.module.css'
 
 /*
@@ -62,7 +67,17 @@ export const numberField = cva(styles.base, {
 
 type NumberFieldVariants = VariantProps<typeof numberField>
 
-type RootProps = Omit<BaseNumberField.Root.Props, 'className' | 'render' | 'children'>
+type RootProps = Omit<BaseNumberField.Root.Props, 'className' | 'render' | 'children' | 'name'> & {
+  /**
+   * Posts the number as a plain decimal under this name; a Field's own name
+   * wins. Before the page has its script, or without one, what was typed is
+   * posted as it is: read both with `readNumber`.
+   */
+  name?: string
+}
+
+/** The id of no form: an input that has it is posted with none. Not the empty one, which Firefox never gives back to the form around it. */
+const NO_FORM = ' '
 
 interface NumberFieldOwnProps {
   /** Class names for the root, added after the module's own. */
@@ -141,6 +156,11 @@ export function NumberField(props: NumberFieldProps) {
     incrementLabel,
     roleDescription,
     locale: localeProp,
+    format,
+    name: nameProp,
+    form,
+    defaultValue,
+    onValueChange,
     primary,
     secondary,
     className,
@@ -165,6 +185,20 @@ export function NumberField(props: NumberFieldProps) {
 
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   useEarlyAnswer(inputRef)
+
+  /*
+   * The box posts what is typed in it until the page has its script, and the
+   * plain number from then on. Base UI has an input of its own for that, hidden
+   * beside the box, which knows only what the script has told it: until then it
+   * is of no form, and later it still says what is under the least or over the
+   * most.
+   */
+  const scripted = useScripted()
+  const name = React.useContext(FieldPartsContext).name ?? nameProp
+  const [held, setHeld] = React.useState<number | null | undefined>(defaultValue)
+  const value = rest.value === undefined ? held : rest.value
+  const inLocale = new Intl.NumberFormat(localeProp ?? locale).resolvedOptions().locale
+  usePosted(inputRef, plainNumber(value, inLocale, format), { beside: scripted })
 
   const labelNode =
     label == null ? null : scrub ? (
@@ -206,7 +240,10 @@ export function NumberField(props: NumberFieldProps) {
       ) : null}
       <BaseNumberField.Input
         ref={inputRef}
+        render={<AnyDigits digitsIn={inLocale} />}
         className={[styles.input, valueClass].join(' ')}
+        name={name}
+        form={form}
         placeholder={placeholder}
         // Base UI's own words here are English.
         aria-roledescription={roleDescription}
@@ -239,7 +276,16 @@ export function NumberField(props: NumberFieldProps) {
     <BaseNumberField.Root
       {...rest}
       {...scope}
-      locale={localeProp ?? locale}
+      name={nameProp}
+      form={scripted ? form : NO_FORM}
+      defaultValue={defaultValue}
+      onValueChange={(next, details) => {
+        onValueChange?.(next, details)
+        if (!details.isCanceled) setHeld(next)
+      }}
+      locale={readable(localeProp ?? locale)}
+      // What is shown is what is sent before the page has its script, so a number that is posted is shown whole.
+      format={name === undefined ? format : wholeFormat(value, format)}
       className={numberField({
         kind,
         plate,

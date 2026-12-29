@@ -40,7 +40,7 @@
 
 @layer base {
   .base {
-    position: relative; /* holds Base UI's hidden input */
+    position: relative; /* holds the browser's own input, and Base UI's hidden one */
     display: grid;
     align-items: start;
     align-content: center;
@@ -66,6 +66,22 @@
     border: var(--checkbox-edge) solid var(--primary12);
     border-radius: var(--radius-1);
     background: none;
+  }
+
+  /*
+   * The browser's own checkbox, there until the page has its script and for good
+   * without one: unseen, over the drawn one, which follows it. A keyboard and
+   * a screen reader use it, and mark it in the right place.
+   */
+  .own {
+    grid-area: box;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    appearance: none;
+    opacity: 0;
   }
 
   /* The mark covers the box's border box, so its 20-unit grid is 1:1 with px. */
@@ -341,7 +357,7 @@
 
   /*
    * Before the page has its script, a press changes only the browser's own
-   * checkbox, hidden beside the drawn one. So wherever the two differ, what is
+   * checkbox, unseen over the drawn one. So wherever the two differ, what is
    * drawn follows the browser's. With the script they never do.
    */
   .base:has(> input:checked) .box[data-unchecked]:not([data-readonly]) {
@@ -428,7 +444,8 @@
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset outside the box, keyboard only [D45]. */
-  .box:focus-visible {
+  .box:focus-visible,
+  .base:has(> .own:focus-visible) .box {
     outline: var(--fgd-focus-width) solid var(--primary12);
     outline-offset: var(--fgd-focus-offset);
   }
@@ -467,55 +484,6 @@
 
   .card:has(.box[data-disabled]) > .edge {
     display: block;
-  }
-}
-
-/*
- * Without scripting a press still changes the browser's own checkbox, which Base
- * UI hides beside the drawn one, and the drawn one would never follow. So the
- * browser's is shown in its place, for a pointer to use and to see change.
- * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
- * `tabindex="-1"` and `aria-hidden`. And a box of a CheckboxGroup that starts
- * unticked posts an empty value, which only a script fills in. `!important`
- * only outranks the inline styles that hide it.
- */
-@layer states {
-  @media (scripting: none) {
-    .box {
-      display: none;
-    }
-
-    .base > input {
-      grid-area: box;
-      position: static !important;
-      inline-size: var(--size-px-4) !important;
-      block-size: var(--size-px-4) !important;
-      margin-block: calc((1lh - var(--size-px-4)) / 2) 0 !important;
-      margin-inline: 0 var(--size-px-2-5) !important;
-      clip-path: none !important;
-      accent-color: var(--primary12);
-    }
-
-    .card > input {
-      margin-block: 0 !important;
-    }
-
-    .ledger > input {
-      margin-inline: 0 !important;
-    }
-
-    /* The card's edge follows it too. */
-    .card:has(.box):not(:has(> input:checked)) {
-      --checkbox-card-edge: var(--border-size-1);
-
-      border-color: var(--role-rule);
-    }
-
-    .card:has(> input:checked) {
-      --checkbox-card-edge: var(--border-size-2);
-
-      border-color: var(--role-select-edge);
-    }
   }
 }
 

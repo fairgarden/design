@@ -12,7 +12,7 @@ Preset amounts, an "Other" amount, and a recurring switch.
 
 | Prop                 | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                      |
 | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------- |
-| name                 | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the amount under this name.                                                                                                |
+| name                 | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the amount under this name. Read it with `readAmount`.                                                                     |
 | label\*              | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The group's legend: "Gift amount".                                                                                               |
 | value\*              | `number \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The amount picked or typed.                                                                                                      |
 | onValueChange\*      | `((value: number \| null) => void)`                                                                                                                                                                                                                                                                                                                | -       | Called with the amount.                                                                                                          |
@@ -38,7 +38,7 @@ Money, typed in the locale's marks.
 
 | Prop          | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                   |
 | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name          | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the amount as a plain decimal under this name.                                                                                                                                                                                                                                          |
+| name          | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the amount as a plain decimal under this name. Before the page has&#xA;its script, or without one, what was typed is posted as it is: read both&#xA;with `readAmount`.                                                                                                                  |
 | label         | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The field's label: "Amount".                                                                                                                                                                                                                                                                  |
 | defaultValue  | `number \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The amount first shown, uncontrolled.                                                                                                                                                                                                                                                         |
 | value         | `number \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The amount, controlled.                                                                                                                                                                                                                                                                       |
@@ -61,7 +61,7 @@ Money, typed in the locale's marks.
 Reads an amount typed in the locale's marks and digits; null when empty,
 NaN when it isn't one. The currency's symbol may be typed or not; the rest
 reads as `parseNumber` reads it, so "12.50" in de-DE, where the dot groups,
-is a mistake, not 1,250.
+is a mistake, not 1,250. So are more decimals than the currency has.
 
 **Parameters:**
 
@@ -70,6 +70,29 @@ is a mistake, not 1,250.
 | text      | `string` | -       | -           |
 | locale    | `string` | -       | -           |
 | currency  | `string` | -       | -           |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = number | null;
+```
+
+### readAmount
+
+Reads what a CurrencyField or an AmountPicker posted, wherever you read the
+form: a plain decimal ("1234.50"), or what somebody typed, in the page's
+locale ("1,234.50", "$1,234.50"), where the form was sent without the page's
+script. Null when it is empty or isn't there. NaN when it is no amount, when
+it could be two ("1.234" in Austria), and when it has more decimals than the
+currency. Limits are yours to check.
+
+**Parameters:**
+
+| Parameter | Type                                      | Default | Description |
+| :-------- | :---------------------------------------- | :------ | :---------- |
+| posted    | `FormDataEntryValue \| null \| undefined` | -       | -           |
+| locale    | `string`                                  | -       | -           |
+| currency  | `string`                                  | -       | -           |
 
 **Return Value:**
 
@@ -172,7 +195,7 @@ type AmountPickerProps = (
   error?: React.ReactNode;
   /** The first amount's `id`, for a `FormSummary` to link to. */
   id?: string;
-  /** Posts the amount under this name. */
+  /** Posts the amount under this name. Read it with `readAmount`. */
   name?: string;
   className?: string;
 };
@@ -263,7 +286,11 @@ type CurrencyFieldProps = {
   defaultValue?: number | null;
   /** Called with the amount as it's typed, null when empty. */
   onValueChange?: (value: number | null) => void;
-  /** Posts the amount as a plain decimal under this name. */
+  /**
+   * Posts the amount as a plain decimal under this name. Before the page has
+   * its script, or without one, what was typed is posted as it is: read both
+   * with `readAmount`.
+   */
   name?: string;
   min?: number;
   max?: number;
@@ -275,5 +302,5 @@ type CurrencyFieldProps = {
 
 ## Export Groups
 
-- `CurrencyField`: `parseAmount`, `CurrencyField`, `AmountPicker`, `CurrencyFieldProps`, `AmountPickerProps`
-- `AmountPicker`: `parseAmount`, `CurrencyField`, `AmountPicker`, `CurrencyFieldProps`, `AmountPickerProps`
+- `CurrencyField`: `parseAmount`, `readAmount`, `CurrencyField`, `AmountPicker`, `CurrencyFieldProps`, `AmountPickerProps`
+- `AmountPicker`: `parseAmount`, `readAmount`, `CurrencyField`, `AmountPicker`, `CurrencyFieldProps`, `AmountPickerProps`

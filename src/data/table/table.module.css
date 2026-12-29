@@ -820,7 +820,8 @@
     .cue,
     .sortGlyph,
     .rowBar,
-    .frame [role='checkbox'] {
+    .frame [role='checkbox'],
+    .frame [data-drawn] {
       display: none;
     }
 

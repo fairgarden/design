@@ -8,6 +8,7 @@ import { CheckboxKindContext } from '../checkbox'
 import { KeepFocus, useFormReset } from '../form/useFormReset'
 import { useMergedRef } from '../../utils/assignRef'
 import { resolveClassName } from '../../utils/className'
+import { CheckboxGroupStateContext } from '../../utils/fieldParts'
 import {
   primaryScaleVariants,
   secondaryScaleVariants,
@@ -111,7 +112,9 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
           }}
           className={resolvedClassName}
         >
-          {children}
+          <CheckboxGroupStateContext.Provider value={{ value: rest.value ?? start.from ?? [], allValues: rest.allValues, disabled: rest.disabled }}>
+            {children}
+          </CheckboxGroupStateContext.Provider>
         </BaseCheckboxGroup>
       </KeepFocus>
     </CheckboxKindContext.Provider>

@@ -11,9 +11,10 @@ import {
 } from '../../utils/scales'
 import { useInField } from '../field'
 import { KeepFocus, useFormReset } from '../form/useFormReset'
+import { BrowserFirst, useBrowserFirst, type DrawnState } from '../../utils/BrowserFirst'
+import { CheckboxGroupStateContext } from '../../utils/fieldParts'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
-import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './checkbox.module.css'
@@ -160,9 +161,32 @@ export function Checkbox(props: CheckboxProps) {
   const groupKind = React.useContext(CheckboxKindContext)
   const resolvedKind: CheckboxKind = kind ?? groupKind ?? 'standard'
   const start = useFormReset<HTMLLabelElement, boolean | undefined>(defaultChecked)
-  useEarlyAnswer(start.ref, ':scope > input[type="checkbox"]')
+  const browserFirst = useBrowserFirst(start.ref)
+  const group = React.useContext(CheckboxGroupStateContext)
   const inField = useInField()
   const words = useLabelParts(rest, { label: children != null, value: resolvedKind !== 'standard' && valueLabel != null, description: description != null })
+
+  const mark = (
+    <svg
+      className={styles.mark}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path className={styles.check} d="M5.5 10.5l3 3 6-7" />
+      <path className={styles.bar} d="M6 10h8" />
+    </svg>
+  )
+  const names = { 'aria-labelledby': words.labelledBy, 'aria-describedby': words.describedBy }
+
+  /** What the group has, or this box alone. */
+  const asSent = () => {
+    if (group === null) return { checked: rest.checked ?? start.from ?? false, indeterminate: rest.indeterminate }
+    const { value, allValues = [] } = group
+    if (!rest.parent) return { checked: value.includes(rest.value ?? rest.name ?? ''), indeterminate: rest.indeterminate }
+    const checked = allValues.length > 0 && allValues.every((one) => value.includes(one))
+    return { checked, indeterminate: !checked && allValues.some((one) => value.includes(one)) }
+  }
 
   const row = (
     <label
@@ -170,6 +194,23 @@ export function Checkbox(props: CheckboxProps) {
       ref={start.ref}
       className={checkbox({ kind: resolvedKind, primary, secondary, className })}
     >
+      {browserFirst ? (
+        <BrowserFirst
+          type="checkbox"
+          given={{ ...rest, ...names }}
+          {...asSent()}
+          group={group === null ? undefined : { disabled: group.disabled }}
+          className={styles.box}
+          inputClassName={styles.own}
+        >
+          {(state: DrawnState) => (
+            <>
+              <span {...state} className={styles.indicator}>{mark}</span>
+              <DisabledEdge />
+            </>
+          )}
+        </BrowserFirst>
+      ) : (
       <BaseCheckbox.Root
         key={start.key}
         {...rest}
@@ -178,24 +219,13 @@ export function Checkbox(props: CheckboxProps) {
           onCheckedChange?.(checked, details)
           if (!details.isCanceled) start.touch()
         }}
-        aria-labelledby={words.labelledBy}
-        aria-describedby={words.describedBy}
+        {...names}
         className={styles.box}
       >
-        {/* Sent with every box, for one ticked before the page has its script. */}
-        <BaseCheckbox.Indicator keepMounted className={styles.indicator}>
-          <svg
-            className={styles.mark}
-            viewBox="0 0 20 20"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path className={styles.check} d="M5.5 10.5l3 3 6-7" />
-            <path className={styles.bar} d="M6 10h8" />
-          </svg>
-        </BaseCheckbox.Indicator>
+        <BaseCheckbox.Indicator keepMounted className={styles.indicator}>{mark}</BaseCheckbox.Indicator>
         <DisabledEdge />
       </BaseCheckbox.Root>
+      )}
       {resolvedKind === 'card' && thumb != null ? (
         <span className={styles.thumb}>{thumb}</span>
       ) : null}

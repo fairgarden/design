@@ -35,7 +35,7 @@
 
 @layer base {
   .base {
-    position: relative; /* holds Base UI's hidden input */
+    position: relative; /* holds the browser's own input, and Base UI's hidden one */
     display: grid;
     grid-template-rows: 1lh auto auto;
     align-items: start;
@@ -83,6 +83,22 @@
     border: var(--switch-edge) solid var(--primary12);
     border-radius: var(--radius-round);
     background: none;
+  }
+
+  /*
+   * The browser's own checkbox, there until the page has its script and for good
+   * without one: unseen, over the drawn one, which follows it. A keyboard and
+   * a screen reader use it, and mark it in the right place.
+   */
+  .own {
+    grid-area: track;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    appearance: none;
+    opacity: 0;
   }
 
   /*
@@ -238,7 +254,7 @@
 
   /*
    * Before the page has its script, a press changes only the browser's own
-   * checkbox, hidden beside the drawn one. So wherever the two differ, what is
+   * checkbox, unseen over the drawn one. So wherever the two differ, what is
    * drawn follows the browser's. With the script they never do.
    */
   .base:has(> input:checked) .track[data-unchecked]:not([data-readonly]) {
@@ -315,7 +331,8 @@
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset outside the track, keyboard only [D45]. */
-  .track:focus-visible {
+  .track:focus-visible,
+  .base:has(> .own:focus-visible) .track {
     outline: var(--fgd-focus-width) solid var(--primary12);
     outline-offset: var(--fgd-focus-offset);
   }
@@ -354,39 +371,6 @@
       forced-color-adjust: none;
       border-color: CanvasText;
       background-color: CanvasText;
-    }
-  }
-}
-
-/*
- * Without scripting a press still changes the browser's own checkbox, which Base
- * UI hides beside the drawn switch, and the drawn one would never follow. So the
- * browser's is shown in its place, for a pointer to use and to see change.
- * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
- * `tabindex="-1"` and `aria-hidden`. `!important` only outranks the inline
- * styles that hide it.
- */
-@layer states {
-  @media (scripting: none) {
-    .track,
-    .state {
-      display: none;
-    }
-
-    .base > input {
-      align-self: center;
-      grid-area: track;
-      position: static !important;
-      inline-size: var(--size-px-4) !important;
-      block-size: var(--size-px-4) !important;
-      margin-block: 0 !important;
-      margin-inline: 0 !important;
-      clip-path: none !important;
-      accent-color: var(--primary12);
-    }
-
-    .inline > input {
-      margin-inline-end: var(--size-px-2-5) !important;
     }
   }
 }

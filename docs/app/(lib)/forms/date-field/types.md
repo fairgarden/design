@@ -69,7 +69,7 @@ A date, typed or picked from a calendar.
 
 | Prop           | Type                                                                                                                                                                                                                                                                                                                                               | Default | Description                                                                                                                                                                                                                                                                                                                             |
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the date under this name, as `YYYY-MM-DD`.                                                                                                                                                                                                                                                                                        |
+| name           | `string`                                                                                                                                                                                                                                                                                                                                           | -       | Posts the date under this name, as `YYYY-MM-DD`. Before the page has its&#xA;script, or without one, what was typed is posted as it is: read both&#xA;with `readDate`.                                                                                                                                                                  |
 | label          | `React.ReactNode`                                                                                                                                                                                                                                                                                                                                  | -       | The field's label: "Renewal date".                                                                                                                                                                                                                                                                                                      |
 | defaultValue   | `string \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The date first shown, uncontrolled.                                                                                                                                                                                                                                                                                                     |
 | value          | `string \| null`                                                                                                                                                                                                                                                                                                                                   | -       | The date, `YYYY-MM-DD`, controlled.                                                                                                                                                                                                                                                                                                     |
@@ -135,6 +135,29 @@ A range of dates, its first then its last day picked from one calendar.
 
 ```tsx
 type ReturnValue = boolean;
+```
+
+### readDate
+
+Reads what a DateField posted, wherever you read the form: a plain date
+("2027-03-14"), or what somebody typed, in the page's locale ("3/14/2027",
+"March 14"), where the form was sent without the page's script. A date typed
+without a year is this year's, so show somebody what you read. Null when it
+is empty or isn't there, undefined when it is no date or one that `accepts`
+refuses.
+
+**Parameters:**
+
+| Parameter | Type                                      | Default | Description |
+| :-------- | :---------------------------------------- | :------ | :---------- |
+| posted    | `FormDataEntryValue \| null \| undefined` | -       | -           |
+| locale    | `string`                                  | -       | -           |
+| accepts?  | `((date: string) => boolean)`             | -       | -           |
+
+**Return Value:**
+
+```tsx
+type ReturnValue = string | null | undefined;
 ```
 
 ### TimeField
@@ -379,7 +402,11 @@ type DateFieldProps = {
   required?: boolean;
   /** What the browser may fill in: "bday" for the reader's own birthday. */
   autoComplete?: string;
-  /** Posts the date under this name, as `YYYY-MM-DD`. */
+  /**
+   * Posts the date under this name, as `YYYY-MM-DD`. Before the page has its
+   * script, or without one, what was typed is posted as it is: read both
+   * with `readDate`.
+   */
   name?: string;
 };
 ```
@@ -584,7 +611,7 @@ type TimeFieldProps = {
 
 ## Export Groups
 
-- `DateField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
-- `DateRangeField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
-- `TimeField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
-- `Calendar`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
+- `DateField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `readDate`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
+- `DateRangeField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `readDate`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
+- `TimeField`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `readDate`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
+- `Calendar`: `addDays`, `addMonths`, `isPlainDate`, `today`, `PlainDate`, `PlainMonth`, `readDate`, `Calendar`, `calendar`, `CalendarProps`, `DateField`, `DateRangeField`, `TimeField`, `DateFieldProps`, `DateRange`, `DateRangeFieldProps`, `TimeFieldProps`
