@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.14
+
 ## 0.1.0-alpha.13
 
 - What somebody types or picks before the page has its script stays. Before, on a slow phone, a multiline `Input` with a default, every `Checkbox`, `Radio`, and `Switch`, and any field whose `value` the app holds went back to what the page was sent with. A choice shows as soon as it is pressed, the count of a `limit` is right, and `onValueChange`, `onCheckedChange`, and `onFiles` are told once the script is there. Only a `Switch` on a page that was reloaded or opened again goes back to what was sent: the browser may have brought back an old setting, and a switch applies at once ([#51](https://github.com/fairgarden/design/pull/51))
