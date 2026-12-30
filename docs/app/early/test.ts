@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 /*
  * On a slow phone a page can be filled in before it has its script. The
@@ -27,6 +27,7 @@ async function openEarly(page: Page, path = '/early', open: () => Promise<unknow
   await page.evaluate(() => Promise.race([document.fonts.ready.then(() => {}), new Promise<void>((done) => setTimeout(done, 1000))]))
   return {
     problems,
+    come,
     wake: async () => {
       come()
       await expect(told).toHaveAttribute('data-awake', 'true')
@@ -368,6 +369,259 @@ test('a choice has its name, and works by keyboard, before the page has its scri
   await page.keyboard.press('Tab')
   await expect(page.getByRole('radio', { name: 'Half' })).toBeFocused()
   for (const [role, name] of NAMED) await expect(page.getByRole(role, { name, exact: true })).toHaveCount(1)
+  expect(problems).toEqual([])
+})
+
+/** Whether a choice is the one that is drawn, and no longer the browser's own. Not `toHaveJSProperty`, after which Playwright's Firefox crashes. */
+const expectLasting = (choice: Locator) => expect.poll(() => choice.evaluate((element) => element.tagName)).toBe('SPAN')
+
+/** Where a choice is drawn: the box, the circle, or the track, and not its words. */
+const middleOf = async (page: Page, text: string) => {
+  const spot = page.locator('label', { hasText: text }).locator('[data-drawn]')
+  await spot.scrollIntoViewIfNeeded()
+  const { x, y, width, height } = (await spot.boundingBox())!
+  return { x: x + width / 2, y: y + height / 2 }
+}
+
+for (const [row, role, told, post] of [
+  ['Saturday', 'checkbox', 'days: ["friday","saturday"]', { days: 'friday + saturday' }],
+  ['I borrow from the shed', 'radio', 'tools: "borrow"', { tools: 'borrow' }],
+  ['Full', 'radio', 'size: "full"', { size: 'full' }],
+  ['Reminders', 'switch', 'reminders: true', { reminders: 'on' }],
+] as const) {
+  test(`a press on “${row}” counts where the script comes before it is over`, async ({ page }) => {
+    const { problems, wake } = await openEarly(page)
+    const { x, y } = await middleOf(page, row)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    expect(await wake()).toEqual([])
+    // Longer than anything takes to notice.
+    await page.waitForTimeout(200)
+    await page.mouse.up()
+    await expect(page.getByTestId('told').locator('li')).toHaveText([told])
+    const choice = page.getByRole(role, { name: row })
+    await expect(choice).toBeChecked()
+    expect(await posted(page)).toMatchObject(post)
+
+    // It is one like the others from then on.
+    await expectLasting(choice)
+    await page.mouse.move(0, 0)
+    if (role === 'radio') await press(page, row === 'Full' ? 'Half' : 'I bring my own')
+    else await page.mouse.click(x, y)
+    await expect(choice).not.toBeChecked()
+    expect(problems).toEqual([])
+  })
+}
+
+/** Opens the page, has its script come after `before`, and React wait with it until somebody presses something: it puts its work off with messages, and does it at once then. Answers how to let the messages go. */
+async function openWaiting(page: Page, before: () => Promise<unknown> = async () => {}) {
+  await page.addInitScript(() => {
+    const send = MessagePort.prototype.postMessage
+    const held: (() => void)[] = []
+    const window_ = window as unknown as { hold: boolean; held: typeof held }
+    window_.hold = true
+    window_.held = held
+    MessagePort.prototype.postMessage = function (this: MessagePort, ...rest: unknown[]) {
+      const go = () => Reflect.apply(send, this, rest)
+      if (window_.hold) held.push(go)
+      else go()
+    }
+  })
+  const { problems, come } = await openEarly(page)
+  await before()
+  come()
+  await page.waitForFunction(() => (window as unknown as { held: unknown[] }).held.length > 0)
+  await page.waitForTimeout(500)
+  const told = page.getByTestId('told')
+  await expect(told).toHaveAttribute('data-awake', 'false')
+  return {
+    problems,
+    letGo: async () => {
+      await page.evaluate(() => {
+        const window_ = window as unknown as { hold: boolean; held: (() => void)[] }
+        window_.hold = false
+        for (const go of window_.held.splice(0)) go()
+      })
+      await expect(told).toHaveAttribute('data-awake', 'true')
+    },
+  }
+}
+
+test('a press that makes React take the page over counts', async ({ page }) => {
+  const { problems, letGo } = await openWaiting(page)
+  const { x, y } = await middleOf(page, 'Saturday')
+  const saturday = page.getByRole('checkbox', { name: 'Saturday' })
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  // The press woke it, and nothing else did.
+  await expectLasting(saturday)
+  await page.waitForTimeout(100)
+  await page.mouse.up()
+  await letGo()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['days: ["friday","saturday"]'])
+  await expect(saturday).toBeChecked()
+  await expect(saturday).toBeFocused()
+  expect(problems).toEqual([])
+})
+
+test('a press that makes React take the page over picks nothing where it only ends', async ({ page }) => {
+  const saturday = page.getByRole('checkbox', { name: 'Saturday' })
+  // It has the focus from then on.
+  const { problems, letGo } = await openWaiting(page, () => press(page, 'Saturday'))
+  await expect(saturday).toBeFocused()
+  // Beside each other, so both are in sight.
+  const [picked, other] = [await middleOf(page, 'Saturday'), await middleOf(page, 'Sunday')]
+  await page.mouse.move(other.x, other.y)
+  await page.mouse.down()
+  await expectLasting(saturday)
+  await page.mouse.move(picked.x, picked.y)
+  await page.mouse.up()
+  await letGo()
+  await page.waitForTimeout(100)
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['days: ["friday","saturday"]'])
+  await expect(saturday).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a press takes back what was picked before, as the script comes', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  await press(page, 'I borrow from the shed')
+  const { x, y } = await middleOf(page, 'I bring my own')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await wake()
+  await page.waitForTimeout(200)
+  await page.mouse.up()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['tools: "borrow"', 'tools: "own"'])
+  await expect(page.getByRole('radio', { name: 'I bring my own' })).toBeChecked()
+  await expect(page.getByRole('radio', { name: 'I borrow from the shed' })).not.toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a press that ends elsewhere leaves what was picked before, as the script comes', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  await press(page, 'I borrow from the shed')
+  const { x, y } = await middleOf(page, 'I borrow from the shed')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await wake()
+  await page.waitForTimeout(200)
+  await page.mouse.move(2, 2)
+  await page.mouse.up()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['tools: "borrow"'])
+  await expect(page.getByRole('radio', { name: 'I borrow from the shed' })).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a press that was over before the script came counts once, and so does the next one', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  const { x, y } = await middleOf(page, 'Saturday')
+  await page.mouse.click(x, y)
+  await wake()
+  const told = page.getByTestId('told').locator('li')
+  await expect(told).toHaveText(['days: ["friday","saturday"]'])
+  await page.mouse.click(x, y)
+  await expect(told).toHaveText(['days: ["friday","saturday"]', 'days: ["friday"]'])
+  await expect(page.getByRole('checkbox', { name: 'Saturday' })).not.toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a press from a box somebody typed in counts, as the script comes', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  await page.getByRole('textbox').first().focus()
+  const { x, y } = await middleOf(page, 'Saturday')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await wake()
+  await page.waitForTimeout(200)
+  await page.mouse.up()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['days: ["friday","saturday"]'])
+  await expect(page.getByRole('checkbox', { name: 'Saturday' })).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a press that ends elsewhere picks nothing, as the script comes', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  const { x, y } = await middleOf(page, 'Saturday')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await wake()
+  await page.mouse.move(2, 2)
+  await page.mouse.up()
+  const saturday = page.getByRole('checkbox', { name: 'Saturday' })
+  await expectLasting(saturday)
+  await expect(saturday).not.toBeChecked()
+  await expect(page.getByTestId('told').locator('li')).toHaveCount(0)
+  await page.mouse.click(x, y)
+  await expect(saturday).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+test('a finger on a choice counts where the script comes before it is lifted', async ({ page, browserName, context }) => {
+  // Only Chromium can be told where a finger is, and when it is lifted.
+  test.skip(browserName !== 'chromium')
+  const { problems, wake } = await openEarly(page)
+  const { x, y } = await middleOf(page, 'Saturday')
+  const client = await context.newCDPSession(page)
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+  await wake()
+  await page.waitForTimeout(200)
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['days: ["friday","saturday"]'])
+  const saturday = page.getByRole('checkbox', { name: 'Saturday' })
+  await expect(saturday).toBeChecked()
+  await expectLasting(saturday)
+  expect(problems).toEqual([])
+})
+
+test('a press on a radio’s words counts where the script comes before it is over', async ({ page }) => {
+  const { problems, wake } = await openEarly(page)
+  const words = page.getByText('I borrow from the shed')
+  await words.scrollIntoViewIfNeeded()
+  await words.hover()
+  await page.mouse.down()
+  await wake()
+  await page.waitForTimeout(200)
+  await page.mouse.up()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['tools: "borrow"'])
+  await expect(page.getByRole('radio', { name: 'I borrow from the shed' })).toBeChecked()
+  expect(problems).toEqual([])
+})
+
+for (const [role, name, told] of [
+  ['checkbox', 'Saturday', 'days: ["friday","saturday"]'],
+  ['radio', 'I borrow from the shed', 'tools: "borrow"'],
+] as const) {
+  test(`a key on a ${role} counts where the script comes before it is let go of`, async ({ page }) => {
+    const { problems, wake } = await openEarly(page)
+    const choice = page.getByRole(role, { name })
+    await choice.focus()
+    await page.keyboard.down('Space')
+    await wake()
+    await page.waitForTimeout(200)
+    await page.keyboard.up('Space')
+    await expect(page.getByTestId('told').locator('li')).toHaveText([told])
+    await expect(choice).toBeChecked()
+    await expect(choice).toBeFocused()
+    expect(problems).toEqual([])
+  })
+}
+
+test('a press on a switch counts as the script comes, on a page that is opened again too', async ({ page }) => {
+  await (await openEarly(page)).wake()
+  // A browser scrolls such a page back to where it was, which would take the switch from under the mouse.
+  await page.getByRole('switch', { name: 'Reminders' }).scrollIntoViewIfNeeded()
+  await page.waitForTimeout(500)
+  await page.unrouteAll()
+  const { problems, wake } = await openEarly(page, '/early', () => page.reload({ waitUntil: 'commit' }))
+  const { x, y } = await middleOf(page, 'Reminders')
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await wake()
+  await page.waitForTimeout(200)
+  await page.mouse.up()
+  await expect(page.getByTestId('told').locator('li')).toHaveText(['reminders: true'])
+  await expect(page.getByRole('switch', { name: 'Reminders' })).toBeChecked()
   expect(problems).toEqual([])
 })
 
