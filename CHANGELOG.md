@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.1.0-alpha.16
+
 ## 0.1.0-alpha.15
 
 - A press on a `Checkbox`, a `Radio`, or a `Switch` counts where the page gets its script before the mouse is let go of. Before, nothing was picked, and nobody was told ([#55](https://github.com/fairgarden/design/pull/55))
