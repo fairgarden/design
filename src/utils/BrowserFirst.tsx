@@ -19,6 +19,8 @@ import { FieldPartsContext } from './fieldParts'
  * (`:has(> input:checked)`), in the same place and size. Once the script is
  * there Base UI's takes its place, before anything is drawn, with what was
  * picked meanwhile, which the app hears of as it would have; and with focus.
+ * A press that is on just then ends on what took the control's place, and
+ * counts there: see `finishPress`.
  * An app's `ref` has the browser's control first, and then the drawn one.
  *
  * Not exported from any index.
@@ -47,6 +49,47 @@ interface Held {
   checked: boolean
   focused: boolean
   focusVisible: boolean
+  /** Whether it may be being pressed. In Firefox only the focus tells: what takes that from something else as it is pressed is not `:active` any more. */
+  pressed: boolean
+}
+
+/** Whether it may be being pressed as the script comes. */
+function isPressed(input: HTMLInputElement, focused: boolean): boolean {
+  // A press can have React take the page over at once, and that one says where it began: the focus may still be somewhere else.
+  const event = input.ownerDocument.defaultView?.event
+  if (event?.type === 'pointerdown') return input.parentElement!.contains(event.target as Node)
+  return focused || input.matches(':active')
+}
+
+/**
+ * The rest of a press that began on the browser's control, before the page
+ * had its script. A browser makes no click of one that ends on another
+ * element than it began on, where that one is gone: so it is made here, if
+ * the mouse is let go of in the same row. Answers how to stop waiting for it.
+ */
+function finishPress(row: HTMLElement, input: HTMLInputElement): () => void {
+  const listening = new AbortController()
+  const once = { capture: true, once: true, signal: listening.signal }
+  let after: ReturnType<typeof setTimeout> | undefined
+  const stop = () => {
+    clearTimeout(after)
+    listening.abort()
+  }
+  const letGo = ({ button, target }: MouseEvent) => {
+    if (button !== 0 || !row.contains(target as Node)) return stop()
+    after = setTimeout(() => {
+      stop()
+      input.click()
+      // React took the page over on the press itself, so the focus it brings found nothing to go to.
+      if (input.ownerDocument.activeElement === input.ownerDocument.body) row.querySelector<HTMLElement>(':scope > [role]')?.focus({ preventScroll: true, focusVisible: false } as FocusOptions)
+    })
+    // One that began on the row's words is a click of the browser's own, which comes before that: they are still there.
+    row.addEventListener('click', stop, once)
+  }
+  input.ownerDocument.addEventListener('mouseup', letGo, once)
+  // Another press, so the one before the script was over by then. Not `mousedown`: React takes a page over on the `pointerdown` that comes before it, so that one may be of this very press.
+  input.ownerDocument.addEventListener('pointerdown', stop, once)
+  return stop
 }
 
 /**
@@ -66,7 +109,14 @@ export function useBrowserFirst(row: React.RefObject<HTMLElement | null>, { atOn
     const active = () => (input.getRootNode() as Document | ShadowRoot).activeElement
     if (!scripted) {
       const { checked, defaultChecked } = input
-      const now: Held = { picked: checked !== defaultChecked && !(atOnce && openedAgain()), checked, focused: active() === input, focusVisible: input.matches(':focus-visible') }
+      const focused = active() === input
+      const now: Held = {
+        picked: checked !== defaultChecked && !(atOnce && openedAgain()),
+        checked,
+        focused,
+        focusVisible: input.matches(':focus-visible'),
+        pressed: isPressed(input, focused),
+      }
       held.current = now
       // An app may give it focus as soon as the page has its script, before the lasting one is there.
       const focus = () => {
@@ -77,11 +127,12 @@ export function useBrowserFirst(row: React.RefObject<HTMLElement | null>, { atOn
       return () => input.removeEventListener('focus', focus)
     }
     if (held.current === null) return undefined
-    const { picked, checked, focused, focusVisible } = held.current
+    const { picked, checked, focused, focusVisible, pressed } = held.current
     held.current = null
     // Of the radios only the one that was picked: the other one is let go by it.
     const pick = picked && checked !== input.checked && (checked || input.type !== 'radio')
-    if (!pick && !focused) return undefined
+    const finish = pressed && row.current ? finishPress(row.current, input) : undefined
+    if (!pick && !focused) return finish
     // Once React is done, and still before anything is drawn. One after another, so that a group hears of each with the one before it.
     queueMicrotask(() => {
       if (pick) input.click()
@@ -89,7 +140,7 @@ export function useBrowserFirst(row: React.RefObject<HTMLElement | null>, { atOn
       if (!focused || (elsewhere !== null && elsewhere !== input.ownerDocument.body)) return
       row.current?.querySelector<HTMLElement>(':scope > [role]')?.focus({ preventScroll: true, focusVisible } as FocusOptions)
     })
-    return undefined
+    return finish
   }, [scripted, row, atOnce])
 
   return !scripted

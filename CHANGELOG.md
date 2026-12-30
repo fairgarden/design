@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.15
 
+- A press on a `Checkbox`, a `Radio`, or a `Switch` counts where the page gets its script before the mouse is let go of. Before, nothing was picked, and nobody was told ([#55](https://github.com/fairgarden/design/pull/55))
+
 ## 0.1.0-alpha.14
 
 - **Breaking:** a `CurrencyField`, the "Other" amount of an `AmountPicker`, a `NumberField`, and a `DateField` post what their box says before the page has its script, or with JavaScript off: `1,234.50`, `40,00` in German, or `Mar 14, 2027`. Before, they posted what the page was sent with, and what somebody had typed was lost. `Number(form.get('dues'))` is `NaN` for these, also in an action that runs in the browser when the form is sent early. Read them with the new `readAmount`, `readNumber`, and `readDate`, which read the plain value too. The box itself has the `name` now: read `new FormData(form)`, not `form.elements.dues.value`, which is what the box says, and for a `NumberField` a list of two ([#53](https://github.com/fairgarden/design/pull/53))
