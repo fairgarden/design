@@ -4,7 +4,7 @@ import { Column, Heading, Row, Section } from 'react-email'
 import { Badge } from '../badge/Badge'
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { painter } from '../../utils/email/painter'
-import { componentNode, type EmailScope, type Read } from '../../utils/email/scope'
+import { componentNode, localeOf, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeStyle } from '../../utils/email/type'
 import { formatInteger } from '../../utils/numerals'
@@ -182,7 +182,7 @@ export function MotionTally(props: MotionTallyProps) {
     )
   const inner: EmailScope = { ...scope, chain: [...scope.chain] }
   const rows = React.Children.toArray(children).filter(React.isValidElement).length
-  tallies.set(inner.chain, { total, locale: scope.lang ?? 'en', rows, seen: 0 })
+  tallies.set(inner.chain, { total, locale: localeOf(scope), rows, seen: 0 })
   const paint = painter(scope)
   const caption = paint((read) => ({ ...typeStyle('caption', read), color: read('--role-muted'), margin: 0 }), typeNarrow('caption', paint.light))
   return (
@@ -222,7 +222,7 @@ const barPaint = (read: Read): React.CSSProperties => ({
 export function MotionTallyRow(props: MotionTallyRowProps) {
   const { label, count } = props
   const scope = emailScope(props)
-  const tally = tallies.get(scope.chain) ?? { total: count, locale: scope.lang ?? 'en', rows: 1, seen: 0 }
+  const tally = tallies.get(scope.chain) ?? { total: count, locale: localeOf(scope), rows: 1, seen: 0 }
   const { total, locale } = tally
   // The rows are expanded in order: the first has no space above it, the last none below.
   const index = tally.seen++

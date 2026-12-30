@@ -81,6 +81,10 @@ They also take plain words, which is what a server component passes, since it ca
 
 Values a component formats itself, such as a [Chart](../../data/chart/page.mdx)'s labels, a [Meter](../../feedback/meter/page.mdx)'s percentage, or an [Announcement Bar](../../page/announcement-bar/page.mdx)'s end date, follow the locale of [`ClientProvider`](../../overview/installation/page.mdx#clientprovider), on the server and in the browser alike. It takes `en-US` or `en_US`, and reads one it doesn't know as `en-US`. `useLocale()` gives it to your own parts. An email follows its `lang`.
 
+The locale decides the digits too: 12 is ১২ in Bengali. In Arabic it depends on the country, so a page in `ar` or `ar-US` always writes 12, and one in `ar-EG` writes ١٢. `ar-u-nu-arab` writes ١٢ with no country. For the first two, `useLocale()` gives `ar-u-nu-latn` and `ar-US-u-nu-latn`, since the browsers don't agree by themselves. Haitian Creole goes by Haitian French, `fr-HT`, since `Intl` has no data for it and would write in the language of whoever's browser it is. A component's own `locale` goes to `Intl` as you write it.
+
+Somebody may type other digits than the page writes. A [Currency Field](../../forms/currency-field/page.mdx), a [Date Field](../../forms/date-field/page.mdx), and a [Number Field](../../forms/number-field/page.mdx) read those of any script, and so do `readAmount`, `readDate`, and `readNumber` on your server.
+
 ## Direction
 
 A page in Arabic, Hebrew, Persian or Urdu runs right to left, and every component mirrors with it. `getDirection` reads the direction from the locale, on the server too. In [the layout from Installation](../../overview/installation/page.mdx#clientprovider), the locale comes from the address:

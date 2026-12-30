@@ -10,6 +10,7 @@ declare const styles: {
   readonly "indicator": string;
   readonly "kindSwatch": string;
   readonly "label": string;
+  readonly "own": string;
   readonly "pill": string;
   readonly "standard": string;
   readonly "swatch": string;

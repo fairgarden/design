@@ -8,16 +8,42 @@
 export const DEFAULT_LOCALE = 'en-US'
 
 /**
- * A locale as the BCP 47 tag `Intl` takes: `en_US`, as many servers and files
- * write it, is `en-US`. One `Intl` can't read is the default, so a bad tag in
- * a URL doesn't throw in the first component that formats a number.
+ * A locale as the BCP 47 tag a `lang` takes: `en_US`, as many servers and
+ * files write it, is `en-US`. One that can't be read is the default, so a bad
+ * tag in a URL doesn't throw in the first component that formats a number.
  */
-export function localeTag(locale: string): string {
+export function langTag(locale: string): string {
   try {
     return Intl.getCanonicalLocales(locale.replaceAll('_', '-'))[0] ?? DEFAULT_LOCALE
   } catch {
     return DEFAULT_LOCALE
   }
+}
+
+/**
+ * Languages `Intl` has no data for, and whose it has that they go by. Asked
+ * for one it lacks, it writes in the runtime's own language: the server's on
+ * the server, and the reader's in the browser.
+ */
+const FORMATTED_AS: Record<string, string> = { ht: 'fr-HT' }
+
+/**
+ * A locale as the tag to format numbers and dates in, so that a server and
+ * every browser write the same, and React has nothing to draw again. It is
+ * the locale's own tag but for two:
+ *
+ * - Haitian Creole goes by Haitian French (`FORMATTED_AS`).
+ * - Arabic in general, and in a country `Intl` has no Arabic of (`ar-US`),
+ *   says its digits: 0 to 9. Left to itself, Safari writes ١٢ where a server,
+ *   Chrome, and Firefox write 12. `ar-EG` and `ar-u-nu-arab` write ١٢ in all
+ *   of them, and stay as they are.
+ */
+export function localeTag(locale: string): string {
+  const tag = langTag(locale)
+  const other = FORMATTED_AS[tag.split('-')[0]]
+  if (other) return other
+  const known = new Intl.NumberFormat(tag).resolvedOptions().locale
+  return known === 'ar' || known === 'ar-001' ? new Intl.Locale(tag, { numberingSystem: 'latn' }).toString() : tag
 }
 
 export type Direction = 'ltr' | 'rtl'

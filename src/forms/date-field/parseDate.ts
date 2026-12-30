@@ -1,3 +1,5 @@
+import { localeTag } from '../../utils/direction'
+import { asciiDigits } from '../../utils/numerals'
 import { dateFormat, fromDate, toDate, today, type PlainDate } from './dates'
 
 /*
@@ -12,14 +14,7 @@ type Parts = Record<Part, number>
 const FIGURES = { year: 'numeric', month: 'numeric', day: 'numeric' } as const
 
 /** Any script's digits as ASCII ones, and no marks that only set a direction. */
-const plain = (text: string) =>
-  text.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\p{Nd}/gu, (digit) => {
-    // A script's ten digits stand together, from its zero.
-    const code = digit.codePointAt(0)!
-    let zero = code
-    while (code - zero < 9 && /\p{Nd}/u.test(String.fromCodePoint(zero - 1))) zero -= 1
-    return String((code - zero) % 10)
-  })
+const plain = (text: string) => asciiDigits(text.normalize('NFKC').replace(/\p{Cf}/gu, ''))
 
 /** A day's year, month and day in the locale's own calendar, the Persian or the Buddhist one as well. */
 function partsOf(date: PlainDate, locale: string): Parts {
@@ -155,4 +150,17 @@ export function parseDate(text: string, locale: string, accepts: (date: PlainDat
     if (days.length > 0) return days.find(accepts)
   }
   return undefined
+}
+
+/**
+ * Reads what a DateField posted, wherever you read the form: a plain date
+ * ("2027-03-14"), or what somebody typed, in the page's locale ("3/14/2027",
+ * "March 14"), where the form was sent without the page's script. A date typed
+ * without a year is this year's, so show somebody what you read. Null when it
+ * is empty or isn't there, undefined when it is no date or one that `accepts`
+ * refuses.
+ */
+export function readDate(posted: FormDataEntryValue | null | undefined, locale: string, accepts?: (date: PlainDate) => boolean): PlainDate | null | undefined {
+  if (posted == null) return null
+  return typeof posted === 'string' ? parseDate(posted, localeTag(locale), accepts) : undefined
 }

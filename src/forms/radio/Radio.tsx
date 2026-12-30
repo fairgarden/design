@@ -8,6 +8,8 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { useInField } from '../field'
 import { Ground } from '../../foundations/ground'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
+import { BrowserFirst, useBrowserFirst, type DrawnState } from '../../utils/BrowserFirst'
+import { RadioGroupStateContext } from '../../utils/fieldParts'
 import { useLabelParts } from '../../utils/labelParts'
 import { overlayScope, useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
@@ -149,34 +151,57 @@ export function Radio<Value>(props: RadioProps<Value>) {
   const isPill = resolvedKind === 'pill'
 
   const inField = useInField()
+  const rowRef = React.useRef<HTMLLabelElement | null>(null)
+  const browserFirst = useBrowserFirst(rowRef)
+  const group = React.useContext(RadioGroupStateContext)
+  const names = { 'aria-labelledby': words.labelledBy, 'aria-describedby': words.describedBy }
+  const disc = isSwatch ? (
+    <span
+      className={styles.swatch}
+      // Content, as a custom property only; the module maps it to `background`.
+      style={swatch ? ({ '--radio-swatch': swatch } as React.CSSProperties) : undefined}
+      aria-hidden="true"
+    />
+  ) : null
+  const dot = isSwatch ? (
+    <Ground
+      kind="face"
+      preset={overlayScope.ground}
+      render={<span />}
+      className={styles.swatchMark}
+    />
+  ) : null
 
   const row = (
     <label
       {...scope}
+      ref={rowRef}
       className={radio({ kind: resolvedKind, primary, secondary, className })}
     >
-      <BaseRadio.Root {...rest} aria-labelledby={words.labelledBy} aria-describedby={words.describedBy} className={styles.circle}>
-        {isSwatch ? (
-          <span
-            className={styles.swatch}
-            // Content, as a custom property only; the module maps it to `background`.
-            style={swatch ? ({ '--radio-swatch': swatch } as React.CSSProperties) : undefined}
-            aria-hidden="true"
-          />
-        ) : null}
-        {/* Sent with every radio, for one picked before the page has its script. */}
-        <BaseRadio.Indicator keepMounted className={styles.indicator}>
-          {isSwatch ? (
-            <Ground
-              kind="face"
-              preset={overlayScope.ground}
-              render={<span />}
-              className={styles.swatchMark}
-            />
-          ) : null}
-        </BaseRadio.Indicator>
-        {isPill ? null : <DisabledEdge />}
-      </BaseRadio.Root>
+      {browserFirst ? (
+        <BrowserFirst
+          type="radio"
+          given={{ ...rest, ...names }}
+          checked={group === null ? rest.value === '' : group.value === rest.value}
+          group={group ?? undefined}
+          className={styles.circle}
+          inputClassName={styles.own}
+        >
+          {(state: DrawnState) => (
+            <>
+              {disc}
+              <span {...state} className={styles.indicator}>{dot}</span>
+              {isPill ? null : <DisabledEdge />}
+            </>
+          )}
+        </BrowserFirst>
+      ) : (
+        <BaseRadio.Root {...rest} {...names} className={styles.circle}>
+          {disc}
+          <BaseRadio.Indicator keepMounted className={styles.indicator}>{dot}</BaseRadio.Indicator>
+          {isPill ? null : <DisabledEdge />}
+        </BaseRadio.Root>
+      )}
       {children == null ? null : (
         <span id={words.labelId} className={styles.label}>
           {children}

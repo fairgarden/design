@@ -6,7 +6,7 @@ import { dateFormat, toDate, type PlainDate } from '../../forms/date-field/dates
 import { emailScope, ScopeChildren } from '../../utils/email/expand'
 import { painter } from '../../utils/email/painter'
 import { portrait } from '../../utils/email/portrait'
-import { componentNode, type EmailScope, type Read } from '../../utils/email/scope'
+import { componentNode, localeOf, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, radiusPx, sizePx } from '../../utils/email/tokens'
 import { typeNarrow, typeRoles, typeStyle } from '../../utils/email/type'
 import { cleanUrl } from '../../utils/printUrl'
@@ -325,7 +325,7 @@ export function MembershipCardFact(props: MembershipCardFactProps) {
         {props.label}
       </p>
       <p className={value.className} style={value.style}>
-        {props.date != null ? dateFormat(scope.lang ?? 'en', { dateStyle: 'medium' }).format(toDate(props.date)) : props.children}
+        {props.date != null ? dateFormat(localeOf(scope), { dateStyle: 'medium' }).format(toDate(props.date)) : props.children}
       </p>
     </>
   )

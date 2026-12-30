@@ -9,12 +9,22 @@ import { DemoDateFieldBasic } from './demos/basic'
 [See Demo](./demos/basic/)
 
 ```tsx
-import { Calendar, DateField, DateRangeField, TimeField } from '@fairgarden/design/forms/date-field'
+import { Calendar, DateField, DateRangeField, readDate, TimeField } from '@fairgarden/design/forms/date-field'
 ```
 
 Type a date in figures or with the month's name: `3/14/2027`, `3/14/27`, `March 14`, and `2027-03-14` all read. When somebody leaves the field it shows the day it understood, in words. The button at its end opens a `Calendar` in a [Popover](../../overlays/popover/page.mdx), which picks and closes. A range is only picked.
 
 The value is a plain ISO date (`2027-03-14`), posted under `name`. `clearLabel` adds a button to the calendar that empties the field. `Calendar` can also stand in a page by itself.
+
+## Reading the form
+
+A `DateField` posts `2027-03-14`. Before the page has its script, with JavaScript off, and while React keeps it in a hidden `Activity`, it posts what the box says: `Mar 14, 2027`, also where nobody has touched it. Read every date with `readDate`, in the page's locale, on your server and in an action that runs in the browser. It returns `null` for nothing and `undefined` for what is no date. One typed without a year is in this year, so show somebody the date you read. Check the first and the last day allowed there too, since nothing else has by then.
+
+```ts
+const starts = readDate(form.get('starts'), 'en-US')
+```
+
+A `DateRangeField` is only picked, so it needs the script. A `TimeField` doesn't.
 
 ## Errors
 

@@ -5,6 +5,7 @@ import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { resolveClassName, cx } from '../../utils/className'
+import { FieldsetDisabledContext } from '../../utils/fieldParts'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import styles from './fieldset.module.css'
@@ -85,7 +86,7 @@ export function Fieldset(props: FieldsetProps) {
           <rect className={styles.frameLine} width="100%" height="100%" />
         </svg>
       ) : null}
-      {children}
+      <FieldsetDisabledContext.Provider value={rest.disabled === true}>{children}</FieldsetDisabledContext.Provider>
     </BaseFieldset.Root>
   )
 }

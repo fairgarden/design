@@ -258,6 +258,24 @@ test("a passage in another language takes that language's type and numbers", () 
   assert.match(email({ lang: 'en' }, h('div', { lang: 'de' }, meter)), /1\.234,5/)
 })
 
+test('an email in Arabic writes 12, and its `lang` says the language alone', () => {
+  const meter = h(Meter, { label: 'Raised', value: 1234.5, max: 5000, format: { style: 'decimal' } })
+  const html = email({ lang: 'ar' }, meter)
+  assert.match(html, /<html[^>]* lang="ar"/)
+  assert.match(html, /1,234\.5/)
+  assert.match(email({ lang: 'ar-EG' }, meter), /١٬٢٣٤٫٥/)
+  // Where a component says the language of an item again, too.
+  assert.match(email({ lang: 'en' }, h(SpecGrid, { columns: 1 }, h('div', { key: 'own', lang: 'ar', dir: 'rtl' }, h(SpecGridItem, { label: 'اسم' }, 'حديقة')))), /<td dir="rtl" lang="ar"/)
+  assert.doesNotMatch(html, /-u-nu-/)
+})
+
+test('an email in Haitian Creole is written in Haitian French numbers, and says `ht`', () => {
+  const html = email({ lang: 'ht' }, h(Meter, { label: 'Raised', value: 1234.5, max: 5000, format: { style: 'decimal' } }))
+  assert.match(html, /<html[^>]* lang="ht"/)
+  assert.match(html, /1\u202f234,5/)
+  assert.doesNotMatch(html, /fr-HT/)
+})
+
 test("an email's chevrons and arrows point along its text", () => {
   const more = h(Link, { href: 'https://example.org', kind: 'standalone' }, 'More')
   assert.doesNotMatch(email({ lang: 'en' }, more), /matrix\(-1/)

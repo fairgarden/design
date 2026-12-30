@@ -39,7 +39,7 @@
 
 @layer base {
   .base {
-    position: relative; /* holds Base UI's hidden input */
+    position: relative; /* holds the browser's own input, and Base UI's hidden one */
     display: grid;
     align-items: start;
     align-content: center;
@@ -66,6 +66,22 @@
     border: var(--radio-edge) solid var(--primary12);
     border-radius: var(--radius-round);
     background: none;
+  }
+
+  /*
+   * The browser's own radio, there until the page has its script and for good
+   * without one: unseen, over the drawn one, which follows it. A keyboard and
+   * a screen reader use it, and mark it in the right place.
+   */
+  .own {
+    grid-area: circle;
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    appearance: none;
+    opacity: 0;
   }
 
   /* The ● control glyph: --size-px-2 in --role-select-mark (not a status glyph [D58]). */
@@ -260,6 +276,11 @@
     border-style: none;
   }
 
+  /* Its circle is a dot, or nothing: the browser's own has all of the pill. */
+  .pill .own {
+    grid-area: auto;
+  }
+
   .pill .indicator {
     margin-inline-end: var(--size-px-2);
   }
@@ -380,7 +401,7 @@
 
   /*
    * Before the page has its script, a press changes only the browser's own
-   * radio, hidden beside the drawn one. So wherever the two differ, what is
+   * radio, unseen over the drawn one. So wherever the two differ, what is
    * drawn follows the browser's. With the script they never do.
    */
   .base:has(> input:checked) .circle:not([data-readonly]) > .indicator[data-unchecked] {
@@ -477,16 +498,18 @@
   }
 
   /* Focus: 2 px --primary12 ring at a 2 px offset, keyboard only [D45]; on the pill for pills. */
-  .circle:focus-visible {
+  .circle:focus-visible,
+  .base:has(> .own:focus-visible) .circle {
     outline: var(--fgd-focus-width) solid var(--primary12);
     outline-offset: var(--fgd-focus-offset);
   }
 
-  .pill .circle:focus-visible {
+  .pill .circle:focus-visible,
+  .pill:has(> .own:focus-visible) .circle {
     outline-style: none;
   }
 
-  .pill:has(.circle:focus-visible) {
+  .pill:has(.circle:focus-visible, > .own:focus-visible) {
     outline: var(--fgd-focus-width) solid var(--primary12);
     outline-offset: var(--fgd-focus-offset);
   }
@@ -532,65 +555,6 @@
 
   .circle[data-disabled] > .swatch {
     border-style: none;
-  }
-}
-
-/*
- * Without scripting a press still changes the browser's own radio, which Base
- * UI hides beside the drawn one, and the drawn one would never follow. So the
- * browser's is shown in its place, for a pointer to use and to see change.
- * A keyboard and a screen reader cannot reach it yet: Base UI sends it with
- * `tabindex="-1"` and `aria-hidden`. `!important` only outranks the inline
- * styles that hide it.
- */
-@layer states {
-  @media (scripting: none) {
-    .standard .circle,
-    .pill .circle {
-      display: none;
-    }
-
-    .standard > input,
-    .pill > input {
-      grid-area: circle;
-      position: static !important;
-      inline-size: var(--size-px-4) !important;
-      block-size: var(--size-px-4) !important;
-      margin-block: calc((1lh - var(--size-px-4)) / 2) 0 !important;
-      margin-inline: 0 var(--size-px-2-5) !important;
-      clip-path: none !important;
-      accent-color: var(--primary12);
-    }
-
-    .pill > input {
-      margin-block: 0 !important;
-    }
-
-    /* A pill keeps one face: its radio says which is chosen. */
-    .pill:has(.circle[data-checked]) {
-      --radio-pill-edge: var(--border-size-1);
-
-      border-color: var(--role-rule);
-      background: none;
-    }
-
-    .pill:has(.circle[data-checked]) .label {
-      color: var(--primary12);
-    }
-
-    /* A swatch is its color, so it stays, and its ring follows the browser's radio; the dot, drawn once, would not. */
-    .kindSwatch .indicator {
-      display: none;
-    }
-
-    .kindSwatch:not(:has(> input:checked)) .circle > .swatch {
-      outline: none;
-    }
-
-    .kindSwatch:has(> input:checked) .circle > .swatch {
-      outline: var(--border-size-2-25) solid var(--primary12);
-      outline-offset: var(--size-px-1);
-    }
   }
 }
 

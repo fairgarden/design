@@ -86,7 +86,10 @@ test('amounts are read in the locale’s marks', () => {
 test('amounts read the locale’s own digits, and a group mark must group as the locale does', () => {
   // What the field shows after leaving it reads back, in any digits.
   assert.equal(parseAmount('١٬٢٣٤٫٥٠', 'ar-EG', 'EGP'), 1234.5)
-  assert.equal(parseAmount('۱۲۳٫۵', 'fa', 'IRR'), 123.5)
+  assert.equal(parseAmount('۱٬۲۳۴', 'fa', 'IRR'), 1234)
+  assert.equal(parseNumber('۱۲۳٫۵', 'fa'), 123.5)
+  // A rial has no smaller coin.
+  assert.ok(Number.isNaN(parseAmount('۱۲۳٫۵', 'fa', 'IRR')))
   assert.equal(parseAmount('১,২৩৪.৫০', 'bn', 'BDT'), 1234.5)
   assert.equal(parseAmount('1 234,50', 'fr-FR', 'EUR'), 1234.5)
   assert.equal(parseAmount('12,34,567', 'en-IN', 'INR'), 1234567)
@@ -145,6 +148,8 @@ test('a tree’s tab stop is a shown row: a picked item in a closed folder hands
 test('file sizes and calendar files', () => {
   assert.equal(formatFileSize(512, 'en-US'), '512 byte')
   assert.equal(formatFileSize(3_400_000, 'en-US'), '3.4 MB')
+  assert.equal(formatFileSize(3_400_000, 'ht'), formatFileSize(3_400_000, 'fr-HT'))
+  assert.match(formatFileSize(3_400_000, 'ar'), /^3\.4/)
   const ics = calendarFile({ title: 'Board meeting; spring', start: '2027-03-14T19:00:00-04:00', end: '2027-03-14T21:00:00-04:00' })
   assert.match(ics, /DTSTART:20270314T230000Z/)
   assert.match(ics, /SUMMARY:Board meeting\\; spring/)

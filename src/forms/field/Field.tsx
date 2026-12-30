@@ -5,6 +5,7 @@ import { Field as BaseField } from '@base-ui/react/field'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { resolveClassName, cx } from '../../utils/className'
+import { FieldPartsContext, FieldsetDisabledContext } from '../../utils/fieldParts'
 import { primaryScaleVariants, secondaryScaleVariants } from '../../utils/scales'
 import { useScopeAttributes } from '../../utils/scope'
 import { StatusGlyph, statusScales } from '../../utils/StatusGlyph'
@@ -89,6 +90,8 @@ export type FieldProps = BaseField.Root.Props & {
 export function Field(props: FieldProps) {
   const { primary, secondary, className, children, ...rest } = props
   const scope = useScopeAttributes()
+  const { name } = rest
+  const disabled = React.useContext(FieldsetDisabledContext) || rest.disabled === true
 
   return (
     <BaseField.Root
@@ -99,11 +102,14 @@ export function Field(props: FieldProps) {
       )}
     >
       <BaseField.Validity>
-        {(validity) => (
-          <FieldInvalidContext.Provider value={validity.validity.valid === false}>
-            {children}
-          </FieldInvalidContext.Provider>
-        )}
+        {(validity) => {
+          const invalid = validity.validity.valid === false
+          return (
+            <FieldInvalidContext.Provider value={invalid}>
+              <FieldPartsContext.Provider value={{ name, disabled, invalid }}>{children}</FieldPartsContext.Provider>
+            </FieldInvalidContext.Provider>
+          )
+        }}
       </BaseField.Validity>
     </BaseField.Root>
   )

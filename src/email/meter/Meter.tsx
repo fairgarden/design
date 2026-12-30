@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Column, Row, Section } from 'react-email'
 
 import { emailScope } from '../../utils/email/expand'
-import { componentNode, resolve, type EmailScope, type Read } from '../../utils/email/scope'
+import { componentNode, localeOf, resolve, type EmailScope, type Read } from '../../utils/email/scope'
 import { borderPx, px, sizePx } from '../../utils/email/tokens'
 import { typePrint, typeRoles, typeSize, typeStyle, type TypeRole } from '../../utils/email/type'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
@@ -199,7 +199,7 @@ export function Meter(props: MeterProps) {
   }
 
   // The readout: the value (type-data) and the status, --size-px-2 apart; the ordinal scale's value is its active label.
-  const formattedValue = formatted(value, min, max, format, locale ?? scope.lang)
+  const formattedValue = formatted(value, min, max, format, locale ?? localeOf(scope))
   const valueText = formatValue ? formatValue(formattedValue, value) : formattedValue
   // The status part is its own scope element, in its status scale [D129].
   const statusPart = status ? (

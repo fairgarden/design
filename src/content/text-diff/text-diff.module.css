@@ -95,26 +95,37 @@
   }
 
   /*
-   * One under another, each --size-px-7 tall at least: the first, an icon
-   * Button of that size, is centred on the paragraph's first line, and alone
-   * it makes no row taller. Its hit area begins where the words end. A
-   * second has the next line, so with one a paragraph is two lines tall at
-   * least, and starts under the icon in the first.
+   * A paragraph of one line has room under it for a second thing beside it,
+   * from the start: the gap to the next paragraph, and the little that takes
+   * more. So nothing moves when the first comment on it comes.
+   */
+  .withAsides .place {
+    min-block-size: calc(var(--size-px-7) + var(--size-px-5) - var(--size-px-3));
+  }
+
+  /*
+   * One under another: the first, an icon Button of --size-px-7, is centred
+   * on the paragraph's first line. Its hit area begins where the words end. A
+   * second starts under the icon in it, --size-px-1 lower than right below, and
+   * beside one line, where there is less room, as close as --size-px-5 each.
+   * It ends where the next paragraph's begins, and never makes a row taller.
    */
   .aside {
     /* How far a control's box is over the line it is centred on. */
     --text-diff-rise: calc((var(--size-px-7) - 1lh) / 2);
 
+    grid-column: 2;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: calc(-1 * var(--text-diff-rise));
+    inset-block-end: calc(var(--text-diff-rise) - var(--size-px-3));
     display: grid;
-    grid-auto-rows: minmax(var(--size-px-7), auto);
+    grid-template-rows: var(--size-px-7) minmax(var(--size-px-5), calc(var(--size-px-7) + 2 * var(--size-px-1)));
     align-content: start;
     align-items: center;
     justify-items: start;
-    row-gap: var(--size-px-1);
     box-sizing: border-box;
     inline-size: var(--text-diff-aside);
-    block-size: calc(1lh + var(--text-diff-rise));
-    margin-block-start: calc(-1 * var(--text-diff-rise));
     padding-inline-start: calc((var(--fgd-size-hit) - var(--size-px-7)) / 2);
     white-space: nowrap;
     user-select: none;
@@ -124,26 +135,28 @@
     margin-inline-start: var(--size-px-2);
   }
 
-  .aside:has(> :nth-child(2)) {
-    block-size: calc(2lh + var(--text-diff-rise));
-  }
-
+  /* With a third the row is as tall as they are. */
   .aside:has(> :nth-child(3)) {
-    block-size: auto;
+    position: static;
+    grid-auto-rows: var(--size-px-7);
+    margin-block-start: calc(-1 * var(--text-diff-rise));
   }
 
   /* In large text there is no room beside the words: what goes with a paragraph is under it, in a row. */
   @container (width < 12em) {
-    .place {
+    .withAsides .place {
       grid-template-columns: minmax(0, 1fr);
+      min-block-size: 0;
     }
 
-    .aside {
+    .aside,
+    .aside:has(> :nth-child(3)) {
       display: flex;
       flex-wrap: wrap;
       gap: var(--size-px-1) var(--size-px-3);
+      grid-column: 1;
+      position: static;
       inline-size: auto;
-      block-size: auto;
       margin-block-start: 0;
       padding-inline-start: 0;
     }
@@ -195,9 +208,14 @@
     padding-block: var(--size-px-3);
   }
 
+  /* It has its gap inside, and a hairline under that. */
+  .split.withAsides .place {
+    min-block-size: calc(var(--size-px-3) + var(--size-px-7) + var(--size-px-5));
+  }
+
   /* Beside a split row, on the first line of its versions. */
   .split .aside {
-    margin-block-start: calc(var(--size-px-3) - var(--text-diff-rise));
+    inset-block: calc(var(--size-px-3) - var(--text-diff-rise)) 0;
   }
 
   .split .row + .row,
@@ -266,8 +284,11 @@
     }
 
     /* What stands beside the paragraphs is for the screen, and the words take its room. */
-    .place {
+    .place,
+    .withAsides .place,
+    .split.withAsides .place {
       display: block;
+      min-block-size: 0;
     }
 
     .aside {

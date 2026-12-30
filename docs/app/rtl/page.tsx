@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { MarkedText } from '@fairgarden/design/content/mark'
 import { Chart } from '@fairgarden/design/data/chart'
+import { CurrencyField } from '@fairgarden/design/forms/currency-field'
+import { Field, FieldLabel } from '@fairgarden/design/forms/field'
+import { NumberField } from '@fairgarden/design/forms/number-field'
 import { Hero, HeroLockup } from '@fairgarden/design/page/hero'
 import { SectionHeader } from '@fairgarden/design/page/section-header'
 import { ClientProvider } from '@fairgarden/design/utils/ClientProvider'
@@ -22,11 +25,25 @@ const marked = [
   { lang: 'he', text: 'חברי הגינה משקים ביד בשעות הבוקר המוקדמות.', words: 'משקים ביד' },
 ]
 
+/** A number and an amount, each in its box as the page is sent. */
+const Numbers = ({ testId, visitors, gift }: { testId: string; visitors: string; gift: string }) => (
+  <form data-testid={testId}>
+    <Field>
+      <FieldLabel>{visitors}</FieldLabel>
+      <NumberField kind="amount" name="visitors" defaultValue={1234} />
+    </Field>
+    <CurrencyField label={gift} currency="USD" name="gift" defaultValue={1234.5} />
+  </form>
+)
+
 /**
  * A page in Arabic for what no demo shows right to left: the landing and
  * lockup titles, which set their own type, a highlight, whose bars are at the
- * ends of words that read right to left, and a plot kept left to right
- * (test.ts). It isn't linked from the docs.
+ * ends of words that read right to left, a plot kept left to right, and
+ * numbers, whose digits the browsers don't agree on by themselves (test.ts).
+ * The same numbers are there in Haitian Creole, which `Intl` has no data for,
+ * and in Bengali, whose digits Base UI doesn't know.
+ * It isn't linked from the docs.
  */
 export default function Page() {
   return (
@@ -57,8 +74,19 @@ export default function Page() {
               </p>
             )
           })}
+          <Numbers testId="ar" visitors="عدد الزوار" gift="التبرع" />
           <div lang="en" dir="ltr">
             <SectionHeader heading="Community garden" lede="The same page, in English." />
+          </div>
+          <div lang="ht" dir="ltr">
+            <ClientProvider locale="ht">
+              <Numbers testId="ht" visitors="Vizitè" gift="Don" />
+            </ClientProvider>
+          </div>
+          <div lang="bn" dir="ltr">
+            <ClientProvider locale="bn">
+              <Numbers testId="bn" visitors="দর্শনার্থী" gift="দান" />
+            </ClientProvider>
           </div>
         </div>
       </main>

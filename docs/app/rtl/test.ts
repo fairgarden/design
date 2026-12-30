@@ -196,6 +196,48 @@ test.describe('on a page in Arabic', () => {
   })
 })
 
+/*
+ * What a server writes and what the browser does are the same number, or
+ * React draws the page again. By itself Safari has other digits for Arabic,
+ * and a browser in French writes Haitian Creole in French, which a server in
+ * English doesn't.
+ */
+test.describe('in a browser in French', () => {
+  test.use({ locale: 'fr-FR' })
+
+  for (const { language, visitors, gift, sent, typed, shown } of [
+    { language: 'ar', visitors: 'عدد الزوار', gift: 'التبرع', sent: ['1,234', '1,234.50'], typed: ['٥٦٧', '١٢٫٥'], shown: ['567', '12.50'] },
+    { language: 'ht', visitors: 'Vizitè', gift: 'Don', sent: ['1\u202f234', '1\u202f234,50'], typed: ['567', '12,5'], shown: ['567', '12,50'] },
+    { language: 'bn', visitors: 'দর্শনার্থী', gift: 'দান', sent: ['১,২৩৪', '১,২৩৪.৫০'], typed: ['৫৬৭', '১২.৫'], shown: ['৫৬৭', '১২.৫০'] },
+  ]) {
+    test(`a number is as the server wrote it, and is read as it is typed: ${language}`, async ({ page }) => {
+      const problems: string[] = []
+      page.on('pageerror', (error) => problems.push(error.message))
+      page.on('console', (message) => message.type() === 'error' && problems.push(message.text()))
+      const html = await (await page.request.get('/rtl')).text()
+      await page.goto('/rtl')
+      const form = page.getByTestId(language)
+      const boxes = [visitors, gift].map((name) => form.getByRole('textbox', { name }))
+      const posted = () => form.evaluate((element) => Object.fromEntries(new FormData(element as HTMLFormElement)))
+      // The plain values come with the page's script.
+      await expect.poll(posted).toEqual({ visitors: '1234', gift: '1234.50' })
+      for (const [index, box] of boxes.entries()) {
+        expect(html).toContain(`value="${sent[index]}"`)
+        await expect(box).toHaveValue(sent[index])
+      }
+      expect(problems).toEqual([])
+
+      for (const [index, box] of boxes.entries()) {
+        await box.fill('')
+        await box.pressSequentially(typed[index])
+        await box.blur()
+        await expect(box).toHaveValue(shown[index])
+      }
+      expect(await posted()).toEqual({ visitors: '567', gift: '12.50' })
+    })
+  }
+})
+
 test('a map keeps its places right to left: east stays right', async ({ browser, baseURL }) => {
   await both(browser, baseURL, 1280, async ({ ltr, rtl }) => {
     const places: number[][] = []

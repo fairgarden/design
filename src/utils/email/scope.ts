@@ -10,7 +10,7 @@
  * environment, a Next.js route handler for one, there is none), so Email
  * hands each one its scope as it expands the tree (expand.tsx).
  */
-import { localeTag, scriptOf, type Direction } from '../direction'
+import { langTag, localeTag, scriptOf, type Direction } from '../direction'
 import type { PrimaryScale, RadixScale } from '../scales'
 import {
   presetDefaults,
@@ -74,6 +74,9 @@ export function rootEmailScope(
   }
 }
 
+/** The locale an email's numbers and dates are written in there: that of its `lang`. */
+export const localeOf = (scope: EmailScope): string => localeTag(scope.lang ?? 'en')
+
 /**
  * `scope` inside an element with a `dir` or a `lang` of its own: styles and
  * drawings run that way, and type and numbers are that language's. The chain
@@ -83,7 +86,7 @@ export function rootEmailScope(
  */
 export function turnedScope(scope: EmailScope, element: { dir?: unknown; lang?: unknown }): EmailScope {
   const dir = element.dir === 'ltr' || element.dir === 'rtl' ? element.dir : scope.dir
-  const lang = typeof element.lang === 'string' && element.lang !== '' ? localeTag(element.lang) : scope.lang
+  const lang = typeof element.lang === 'string' && element.lang !== '' ? langTag(element.lang) : scope.lang
   if (dir === scope.dir && lang === scope.lang) return scope
   return { ...scope, dir, lang, styles: scope.styles.turned(dir === 'rtl') }
 }

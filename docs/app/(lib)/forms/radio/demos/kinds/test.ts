@@ -99,8 +99,7 @@ test.describe('without JavaScript', () => {
     await page.goto(route)
     const demo = page.locator('[class*="_preview"]').first()
     const swatches = demo.locator('label[class*="kindSwatch"]')
-    // The demo gives its radios no name, which makes them no group to a browser: give them one.
-    await swatches.locator('input').evaluateAll((inputs) => inputs.forEach((input) => input.setAttribute('name', 'color')))
+    // The demo gives its radios no name, and they are a group all the same.
     await swatches.nth(1).click()
     await expect(swatches.nth(1).locator('input')).toBeChecked()
     // A build and a development server name a class differently: both end it in an underscore and its name.

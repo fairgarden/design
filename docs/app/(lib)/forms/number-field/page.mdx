@@ -9,12 +9,22 @@ import { DemoNumberFieldBasic } from './demos/basic'
 [See Demo](./demos/basic/)
 
 ```tsx
-import { NumberField } from '@fairgarden/design/forms/number-field'
+import { NumberField, readNumber } from '@fairgarden/design/forms/number-field'
 ```
 
 Give it a `suffix` for the unit, and words for its − and + in `decrementLabel` and `incrementLabel`.
 
 Codes that only look like numbers, such as postal codes and phone numbers, are an [Input](../input/page.mdx). Money is a [Currency Field](../currency-field/page.mdx), and a rough value across a range a [Slider](../slider/page.mdx).
+
+## Reading the form
+
+A form posts a plain number: `1234.5`. One that could be taken for something somebody typed has an exponent, which `Number` reads too: `1.234e+0`. Before the page has its script, with JavaScript off, and while React keeps it in a hidden `Activity`, it posts what the box says: `1,234.5`, also where nobody has touched it. `Number` can't read that, so read every number with `readNumber`, in the page's locale, on your server and in an action that runs in the browser. Give it the field's `format` too, if it has one. It returns `null` for nothing, and `NaN` for what is no number or could be two. Check `min` and `max` there too, since nothing else has by then.
+
+```ts
+const width = readNumber(form.get('width'), 'en-US')
+```
+
+A field with a `name` shows every decimal its number has, up to about 15 figures in all, and keeps no more than it shows. A `format` that rounds, such as one with `maximumFractionDigits`, also rounds what is posted before the script is there. One with `notation: 'compact'` can't be read.
 
 ## Kinds and states
 

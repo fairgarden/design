@@ -11,9 +11,11 @@ import { Input } from '../input'
 import { Switch, type SwitchStateLabels } from '../switch'
 import { useLocale } from '../../utils/ClientProvider'
 import { cx } from '../../utils/className'
-import { parseNumber } from '../../utils/numerals'
+import { postedNumber } from '../../utils/numerals'
 import type { PrimaryScale, RadixScale } from '../../utils/scales'
 import { useIsoLayoutEffect } from '../../utils/useIsoLayoutEffect'
+import { usePosted } from '../../utils/usePosted'
+import { currencyParts, parseAmount } from './amount'
 import styles from './currency-field.module.css'
 
 /*
@@ -37,37 +39,9 @@ type ColorProps = {
   secondary?: RadixScale | null
 }
 
-/** The locale's marks for a currency: its symbol and side, its decimal and group marks, its decimals. */
-function currencyParts(locale: string, currency: string) {
-  const format = new Intl.NumberFormat(locale, { style: 'currency', currency })
-  const parts = format.formatToParts(12345.6)
-  const symbolAt = parts.findIndex((part) => part.type === 'currency')
-  const integerAt = parts.findIndex((part) => part.type === 'integer')
-  // The marks are the locale's number marks: a currency with no decimals (IRR, JPY) shows no decimal mark to read.
-  const marks = new Intl.NumberFormat(locale).formatToParts(12345.6)
-  return {
-    symbol: parts[symbolAt]?.value ?? currency,
-    before: symbolAt < integerAt,
-    decimal: marks.find((part) => part.type === 'decimal')?.value ?? '.',
-    group: marks.find((part) => part.type === 'group')?.value ?? ',',
-    digits: format.resolvedOptions().maximumFractionDigits ?? 2,
-  }
-}
-
 /** An amount as the locale writes it, without its symbol: "1,234.50", "1.234,50". */
 function written(value: number, locale: string, digits: number) {
   return new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)
-}
-
-/**
- * Reads an amount typed in the locale's marks and digits; null when empty,
- * NaN when it isn't one. The currency's symbol may be typed or not; the rest
- * reads as `parseNumber` reads it, so "12.50" in de-DE, where the dot groups,
- * is a mistake, not 1,250.
- */
-export function parseAmount(text: string, locale: string, currency: string): number | null {
-  const { symbol } = currencyParts(locale, currency)
-  return parseNumber(text.replaceAll(symbol, ''), locale)
 }
 
 /** Props for CurrencyField: the label, the currency, the amount, and its limits. */
@@ -95,7 +69,11 @@ export type CurrencyFieldProps = ColorProps & {
   defaultValue?: number | null
   /** Called with the amount as it's typed, null when empty. */
   onValueChange?: (value: number | null) => void
-  /** Posts the amount as a plain decimal under this name. */
+  /**
+   * Posts the amount as a plain decimal under this name. Before the page has
+   * its script, or without one, what was typed is posted as it is: read both
+   * with `readAmount`.
+   */
   name?: string
   min?: number
   max?: number
@@ -150,6 +128,7 @@ export function CurrencyField(props: CurrencyFieldProps) {
   const complaint = [limitError, description, label].find((words) => typeof words === 'string' && words !== '') as string | undefined
   const mark = (text: string) => control.current?.setCustomValidity(read(text) === undefined ? (complaint ?? parts.symbol) : '')
   useIsoLayoutEffect(() => mark(shown))
+  usePosted(control, value == null ? '' : postedNumber(value.toFixed(parts.digits), locale))
 
   return (
     <Field className={cx(styles.field, className)} validationMode="onBlur" primary={primary} secondary={secondary}>
@@ -161,6 +140,7 @@ export function CurrencyField(props: CurrencyFieldProps) {
         prefix={parts.before ? symbol : undefined}
         suffix={parts.before ? undefined : symbol}
         value={shown}
+        name={name}
         required={required}
         disabled={disabled}
         {...(hasError(error) ? refusedControl : null)}
@@ -181,7 +161,6 @@ export function CurrencyField(props: CurrencyFieldProps) {
       />
       {description != null ? <FieldDescription>{description}</FieldDescription> : null}
       <FieldMessages error={error} emptyError={emptyError} limitError={limitError} />
-      {name != null ? <input type="hidden" name={name} value={value == null ? '' : value.toFixed(parts.digits)} /> : null}
     </Field>
   )
 }
@@ -220,7 +199,7 @@ export type AmountPickerProps = ColorProps &
     error?: React.ReactNode
     /** The first amount's `id`, for a `FormSummary` to link to. */
     id?: string
-    /** Posts the amount under this name. */
+    /** Posts the amount under this name. Read it with `readAmount`. */
     name?: string
     className?: string
   }
@@ -283,6 +262,7 @@ export function AmountPicker(props: AmountPickerProps) {
           currency={currency}
           value={value}
           onValueChange={onValueChange}
+          name={name}
           min={0}
         />
       ) : null}
@@ -291,7 +271,7 @@ export function AmountPicker(props: AmountPickerProps) {
           {recurringLabel}
         </Switch>
       ) : null}
-      {name != null ? <input type="hidden" name={name} value={value == null ? '' : String(value)} /> : null}
+      {name != null && !other ? <input type="hidden" name={name} value={value == null ? '' : postedNumber(String(value), locale)} /> : null}
     </Fieldset>
   )
 }

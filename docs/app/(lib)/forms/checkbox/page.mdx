@@ -15,7 +15,7 @@ import { CheckboxGroup } from '@fairgarden/design/forms/checkbox-group'
 
 Give each one a label that says what a tick means. Its whole row can be pressed. For one of several answers use a [Radio](../radio/page.mdx), and for a setting that applies at once a [Switch](../switch/page.mdx).
 
-With JavaScript off, the browser's own checkbox takes its place. A pointer can use it, and the form posts it. A keyboard and a screen reader can't reach it yet, and a box in a group that starts unticked posts an empty value. A form that has to work there needs another way to answer.
+Until the page has its script, and with JavaScript off, the browser's own checkbox does the work, and the drawn one follows it. A keyboard and a screen reader can use it, and the form posts it. A `parent` that ticks all of the others needs the script, and so does `uncheckedValue`. A `ref` has the browser's own checkbox first and then the drawn one, so add a listener in a callback ref, not in an effect. Firefox doesn't bring back what was ticked on a page that is opened again.
 
 ## States
 

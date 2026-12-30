@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { expectOpenGraph } from '../../../../og'
 
 // The standalone demo route, derived from this file's location under `app`.
@@ -20,6 +20,17 @@ async function openPreview(page: Page) {
   return demo.locator('[class*="_preview"]').first()
 }
 
+/** What a form around the field would post. The demo has none, so it is asked in one of its own. */
+const renewalSent = (preview: Locator) =>
+  preview.locator('input[name="renewal"]').evaluate((input: HTMLInputElement) => {
+    const form = document.body.appendChild(Object.assign(document.createElement('form'), { id: 'asking' }))
+    input.setAttribute('form', form.id)
+    const sent = new FormData(form).get('renewal')
+    input.removeAttribute('form')
+    form.remove()
+    return sent
+  })
+
 test('dates picks a day from the calendar and a range in two picks', async ({ page }) => {
   const pageErrors: Error[] = []
   page.on('pageerror', (error) => pageErrors.push(error))
@@ -37,7 +48,7 @@ test('dates picks a day from the calendar and a range in two picks', async ({ pa
   await page.keyboard.press('Enter')
   await expect(panel).toBeHidden()
   await expect(renewal).toHaveValue('Mar 11, 2027')
-  await expect(preview.locator('input[name="renewal"]')).toHaveValue('2027-03-11')
+  expect(await renewalSent(preview)).toBe('2027-03-11')
 
   await preview.getByRole('button', { name: /^Event Dates/ }).click()
   const range = page.getByRole('dialog', { name: 'Event dates' })
@@ -53,9 +64,8 @@ test('dates picks a day from the calendar and a range in two picks', async ({ pa
 test('a date typed is written out as it was understood, and one that is none stays, marked', async ({ page }) => {
   const preview = await openPreview(page)
   const renewal = preview.getByRole('textbox', { name: 'Renewal date' })
-  const sent = preview.locator('input[name="renewal"]')
   await renewal.fill('4/3/27')
-  await expect(sent).toHaveValue('2027-04-03')
+  expect(await renewalSent(preview)).toBe('2027-04-03')
   await renewal.blur()
   await expect(renewal).toHaveValue('Apr 3, 2027')
 
@@ -67,7 +77,7 @@ test('a date typed is written out as it was understood, and one that is none sta
   await expect(wrong).toBeVisible()
   await expect(renewal).toHaveValue('4/3/25')
   await expect(renewal).toHaveAttribute('aria-invalid', 'true')
-  await expect(sent).toHaveValue('')
+  expect(await renewalSent(preview)).toBe('')
   await renewal.fill('April 3')
   await renewal.blur()
   await expect(wrong).toBeHidden()
@@ -81,7 +91,7 @@ test('a date typed is written out as it was understood, and one that is none sta
   await expect(panel.getByRole('grid', { name: /2027$/ })).toBeVisible()
   await panel.getByRole('button', { name: / 10, 2027$/ }).click()
   await expect(wrong).toBeHidden()
-  await expect(sent).toHaveValue(/^2027-\d\d-10$/)
+  expect(await renewalSent(preview)).toMatch(/^2027-\d\d-10$/)
 })
 
 test('a date and a time print, and an empty field prints an empty frame', async ({ page }) => {

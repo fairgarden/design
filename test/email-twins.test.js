@@ -102,6 +102,9 @@ test('an event time is written in its own zone, whatever the server’s', () => 
   assert.match(time('America/New_York'), /ET$/)
   assert.match(time('Asia/Tokyo'), /Japan Time$/)
   assert.match(time('Asia/Tokyo', 'de'), /Japan \(Ortszeit\)$/)
+  // As a page or an email in that language writes its other dates.
+  assert.match(time('America/New_York', 'ht'), /^samedi 10 avril 2027/)
+  assert.match(time('America/New_York', 'ar_US'), /10 أبريل 2027/)
 })
 
 test('the email card sizes its code by face, and writes the code’s address out', async () => {

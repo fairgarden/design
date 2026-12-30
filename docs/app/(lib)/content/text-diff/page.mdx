@@ -61,7 +61,7 @@ A mark can be of one version alone: something said of a paragraph before it was 
 
 [See Demo](./demos/commented/)
 
-`asides` is a list by paragraph, not a function, so a server can pass it. Put several things for one paragraph in a Fragment, the icon Button first. Every paragraph then keeps the room for one, `--fgd-text-diff-aside` wide. In an [App Layout](../../page/app-layout/page.mdx) that room is the page's margin, as far as it goes, so the words lose little of their width. From 768 px a page with an [Annotated Text](../annotated-text/page.mdx) loses none: only the buttons are past the end of the text. Where the text stands inside something else there, such as a card, set `--fgd-page-hang: 0px` on that, and the room stays inside it. `rowIdPrefix` gives each paragraph an `id` to link to.
+`asides` is a list by paragraph, not a function, so a server can pass it. Put several things for one paragraph in a Fragment, the icon Button first. Every paragraph then keeps the room for one, `--fgd-text-diff-aside` wide, and one of a single line has a little more under it for a second, so nothing moves when the first comment comes. In an [App Layout](../../page/app-layout/page.mdx) that room is the page's margin, as far as it goes, so the words lose little of their width. From 768 px a page with an [Annotated Text](../annotated-text/page.mdx) loses none: only the buttons are past the end of the text. Where the text stands inside something else there, such as a card, set `--fgd-page-hang: 0px` on that, and the room stays inside it. `rowIdPrefix` gives each paragraph an `id` to link to.
 
 `notes` is a list by paragraph too: the comments themselves, for the column beside the page ([Every comment at once](../annotated-text/page.mdx#every-comment-at-once)).
 

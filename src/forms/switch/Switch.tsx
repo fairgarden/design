@@ -9,9 +9,9 @@ import {
   secondaryScaleVariants,
 } from '../../utils/scales'
 import { KeepFocus, useFormReset } from '../form/useFormReset'
+import { BrowserFirst, useBrowserFirst, type DrawnState } from '../../utils/BrowserFirst'
 import { useLabelParts } from '../../utils/labelParts'
 import { useScopeAttributes } from '../../utils/scope'
-import { useEarlyAnswer } from '../../utils/useEarlyAnswer'
 import { useReleaseMark } from '../../utils/useReleaseMark'
 
 import styles from './switch.module.css'
@@ -136,7 +136,7 @@ export function Switch(props: SwitchProps) {
   // underneath; an uncontrolled caller keeps `defaultChecked` semantics. What
   // it was set to counts until its form is reset; then the default does again.
   const start = useFormReset<HTMLLabelElement, boolean>(defaultChecked ?? false)
-  useEarlyAnswer(start.ref, ':scope > input[type="checkbox"]', { atOnce: true })
+  const browserFirst = useBrowserFirst(start.ref, { atOnce: true })
   const [chosen, setChosen] = React.useState<{ key: number; checked: boolean } | null>(null)
   const isControlled = checkedProp !== undefined
   const checked = isControlled ? checkedProp : chosen?.key === start.key ? chosen.checked : start.from
@@ -153,6 +153,12 @@ export function Switch(props: SwitchProps) {
 
   const state = checked ? stateLabels.on : stateLabels.off
   const word = busy ? (busyLabel ?? state) : state
+  const names = { 'aria-labelledby': words.labelledBy, 'aria-describedby': words.describedBy }
+  const edge = (
+    <svg className={styles.edge} aria-hidden="true" focusable="false">
+      <rect className={styles.edgeLine} width="100%" height="100%" />
+    </svg>
+  )
 
   return (
     <KeepFocus drawn={start.key} within={start.ref}>
@@ -165,21 +171,36 @@ export function Switch(props: SwitchProps) {
         <span className={styles.state} aria-hidden="true">
           {word}
         </span>
-        <BaseSwitch.Root
-          key={start.key}
-          {...rest}
-          aria-labelledby={words.labelledBy}
-          aria-describedby={words.describedBy}
-          checked={checked}
-          onCheckedChange={handleCheckedChange}
-          readOnly={readOnly || busy}
-          className={styles.track}
-        >
-          <BaseSwitch.Thumb className={styles.thumb} />
-          <svg className={styles.edge} aria-hidden="true" focusable="false">
-            <rect className={styles.edgeLine} width="100%" height="100%" />
-          </svg>
-        </BaseSwitch.Root>
+        {browserFirst ? (
+          <BrowserFirst
+            type="checkbox"
+            role="switch"
+            given={{ ...rest, ...names, readOnly: readOnly || busy }}
+            checked={checked}
+            className={styles.track}
+            inputClassName={styles.own}
+          >
+            {(drawn: DrawnState) => (
+              <>
+                <span {...drawn} className={styles.thumb} />
+                {edge}
+              </>
+            )}
+          </BrowserFirst>
+        ) : (
+          <BaseSwitch.Root
+            key={start.key}
+            {...rest}
+            {...names}
+            checked={checked}
+            onCheckedChange={handleCheckedChange}
+            readOnly={readOnly || busy}
+            className={styles.track}
+          >
+            <BaseSwitch.Thumb className={styles.thumb} />
+            {edge}
+          </BaseSwitch.Root>
+        )}
         {description == null ? null : (
           <span id={words.descriptionId} className={styles.description}>
             {description}
